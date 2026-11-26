@@ -126,6 +126,7 @@ int main(int argc, char** argv) {
             forward.clear();
         }
         current = id;
+        if (id == "account") built.erase("account");
         auto it = built.find(id);
         if (it == built.end()) it = built.emplace(id, info->build(ctx)).first;
         split.setDetail(it->second);

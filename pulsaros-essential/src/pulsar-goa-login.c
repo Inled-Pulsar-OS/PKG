@@ -17,10 +17,20 @@ static void create_account_cb(GoaProvider *provider, GAsyncResult *result, gpoin
     GoaObject *object = goa_provider_add_account_finish(provider, result, &error);
     if (error) {
         g_warning("Goa add account: %s", error->message);
+        if (!g_error_matches(error, GOA_ERROR, GOA_ERROR_FAILED)) {
+            char cmd[512];
+            snprintf(cmd, sizeof(cmd), "notify-send -i dialog-error 'Cuentas de Internet' 'No se pudo iniciar sesión: %s'", error->message);
+            system(cmd);
+        }
         g_error_free(error);
     } else if (object) {
         GoaAccount *acc = goa_object_peek_account(object);
-        g_print("Added account: %s\n", goa_account_get_identity(acc));
+        const char *id = goa_account_get_identity(acc);
+        const char *pname = goa_account_get_provider_name(acc);
+        g_print("Added account: %s\n", id ? id : "");
+        char cmd[512];
+        snprintf(cmd, sizeof(cmd), "notify-send -i goa-account-google 'Inicio de sesión correcto' 'Se ha vinculado tu cuenta de %s (%s)'", pname ? pname : "Internet", id ? id : "");
+        system(cmd);
     }
     gtk_window_destroy(app->window);
     g_main_loop_quit(app->loop);

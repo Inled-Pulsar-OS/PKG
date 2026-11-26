@@ -886,7 +886,16 @@ Element accountPanel(Context& ctx) {
     }).spacing(6).padding(Insets(12, 24, 16, 24));
 
     auto brandLogo = [](const std::string& name) -> Element {
-        std::string path = "/usr/share/system-settings/icons/providers/" + name + ".png";
+        std::string iconName = name;
+        if (iconName == "drive" || iconName == "google-drive") iconName = "google";
+        else if (iconName == "ms_graph") iconName = "ms365";
+        else if (iconName == "owncloud" || iconName == "webdav") iconName = "nextcloud";
+        else if (iconName == "iclouddrive") iconName = "icloud";
+
+        std::string path = "/usr/share/system-settings/icons/providers/" + iconName + ".png";
+        if (!fs::exists(path)) {
+            path = "/usr/share/system-settings/icons/providers/rclone.png";
+        }
         auto img = ImageData::load(path);
         auto c = Canvas([img](Painter& p, const Rect& r) {
             if (img) {
@@ -895,6 +904,189 @@ Element accountPanel(Context& ctx) {
         }).frame(28, 28);
         return c;
     };
+
+    // Connected Accounts Discovery (GOA + Rclone)
+    struct ConnectedAccountItem {
+        std::string path;
+        std::string id;
+        std::string provider;
+        std::string displayName;
+        std::string identity;
+        bool isGoa = true;
+    };
+
+    std::vector<ConnectedAccountItem> connectedList;
+
+    GError* goaErr = nullptr;
+    GDBusConnection* sessionBus = gx::sessionBus();
+    if (sessionBus) {
+        GVariant* reply = g_dbus_connection_call_sync(
+            sessionBus,
+            "org.gnome.OnlineAccounts",
+            "/org/gnome/OnlineAccounts",
+            "org.freedesktop.DBus.ObjectManager",
+            "GetManagedObjects",
+            nullptr,
+            G_VARIANT_TYPE("(a{oa{sa{sv}}})"),
+            G_DBUS_CALL_FLAGS_NONE,
+            2000,
+            nullptr,
+            &goaErr
+        );
+        if (reply) {
+            GVariant* dict = g_variant_get_child_value(reply, 0);
+            GVariantIter iter;
+            g_variant_iter_init(&iter, dict);
+            const gchar* objPath = nullptr;
+            GVariant* ifaces = nullptr;
+            while (g_variant_iter_next(&iter, "{&o@a{sa{sv}}}", &objPath, &ifaces)) {
+                GVariant* acctProps = g_variant_lookup_value(ifaces, "org.gnome.OnlineAccounts.Account", G_VARIANT_TYPE("a{sv}"));
+                if (acctProps) {
+                    ConnectedAccountItem item;
+                    item.path = objPath ? objPath : "";
+                    item.isGoa = true;
+
+                    GVariant* v = g_variant_lookup_value(acctProps, "Id", G_VARIANT_TYPE_STRING);
+                    if (v) { item.id = g_variant_get_string(v, nullptr); g_variant_unref(v); }
+
+                    v = g_variant_lookup_value(acctProps, "ProviderType", G_VARIANT_TYPE_STRING);
+                    if (v) { item.provider = g_variant_get_string(v, nullptr); g_variant_unref(v); }
+
+                    v = g_variant_lookup_value(acctProps, "ProviderName", G_VARIANT_TYPE_STRING);
+                    if (v) { item.displayName = g_variant_get_string(v, nullptr); g_variant_unref(v); }
+                    if (item.displayName.empty()) item.displayName = item.provider;
+
+                    v = g_variant_lookup_value(acctProps, "PresentationIdentity", G_VARIANT_TYPE_STRING);
+                    if (v) { item.identity = g_variant_get_string(v, nullptr); g_variant_unref(v); }
+                    if (item.identity.empty()) {
+                        v = g_variant_lookup_value(acctProps, "Identity", G_VARIANT_TYPE_STRING);
+                        if (v) { item.identity = g_variant_get_string(v, nullptr); g_variant_unref(v); }
+                    }
+
+                    connectedList.push_back(item);
+                    g_variant_unref(acctProps);
+                }
+                g_variant_unref(ifaces);
+            }
+            g_variant_unref(dict);
+            g_variant_unref(reply);
+        }
+    }
+
+    if (home) {
+        std::string confPath = std::string(home) + "/.config/rclone/rclone.conf";
+        std::ifstream f(confPath);
+        if (f.is_open()) {
+            std::string line;
+            std::string curSection;
+            std::string curType;
+            auto pushRclone = [&]() {
+                if (!curSection.empty()) {
+                    ConnectedAccountItem item;
+                    item.isGoa = false;
+                    item.id = curSection;
+                    item.provider = curType.empty() ? "rclone" : curType;
+                    std::string disp = curSection;
+                    if (!disp.empty() && std::islower(static_cast<unsigned char>(disp[0]))) {
+                        disp[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(disp[0])));
+                    }
+                    item.displayName = disp + " (Pulsar Cloud)";
+                    item.identity = "~/Cloud/" + curSection;
+                    connectedList.push_back(item);
+                }
+            };
+
+            while (std::getline(f, line)) {
+                line.erase(0, line.find_first_not_of(" \t\r\n"));
+                if (line.empty() || line[0] == '#') continue;
+                if (line.front() == '[' && line.back() == ']') {
+                    pushRclone();
+                    curSection = line.substr(1, line.size() - 2);
+                    curType = "";
+                } else if (line.find("type") == 0) {
+                    auto eq = line.find('=');
+                    if (eq != std::string::npos) {
+                        curType = line.substr(eq + 1);
+                        curType.erase(0, curType.find_first_not_of(" \t"));
+                        curType.erase(curType.find_last_not_of(" \t\r\n") + 1);
+                    }
+                }
+            }
+            pushRclone();
+        }
+    }
+
+    std::vector<Element> connectedRows;
+    for (const auto& item : connectedList) {
+        auto statusDot = Canvas([](Painter& p, const Rect& r) {
+            p.fillCircle(r.center(), 3.5f, Color(0x34, 0xC7, 0x59));
+        }).frame(8, 8);
+
+        Element titleStack = HStack(std::vector<Element>{
+            Label(item.displayName).font(TextStyle::Headline).lineLimit(1),
+            statusDot,
+            Label(item.isGoa ? "Conectado" : "Montado").font(TextStyle::Caption).secondary()
+        }).spacing(6).align(Alignment::Center);
+
+        Element detailsStack = VStack(std::vector<Element>{
+            titleStack,
+            Label(item.identity).secondary().font(TextStyle::Caption).lineLimit(1)
+        }).spacing(2);
+
+        std::vector<Element> rowWidgets;
+        rowWidgets.push_back(brandLogo(item.provider));
+        rowWidgets.push_back(detailsStack);
+        rowWidgets.push_back(Spacer());
+
+        if (!item.isGoa) {
+            auto openBtn = Button("Abrir en Finder");
+            std::string openPath = std::string(home ? home : "") + "/Cloud/" + item.id;
+            openBtn.onClick([openPath] {
+                gx::run({"xdg-open", openPath.c_str()});
+            });
+            rowWidgets.push_back(openBtn);
+        }
+
+        auto unlinkBtn = Button("Desvincular");
+        unlinkBtn.style(ButtonStyle::Destructive);
+        unlinkBtn.onClick([item, &ctx] {
+            if (item.isGoa) {
+                GError* err = nullptr;
+                auto bus = gx::sessionBus();
+                if (bus && !item.path.empty()) {
+                    g_dbus_connection_call_sync(
+                        bus,
+                        "org.gnome.OnlineAccounts",
+                        item.path.c_str(),
+                        "org.gnome.OnlineAccounts.Account",
+                        "Remove",
+                        nullptr,
+                        nullptr,
+                        G_DBUS_CALL_FLAGS_NONE,
+                        3000,
+                        nullptr,
+                        &err
+                    );
+                }
+            } else {
+                gx::run({"systemctl", "--user", "stop", ("pulsar-cloud@" + item.id + ".service").c_str()});
+                gx::run({"systemctl", "--user", "disable", ("pulsar-cloud@" + item.id + ".service").c_str()});
+                gx::run({"rclone", "config", "delete", item.id.c_str()});
+            }
+            if (ctx.show) ctx.show("account");
+        });
+        rowWidgets.push_back(unlinkBtn);
+
+        connectedRows.push_back(HStack(std::move(rowWidgets)).spacing(10).align(Alignment::Center).padding(Insets(8, 12, 8, 12)));
+    }
+
+    if (connectedRows.empty()) {
+        connectedRows.push_back(HStack({
+            Spacer(),
+            Label("No hay cuentas ni unidades vinculadas actualmente.").secondary().font(TextStyle::Callout),
+            Spacer()
+        }).padding(Insets(10, 14, 10, 14)));
+    }
 
     // 1. GNOME Online Accounts (Real Providers using native Goa login)
     auto googleRow = ui::ClickRow({
@@ -988,14 +1180,14 @@ Element accountPanel(Context& ctx) {
     auto rcloneChooser = ui::ClickRow({
         brandLogo("rclone"),
         VStack({
-            Label("Asistente Pulsar Cloud (Selector)").font(TextStyle::Headline).lineLimit(1),
-            Label("Abrir selector interactivo Zenity con asistente gráfico o terminal").secondary().font(TextStyle::Caption)
+            Label("Asistente Pulsar Cloud (70+ Proveedores)").font(TextStyle::Headline).lineLimit(1),
+            Label("Configurador visual dinámico con interfaz Liquid Glass sin terminal").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Elegir…").font(TextStyle::Callout),
+        Label("Abrir…").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/pulsar-cloud", "choose"});
+        gx::run({"/usr/bin/pulsar-cloud-wizard"});
     });
 
     auto rcloneGdrive = ui::ClickRow({
@@ -1008,7 +1200,7 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup google-drive"});
+        gx::run({"/usr/bin/pulsar-cloud-wizard", "drive"});
     });
 
     auto rcloneOnedrive = ui::ClickRow({
@@ -1021,7 +1213,7 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup onedrive"});
+        gx::run({"/usr/bin/pulsar-cloud-wizard", "onedrive"});
     });
 
     auto rcloneDropbox = ui::ClickRow({
@@ -1034,7 +1226,7 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup dropbox"});
+        gx::run({"/usr/bin/pulsar-cloud-wizard", "dropbox"});
     });
 
     auto rcloneIcloud = ui::ClickRow({
@@ -1047,7 +1239,7 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup icloud"});
+        gx::run({"/usr/bin/pulsar-cloud-wizard", "icloud"});
     });
 
     auto rcloneGui = ui::ClickRow({
@@ -1074,6 +1266,8 @@ Element accountPanel(Context& ctx) {
 
     std::vector<Element> sections;
     sections.push_back(header);
+    sections.push_back(ui::section("Cuentas y Unidades Vinculadas", connectedRows,
+                                   "Cuentas activas sincronizadas en este equipo."));
     sections.push_back(ui::section("Cuentas de Servicios (GNOME Online Accounts)", goaRows,
                                    "Selecciona un proveedor para iniciar sesión o administrar tus cuentas vinculadas."));
     sections.push_back(ui::section("Unidades en la Nube (Pulsar Cloud / Rclone)", rcloneRows,

@@ -1,0 +1,685 @@
+#!/usr/bin/env python3
+"""Pulsar Cloud Wizard — Native Liquid Glass UI setup for Rclone cloud drives.
+
+Supports all 70+ backends with dynamic prompt parsing without opening a terminal.
+"""
+
+from __future__ import annotations
+
+import os
+import pty
+import re
+import select
+import shutil
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+from pulsarui import (
+    App,
+    Button,
+    Card,
+    Divider,
+    HStack,
+    Icon,
+    Image,
+    Label,
+    ProgressView,
+    Scroll,
+    Spacer,
+    TextField,
+    VStack,
+)
+
+FEATURED_BACKENDS = [
+    ("drive", "Google Drive", "Almacenamiento de Google Workspace y cuentas personales", "google-drive.png"),
+    ("onedrive", "Microsoft OneDrive", "Archivos de OneDrive personal y Microsoft 365", "onedrive.png"),
+    ("dropbox", "Dropbox", "Sincronización en la nube y carpetas compartidas de Dropbox", "dropbox.png"),
+    ("iclouddrive", "Apple iCloud Drive", "Archivos y fotos de Apple iCloud", "icloud.png"),
+    ("webdav", "Nextcloud / WebDAV", "Nube privada Nextcloud, ownCloud o servidores WebDAV", "nextcloud.png"),
+    ("box", "Box", "Almacenamiento empresarial en la nube de Box", "rclone.png"),
+    ("mega", "Mega", "Almacenamiento cifrado de Mega", "rclone.png"),
+    ("protondrive", "Proton Drive", "Almacenamiento seguro cifrado de Proton", "rclone.png"),
+    ("sftp", "Servidor SFTP / SSH", "Servidor remoto accesible por SSH / SFTP", "rclone.png"),
+    ("smb", "Carpeta compartida SMB / Windows", "Recursos compartidos de red Windows / Samba", "rclone.png"),
+    ("s3", "Amazon S3 / MinIO", "Almacenamiento de objetos compatible con AWS S3", "rclone.png"),
+]
+
+
+def load_all_backends():
+    res = subprocess.run(["rclone", "help", "backends"], capture_output=True, text=True)
+    all_b = []
+    featured_keys = {b[0] for b in FEATURED_BACKENDS}
+
+    # Add featured first
+    for bid, name, desc, icon in FEATURED_BACKENDS:
+        icon_path = f"/usr/share/system-settings/icons/providers/{icon}"
+        if not os.path.exists(icon_path):
+            icon_path = "/usr/share/system-settings/icons/providers/rclone.png"
+        all_b.append({
+            "id": bid,
+            "name": name,
+            "desc": desc,
+            "icon": icon_path,
+            "featured": True,
+        })
+
+    # Add remaining backends
+    for line in res.stdout.splitlines():
+        line = line.strip()
+        if not line or line.startswith("All") or line.startswith("To"):
+            continue
+        parts = line.split(None, 1)
+        if len(parts) == 2:
+            bid, desc = parts[0], parts[1]
+            if bid not in featured_keys:
+                all_b.append({
+                    "id": bid,
+                    "name": f"{bid.upper()} — {desc}",
+                    "desc": desc,
+                    "icon": "/usr/share/system-settings/icons/providers/rclone.png",
+                    "featured": False,
+                })
+    return all_b
+
+
+ALL_PROVIDERS = load_all_backends()
+
+
+class RclonePTYSession:
+    """Manages an interactive rclone process inside a pseudo-terminal."""
+
+    def __init__(self, cmd: list[str], on_prompt, on_exit):
+        self.cmd = cmd
+        self.on_prompt = on_prompt
+        self.on_exit = on_exit
+        self.master = None
+        self.proc = None
+        self.thread = None
+        self.stopped = False
+
+    def start(self):
+        master, slave = pty.openpty()
+        self.master = master
+        self.proc = subprocess.Popen(
+            self.cmd,
+            stdin=slave,
+            stdout=slave,
+            stderr=slave,
+            close_fds=True,
+            preexec_fn=os.setsid,
+        )
+        os.close(slave)
+        self.thread = threading.Thread(target=self._read_loop, daemon=True)
+        self.thread.start()
+
+    def send_input(self, text: str):
+        if self.master:
+            os.write(self.master, (text + "\n").encode("utf-8"))
+
+    def stop(self):
+        self.stopped = True
+        if self.proc:
+            try:
+                self.proc.terminate()
+            except Exception:
+                pass
+        if self.master:
+            try:
+                os.close(self.master)
+            except Exception:
+                pass
+            self.master = None
+
+    def _read_loop(self):
+        buf = ""
+        while not self.stopped:
+            try:
+                r, _, _ = select.select([self.master], [], [], 0.15)
+            except Exception:
+                break
+            if not r:
+                if self.proc and self.proc.poll() is not None:
+                    break
+                continue
+
+            try:
+                chunk = os.read(self.master, 2048).decode("utf-8", errors="ignore")
+                if not chunk:
+                    break
+                buf += chunk
+            except Exception:
+                break
+
+            clean = re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", buf).strip()
+            # Detect prompt waiting
+            if clean.endswith(">") or clean.endswith("> ") or "y/n>" in clean:
+                time.sleep(0.04)
+                try:
+                    r2, _, _ = select.select([self.master], [], [], 0.04)
+                    if r2:
+                        buf += os.read(self.master, 2048).decode("utf-8", errors="ignore")
+                except Exception:
+                    pass
+                self._dispatch_prompt(buf)
+                buf = ""
+
+        code = self.proc.wait() if self.proc else 0
+        self.on_exit(code)
+
+    def _dispatch_prompt(self, raw: str):
+        clean = re.sub(r"\x1b\[[0-9;]*[a-zA-Z]", "", raw).strip()
+        lines = [l.strip() for l in clean.splitlines() if l.strip()]
+        if not lines:
+            return
+
+        prompt_line = lines[-1]
+        is_yes_no = bool(re.search(r"\([yY]/[nN]\)|y/n>", prompt_line))
+        is_password = any(w in prompt_line.lower() or w in clean.lower() for w in ["password", "token", "secret", "pass>"])
+
+        choices = []
+        for line in lines:
+            m = re.match(r"^(\d+)\s*/\s*(.*)$", line)
+            if m:
+                choices.append((m.group(1), m.group(2).strip()))
+
+        body_lines = lines[:-1] if len(lines) > 1 else lines
+        body_text = "\n".join(body_lines[-6:])
+
+        self.on_prompt({
+            "raw": clean,
+            "title": prompt_line,
+            "body": body_text,
+            "is_yes_no": is_yes_no,
+            "is_password": is_password,
+            "choices": choices,
+        })
+
+
+state = {
+    "step": "list",  # "list", "setup", "pty_prompt", "authorizing", "success", "error"
+    "search": "",
+    "selected": ALL_PROVIDERS[0],
+    "account_name": ALL_PROVIDERS[0]["id"],
+    "prompt_info": {},
+    "user_input": "",
+    "error_msg": "",
+    "session": None,
+}
+
+# If initial provider given via argument
+if len(sys.argv) > 1:
+    target = sys.argv[1].lower().strip()
+    synonyms = {
+        "google-drive": "drive",
+        "gdrive": "drive",
+        "drive": "drive",
+        "onedrive": "onedrive",
+        "dropbox": "dropbox",
+        "icloud": "iclouddrive",
+        "iclouddrive": "iclouddrive",
+        "nextcloud": "webdav",
+        "owncloud": "webdav",
+    }
+    resolved = synonyms.get(target, target)
+    for prov in ALL_PROVIDERS:
+        if prov["id"] == resolved or resolved == prov["id"] or prov["id"] in resolved or resolved in prov["id"]:
+            state["selected"] = prov
+            state["account_name"] = "icloud" if prov["id"] == "iclouddrive" else prov["id"]
+            state["step"] = "setup"
+            break
+
+app = App("Pulsar Cloud", width=760, height=560)
+
+
+def view():
+    step = state["step"]
+
+    if step == "list":
+        query = state["search"].lower().strip()
+        visible_providers = []
+        for p in ALL_PROVIDERS:
+            if not query or query in p["id"].lower() or query in p["name"].lower() or query in p["desc"].lower():
+                visible_providers.append(p)
+
+        rows = []
+        for p in visible_providers:
+            pid = p["id"]
+            r = HStack(
+                [
+                    Image(path=p["icon"], width=30, height=30),
+                    VStack(
+                        [
+                            Label(p["name"], font="headline"),
+                            Label(p["desc"], font="caption", color="secondary"),
+                        ],
+                        spacing=2,
+                        align="leading",
+                    ),
+                    Spacer(),
+                    Button("Elegir", id=f"select_{pid}", role="default"),
+                ],
+                spacing=12,
+                padding=(8, 12),
+            )
+            rows.append(r)
+
+        return VStack(
+            [
+                HStack(
+                    [
+                        Image(path="/usr/share/system-settings/icons/providers/rclone.png", width=42, height=42),
+                        VStack(
+                            [
+                                Label("Pulsar Cloud", font="largeTitle"),
+                                Label(
+                                    f"Selecciona entre los {len(ALL_PROVIDERS)} proveedores soportados por Rclone.",
+                                    color="secondary",
+                                ),
+                            ],
+                            spacing=2,
+                            align="leading",
+                        ),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                ),
+                TextField(
+                    value=state["search"],
+                    placeholder="Buscar proveedor (ej: Google Drive, OneDrive, SFTP, S3, Mega...)",
+                    id="search_query",
+                    search=True,
+                ),
+                Divider(),
+                Scroll(VStack(rows, spacing=6), height=300),
+                Divider(),
+                HStack(
+                    [
+                        Button("Panel Web Rclone (Avanzado)", id="open_gui", role="borderless"),
+                        Spacer(),
+                        Button("Cerrar", id="quit", role="default"),
+                    ],
+                    spacing=8,
+                ),
+            ],
+            spacing=12,
+            padding=(22, 26),
+        )
+
+    elif step == "setup":
+        p = state["selected"]
+        mount_path = os.path.expanduser(f"~/Cloud/{state['account_name']}")
+        return VStack(
+            [
+                HStack(
+                    [
+                        Image(path=p["icon"], width=46, height=46),
+                        VStack(
+                            [
+                                Label(f"Vincular {p['name']}", font="title"),
+                                Label("Configuración nativa en interfaz gráfica sin terminal.", color="secondary"),
+                            ],
+                            spacing=2,
+                            align="leading",
+                        ),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                ),
+                Divider(),
+                Card(
+                    [
+                        VStack(
+                            [
+                                Label("Nombre local de la unidad:", font="headline"),
+                                TextField(
+                                    value=state["account_name"],
+                                    id="account_name_field",
+                                    placeholder="mi-unidad",
+                                ),
+                                Label(f"Se montará en: {mount_path}", font="caption", color="secondary"),
+                            ],
+                            spacing=8,
+                            align="leading",
+                        )
+                    ],
+                    padding=(16, 20),
+                ),
+                Spacer(),
+                HStack(
+                    [
+                        Button("Atrás", id="back_to_list", role="default"),
+                        Spacer(),
+                        Button("Comenzar Configuración", id="start_pty_setup", role="prominent"),
+                    ],
+                    spacing=8,
+                ),
+            ],
+            spacing=16,
+            padding=(24, 28),
+        )
+
+    elif step == "pty_prompt":
+        p = state["selected"]
+        info = state["prompt_info"]
+        title = info.get("title", "Configuración de Rclone")
+        body = info.get("body", "")
+        choices = info.get("choices", [])
+        is_yes_no = info.get("is_yes_no", False)
+        is_pass = info.get("is_password", False)
+
+        prompt_elements = []
+        if body:
+            prompt_elements.append(Label(body, color="secondary", font="body"))
+
+        prompt_elements.append(Label(title, font="headline"))
+
+        # Render choices buttons if choice prompt
+        if choices:
+            choice_buttons = []
+            for num, desc in choices[:8]:  # show up to 8 choices
+                choice_buttons.append(
+                    HStack(
+                        [
+                            Label(f"{num}) {desc}", font="body"),
+                            Spacer(),
+                            Button(f"Elegir {num}", id=f"choice_{num}", role="default"),
+                        ],
+                        spacing=8,
+                        padding=(4, 8),
+                    )
+                )
+            prompt_elements.append(Scroll(VStack(choice_buttons, spacing=4), height=180))
+
+        elif is_yes_no:
+            prompt_elements.append(
+                HStack(
+                    [
+                        Button("Sí (y)", id="answer_yes", role="prominent"),
+                        Button("No (n)", id="answer_no", role="default"),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                    padding=(8, 0),
+                )
+            )
+        else:
+            prompt_elements.append(
+                HStack(
+                    [
+                        TextField(
+                            value=state["user_input"],
+                            id="prompt_input",
+                            placeholder="Introduce el valor o pulsa Continuar para el predeterminado",
+                            secure=is_pass,
+                        ),
+                        Button("Continuar", id="submit_input", role="prominent"),
+                        Button("Omitir", id="skip_input", role="default"),
+                    ],
+                    spacing=8,
+                )
+            )
+
+        return VStack(
+            [
+                HStack(
+                    [
+                        Image(path=p["icon"], width=36, height=36),
+                        VStack(
+                            [
+                                Label(f"Configurando {p['name']}", font="title2"),
+                                Label("Asistente interactivo guiado", color="secondary", font="caption"),
+                            ],
+                            spacing=2,
+                            align="leading",
+                        ),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                ),
+                Divider(),
+                Card(VStack(prompt_elements, spacing=12), padding=(16, 20)),
+                Spacer(),
+                HStack(
+                    [
+                        Button("Cancelar", id="cancel_session", role="destructive"),
+                        Spacer(),
+                    ],
+                    spacing=8,
+                ),
+            ],
+            spacing=14,
+            padding=(22, 26),
+        )
+
+    elif step == "authorizing":
+        p = state["selected"]
+        return VStack(
+            [
+                Spacer(),
+                HStack([Spacer(), Image(path=p["icon"], width=64, height=64), Spacer()]),
+                Label("Finalizando configuración y montando unidad…", font="title", align="center"),
+                Label("Se está activando el servicio de montaje en segundo plano.", color="secondary", align="center"),
+                ProgressView(),
+                Spacer(),
+            ],
+            spacing=14,
+            padding=(28, 36),
+        )
+
+    elif step == "success":
+        p = state["selected"]
+        mount_path = os.path.expanduser(f"~/Cloud/{state['account_name']}")
+        return VStack(
+            [
+                Spacer(),
+                HStack([Spacer(), Image(path=p["icon"], width=64, height=64), Spacer()]),
+                Label("¡Cuenta vinculada con éxito!", font="title", align="center"),
+                Label(
+                    f"La unidad '{state['account_name']}' ha sido configurada y montada en:",
+                    color="secondary",
+                    align="center",
+                ),
+                Label(mount_path, font="headline", align="center"),
+                Spacer(),
+                HStack(
+                    [
+                        Spacer(),
+                        Button("Abrir en Finder", id="open_finder", role="prominent"),
+                        Button("Finalizar", id="quit", role="default"),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                ),
+            ],
+            spacing=14,
+            padding=(28, 36),
+        )
+
+    elif step == "error":
+        return VStack(
+            [
+                Spacer(),
+                Label("No se pudo completar la configuración", font="title", align="center"),
+                Label(state["error_msg"], color="secondary", align="center"),
+                Spacer(),
+                HStack(
+                    [
+                        Spacer(),
+                        Button("Reintentar", id="retry", role="prominent"),
+                        Button("Cerrar", id="quit", role="default"),
+                        Spacer(),
+                    ],
+                    spacing=12,
+                ),
+            ],
+            spacing=14,
+            padding=(28, 36),
+        )
+
+    return VStack([Label("Estado desconocido")])
+
+
+# Handler hooks
+for prov in ALL_PROVIDERS:
+    pid = prov["id"]
+
+    def _make_sel(p):
+        def _h(_v):
+            state["selected"] = p
+            state["account_name"] = p["id"]
+            state["step"] = "setup"
+
+        return _h
+
+    app.on(f"select_{pid}")(_make_sel(prov))
+
+for num in range(1, 15):
+    def _make_choice(n):
+        def _h(_v):
+            if state["session"]:
+                state["session"].send_input(str(n))
+
+        return _h
+
+    app.on(f"choice_{num}")(_make_choice(num))
+
+
+@app.on("search_query")
+def _on_search(val):
+    state["search"] = str(val or "")
+
+
+@app.on("account_name_field")
+def _on_acc_name(val):
+    if val:
+        state["account_name"] = str(val).strip()
+
+
+@app.on("back_to_list")
+def _back(_v):
+    state["step"] = "list"
+
+
+@app.on("retry")
+def _retry(_v):
+    state["step"] = "setup"
+
+
+@app.on("open_gui")
+def _open_gui(_v):
+    subprocess.Popen(["/usr/bin/pulsar-cloud", "gui"])
+
+
+@app.on("open_finder")
+def _open_finder(_v):
+    mount_path = os.path.expanduser(f"~/Cloud/{state['account_name']}")
+    subprocess.Popen(["xdg-open", mount_path])
+    app.close()
+
+
+@app.on("quit")
+def _quit(_v):
+    if state["session"]:
+        state["session"].stop()
+    app.close()
+
+
+@app.on("cancel_session")
+def _cancel(_v):
+    if state["session"]:
+        state["session"].stop()
+        state["session"] = None
+    state["step"] = "setup"
+
+
+@app.on("answer_yes")
+def _on_yes(_v):
+    if state["session"]:
+        state["session"].send_input("y")
+
+
+@app.on("answer_no")
+def _on_no(_v):
+    if state["session"]:
+        state["session"].send_input("n")
+
+
+@app.on("prompt_input")
+def _on_prompt_input(val):
+    state["user_input"] = str(val or "")
+
+
+@app.on("submit_input")
+def _on_submit(_v):
+    val = state["user_input"]
+    state["user_input"] = ""
+    if state["session"]:
+        state["session"].send_input(val)
+
+
+@app.on("skip_input")
+def _on_skip(_v):
+    state["user_input"] = ""
+    if state["session"]:
+        state["session"].send_input("")
+
+
+@app.on("start_pty_setup")
+def _start_setup(_v):
+    p = state["selected"]
+    name = state["account_name"]
+    backend = p["id"]
+
+    state["step"] = "pty_prompt"
+    state["prompt_info"] = {"title": "Iniciando configuración...", "body": f"Conectando con {p['name']}..."}
+    state["user_input"] = ""
+
+    def on_prompt(info):
+        state["step"] = "pty_prompt"
+        state["prompt_info"] = info
+        app.render()
+
+    def on_exit(code):
+        state["step"] = "authorizing"
+        app.render()
+
+        def _mount_worker():
+            # Activate and mount unit
+            try:
+                subprocess.run(["systemctl", "--user", "enable", "--now", f"pulsar-cloud@{name}.service"], timeout=15)
+                # Wait for mount
+                mount_path = os.path.expanduser(f"~/Cloud/{name}")
+                for _ in range(30):
+                    if os.path.ismount(mount_path):
+                        return True
+                    time.sleep(0.5)
+                return True
+            except Exception as e:
+                return False
+
+        def _mount_done(success):
+            if code == 0 or success:
+                state["step"] = "success"
+                subprocess.Popen([
+                    "notify-send",
+                    "-i",
+                    p["icon"],
+                    "Pulsar Cloud",
+                    f"Unidad '{name}' vinculada y montada en ~/Cloud/{name}",
+                ])
+            else:
+                state["step"] = "error"
+                state["error_msg"] = f"La configuración finalizó con código {code}."
+
+        app.async_call(_mount_worker, _mount_done)
+
+    cmd = ["rclone", "config", "create", name, backend, "--all"]
+    state["session"] = RclonePTYSession(cmd, on_prompt, on_exit)
+    state["session"].start()
+
+
+if __name__ == "__main__":
+    raise SystemExit(app.run(view))
