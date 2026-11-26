@@ -67,6 +67,7 @@ mayo::Element regionPanel(Context& ctx);
 mayo::Element dateTimePanel(Context& ctx);
 mayo::Element usersPanel(Context& ctx);
 mayo::Element aboutPanel(Context& ctx);
+mayo::Element accountPanel(Context& ctx);
 
 // KDE Plasma versions of the panels (and sections) that are GNOME-specific; the GNOME builders call these when
 // desk::kde() is true. Everything else (NetworkManager, BlueZ, UPower, PipeWire, systemd, AccountsService)

@@ -211,32 +211,16 @@ void SidebarView::draw(Painter& p) {
             p.fillCircle(center, 5.0f, *item.dot);
             p.strokeCircle(center, 5.0f, Color::black(0.15f), 0.75f);
             x += 24;
-        } else if (item.icon != Icon::None || !item.id.empty()) {
-            std::shared_ptr<ImageData> img = nullptr;
-            if (!item.id.empty()) {
-                static std::unordered_map<std::string, std::shared_ptr<ImageData>> s_iconCache;
-                auto it = s_iconCache.find(item.id);
-                if (it != s_iconCache.end()) {
-                    img = it->second;
-                } else {
-                    std::string p = "/usr/share/system-settings/icons/" + item.id + ".png";
-                    img = ImageData::load(p);
-                    s_iconCache[item.id] = img;
-                }
-            }
-            if (img) {
-                Rect tile{x, row.center().y - 12, 24, 24};
-                p.drawImage(tile, *img);
-                x += 32;
-            } else if (item.tile) {
+        } else if (item.icon != Icon::None) {
+            if (item.tile) {
                 Rect tile{x, row.center().y - 11, 22, 22};
                 p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
                 p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
-                p.drawIcon(item.icon, tile.inset(3.5f), Color::white(), 1.0f);
+                p.drawIcon(item.icon, tile.inset(2.2f), Color::white(), 1.05f);
                 x += 30;
-            } else if (item.icon != Icon::None) {
+            } else {
                 Color ic = onAccent ? c.onAccent : c.accent;
-                p.drawIcon(item.icon, {x + 2, row.center().y - 7, 14, 14}, ic);
+                p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic);
                 x += 28;
             }
         }

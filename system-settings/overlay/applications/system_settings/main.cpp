@@ -17,6 +17,7 @@
 
 #include <clocale>
 #include <cstdlib>
+#include <filesystem>
 #include <map>
 #include <vector>
 
@@ -57,17 +58,34 @@ int main(int argc, char** argv) {
         displayName[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(displayName[0])));
     }
 
+    std::shared_ptr<ImageData> userFace;
+    const char* homeDir = g_get_home_dir();
+    if (homeDir) {
+        std::string facePath = std::string(homeDir) + "/.face";
+        if (std::filesystem::exists(facePath)) {
+            userFace = ImageData::load(facePath, 96);
+        }
+    }
+
+    Element avatarWidget;
+    if (userFace) {
+        avatarWidget = Canvas([userFace](Painter& p, const Rect& r) {
+            const float radius = r.width * 0.5f;
+            p.drawImage(r, *userFace, radius);
+        }).frame(32, 32);
+    } else {
+        avatarWidget = ui::tile(Icon::PersonCircle, theme().colors.orange, 32);
+    }
+
     auto accountRow = ui::ClickRow({
-        ui::tile(Icon::PersonCircle, theme().colors.orange, 32),
+        avatarWidget,
         VStack({
             Label(displayName).font(TextStyle::Headline).lineLimit(1),
-            Label("Apple ID, iCloud y Cuentas").secondary().font(TextStyle::Caption).lineLimit(1)
+            Label("Cuentas de Internet").secondary().font(TextStyle::Caption).lineLimit(1)
         }).spacing(1),
         Spacer(),
-        ui::glyph(Icon::ChevronRight, 12, true)
-    }).padding(Insets(2, 10, 6, 10)).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
-    });
+        ui::glyph(Icon::ChevronRight, 10, true)
+    }).padding(Insets(2, 6, 4, 6));
 
     auto sidebarHeader = VStack({search, accountRow}).spacing(4);
     auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(sidebarHeader);
@@ -87,6 +105,7 @@ int main(int argc, char** argv) {
         const std::string q = ui::lower(query);
         int group = -1;
         for (const auto& p : panels()) {
+            if (p.group < 0) continue;
             if (!q.empty() && ui::lower(mayo::uiText(p.title)).find(q) == std::string::npos &&
                 std::string(p.keywords).find(q) == std::string::npos)
                 continue;
@@ -120,6 +139,7 @@ int main(int argc, char** argv) {
         for (auto h = hooks.first; h != hooks.second; ++h) h->second();
     };
     ctx.show = [&](const std::string& id) { show(id, true); };
+    accountRow.onClick([&] { show("account", true); });
     auto goBack = [&] {
         if (back.empty()) return;
         forward.push_back(current);

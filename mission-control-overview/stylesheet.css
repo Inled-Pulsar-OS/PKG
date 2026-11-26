@@ -44,21 +44,21 @@
     box-shadow: none !important;
 }
 
-/* 3. Spaces Bar (Edge-to-edge top bar) */
+/* 3. Spaces Bar (Edge-to-edge frosted glass top bar) */
 .mission-control-spaces-bar {
-    background-color: rgba(20, 24, 35, 0.82) !important;
+    background-color: rgba(22, 28, 42, 0.45) !important;
     background-gradient-direction: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
-    border-radius: 0 0 24px 24px !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.50) !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40) !important;
 }
 
 .mission-control-spaces-bar.liquid-glass-mode {
-    background-color: rgba(20, 24, 35, 0.45) !important;
+    background-color: rgba(22, 28, 42, 0.45) !important;
     background-image: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
-    border-radius: 0 0 24px 24px !important;
-    box-shadow: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40) !important;
 }
 
 /* macOS Mission Control Add Workspace (+) Button */
