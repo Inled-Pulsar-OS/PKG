@@ -124,7 +124,7 @@ inline std::string tr(std::string_view key) {
         {"Blue", "Azul"},
         {"Purple", "Morado"},
         {"Pink", "Rosa"},
-        {"Red", "Rojo"},
+        {"Red", "Red"},
         {"Orange", "Naranja"},
         {"Yellow", "Amarillo"},
         {"Green", "Verde"},

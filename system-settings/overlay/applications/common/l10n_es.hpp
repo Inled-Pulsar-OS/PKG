@@ -576,7 +576,7 @@ inline const std::unordered_map<std::string_view, std::string_view>& spanishMess
         {"Ready", "Listo"},
         {"Received/s", "Recibido/s"},
         {"Record a Screencast Interactively", "Grabar una captura de pantalla interactiva"},
-        {"Red", "Rojo"},
+        {"Red", "Red"},
         {"Reduce Animation", "Reducir animaciones"},
         {"Reduced performance and power usage", "Rendimiento y consumo reducidos"},
         {"Reduces brightness after a short time of inactivity", "Reduce el brillo tras un breve periodo de inactividad"},

@@ -885,9 +885,20 @@ Element accountPanel(Context& ctx) {
             .lineLimit(2), Spacer()}),
     }).spacing(6).padding(Insets(12, 24, 16, 24));
 
-    // 1. GNOME Online Accounts (Real Providers)
+    auto brandLogo = [](const std::string& name) -> Element {
+        std::string path = "/usr/share/system-settings/icons/providers/" + name + ".png";
+        auto img = ImageData::load(path);
+        auto c = Canvas([img](Painter& p, const Rect& r) {
+            if (img) {
+                p.drawImage(r, *img);
+            }
+        }).frame(28, 28);
+        return c;
+    };
+
+    // 1. GNOME Online Accounts (Real Providers using native Goa login)
     auto googleRow = ui::ClickRow({
-        ui::tile(Icon::Grid, theme().colors.red, 28),
+        brandLogo("google"),
         VStack({
             Label("Google").font(TextStyle::Headline).lineLimit(1),
             Label("Correo, Contactos, Calendarios y Documentos").secondary().font(TextStyle::Caption)
@@ -896,11 +907,11 @@ Element accountPanel(Context& ctx) {
         Label("Conectar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "google"});
     });
 
     auto msRow = ui::ClickRow({
-        ui::tile(Icon::Windows, theme().colors.blue, 28),
+        brandLogo("ms365"),
         VStack({
             Label("Microsoft 365").font(TextStyle::Headline).lineLimit(1),
             Label("OneDrive, Outlook, Calendarios y Contactos").secondary().font(TextStyle::Caption)
@@ -909,11 +920,11 @@ Element accountPanel(Context& ctx) {
         Label("Conectar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "ms_graph"});
     });
 
     auto nextcloudRow = ui::ClickRow({
-        ui::tile(Icon::Folder, theme().colors.blue, 28),
+        brandLogo("nextcloud"),
         VStack({
             Label("Nextcloud / ownCloud").font(TextStyle::Headline).lineLimit(1),
             Label("Archivos, Calendarios, Contactos y Tareas").secondary().font(TextStyle::Caption)
@@ -922,11 +933,11 @@ Element accountPanel(Context& ctx) {
         Label("Conectar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "owncloud"});
     });
 
     auto exchangeRow = ui::ClickRow({
-        ui::tile(Icon::Globe, theme().colors.purple, 28),
+        brandLogo("exchange"),
         VStack({
             Label("Microsoft Exchange").font(TextStyle::Headline).lineLimit(1),
             Label("Servidor corporativo Exchange y Office 365").secondary().font(TextStyle::Caption)
@@ -935,11 +946,11 @@ Element accountPanel(Context& ctx) {
         Label("Conectar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "exchange"});
     });
 
     auto imapRow = ui::ClickRow({
-        ui::tile(Icon::Bell, theme().colors.teal, 28),
+        brandLogo("imap"),
         VStack({
             Label("Correo IMAP y SMTP").font(TextStyle::Headline).lineLimit(1),
             Label("Servidores de correo electrónico estándar").secondary().font(TextStyle::Caption)
@@ -948,11 +959,11 @@ Element accountPanel(Context& ctx) {
         Label("Configurar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "imap_smtp"});
     });
 
     auto enterpriseRow = ui::ClickRow({
-        ui::tile(Icon::Gear, theme().colors.gray, 28),
+        brandLogo("kerberos"),
         VStack({
             Label("Inicio de Sesión Empresarial (Kerberos)").font(TextStyle::Headline).lineLimit(1),
             Label("Redes corporativas e institucionales").secondary().font(TextStyle::Caption)
@@ -961,7 +972,7 @@ Element accountPanel(Context& ctx) {
         Label("Iniciar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+        gx::run({"/usr/bin/pulsar-goa-login", "kerberos"});
     });
 
     std::vector<Element> goaRows{
@@ -974,8 +985,21 @@ Element accountPanel(Context& ctx) {
     };
 
     // 2. Pulsar Cloud / Rclone Online Accounts
+    auto rcloneChooser = ui::ClickRow({
+        brandLogo("rclone"),
+        VStack({
+            Label("Asistente Pulsar Cloud (Selector)").font(TextStyle::Headline).lineLimit(1),
+            Label("Abrir selector interactivo Zenity con asistente gráfico o terminal").secondary().font(TextStyle::Caption)
+        }).spacing(1),
+        Spacer(),
+        Label("Elegir…").font(TextStyle::Callout),
+        ui::glyph(Icon::ChevronRight, 11, true)
+    }).onClick([] {
+        gx::run({"/usr/bin/pulsar-cloud", "choose"});
+    });
+
     auto rcloneGdrive = ui::ClickRow({
-        ui::tile(Icon::Folder, theme().colors.green, 28),
+        brandLogo("google-drive"),
         VStack({
             Label("Google Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Montar en ~/Cloud/google-drive mediante rclone").secondary().font(TextStyle::Caption)
@@ -984,11 +1008,11 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/pulsar-cloud", "add", "google-drive"});
+        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup google-drive"});
     });
 
     auto rcloneOnedrive = ui::ClickRow({
-        ui::tile(Icon::Folder, theme().colors.blue, 28),
+        brandLogo("onedrive"),
         VStack({
             Label("Microsoft OneDrive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Montar en ~/Cloud/onedrive mediante rclone").secondary().font(TextStyle::Caption)
@@ -997,11 +1021,11 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/pulsar-cloud", "add", "onedrive"});
+        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup onedrive"});
     });
 
     auto rcloneDropbox = ui::ClickRow({
-        ui::tile(Icon::Folder, theme().colors.blue, 28),
+        brandLogo("dropbox"),
         VStack({
             Label("Dropbox (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Montar en ~/Cloud/dropbox mediante rclone").secondary().font(TextStyle::Caption)
@@ -1010,11 +1034,11 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/pulsar-cloud", "add", "dropbox"});
+        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup dropbox"});
     });
 
     auto rcloneIcloud = ui::ClickRow({
-        ui::tile(Icon::Folder, theme().colors.gray, 28),
+        brandLogo("icloud"),
         VStack({
             Label("Apple iCloud Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Montar en ~/Cloud/icloud mediante rclone").secondary().font(TextStyle::Caption)
@@ -1023,14 +1047,14 @@ Element accountPanel(Context& ctx) {
         Label("Montar").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
-        gx::run({"/usr/bin/pulsar-cloud", "add", "icloud"});
+        gx::run({"/usr/bin/gnome-terminal", "--", "bash", "-lc", "pulsar-cloud setup icloud"});
     });
 
     auto rcloneGui = ui::ClickRow({
-        ui::tile(Icon::Display, theme().colors.purple, 28),
+        brandLogo("rclone"),
         VStack({
-            Label("Panel Web de Rclone").font(TextStyle::Headline).lineLimit(1),
-            Label("Administrar y autorizar todas las unidades de almacenamiento").secondary().font(TextStyle::Caption)
+            Label("Dashboard Web de Rclone").font(TextStyle::Headline).lineLimit(1),
+            Label("Administrar y autorizar todas las unidades en interfaz web").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
         Label("Abrir").font(TextStyle::Callout),
@@ -1040,6 +1064,7 @@ Element accountPanel(Context& ctx) {
     });
 
     std::vector<Element> rcloneRows{
+        rcloneChooser,
         rcloneGdrive,
         rcloneOnedrive,
         rcloneDropbox,
