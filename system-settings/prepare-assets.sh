@@ -56,7 +56,19 @@ if [ -f "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settin
     mv "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settings.desktop" \
        "$STAGE_DIR/usr/share/applications/system-settings.desktop"
 fi
-rm -f "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settings.desktop"
+if [ -f "$STAGE_DIR/usr/share/applications/system-settings.desktop" ]; then
+    if ! grep -q "^StartupWMClass=" "$STAGE_DIR/usr/share/applications/system-settings.desktop"; then
+        echo "StartupWMClass=io.github.egely1337.Mayonnaise.Settings" >> "$STAGE_DIR/usr/share/applications/system-settings.desktop"
+    fi
+fi
+ln -sf system-settings.desktop "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settings.desktop"
 rm -f "$STAGE_DIR/usr/share/applications/gnome-control-center.desktop"
+
+mkdir -p "$STAGE_DIR/usr/share/system-settings/icons"
+if [ -d "$SCRIPT_DIR/icons" ]; then
+    cp -r "$SCRIPT_DIR/icons/"* "$STAGE_DIR/usr/share/system-settings/icons/"
+elif [ -d "/usr/share/system-settings/icons" ]; then
+    cp -r /usr/share/system-settings/icons/* "$STAGE_DIR/usr/share/system-settings/icons/"
+fi
 
 echo "✅ system-settings prepared in staging."

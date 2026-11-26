@@ -56,9 +56,14 @@ Element mousePanel(Context& ctx) {
     std::vector<Element> sections{
         ui::section("General", {ui::pickerRow("Primary Button", gx::Key(kMouse, "left-handed"), {{"Left", "false"}, {"Right", "true"}},
                                               "Order of the physical buttons on mice and touchpads"),
+                                ui::pickerRow("Cursor Size", gx::Key(kInterface, "cursor-size"),
+                                              {{"Default (24px)", "24"}, {"Medium (32px)", "32"}, {"Large (48px)", "48"}, {"Largest (64px)", "64"}}),
                                 ui::sliderValueRow("Double-Click Delay", gx::Key(kMouse, "double-click"), 100, 1000, 50, ms)}),
         ui::section("Mouse", {ui::sliderRow("Pointer Speed", gx::Key(kMouse, "speed"), -1, 1, 0, "Slow to fast"),
-                              accelerationRow("Mouse Acceleration", gx::Key(kMouse, "accel-profile")),
+                              ui::pickerRow("Mouse Acceleration", gx::Key(kMouse, "accel-profile"),
+                                            {{"Adaptive (Smooth macOS)", "adaptive"}, {"Flat (Linear)", "flat"}}),
+                              ui::toggleRow("Smooth Cursor Motion", gx::Key("org.gnome.shell.extensions.pulsaros-ui-tweaks", "smooth-cursor"),
+                                            "Apple-like fluid cursor glide physics"),
                               ui::toggleRow("Natural Scrolling", gx::Key(kMouse, "natural-scroll"), "Scrolling moves the content, not the view"),
                               ui::toggleRow("Middle Click Emulation", gx::Key(kMouse, "middle-click-emulation"),
                                             "Pressing both buttons together pastes")}),
@@ -71,6 +76,8 @@ Element mousePanel(Context& ctx) {
                            {{"On", "enabled"}, {"Off", "disabled"}, {"Off With a Mouse", "disabled-on-external-mouse"}}),
              ui::toggleRow("Disable While Typing", gx::Key(kTouchpad, "disable-while-typing")),
              ui::sliderRow("Pointer Speed", gx::Key(kTouchpad, "speed"), -1, 1, 0, "Slow to fast"),
+             ui::pickerRow("Touchpad Acceleration", gx::Key(kTouchpad, "accel-profile"),
+                           {{"Adaptive (Smooth macOS)", "adaptive"}, {"Flat (Linear)", "flat"}}),
              accelerationRow("Touchpad Acceleration", gx::Key(kTouchpad, "accel-profile"))}));
         sections.push_back(ui::section(
             "Clicking",
@@ -644,7 +651,6 @@ Element accessibilityPanel(Context& ctx) {
                                        "Always show the accessibility menu in the top bar")}),
         ui::section("Seeing",
                     {ui::toggleRow("High Contrast", gx::Key(kA11yIface, "high-contrast"), "Stronger borders and text"),
-                     ui::toggleRow("Reduce Animation", gx::Key(kInterface, "enable-animations"), {}, true),
                      largeTextRow(),
                      ui::pickerRow("Cursor Size", gx::Key(kInterface, "cursor-size"),
                                    {{"Default", "24"}, {"Medium", "32"}, {"Large", "48"}, {"Larger", "64"}, {"Largest", "96"}}),

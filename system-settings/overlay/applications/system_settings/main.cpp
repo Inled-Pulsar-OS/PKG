@@ -48,7 +48,29 @@ int main(int argc, char** argv) {
         Button(Icon::ChevronRight).style(ButtonStyle::Borderless).tooltip("Forward (Alt+→)").disabled();
 
     auto search = SearchField("Search").padding(Insets(0, 10, 8, 10));
-    auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(search);
+
+    std::string displayName = g_get_real_name() ? g_get_real_name() : "";
+    if (displayName.empty() || displayName == "Unknown") {
+        displayName = g_get_user_name() ? g_get_user_name() : "Usuario";
+    }
+    if (!displayName.empty() && std::islower(static_cast<unsigned char>(displayName[0]))) {
+        displayName[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(displayName[0])));
+    }
+
+    auto accountRow = ui::ClickRow({
+        ui::tile(Icon::PersonCircle, theme().colors.orange, 32),
+        VStack({
+            Label(displayName).font(TextStyle::Headline).lineLimit(1),
+            Label("Apple ID, iCloud y Cuentas").secondary().font(TextStyle::Caption).lineLimit(1)
+        }).spacing(1),
+        Spacer(),
+        ui::glyph(Icon::ChevronRight, 12, true)
+    }).padding(Insets(2, 10, 6, 10)).onClick([] {
+        gx::run({"/usr/bin/gnome-control-center", "online-accounts"});
+    });
+
+    auto sidebarHeader = VStack({search, accountRow}).spacing(4);
+    auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(sidebarHeader);
     auto placeholder = VStack({});
     auto split = SplitView(sidebar, placeholder).sidebarWidth(230).sidebarLimits(190, 320);
 

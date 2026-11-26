@@ -1,13 +1,61 @@
 // Vector line icons on a 20x20 design grid, scaled into the target rect.
 #include <cmath>
 #include <numbers>
+#include <string>
+#include <unordered_map>
 
 #include "mayonnaise/icon.hpp"
 #include "mayonnaise/painter.hpp"
+#include "mayonnaise/widgets/image.hpp"
 
 namespace mayo {
 
 namespace {
+
+std::shared_ptr<ImageData> getSfSymbolImage(Icon icon) {
+    static std::unordered_map<Icon, std::shared_ptr<ImageData>> cache;
+    static const std::unordered_map<Icon, std::string> names = {
+        {Icon::Wifi, "wifi"},
+        {Icon::Bluetooth, "bluetooth"},
+        {Icon::Network, "network"},
+        {Icon::Bell, "bell"},
+        {Icon::Speaker, "speaker"},
+        {Icon::Hourglass, "hourglass"},
+        {Icon::Gear, "gear"},
+        {Icon::Globe, "globe"},
+        {Icon::Clock, "clock"},
+        {Icon::Play, "play"},
+        {Icon::Folder, "folder"},
+        {Icon::Grid, "grid"},
+        {Icon::Paintbrush, "paintbrush"},
+        {Icon::Accessibility, "accessibility"},
+        {Icon::Magnifier, "magnifier"},
+        {Icon::Hand, "hand"},
+        {Icon::Windows, "windows"},
+        {Icon::Sparkles, "sparkles"},
+        {Icon::Display, "display"},
+        {Icon::Battery, "battery"},
+        {Icon::PersonCircle, "personcircle"},
+        {Icon::Keyboard, "keyboard"},
+        {Icon::Mouse, "mouse"},
+        {Icon::Printer, "printer"},
+        {Icon::Lock, "lock"},
+        {Icon::Info, "info"},
+    };
+
+    auto it = names.find(icon);
+    if (it == names.end()) return nullptr;
+
+    auto cit = cache.find(icon);
+    if (cit != cache.end()) return cit->second;
+
+    std::string path = "/usr/share/system-settings/icons/" + it->second + ".png";
+    auto img = ImageData::load(path);
+    if (img) {
+        cache[icon] = img;
+    }
+    return img;
+}
 
 constexpr float kPi = std::numbers::pi_v<float>;
 
@@ -59,6 +107,12 @@ void drawStar(const Pen& pen) {
 }  // namespace
 
 void Painter::drawIcon(Icon icon, const Rect& r, const Color& color, float weight) {
+    if (color == Color::white()) {
+        if (auto img = getSfSymbolImage(icon)) {
+            drawImage(r, *img);
+            return;
+        }
+    }
     const float side = std::min(r.width, r.height);
     const float u = side / 20.0f;
     Pen pen{*this, {r.center().x - side * 0.5f, r.center().y - side * 0.5f}, u, std::max(1.7f * u * weight, 1.0f / scale()),

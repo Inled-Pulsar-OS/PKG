@@ -620,7 +620,22 @@ Element pulsarFeaturesSection() {
     rows.push_back(FormRow("Mouse & Trackpad Cursors", cursorPicker,
                            "Tahoe cursor with drop shadow or classic Adwaita"));
 
-    // 6. Shell Layout Restore
+    // 6. Smooth Cursor Glide Motion
+    gx::Key smoothCursorKey("org.gnome.shell.extensions.pulsaros-ui-tweaks", "smooth-cursor");
+    rows.push_back(ui::toggleRow("Smooth Cursor Glide", smoothCursorKey,
+                                 "Fluid macOS-like spring motion and scalable cursor"));
+
+    // 7. Top Bar Menu & Control Center
+    bool menuBarActive = (notchRes.out.find("pulsar-menu-bar@inled.es") != std::string::npos);
+    auto menuBarToggle = Toggle("", menuBarActive);
+    menuBarToggle.onChange([](bool active) {
+        if (active) gx::run({"gnome-extensions", "enable", "pulsar-menu-bar@inled.es"});
+        else gx::run({"gnome-extensions", "disable", "pulsar-menu-bar@inled.es"});
+    });
+    rows.push_back(FormRow("Separate Menu Bar Icons", menuBarToggle,
+                           "Show individual Wi-Fi, Bluetooth and Control Center icons"));
+
+    // 8. Shell Layout Restore
     auto restoreLayoutBtn = Button("Restore Layout");
     restoreLayoutBtn.onClick([] {
         gx::run({"/usr/bin/pulsaros-restore-shell-layout"});

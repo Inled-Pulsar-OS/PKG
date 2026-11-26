@@ -1,0 +1,126 @@
+/* Mission Control Overview - Pulsar OS */
+
+/* 1. Full-screen overview: transparent controls so wallpaper shows underneath */
+#overviewGroup,
+#overview,
+.overview-controls,
+.workspaces-view,
+.workspaces-display,
+.workspace-animation {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+/* Remove workspace background card and dimming so full wallpaper shows */
+.workspace-background,
+.workspace-background * {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: 0 !important;
+}
+
+/* 2. Hide search tab / bar from overview completely */
+#overview .search-entry,
+#overview #searchEntry,
+#overview .overview-search-entry,
+#overview .search-controller,
+.overview-controls .search-entry,
+.search-entry-box,
+.search-entry {
+    display: none !important;
+    opacity: 0 !important;
+    width: 0px !important;
+    height: 0px !important;
+    min-width: 0px !important;
+    min-height: 0px !important;
+    margin: 0px !important;
+    padding: 0px !important;
+    border: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* 3. Spaces Bar (Edge-to-edge top bar) */
+.mission-control-spaces-bar {
+    background-color: rgba(20, 24, 35, 0.82) !important;
+    background-gradient-direction: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 0 0 24px 24px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.50) !important;
+}
+
+.mission-control-spaces-bar.liquid-glass-mode {
+    background-color: rgba(20, 24, 35, 0.45) !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 0 0 24px 24px !important;
+    box-shadow: none !important;
+}
+
+/* macOS Mission Control Add Workspace (+) Button */
+.mission-control-add-workspace-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 19px;
+    background-color: rgba(255, 255, 255, 0.20);
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition-duration: 150ms;
+}
+
+.mission-control-add-workspace-btn:hover {
+    background-color: rgba(255, 255, 255, 0.38);
+    border-color: rgba(255, 255, 255, 0.70);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.mission-control-add-workspace-btn:active {
+    background-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+}
+
+.mission-control-add-workspace-btn .mission-control-add-icon {
+    color: #ffffff;
+    icon-size: 18px;
+}
+
+/* Thumbnails container inside the full-width bar */
+.workspace-thumbnails,
+.thumbnails-box,
+.mission-control-shelf {
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+    padding: 0px !important;
+    margin: 0px !important;
+}
+
+/* macOS Desktop thumbnail styling */
+.workspace-thumbnails .workspace-thumbnail,
+.thumbnails-box .workspace-thumbnail {
+    border-radius: 9px !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.40) !important;
+    transition-duration: 150ms;
+}
+
+.workspace-thumbnails .workspace-thumbnail:hover,
+.thumbnails-box .workspace-thumbnail:hover {
+    border-color: rgba(255, 255, 255, 0.75) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Active workspace indicator (marked top tab) */
+.workspace-thumbnail-indicator {
+    border: 2.5px solid #0a84ff !important;
+    border-radius: 11px !important;
+    background-color: rgba(10, 132, 255, 0.22) !important;
+    box-shadow: 0 0 16px rgba(10, 132, 255, 0.75), inset 0 0 8px rgba(10, 132, 255, 0.35) !important;
+}

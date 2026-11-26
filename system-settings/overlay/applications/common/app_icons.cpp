@@ -250,7 +250,7 @@ std::string findIconPath(const std::string& name) {
 }
 
 #ifdef FORMA_HAVE_APP_ICONS
-std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size) {
+std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size, std::uint32_t tintRgb = 0) {
     if (path.empty()) return nullptr;
     GError* error = nullptr;
     GdkPixbuf* pixbuf = gdk_pixbuf_new_from_file_at_size(path.c_str(), size, size, &error);
@@ -274,9 +274,15 @@ std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size) {
         const guchar* row = pixels + static_cast<size_t>(y) * static_cast<size_t>(stride);
         for (int x = 0; x < width; ++x) {
             std::uint8_t* out = &rgba[(static_cast<size_t>(y) * static_cast<size_t>(width) + static_cast<size_t>(x)) * 4];
-            out[0] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 0];
-            out[1] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 1];
-            out[2] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 2];
+            if (tintRgb != 0) {
+                out[0] = static_cast<std::uint8_t>((tintRgb >> 16) & 0xFF);
+                out[1] = static_cast<std::uint8_t>((tintRgb >> 8) & 0xFF);
+                out[2] = static_cast<std::uint8_t>(tintRgb & 0xFF);
+            } else {
+                out[0] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 0];
+                out[1] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 1];
+                out[2] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 2];
+            }
             out[3] = channels == 4 ? row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 3] : 255;
         }
     }
@@ -449,6 +455,23 @@ std::shared_ptr<mayo::ImageData> appIconForName(const std::string& displayName, 
     auto image = resolve(name, {}, size);
     if (!image) image = cachedIcon(name, size);
     std::lock_guard lock(mutex);
+    cache.emplace(key, image);
+    return image;
+}
+
+std::shared_ptr<mayo::ImageData> themedIconTinted(const std::string& iconName, int size, std::uint32_t rgb) {
+    static std::mutex mutex;
+    static std::unordered_map<std::string, std::shared_ptr<mayo::ImageData>> cache;
+    const std::string path = findIconPath(iconName);
+    if (path.empty()) return nullptr;
+    const std::string key = path + "#" + std::to_string(size) + "#" + std::to_string(rgb);
+    std::lock_guard lock(mutex);
+    auto found = cache.find(key);
+    if (found != cache.end()) return found->second;
+    std::shared_ptr<mayo::ImageData> image;
+#ifdef FORMA_HAVE_APP_ICONS
+    image = loadPixbuf(path, size, rgb);
+#endif
     cache.emplace(key, image);
     return image;
 }
