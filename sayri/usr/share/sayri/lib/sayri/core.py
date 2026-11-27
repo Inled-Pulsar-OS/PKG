@@ -92,7 +92,14 @@ class CoreUI:
 class SayriCore:
     """Headless Sayri engine."""
 
+    _instance: Optional["SayriCore"] = None
+
+    @classmethod
+    def get_instance(cls) -> Optional["SayriCore"]:
+        return cls._instance
+
     def __init__(self, ui: Optional[CoreUI] = None, cfg=None) -> None:
+        SayriCore._instance = self
         self.cfg = cfg or config.config
         self.ui = ui or CoreUI()
 
@@ -126,7 +133,8 @@ class SayriCore:
             id="default",
             name="Main Sayri",
             description="Operating system assistant for Pulsar OS",
-            system_prompt="You are Sayri, the intelligent assistant of Pulsar OS.",
+            system_prompt="You are Sayri, the intelligent autonomous personal AI assistant of Pulsar OS. Act autonomously using your tools and bash commands to fulfill user tasks without stopping prematurely.",
+            investigation_loop=True,
         )
         self.active_session_id = self.storage.create_session(agent_id=self.active_agent.id).id
 
@@ -555,11 +563,34 @@ class SayriCore:
 
         if sandbox_level:
             try:
-                agent_profile = copy.deepcopy(agent_profile)
                 lvl_enum = getattr(SandboxLevel, sandbox_level, None) or SandboxLevel(sandbox_level)
-                agent_profile.sandbox.level = lvl_enum
+                levels_order = [
+                    SandboxLevel.LEVEL_0_NO_EXEC,
+                    SandboxLevel.LEVEL_RESTRICTED_COMMANDS,
+                    SandboxLevel.LEVEL_1_READONLY,
+                    SandboxLevel.LEVEL_2_ISOLATED_DEV,
+                    SandboxLevel.LEVEL_3_HOST_USER,
+                    SandboxLevel.LEVEL_4_HOST_ROOT,
+                ]
+                agent_idx = levels_order.index(agent_profile.sandbox.level) if agent_profile.sandbox.level in levels_order else 4
+                req_idx = levels_order.index(lvl_enum) if lvl_enum in levels_order else 4
+                allow_owner_host = self.cfg.get_boolean("security", "gateway_owner_host_mode") if hasattr(self, "cfg") and self.cfg else True
+                if req_idx < agent_idx:
+                    agent_profile = copy.deepcopy(agent_profile)
+                    agent_profile.sandbox.level = lvl_enum
+                elif lvl_enum == SandboxLevel.LEVEL_3_HOST_USER and allow_owner_host:
+                    agent_profile = copy.deepcopy(agent_profile)
+                    agent_profile.sandbox.level = SandboxLevel.LEVEL_3_HOST_USER
             except Exception:
                 pass
+
+        if agent_profile.sandbox.level == SandboxLevel.LEVEL_RESTRICTED_COMMANDS:
+            allowed = list(getattr(agent_profile, "allowed_commands", []) or agent_profile.sandbox.allowed_binaries or [])
+            if not any("sayri-memory" in cmd for cmd in allowed):
+                agent_profile = copy.deepcopy(agent_profile)
+                allowed.append("sayri-memory *")
+                agent_profile.allowed_commands = allowed
+                agent_profile.sandbox.allowed_binaries = allowed
 
         if not session_id:
             inst_tag = f"-{instance_id}" if instance_id else ""
@@ -594,7 +625,7 @@ class SayriCore:
                 # seconds waited on below.
                 approvable=False,
             )
-            done_event.wait(timeout=45.0)
+            done_event.wait(timeout=180.0)
 
             final_reply = result_holder["text"].strip()
             if not final_reply and result_holder["error"]:

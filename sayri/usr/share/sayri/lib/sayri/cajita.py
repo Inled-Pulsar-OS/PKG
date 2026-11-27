@@ -47,24 +47,38 @@ from sayri.domain.models import (
 )
 from sayri.domain.secrets_manager import secrets_manager
 
+# ── Geometry ───────────────────────────────────────────────────────────────
+# The bar follows the "Search or Ask" composition from the macOS 27 captures:
+# wide, low and centred in the upper third of the screen.  Keep these in sync
+# with BUBBLE_WIDTH in overlay.py.
+BAR_WIDTH = 540
+BAR_HEIGHT = 100
+CARD_WIDTH = 540
+
 CAJITA_CSS = b"""
 .sayri-cajita-container {
     background: none;
     background-color: transparent;
 }
 
+/* The pill and card frames are painted by ChromaBackground; keep the GTK
+   containers fully transparent so the Liquid Glass renderer is the only
+   visible surface. */
+.sayri-pill-box,
+.sayri-card-box {
+    background: none;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    outline: none;
+}
+
 .sayri-pill-box {
-    background-color: rgba(13, 20, 36, 0.94);
-    border-radius: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    box-shadow: none;
 }
 
 .sayri-card-box {
-    background-color: rgba(13, 20, 36, 0.94);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+    box-shadow: none;
 }
 
 .sayri-pill-row,
@@ -96,17 +110,46 @@ entry.sayri-pill-entry > text > placeholder {
     box-shadow: none;
     outline: none;
     color: #ffffff;
-    font-size: 15px;
+    caret-color: #ff7ac8;
+    font-size: 22px;
     font-weight: 500;
-    padding: 0 4px;
-    min-height: 36px;
+    padding: 0 6px;
+    min-height: 56px;
+}
+
+entry.sayri-pill-entry > text > placeholder,
+entry.sayri-pill-entry placeholder {
+    color: rgba(255, 255, 255, 0.68);
+    caret-color: #ff7ac8;
+}
+
+/* Empty field: the custom prismatic caret owns the slot. */
+entry.sayri-pill-entry,
+entry.sayri-pill-entry:focus,
+entry.sayri-pill-entry > text,
+entry.sayri-pill-entry > text:focus {
+    caret-color: transparent;
+}
+
+entry.sayri-pill-entry.sayri-has-text,
+entry.sayri-pill-entry.sayri-has-text:focus,
+entry.sayri-pill-entry > text.sayri-has-text,
+entry.sayri-pill-entry > text.sayri-has-text:focus {
+    caret-color: #ff7ac8;
+}
+
+.sayri-ask-hint {
+    color: rgba(255, 255, 255, 0.32);
+    font-size: 17px;
+    font-weight: 500;
+    margin-right: 8px;
 }
 
 entry selection,
 entry text selection,
 entry.sayri-pill-entry text selection,
 entry.sayri-pill-entry selection {
-    background-color: rgba(30, 116, 251, 0.45);
+    background-color: rgba(255, 255, 255, 0.22);
     color: #ffffff;
 }
 
@@ -120,10 +163,10 @@ button.sayri-icon-btn * {
     border-radius: 8px;
     box-shadow: none;
     outline: none;
-    color: #94a3b8;
-    min-width: 28px;
-    min-height: 28px;
-    padding: 0 4px;
+    color: rgba(255, 255, 255, 0.78);
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0 5px;
     transition: all 120ms ease;
 }
 
@@ -132,12 +175,45 @@ button.sayri-icon-btn:hover {
     color: #ffffff;
 }
 
+button.sayri-icon-btn-lg,
+button.sayri-icon-btn-lg:backdrop,
+button.sayri-icon-btn-lg * {
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+    border-radius: 12px;
+}
+
+.sayri-tab-scroll,
+.sayri-tab-scroll > viewport {
+    background: none;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+.sayri-tab-scroll scrollbar {
+    min-height: 3px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+
+.sayri-tab-scroll scrollbar slider {
+    min-width: 24px;
+    min-height: 3px;
+    margin: 0;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
 .sayri-tab-btn {
     background-color: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 9999px;
-    padding: 2px 9px;
-    color: #94a3b8;
+    padding: 2px 8px;
+    color: rgba(255, 255, 255, 0.58);
     font-size: 11px;
     font-weight: 600;
     transition: all 100ms ease;
@@ -150,18 +226,18 @@ button.sayri-icon-btn:hover {
 }
 
 .sayri-tab-btn.active {
-    background-color: rgba(30, 116, 251, 0.25);
-    border-color: rgba(30, 116, 251, 0.65);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.38);
     color: #ffffff;
 }
 
 .sayri-action-btn {
     background-color: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 6px;
-    padding: 3px 8px;
+    border-radius: 8px;
+    padding: 4px 10px;
     color: #e2e8f0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -171,8 +247,8 @@ button.sayri-icon-btn:hover {
 }
 
 .sayri-action-btn.primary {
-    background-color: rgba(30, 116, 251, 0.35);
-    border-color: rgba(30, 116, 251, 0.70);
+    background-color: rgba(255, 122, 200, 0.20);
+    border-color: rgba(255, 122, 200, 0.55);
     color: #ffffff;
 }
 
@@ -190,14 +266,14 @@ button.sayri-icon-btn:hover {
 }
 
 .sayri-card-item-active {
-    border-color: rgba(30, 116, 251, 0.55);
-    background: rgba(30, 116, 251, 0.10);
+    border-color: rgba(255, 122, 200, 0.50);
+    background: rgba(255, 255, 255, 0.08);
 }
 
 .sayri-response-label {
     color: #f8fafc;
-    font-size: 15.5px;
-    line-height: 1.65;
+    font-size: 24px;
+    line-height: 1.55;
     font-weight: 450;
     margin-top: 6px;
     margin-bottom: 6px;
@@ -215,10 +291,10 @@ button.sayri-icon-btn:hover {
     font-size: 12px;
     line-height: 1.4;
     padding: 8px 10px;
-    background: rgba(11, 21, 51, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 8px;
-    color: #38bdf8;
+    color: #9fd4ff;
 }
 
 .sayri-settings-entry {
@@ -227,20 +303,21 @@ button.sayri-icon-btn:hover {
     border-radius: 6px;
     padding: 4px 8px;
     color: #ffffff;
+    caret-color: #ff7ac8;
     font-size: 12px;
 }
 
 .sayri-settings-entry:focus {
-    border-color: rgba(30, 116, 251, 0.6);
+    border-color: rgba(255, 122, 200, 0.55);
     background: rgba(255, 255, 255, 0.08);
 }
 
 .sayri-info-banner {
-    background: rgba(30, 116, 251, 0.08);
-    border: 1px solid rgba(30, 116, 251, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 8px;
     padding: 7px 10px;
-    color: #93c5fd;
+    color: rgba(255, 255, 255, 0.72);
     font-size: 11.5px;
     line-height: 1.4;
 }
@@ -252,7 +329,7 @@ progressbar.sayri-progress {
 }
 
 progressbar.sayri-progress > trough > progress {
-    background: linear-gradient(90deg, #7c166e, #1e74fb);
+    background: linear-gradient(90deg, #ff61b0, #8d6bff, #59a6ff);
     border-radius: 9999px;
 }
 
@@ -263,18 +340,14 @@ progressbar.sayri-progress > trough > progress {
     margin-left: 2px;
     margin-right: 6px;
     min-width: 32px;
-    max-width: 32px;
     min-height: 32px;
-    max-height: 32px;
     padding: 0px;
 }
 
 .sayri-attachment-pic {
     border-radius: 7px;
     min-width: 32px;
-    max-width: 32px;
     min-height: 32px;
-    max-height: 32px;
 }
 
 .sayri-attachment-hover-overlay {
@@ -295,16 +368,22 @@ SVG_CLOSE_BOLD = """<svg xmlns="http://www.w3.org/2000/svg" width="16" height="1
 <line x1="6" y1="6" x2="18" y2="18"></line>
 </svg>"""
 
-SVG_MIC = """<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+SVG_MIC = """<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8e8ed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 <rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
 </svg>"""
 
-SVG_MIC_ACTIVE = """<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+SVG_MIC_ACTIVE = """<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <rect x="9" y="2" width="6" height="12" rx="3" fill="#ec4899" fill-opacity="0.3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
 </svg>"""
 
-SVG_HISTORY = """<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+SVG_HISTORY = """<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8e8ed" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>
+</svg>"""
+
+# Monochrome Apple Intelligence / Siri sparkle used in the input bar.
+SVG_SPARKLE = """<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none">
+<path d="M10.2 2.0c.55 4.35 3.05 6.85 7.4 7.4-4.35.55-6.85 3.05-7.4 7.4-.55-4.35-3.05-6.85-7.4-7.4 4.35-.55 6.85-3.05 7.4-7.4Z" fill="#ffffff"/>
+<path d="M18.6 14.6c.25 2.05 1.45 3.25 3.5 3.5-2.05.25-3.25 1.45-3.5 3.5-.25-2.05-1.45-3.25-3.5-3.5 2.05-.25 3.25-1.45 3.5-3.5Z" fill="#ffffff" fill-opacity="0.92"/>
 </svg>"""
 
 SVG_PLUS = """<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -371,7 +450,15 @@ def _svg_icon(svg_str: str) -> Gtk.Image:
 
 
 def get_sayri_logo_widget(size: int = 24) -> Gtk.Widget:
-    """Loads the official appindicator Siri/Sayri tray PNG icon."""
+    """Monochrome Siri/Apple Intelligence sparkle for the input bar.
+
+    Set SAYRI_LOGO_STYLE=color to fall back to the old colourful tray PNG.
+    """
+    if os.environ.get("SAYRI_LOGO_STYLE", "mono") == "mono":
+        img = _svg_icon(SVG_SPARKLE)
+        img.set_pixel_size(size)
+        return img
+
     icon_paths = [
         "/usr/share/icons/hicolor/256x256/apps/sayri-tray.png",
         os.path.expanduser("~/Documentos/pulsar/PKG/sayri/usr/share/icons/hicolor/256x256/apps/sayri-tray.png"),
@@ -456,6 +543,139 @@ def _safe_set_markup(label: Gtk.Label, text: str) -> None:
     label.set_text(text)
 
 
+def _wallpaper_path() -> Optional[str]:
+    """Current desktop wallpaper, if it is a plain image file."""
+    for key in ("picture-uri-dark", "picture-uri"):
+        try:
+            out = subprocess.run(
+                ["gsettings", "get", "org.gnome.desktop.background", key],
+                capture_output=True, text=True, timeout=1.0,
+            ).stdout.strip()
+        except Exception:
+            continue
+        if out.startswith("'file://"):
+            path = out.strip("'")[7:]
+            if os.path.exists(path):
+                return path
+    return None
+
+
+def _cover_pixbuf(pb: GdkPixbuf.Pixbuf, width: int, height: int) -> GdkPixbuf.Pixbuf:
+    """Scale and centre-crop a pixbuf so it fills width x height (zoom)."""
+    sw, sh = pb.get_width(), pb.get_height()
+    if sw <= 0 or sh <= 0:
+        return pb
+    scale = max(width / sw, height / sh)
+    nw, nh = max(1, int(sw * scale + 0.5)), max(1, int(sh * scale + 0.5))
+    scaled = pb.scale_simple(nw, nh, GdkPixbuf.InterpType.BILINEAR)
+    x, y = max(0, (nw - width) // 2), max(0, (nh - height) // 2)
+    return scaled.new_subpixbuf(x, y, min(width, nw), min(height, nh))
+
+
+class WallpaperGlass:
+    """Blurred crop of the real wallpaper, used as the glass backdrop.
+
+    There is no way to read what a compositor draws behind a layer-shell
+    surface, so the glass samples the wallpaper at the pill's screen position:
+    it is the same content the reference bar shows through, and it gives a
+    real blur instead of a flat tint.
+    """
+
+    def __init__(self) -> None:
+        self._monitor_pb: Optional[GdkPixbuf.Pixbuf] = None
+        self._path: Optional[str] = None
+        self._key = None
+        self._surface = None
+
+    def _wallpaper(self, mon_w: int, mon_h: int) -> Optional[GdkPixbuf.Pixbuf]:
+        path = _wallpaper_path()
+        if not path:
+            return None
+        if self._monitor_pb is None or self._path != path:
+            try:
+                pb = GdkPixbuf.Pixbuf.new_from_file(path)
+            except Exception:
+                return None
+            self._monitor_pb = _cover_pixbuf(pb, mon_w, mon_h)
+            self._path = path
+            self._key = None
+        return self._monitor_pb
+
+    def surface(self, x: int, y: int, width: int, height: int,
+                mon_w: int, mon_h: int) -> Optional[cairo.Surface]:
+        if width <= 0 or height <= 0 or mon_w <= 0 or mon_h <= 0:
+            return None
+        key = (x, y, width, height, mon_w, mon_h)
+        if key == self._key and self._surface is not None:
+            return self._surface
+        pb = self._wallpaper(mon_w, mon_h)
+        if pb is None:
+            return None
+        try:
+            sx = max(0, min(pb.get_width() - 1, x))
+            sy = max(0, min(pb.get_height() - 1, y))
+            sw = max(1, min(width, pb.get_width() - sx))
+            sh = max(1, min(height, pb.get_height() - sy))
+            crop = pb.new_subpixbuf(sx, sy, sw, sh)
+            # Down/up in two steps: cheap, even blur without a blur filter.
+            small = crop.scale_simple(max(1, sw // 14), max(1, sh // 14),
+                                      GdkPixbuf.InterpType.BILINEAR)
+            mid = small.scale_simple(max(1, sw // 4), max(1, sh // 4),
+                                     GdkPixbuf.InterpType.BILINEAR)
+            final = mid.scale_simple(width, height, GdkPixbuf.InterpType.BILINEAR)
+            self._surface = Gdk.cairo_surface_create_from_pixbuf(final, 1, None)
+            self._key = key
+            return self._surface
+        except Exception:
+            return None
+
+
+class PrismCaret(Gtk.DrawingArea):
+    """A small vertical rainbow caret that blinks in the empty input bar."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.set_content_width(4)
+        self.set_content_height(26)
+        self.set_valign(Gtk.Align.CENTER)
+        self.set_halign(Gtk.Align.START)
+        self._phase = 0.0
+        self.set_draw_func(self._draw)
+        GLib.timeout_add(33, self._tick)
+
+    def _tick(self) -> bool:
+        self._phase = (self._phase + 0.075) % (2 * math.pi)
+        self.queue_draw()
+        return True
+
+    def _draw(self, area, cr: cairo.Context, w: int, h: int) -> None:
+        if w <= 0 or h <= 0:
+            return
+        alpha = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(self._phase))
+        grad = cairo.LinearGradient(0, 0, 0, h)
+        stops = (
+            (0.00, (0.52, 0.88, 1.00)),
+            (0.25, (0.48, 0.62, 1.00)),
+            (0.50, (0.74, 0.54, 1.00)),
+            (0.75, (1.00, 0.54, 0.80)),
+            (1.00, (1.00, 0.72, 0.48)),
+        )
+        for pos, col in stops:
+            grad.add_color_stop_rgba(pos, *col, alpha)
+        # Glow: the same bar drawn once wider and much fainter around the edge.
+        cr.set_source(grad)
+        cr.set_line_width(3.0)
+        cr.move_to(w / 2.0, 2.0)
+        cr.line_to(w / 2.0, h - 2.0)
+        cr.stroke()
+        cr.set_source(grad)
+        cr.rectangle(1.0, 0.0, max(1.0, w - 2.0), h)
+        cr.fill()
+        cr.set_source_rgba(1.0, 1.0, 1.0, alpha * 0.30)
+        cr.rectangle(w / 2.0 - 0.5, 1.0, 1.0, max(1.0, h - 2.0))
+        cr.fill()
+
+
 class ChromaBackground(Gtk.DrawingArea):
     """Frosted Glass background with localized outward wave glow using palette #7c166e, #1e74fb, #0b1533."""
 
@@ -466,16 +686,77 @@ class ChromaBackground(Gtk.DrawingArea):
         self.angle = 0.0
         self._anim_tag = None
         self._memory_bloom_alpha = 0.0
+        self._appear = 1.0
+        self._appear_tag = None
+        self._drop = 1.0
+        self._glass = None
+        self._screen_origin = (0, 0)
         self.set_hexpand(True)
         self.set_vexpand(True)
         if is_pill:
-            self.set_content_width(420)
-            self.set_content_height(52)
+            self.set_content_width(BAR_WIDTH)
+            self.set_content_height(BAR_HEIGHT)
         else:
-            self.set_content_width(420)
+            self.set_content_width(BAR_WIDTH)
         self.set_draw_func(self._draw)
 
+    def set_screen_origin(self, x: int, y: int) -> None:
+        """Where this widget sits on the monitor, for the backdrop sampling."""
+        if (x, y) != self._screen_origin:
+            self._screen_origin = (int(x), int(y))
+            self.queue_draw()
+
+    def animate_in(self) -> None:
+        """Fade + scale the glass in, like the Siri bar appearing."""
+        if self._appear_tag:
+            # Already running: restarting it here kept the fade from ever
+            # reaching 1.0, which multiplied the dark veil by ~0.3.
+            return
+        self._appear = 0.0
+        self._drop = 0.0
+        self.queue_draw()
+        start = time.monotonic()
+
+        self._dbg_steps = 0
+
+        def _step() -> bool:
+            self._dbg_steps += 1
+            t = time.monotonic() - start
+            p = min(1.0, t / 0.34)
+            # ease-out cubic
+            self._appear = 1.0 - (1.0 - p) ** 3
+            # The drop opens a little slower than the fade, so the glass is
+            # already faintly visible while it stretches into the bar.
+            self._drop = min(1.0, t / 0.46)
+            self.queue_draw()
+            if self._drop >= 1.0:
+                self._appear = 1.0
+                self._drop = 1.0
+                self._appear_tag = None
+                return False
+            return True
+
+        def _force_full() -> bool:
+            self._appear = 1.0
+            self._drop = 1.0
+            self._appear_tag = None
+            self.queue_draw()
+            settle = {"n": 0}
+
+            def _settle() -> bool:
+                self.queue_draw()
+                settle["n"] += 1
+                return settle["n"] < 30
+
+            GLib.timeout_add(50, _settle)
+            return False
+
+        self._appear_tag = GLib.timeout_add(16, _step)
+        GLib.timeout_add(500, _force_full)
+
     def set_mode(self, mode: str) -> None:
+        if mode == "rotating":
+            mode = "thinking"
         if self.mode == mode:
             return
         self.mode = mode
@@ -513,90 +794,221 @@ class ChromaBackground(Gtk.DrawingArea):
         self.queue_draw()
         return True
 
-    def _draw(self, area, cr: cairo.Context, w: int, h: int) -> None:
-        pad = 2.0
-        r = (24.0 if self.is_pill else 18.0)
-        bx, by, bw, bh = pad, pad, w - 2 * pad, h - 2 * pad
+    def _fall_scale(self) -> float:
+        try:
+            return float(self.get_scale_factor() or 1)
+        except Exception:
+            return 1.0
 
-        # 1. Dark Frosted Glass Background
+    def _fall_band(self, bw: float, bh: float, r: float):
+        """The falls band, drawn once per size and then reused as a surface."""
+        scale = self._fall_scale()
+        key = (int(round(bw)), int(round(bh)), int(round(r * 4)), scale)
+        cache = getattr(self, "_fall_cache", None)
+        if cache is None:
+            cache = self._fall_cache = {}
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+        surf = cairo.ImageSurface(
+            cairo.FORMAT_ARGB32,
+            max(1, int(round(bw * scale))),
+            max(1, int(round(bh * scale))),
+        )
+        bcr = cairo.Context(surf)
+        bcr.scale(scale, scale)
+        bcr.push_group()
+        for width in range(4, 103, 3):
+            bcr.set_source_rgba(0.008, 0.008, 0.010, 0.032)
+            bcr.set_line_width(float(width))
+            self._rounded_rect(bcr, 0.5, 0.5, bw - 1.0, bh - 1.0, max(0.0, r - 0.5))
+            bcr.stroke()
+        fall = cairo.LinearGradient(0, 0, 0, bh)
+        fall.add_color_stop_rgba(0.00, 1, 1, 1, 1.00)
+        fall.add_color_stop_rgba(0.42, 1, 1, 1, 1.00)
+        fall.add_color_stop_rgba(0.54, 1, 1, 1, 0.58)
+        fall.add_color_stop_rgba(0.64, 1, 1, 1, 0.16)
+        fall.add_color_stop_rgba(0.72, 1, 1, 1, 0.00)
+        bcr.set_source(bcr.pop_group())
+        bcr.mask(fall)
+        if len(cache) > 8:
+            cache.clear()
+        cache[key] = surf
+        return surf
+
+    def _draw(self, area, cr: cairo.Context, w: int, h: int) -> None:
+        """Siri AI / Liquid Glass renderer (iOS 27 look).
+
+        The real thing is almost pure black glass: a faint top rim, a soft
+        specular highlight and, along the bottom edge, a narrow iridescent
+        refraction (cyan -> blue -> violet -> pink -> orange).  There is no
+        big colourful aurora: the colour lives in the glass edge only.
+        """
+        if w <= 0 or h <= 0:
+            return
+
+        appear = max(0.0, min(1.0, getattr(self, "_appear", 1.0)))
+        pad = 10.0 if self.is_pill else 6.0
+        full_w = max(1.0, w - 2 * pad)
+        full_h = max(1.0, h - 2 * pad)
+        scale = 0.94 + 0.06 * appear
+        bw = max(1.0, full_w * scale)
+        bh = max(1.0, full_h * scale)
+        bx = pad + (full_w - bw) / 2.0
+        # The pill no longer slides up from below: it opens out of a drop
+        # that comes down from the top edge.
+        by = pad + (full_h - bh) / 2.0 + (1.0 - appear) * (0.0 if self.is_pill else 12.0)
+        r = min(bh / 2.0 if self.is_pill else 26.0, min(bw, bh) / 2.0)
+
+        drop = 1.0
+        if self.is_pill:
+            drop = max(0.0, min(1.0, getattr(self, "_drop", 1.0)))
+        if drop < 1.0:
+            e = 1.0 - (1.0 - drop) ** 3
+            sx = 0.14 + 0.86 * e
+            sy = 0.58 + 0.42 * e
+            cx = bx + bw / 2.0
+            nw = max(1.0, bw * sx)
+            nh = max(1.0, bh * sy)
+            bx = cx - nw / 2.0
+            by = by + (bh - nh) / 2.0 - (1.0 - e) * 22.0
+            bw, bh = nw, nh
+            r = min(bh / 2.0, min(bw, bh) / 2.0)
+        active = self.mode in ("active", "thinking", "speaking")
+        t = self.angle
+
+        # Soft drop shadow, kept inside the widget padding.  Doing it here
+        # instead of with a CSS box-shadow avoids a visible rectangle around
+        # the rounded glass.
+        if True:
+            for i in range(9, 0, -1):
+                a = (0.014 if self.is_pill else 0.020) * (1.0 - i / 9.0) * appear
+                cr.set_source_rgba(0.0, 0.0, 0.0, a)
+                self._rounded_rect(
+                    cr, bx - i * 0.7, by - i * 0.7 + 5.0,
+                    bw + i * 1.4, bh + i * 1.4, r + i * 0.7,
+                )
+                cr.fill()
+
         cr.save()
         self._rounded_rect(cr, bx, by, bw, bh, r)
         cr.clip()
 
-        cr.set_source_rgba(0.05, 0.08, 0.14, 0.96)
+        # 1. Solid opaque dark body (exenta de liquid glass / blur)
+        base = cairo.LinearGradient(0, by, 0, by + bh)
+        base.add_color_stop_rgba(0.00, 0.082, 0.086, 0.102, 1.00)  # #15161a solid
+        base.add_color_stop_rgba(1.00, 0.051, 0.055, 0.067, 1.00)  # #0d0e11 solid
+        cr.set_source(base)
         cr.paint()
 
-        # Memory bloom effect
+        # 2. Subtle top rim highlight.
+        top = cairo.LinearGradient(0, by, 0, by + bh * 0.55)
+        top.add_color_stop_rgba(0.00, 1.0, 1.0, 1.0, 0.050 * appear)
+        top.add_color_stop_rgba(0.45, 1.0, 1.0, 1.0, 0.014 * appear)
+        top.add_color_stop_rgba(1.00, 1.0, 1.0, 1.0, 0.0)
+        cr.set_source(top)
+        cr.paint()
+
+        # 3. Specular lens highlight, very soft and off-centre.
+        lens = cairo.RadialGradient(
+            bx + bw * 0.18, by + bh * 0.04, 0,
+            bx + bw * 0.18, by + bh * 0.04, max(bw, bh) * 0.75,
+        )
+        lens.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.040 * appear)
+        lens.add_color_stop_rgba(0.45, 1.0, 1.0, 1.0, 0.010 * appear)
+        lens.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, 0.0)
+        cr.set_source(lens)
+        cr.paint()
+
+        # 4. Wide diagonal reflection: the blurred wallpaper edge visible in
+        #    the reference bar.  Very low alpha, never a glow.  The gradient
+        #    endpoints are computed by hand instead of rotating the context:
+        #    a rotated Cairo pattern matrix gets applied twice and produces a
+        #    hard diagonal seam instead of a soft band.
+        ang = -0.52
+        cx, cy = bx + bw * 0.55, by + bh * 0.45
+        dx, dy = math.cos(ang), math.sin(ang)
+        half = bw * 0.55
+        streak = cairo.LinearGradient(
+            cx - dx * half, cy - dy * half,
+            cx + dx * half, cy + dy * half,
+        )
+        streak.add_color_stop_rgba(0.00, 1.0, 1.0, 1.0, 0.0)
+        streak.add_color_stop_rgba(0.58, 1.0, 1.0, 1.0, 0.018 * appear)
+        streak.add_color_stop_rgba(0.70, 1.0, 1.0, 1.0, 0.050 * appear)
+        streak.add_color_stop_rgba(0.84, 1.0, 1.0, 1.0, 0.014 * appear)
+        streak.add_color_stop_rgba(1.00, 1.0, 1.0, 1.0, 0.0)
+        cr.set_source(streak)
+        cr.rectangle(bx, by, bw, bh)
+        cr.fill()
+
+        # 5. Inner shadow at the bottom gives the glass thickness.
+        inner = cairo.LinearGradient(0, by + bh * 0.72, 0, by + bh)
+        inner.add_color_stop_rgba(0.0, 0.0, 0.0, 0.0, 0.0)
+        inner.add_color_stop_rgba(1.0, 0.0, 0.0, 0.0, 0.05 * appear)
+        cr.set_source(inner)
+        cr.paint()
+
+        # 6. Neutral bottom edge: the Siri bar is pure black glass, so the
+        #    lower rim is a faint grey reflection and nothing more.  The
+        #    iridescent refraction that used to live here now belongs to the
+        #    text caret only.
+        bottom = cairo.LinearGradient(0, by + bh * 0.86, 0, by + bh)
+        bottom.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, 0.0)
+        bottom.add_color_stop_rgba(1.0, 1.0, 1.0, 1.0, (0.0 if self.is_pill else 0.045) * appear)
+        cr.set_source(bottom)
+        cr.paint()
+
+        # 7. Memory bloom: a short, restrained white flash (no colour).
         if self._memory_bloom_alpha > 0.0:
-            rg = cairo.RadialGradient(w / 2, h / 2, 10, w / 2, h / 2, max(w, h) / 1.2)
-            rg.add_color_stop_rgba(0.0, 0.486, 0.086, 0.431, self._memory_bloom_alpha * 0.50) # #7c166e
-            rg.add_color_stop_rgba(0.5, 0.118, 0.455, 0.984, self._memory_bloom_alpha * 0.35) # #1e74fb
-            rg.add_color_stop_rgba(1.0, 0.043, 0.082, 0.200, 0.0)                             # #0b1533
+            rg = cairo.RadialGradient(w / 2, h * 0.72, 4, w / 2, h * 0.72, max(w, h) * 0.75)
+            rg.add_color_stop_rgba(0.0, 1.0, 1.0, 1.0, self._memory_bloom_alpha * 0.10)
+            rg.add_color_stop_rgba(0.55, 1.0, 1.0, 1.0, self._memory_bloom_alpha * 0.04)
+            rg.add_color_stop_rgba(1.0, 0.0, 0.0, 0.0, 0.0)
             cr.set_source(rg)
             cr.paint()
 
-        cr.restore()
-
-        # 2. Outward Localized Wave & Glow
-        cr.save()
-        if self.mode in ("active", "thinking", "speaking"):
-            wave_cos = math.cos(self.angle)
-            wave_sin = math.sin(self.angle)
-
-            # Palette: #7c166e (Magenta), #1e74fb (Electric Blue), #0b1533 (Midnight Navy)
-            lg = cairo.LinearGradient(
-                w / 2 + wave_cos * (w / 1.5),
-                h / 2 + wave_sin * (h / 1.5),
-                w / 2 - wave_cos * (w / 1.5),
-                h / 2 - wave_sin * (h / 1.5),
+        # 8. While active, a slow diagonal sheen crosses the glass.
+        if active:
+            ang2 = -0.35
+            cx2, cy2 = bx + bw / 2.0, by + bh / 2.0
+            dx2, dy2 = math.cos(ang2), math.sin(ang2)
+            half2 = bw * 0.75
+            sheen = cairo.LinearGradient(
+                cx2 - dx2 * half2, cy2 - dy2 * half2,
+                cx2 + dx2 * half2, cy2 + dy2 * half2,
             )
-            lg.add_color_stop_rgba(0.00, 0.486, 0.086, 0.431, 0.98) # #7c166e
-            lg.add_color_stop_rgba(0.40, 0.118, 0.455, 0.984, 0.98) # #1e74fb
-            lg.add_color_stop_rgba(0.75, 0.486, 0.086, 0.431, 0.98) # #7c166e
-            lg.add_color_stop_rgba(1.00, 0.043, 0.082, 0.200, 0.98) # #0b1533
-
-            # Asymmetric wave crest radiating outward at specific angles
-            wave_factor = 0.5 + 0.5 * math.sin(self.angle * 2.0)
-            if self.mode == "thinking":
-                outward_bloom = 8.0 * wave_factor
-                core_width = 2.8 + 1.2 * wave_factor
-            elif self.mode == "speaking":
-                outward_bloom = 6.0 * wave_factor
-                core_width = 2.2 + 0.8 * wave_factor
-            else:
-                outward_bloom = 4.5 * wave_factor
-                core_width = 1.8 + 0.5 * wave_factor
-
-            # Outward localized wave bloom layer (only from active crest sections)
-            if outward_bloom > 1.5:
-                bloom_lg = cairo.LinearGradient(
-                    w / 2 + wave_cos * (w / 1.5),
-                    h / 2 + wave_sin * (h / 1.5),
-                    w / 2 - wave_cos * (w / 1.5),
-                    h / 2 - wave_sin * (h / 1.5),
-                )
-                bloom_lg.add_color_stop_rgba(0.00, 0.486, 0.086, 0.431, 0.45 * wave_factor)
-                bloom_lg.add_color_stop_rgba(0.40, 0.118, 0.455, 0.984, 0.55 * wave_factor)
-                bloom_lg.add_color_stop_rgba(1.00, 0.043, 0.082, 0.200, 0.10)
-
-                cr.set_source(bloom_lg)
-                cr.set_line_width(outward_bloom)
-                self._rounded_rect(cr, bx, by, bw, bh, r)
-                cr.stroke()
-
-            # Crisp Core border
-            cr.set_source(lg)
-            cr.set_line_width(core_width)
-            self._rounded_rect(cr, bx, by, bw, bh, r)
-            cr.stroke()
-        else:
-            # Idle subtle border
-            cr.set_source_rgba(0.118, 0.455, 0.984, 0.22)
-            cr.set_line_width(1.0)
-            self._rounded_rect(cr, bx, by, bw, bh, r)
-            cr.stroke()
+            sheen.add_color_stop_rgba(0.00, 1.0, 1.0, 1.0, 0.0)
+            sheen.add_color_stop_rgba(0.46, 1.0, 1.0, 1.0, 0.0)
+            sheen.add_color_stop_rgba(0.50, 1.0, 1.0, 1.0, 0.045)
+            sheen.add_color_stop_rgba(0.54, 1.0, 1.0, 1.0, 0.0)
+            sheen.add_color_stop_rgba(1.00, 1.0, 1.0, 1.0, 0.0)
+            cr.set_source(sheen)
+            cr.rectangle(bx, by, bw, bh)
+            cr.fill()
 
         cr.restore()
+
+        # 9. Rim: a thin neutral highlight, slightly brighter at the top.
+        rim = cairo.LinearGradient(0, by, 0, by + bh)
+        rim.add_color_stop_rgba(0.00, 1.0, 1.0, 1.0, 0.20 * appear)
+        rim.add_color_stop_rgba(0.45, 1.0, 1.0, 1.0, 0.045 * appear)
+        rim.add_color_stop_rgba(1.00, 1.0, 1.0, 1.0, 0.10 * appear)
+        cr.set_source(rim)
+        cr.set_line_width(1.0)
+        self._rounded_rect(cr, bx + 0.5, by + 0.5, bw - 1.0, bh - 1.0, max(0.0, r - 0.5))
+        cr.stroke()
+
+
+    def _prism_colors(self) -> tuple[tuple[float, tuple[float, float, float]], ...]:
+        return (
+            (0.00, (0.52, 0.88, 1.00)),   # cyan
+            (0.20, (0.48, 0.62, 1.00)),   # blue
+            (0.42, (0.74, 0.54, 1.00)),   # violet
+            (0.64, (1.00, 0.54, 0.80)),   # pink
+            (0.84, (1.00, 0.72, 0.48)),   # warm orange
+            (1.00, (0.52, 0.88, 1.00)),   # wrap back to cyan
+        )
 
     def _rounded_rect(self, cr: cairo.Context, x: float, y: float, w: float, h: float, r: float) -> None:
         cr.new_sub_path()
@@ -619,6 +1031,8 @@ class SayriCajita(Gtk.Box):
         self.add_css_class("sayri-cajita-container")
         self.set_halign(Gtk.Align.CENTER)
         self.set_valign(Gtk.Align.START)
+        self.set_size_request(BAR_WIDTH, -1)
+        self.set_hexpand(False)
 
         self._load_css()
         self._build_ui()
@@ -637,7 +1051,7 @@ class SayriCajita(Gtk.Box):
     def _build_ui(self) -> None:
         # ── 1. Top Input Pill ─────────────────────────────────────────
         self.pill_overlay = Gtk.Overlay()
-        self.pill_overlay.set_size_request(420, 52)
+        self.pill_overlay.set_size_request(BAR_WIDTH, BAR_HEIGHT)
         self.pill_overlay.add_css_class("sayri-pill-box")
         self.pill_overlay.add_css_class("sayri-pill-overlay")
 
@@ -647,16 +1061,17 @@ class SayriCajita(Gtk.Box):
         self.pill_bg.set_vexpand(True)
         self.pill_overlay.set_child(self.pill_bg)
 
-        pill_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        pill_row.set_margin_start(12)
-        pill_row.set_margin_end(12)
-        pill_row.set_margin_top(8)
-        pill_row.set_margin_bottom(8)
+        pill_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        pill_row.set_margin_start(22)
+        pill_row.set_margin_end(22)
+        pill_row.set_margin_top(16)
+        pill_row.set_margin_bottom(16)
         pill_row.set_valign(Gtk.Align.CENTER)
+        self.pill_row = pill_row
 
         # Official Sayri AppIndicator Tray PNG Logo (left)
         self.siri_btn = Gtk.Button()
-        self.siri_btn.set_child(get_sayri_logo_widget(24))
+        self.siri_btn.set_child(get_sayri_logo_widget(28))
         self.siri_btn.set_has_frame(False)
         self.siri_btn.add_css_class("sayri-icon-btn")
         self.siri_btn.set_tooltip_text("Toggle Preferences & Navigation")
@@ -706,32 +1121,41 @@ class SayriCajita(Gtk.Box):
 
         pill_row.append(self.attach_chip)
 
-        # Text Entry
+        # Text entry: the system caret, pink.
         self.entry = Gtk.Entry()
         self.entry.set_has_frame(False)
         self.entry.add_css_class("flat")
         self.entry.add_css_class("sayri-pill-entry")
-        self.entry.set_placeholder_text("Ask Sayri anything…")
+        self.entry.set_placeholder_text("Search or Ask…")
         self.entry.set_hexpand(True)
         self.entry.connect("activate", self._on_entry_activate)
         self.entry.connect("changed", self._on_entry_changed)
         self.entry.connect("notify::is-focus", self._on_entry_focus)
-        pill_row.append(self.entry)
 
-        # History Button (Toggleable: opens history or closes card if open)
-        self.history_btn = Gtk.Button()
-        self.history_btn.set_child(_svg_icon(SVG_HISTORY))
-        self.history_btn.set_has_frame(False)
-        self.history_btn.add_css_class("sayri-icon-btn")
-        self.history_btn.set_tooltip_text("History")
-        self.history_btn.connect("clicked", lambda _b: self.toggle_history())
-        pill_row.append(self.history_btn)
+        self.entry_overlay = Gtk.Overlay()
+        self.entry_overlay.set_hexpand(True)
+        self.entry_overlay.set_child(self.entry)
+
+        self.prism_caret = PrismCaret()
+        self.prism_caret.set_margin_start(4)
+        self.entry_overlay.add_overlay(self.prism_caret)
+
+        pill_row.append(self.entry_overlay)
+
+        # Ghost hint that appears once the user starts typing, like the
+        # "— Ask Siri" label in the macOS 27 bar.
+        self.ask_hint = Gtk.Label(label="— Ask Sayri")
+        self.ask_hint.add_css_class("sayri-ask-hint")
+        self.ask_hint.set_valign(Gtk.Align.CENTER)
+        self.ask_hint.set_visible(False)
+        pill_row.append(self.ask_hint)
 
         # Mic Button
         self.mic_btn = Gtk.Button()
-        self.mic_btn.set_child(_svg_icon(SVG_MIC))
+        self.mic_btn.set_child(self._mic_icon(SVG_MIC))
         self.mic_btn.set_has_frame(False)
         self.mic_btn.add_css_class("sayri-icon-btn")
+        self.mic_btn.add_css_class("sayri-icon-btn-lg")
         self.mic_btn.set_tooltip_text("Microphone")
         self.mic_btn.connect("clicked", lambda _b: self.app.toggle_listening())
         pill_row.append(self.mic_btn)
@@ -753,7 +1177,7 @@ class SayriCajita(Gtk.Box):
 
         # ── 2. Bottom Acrylic Card & Multi-View Stack ────────────────
         self.card_overlay = Gtk.Overlay()
-        self.card_overlay.set_size_request(420, -1)
+        self.card_overlay.set_size_request(CARD_WIDTH, -1)
         self.card_overlay.set_hexpand(True)
         self.card_overlay.add_css_class("sayri-card-box")
 
@@ -764,14 +1188,15 @@ class SayriCajita(Gtk.Box):
         self.card_overlay.set_child(self.card_bg)
 
         card_content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        card_content.set_margin_start(16)
-        card_content.set_margin_end(16)
-        card_content.set_margin_top(12)
-        card_content.set_margin_bottom(12)
+        card_content.set_margin_start(22)
+        card_content.set_margin_end(22)
+        card_content.set_margin_top(16)
+        card_content.set_margin_bottom(16)
 
-        # Tab Navigation Bar
-        self.tab_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        self.tab_bar.set_halign(Gtk.Align.CENTER)
+        # Tab Navigation Bar (horizontal scroll so every tab stays reachable
+        # inside the narrow card).
+        self.tab_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
+        self.tab_bar.set_halign(Gtk.Align.START)
         self.tab_bar.set_margin_bottom(2)
 
         self._tab_btns = {}
@@ -782,6 +1207,7 @@ class SayriCajita(Gtk.Box):
             ("skills", "Skills"),
             ("plugins", "Plugins"),
             ("gateways", "Gateways"),
+            ("mobile", "Mobile"),
             ("secrets", "Vault"),
             ("settings", "Settings"),
         ]:
@@ -791,12 +1217,22 @@ class SayriCajita(Gtk.Box):
             self.tab_bar.append(btn)
             self._tab_btns[tab_id] = btn
 
-        card_content.append(self.tab_bar)
+        self.tab_scroll = Gtk.ScrolledWindow()
+        self.tab_scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)
+        self.tab_scroll.set_propagate_natural_height(True)
+        self.tab_scroll.set_has_frame(False)
+        self.tab_scroll.set_child(self.tab_bar)
+        self.tab_scroll.add_css_class("sayri-tab-scroll")
+        card_content.append(self.tab_scroll)
 
         # Card Stack with smooth crossfade
         self.card_stack = Gtk.Stack()
         self.card_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.card_stack.set_transition_duration(120)
+        # Size to the visible page, so a plain answer does not inherit the
+        # height of the tall management views and leave a big empty card.
+        self.card_stack.set_vhomogeneous(False)
+        self.card_stack.set_hhomogeneous(False)
 
         # ── View 1: Live Chat (Markdown Enabled, Larger Typography, No Clipping) ──
         self.chat_view = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -839,6 +1275,8 @@ class SayriCajita(Gtk.Box):
         self.response_label.add_css_class("sayri-response-label")
         self.response_label.set_halign(Gtk.Align.FILL)
         self.response_label.set_valign(Gtk.Align.CENTER)
+        self.response_label.set_xalign(0.0)
+        self.response_label.set_justify(Gtk.Justification.LEFT)
         self.response_label.set_wrap(True)
         self.response_label.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
         self.response_label.set_selectable(True)
@@ -1048,6 +1486,37 @@ class SayriCajita(Gtk.Box):
 
         self.card_stack.add_named(self.gateways_view, "gateways")
 
+        # ── View: Mobile Companion & Remote API ──
+        self.mobile_view = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        mob_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        mob_header.set_valign(Gtk.Align.CENTER)
+
+        mob_title = Gtk.Label()
+        mob_title.set_markup("<span weight='700' size='10500' foreground='#f8fafc'>MOBILE COMPANION &amp; PAIRING</span>")
+        mob_title.set_halign(Gtk.Align.START)
+        mob_title.set_hexpand(True)
+        mob_header.append(mob_title)
+        self.mobile_view.append(mob_header)
+
+        mob_banner = Gtk.Label()
+        mob_banner.add_css_class("sayri-info-banner")
+        mob_banner.set_markup(
+            "<b>Sayri Mobile Companion:</b> Pair your Android device via 6-digit PIN to enable remote voice assistant, offline STT (Dicio), and Circle to Search over your local network."
+        )
+        mob_banner.set_wrap(True)
+        mob_banner.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        self.mobile_view.append(mob_banner)
+
+        self.mobile_scroll = Gtk.ScrolledWindow()
+        self.mobile_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.mobile_scroll.set_propagate_natural_height(True)
+        self.mobile_scroll.set_max_content_height(260)
+        self.mobile_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        self.mobile_scroll.set_child(self.mobile_box)
+        self.mobile_view.append(self.mobile_scroll)
+
+        self.card_stack.add_named(self.mobile_view, "mobile")
+
         # ── View 7: Zero-Plaintext Secrets Vault ──
         self.secrets_view = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         sec_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
@@ -1246,17 +1715,114 @@ class SayriCajita(Gtk.Box):
         self.card_stack.add_named(self.wizard_box, "wizard")
 
         card_content.append(self.card_stack)
-        self.card_overlay.add_overlay(card_content)
-        self.card_overlay.set_measure_overlay(card_content, True)
-        self.append(self.card_overlay)
+        # Clamp the card to the bar width; without this the long labels make
+        # the whole cajita request ~1500 px and the bar stretches off-screen.
+        card_scroll = Gtk.ScrolledWindow()
+        card_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        card_scroll.set_propagate_natural_height(True)
+        card_scroll.set_propagate_natural_width(False)
+        card_scroll.set_max_content_height(470)
+        card_scroll.set_size_request(CARD_WIDTH, -1)
+        card_scroll.set_child(card_content)
+        self.card_overlay.add_overlay(card_scroll)
+        self.card_overlay.set_measure_overlay(card_scroll, True)
 
-        # Initially hidden
-        self.card_overlay.set_visible(False)
+        # Animate the card downward like the Siri panel expanding.
+        self.card_revealer = Gtk.Revealer()
+        self.card_revealer.set_transition_type(Gtk.RevealerTransitionType.NONE)
+        self.card_revealer.set_transition_duration(0)
+        self.card_revealer.set_reveal_child(False)
+        self.card_revealer.set_child(self.card_overlay)
+        self.append(self.card_revealer)
+
+        # Keep the card mapped: the revealer clips it while closed.
+        self.card_overlay.set_visible(True)
+
+    def _set_card_visible(self, visible: bool) -> None:
+        if visible:
+            self.card_overlay.set_visible(True)
+        if hasattr(self, "_animate_card"):
+            self._animate_card(bool(visible))
+        else:
+            self.card_revealer.set_reveal_child(bool(visible))
+
+    def _animate_card(self, visible: bool) -> None:
+        tag = getattr(self, "_card_anim_tag", None)
+        if tag:
+            GLib.source_remove(tag)
+            self._card_anim_tag = None
+        if visible:
+            self.card_revealer.set_reveal_child(True)
+        duration = 0.34 if visible else 0.20
+        start = time.monotonic()
+
+        def _step() -> bool:
+            p = min(1.0, (time.monotonic() - start) / duration)
+            if visible:
+                # ease-out cubic with a small settle at the end
+                e = 1.0 - (1.0 - p) ** 3
+                self.card_overlay.set_opacity(e)
+                self.card_overlay.set_margin_top(int(round(-10.0 * (1.0 - e))))
+            else:
+                e = 1.0 - (1.0 - p) ** 2
+                self.card_overlay.set_opacity(1.0 - e)
+                self.card_overlay.set_margin_top(int(round(-6.0 * e)))
+            if p >= 1.0:
+                self._card_anim_tag = None
+                if visible:
+                    self.card_overlay.set_margin_top(0)
+                else:
+                    self.card_revealer.set_reveal_child(False)
+                    self.card_overlay.set_opacity(1.0)
+                    self.card_overlay.set_margin_top(0)
+                return False
+            return True
+
+        self._card_anim_tag = GLib.timeout_add(16, _step)
+
+    def show_card(self) -> None:
+        if self.card_stack.get_visible_child_name() == "chat":
+            self.tab_scroll.set_visible(False)
+            if hasattr(self, "badge_box"):
+                self.badge_box.set_visible(False)
+        self._set_card_visible(True)
+
+    def hide_card(self) -> None:
+        self._set_card_visible(False)
+
+    def is_card_visible(self) -> bool:
+        return bool(self.card_revealer.get_reveal_child())
+
+    def animate_in(self) -> None:
+        """Play the entrance: the glass opens out of a drop coming from the
+        top edge, and the content fades in while it opens."""
+        self.pill_bg.animate_in()
+        self.pill_row.set_opacity(0.0)
+        start = time.monotonic()
+
+        def _step() -> bool:
+            q = min(1.0, (time.monotonic() - start) / 0.46)
+            # same 0.46 s as the drop: the text appears with the glass,
+            # never at full size outside a still closed drop.
+            self.pill_row.set_opacity(max(0.0, min(1.0, (q - 0.35) / 0.45)))
+            if q >= 1.0:
+                self.pill_row.set_opacity(1.0)
+                return False
+            return True
+
+        GLib.timeout_add(16, _step)
 
     def switch_tab(self, tab_id: str, trigger_effect: bool = True) -> None:
-        """Switch between views inside the response card."""
+        """Switch between views inside the response card.
+
+        The plain chat/answer view is kept clean: no tab strip and no agent
+        badge above the answer, just the response.  The strip comes back for
+        the management views (history, settings, …).
+        """
         is_subview = tab_id in ("subview", "thread", "wizard")
-        self.tab_bar.set_visible(not is_subview)
+        self.tab_scroll.set_visible(not is_subview and tab_id != "chat")
+        if hasattr(self, "badge_box"):
+            self.badge_box.set_visible(tab_id != "chat")
         for tid, btn in self._tab_btns.items():
             if tid == tab_id:
                 btn.add_css_class("active")
@@ -1273,6 +1839,8 @@ class SayriCajita(Gtk.Box):
             self._populate_plugins_tools()
         elif tab_id == "gateways":
             self._populate_gateways()
+        elif tab_id == "mobile":
+            self._populate_mobile()
         elif tab_id == "routines":
             self._populate_routines()
         elif tab_id == "secrets":
@@ -1285,19 +1853,19 @@ class SayriCajita(Gtk.Box):
         self.card_stack.set_visible_child_name(tab_id)
         if trigger_effect:
             self.card_bg.trigger_memory_effect()
-        self.card_overlay.set_visible(True)
+        self.show_card()
 
     def toggle_navigation(self) -> None:
         """Toggles response card: closes if already open on settings, otherwise opens settings."""
-        if self.card_overlay.get_visible() and self.card_stack.get_visible_child_name() == "settings":
-            self.card_overlay.set_visible(False)
+        if self.is_card_visible() and self.card_stack.get_visible_child_name() == "settings":
+            self.hide_card()
         else:
             self.switch_tab("settings")
 
     def toggle_history(self) -> None:
         """Toggles response card: closes if already open on history, otherwise opens history."""
-        if self.card_overlay.get_visible() and self.card_stack.get_visible_child_name() == "history":
-            self.card_overlay.set_visible(False)
+        if self.is_card_visible() and self.card_stack.get_visible_child_name() == "history":
+            self.hide_card()
         else:
             self.switch_tab("history")
 
@@ -1318,14 +1886,14 @@ class SayriCajita(Gtk.Box):
             self.attach_hover_box.remove_css_class("hovered")
             self.attach_chip.set_visible(True)
             self.entry.grab_focus()
-            self.entry.set_placeholder_text("Ask about this screenshot…")
+            self.entry.set_placeholder_text("Ask about this image…")
         else:
             self.attach_chip.set_visible(False)
 
     def clear_attached_image(self) -> None:
         self._attached_image = None
         self.attach_chip.set_visible(False)
-        self.entry.set_placeholder_text("Ask Sayri anything…")
+        self.entry.set_placeholder_text("Search or Ask…")
 
     def _on_entry_activate(self, entry: Gtk.Entry) -> None:
         text = entry.get_text().strip()
@@ -1340,18 +1908,48 @@ class SayriCajita(Gtk.Box):
             self.app.send_text(prompt)
             self.clear_attached_image()
 
+    def _fade_prism_caret(self, show: bool) -> None:
+        """Fade the glow caret out instead of snapping it away on the first key."""
+        caret = getattr(self, "prism_caret", None)
+        if caret is None:
+            return
+        tag = getattr(self, "_caret_fade_tag", None)
+        if tag:
+            GLib.source_remove(tag)
+            self._caret_fade_tag = None
+        if show:
+            caret.set_visible(True)
+        start_op = caret.get_opacity()
+        end_op = 1.0 if show else 0.0
+        start = time.monotonic()
+
+        def _step() -> bool:
+            t = min(1.0, (time.monotonic() - start) / 0.14)
+            caret.set_opacity(start_op + (end_op - start_op) * t)
+            if t >= 1.0:
+                self._caret_fade_tag = None
+                caret.set_visible(show)
+                return False
+            return True
+
+        self._caret_fade_tag = GLib.timeout_add(16, _step)
+
     def _on_entry_changed(self, entry: Gtk.Entry) -> None:
-        text = entry.get_text().strip()
-        if text and self.pill_bg.mode == "idle":
-            self.pill_bg.set_mode("active")
-        elif not text and not self.app.listening_now() and self.pill_bg.mode == "active":
-            self.pill_bg.set_mode("idle")
+        raw = entry.get_text()
+        if hasattr(self, "prism_caret"):
+            self._fade_prism_caret(not raw)
+        if hasattr(self, "ask_hint"):
+            self.ask_hint.set_visible(bool(raw.strip()))
+        if raw:
+            entry.add_css_class("sayri-has-text")
+        else:
+            entry.remove_css_class("sayri-has-text")
+        text = raw.strip()
 
     def _on_entry_focus(self, entry: Gtk.Entry, _pspec) -> None:
-        if entry.has_focus():
-            self.pill_bg.set_mode("active")
-        elif not entry.get_text().strip() and not self.app.listening_now() and self.pill_bg.mode == "active":
-            self.pill_bg.set_mode("idle")
+        # Typing must not start the active sheen: the glass stays still while
+        # the user writes, and only reacts when Sayri is listening/thinking.
+        return
 
     # ── History Logic ──
     def _populate_history(self) -> None:
@@ -2556,6 +3154,177 @@ class SayriCajita(Gtk.Box):
         self._populate_plugins_tools()
         self._populate_gateways()
 
+    # ── Mobile Companion & Remote API Pairing Logic ──
+    def _populate_mobile(self) -> None:
+        while True:
+            child = self.mobile_box.get_first_child()
+            if not child:
+                break
+            self.mobile_box.remove(child)
+
+        from sayri import config as sayri_config
+        from sayri.api_server import PairingManager, get_api_server
+        import socket
+        import subprocess
+
+        cfg = getattr(self.app, "cfg", None) or sayri_config.config
+
+        # Get local IP
+        local_ip = "127.0.0.1"
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            local_ip = s.getsockname()[0]
+            s.close()
+        except Exception:
+            pass
+
+        # 1. API Status Card
+        srv_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        srv_card.add_css_class("sayri-card-item")
+
+        srv_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        srv_hdr.set_valign(Gtk.Align.CENTER)
+
+        srv_title = Gtk.Label()
+        srv_title.set_markup("<span weight='700' size='10000' foreground='#38bdf8'>SAYRI REMOTE API SERVER</span>")
+        srv_title.set_halign(Gtk.Align.START)
+        srv_title.set_hexpand(True)
+        srv_hdr.append(srv_title)
+
+        api_switch = Gtk.Switch()
+        api_enabled = cfg.get_boolean("api", "enabled", True) if cfg else True
+        api_switch.set_active(api_enabled)
+
+        def _on_api_toggle(_sw, state):
+            if cfg:
+                cfg.set_boolean("api", "enabled", state)
+            srv = get_api_server()
+            if state:
+                srv.start()
+                srv_status_lbl.set_markup(f"<span foreground='#34d399' size='8500'>● Active on <b>http://{local_ip}:8765</b> (OpenAI-compatible)</span>")
+            else:
+                srv.stop()
+                srv_status_lbl.set_markup("<span foreground='#94a3b8' size='8500'>○ Server stopped</span>")
+
+        api_switch.connect("state-set", _on_api_toggle)
+        srv_hdr.append(api_switch)
+        srv_card.append(srv_hdr)
+
+        srv_status_lbl = Gtk.Label()
+        if api_enabled:
+            srv_status_lbl.set_markup(f"<span foreground='#34d399' size='8500'>● Active on <b>http://{local_ip}:8765</b> (OpenAI-compatible)</span>")
+        else:
+            srv_status_lbl.set_markup("<span foreground='#94a3b8' size='8500'>○ Server stopped</span>")
+        srv_status_lbl.set_halign(Gtk.Align.START)
+        srv_card.append(srv_status_lbl)
+
+        self.mobile_box.append(srv_card)
+
+        # 2. Pairing PIN Card
+        pin_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        pin_card.add_css_class("sayri-card-item")
+        pin_card.set_margin_top(4)
+
+        pin_hdr = Gtk.Label()
+        pin_hdr.set_markup("<span weight='700' size='10000' foreground='#f8fafc'>PAIRING PIN CODE</span>")
+        pin_hdr.set_halign(Gtk.Align.START)
+        pin_card.append(pin_hdr)
+
+        current_pin = PairingManager.get_or_create_pin()
+
+        pin_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        pin_row.set_valign(Gtk.Align.CENTER)
+        pin_row.set_margin_top(4)
+        pin_row.set_margin_bottom(4)
+
+        pin_lbl = Gtk.Label()
+        pin_lbl.set_markup(f"<span size='20000' weight='bold' letter_spacing='4000' foreground='#38bdf8'><b>{current_pin}</b></span>")
+        pin_lbl.set_selectable(True)
+        pin_row.append(pin_lbl)
+
+        copy_pin_btn = Gtk.Button(label="Copy PIN")
+        copy_pin_btn.add_css_class("sayri-action-btn")
+        def _copy_pin(_b):
+            try:
+                subprocess.Popen(["wl-copy", str(current_pin)])
+            except Exception:
+                cb = Gdk.Display.get_default().get_clipboard()
+                cb.set(str(current_pin))
+            self.toast("PIN copied to clipboard")
+        copy_pin_btn.connect("clicked", _copy_pin)
+        pin_row.append(copy_pin_btn)
+
+        regen_pin_btn = Gtk.Button(label="Regenerate PIN")
+        regen_pin_btn.add_css_class("sayri-action-btn")
+        def _on_regen(_b):
+            nonlocal current_pin
+            current_pin = PairingManager.regenerate_pin()
+            pin_lbl.set_markup(f"<span size='20000' weight='bold' letter_spacing='4000' foreground='#38bdf8'><b>{current_pin}</b></span>")
+            self.toast("New PIN generated")
+        regen_pin_btn.connect("clicked", _on_regen)
+        pin_row.append(regen_pin_btn)
+
+        pin_card.append(pin_row)
+
+        pin_desc = Gtk.Label()
+        pin_desc.set_markup(
+            "<span size='8500' foreground='#94a3b8'>Enter this 6-digit PIN in the Sayri Mobile app on your Android device to securely pair it with your computer. Only paired devices can send commands to your local Sayri assistant.</span>"
+        )
+        pin_desc.set_halign(Gtk.Align.START)
+        pin_desc.set_wrap(True)
+        pin_card.append(pin_desc)
+
+        self.mobile_box.append(pin_card)
+
+        # 3. Paired Devices Card
+        dev_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        dev_card.add_css_class("sayri-card-item")
+        dev_card.set_margin_top(4)
+
+        paired = PairingManager.load_paired_devices()
+        dev_hdr = Gtk.Label()
+        dev_hdr.set_markup(f"<span weight='700' size='9500' foreground='#f8fafc'>PAIRED DEVICES ({len(paired)})</span>")
+        dev_hdr.set_halign(Gtk.Align.START)
+        dev_card.append(dev_hdr)
+
+        if not paired:
+            empty_dev = Gtk.Label(label="No mobile devices paired yet. Connect your phone by entering the PIN above.")
+            empty_dev.set_halign(Gtk.Align.START)
+            empty_dev.add_css_class("sayri-info-banner")
+            dev_card.append(empty_dev)
+        else:
+            for dev in paired:
+                d_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+                d_row.set_valign(Gtk.Align.CENTER)
+
+                d_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+                d_info.set_hexpand(True)
+
+                d_name = Gtk.Label()
+                d_name.set_markup(f"<span weight='600' size='9000' foreground='#e2e8f0'>{GLib.markup_escape_text(dev.get('name', 'Android Device'))}</span>")
+                d_name.set_halign(Gtk.Align.START)
+                d_info.append(d_name)
+
+                d_meta = Gtk.Label()
+                d_meta.set_markup(f"<span size='8000' foreground='#64748b'>ID: {dev.get('device_id', 'unknown')} • Paired: {dev.get('paired_at', 'recent')}</span>")
+                d_meta.set_halign(Gtk.Align.START)
+                d_info.append(d_meta)
+                d_row.append(d_info)
+
+                rev_btn = Gtk.Button(label="Revoke")
+                rev_btn.add_css_class("sayri-action-btn")
+                def _do_revoke(_b, t=dev.get("token")):
+                    PairingManager.revoke_device(t)
+                    self._populate_mobile()
+                    self.toast("Device revoked")
+                rev_btn.connect("clicked", _do_revoke)
+                d_row.append(rev_btn)
+
+                dev_card.append(d_row)
+
+        self.mobile_box.append(dev_card)
+
     # ── Automated Routines & Cron Jobs Logic ──
     def _populate_routines(self) -> None:
         while True:
@@ -3522,6 +4291,109 @@ class SayriCajita(Gtk.Box):
         sec_card.append(sec_sub)
 
         self.settings_box.append(sec_card)
+
+        # Section 4B: Remote API & Mobile Companion Pairing
+        api_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        api_card.add_css_class("sayri-card-item")
+        api_card.set_margin_top(8)
+
+        api_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        api_hdr.set_valign(Gtk.Align.CENTER)
+
+        api_title = Gtk.Label()
+        api_title.set_markup("<span weight='700' size='9500' foreground='#38bdf8'>REMOTE API &amp; MOBILE PAIRING</span>")
+        api_title.set_halign(Gtk.Align.START)
+        api_title.set_hexpand(True)
+        api_hdr.append(api_title)
+
+        from sayri import config as sayri_config
+        cfg = getattr(self.app, "cfg", None) or sayri_config.config
+
+        api_switch = Gtk.Switch()
+        api_enabled = cfg.get_boolean("api", "enabled", True) if cfg else True
+        api_switch.set_active(api_enabled)
+
+        def _on_api_toggled(_sw, state):
+            if cfg:
+                cfg.set_boolean("api", "enabled", state)
+            from sayri.api_server import get_api_server
+            srv = get_api_server()
+            if state:
+                srv.start()
+                api_status_lbl.set_markup("<span foreground='#34d399' size='8500'>● Active on port 8765</span>")
+            else:
+                srv.stop()
+                api_status_lbl.set_markup("<span foreground='#94a3b8' size='8500'>○ Server Stopped</span>")
+
+        api_switch.connect("state-set", _on_api_toggled)
+        api_hdr.append(api_switch)
+        api_card.append(api_hdr)
+
+        api_status_lbl = Gtk.Label()
+        api_status_lbl.set_markup("<span foreground='#34d399' size='8500'>● Active on port 8765 (OpenAI-compatible)</span>" if api_enabled else "<span foreground='#94a3b8' size='8500'>○ Server Stopped</span>")
+        api_status_lbl.set_halign(Gtk.Align.START)
+        api_card.append(api_status_lbl)
+
+        # Pairing PIN Box
+        pin_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        pin_box.set_margin_top(4)
+
+        from sayri.api_server import PairingManager
+        current_pin = PairingManager.get_or_create_pin()
+
+        pin_display_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        pin_display_box.set_valign(Gtk.Align.CENTER)
+
+        pin_lbl = Gtk.Label()
+        pin_lbl.set_markup(f"<span size='16000' weight='bold' letter_spacing='3000' foreground='#38bdf8'><b>{current_pin}</b></span>")
+        pin_lbl.set_selectable(True)
+        pin_display_box.append(pin_lbl)
+
+        regen_pin_btn = Gtk.Button(label="Regenerate PIN")
+        regen_pin_btn.add_css_class("sayri-action-btn")
+        def _on_regen_pin(_b):
+            new_pin = PairingManager.regenerate_pin()
+            pin_lbl.set_markup(f"<span size='16000' weight='bold' letter_spacing='3000' foreground='#38bdf8'><b>{new_pin}</b></span>")
+        regen_pin_btn.connect("clicked", _on_regen_pin)
+        pin_display_box.append(regen_pin_btn)
+        pin_box.append(pin_display_box)
+
+        pin_desc = Gtk.Label()
+        pin_desc.set_markup(
+            "<span size='8500' foreground='#94a3b8'>Enter this 6-digit PIN in Sayri Mobile on your Android device to securely pair it with your computer. Only paired devices can access your Sayri assistant over the local network.</span>"
+        )
+        pin_desc.set_halign(Gtk.Align.START)
+        pin_desc.set_wrap(True)
+        pin_box.append(pin_desc)
+
+        # Paired devices list
+        paired = PairingManager.load_paired_devices()
+        paired_count_lbl = Gtk.Label()
+        paired_count_lbl.set_markup(f"<span size='8500' weight='600' foreground='#e2e8f0'>Paired Devices: {len(paired)}</span>")
+        paired_count_lbl.set_halign(Gtk.Align.START)
+        paired_count_lbl.set_margin_top(4)
+        pin_box.append(paired_count_lbl)
+
+        if paired:
+            for dev in paired:
+                dev_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+                dev_lbl = Gtk.Label()
+                dev_lbl.set_markup(f"<span size='8500' foreground='#94a3b8'>Device: {GLib.markup_escape_text(dev.get('name', 'Android'))}</span>")
+                dev_lbl.set_hexpand(True)
+                dev_lbl.set_halign(Gtk.Align.START)
+                dev_row.append(dev_lbl)
+
+                revoke_btn = Gtk.Button(label="Revoke")
+                revoke_btn.add_css_class("sayri-action-btn")
+                def _revoke(_b, tok=dev.get("token")):
+                    PairingManager.revoke_device(tok)
+                    self._populate_settings()
+                revoke_btn.connect("clicked", _revoke)
+                dev_row.append(revoke_btn)
+                pin_box.append(dev_row)
+
+        api_card.append(pin_box)
+        self.settings_box.append(api_card)
 
         # Section 5: System Daemons & Process Management
         sys_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -4797,7 +5669,7 @@ class SayriCajita(Gtk.Box):
         _safe_set_markup(self.response_label, self._live_text)
         if self.card_stack.get_visible_child_name() != "chat":
             self.switch_tab("chat", trigger_effect=False)
-        self.card_overlay.set_visible(True)
+        self.show_card()
         # Settle pill animation and transfer to card
         self.pill_bg.set_mode("idle")
         self.card_bg.set_mode("speaking")
@@ -4812,7 +5684,7 @@ class SayriCajita(Gtk.Box):
         if (self.card_stack.get_visible_child_name() != "chat"
                 and not getattr(self.app, "_setup_needed", False)):
             self.switch_tab("chat", trigger_effect=False)
-        self.card_overlay.set_visible(True)
+        self.show_card()
         # Settle pill animation and transfer to card
         self.pill_bg.set_mode("idle")
         self.card_bg.set_mode("speaking")
@@ -4836,7 +5708,7 @@ class SayriCajita(Gtk.Box):
 
         self.cmd_label.set_text("\n" + ("\n\n" + "─" * 38 + "\n\n").join(formatted_blocks))
         self.cmd_expander.set_visible(True)
-        self.card_overlay.set_visible(True)
+        self.show_card()
 
     def set_tool_output(self, cmd: str, output: str, exit_code: int = 0) -> None:
         self.set_command_output(cmd, output, exit_code=exit_code)
@@ -4860,12 +5732,31 @@ class SayriCajita(Gtk.Box):
     def set_mic(self, active: bool) -> None:
         self._mic_is_active = active
         if active:
-            self.mic_btn.set_child(_svg_icon(SVG_MIC_ACTIVE))
+            self.mic_btn.set_child(self._mic_icon(SVG_MIC_ACTIVE))
             self.pill_bg.set_mode("active")
         else:
-            self.mic_btn.set_child(_svg_icon(SVG_MIC))
+            self.mic_btn.set_child(self._mic_icon(SVG_MIC))
             if not self.entry.get_text().strip() and self.pill_bg.mode == "active":
                 self.pill_bg.set_mode("idle")
+
+    @staticmethod
+    def _hide_internal_lines(text: str) -> str:
+        """Hide only the tool-label lines the model echoes, keep the rest."""
+        labels = ("[System Observation", "[Execution Result",
+                  "[Investigation Output", "[tool output, internal",
+                  "\u26a0\ufe0f [EXECUTION")
+        body = text or ""
+        kept = [ln for ln in body.split("\n")
+                if not any(ln.strip().startswith(lb) for lb in labels)]
+        cleaned = "\n".join(kept).strip()
+        return cleaned or body.strip()
+
+    @staticmethod
+    def _mic_icon(svg: str) -> Gtk.Widget:
+        """Microphone icon at the enlarged pill size."""
+        img = _svg_icon(svg)
+        img.set_pixel_size(24)
+        return img
 
     def set_content(self, kind: str, text: str) -> None:
         if kind in ("transcription", "user", "partial"):
@@ -4876,12 +5767,12 @@ class SayriCajita(Gtk.Box):
         elif kind == "hint":
             if not self._live_text:
                 self.response_label.set_markup(f"<span foreground='#94a3b8'><i>{GLib.markup_escape_text(text)}</i></span>")
-                self.card_overlay.set_visible(True)
+                self.show_card()
         elif kind == "error":
             self.response_label.set_markup(f"<span foreground='#ef4444' size='10500'><b>Error:</b> {GLib.markup_escape_text(text)}</span>")
-            self.card_overlay.set_visible(True)
+            self.show_card()
         elif kind in ("assistant", "answer"):
-            self.set_response(text)
+            self.set_response(self._hide_internal_lines(text))
 
     def clear(self) -> None:
         self._live_text = ""
