@@ -942,13 +942,17 @@ public:
         m_slider.onChange([this](float v) {
             int vol = static_cast<int>(std::lround(v));
             m_percent.setText(std::to_string(vol) + "%");
+            m_lastUserChange = std::chrono::steady_clock::now();
             m_throttle.run(m_setVolume(vol));
         });
         m_mute.onClick([this] { gx::run(m_toggleMute()); });
     }
     void update(int volume, bool mute, float max) {
         m_slider->setRange(0, max);
-        if (!m_slider->isPressed()) {
+        auto now = std::chrono::steady_clock::now();
+        bool userInteractedRecently =
+            std::chrono::duration_cast<std::chrono::milliseconds>(now - m_lastUserChange).count() < 600;
+        if (!m_slider->isPressed() && !userInteractedRecently) {
             m_slider->setValue(static_cast<float>(volume));
             m_percent.setText(std::to_string(volume) + "%");
         }
@@ -966,6 +970,7 @@ private:
     Slider m_slider = Slider(0, 0, 100).width(200);
     Label m_percent = Label("0%").font(TextStyle::Caption).secondary().width(38);
     Button m_mute = Button(Icon::Speaker).style(ButtonStyle::Borderless).tooltip("Mute");
+    std::chrono::steady_clock::time_point m_lastUserChange{};
 };
 
 class SoundPanel {
@@ -1014,8 +1019,11 @@ public:
         refreshSync();
 
         gx::stream({"pactl", "subscribe"}, [changed = m_changed](const std::string& line) mutable {
-            if (line.find("'change'") != std::string::npos || line.find("'new'") != std::string::npos ||
-                line.find("'remove'") != std::string::npos)
+            // Ignore client connection/disconnection and sink-input events to prevent infinite self-trigger loops
+            if (line.find(" on client ") != std::string::npos || line.find(" on sink-input ") != std::string::npos)
+                return;
+            if (line.find(" on sink ") != std::string::npos || line.find(" on source ") != std::string::npos ||
+                line.find(" on server ") != std::string::npos || line.find(" on card ") != std::string::npos)
                 changed();
         });
     }
@@ -1042,10 +1050,20 @@ public:
         auto sourcesRes = gx::runSync({"pactl", "-f", "json", "list", "sources"});
         auto streamsRes = gx::runSync({"pactl", "-f", "json", "list", "sink-inputs"});
 
-        m_defaultSink = ui::trim(sinkRes.out);
-        m_defaultSource = ui::trim(sourceRes.out);
-        m_outputs = parseDevices(sinksRes.out, false);
-        m_inputs = parseDevices(sourcesRes.out, true);
+        std::string defSink = ui::trim(sinkRes.out);
+        std::string defSource = ui::trim(sourceRes.out);
+        if (!defSink.empty()) m_defaultSink = defSink;
+        if (!defSource.empty()) m_defaultSource = defSource;
+
+        if (!sinksRes.out.empty()) {
+            auto outputs = parseDevices(sinksRes.out, false);
+            if (!outputs.empty()) m_outputs = std::move(outputs);
+        }
+        if (!sourcesRes.out.empty()) {
+            auto inputs = parseDevices(sourcesRes.out, true);
+            if (!inputs.empty()) m_inputs = std::move(inputs);
+        }
+
         update(parseStreams(streamsRes.out));
     }
 
@@ -1066,10 +1084,10 @@ public:
             gx::toUi([this, defSink = std::move(defSink), defSource = std::move(defSource),
                       outputs = std::move(outputs), inputs = std::move(inputs),
                       streams = std::move(streams)]() mutable {
-                m_defaultSink = std::move(defSink);
-                m_defaultSource = std::move(defSource);
-                m_outputs = std::move(outputs);
-                m_inputs = std::move(inputs);
+                if (!defSink.empty()) m_defaultSink = std::move(defSink);
+                if (!defSource.empty()) m_defaultSource = std::move(defSource);
+                if (!outputs.empty()) m_outputs = std::move(outputs);
+                if (!inputs.empty()) m_inputs = std::move(inputs);
                 update(std::move(streams));
             });
         });
@@ -1085,7 +1103,15 @@ private:
 
     void choose(const std::vector<AudioDevice>& list, int i, const char* command) {
         if (i < 0 || i >= static_cast<int>(list.size())) return;
-        gx::run(pactl({command, list[static_cast<size_t>(i)].name}));
+        const auto& dev = list[static_cast<size_t>(i)];
+        if (std::string(command) == "set-default-sink") {
+            m_defaultSink = dev.name;
+            m_outputVolume.update(dev.volume, dev.mute, 100);
+        } else if (std::string(command) == "set-default-source") {
+            m_defaultSource = dev.name;
+            m_inputVolume.update(dev.volume, dev.mute, 100);
+        }
+        gx::run(pactl({command, dev.name}));
     }
 
     void choosePort(const std::vector<AudioDevice>& list, const std::string& device, int i, const char* command) {
@@ -1177,16 +1203,30 @@ private:
     gx::Key m_overAmplify = desk::kde() ? kcfg::key("plasmaparc", "General", "RaiseMaximumVolume", "b", "false")
                                         : gx::Key("org.gnome.desktop.sound", "allow-volume-above-100-percent");
     gx::Debounce m_changed{0.15, [this] { refresh(); }};
-    Picker m_outputPicker{std::vector<std::string>{"—"}, 0};
-    Picker m_inputPicker{std::vector<std::string>{"—"}, 0};
-    Picker m_outputPort{std::vector<std::string>{"—"}, 0};
-    Picker m_inputPort{std::vector<std::string>{"—"}, 0};
+    Picker m_outputPicker = Picker(std::vector<std::string>{"—"}, 0).width(260);
+    Picker m_inputPicker = Picker(std::vector<std::string>{"—"}, 0).width(260);
+    Picker m_outputPort = Picker(std::vector<std::string>{"—"}, 0).width(260);
+    Picker m_inputPort = Picker(std::vector<std::string>{"—"}, 0).width(260);
     FormRow m_outputPortRow{"Output Port", m_outputPort};
     FormRow m_inputPortRow{"Input Port", m_inputPort};
-    VolumeControl m_outputVolume{[this](int v) { return pactl({"set-sink-volume", m_defaultSink, std::to_string(v) + "%"}); },
-                                 [this] { return pactl({"set-sink-mute", m_defaultSink, "toggle"}); }};
-    VolumeControl m_inputVolume{[this](int v) { return pactl({"set-source-volume", m_defaultSource, std::to_string(v) + "%"}); },
-                                [this] { return pactl({"set-source-mute", m_defaultSource, "toggle"}); }};
+    VolumeControl m_outputVolume{
+        [this](int v) {
+            std::string target = m_defaultSink.empty() ? "@DEFAULT_SINK@" : m_defaultSink;
+            return pactl({"set-sink-volume", target, std::to_string(v) + "%"});
+        },
+        [this] {
+            std::string target = m_defaultSink.empty() ? "@DEFAULT_SINK@" : m_defaultSink;
+            return pactl({"set-sink-mute", target, "toggle"});
+        }};
+    VolumeControl m_inputVolume{
+        [this](int v) {
+            std::string target = m_defaultSource.empty() ? "@DEFAULT_SOURCE@" : m_defaultSource;
+            return pactl({"set-source-volume", target, std::to_string(v) + "%"});
+        },
+        [this] {
+            std::string target = m_defaultSource.empty() ? "@DEFAULT_SOURCE@" : m_defaultSource;
+            return pactl({"set-source-mute", target, "toggle"});
+        }};
     Slider m_balance = Slider(0, -1, 1).width(240).step(0.05f);
     FormRow m_balanceRow{"Balance", HStack({Label("L").secondary(), m_balance, Label("R").secondary()}).spacing(6).align(Alignment::Center)};
     Button m_testSound = Button("Test Speakers");
