@@ -17,6 +17,8 @@ inline const std::unordered_map<std::string_view, std::string_view>& spanishMess
         {"Accent Color", "Color de acento"},
         {"Accept New Jobs", "Aceptar nuevos trabajos"},
         {"Accessibility", "Accesibilidad"},
+        {"Accessibility Notice", "Aviso de accesibilidad"},
+        {"Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality.", "Debido a que Pulsar OS modifica profundamente la interfaz y el gestor de ventanas, algunas funciones de accesibilidad podrían presentar limitaciones o no funcionar correctamente."},
         {"Accessibility Menu", "Menú de accesibilidad"},
         {"Active Processes", "Procesos activos"},
         {"Active Screen Edges", "Bordes activos de pantalla"},

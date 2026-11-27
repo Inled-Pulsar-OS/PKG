@@ -17,6 +17,8 @@ inline const std::unordered_map<std::string_view, std::string_view>& frenchMessa
         {"Accent Color", "Couleur d'accentuation"},
         {"Accept New Jobs", "Accepter les nouveaux travaux"},
         {"Accessibility", "Accessibilité"},
+        {"Accessibility Notice", "Avis d'accessibilité"},
+        {"Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality.", "Pulsar OS modifie en profondeur l'interface et le gestionnaire de fenêtres. Certaines fonctionnalités d'accessibilité peuvent présenter des limites ou ne pas fonctionner correctement."},
         {"Accessibility Menu", "Menu d'accessibilité"},
         {"Active Processes", "Processus actifs"},
         {"Active Screen Edges", "Bords d'écran actifs"},

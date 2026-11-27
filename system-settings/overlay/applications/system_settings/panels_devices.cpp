@@ -1192,7 +1192,8 @@ private:
         std::vector<std::string> names;
         int sel = 0;
         for (size_t i = 0; i < list.size(); ++i) {
-            names.push_back(list[i].description);
+            std::string desc = list[i].description.empty() ? list[i].name : list[i].description;
+            names.push_back(desc);
             if (list[i].name == current) sel = static_cast<int>(i);
         }
         if (names.empty()) names.push_back("No Devices");
@@ -1225,8 +1226,12 @@ private:
         const AudioDevice* in = find(m_inputs, m_defaultSource);
         fillPorts(m_outputPort, m_outputPortRow, out);
         fillPorts(m_inputPort, m_inputPortRow, in);
-        m_outputVolume.update(out ? out->volume : 0, out && out->mute, max);
-        m_inputVolume.update(in ? in->volume : 0, in && in->mute, max);
+        if (out) {
+            m_outputVolume.update(out->volume, out->mute, max);
+        }
+        if (in) {
+            m_inputVolume.update(in->volume, in->mute, max);
+        }
         m_balanceRow.setHidden(!out || out->channels != 2);
         if (out && !m_balance->isPressed()) m_balance->setValue(static_cast<float>(out->balance));
 

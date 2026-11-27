@@ -73,6 +73,8 @@ inline std::string zhCN(std::string_view text) {
         {"Mouse & Touchpad", "鼠标与触摸板"},
         {"Keyboard", "键盘"},
         {"Accessibility", "辅助功能"},
+        {"Accessibility Notice", "无障碍功能提示"},
+        {"Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality.", "Pulsar OS 对桌面环境和窗口管理器进行了深度定制，部分无障碍功能可能会受到限制或无法正常工作。"},
         {"Privacy & Security", "隐私与安全"},
         {"Wellbeing", "健康使用"},
         {"Region & Language", "区域与语言"},

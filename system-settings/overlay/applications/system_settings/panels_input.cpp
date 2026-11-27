@@ -616,10 +616,35 @@ Element keyboardPanel(Context& ctx) {
 
 namespace {
 
+void showAccessibilityWarning() {
+    static bool warned = false;
+    if (warned) return;
+    warned = true;
+    std::string title = mayo::uiText("Accessibility Notice");
+    std::string text = mayo::uiText("Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality.");
+    gx::background([title, text] {
+        (void)gx::runSync({"zenity", "--warning", "--title=" + title, "--text=" + text, "--width=460"});
+    });
+}
+
+FormRow a11yToggleRow(const std::string& title, const gx::Key& key, const std::string& description = {}, bool invert = false) {
+    auto t = Toggle("", invert ? !key.getBool() : key.getBool()).onChange([key, invert](bool on) {
+        if (on) showAccessibilityWarning();
+        key.set(invert ? !on : on);
+    });
+    return ui::boundRow(title, key, t, description,
+                        [weak = std::weak_ptr<ToggleView>(t.node()), invert](const gx::Key& k, bool) {
+                            if (auto toggle = weak.lock()) toggle->setOn(invert ? !k.getBool() : k.getBool());
+                        });
+}
+
 /// "Large Text" is text-scaling-factor 1.25 (GNOME's own definition).
 FormRow largeTextRow() {
     gx::Key key(kInterface, "text-scaling-factor");
-    auto t = Toggle("", key.getDouble(1) > 1.01).onChange([key](bool on) { key.setDouble(on ? 1.25 : 1.0); });
+    auto t = Toggle("", key.getDouble(1) > 1.01).onChange([key](bool on) {
+        if (on) showAccessibilityWarning();
+        key.setDouble(on ? 1.25 : 1.0);
+    });
     return ui::boundRow("Large Text", key, t, "Makes text 25% bigger",
                         [weak = std::weak_ptr<ToggleView>(t.node())](const gx::Key& k, bool) {
                             if (auto toggle = weak.lock()) toggle->setOn(k.getDouble(1) > 1.01);
@@ -647,42 +672,51 @@ Element accessibilityPanel(Context& ctx) {
         return std::string(buf);
     };
     return ui::page({
-        ui::section({}, {ui::toggleRow("Accessibility Menu", gx::Key(kA11y, "always-show-universal-access-status"),
-                                       "Always show the accessibility menu in the top bar")}),
+        ui::section({}, {
+            FormRow(HStack({
+                ui::glyph(Icon::Info, 22, false),
+                VStack({
+                    Label(mayo::uiText("Accessibility Notice")).font(TextStyle::Headline),
+                    Label(mayo::uiText("Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality.")).font(TextStyle::Caption).secondary().lineLimit(3)
+                }).spacing(2)
+            }).spacing(12).align(Alignment::Center)),
+            a11yToggleRow("Accessibility Menu", gx::Key(kA11y, "always-show-universal-access-status"),
+                          "Always show the accessibility menu in the top bar")
+        }),
         ui::section("Seeing",
-                    {ui::toggleRow("High Contrast", gx::Key(kA11yIface, "high-contrast"), "Stronger borders and text"),
+                    {a11yToggleRow("High Contrast", gx::Key(kA11yIface, "high-contrast"), "Stronger borders and text"),
                      largeTextRow(),
                      ui::pickerRow("Cursor Size", gx::Key(kInterface, "cursor-size"),
                                    {{"Default", "24"}, {"Medium", "32"}, {"Large", "48"}, {"Larger", "64"}, {"Largest", "96"}}),
-                     ui::toggleRow("Always Show Scrollbars", gx::Key(kInterface, "overlay-scrolling"), {}, true),
-                     ui::toggleRow("Status Shapes", gx::Key(kA11yIface, "show-status-shapes"), "Shapes in addition to colours for status indicators"),
-                     ui::toggleRow("Locate Pointer", gx::Key(kInterface, "locate-pointer"), "Press Ctrl to highlight the pointer"),
-                     ui::toggleRow("Screen Reader", gx::Key(kApps, "screen-reader-enabled"), "Reads the screen aloud (Orca)")}),
+                     a11yToggleRow("Always Show Scrollbars", gx::Key(kInterface, "overlay-scrolling"), {}, true),
+                     a11yToggleRow("Status Shapes", gx::Key(kA11yIface, "show-status-shapes"), "Shapes in addition to colours for status indicators"),
+                     a11yToggleRow("Locate Pointer", gx::Key(kInterface, "locate-pointer"), "Press Ctrl to highlight the pointer"),
+                     a11yToggleRow("Screen Reader", gx::Key(kApps, "screen-reader-enabled"), "Reads the screen aloud (Orca)")}),
         ui::section("Zoom",
-                    {ui::toggleRow("Desktop Zoom", gx::Key(kApps, "screen-magnifier-enabled")),
+                    {a11yToggleRow("Desktop Zoom", gx::Key(kApps, "screen-magnifier-enabled")),
                      ui::sliderValueRow("Magnification", gx::Key(kMagnifier, "mag-factor"), 1, 20, 0.25f, percent),
                      ui::pickerRow("Magnifier Position", gx::Key(kMagnifier, "screen-position"),
                                    {{"Full Screen", "full-screen"}, {"Top Half", "top-half"}, {"Bottom Half", "bottom-half"},
                                     {"Left Half", "left-half"}, {"Right Half", "right-half"}}),
-                     ui::toggleRow("Invert Colors", gx::Key(kMagnifier, "invert-lightness"))}),
+                     a11yToggleRow("Invert Colors", gx::Key(kMagnifier, "invert-lightness"))}),
         ui::section("Hearing",
-                    {ui::toggleRow("Overamplification", gx::Key("org.gnome.desktop.sound", "allow-volume-above-100-percent")),
-                     ui::toggleRow("Visual Alerts", gx::Key("org.gnome.desktop.wm.preferences", "visual-bell"), "Flash the screen for alert sounds"),
+                    {a11yToggleRow("Overamplification", gx::Key("org.gnome.desktop.sound", "allow-volume-above-100-percent")),
+                     a11yToggleRow("Visual Alerts", gx::Key("org.gnome.desktop.wm.preferences", "visual-bell"), "Flash the screen for alert sounds"),
                      ui::pickerRow("Flash Area", gx::Key("org.gnome.desktop.wm.preferences", "visual-bell-type"),
                                    {{"Window Title", "frame-flash"}, {"Entire Screen", "fullscreen-flash"}})}),
         ui::section("Typing",
-                    {ui::toggleRow("Screen Keyboard", gx::Key(kApps, "screen-keyboard-enabled")),
-                     ui::toggleRow("Sticky Keys", gx::Key(kA11yKeys, "stickykeys-enable"), "Press modifier keys one after another"),
-                     ui::toggleRow("Slow Keys", gx::Key(kA11yKeys, "slowkeys-enable"), "Keys must be held before they register"),
-                     ui::toggleRow("Bounce Keys", gx::Key(kA11yKeys, "bouncekeys-enable"), "Ignore fast repeated presses of the same key"),
-                     ui::toggleRow("Enable by Keyboard", gx::Key(kA11yKeys, "enable"), "Turn these features on and off with the keyboard"),
-                     ui::toggleRow("Cursor Blinking", gx::Key(kInterface, "cursor-blink"), "In text fields")}),
+                    {a11yToggleRow("Screen Keyboard", gx::Key(kApps, "screen-keyboard-enabled")),
+                     a11yToggleRow("Sticky Keys", gx::Key(kA11yKeys, "stickykeys-enable"), "Press modifier keys one after another"),
+                     a11yToggleRow("Slow Keys", gx::Key(kA11yKeys, "slowkeys-enable"), "Keys must be held before they register"),
+                     a11yToggleRow("Bounce Keys", gx::Key(kA11yKeys, "bouncekeys-enable"), "Ignore fast repeated presses of the same key"),
+                     a11yToggleRow("Enable by Keyboard", gx::Key(kA11yKeys, "enable"), "Turn these features on and off with the keyboard"),
+                     a11yToggleRow("Cursor Blinking", gx::Key(kInterface, "cursor-blink"), "In text fields")}),
         ui::section("Pointing & Clicking",
-                    {ui::toggleRow("Mouse Keys", gx::Key(kA11yKeys, "mousekeys-enable"), "Control the pointer with the keypad"),
-                     ui::toggleRow("Simulated Secondary Click", gx::Key(kA11yMouse, "secondary-click-enabled"),
+                    {a11yToggleRow("Mouse Keys", gx::Key(kA11yKeys, "mousekeys-enable"), "Control the pointer with the keypad"),
+                     a11yToggleRow("Simulated Secondary Click", gx::Key(kA11yMouse, "secondary-click-enabled"),
                                    "Hold the primary button to right-click"),
                      ui::sliderValueRow("Secondary Click Delay", gx::Key(kA11yMouse, "secondary-click-time"), 0.5f, 3, 0.1f, seconds),
-                     ui::toggleRow("Hover Click", gx::Key(kA11yMouse, "dwell-click-enabled"), "Click by resting the pointer"),
+                     a11yToggleRow("Hover Click", gx::Key(kA11yMouse, "dwell-click-enabled"), "Click by resting the pointer"),
                      ui::sliderValueRow("Hover Delay", gx::Key(kA11yMouse, "dwell-time"), 0.2f, 3, 0.1f, seconds),
                      ui::sliderValueRow("Double-Click Delay", gx::Key(kMouse, "double-click"), 100, 1000, 50, ms)}),
     });

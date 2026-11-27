@@ -388,9 +388,10 @@ void PickerView::draw(Painter& p) {
     const Rect r = frame();
     const bool open = m_menu && m_menu->isShown();
     drawBezel(p, r, hoverAmount(), std::max(pressAmount(), open ? 1.0f : 0.0f));
-    if (!m_options.empty() && m_selected >= 0 && m_selected < static_cast<int>(m_options.size())) {
+    if (!m_options.empty()) {
+        int selIdx = std::clamp(m_selected, 0, static_cast<int>(m_options.size()) - 1);
         const float pad = t.metrics.controlPaddingH;
-        p.drawText(m_options[static_cast<size_t>(m_selected)],
+        p.drawText(m_options[static_cast<size_t>(selIdx)],
                    {r.x + pad, r.y, std::max(0.0f, r.width - pad * 2 - 18), r.height},
                    t.font(TextStyle::Body), isEnabled() ? c.label : c.secondaryLabel);
     }

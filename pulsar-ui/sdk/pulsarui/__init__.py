@@ -56,6 +56,9 @@ def _frame(props: dict[str, Any], **kwargs: Any) -> dict[str, Any]:
         "background": "background",
         "corner_radius": "radius",
     }
+    glass = kwargs.pop("glass", None)
+    if glass:
+        props["background"] = "glassclear" if glass == "clear" else "glass"
     for key, wire in aliases.items():
         value = kwargs.pop(key, None)
         if value is not None:
@@ -123,6 +126,23 @@ class Card(Node):
         super().__init__(**_frame(props, **kwargs))
 
 
+class GlassCard(Card):
+    """Container card rendered with Apple-grade Liquid Glass vibrancy and depth."""
+
+    def __init__(self, children: Iterable[Node] | Node = (), spacing: float = 10, radius: float = 16,
+                 inset: float = 14, **kwargs: Any):
+        super().__init__(children=children, spacing=spacing, radius=radius, material="glass", inset=inset, **kwargs)
+
+
+class LiquidGlassBar(HStack):
+    """Floating navigation or action bar with Apple Liquid Glass translucency and pill shape."""
+
+    def __init__(self, children: Iterable[Node] | Node = (), spacing: float = 12, padding: Any = (8, 18),
+                 radius: float = 24, **kwargs: Any):
+        super().__init__(children=children, spacing=spacing, padding=padding, radius=radius,
+                         background="glass", align="center", **kwargs)
+
+
 class Label(Node):
     type = "label"
 
@@ -147,6 +167,13 @@ class Button(Node):
         if icon is not None:
             props["icon"] = icon
         super().__init__(**_frame(props, **kwargs))
+
+
+class GlassButton(Button):
+    """Interactive button rendered with modern Liquid Glass specular style."""
+
+    def __init__(self, text: str = "", id: str | None = None, icon: str | None = None, **kwargs: Any):
+        super().__init__(text=text, id=id, role="glass", icon=icon, **kwargs)
 
 
 class Toggle(Node):

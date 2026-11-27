@@ -31,6 +31,36 @@ def _ok(_value):
 app.run(view)
 ```
 
+## Liquid Glass (visionOS / macOS Tahoe)
+
+PulsarUI includes native support for Apple-grade **Liquid Glass** translucent materials, specular refraction, and vibrancy. In accordance with Apple's Human Interface Guidelines:
+- **Glass navigation & toolbars** (`LiquidGlassBar`): Floating capsules and pill bars with backdrop blur and dynamic light refraction.
+- **Glass cards** (`GlassCard`): Translucent depth containers for modals, HUDs, and panels (`material="glass"`).
+- **Glass buttons** (`GlassButton`): Interactive controls with translucent specular highlight (`role="glass"`).
+- **Glass frame modifier** (`glass=True` or `glass="clear"`): Applied to any container to enable real-time backdrop blur and refractive borders.
+
+```python
+from pulsarui import App, GlassCard, LiquidGlassBar, GlassButton, Label, VStack
+
+app = App("Liquid Glass Demo", width=640, height=420)
+
+def view():
+    return VStack([
+        # Floating Liquid Glass toolbar
+        LiquidGlassBar([
+            Label("Sayri Intelligence", font="headline"),
+            GlassButton("Comenzar", id="start"),
+        ]),
+        # Glass card content layer
+        GlassCard([
+            Label("Material Translúcido", font="title"),
+            Label("Efecto de refracción y vibrancia integrado con el compositor."),
+        ], inset=20, radius=20),
+    ], spacing=20, padding=24)
+
+app.run(view)
+```
+
 ## What it covers
 
 PulsarUI implements the parts of SwiftUI that map to a desktop window and a
