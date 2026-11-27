@@ -164,8 +164,6 @@ GSubprocessLauncher* launcher(GSubprocessFlags flags) {
     const char* rdir = g_get_user_runtime_dir();
     if (rdir && *rdir) {
         g_subprocess_launcher_setenv(l, "XDG_RUNTIME_DIR", rdir, TRUE);
-        std::string pulseSocket = std::string("unix:") + rdir + "/pulse/native";
-        g_subprocess_launcher_setenv(l, "PULSE_SERVER", pulseSocket.c_str(), TRUE);
     }
     const char* home = g_get_home_dir();
     if (home && *home) {

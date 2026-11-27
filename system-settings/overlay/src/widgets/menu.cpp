@@ -343,9 +343,7 @@ PickerView::PickerView(std::vector<std::string> options, int selected)
 
 void PickerView::setSelected(int index, bool notify) {
     if (m_options.empty()) return;
-    index = std::clamp(index, 0, static_cast<int>(m_options.size()) - 1);
-    if (index == m_selected) return;
-    m_selected = index;
+    m_selected = std::clamp(index, 0, static_cast<int>(m_options.size()) - 1);
     invalidate();
     if (notify && m_onChange) m_onChange(m_selected);
 }

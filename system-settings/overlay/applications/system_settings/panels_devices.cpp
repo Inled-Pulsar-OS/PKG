@@ -938,6 +938,68 @@ std::vector<AudioDevice> parseDevices(const std::string& text, bool sources) {
         a.activePort = d["active_port"].string();
         out.push_back(std::move(a));
     }
+
+    if (out.empty()) {
+        auto plainRes = gx::runSync({"pactl", "list", sources ? "sources" : "sinks"});
+        if (!plainRes.out.empty()) {
+            AudioDevice cur;
+            for (const auto& rawLine : ui::split(plainRes.out, '\n')) {
+                std::string line = ui::trim(rawLine);
+                if (line.rfind(sources ? "Source #" : "Sink #", 0) == 0) {
+                    if (!cur.name.empty()) out.push_back(std::move(cur));
+                    cur = AudioDevice{};
+                } else if (line.rfind("Name: ", 0) == 0) {
+                    cur.name = ui::trim(line.substr(6));
+                } else if (line.rfind("Description: ", 0) == 0) {
+                    cur.description = ui::trim(line.substr(13));
+                } else if (line.rfind("Mute: ", 0) == 0) {
+                    cur.mute = (line.find("yes") != std::string::npos);
+                } else if (line.find('%') != std::string::npos && line.find("Volume:") != std::string::npos) {
+                    auto p = line.find('%');
+                    auto start = line.rfind('/', p);
+                    if (start != std::string::npos) {
+                        cur.volume = std::atoi(ui::trim(line.substr(start + 1, p - start - 1)).c_str());
+                    }
+                }
+            }
+            if (!cur.name.empty()) out.push_back(std::move(cur));
+        }
+    }
+
+    if (out.empty()) {
+        auto wpRes = gx::runSync({"wpctl", "status"});
+        bool inSection = false;
+        for (const auto& rawLine : ui::split(wpRes.out, '\n')) {
+            std::string line = ui::trim(rawLine);
+            if (line.find(sources ? "Sources:" : "Sinks:") != std::string::npos) {
+                inSection = true;
+                continue;
+            }
+            if (inSection) {
+                if (line.find("Filters:") != std::string::npos || line.find("Streams:") != std::string::npos || line.find("Video") != std::string::npos) {
+                    inSection = false;
+                    break;
+                }
+                auto dot = line.find('.');
+                auto volPos = line.find("[vol:");
+                if (dot != std::string::npos && volPos != std::string::npos && volPos > dot) {
+                    AudioDevice a;
+                    std::string idStr = ui::trim(line.substr(0, dot));
+                    if (idStr.find('*') != std::string::npos) idStr = ui::trim(idStr.substr(idStr.find('*') + 1));
+                    a.index = std::atoi(idStr.c_str());
+                    a.name = idStr;
+                    a.description = ui::trim(line.substr(dot + 1, volPos - dot - 1));
+                    auto volEnd = line.find(']', volPos);
+                    if (volEnd != std::string::npos) {
+                        float v = std::atof(ui::trim(line.substr(volPos + 5, volEnd - volPos - 5)).c_str());
+                        a.volume = static_cast<int>(std::lround(v * 100.0f));
+                    }
+                    out.push_back(std::move(a));
+                }
+            }
+        }
+    }
+
     return out;
 }
 
@@ -1196,10 +1258,17 @@ private:
             names.push_back(desc);
             if (list[i].name == current) sel = static_cast<int>(i);
         }
-        if (names.empty()) names.push_back("No Devices");
-        picker->setOptions(names);
-        picker->setSelected(sel);
-        picker.setDisabled(list.empty());
+        if (names.empty()) {
+            names.push_back("No Devices");
+            picker->setOptions(names);
+            picker->setSelected(0);
+            picker.setDisabled(true);
+        } else {
+            picker->setOptions(names);
+            picker->setSelected(sel);
+            picker.setDisabled(false);
+        }
+        picker->invalidate();
     }
 
     static void fillPorts(Picker& picker, FormRow& row, const AudioDevice* d) {

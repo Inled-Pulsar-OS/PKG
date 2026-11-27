@@ -75,9 +75,10 @@ void ButtonView::draw(Painter& p) {
     Color text = c.label;
     switch (m_style) {
         case ButtonStyle::Default: {
-            Color fill = dark ? c.control.mix(c.controlHover, hover) : c.control;
-            fill = fill.mix(c.controlPressed, press);
+            Color fill = dark ? Color::white(0.12f).mix(Color::white(0.18f), hover).mix(Color::white(0.24f), press)
+                              : Color::black(0.06f).mix(Color::black(0.10f), hover).mix(Color::black(0.14f), press);
             p.fillRoundedRect(r, radius, fill);
+            p.strokeRoundedRect(r, radius, dark ? Color::white(0.15f) : Color::black(0.10f), 0.75f);
             break;
         }
         case ButtonStyle::Prominent:

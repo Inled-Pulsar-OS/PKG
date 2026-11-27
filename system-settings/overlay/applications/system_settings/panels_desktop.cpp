@@ -880,7 +880,7 @@ Element searchPanel(Context& ctx) {
 
     std::vector<Element> sayriActions{
         FormRow(HStack({
-            Label("Sayri Liquid Glass").font(TextStyle::Headline),
+            Label("Sayri").font(TextStyle::Headline),
             Spacer(),
             restartSayriDaemon,
             testSayriVoice,
@@ -888,35 +888,35 @@ Element searchPanel(Context& ctx) {
         }).spacing(8).align(Alignment::Center))
     };
 
-    auto downloadWhisperBtn = Button(mayo::uiText("Install Whisper CLI")).onClick([] {
+    auto downloadWhisperBtn = Button(mayo::uiText("Install")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "downloads", "whisper"});
             std::string msg = res.status == 0 ? "Whisper CLI instalado correctamente." : ("Error: " + res.err);
             (void)gx::runSync({"zenity", "--info", "--title=Descargas Sayri", "--text=" + msg});
         });
     });
-    auto downloadPiperBtn = Button(mayo::uiText("Install Piper TTS")).onClick([] {
+    auto downloadPiperBtn = Button(mayo::uiText("Install")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "downloads", "piper"});
             std::string msg = res.status == 0 ? "Piper TTS instalado correctamente." : ("Error: " + res.err);
             (void)gx::runSync({"zenity", "--info", "--title=Descargas Sayri", "--text=" + msg});
         });
     });
-    auto downloadBaseModelBtn = Button(mayo::uiText("Download Whisper Base")).onClick([] {
+    auto downloadBaseModelBtn = Button(mayo::uiText("Download")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "downloads", "model", "base", "es"});
             std::string msg = res.status == 0 ? "Modelo Whisper Base (Español) descargado." : ("Error: " + res.err);
             (void)gx::runSync({"zenity", "--info", "--title=Descargas Sayri", "--text=" + msg});
         });
     });
-    auto downloadVoiceBtn = Button(mayo::uiText("Download Sharvard Voice")).onClick([] {
+    auto downloadVoiceBtn = Button(mayo::uiText("Download")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "downloads", "voice", "es", "sharvard"});
             std::string msg = res.status == 0 ? "Voz Sharvard (Español) descargada." : ("Error: " + res.err);
             (void)gx::runSync({"zenity", "--info", "--title=Descargas Sayri", "--text=" + msg});
         });
     });
-    auto checkDownloadsStatusBtn = Button(mayo::uiText("Check Component Status")).onClick([] {
+    auto checkDownloadsStatusBtn = Button(mayo::uiText("Check Status")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "downloads", "status"});
             std::string msg = res.out.empty() ? (res.err.empty() ? "Sin datos" : res.err) : res.out;
@@ -925,14 +925,14 @@ Element searchPanel(Context& ctx) {
     });
 
     std::vector<Element> sayriDownloadsRows{
-        FormRow("Whisper-cli (STT Binary)", HStack({Label("Speech-to-text offline engine").secondary(), Spacer(), downloadWhisperBtn})),
-        FormRow("Piper-bin (TTS Binary)", HStack({Label("Neural voice synthesis offline engine").secondary(), Spacer(), downloadPiperBtn})),
-        FormRow("Speech Model (STT)", HStack({Label("Whisper Base (~142 MB)").secondary(), Spacer(), downloadBaseModelBtn})),
-        FormRow("Neural Voice (TTS)", HStack({Label("Piper Sharvard Spanish").secondary(), Spacer(), downloadVoiceBtn})),
-        FormRow(HStack({Spacer(), checkDownloadsStatusBtn}))
+        FormRow("Whisper CLI (STT Binary)", downloadWhisperBtn, "Speech-to-text offline engine"),
+        FormRow("Piper TTS (TTS Binary)", downloadPiperBtn, "Neural voice synthesis offline engine"),
+        FormRow("Speech Model (STT)", downloadBaseModelBtn, "Whisper Base Spanish (~142 MB)"),
+        FormRow("Neural Voice (TTS)", downloadVoiceBtn, "Piper Sharvard Spanish voice"),
+        FormRow("Component Status", checkDownloadsStatusBtn, "Verify installed models and local binaries")
     };
 
-    auto generatePinBtn = Button(mayo::uiText("Generate Pairing PIN (OTP)")).style(ButtonStyle::Prominent).onClick([] {
+    auto generatePinBtn = Button(mayo::uiText("Generate PIN")).style(ButtonStyle::Prominent).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "gateway", "pin"});
             std::string pin = ui::trim(res.out);
@@ -942,7 +942,7 @@ Element searchPanel(Context& ctx) {
             (void)gx::runSync({"zenity", "--info", "--title=PIN de Emparejamiento Sayri", "--text=" + text, "--width=420"});
         });
     });
-    auto gatewayStatusBtn = Button(mayo::uiText("View Gateways Status")).onClick([] {
+    auto gatewayStatusBtn = Button(mayo::uiText("View Status")).onClick([] {
         gx::background([] {
             auto res = gx::runSync({"sayri", "gateway", "status"});
             std::string msg = res.out.empty() ? (res.err.empty() ? "No hay pasarelas activas" : res.err) : res.out;
@@ -956,8 +956,8 @@ Element searchPanel(Context& ctx) {
         ui::textRow("API Port", sayriKey("api.port", "8765"), "Network listening port"),
         ui::toggleRow("Gateway Host Mode", sayriKey("security.gateway_owner_host_mode", "true", "b"),
                       "Permits authorized mobile devices and local gateways to connect"),
-        FormRow("Mobile Pairing (OTP)", HStack({Label("Connect Sayri companion apps").secondary(), Spacer(), generatePinBtn})),
-        FormRow(HStack({Spacer(), gatewayStatusBtn}))
+        FormRow("Mobile Pairing (OTP)", generatePinBtn, "Connect Sayri companion apps"),
+        FormRow("Gateways Overview", gatewayStatusBtn, "Active local and remote gateway connections")
     };
 
     std::vector<Element> sayriVoiceRows{
