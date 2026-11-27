@@ -1,4 +1,5 @@
 #include "mayonnaise/widgets/button.hpp"
+#include "mayonnaise/ui_translation.hpp"
 
 #include <cmath>
 
@@ -19,14 +20,16 @@ Font buttonFont(ControlSize size, ButtonStyle style) {
     return f;
 }
 
-float iconSize(ControlSize size) { return size == ControlSize::Small ? 12.0f : size == ControlSize::Large ? 16.0f : 14.0f; }
+float iconSize(ControlSize size) {
+    return size == ControlSize::Small ? 12.0f : size == ControlSize::Large ? 16.0f : 14.0f;
+}
 
 }  // namespace
 
-ButtonView::ButtonView(std::string title) : m_title(std::move(title)) {}
+ButtonView::ButtonView(std::string title) : m_title(uiText(title)) {}
 
 void ButtonView::setTitle(std::string title) {
-    m_title = std::move(title);
+    m_title = uiText(title);
     invalidateLayout();
 }
 
@@ -72,43 +75,34 @@ void ButtonView::draw(Painter& p) {
     Color text = c.label;
     switch (m_style) {
         case ButtonStyle::Default: {
-            // Flat, modern macOS button styling (no embossed 3D relief or specular glare)
-            Color fill = dark ? Color::white(0.12f + hover * 0.06f - press * 0.04f)
-                              : Color::black(0.06f + hover * 0.04f + press * 0.04f);
+            Color fill = dark ? c.control.mix(c.controlHover, hover) : c.control;
+            fill = fill.mix(c.controlPressed, press);
             p.fillRoundedRect(r, radius, fill);
-            Color border = dark ? Color::white(0.10f + hover * 0.05f) : Color::black(0.08f + hover * 0.04f);
-            p.strokeRoundedRect(r, radius, border, 1.0f);
             break;
         }
-        case ButtonStyle::Prominent: {
-            Color base = c.accent;
-            Color fill = base.mix(Color::white(), hover * 0.12f).mix(Color::black(), press * 0.15f);
-            p.fillRoundedRect(r, radius, fill);
-            text = c.onAccent;
-            break;
-        }
+        case ButtonStyle::Prominent:
         case ButtonStyle::Destructive: {
-            Color base = c.destructive;
-            Color fill = base.mix(Color::white(), hover * 0.12f).mix(Color::black(), press * 0.15f);
-            p.fillRoundedRect(r, radius, fill);
+            Color base = m_style == ButtonStyle::Prominent ? c.accent : c.destructive;
+            Color fill = base.mix(base.lighter(0.08f), hover).mix(base.lighter(-0.16f), press);
+            p.drawShadow(r, radius, base.withAlpha(dark ? 0.35f : 0.28f), 3.0f, {0, 1});
+            // Faint top-to-bottom sheen keeps large filled areas from looking flat.
+            p.fillVerticalGradient(r, radius, fill.lighter(0.06f), fill);
+            p.strokeRoundedRect(r, radius, Color::white(0.12f), 0.5f);
             text = c.onAccent;
             break;
         }
         case ButtonStyle::Borderless: {
-            if (hover > 0.01f || press > 0.01f) {
-                Color fill = dark ? Color::white(0.10f * hover + 0.16f * press)
-                                  : Color::black(0.05f * hover + 0.10f * press);
-                p.fillRoundedRect(r, radius, fill);
-            }
+            Color fill = c.hover.multipliedAlpha(hover).mix(c.fill, press);
+            if (fill.a > 0.001f) p.fillRoundedRect(r, radius, fill);
             text = foreground().value_or(m_title.empty() ? c.secondaryLabel : c.label);
             if (m_title.empty()) text = text.mix(c.label, hover);
             break;
         }
         case ButtonStyle::Glass: {
-            p.drawShadow(r, radius, c.shadow.multipliedAlpha(0.3f), 4.0f, {0, 1});
             MaterialStyle glass = t.material(Material::Glass);
             glass.tint = glass.tint.mix(dark ? Color::white(0.16f) : Color::white(0.6f), hover * 0.5f + press * 0.5f);
             p.drawMaterial(r, radius, glass);
+            p.drawShadow(r, radius, c.shadow.multipliedAlpha(0.5f), 8.0f, {0, 2}, 0, true);
             break;
         }
     }

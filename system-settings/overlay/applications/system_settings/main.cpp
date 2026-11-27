@@ -100,6 +100,34 @@ int main(int argc, char** argv) {
 
     Context ctx{app, window, {}, titleLabel, {}, {}};
 
+    auto getPanelIcon = [](const std::string& id) -> std::shared_ptr<ImageData> {
+        static std::map<std::string, std::shared_ptr<ImageData>> cache;
+        auto it = cache.find(id);
+        if (it != cache.end()) return it->second;
+
+        std::string iconName = id;
+        if (id == "about") iconName = "gear";
+        else if (id == "power") iconName = "battery";
+        else if (id == "multitasking") iconName = "multitasking";
+        else if (id == "search") iconName = "search";
+
+        std::vector<std::string> searchPaths = {
+            "/usr/share/system-settings/icons/" + iconName + ".png",
+            "/home/jaime/Documentos/pulsar/PKG/system-settings/icons/" + iconName + ".png"
+        };
+        for (const auto& path : searchPaths) {
+            std::error_code ec;
+            if (std::filesystem::exists(path, ec)) {
+                auto img = ImageData::load(path);
+                if (img) {
+                    cache[id] = img;
+                    return img;
+                }
+            }
+        }
+        return nullptr;
+    };
+
     auto rebuildSidebar = [&] {
         std::vector<SidebarItem> items;
         const std::string q = ui::lower(query);
@@ -112,7 +140,11 @@ int main(int argc, char** argv) {
             // Groups are separated by an untitled header (a gap), like System Settings.
             if (q.empty() && group != -1 && p.group != group) items.push_back(SidebarItem::header(""));
             group = p.group;
-            items.push_back(SidebarItem(p.id, p.icon, mayo::uiText(p.title)).withTile(theme().colors.*p.tint));
+            auto item = SidebarItem(p.id, p.icon, mayo::uiText(p.title)).withTile(theme().colors.*p.tint);
+            if (auto appleIcon = getPanelIcon(p.id)) {
+                item.image = appleIcon;
+            }
+            items.push_back(std::move(item));
         }
         sidebar.setItems(std::move(items));
         sidebar.selection(current);

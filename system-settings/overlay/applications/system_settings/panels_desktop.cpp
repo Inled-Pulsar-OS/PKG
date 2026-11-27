@@ -834,8 +834,113 @@ Element searchPanel(Context& ctx) {
         disableExternal.watch(syncEnabled);
     }
 
+    auto sayriKey = [](std::string groupKey, std::string fallback = "", std::string type = "s") {
+        auto b = std::make_shared<gx::KeyBackend>();
+        b->type = type;
+        b->fallback = fallback;
+        b->read = [groupKey, fallback, type]() -> std::optional<std::string> {
+            auto res = gx::runSync({"sayri-config", "get", groupKey});
+            if (res.status == 0) {
+                auto pos = res.out.find('=');
+                if (pos != std::string::npos) {
+                    std::string val = ui::trim(res.out.substr(pos + 1));
+                    if (type == "b") return (val == "True" || val == "true" || val == "1") ? "true" : "false";
+                    return val;
+                }
+            }
+            return fallback;
+        };
+        b->write = [groupKey, type](const std::optional<std::string>& val, gx::WriteDone done) {
+            if (!val) {
+                if (done) done(gx::WriteResult::failure("No value"));
+                return gx::WriteResult::failure("No value");
+            }
+            std::string v = *val;
+            if (type == "b") v = (v == "true" || v == "1") ? "true" : "false";
+            auto res = gx::runSync({"sayri-config", "set", groupKey, v});
+            gx::WriteResult r = res.status == 0 ? gx::WriteResult{} : gx::WriteResult::failure(res.err);
+            if (done) done(r);
+            return r;
+        };
+        return gx::Key(b);
+    };
+
+    auto launchSayri = Button(mayo::uiText("Open Sayri")).style(ButtonStyle::Prominent).onClick([] {
+        gx::background([] { (void)gx::runSync({"sayri", "--launch-ui"}); });
+    });
+    auto testSayriVoice = Button(mayo::uiText("Test Voice")).onClick([] {
+        gx::background([] { (void)gx::runSync({"sayri", "--speak", "Hola, soy Sayri en Pulsar OS."}); });
+    });
+
+    std::vector<Element> sayriActions{
+        FormRow(HStack({
+            Label("Sayri Liquid Glass").font(TextStyle::Headline),
+            Spacer(),
+            testSayriVoice,
+            launchSayri
+        }).spacing(8).align(Alignment::Center))
+    };
+
+    std::vector<Element> sayriVoiceRows{
+        ui::toggleRow("Enable Sayri Voice Assistant", sayriKey("tts.enabled", "true", "b"),
+                      "Voice interaction and intelligent assistant capabilities"),
+        ui::pickerRow("Listening Mode", sayriKey("stt.mode", "wakeword"),
+                      {{"Wakeword (Hey Sayri)", "wakeword"},
+                       {"Always Listening", "always"},
+                       {"Manual (Push-to-Talk)", "manual"},
+                       {"Disabled", "disabled"}},
+                      "How Sayri listens for voice input"),
+        ui::textRow("Wake Word", sayriKey("stt.wake_word", "hey sayri"), "Phrase to trigger Sayri"),
+        ui::pickerRow("Interface Style", sayriKey("ui.default_ui", "desktop"),
+                      {{"Liquid Glass (macOS / iOS 27)", "desktop"},
+                       {"Floating Orb", "orb"}},
+                      "Visual interface overlay style"),
+        ui::pickerRow("Assistant Voice", sayriKey("tts.voice", "sharvard"),
+                      {{"Spanish — Sharvard", "sharvard"},
+                       {"Spanish — DaveFX", "davefx"},
+                       {"Spanish — Carlfm", "carlfm"},
+                       {"Spanish (Mexico) — Claude", "claude"},
+                       {"Spanish (Mexico) — Ald", "ald"},
+                       {"Catalan — Ona", "upc_ona"},
+                       {"English — Amy", "amy"},
+                       {"English — Ryan", "ryan"}},
+                      "Text-to-speech voice model"),
+        ui::pickerRow("Recognition Model (STT)", sayriKey("stt.model_size", "tiny"),
+                      {{"tiny — Fastest (~75 MB)", "tiny"},
+                       {"base — Balanced (~142 MB)", "base"},
+                       {"small — Precise (~466 MB)", "small"},
+                       {"medium — High Accuracy (~1.5 GB)", "medium"},
+                       {"large-v3 — Best Quality (~3.1 GB)", "large-v3"}},
+                      "Whisper speech recognition model size"),
+        ui::pickerRow("Recognition Language", sayriKey("stt.language", "es"),
+                      {{"Spanish (es)", "es"},
+                       {"English (en)", "en"},
+                       {"Auto-detect", "auto"},
+                       {"Catalan (ca)", "ca"},
+                       {"Galego (gl)", "gl"},
+                       {"Basque (eu)", "eu"},
+                       {"French (fr)", "fr"},
+                       {"German (de)", "de"},
+                       {"Italian (it)", "it"}},
+                      "Spoken language for speech-to-text"),
+        ui::pickerRow("Startup Behavior", sayriKey("ui.autostart_mode", "ui"),
+                      {{"Start Liquid Glass UI & Daemon at login", "ui"},
+                       {"Start background daemon only", "daemon"},
+                       {"Do not start automatically", "off"}},
+                      "When Sayri automatically launches"),
+    };
+
+    std::vector<Element> sayriLlmRows{
+        ui::textRow("AI Model", sayriKey("provider.model", "qwen3.5:9b"), "Model name (e.g. qwen3.5:9b, gpt-4o)"),
+        ui::textRow("API Base URL", sayriKey("provider.base_url", "http://127.0.0.1:52625/v1"), "OpenAI-compatible server URL"),
+        ui::textRow("API Key", sayriKey("provider.api_key", ""), "Leave blank for local servers"),
+    };
+
     std::vector<Element> sections{
-        ui::section({}, {ui::toggleRow("App Search", disableExternal, "Search results from apps in the Activities Overview", true)}),
+        ui::section({}, sayriActions),
+        ui::section("Sayri Voice & Interaction", sayriVoiceRows),
+        ui::section("Language Model (LLM Provider)", sayriLlmRows),
+        ui::section("Spotlight", {ui::toggleRow("App Search", disableExternal, "Search results from apps in the Activities Overview", true)}),
         ui::section("Search Results", rows, "Apps can be turned off individually."),
     };
 

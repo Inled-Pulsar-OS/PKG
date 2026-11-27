@@ -26,8 +26,7 @@ void drawBezel(Painter& p, const Rect& r, float hover, float press) {
     const float radius = r.height * 0.5f;
     Color fill = t.isDark() ? c.control.mix(c.controlHover, hover) : c.control;
     fill = fill.mix(c.controlPressed, press);
-    if (!t.isDark()) p.drawShadow(r, radius, c.controlShadow, 2.0f, {0, 0.5f});
-    p.fillRoundedRect(r, radius, fill, c.controlBorder, 0.5f);
+    p.fillRoundedRect(r, radius, fill);
 }
 }  // namespace
 
@@ -46,7 +45,10 @@ void MenuView::setItems(std::vector<MenuItem> items) {
 void MenuView::setHighlighted(int index) {
     if (index == m_highlighted) return;
     m_highlighted = index;
-    if (index < 0 || (index < static_cast<int>(m_items.size()) && !m_items[static_cast<size_t>(index)].hasSubmenu())) {
+    // Hovering a row with a submenu opens it beside the row; anything else closes the open one.
+    if (index >= 0 && index < static_cast<int>(m_items.size()) && m_items[static_cast<size_t>(index)].hasSubmenu()) {
+        showSubmenu(index);
+    } else {
         closeSubmenu();
     }
     invalidate();
@@ -71,13 +73,14 @@ void MenuView::showSubmenu(int index) {
     m_submenuIndex = index;
     m_submenu = std::make_shared<MenuView>(m_items[static_cast<size_t>(index)].subitems);
     m_submenu->m_parentMenu = std::static_pointer_cast<MenuView>(shared_from_this());
-    m_submenu->setGap(-4);
+    m_submenu->setGap(0);
     m_submenu->setOnDismiss([weak = weak_from_this()] {
         if (auto parent = weak.lock()) parent->invalidate();
     });
-    // Anchor to the row itself, placed to the right
+    // Hung from the row itself (not the whole parent menu) and overlapping it by the panel padding, as
+    // macOS's submenus do.
     m_submenu->setAnchorRect(rowRect(index));
-    m_submenu->showFrom(*this, PopupEdge::Right);
+    m_submenu->showFrom(*this);
     // Keyboard focus stays with the parent menu so Up/Down keep moving there; Escape closes both.
     host()->setFocus(this, false);
 }
@@ -133,38 +136,7 @@ bool MenuView::onPointerDown(const PointerEvent& e) {
     return true;
 }
 
-void MenuView::onPointerMove(const PointerEvent& e) {
-    int index = itemAt(e.position);
-    if (index == m_highlighted) return;
-    m_highlighted = index;
-    invalidate();
-
-    m_submenuTimerGen++;
-    const uint64_t curGen = m_submenuTimerGen;
-
-    if (index >= 0 && index < static_cast<int>(m_items.size()) && m_items[static_cast<size_t>(index)].hasSubmenu()) {
-        if (m_submenu && m_submenuIndex == index && m_submenu->isShown()) return;
-        App::current().after(0.28, [weak = std::weak_ptr<MenuView>(std::static_pointer_cast<MenuView>(shared_from_this())), curGen, index] {
-            auto self = weak.lock();
-            if (!self || self->m_submenuTimerGen != curGen) return;
-            if (self->m_highlighted == index) {
-                self->showSubmenu(index);
-                self->invalidate();
-            }
-        });
-    } else {
-        if (m_submenu && m_submenu->isShown()) {
-            App::current().after(0.25, [weak = std::weak_ptr<MenuView>(std::static_pointer_cast<MenuView>(shared_from_this())), curGen] {
-                auto self = weak.lock();
-                if (!self || self->m_submenuTimerGen != curGen) return;
-                if (self->m_highlighted < 0 || !self->m_items[static_cast<size_t>(self->m_highlighted)].hasSubmenu()) {
-                    self->closeSubmenu();
-                    self->invalidate();
-                }
-            });
-        }
-    }
-}
+void MenuView::onPointerMove(const PointerEvent& e) { setHighlighted(itemAt(e.position)); }
 
 void MenuView::onPointerUp(const PointerEvent& e) {
     int i = itemAt(e.position);
@@ -173,15 +145,7 @@ void MenuView::onPointerUp(const PointerEvent& e) {
 }
 
 void MenuView::onPointerLeave() {
-    m_submenuTimerGen++;
-    const uint64_t curGen = m_submenuTimerGen;
-    App::current().after(0.30, [weak = std::weak_ptr<MenuView>(std::static_pointer_cast<MenuView>(shared_from_this())), curGen] {
-        auto self = weak.lock();
-        if (!self || self->m_submenuTimerGen != curGen) return;
-        if (!self->m_submenu || !self->m_submenu->isShown()) {
-            self->setHighlighted(-1);
-        }
-    });
+    if (!m_submenu || !m_submenu->isShown()) setHighlighted(-1);
 }
 
 void MenuView::activate(int index) {
@@ -272,11 +236,7 @@ void MenuView::drawPanel(Painter& p) {
             x += kColumn;
         }
         {  // Stable icon column for item, background and overflow menus.
-            if (item.dot) {
-                Point center{x + 7.0f, row.center().y};
-                p.fillCircle(center, 5.0f, *item.dot);
-                p.strokeCircle(center, 5.0f, Color::black(0.15f), 0.75f);
-            } else if (item.image && item.image->width() > 0) {
+            if (item.image && item.image->width() > 0) {
                 p.drawImage({x, row.center().y - 8, 16, 16}, *item.image);
             } else if (item.icon != Icon::None) {
                 p.drawIcon(item.icon, {x, row.center().y - 7, 14, 14}, text);
@@ -384,10 +344,10 @@ PickerView::PickerView(std::vector<std::string> options, int selected)
 void PickerView::setSelected(int index, bool notify) {
     if (m_options.empty()) return;
     index = std::clamp(index, 0, static_cast<int>(m_options.size()) - 1);
-    const bool changed = (index != m_selected);
+    if (index == m_selected) return;
     m_selected = index;
     invalidate();
-    if (changed && notify && m_onChange) m_onChange(m_selected);
+    if (notify && m_onChange) m_onChange(m_selected);
 }
 
 void PickerView::setOptions(std::vector<std::string> options) {
@@ -428,12 +388,14 @@ void PickerView::draw(Painter& p) {
     const Rect r = frame();
     const bool open = m_menu && m_menu->isShown();
     drawBezel(p, r, hoverAmount(), std::max(pressAmount(), open ? 1.0f : 0.0f));
-    if (!m_options.empty()) {
+    if (!m_options.empty() && m_selected >= 0 && m_selected < static_cast<int>(m_options.size())) {
+        const float pad = t.metrics.controlPaddingH;
         p.drawText(m_options[static_cast<size_t>(m_selected)],
-                   {r.x + t.metrics.controlPaddingH, r.y, r.width, r.height}, t.font(TextStyle::Body), c.label);
+                   {r.x + pad, r.y, std::max(0.0f, r.width - pad * 2 - 18), r.height},
+                   t.font(TextStyle::Body), isEnabled() ? c.label : c.secondaryLabel);
     }
     p.drawIcon(Icon::ChevronUpDown, {r.right() - t.metrics.controlPaddingH - 9, r.center().y - 6, 11, 12},
-               c.secondaryLabel, 1.2f);
+               isEnabled() ? c.secondaryLabel : c.tertiaryLabel, 1.2f);
 }
 
 bool PickerView::onPointerDown(const PointerEvent& e) {

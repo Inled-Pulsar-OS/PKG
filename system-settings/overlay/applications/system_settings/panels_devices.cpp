@@ -272,6 +272,46 @@ std::string scaleText(double s) {
     return buf;
 }
 
+constexpr const char* kPowerPlugin = "org.gnome.settings-daemon.plugins.power";
+
+/// Picker for "suspend after" that drives two keys: the action type and its timeout.
+FormRow suspendRow(const std::string& title, const std::string& prefix) {
+    gx::Key type(kPowerPlugin, prefix + "-type");
+    gx::Key timeout(kPowerPlugin, prefix + "-timeout");
+    const std::vector<int> minutes{0, 15, 20, 25, 30, 45, 60, 80, 90, 100, 120};
+    std::vector<std::string> names;
+    for (int m : minutes) names.push_back(m == 0 ? "Off" : ui::formatDuration(m * 60));
+    if (!type || !timeout) return ui::pickerRow(title, {}, {});
+    auto backend = std::make_shared<gx::KeyBackend>();
+    backend->type = "i";
+    backend->fallback = "0";
+    backend->read = [type, timeout, minutes]() -> std::optional<std::string> {
+        if (type.getString() == "nothing") return "0";
+        int best = 1;
+        for (size_t i = 1; i < minutes.size(); ++i) {
+            if (std::abs(minutes[i] * 60 - timeout.getInt()) <
+                std::abs(minutes[static_cast<size_t>(best)] * 60 - timeout.getInt()))
+                best = static_cast<int>(i);
+        }
+        return std::to_string(best);
+    };
+    backend->writable = [type, timeout] { return type.writable() && timeout.writable(); };
+    backend->write = [type, timeout, minutes](const std::optional<std::string>& value, gx::WriteDone) {
+        const int i = value ? std::atoi(value->c_str()) : 0;
+        if (i == 0) return type.setString("nothing");
+        if (i < 0 || i >= static_cast<int>(minutes.size())) return gx::WriteResult::failure("Invalid suspend timeout");
+        auto result = timeout.setInt(minutes[static_cast<size_t>(i)] * 60);
+        return result.ok() ? type.setString("suspend") : result;
+    };
+    backend->watch = [type, timeout](std::function<void()> fn) {
+        type.watch(fn);
+        timeout.watch(std::move(fn));
+    };
+    std::vector<ui::Option> options;
+    for (size_t i = 0; i < names.size(); ++i) options.push_back({names[i], std::to_string(i)});
+    return ui::pickerRow(title, gx::Key(backend), options);
+}
+
 class DisplaysPanel {
     struct KeepPrompt;
 
@@ -290,6 +330,7 @@ public:
         std::vector<Element> out{m_body};
         if (auto b = brightnessSection()) out.push_back(b);
         out.push_back(desk::kde() ? kde::nightLightSection() : nightLightSection());
+        out.push_back(energySection());
         return out;
     }
 
@@ -797,6 +838,19 @@ private:
                                           "Left is warmer")});
     }
 
+    Element energySection() {
+        if (desk::kde()) return Element();
+        return ui::section("Screen Sleep & Energy Saving",
+                           {ui::pickerRow("Turn display off after", gx::Key("org.gnome.desktop.session", "idle-delay"),
+                                         {{"1 minute", "60"}, {"2 minutes", "120"}, {"3 minutes", "180"},
+                                          {"5 minutes", "300"}, {"10 minutes", "600"}, {"15 minutes", "900"},
+                                          {"30 minutes", "1800"}, {"Never", "0"}},
+                                         "Turns off the display to save power when not in use"),
+                            ui::toggleRow("Dim screen when inactive", gx::Key(kPowerPlugin, "idle-dim"),
+                                          "Slightly dims brightness before turning the screen off"),
+                            suspendRow("Automatic Suspend When Inactive", "sleep-inactive-ac")});
+    }
+
     struct KeepPrompt {
         int seconds = 20;
         bool decided = false;
@@ -997,19 +1051,19 @@ public:
         m_testMic.onClick([this] {
             gx::background([this] {
                 gx::toUi([this] {
-                    m_testMic.setTitle("Recording...");
+                    m_testMic.setTitle(mayo::uiText("Recording..."));
                     m_testMic.setDisabled(true);
                 });
                 std::string tmpWav = "/tmp/pulsar_mic_test.wav";
                 std::remove(tmpWav.c_str());
                 (void)gx::runSync({"timeout", "2", "parecord", "--file-format=wav", tmpWav});
                 gx::toUi([this] {
-                    m_testMic.setTitle("Playing...");
+                    m_testMic.setTitle(mayo::uiText("Playing..."));
                 });
                 (void)gx::runSync({"paplay", tmpWav});
                 std::remove(tmpWav.c_str());
                 gx::toUi([this] {
-                    m_testMic.setTitle("Test Microphone");
+                    m_testMic.setTitle(mayo::uiText("Test Microphone"));
                     m_testMic.setDisabled(false);
                 });
             });
@@ -1064,6 +1118,9 @@ public:
             if (!inputs.empty()) m_inputs = std::move(inputs);
         }
 
+        if (m_defaultSink.empty() && !m_outputs.empty()) m_defaultSink = m_outputs.front().name;
+        if (m_defaultSource.empty() && !m_inputs.empty()) m_defaultSource = m_inputs.front().name;
+
         update(parseStreams(streamsRes.out));
     }
 
@@ -1088,6 +1145,8 @@ public:
                 if (!defSource.empty()) m_defaultSource = std::move(defSource);
                 if (!outputs.empty()) m_outputs = std::move(outputs);
                 if (!inputs.empty()) m_inputs = std::move(inputs);
+                if (m_defaultSink.empty() && !m_outputs.empty()) m_defaultSink = m_outputs.front().name;
+                if (m_defaultSource.empty() && !m_inputs.empty()) m_defaultSource = m_inputs.front().name;
                 update(std::move(streams));
             });
         });
@@ -1229,8 +1288,8 @@ private:
         }};
     Slider m_balance = Slider(0, -1, 1).width(240).step(0.05f);
     FormRow m_balanceRow{"Balance", HStack({Label("L").secondary(), m_balance, Label("R").secondary()}).spacing(6).align(Alignment::Center)};
-    Button m_testSound = Button("Test Speakers");
-    Button m_testMic = Button("Test Microphone");
+    Button m_testSound = Button(mayo::uiText("Test Speakers"));
+    Button m_testMic = Button(mayo::uiText("Test Microphone"));
     Throttle m_balanceThrottle;
     ui::DynamicSection m_apps{"Apps", "No apps are playing sound."};
 };
@@ -1252,7 +1311,6 @@ namespace {
 
 constexpr const char* kUPower = "org.freedesktop.UPower";
 constexpr const char* kUPowerDevice = "org.freedesktop.UPower.Device";
-constexpr const char* kPowerPlugin = "org.gnome.settings-daemon.plugins.power";
 
 std::string hoursMinutes(std::int64_t seconds) {
     const std::int64_t h = seconds / 3600;
@@ -1271,44 +1329,6 @@ const char* stateName(std::int64_t state) {
         case 6: return "Discharging";
         default: return "Unknown";
     }
-}
-
-/// Picker for "suspend after" that drives two keys: the action type and its timeout.
-FormRow suspendRow(const std::string& title, const std::string& prefix) {
-    gx::Key type(kPowerPlugin, prefix + "-type");
-    gx::Key timeout(kPowerPlugin, prefix + "-timeout");
-    const std::vector<int> minutes{0, 15, 20, 25, 30, 45, 60, 80, 90, 100, 120};
-    std::vector<std::string> names;
-    for (int m : minutes) names.push_back(m == 0 ? "Off" : ui::formatDuration(m * 60));
-    if (!type || !timeout) return ui::pickerRow(title, {}, {});
-    auto backend = std::make_shared<gx::KeyBackend>();
-    backend->type = "i";
-    backend->fallback = "0";
-    backend->read = [type, timeout, minutes]() -> std::optional<std::string> {
-        if (type.getString() == "nothing") return "0";
-        int best = 1;
-        for (size_t i = 1; i < minutes.size(); ++i) {
-            if (std::abs(minutes[i] * 60 - timeout.getInt()) <
-                std::abs(minutes[static_cast<size_t>(best)] * 60 - timeout.getInt()))
-                best = static_cast<int>(i);
-        }
-        return std::to_string(best);
-    };
-    backend->writable = [type, timeout] { return type.writable() && timeout.writable(); };
-    backend->write = [type, timeout, minutes](const std::optional<std::string>& value, gx::WriteDone) {
-        const int i = value ? std::atoi(value->c_str()) : 0;
-        if (i == 0) return type.setString("nothing");
-        if (i < 0 || i >= static_cast<int>(minutes.size())) return gx::WriteResult::failure("Invalid suspend timeout");
-        auto result = timeout.setInt(minutes[static_cast<size_t>(i)] * 60);
-        return result.ok() ? type.setString("suspend") : result;
-    };
-    backend->watch = [type, timeout](std::function<void()> fn) {
-        type.watch(fn);
-        timeout.watch(std::move(fn));
-    };
-    std::vector<ui::Option> options;
-    for (size_t i = 0; i < names.size(); ++i) options.push_back({names[i], std::to_string(i)});
-    return ui::pickerRow(title, gx::Key(backend), options);
 }
 
 class PowerPanel {
