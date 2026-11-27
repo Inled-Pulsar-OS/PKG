@@ -384,16 +384,17 @@ PickerView::PickerView(std::vector<std::string> options, int selected)
 void PickerView::setSelected(int index, bool notify) {
     if (m_options.empty()) return;
     index = std::clamp(index, 0, static_cast<int>(m_options.size()) - 1);
-    if (index == m_selected) return;
+    const bool changed = (index != m_selected);
     m_selected = index;
     invalidate();
-    if (notify && m_onChange) m_onChange(m_selected);
+    if (changed && notify && m_onChange) m_onChange(m_selected);
 }
 
 void PickerView::setOptions(std::vector<std::string> options) {
     m_options = std::move(options);
     for (auto& option : m_options) option = uiText(option);
     m_selected = std::clamp(m_selected, 0, std::max(0, static_cast<int>(m_options.size()) - 1));
+    invalidate();
     invalidateLayout();
 }
 
