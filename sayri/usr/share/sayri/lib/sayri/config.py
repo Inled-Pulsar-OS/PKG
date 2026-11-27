@@ -177,12 +177,6 @@ DEFAULTS: dict[str, dict[str, object]] = {
     "security": {
         "gateway_owner_host_mode": True,  # When paired owner speaks via gateway, allow LEVEL_3_HOST_USER
     },
-    "api": {
-        "enabled": True,
-        "host": "0.0.0.0",
-        "port": 8765,
-        "api_key": "",
-    },
 }
 
 _TYPES: dict[str, dict[str, str]] = {
@@ -227,12 +221,6 @@ _TYPES: dict[str, dict[str, str]] = {
     },
     "security": {
         "gateway_owner_host_mode": "bool",
-    },
-    "api": {
-        "enabled": "bool",
-        "host": "string",
-        "port": "int",
-        "api_key": "string",
     },
 }
 
@@ -290,30 +278,22 @@ class Config:
             if kind == "bool":
                 return self._kf.get_boolean(group, key)
         except Exception:
-            pass
-
-        if group in DEFAULTS and key in DEFAULTS[group]:
-            return DEFAULTS[group][key]
-        return default
+            if default is not None:
+                return default
+            return DEFAULTS.get(group, {}).get(key, "")
+        return DEFAULTS.get(group, {}).get(key, default)
 
     def get_string(self, group: str, key: str, default: str = "") -> str:
-        val = self.get(group, key, default)
-        return str(val) if val is not None else default
+        return str(self.get(group, key, default))
 
     def get_int(self, group: str, key: str, default: int = 0) -> int:
-        val = self.get(group, key, default)
-        return int(val) if val is not None else default
+        return int(self.get(group, key, default))
 
     def get_float(self, group: str, key: str, default: float = 0.0) -> float:
-        val = self.get(group, key, default)
-        return float(val) if val is not None else default
+        return float(self.get(group, key, default))
 
     def get_bool(self, group: str, key: str, default: bool = False) -> bool:
-        val = self.get(group, key, default)
-        return bool(val) if val is not None else default
-
-    def get_boolean(self, group: str, key: str, default: bool = False) -> bool:
-        return self.get_bool(group, key, default)
+        return bool(self.get(group, key, default))
 
     def is_plugin_enabled(self, plugin_id: str) -> bool:
         try:

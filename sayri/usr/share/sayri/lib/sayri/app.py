@@ -215,43 +215,29 @@ class SayriApp(Gtk.Application):
         self._start_ipc_server()
         self._launch_indicator()
 
-        # Auto-start installed gateways with configured secrets (only if headless daemon is not running)
-        from sayri.ipc import daemon_is_running
-        if not daemon_is_running():
-            try:
-                from sayri.gateway_supervisor import gateway_supervisor
-                gateway_supervisor.auto_start_all()
-            except Exception as e:
-                print(f"[Sayri] Gateway supervisor auto-start notice: {e}")
+        # Auto-start installed gateways with configured secrets
+        try:
+            from sayri.gateway_supervisor import gateway_supervisor
+            gateway_supervisor.auto_start_all()
+        except Exception as e:
+            print(f"[Sayri] Gateway supervisor auto-start notice: {e}")
 
-            try:
-                from sayri import plugin_service
-                plugin_service.auto_start_services()
-            except Exception as e:
-                print(f"[Sayri] Plugin service auto-start notice: {e}")
+        try:
+            from sayri import plugin_service
+            plugin_service.auto_start_services()
+        except Exception as e:
+            print(f"[Sayri] Plugin service auto-start notice: {e}")
 
-            # Auto-start cron and automated routines
-            try:
-                from sayri.domain.cron_scheduler import cron_scheduler
-                cron_scheduler.app = self
-                cron_scheduler.start()
-            except Exception as e:
-                print(f"[Sayri] Cron scheduler startup notice: {e}")
-
-            # Auto-start remote API server
-            if self.cfg.get_bool("api", "enabled"):
-                try:
-                    from sayri.api_server import get_api_server
-                    self._api_server = get_api_server(self, self.cfg)
-                    self._api_server.start()
-                except Exception as e:
-                    print(f"[Sayri] API server startup notice: {e}")
+        # Auto-start cron and automated routines
+        try:
+            from sayri.domain.cron_scheduler import cron_scheduler
+            cron_scheduler.app = self
+            cron_scheduler.start()
+        except Exception as e:
+            print(f"[Sayri] Cron scheduler startup notice: {e}")
 
     def _launch_indicator(self) -> None:
         if hasattr(self, "_indicator_proc") and self._indicator_proc and self._indicator_proc.poll() is None:
-            return
-        from . import sysinfo
-        if sysinfo.is_indicator_running():
             return
         try:
             env = dict(os.environ)
@@ -377,7 +363,6 @@ class SayriApp(Gtk.Application):
         instance_id: Optional[str] = None,
         session_id: Optional[str] = None,
         conn: Optional[socket.socket] = None,
-        on_event: Optional[Callable[[Dict[str, Any]], None]] = None,
     ) -> str:
         """Processes an incoming message from a channel gateway (Telegram/Discord) via AgentEngine."""
         import copy
@@ -385,11 +370,6 @@ class SayriApp(Gtk.Application):
         result_holder = {"text": "", "error": None}
 
         def _send_event(event_dict: Dict[str, Any]) -> None:
-            if on_event:
-                try:
-                    on_event(event_dict)
-                except Exception:
-                    pass
             if conn:
                 try:
                     payload = json.dumps(event_dict) + "\n"
@@ -425,39 +405,14 @@ class SayriApp(Gtk.Application):
         if not agent_profile:
             agent_profile = self.active_agent or AgentCreator.get_agent("default")
 
-        # 2. Enforce Agent Sandbox Level (sandbox is bound to the agent; remote messages cannot elevate)
+        # 2. Apply custom Sandbox Level override if specified
         if sandbox_level:
             try:
+                agent_profile = copy.deepcopy(agent_profile)
                 lvl_enum = getattr(SandboxLevel, sandbox_level, None) or SandboxLevel(sandbox_level)
-                levels_order = [
-                    SandboxLevel.LEVEL_0_NO_EXEC,
-                    SandboxLevel.LEVEL_RESTRICTED_COMMANDS,
-                    SandboxLevel.LEVEL_1_READONLY,
-                    SandboxLevel.LEVEL_2_ISOLATED_DEV,
-                    SandboxLevel.LEVEL_3_HOST_USER,
-                    SandboxLevel.LEVEL_4_HOST_ROOT,
-                ]
-                agent_idx = levels_order.index(agent_profile.sandbox.level) if agent_profile.sandbox.level in levels_order else 4
-                req_idx = levels_order.index(lvl_enum) if lvl_enum in levels_order else 4
-                allow_owner_host = self.cfg.get_boolean("security", "gateway_owner_host_mode") if hasattr(self, "cfg") and self.cfg else True
-                if req_idx < agent_idx:
-                    agent_profile = copy.deepcopy(agent_profile)
-                    agent_profile.sandbox.level = lvl_enum
-                elif lvl_enum == SandboxLevel.LEVEL_3_HOST_USER and allow_owner_host:
-                    agent_profile = copy.deepcopy(agent_profile)
-                    agent_profile.sandbox.level = SandboxLevel.LEVEL_3_HOST_USER
-                elif req_idx > agent_idx:
-                    print(f"[Sayri Security] Blocked remote sandbox elevation attempt: {agent_profile.sandbox.level.value} -> {lvl_enum.value}")
+                agent_profile.sandbox.level = lvl_enum
             except Exception as exc:
                 print(f"[Sayri Remote] Could not set custom sandbox level {sandbox_level}: {exc}")
-
-        if agent_profile.sandbox.level == SandboxLevel.LEVEL_RESTRICTED_COMMANDS:
-            allowed = list(getattr(agent_profile, "allowed_commands", []) or agent_profile.sandbox.allowed_binaries or [])
-            if not any("sayri-memory" in cmd for cmd in allowed):
-                agent_profile = copy.deepcopy(agent_profile)
-                allowed.append("sayri-memory *")
-                agent_profile.allowed_commands = allowed
-                agent_profile.sandbox.allowed_binaries = allowed
 
         if not session_id:
             inst_tag = f"-{instance_id}" if instance_id else ""
@@ -1146,8 +1101,6 @@ class SayriApp(Gtk.Application):
             self.overlay.apply_config()
 
     def apply_autostart(self) -> None:
-        if os.environ.get("SAYRI_SKIP_AUTOSTART") == "1":
-            return
         from .autostart import apply_autostart
         try:
             dest = apply_autostart(self.cfg)
@@ -1209,12 +1162,6 @@ class SayriApp(Gtk.Application):
         self.quit()
 
     def _on_shutdown(self, _app) -> None:
-        if hasattr(self, "_api_server") and self._api_server:
-            try:
-                self._api_server.stop()
-            except Exception:
-                pass
-            self._api_server = None
         self._stop_session()
         self.tts.cancel()
         sound.stop_all()
@@ -1282,8 +1229,6 @@ def main() -> int:
             cmd = b"settings"
         elif is_quit:
             cmd = b"quit"
-        elif is_toggle:
-            cmd = b"toggle"
         else:
             cmd = None
         if cmd is not None:

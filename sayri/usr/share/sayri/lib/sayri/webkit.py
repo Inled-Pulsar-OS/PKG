@@ -253,9 +253,8 @@ class _XRRMonitorInfo(ctypes.Structure):
 
 
 def pin_x11_window(win: Gtk.Window, *, top_margin: int = 44,
-                   left_margin: int | None = None,
                    right_margin: int = 16, width: int, height: int) -> bool:
-    """Position an X11/XWayland window at the top of the PRIMARY monitor."""
+    """Position an X11/XWayland window at the top-right corner of the PRIMARY monitor."""
     try:
         libx11 = ctypes.cdll.LoadLibrary("libX11.so.6")
         libx11.XInitThreads()
@@ -433,11 +432,7 @@ def pin_x11_window(win: Gtk.Window, *, top_margin: int = 44,
             rm_px = int(right_margin * scale)
             tm_px = int(top_margin * scale)
 
-            if left_margin is not None:
-                lm_px = int(left_margin * scale)
-                x = max(mon_x, mon_x + lm_px)
-            else:
-                x = max(mon_x, mon_x + mon_w - actual_w - rm_px)
+            x = max(mon_x, mon_x + mon_w - actual_w - rm_px)
             y = mon_y + tm_px
 
             # 1. Set WM_NORMAL_HINTS with USPosition (1) | USSize (2) | PPosition (4) | PSize (8)
@@ -465,14 +460,15 @@ def pin_x11_window(win: Gtk.Window, *, top_margin: int = 44,
                 ctypes.cast(states, ctypes.c_void_p), 4
             )
 
-            # Set UTILITY / NOTIFICATION window type so Mutter pins it and manages focus properly
+            # Set DOCK / NOTIFICATION window type so Mutter pins it in the top Overlay layer
             net_wm_wtype = libx11.XInternAtom(dpy, b"_NET_WM_WINDOW_TYPE", 0)
-            wtype_utility = libx11.XInternAtom(dpy, b"_NET_WM_WINDOW_TYPE_UTILITY", 0)
+            wtype_dock = libx11.XInternAtom(dpy, b"_NET_WM_WINDOW_TYPE_DOCK", 0)
             wtype_notification = libx11.XInternAtom(dpy, b"_NET_WM_WINDOW_TYPE_NOTIFICATION", 0)
-            wtypes = (ctypes.c_ulong * 2)(wtype_utility, wtype_notification)
+            wtype_utility = libx11.XInternAtom(dpy, b"_NET_WM_WINDOW_TYPE_UTILITY", 0)
+            wtypes = (ctypes.c_ulong * 3)(wtype_dock, wtype_notification, wtype_utility)
             libx11.XChangeProperty(
                 dpy, xid, net_wm_wtype, XA_ATOM, 32, 2,
-                ctypes.cast(wtypes, ctypes.c_void_p), 2
+                ctypes.cast(wtypes, ctypes.c_void_p), 3
             )
 
             # Send EWMH ClientMessage to Root Window to notify Mutter window manager
@@ -526,19 +522,14 @@ def pin_x11_window(win: Gtk.Window, *, top_margin: int = 44,
 
 
 def pin_window(win: Gtk.Window, *, top_margin: int = 44,
-               left_margin: int | None = None,
                right_margin: int = 16, width: int, height: int) -> bool:
-    """Pin `win` to the top of the PRIMARY monitor (left, right or centred)."""
+    """Pin `win` to the top-right corner via layer-shell or X11/XWayland."""
     display = Gdk.Display.get_default()
     if display and "Wayland" in type(display).__name__:
         if layer_supported():
-            return pin_layer_shell(win, top_margin=top_margin,
-                                   left_margin=left_margin,
-                                   right_margin=right_margin,
+            return pin_layer_shell(win, top_margin=top_margin, right_margin=right_margin,
                                    width=width, height=height)
-    return pin_x11_window(win, top_margin=top_margin,
-                          left_margin=left_margin,
-                          right_margin=right_margin,
+    return pin_x11_window(win, top_margin=top_margin, right_margin=right_margin,
                           width=width, height=height)
 
 

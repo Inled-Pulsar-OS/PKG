@@ -3,7 +3,6 @@ and animated Chroma-Ring Cajita, pinned to the TOP-RIGHT corner of the monitor.
 """
 
 import json
-import os
 import time
 
 import gi
@@ -12,40 +11,14 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("WebKit", "6.0")
 from gi.repository import Gdk, GLib, Gtk, WebKit  # noqa: E402
 
-from .cajita import BAR_HEIGHT, BAR_WIDTH, SayriCajita
-from .webkit import (
-    get_primary_geometry_gnome,
-    pin_window,
-    webview_setup,
-    SCHEME,
-    ensure_scheme,
-)
+from .cajita import SayriCajita
+from .webkit import pin_window, webview_setup, SCHEME, ensure_scheme
 
-BUBBLE_WIDTH = BAR_WIDTH
-BUBBLE_HEIGHT = 620
+BUBBLE_WIDTH = 440
+BUBBLE_HEIGHT = 580
 GAP = 22
-TOP_RATIO = 0.16
-
-
-def _monitor_geometry() -> tuple[int, int, int, int]:
-    geo = get_primary_geometry_gnome()
-    if geo:
-        return geo
-    try:
-        monitor = Gdk.Display.get_default().get_monitors().get_item(0)
-        geom = monitor.get_geometry()
-        return (geom.x, geom.y, geom.width, geom.height)
-    except Exception:  # noqa: BLE001
-        return (0, 0, 1920, 1080)
-
-
-def _overlay_metrics(width: int, height: int) -> tuple[int, int]:
-    """Return (left_margin, top_margin) for a centred Siri-style bar."""
-    _mx, _my, mon_w, mon_h = _monitor_geometry()
-    left = max(0, (mon_w - BUBBLE_WIDTH) // 2)
-    top = int(mon_h * TOP_RATIO)
-    top = max(16, min(top, mon_h - height - 16))
-    return left, top
+MARGIN = 16
+TOP_MARGIN = 44
 
 
 class SayriOverlay:
@@ -55,21 +28,12 @@ class SayriOverlay:
         self.app = app
         self.cfg = app.cfg
 
-        # The floating WebKit orb is off by default: the bar already carries its
-        # own mic button, so the orb only added a second WebKit process tree for
-        # a decoration. SAYRI_SHOW_ORB=1 brings it back; SAYRI_DEV_NO_ORB=1 keeps
-        # it off explicitly (used by the headless preview).
-        self._no_orb = os.environ.get("SAYRI_SHOW_ORB", "0") != "1"
-        if os.environ.get("SAYRI_DEV_NO_ORB") == "1":
-            self._no_orb = True
-
         orb_size = self.cfg.get_int("ui", "orb_size")
         if orb_size < 100 or orb_size > 300:
             orb_size = 140
 
-        width = BUBBLE_WIDTH + 24 if self._no_orb else BUBBLE_WIDTH + GAP + orb_size + 24
+        width = BUBBLE_WIDTH + GAP + orb_size + 24
         height = BUBBLE_HEIGHT
-        self._left_margin, self._top_margin = _overlay_metrics(width, height)
 
         # ── window ──────────────────────────────────────────────────
         self.win = Gtk.ApplicationWindow(application=app)
@@ -105,14 +69,13 @@ class SayriOverlay:
 
         self.win.connect("close-request", lambda *_: (self.win.set_visible(False), True)[-1])
 
-        # ── pin to the top-centre of the primary monitor ──────────────
-        pin_window(self.win, top_margin=self._top_margin,
-                   left_margin=self._left_margin,
+        # ── pin to top-right (always on top, fixed) ───────────────────
+        pin_window(self.win, top_margin=TOP_MARGIN, right_margin=MARGIN,
                    width=width, height=height)
 
         # ── layout: horizontal box [ cajita · orb ] ─────────────────
         self.hbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=GAP)
-        self.hbox.set_halign(Gtk.Align.START)
+        self.hbox.set_halign(Gtk.Align.END)
         self.hbox.set_valign(Gtk.Align.START)
         self.hbox.set_hexpand(False)
         self.hbox.set_vexpand(False)
@@ -127,30 +90,23 @@ class SayriOverlay:
         self._orb_size = orb_size
         self._orb_ready = False
         self._orb_pending: list[tuple[str, dict]] = []
-        self.web = None
-        self._orb_box = None
-        if not self._no_orb:
-            self.web = WebKit.WebView.new()
-            ensure_scheme(self.web.get_context())
-            ucm = webview_setup(self.web, on_message=self._on_orb_message)
-            # Wrap WebKit in a fixed-size container (WebKit ignores set_size_request)
-            self._orb_box = Gtk.Box()
-            self._orb_box.set_size_request(orb_size, orb_size)
-            self._orb_box.set_halign(Gtk.Align.END)
-            self._orb_box.set_valign(Gtk.Align.START)
-            self._orb_box.set_hexpand(False)
-            self._orb_box.set_vexpand(False)
-            self._orb_box.append(self.web)
-            self.web.set_hexpand(True)
-            self.web.set_vexpand(True)
-            self.web.load_uri(f"{SCHEME}://app/index.html?mode=orb")
-            self.hbox.append(self._orb_box)
+        self.web = WebKit.WebView.new()
+        ensure_scheme(self.web.get_context())
+        ucm = webview_setup(self.web, on_message=self._on_orb_message)
+        # Wrap WebKit in a fixed-size container (WebKit ignores set_size_request)
+        self._orb_box = Gtk.Box()
+        self._orb_box.set_size_request(orb_size, orb_size)
+        self._orb_box.set_halign(Gtk.Align.END)
+        self._orb_box.set_valign(Gtk.Align.START)
+        self._orb_box.set_hexpand(False)
+        self._orb_box.set_vexpand(False)
+        self._orb_box.append(self.web)
+        self.web.set_hexpand(True)
+        self.web.set_vexpand(True)
+        self.web.load_uri(f"{SCHEME}://app/index.html?mode=orb")
+        self.hbox.append(self._orb_box)
 
         self.win.set_child(self.hbox)
-
-        # The glass samples the wallpaper under the pill, so it needs the
-        # window's real position on the monitor.
-        self._sync_glass_origin()
 
         # Auto-hide on unfocus / click outside
         self._was_active = False
@@ -162,7 +118,7 @@ class SayriOverlay:
             if cfg is None or cfg.get_bool("ui", "close_on_click_outside"):
                 self._was_active = False
                 if hasattr(self, "cajita") and hasattr(self.cajita, "card_overlay"):
-                    self.cajita.hide_card()
+                    self.cajita.card_overlay.set_visible(False)
                 self.hide()
 
         def _on_overlay_active_changed(win, _param):
@@ -185,14 +141,6 @@ class SayriOverlay:
         focus_ctrl.connect("leave", _on_focus_leave)
         self.win.add_controller(focus_ctrl)
 
-    def _sync_glass_origin(self) -> None:
-        try:
-            self.cajita.pill_bg.set_screen_origin(self._left_margin, self._top_margin)
-            card_y = self._top_margin + BAR_HEIGHT + 4
-            self.cajita.card_bg.set_screen_origin(self._left_margin, card_y)
-        except Exception:
-            pass
-
     def _on_orb_message(self, text: str) -> None:
         try:
             msg = json.loads(text)
@@ -208,8 +156,6 @@ class SayriOverlay:
 
     def _orb_set_state(self, state: str, opts: dict | None = None) -> None:
         opts = opts or {}
-        if self.web is None:  # orb removed: nothing to drive, nothing to queue
-            return
         if not self._orb_ready:
             self._orb_pending.append((state, opts))
             return
@@ -270,8 +216,6 @@ class SayriOverlay:
             self.win.present_with_time(0)
         except Exception:
             self.win.present()
-        self._sync_glass_origin()
-        self.cajita.animate_in()
         self.reassert_position()
         GLib.timeout_add(50, self.reassert_position)
         GLib.timeout_add(150, self.reassert_position)
@@ -296,20 +240,14 @@ class SayriOverlay:
             self.show()
 
     def apply_config(self) -> None:
-        if self._no_orb:
-            return
         orb_size = self.cfg.get_int("ui", "orb_size")
         if orb_size < 100 or orb_size > 300:
             orb_size = 140
         self._orb_size = orb_size
-        width = BUBBLE_WIDTH + 24 if self._no_orb else BUBBLE_WIDTH + GAP + orb_size + 24
+        width = BUBBLE_WIDTH + GAP + orb_size
         height = max(BUBBLE_HEIGHT, orb_size)
-        self._left_margin, self._top_margin = _overlay_metrics(width, height)
-        if self._orb_box is not None:
-            self._orb_box.set_size_request(orb_size, orb_size)
+        self._orb_box.set_size_request(orb_size, orb_size)
         self.win.set_default_size(width, height)
-        pin_window(self.win, top_margin=self._top_margin,
-                   left_margin=self._left_margin,
+        pin_window(self.win, top_margin=TOP_MARGIN, right_margin=MARGIN,
                    width=width, height=height)
-        self._sync_glass_origin()
         self.reassert_position()

@@ -113,11 +113,32 @@ def send_sock_command(cmd: str) -> bool:
         return False
 
 
-def _daemon_call(cmd: str, params: Optional[dict] = None, timeout: float = 3.0) -> bool:
-    """Send one command to the daemon's control socket, with parameters.
+def send_daemon_command(cmd: str) -> bool:
+    """Talk to the daemon control socket (``sayri-daemon.sock``).
 
-    ``sayri.sock`` only reaches whatever front-end happens to hold it; the
-    killall/ui_* commands need the daemon itself, so they go through here.
+    ``send_sock_command`` only reaches the desktop UI process, which may not be
+    running at all. Anything that must survive regardless of which front-end
+    happens to be open (Exit, killall) has to go through the daemon instead.
+    """
+    try:
+        from sayri import ipc
+        client = ipc.SayriClient()
+        try:
+            if not client.connect(timeout=1.5):
+                return False
+            client.request(cmd, timeout=3.0)
+            return True
+        finally:
+            client.close()
+    except Exception:
+        return False
+
+
+def _daemon_call(cmd: str, params: Optional[dict] = None, timeout: float = 3.0) -> bool:
+    """Send one command to the daemon, with parameters.
+
+    send_daemon_command covers the argument-less cases; the ui_* and killall
+    commands need a payload, so they go through here.
     """
     try:
         from sayri import ipc
@@ -143,11 +164,10 @@ class SayriIndicator:
     runs this as a child process and the two agree to shut down together.
     """
 
-    def __init__(self, ui_id: str = "", title: str = "", lock_fd: Optional[int] = None) -> None:
+    def __init__(self, ui_id: str = "", title: str = "") -> None:
         self.cfg = config.config
         self.ui_id = str(ui_id or "").strip()
         self.title = str(title or "").strip() or "Sayri"
-        self._lock_fd = lock_fd
         self._sayri_proc: subprocess.Popen | None = None
         self._settings_proc: subprocess.Popen | None = None
         _ensure_local_icon()
@@ -171,16 +191,11 @@ class SayriIndicator:
         settings.connect("activate", self._on_open_settings)
         self.menu.append(settings)
 
-        sep = Gtk.SeparatorMenuItem()
-        self.menu.append(sep)
+        self.terminate_item = Gtk.MenuItem(label="Terminate All Processes")
+        self.terminate_item.connect("activate", self._on_terminate_all)
+        self.menu.append(self.terminate_item)
 
-        # One click to take everything down, which is what people reach for
-        # when the companion is stuck or in the way.
-        kill = Gtk.MenuItem(label="Terminate all Sayri processes")
-        kill.connect("activate", lambda _i=None: self._on_kill_all())
-        self.menu.append(kill)
-
-        self.quit_item = Gtk.MenuItem(label="Exit")
+        self.quit_item = Gtk.MenuItem(label="Exit (UI only)")
         self.quit_item.connect("activate", self._on_quit)
         self.menu.append(self.quit_item)
 
@@ -229,6 +244,8 @@ class SayriIndicator:
             self._ensure_sayri()
 
     def _ensure_sayri(self) -> None:
+        # A window may already be alive even when our handle is stale; keep a
+        # single instance by reusing it, otherwise kill leftovers first.
         if self._sayri_proc and self._sayri_proc.poll() is None:
             if is_gui_running():
                 send_sock_command("show")
@@ -239,9 +256,6 @@ class SayriIndicator:
         self._sayri_proc = subprocess.Popen([sys.executable, "-m", "sayri", "--toggle"], env=env)
 
     def _on_open_settings(self, _item=None) -> None:
-        if is_gui_running():
-            send_sock_command("settings")
-            return
         if self._settings_proc and self._settings_proc.poll() is None:
             return
         env = dict(os.environ)
@@ -268,39 +282,74 @@ class SayriIndicator:
                     time.sleep(1.5)
         threading.Thread(target=_run, daemon=True).start()
 
-    def _on_kill_all(self, _item=None) -> None:
-        """Take every Sayri process down, including all daemons, gateways and indicators."""
-        if hasattr(self, "indicator") and self.indicator:
-            try:
-                self.indicator.set_status(AppIndicator.IndicatorStatus.PASSIVE)
-            except Exception:
-                pass
-        send_sock_command("hide")
-        if self._lock_fd:
-            try:
-                import fcntl
-                fcntl.flock(self._lock_fd, fcntl.LOCK_UN)
-                os.close(self._lock_fd)
-                self._lock_fd = None
-            except Exception:
-                pass
-        sysinfo.terminate_all_sayri(include_daemon=True, exclude_self=False)
-        os._exit(0)
-
     def _on_quit(self, _item=None) -> None:
-        """Hide the Sayri UI while keeping the tray indicator running."""
-        if self.ui_id:
-            _daemon_call("killall", {"ui_id": self.ui_id}, 8.0)
-            Gtk.main_quit()
-            return
-        if is_gui_running():
-            send_sock_command("hide")
-        for proc in (self._sayri_proc, self._settings_proc):
-            if proc and proc.poll() is None:
+        """Close only the displayed UI window, never the indicator itself.
+
+        The old code sent ``quit`` to the daemon, which takes Sayri all the way
+        down together with the indicator. That defeated the purpose of having a
+        tray entry in the first place.
+        """
+        # Classic sockets did not hide the overlay on this machine. Kill whatever
+        # shows the UI ("python3 -m sayri", the cajita window, web UIs) without
+        # terminating the daemon or this indicator process.
+        import glob
+        import os
+        import signal
+
+        def _kill_ui() -> None:
+            for pid_dir in glob.glob("/proc/[0-9]*"):
+                pid_str = os.path.basename(pid_dir)
+                if not pid_str.isdigit():
+                    continue
                 try:
-                    proc.terminate()
+                    with open(os.path.join(pid_dir, "cmdline"), "rb") as fh:
+                        cmdline = fh.read().decode("utf-8", errors="replace")
                 except OSError:
-                    pass
+                    continue
+                lower = cmdline.lower()
+                # Keep the indicator and the daemon untouched.
+                if "indicator" in lower or "daemon" in lower:
+                    continue
+                # Only the actual Sayri agent process contains "sayri".
+                if "sayri" in lower:
+                    try:
+                        os.kill(int(pid_str), signal.SIGTERM)
+                    except (OSError, ProcessLookupError):
+                        pass
+
+        import threading
+        threading.Thread(target=_kill_ui, daemon=True).start()
+
+    def _on_terminate_all(self, _item=None) -> None:
+        """Terminate all processes, the opposite of Exit."""
+        try:
+            send_daemon_command("quit")
+        except Exception:
+            pass
+        try:
+            send_sock_command("quit")
+        except Exception:
+            pass
+        try:
+            sysinfo.stop_ui_plugins()
+        except Exception:
+            pass
+        for pat in ("sayri --launch-ui", "sayri ui", "cajita.py", "sayri-web", "gateway.py"):
+            try:
+                sysinfo.kill_process_tree(pattern=pat)
+            except Exception:
+                pass
+        if self._sayri_proc and self._sayri_proc.poll() is None:
+            try:
+                self._sayri_proc.terminate()
+            except Exception:
+                pass
+        if self._settings_proc and self._settings_proc.poll() is None:
+            try:
+                self._settings_proc.terminate()
+            except Exception:
+                pass
+        os._exit(0)
 
 
 def main(argv: Optional[list] = None) -> None:
@@ -324,38 +373,7 @@ def main(argv: Optional[list] = None) -> None:
             print(__doc__ or "")
             return
 
-    import fcntl
-
-    # If this is a companion indicator, but the main indicator is already active,
-    # do not spawn a duplicate tray icon:
-    if ui_id:
-        main_lock_path = os.path.join(paths.state_dir(), "sayri-indicator.lock")
-        if os.path.exists(main_lock_path):
-            try:
-                mfd = os.open(main_lock_path, os.O_RDONLY)
-                try:
-                    fcntl.flock(mfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                    fcntl.flock(mfd, fcntl.LOCK_UN)
-                    os.close(mfd)
-                except (BlockingIOError, OSError):
-                    os.close(mfd)
-                    print(f"[Sayri] Main tray indicator already active; skipping companion indicator for '{ui_id}'.")
-                    return
-            except OSError:
-                pass
-
-    lock_name = f"sayri-indicator{'-' + ui_id if ui_id else ''}.lock"
-    lock_path = os.path.join(paths.state_dir(), lock_name)
-    try:
-        lock_fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
-        fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        os.ftruncate(lock_fd, 0)
-        os.write(lock_fd, f"{os.getpid()}\n".encode())
-    except (BlockingIOError, OSError):
-        print(f"[Sayri] Tray indicator already running for '{ui_id or 'main'}'. Exiting duplicate.")
-        return
-
-    app = SayriIndicator(ui_id=ui_id, title=title, lock_fd=lock_fd)
+    app = SayriIndicator(ui_id=ui_id, title=title)
     Gtk.main()
 
 
