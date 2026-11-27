@@ -45,8 +45,10 @@ install -Dm644 "$SCRIPT_DIR/sdk/pulsarui/__init__.py" \
 install -Dm755 "$SCRIPT_DIR/sdk/pulsarui/__main__.py" \
     "$STAGE_DIR/usr/lib/pulsar-ui/sdk/pulsarui/__main__.py"
 # Make `import pulsarui` work out of the box on the target system. Debian uses
-# dist-packages; distros with a plain site-packages layout get their own path.
-PYTHON_SITE="${PYTHON_SITE:-/usr/lib/python3/dist-packages}"
+# dist-packages; Arch/Pulsar OS uses site-packages.
+if [ -z "${PYTHON_SITE:-}" ]; then
+    PYTHON_SITE="$(python3 -c 'import site; print(site.getsitepackages()[0])' 2>/dev/null || echo '/usr/lib/python3.14/site-packages')"
+fi
 install -Dm644 "$SCRIPT_DIR/sdk/pulsarui/__init__.py" "$STAGE_DIR$PYTHON_SITE/pulsarui/__init__.py"
 install -Dm755 "$SCRIPT_DIR/sdk/pulsarui/__main__.py" "$STAGE_DIR$PYTHON_SITE/pulsarui/__main__.py"
 install -Dm644 "$SCRIPT_DIR/PROTOCOL.md" "$STAGE_DIR/usr/share/doc/pulsar-ui/PROTOCOL.md"

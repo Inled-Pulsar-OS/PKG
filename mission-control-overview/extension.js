@@ -247,6 +247,9 @@ export default class MissionControlOverviewExtension extends Extension {
                     if (newWs) {
                         newWs.activate(time);
                     }
+                    const controls = Main.overview._overview?._controls;
+                    controls?._thumbnailsBox?._createThumbnails?.();
+                    this._updateTopBarGeometry();
                 } catch (err) {
                     console.error('[MissionControl] Error adding workspace:', err);
                 }
@@ -412,8 +415,6 @@ export default class MissionControlOverviewExtension extends Extension {
     }
 
     _onOverviewShowing() {
-        this._cleanEmptyWorkspaces();
-
         // Hide top panel
         Main.panel.ease({
             opacity: 0,
@@ -551,6 +552,38 @@ export default class MissionControlOverviewExtension extends Extension {
                     };
                 }
                 thumbnailsBox._updateShouldShow?.();
+
+                // Patch _activateThumbnailAtPoint so clicking on thumbnails in the top bar always converts stage coords correctly
+                if (!this._origActivateThumbnailAtPoint && thumbnailsBox._activateThumbnailAtPoint) {
+                    this._origActivateThumbnailAtPoint = thumbnailsBox._activateThumbnailAtPoint;
+                    thumbnailsBox._activateThumbnailAtPoint = function(x, y, time) {
+                        const [success, localX] = this.transform_stage_point(x, y);
+                        const targetX = success ? localX : x;
+                        const thumbnail = this._thumbnails.find(t => targetX >= t.x && targetX <= t.x + t.width);
+                        if (thumbnail) {
+                            thumbnail.activate(time);
+                            Main.overview.hide();
+                        }
+                    };
+                }
+
+                // Patch _addThumbnail to auto-enhance new thumbnails
+                if (!this._origAddThumbnail && thumbnailsBox._addThumbnail) {
+                    this._origAddThumbnail = thumbnailsBox._addThumbnail;
+                    const self = this;
+                    thumbnailsBox._addThumbnail = function(thumbnail) {
+                        self._origAddThumbnail.call(this, thumbnail);
+                        self._enhanceThumbnail(thumbnail);
+                    };
+                }
+
+                // Enhance any existing thumbnails
+                if (thumbnailsBox._thumbnails) {
+                    for (const t of thumbnailsBox._thumbnails) {
+                        this._enhanceThumbnail(t);
+                    }
+                }
+
                 thumbnailsBox.show();
                 thumbnailsBox.visible = true;
                 thumbnailsBox.opacity = 255;
@@ -560,6 +593,141 @@ export default class MissionControlOverviewExtension extends Extension {
         } catch (e) {
             console.error('[MissionControl] Error configuring spaces shelf:', e);
         }
+    }
+
+    _enhanceThumbnail(thumbnail) {
+        if (!thumbnail || thumbnail._mcEnhanced) return;
+        thumbnail._mcEnhanced = true;
+
+        thumbnail.reactive = true;
+        thumbnail.can_focus = true;
+        thumbnail.track_hover = true;
+
+        // Ensure windows on this workspace are visible for thumbnail clones
+        try {
+            const ws = thumbnail.metaWorkspace;
+            if (ws) {
+                const windows = ws.list_windows().filter(w => !w.is_on_all_workspaces());
+                for (const win of windows) {
+                    const actor = win.get_compositor_private();
+                    if (actor && actor.visible === false) {
+                        actor.visible = true;
+                    }
+                }
+            }
+        } catch (e) {}
+
+        // 1. Direct Click to activate workspace and exit overview
+        const clickAction = new Clutter.ClickAction();
+        clickAction.connect('clicked', () => {
+            const time = global.get_current_time();
+            thumbnail.metaWorkspace.activate(time);
+            Main.overview.hide();
+        });
+        thumbnail.add_action(clickAction);
+
+        // 2. Hover Close Button (x)
+        const closeBtn = new St.Button({
+            style_class: 'mission-control-thumbnail-close-btn',
+            can_focus: true,
+            reactive: true,
+            track_hover: true,
+            visible: false,
+            x: 6,
+            y: 6,
+            width: 20,
+            height: 20,
+        });
+        const closeIcon = new St.Icon({
+            icon_name: 'window-close-symbolic',
+            icon_size: 11,
+        });
+        closeBtn.set_child(closeIcon);
+
+        closeBtn.connect('clicked', () => {
+            try {
+                const wsMgr = global.workspace_manager;
+                if (wsMgr.n_workspaces <= 1) return Clutter.EVENT_STOP;
+                const time = global.get_current_time();
+                const currentWs = thumbnail.metaWorkspace;
+                // Close open windows on this workspace
+                const wins = currentWs.list_windows().filter(w => !w.is_on_all_workspaces());
+                for (const win of wins) {
+                    win.delete(time);
+                }
+                wsMgr.remove_workspace(currentWs, time);
+                const controls = Main.overview._overview?._controls;
+                controls?._thumbnailsBox?._createThumbnails?.();
+            } catch (err) {
+                console.error('[MissionControl] Error closing workspace:', err);
+            }
+            return Clutter.EVENT_STOP;
+        });
+
+        thumbnail.add_child(closeBtn);
+
+        thumbnail.connect('notify::hover', () => {
+            const wsMgr = global.workspace_manager;
+            const canClose = wsMgr.n_workspaces > 1;
+            closeBtn.visible = thumbnail.hover && canClose;
+        });
+
+        // 3. Workspace Name Badge (Editable)
+        const nameBin = new St.Bin({
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.END,
+            x_expand: true,
+            y_expand: true,
+            reactive: true,
+        });
+
+        const wmSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.wm.preferences' });
+        const wsIdx = thumbnail.metaWorkspace.index();
+        const getWsName = () => {
+            const names = wmSettings.get_strv('workspace-names');
+            return (names && names[wsIdx] && names[wsIdx].trim()) ? names[wsIdx] : `Escritorio ${wsIdx + 1}`;
+        };
+
+        const nameLabel = new St.Label({
+            text: getWsName(),
+            style_class: 'mission-control-workspace-name',
+            reactive: true,
+        });
+        nameBin.set_child(nameLabel);
+        thumbnail.add_child(nameBin);
+
+        // Click on name to edit inline
+        const nameClick = new Clutter.ClickAction();
+        nameClick.connect('clicked', () => {
+            const entry = new St.Entry({
+                text: getWsName(),
+                style_class: 'mission-control-workspace-name-entry',
+                can_focus: true,
+            });
+            nameBin.set_child(entry);
+            entry.grab_key_focus();
+
+            let saved = false;
+            const finishEdit = () => {
+                if (saved) return;
+                saved = true;
+                const newName = entry.get_text().trim() || `Escritorio ${wsIdx + 1}`;
+                const currentNames = [...wmSettings.get_strv('workspace-names')];
+                while (currentNames.length <= wsIdx) currentNames.push('');
+                currentNames[wsIdx] = newName;
+                wmSettings.set_strv('workspace-names', currentNames);
+                nameLabel.text = newName;
+                nameBin.set_child(nameLabel);
+            };
+
+            entry.clutter_text.connect('activate', finishEdit);
+            entry.clutter_text.connect('key-focus-out', finishEdit);
+        });
+        nameLabel.add_action(nameClick);
+    }
+
+    _cleanEmptyWorkspaces() {
+        // Preserved empty: user controls workspaces via + and close buttons
     }
 
     _setupOverviewBackground() {
@@ -645,70 +813,7 @@ export default class MissionControlOverviewExtension extends Extension {
         }
     }
 
-    _cleanEmptyWorkspaces() {
-        try {
-            if (!Meta.prefs_get_dynamic_workspaces())
-                return;
 
-            const wsMgr = global.workspace_manager;
-            const n = wsMgr.n_workspaces;
-            if (n <= 1)
-                return;
-
-            const time = global.get_current_time();
-            const activeWs = wsMgr.get_active_workspace();
-
-            // Find index of the last workspace with user windows
-            let lastWithWindows = -1;
-            for (let i = n - 1; i >= 0; i--) {
-                const ws = wsMgr.get_workspace_by_index(i);
-                const wins = ws.list_windows().filter(w => !w.is_on_all_workspaces() && !w.skip_taskbar);
-                if (wins.length > 0) {
-                    lastWithWindows = i;
-                    break;
-                }
-            }
-
-            // If no workspace has any windows, keep only workspace 0
-            if (lastWithWindows === -1) {
-                for (let i = n - 1; i >= 1; i--) {
-                    const ws = wsMgr.get_workspace_by_index(i);
-                    if (ws !== activeWs) {
-                        wsMgr.remove_workspace(ws, time);
-                    }
-                }
-                return;
-            }
-
-            // Remove any empty workspace in the middle (index < lastWithWindows)
-            // and any extra empty workspaces at the end (index > lastWithWindows + 1)
-            for (let i = n - 1; i >= 0; i--) {
-                const ws = wsMgr.get_workspace_by_index(i);
-                if (ws === activeWs)
-                    continue;
-
-                const wins = ws.list_windows().filter(w => !w.is_on_all_workspaces() && !w.skip_taskbar);
-                if (wins.length === 0) {
-                    if (i < lastWithWindows) {
-                        wsMgr.remove_workspace(ws, time);
-                        lastWithWindows--;
-                    } else if (i > lastWithWindows + 1) {
-                        wsMgr.remove_workspace(ws, time);
-                    }
-                }
-            }
-
-            // Ensure there is exactly ONE empty workspace at the end
-            const newN = wsMgr.n_workspaces;
-            const lastWs = wsMgr.get_workspace_by_index(newN - 1);
-            const lastWins = lastWs.list_windows().filter(w => !w.is_on_all_workspaces() && !w.skip_taskbar);
-            if (lastWins.length > 0) {
-                wsMgr.append_new_workspace(false, time);
-            }
-        } catch (e) {
-            console.error('[MissionControl] Error cleaning empty workspaces:', e);
-        }
-    }
 
     disable() {
         if (this._monitorsChangedId) {

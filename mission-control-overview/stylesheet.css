@@ -124,3 +124,55 @@
     background-color: rgba(10, 132, 255, 0.22) !important;
     box-shadow: 0 0 16px rgba(10, 132, 255, 0.75), inset 0 0 8px rgba(10, 132, 255, 0.35) !important;
 }
+
+/* Thumbnail close button on hover */
+.mission-control-thumbnail-close-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: rgba(255, 59, 48, 0.90);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    transition-duration: 120ms;
+}
+
+.mission-control-thumbnail-close-btn:hover {
+    background-color: rgba(255, 69, 58, 1.0);
+    box-shadow: 0 3px 8px rgba(255, 59, 48, 0.7);
+}
+
+.mission-control-thumbnail-close-btn StIcon {
+    icon-size: 11px;
+    color: #ffffff;
+}
+
+/* Workspace names under/in thumbnails */
+.mission-control-workspace-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    padding: 2px 6px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.50);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition-duration: 120ms;
+}
+
+.mission-control-workspace-name:hover {
+    background-color: rgba(0, 0, 0, 0.75);
+    border-color: rgba(255, 255, 255, 0.40);
+}
+
+.mission-control-workspace-name-entry {
+    font-size: 11px;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid #0a84ff;
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-bottom: 4px;
+    width: 100px;
+}

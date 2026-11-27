@@ -1,6 +1,6 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-meta
-pkgver=1.0.17
+pkgver=1.0.18
 pkgrel=1
 pkgdesc="Metapackage that pulls in every Pulsar OS package (delivers newly added packages to existing installations)"
 arch=(any)
@@ -15,6 +15,7 @@ depends=(
   gnome-rounded-blur
   pulsar-dmg-viewer
   pulsar-pear-sound-theme
+  pulsar-ui
   pulsaros-boot-icons
   pulsaros-bootsound
   pulsaros-branding
@@ -30,6 +31,7 @@ depends=(
   pulsaros-live-wallpaper
   pulsaros-plymouth
   pulsaros-recovery
+  pulsaros-reims-vgpu
   pulsaros-sddm
   pulsaros-spotlight-launcher
   pulsaros-theme
