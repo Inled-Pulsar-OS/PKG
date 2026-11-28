@@ -1,98 +1,83 @@
 #!/usr/bin/env bash
 # Pulsar Phone Native App Runner
-# Launches an Android app in an isolated virtual display window with audio and touch redirection.
+# Launches an Android app or full phone screen in a native desktop window without ADB or scrcpy.
 
 PKG="$1"
 NAME="$2"
 
-if [ -z "$PKG" ]; then
-    echo "Usage: pulsar-phone-runner <package_name> [window_title]"
-    exit 1
-fi
-
 if [ -z "$NAME" ]; then
-    NAME="$PKG"
+    NAME="${PKG:-Teléfono}"
 fi
 
-# Detect device serial or auto-connect wireless
-SERIAL="${PULSAR_SERIAL:-}"
+STATUS_FILES=("/tmp/pulsar_phone_status.json" "$HOME/.config/pulsaros/phone_status.json")
+FOUND_JSON=""
 
-resolve_device() {
-    # Check if a device is already online
-    local dev
-    dev=$(adb devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1; exit}')
-    if [ -n "$dev" ]; then
-        echo "$dev"
-        return 0
+for f in "${STATUS_FILES[@]}"; do
+    if [ -f "$f" ]; then
+        FOUND_JSON="$f"
+        break
     fi
+done
 
-    # Attempt to reconnect via stored phone IP
+PHONE_IP=""
+STREAM_URL=""
+CONTROL_URL=""
+DEVICE_ID=""
+DEVICE_NAME=""
+
+if [ -n "$FOUND_JSON" ]; then
+    eval "$(python3 -c "
+import json
+try:
+    with open('$FOUND_JSON') as fp:
+        data = json.load(fp)
+    phones = data.get('phones', [])
+    if phones:
+        p = phones[0]
+        print(f'PHONE_IP=\"{p.get(\"ip\", \"\")}\"')
+        print(f'STREAM_URL=\"{p.get(\"streamUrl\", \"\")}\"')
+        print(f'CONTROL_URL=\"{p.get(\"controlUrl\", \"\")}\"')
+        print(f'DEVICE_ID=\"{p.get(\"deviceId\", \"\")}\"')
+        print(f'DEVICE_NAME=\"{p.get(\"name\", \"\")}\"')
+except Exception:
+    pass
+")"
+fi
+
+if [ -z "$STREAM_URL" ]; then
+    # Fallback to stored phone ip if any
     for ip_file in "$HOME/.config/pulsaros/last_phone_ip.txt" "/tmp/pulsar_phone_ip"; do
         if [ -f "$ip_file" ]; then
-            local phone_ip
-            phone_ip=$(cat "$ip_file" | tr -d '[:space:]')
-            if [ -n "$phone_ip" ]; then
-                adb connect "${phone_ip}:5555" >/dev/null 2>&1
-                dev=$(adb devices 2>/dev/null | awk -v ip="$phone_ip" 'NR>1 && $1 ~ ip && $2=="device" {print $1; exit}')
-                if [ -n "$dev" ]; then
-                    echo "$dev"
-                    return 0
-                fi
-            fi
+            PHONE_IP=$(cat "$ip_file" | tr -d '[:space:]')
+            break
         fi
     done
-
-    # Attempt mDNS discovery
-    local mdns_addr
-    mdns_addr=$(adb mdns services 2>/dev/null | awk '/_adb\._tcp/ {print $3; exit}')
-    if [ -n "$mdns_addr" ]; then
-        adb connect "$mdns_addr" >/dev/null 2>&1
-        dev=$(adb devices 2>/dev/null | awk -v ip="$mdns_addr" 'NR>1 && $1 ~ ip && $2=="device" {print $1; exit}')
-        if [ -n "$dev" ]; then
-            echo "$dev"
-            return 0
-        fi
+    if [ -n "$PHONE_IP" ]; then
+        STREAM_URL="http://${PHONE_IP}:53319/stream/screen.mjpeg"
+        CONTROL_URL="http://${PHONE_IP}:53319/control"
+        DEVICE_NAME="Pulsar Phone"
+        DEVICE_ID="phone-${PHONE_IP//./-}"
     fi
-
-    # Fallback check
-    dev=$(adb devices 2>/dev/null | awk 'NR>1 && $2=="device" {print $1; exit}')
-    [ -n "$dev" ] && echo "$dev"
-}
-
-if [ -z "$SERIAL" ]; then
-    SERIAL=$(resolve_device)
 fi
 
-if [ -z "$SERIAL" ]; then
+if [ -z "$STREAM_URL" ]; then
     if command -v notify-send >/dev/null 2>&1; then
-        notify-send -u normal -i phone "Pulsar Phone" "No se detectó ningún teléfono conectado.\nConecta el móvil por Wi-Fi o USB para abrir $NAME."
+        notify-send -u normal -i phone "Pulsar Phone" "No se detectó ningún teléfono transmitiendo pantalla.\nAbre la app Pulsar Phone en tu móvil y pulsa en 'Transmitir al PC'."
     fi
     exit 1
 fi
 
-# Multi-instance dynamic port range to avoid "Address already in use"
-PORT_BASE=$(( 27183 + (RANDOM % 150) ))
-PORT_RANGE="${PORT_BASE}:$((PORT_BASE + 9))"
+VIEWER_BIN="$(which pulsar-phone-viewer 2>/dev/null)"
+if [ -z "$VIEWER_BIN" ] || [ ! -x "$VIEWER_BIN" ]; then
+    VIEWER_BIN="/usr/bin/pulsar-phone-viewer"
+fi
+if [ ! -x "$VIEWER_BIN" ]; then
+    VIEWER_BIN="$(dirname "$0")/pulsar-phone-viewer"
+fi
 
-LOCK_FILE="/tmp/pulsar_scrcpy_startup.lock"
-(
-  exec 200>"$LOCK_FILE"
-  flock -x 200
-  sleep 0.4
-) 2>/dev/null &
-flock -x -w 3 "$LOCK_FILE" -c true 2>/dev/null || true
+ARGS=("--stream" "$STREAM_URL" "--control" "$CONTROL_URL" "--name" "$DEVICE_NAME" "--device" "$DEVICE_ID")
+if [ -n "$PKG" ]; then
+    ARGS+=("--pkg" "$PKG")
+fi
 
-# Launch scrcpy with dedicated virtual display, audio and full touch
-exec scrcpy \
-    -s "$SERIAL" \
-    --new-display="1152x648/220" \
-    --start-app="$PKG" \
-    --window-title="$NAME" \
-    --video-bit-rate="3M" \
-    --max-fps=45 \
-    -p "$PORT_RANGE" \
-    --audio-codec=opus \
-    --audio-bit-rate=96K \
-    --audio-buffer=150 \
-    --audio-output-buffer=50 \
-    --stay-awake
+exec "$VIEWER_BIN" "${ARGS[@]}"

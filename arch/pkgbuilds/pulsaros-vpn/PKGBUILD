@@ -21,6 +21,7 @@ package() {
     install -m 755 "$_src/usr/bin/pulsar-vpn" "$pkgdir/usr/bin/pulsar-vpn"
     install -m 755 "$_src/usr/bin/pulsar-bridge" "$pkgdir/usr/bin/pulsar-bridge"
     install -m 755 "$_src/usr/bin/pulsar-phone-runner" "$pkgdir/usr/bin/pulsar-phone-runner"
+    install -m 755 "$_src/usr/bin/pulsar-phone-viewer" "$pkgdir/usr/bin/pulsar-phone-viewer"
     ln -sf pulsar-phone-runner "$pkgdir/usr/bin/droidtux-runner"
 
     mkdir -p "$pkgdir/usr/lib/pulsaros-vpn"

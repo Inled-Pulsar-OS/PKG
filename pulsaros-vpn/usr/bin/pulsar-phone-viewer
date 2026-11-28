@@ -1,0 +1,628 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Pulsar Phone Viewer (Native)
+Display and remotely control phone screen without ADB or scrcpy.
+Works over Wi-Fi and VPN with MediaProjection and AccessibilityService.
+Includes:
+- Auto-reconnect & friendly waiting screen
+- Auto-orientation (dynamically adjusts window to landscape/portrait)
+- Phone -> PC audio playback via raw PCM + Web Audio API
+- English fallback & Spanish translation
+"""
+
+import argparse
+import json
+import locale
+import os
+import sys
+import urllib.request
+
+import gi
+gi.require_version('Gtk', '4.0')
+gi.require_version('Adw', '1')
+gi.require_version('WebKit', '6.0')
+from gi.repository import Gtk, Adw, WebKit, Gio, GLib
+
+# Locale detection (fallback to English)
+CURRENT_LANG = (os.environ.get("LANG", "") or locale.getdefaultlocale()[0] or "").lower()
+IS_SPANISH = CURRENT_LANG.startswith("es")
+
+TRANSLATIONS_ES = {
+    "Pulsar Phone": "Pulsar Phone",
+    "Back": "Atrás",
+    "Home": "Inicio",
+    "Recent apps": "Aplicaciones recientes",
+    "Reload screen connection": "Recargar conexión de pantalla",
+    "Waiting for phone connection...": "Esperando conexión con el teléfono...",
+    "Open Pulsar Phone on your device and tap 'Stream to PC'": "Abre Pulsar Phone en tu móvil y pulsa en 'Transmitir al PC'",
+    "Phone screen offline": "Pantalla del teléfono desconectada",
+    "Click reload to try again": "Pulsa recargar para volver a intentar",
+    "Screen Connected": "Pantalla Conectada",
+    "Enable phone audio": "Activar sonido del móvil",
+}
+
+
+def _(text: str) -> str:
+    if IS_SPANISH:
+        return TRANSLATIONS_ES.get(text, text)
+    return text
+
+
+class PhoneViewerWindow(Adw.ApplicationWindow):
+    def __init__(self, app, stream_url, control_url, device_name, device_id,
+                 pkg=None, fullscreen=False, audio_url=None, info_url=None):
+        super().__init__(application=app, title=f"Pulsar Phone • {device_name}")
+        self.stream_url = stream_url
+        self.control_url = control_url
+
+        def stream_endpoint(path):
+            if "?" in stream_url:
+                base, qs = stream_url.split("?", 1)
+                return f"{base.replace('/stream/screen.mjpeg', path)}?{qs}"
+            return stream_url.replace("/stream/screen.mjpeg", path)
+
+        # Audio is played by the bridge's native PCM player; only use an
+        # explicitly supplied URL for backwards compatibility.
+        self.audio_url = audio_url
+        self.info_url = info_url or stream_endpoint("/stream/info")
+        self.device_name = device_name
+        self.device_id = device_id
+        self.pkg = pkg
+        self.is_landscape = False
+
+        self.set_default_size(390, 820)
+
+        # Header bar
+        header = Adw.HeaderBar()
+        title_widget = Adw.WindowTitle(title=device_name, subtitle=_("Pulsar Phone"))
+        header.set_title_widget(title_widget)
+
+        # Main box
+        main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        main_box.append(header)
+
+        # WebKit User Content Manager for JS bridge
+        ucm = WebKit.UserContentManager()
+        ucm.register_script_message_handler("orientation")
+        ucm.connect("script-message-received::orientation", self.on_orientation_changed)
+        ucm.register_script_message_handler("close")
+        ucm.connect("script-message-received::close", self.on_close_request)
+
+        # WebKit WebView
+        self.webview = WebKit.WebView(user_content_manager=ucm)
+        self.webview.set_hexpand(True)
+        self.webview.set_vexpand(True)
+
+        settings = self.webview.get_settings()
+        settings.set_enable_javascript(True)
+        settings.set_enable_developer_extras(False)
+        settings.set_media_playback_requires_user_gesture(False)
+
+        main_box.append(self.webview)
+
+        # Bottom navigation bar (Phone navigation buttons)
+        nav_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        nav_bar.set_halign(Gtk.Align.CENTER)
+        nav_bar.set_margin_top(8)
+        nav_bar.set_margin_bottom(8)
+
+        # Back button
+        btn_back = Gtk.Button(icon_name="go-previous-symbolic")
+        btn_back.set_tooltip_text(_("Back"))
+        btn_back.add_css_class("flat")
+        btn_back.connect("clicked", lambda _: self.send_key("back"))
+        nav_bar.append(btn_back)
+
+        # Home button
+        btn_home = Gtk.Button(icon_name="user-home-symbolic")
+        btn_home.set_tooltip_text(_("Home"))
+        btn_home.add_css_class("flat")
+        btn_home.connect("clicked", lambda _: self.send_key("home"))
+        nav_bar.append(btn_home)
+
+        # Recents button
+        btn_recents = Gtk.Button(icon_name="view-list-symbolic")
+        btn_recents.set_tooltip_text(_("Recent apps"))
+        btn_recents.add_css_class("flat")
+        btn_recents.connect("clicked", lambda _: self.send_key("recents"))
+        nav_bar.append(btn_recents)
+
+        # Reload button
+        btn_reload = Gtk.Button(icon_name="view-refresh-symbolic")
+        btn_reload.set_tooltip_text(_("Reload screen connection"))
+        btn_reload.add_css_class("flat")
+        btn_reload.connect("clicked", lambda _: self.reload_stream())
+        nav_bar.append(btn_reload)
+
+        # Explicit audio activation (some WebKit builds require a user gesture)
+        btn_audio = Gtk.Button(icon_name="audio-volume-high-symbolic")
+        btn_audio.set_tooltip_text(_("Enable phone audio"))
+        btn_audio.add_css_class("flat")
+        btn_audio.connect("clicked", lambda _: self.enable_audio())
+        nav_bar.append(btn_audio)
+
+        main_box.append(nav_bar)
+        self.set_content(main_box)
+
+        # Keyboard shortcuts
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", self.on_key_pressed)
+        self.add_controller(key_controller)
+
+        if fullscreen:
+            self.fullscreen()
+
+        # Load webview with touch & stream handler
+        self.load_stream_page()
+
+        # If a specific package was requested, launch it now
+        if self.pkg:
+            GLib.timeout_add(800, self.launch_package)
+
+
+    def _apply_window_size(self, width, height):
+        """Resize the window when the phone rotates.
+
+        Gdk.Toplevel.begin_resize() is for interactive drag-resizing (it needs
+        edge/device/timestamp), not for programmatic sizing. In GTK4
+        set_default_size() does resize an already visible window.
+        """
+        if self.is_fullscreen():
+            return
+        self.set_default_size(width, height)
+        self.queue_resize()
+
+    def on_orientation_changed(self, manager, js_result):
+        try:
+            mode = ""
+            if hasattr(js_result, "to_string"):
+                mode = js_result.to_string() or ""
+            elif hasattr(js_result, "to_json"):
+                mode = js_result.to_json(0) or ""
+            if "landscape" in mode and not self.is_landscape:
+                self.is_landscape = True
+                self._apply_window_size(840, 460)
+            elif "portrait" in mode and self.is_landscape:
+                self.is_landscape = False
+                self._apply_window_size(390, 820)
+        except Exception as e:
+            print(f"Orientation update failed: {e}", file=sys.stderr)
+
+    def on_close_request(self, manager, js_result):
+        """The phone stopped streaming: close this viewer window."""
+        def do_close():
+            self.close()
+            return False
+
+        GLib.idle_add(do_close)
+
+    def _get_control_endpoint(self, action: str) -> str:
+        if "?" in self.control_url:
+            base, qs = self.control_url.split("?", 1)
+            return f"{base.rstrip('/')}/{action}?{qs}"
+        return f"{self.control_url.rstrip('/')}/{action}"
+
+    def load_stream_page(self):
+        touch_url = self._get_control_endpoint("touch")
+        waiting_title = _("Waiting for phone connection...")
+        waiting_desc = _("Open Pulsar Phone on your device and tap 'Stream to PC'")
+        base_origin = self.stream_url.split("/stream/")[0] if "/stream/" in self.stream_url else "http://127.0.0.1"
+
+        html = f"""<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {{ box-sizing: border-box; }}
+    html, body {{
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #0f1015; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #e0e0e6;
+    }}
+    #screen {{
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; cursor: pointer;
+      display: none;
+    }}
+    .placeholder {{
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      padding: 32px; max-width: 320px;
+    }}
+    .spinner {{
+      width: 44px; height: 44px;
+      border: 4px solid rgba(255, 255, 255, 0.12);
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }}
+    @keyframes spin {{
+      to {{ transform: rotate(360deg); }}
+    }}
+    h3 {{
+      margin: 0 0 10px 0; font-size: 17px; font-weight: 600;
+    }}
+    p {{
+      margin: 0; font-size: 13px; opacity: 0.7; line-height: 1.5;
+    }}
+  </style>
+</head>
+<body>
+  <div id="placeholder" class="placeholder">
+    <div class="spinner"></div>
+    <h3>{waiting_title}</h3>
+    <p>{waiting_desc}</p>
+  </div>
+  <img id="screen" src="{self.stream_url}" />
+
+  <script>
+    const img = document.getElementById('screen');
+    const placeholder = document.getElementById('placeholder');
+    const streamUrl = '{self.stream_url}';
+    const audioUrl = '{self.audio_url}';
+    const infoUrl = '{self.info_url}';
+    const touchEndpoint = '{touch_url}';
+
+    let isConnected = false;
+    let everConnected = false;
+    let currentOrientation = 'portrait';
+    let reconnectTimeout = null;
+    let closing = false;
+    let lastInfoOk = Date.now();
+
+    function post(name, value) {{
+      try {{
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[name]) {{
+          window.webkit.messageHandlers[name].postMessage(value);
+        }}
+      }} catch (e) {{}}
+    }}
+
+    function reportOrientation(orientation) {{
+      if (orientation && orientation !== currentOrientation) {{
+        currentOrientation = orientation;
+        post('orientation', orientation);
+      }}
+    }}
+
+    function checkOrientation() {{
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {{
+        reportOrientation((img.naturalWidth > img.naturalHeight) ? 'landscape' : 'portrait');
+      }}
+    }}
+
+    // --- Phone -> PC audio: raw PCM fed into Web Audio -----------------------
+    // WAV over an endless HTTP response is buffered forever by WebKit, so the
+    // old <audio> element never actually played. Raw PCM has no such header.
+    const SAMPLE_RATE = 44100;
+    const CHANNELS = 2;
+    let audioCtx = null;
+    let audioNode = null;
+    let lastResumeAttempt = 0;
+    const pcmQueue = [];
+    let pcmOffset = 0;
+    let pcmBytes = 0;
+
+    function ensureAudio() {{
+      if (!audioCtx) {{
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {{
+          audioCtx = new Ctx({{ sampleRate: SAMPLE_RATE }});
+          audioNode = audioCtx.createScriptProcessor(4096, 1, CHANNELS);
+          audioNode.onaudioprocess = (event) => {{
+            const left = event.outputBuffer.getChannelData(0);
+            const right = event.outputBuffer.getChannelData(1);
+            let written = 0;
+            while (written < left.length && pcmQueue.length) {{
+              const chunk = pcmQueue[0];
+              const available = chunk.length - pcmOffset;
+              const samples = Math.min(left.length - written, Math.floor(available / 4));
+              if (samples <= 0) {{
+                pcmQueue.shift();
+                pcmOffset = 0;
+                continue;
+              }}
+              const view = new DataView(chunk.buffer, chunk.byteOffset + pcmOffset, samples * 4);
+              for (let i = 0; i < samples; i++) {{
+                left[written + i] = view.getInt16(i * 4, true) / 32768;
+                right[written + i] = view.getInt16(i * 4 + 2, true) / 32768;
+              }}
+              written += samples;
+              pcmOffset += samples * 4;
+              pcmBytes -= samples * 4;
+              if (pcmOffset >= chunk.length) {{
+                pcmQueue.shift();
+                pcmOffset = 0;
+              }}
+            }}
+            for (let i = written; i < left.length; i++) {{
+              left[i] = 0;
+              right[i] = 0;
+            }}
+          }};
+          audioNode.connect(audioCtx.destination);
+        }} catch (e) {{
+          audioCtx = null;
+        }}
+      }}
+      if (audioCtx && audioCtx.state !== 'running' && Date.now() - lastResumeAttempt > 1000) {{
+        // A context created during page load may be interrupted; retry resume.
+        lastResumeAttempt = Date.now();
+        audioCtx.resume().catch(() => {{}});
+      }}
+    }}
+
+    function pushPcm(bytes) {{
+      if (!bytes || !bytes.length) return;
+      ensureAudio();
+      pcmQueue.push(bytes);
+      pcmBytes += bytes.length;
+      while (pcmBytes > 400000 && pcmQueue.length > 1) {{
+        pcmBytes -= pcmQueue[0].length;
+        pcmQueue.shift();
+        pcmOffset = 0;
+      }}
+    }}
+
+    async function playPhoneAudio() {{
+      if (!audioUrl) return;
+      while (!closing) {{
+        try {{
+          const resp = await fetch(audioUrl, {{ cache: 'no-store' }});
+          if (!resp.ok || !resp.body) throw new Error('audio unavailable');
+          const reader = resp.body.getReader();
+          while (!closing) {{
+            const {{ value, done }} = await reader.read();
+            if (done) break;
+            pushPcm(value);
+          }}
+        }} catch (e) {{}}
+        if (!closing) await new Promise(r => setTimeout(r, 1000));
+      }}
+    }}
+    window.addEventListener('pointerdown', ensureAudio);
+    playPhoneAudio();
+
+    function showStream() {{
+      if (!isConnected) {{
+        isConnected = true;
+        everConnected = true;
+        lastInfoOk = Date.now();
+        placeholder.style.display = 'none';
+        img.style.display = 'block';
+        ensureAudio();
+      }}
+      checkOrientation();
+    }}
+
+    function showWaiting() {{
+      if (isConnected) {{
+        isConnected = false;
+        img.style.display = 'none';
+        placeholder.style.display = 'flex';
+      }}
+    }}
+
+    // High frequency detection: when MJPEG frame arrives, naturalWidth > 0
+    setInterval(() => {{
+      if (img.naturalWidth > 0 && img.naturalHeight > 0) {{
+        showStream();
+      }}
+    }}, 150);
+
+    img.addEventListener('error', () => {{
+      showWaiting();
+      if (!reconnectTimeout) {{
+        reconnectTimeout = setTimeout(() => {{
+          reconnectTimeout = null;
+          if (!isConnected) {{
+            const sep = streamUrl.includes('?') ? '&' : '?';
+            img.src = streamUrl + sep + '_t=' + Date.now();
+          }}
+        }}, 1200);
+      }}
+    }});
+
+    // The phone reports its real orientation and stops serving /stream/info as
+    // soon as casting ends. Use both to resize and to close this window.
+    setInterval(async () => {{
+      if (!everConnected || closing || !infoUrl) return;
+      try {{
+        const resp = await fetch(infoUrl, {{ cache: 'no-store' }});
+        if (!resp.ok) throw new Error('phone offline');
+        const data = await resp.json();
+        lastInfoOk = Date.now();
+        const reported = data.orientation || (
+          (data.frameWidth || 0) > (data.frameHeight || 0) ? 'landscape' : 'portrait'
+        );
+        reportOrientation(reported);
+        if (data.streaming === false) {{
+          closing = true;
+          post('close', 'stream stopped');
+        }}
+      }} catch (e) {{
+        if (Date.now() - lastInfoOk > 7000) {{
+          closing = true;
+          post('close', 'phone stream stopped');
+        }}
+      }}
+    }}, 2000);
+
+    // Touch & Swipe gestures
+    let isDown = false;
+    let startX = 0, startY = 0;
+    let startTime = 0;
+
+    function getNormalizedCoords(e) {{
+      const rect = img.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      return {{
+        x: Math.max(0, Math.min(1, x)),
+        y: Math.max(0, Math.min(1, y))
+      }};
+    }}
+
+    img.addEventListener('mousedown', (e) => {{
+      isDown = true;
+      const pos = getNormalizedCoords(e);
+      startX = pos.x;
+      startY = pos.y;
+      startTime = Date.now();
+      e.preventDefault();
+    }});
+
+    window.addEventListener('mouseup', (e) => {{
+      if (!isDown) return;
+      isDown = false;
+      const pos = getNormalizedCoords(e);
+      const endX = pos.x;
+      const endY = pos.y;
+      const duration = Math.max(50, Date.now() - startTime);
+
+      const dx = Math.abs(endX - startX);
+      const dy = Math.abs(endY - startY);
+
+      if (dx > 0.04 || dy > 0.04) {{
+        fetch(touchEndpoint, {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{
+            action: 'swipe',
+            startX: startX,
+            startY: startY,
+            endX: endX,
+            endY: endY,
+            duration: Math.min(600, duration)
+          }})
+        }}).catch(() => {{}});
+      }} else {{
+        fetch(touchEndpoint, {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json' }},
+          body: JSON.stringify({{
+            action: 'click',
+            x: startX,
+            y: startY
+          }})
+        }}).catch(() => {{}});
+      }}
+    }});
+  </script>
+</body>
+</html>"""
+        self.webview.load_html(html, base_origin)
+
+    def enable_audio(self):
+        """Called from a GTK click: a real user gesture for WebKit autoplay."""
+        self.webview.evaluate_javascript("ensureAudio()", -1, None, None, None, None, None)
+
+    def reload_stream(self):
+        self.load_stream_page()
+
+    def send_key(self, key_name):
+        def _post():
+            try:
+                url = self._get_control_endpoint("key")
+                data = json.dumps({"key": key_name}).encode('utf-8')
+                req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=3)
+            except Exception as e:
+                print(f"Error sending key {key_name}: {e}", file=sys.stderr)
+        GLib.idle_add(lambda: (GLib.Thread.new("key_sender", _post) and False))
+
+    def launch_package(self):
+        if not self.pkg:
+            return False
+
+        def _post():
+            try:
+                url = self._get_control_endpoint("launch")
+                data = json.dumps({"package": self.pkg}).encode('utf-8')
+                req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+                urllib.request.urlopen(req, timeout=3)
+            except Exception as e:
+                print(f"Error launching package {self.pkg}: {e}", file=sys.stderr)
+
+        GLib.Thread.new("pkg_launcher", _post)
+        return False
+
+    def on_key_pressed(self, controller, keyval, keycode, state):
+        if keyval == 65307:  # Escape -> Back
+            self.send_key("back")
+            return True
+        elif keyval == 65476:  # F5 -> Reload
+            self.reload_stream()
+            return True
+        elif keyval == 65480:  # F11 -> Toggle fullscreen
+            if self.is_fullscreen():
+                self.unfullscreen()
+            else:
+                self.fullscreen()
+            return True
+        return False
+
+
+class PhoneViewerApp(Adw.Application):
+    def __init__(self, stream_url, control_url, device_name, device_id,
+                 pkg=None, fullscreen=False, audio_url=None, info_url=None):
+        safe_id = "".join(c for c in device_id if c.isalnum() or c in ".-_")[:20]
+        app_id = f"es.inled.pulsar.phoneviewer.{safe_id}" if safe_id else "es.inled.pulsar.phoneviewer"
+        super().__init__(application_id=app_id, flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.stream_url = stream_url
+        self.control_url = control_url
+        self.device_name = device_name
+        self.device_id = device_id
+        self.pkg = pkg
+        self.fullscreen_mode = fullscreen
+        self.audio_url = audio_url
+        self.info_url = info_url
+
+    def do_activate(self):
+        win = PhoneViewerWindow(
+            self,
+            self.stream_url,
+            self.control_url,
+            self.device_name,
+            self.device_id,
+            self.pkg,
+            self.fullscreen_mode,
+            self.audio_url,
+            self.info_url
+        )
+        win.present()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Pulsar Phone Native Screen Viewer")
+    parser.add_argument("--stream", required=True, help="MJPEG stream URL")
+    parser.add_argument("--control", required=True, help="Control endpoint URL")
+    parser.add_argument("--audio", default=None, help="Raw PCM audio stream URL")
+    parser.add_argument("--info", default=None, help="Phone stream info URL")
+    parser.add_argument("--name", default="Teléfono", help="Device name")
+    parser.add_argument("--device", default="phone", help="Unique Device ID")
+    parser.add_argument("--pkg", default=None, help="Target package to launch")
+    parser.add_argument("--fullscreen", action="store_true", help="Launch in fullscreen mode")
+    args = parser.parse_args()
+
+    app = PhoneViewerApp(
+        stream_url=args.stream,
+        control_url=args.control,
+        device_name=args.name,
+        device_id=args.device,
+        pkg=args.pkg,
+        fullscreen=args.fullscreen,
+        audio_url=args.audio,
+        info_url=args.info
+    )
+    return app.run([])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
