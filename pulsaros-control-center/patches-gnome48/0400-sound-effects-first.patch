@@ -1,25 +1,42 @@
 --- a/panels/sound/cc-sound-panel.ui
 +++ b/panels/sound/cc-sound-panel.ui
-@@ -11,6 +11,15 @@
-             </child>
+@@ -12,6 +12,31 @@
              <property name="content">
                <object class="AdwPreferencesPage">
-+                <child>
+                 <child>
 +                  <object class="AdwPreferencesGroup">
 +                    <property name="title" translatable="yes">Sound Effects</property>
++                    <child>
++                      <object class="CcListRow">
++                        <property name="title" translatable="yes">Vo_lume Levels</property>
++                        <property name="show-arrow">True</property>
++                        <signal name="activated" handler="volume_levels_activated_cb" swapped="yes"/>
++                      </object>
++                    </child>
++                    <child>
++                      <object class="CcListRow" id="alert_sound_row">
++                        <property name="title" translatable="yes">_Alert Sound</property>
++                        <property name="show-arrow">True</property>
++                        <signal name="activated" handler="alert_sound_activated_cb" swapped="yes"/>
++                      </object>
++                    </child>
 +                    <child>
 +                      <object class="AdwSwitchRow" id="startup_sound_switch_row">
 +                        <property name="title" translatable="yes">Startup Sound</property>
 +                        <property name="subtitle" translatable="yes">Play startup melody when the system turns on</property>
 +                      </object>
 +                    </child>
-                 <child>
++                  </object>
++                </child>
++                <child>
                    <object class="AdwPreferencesGroup" id="output_group">
                      <property name="title" translatable="yes">Output</property>
-@@ -358,15 +367,6 @@
+                     <property name="visible">False</property>
+@@ -357,31 +382,6 @@
+                       </object>
                      </child>
                    </object>
-                 </child>
+-                </child>
 -                <child>
 -                  <object class="AdwPreferencesGroup">
 -                    <property name="title" translatable="yes">Sounds</property>
@@ -29,6 +46,21 @@
 -                        <property name="subtitle" translatable="yes">Play startup melody when the system turns on</property>
 -                      </object>
 -                    </child>
-                     <child>
-                       <object class="CcListRow">
-                         <property name="title" translatable="yes">Vo_lume Levels</property>
+-                    <child>
+-                      <object class="CcListRow">
+-                        <property name="title" translatable="yes">Vo_lume Levels</property>
+-                        <property name="show-arrow">True</property>
+-                        <signal name="activated" handler="volume_levels_activated_cb" swapped="yes"/>
+-                      </object>
+-                    </child>
+-                    <child>
+-                      <object class="CcListRow" id="alert_sound_row">
+-                        <property name="title" translatable="yes">_Alert Sound</property>
+-                        <property name="show-arrow">True</property>
+-                        <signal name="activated" handler="alert_sound_activated_cb" swapped="yes"/>
+-                      </object>
+-                    </child>
+-                  </object>
+                 </child>
+               </object>
+             </property>
