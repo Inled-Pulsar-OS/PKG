@@ -18,6 +18,15 @@
    gtk_widget_class_set_template_from_resource (widget_class, "/org/gnome/control-center/notifications/cc-notifications-panel.ui");
  
    gtk_widget_class_bind_template_child (widget_class, CcNotificationsPanel, app_listbox);
+@@ -247,7 +251,7 @@
+   adw_action_row_add_prefix (ADW_ACTION_ROW (row), w);
+
+   g_settings_bind_with_mapping (app->settings, "enable",
+-                                row, "secondary-label",
++                                row, "subtitle",
+                                 G_SETTINGS_BIND_GET |
+                                 G_SETTINGS_BIND_NO_SENSITIVITY,
+                                 on_off_label_mapping_get,
 --- a/panels/notifications/cc-notifications-panel.ui
 +++ b/panels/notifications/cc-notifications-panel.ui
 @@ -14,6 +14,22 @@
