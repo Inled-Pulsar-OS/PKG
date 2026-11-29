@@ -1,6 +1,7 @@
 /* Notifications panel (#82): app rows with a 32px rounded icon, gray
  * subtitle and a chevron, as in the macOS reference. */
-navigation-split-view > .content-pane list.boxed-list > row image.lowres-icon {
+navigation-split-view > .content-pane ccnotificationspanel list.boxed-list > row image.lowres-icon,
+navigation-split-view > .content-pane ccnotificationspanel list.boxed-list > row > box.header > box.prefixes > image {
   -gtk-icon-size: 32px;
   min-width: 32px;
   min-height: 32px;
