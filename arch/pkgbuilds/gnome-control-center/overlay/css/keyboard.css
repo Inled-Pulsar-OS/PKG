@@ -12,3 +12,10 @@
 .pulsar-keyboard row > box.header > box.suffixes > label.dim-label {
   color: alpha(currentColor, 0.6);
 }
+
+/* Combo rows (K3): value plus chevron sit in one gray pill. */
+.pulsar-keyboard row.combo > box.header > box.suffixes > box {
+  border-radius: 999px;
+  padding: 2px 10px;
+  background-color: alpha(currentColor, 0.1);
+}
