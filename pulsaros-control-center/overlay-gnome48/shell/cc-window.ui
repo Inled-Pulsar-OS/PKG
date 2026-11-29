@@ -20,6 +20,8 @@
             <property name="title" translatable="yes">Settings</property>
             <property name="child">
               <object class="AdwToolbarView">
+                <property name="top-bar-style">flat</property>
+                <property name="bottom-bar-style">flat</property>
                 <style>
                   <class name="cc-sidebar-pane"/>
                 </style>
