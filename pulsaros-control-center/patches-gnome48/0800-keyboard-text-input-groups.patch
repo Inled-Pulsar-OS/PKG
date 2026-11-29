@@ -1,6 +1,6 @@
 --- a/panels/keyboard/cc-keyboard-panel.ui
 +++ b/panels/keyboard/cc-keyboard-panel.ui
-@@ -11,9 +11,22 @@
+@@ -11,9 +11,25 @@
              </child>
              <property name="content">
                <object class="AdwPreferencesPage">
@@ -18,16 +18,21 @@
 +                        <signal name="activated" handler="keyboard_shortcuts_activated" object="CcKeyboardPanel" swapped="yes"/>
 +                      </object>
 +                    </child>
++                  </object>
++                </child>
++
 +                <child>
 +                  <object class="AdwPreferencesGroup">
 +                    <property name="title" translatable="yes">Text Input</property>
                      <property name="description" translatable="yes">Includes keyboard layouts and input methods</property>
                      <child>
                        <object class="CcInputListBox" id="input_list">
-@@ -75,16 +88,6 @@
+@@ -73,19 +89,6 @@
+                       </object>
+                     </child>
                    </object>
-                 </child>
- 
+-                </child>
+-
 -                <child>
 -                  <object class="AdwPreferencesGroup">
 -                    <property name="title" translatable="yes">Keyboard Shortcuts</property>
@@ -38,6 +43,7 @@
 -                        <signal name="activated" handler="keyboard_shortcuts_activated" object="CcKeyboardPanel" swapped="yes"/>
 -                      </object>
 -                    </child>
-                   </object>
+-                  </object>
                  </child>
                </object>
+             </property>
