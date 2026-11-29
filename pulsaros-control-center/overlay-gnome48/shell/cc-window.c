@@ -70,9 +70,8 @@ struct _CcWindow
   GtkWidget  *back_button;
   GtkWidget  *forward_button;
   GtkWidget  *capsule;
-  GtkWidget  *main_menu_button;
 
-  /* Header bar of the visible page that currently hosts the capsule, the menu
+  /* Header bar of the visible page that currently hosts the capsule
    * and the title (weak pointers, the bar can go away with its panel). */
   GtkWidget  *adopted_bar;
   GtkWidget  *adopted_title;
@@ -481,7 +480,7 @@ on_forward_button_clicked_cb (CcWindow *self)
 }
 
 /* One header row: the panel's own AdwHeaderBar hosts the capsule, a
- * left-aligned title and the main menu. Settings 48 has no shell header on the
+ * left-aligned title. Settings 48 has no shell header on the
  * content side, so there is no fallback bar: with no bar the widgets stay
  * unparented until the next panel. */
 static GtkWidget *
@@ -568,7 +567,6 @@ release_header (CcWindow *self)
     }
 
   detach_from_header_bar (self->capsule);
-  detach_from_header_bar (self->main_menu_button);
 }
 
 static void
@@ -596,7 +594,7 @@ update_header (CcWindow *self)
   g_object_add_weak_pointer (G_OBJECT (bar), (gpointer *) &self->adopted_bar);
   self->adopted_show_title = adw_header_bar_get_show_title (ADW_HEADER_BAR (bar));
 
-  /* Subpages keep their native back button, so they only get title and menu */
+  /* Subpages keep their native back button, so they only get the title */
   if (!is_subpage)
     move_to_header_bar (self->capsule, bar, FALSE);
 
@@ -613,8 +611,6 @@ update_header (CcWindow *self)
       adw_header_bar_pack_start (ADW_HEADER_BAR (bar), self->adopted_title);
       adw_header_bar_set_show_title (ADW_HEADER_BAR (bar), FALSE);
     }
-
-  move_to_header_bar (self->main_menu_button, bar, TRUE);
 
   /* Window buttons live on the sidebar header; close only when collapsed */
   adw_header_bar_set_decoration_layout (ADW_HEADER_BAR (bar),
@@ -928,7 +924,6 @@ cc_window_dispose (GObject *object)
       unwatch_panel_navigation (self);
       release_header (self);
       g_clear_object (&self->capsule);
-      g_clear_object (&self->main_menu_button);
     }
 
   g_clear_pointer (&self->current_panel_id, g_free);
@@ -1101,8 +1096,8 @@ cc_window_class_init (CcWindowClass *klass)
   g_type_ensure (CC_TYPE_PANEL_LIST);
 }
 
-/* Back/forward capsule and main menu: built here, moved into the header bar of
- * whichever panel is visible (see update_header). They are owned by the window. */
+/* Back/forward capsule: built here, moved into the header bar of
+ * whichever panel is visible (see update_header). It is owned by the window. */
 static void
 create_header_widgets (CcWindow *self)
 {
@@ -1127,14 +1122,7 @@ create_header_widgets (CcWindow *self)
   g_signal_connect_swapped (self->forward_button, "clicked", G_CALLBACK (on_forward_button_clicked_cb), self);
   gtk_box_append (GTK_BOX (self->capsule), self->forward_button);
 
-  self->main_menu_button = gtk_menu_button_new ();
-  gtk_menu_button_set_icon_name (GTK_MENU_BUTTON (self->main_menu_button), "open-menu-symbolic");
-  gtk_menu_button_set_menu_model (GTK_MENU_BUTTON (self->main_menu_button), self->primary_menu);
-  gtk_menu_button_set_primary (GTK_MENU_BUTTON (self->main_menu_button), TRUE);
-  gtk_widget_set_tooltip_text (self->main_menu_button, _("Main Menu"));
-
   g_object_ref_sink (self->capsule);
-  g_object_ref_sink (self->main_menu_button);
 }
 
 static void
