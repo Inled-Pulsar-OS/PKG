@@ -1,9 +1,20 @@
 /* Spotlight (search) panel: app result rows as icon rows in a card */
 .pulsar-spotlight row image.lowres-icon {
-  -gtk-icon-size: 24px;
-  border-radius: 6px;
+  -gtk-icon-size: 28px;
+  border-radius: 7px;
 }
 
+/* No drag handle on the reference rows. */
 .pulsar-spotlight row .drag-handle {
-  opacity: 0.35;
+  opacity: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  -gtk-icon-size: 0;
+}
+
+/* Separator starts after the icon: 20px inset + 28px icon + 6px gap. */
+navigation-split-view > .content-pane .pulsar-spotlight list.boxed-list > row {
+  background-size: calc(100% - 54px) 1px;
+  background-position: 54px 100%;
 }

@@ -8,28 +8,6 @@ navigation-split-view > .content-pane preferencespage.pulsar-multitasking row > 
   color: alpha(currentColor, 0.6);
 }
 
-/* Toggles: wide pill, accent when on, white knob. */
-navigation-split-view > .content-pane preferencespage.pulsar-multitasking switch {
-  min-width: 46px;
-  min-height: 28px;
-  border-radius: 14px;
-  background-color: alpha(currentColor, 0.12);
-  border: none;
-}
-
-navigation-split-view > .content-pane preferencespage.pulsar-multitasking switch:checked {
-  background-color: @accent_bg_color;
-}
-
-navigation-split-view > .content-pane preferencespage.pulsar-multitasking switch slider {
-  min-width: 24px;
-  min-height: 24px;
-  margin: 2px;
-  border-radius: 12px;
-  background-color: #ffffff;
-  border: none;
-}
-
 /* Radio and check prefixes: accent when selected. */
 navigation-split-view > .content-pane preferencespage.pulsar-multitasking row checkbutton radio:checked,
 navigation-split-view > .content-pane preferencespage.pulsar-multitasking row checkbutton check:checked {

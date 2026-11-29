@@ -307,6 +307,29 @@ navigation-split-view > .content-pane row.combo > box.header > box.title label.s
   color: alpha(currentColor, 0.6);
 }
 
+/* Toggles (X4): wide pill, accent when on, white knob. One rule for every
+ * panel, scoped to the content pane so the sidebar and dialogs keep stock. */
+navigation-split-view > .content-pane switch {
+  min-width: 46px;
+  min-height: 28px;
+  border-radius: 14px;
+  background-color: alpha(currentColor, 0.12);
+  border: none;
+}
+
+navigation-split-view > .content-pane switch:checked {
+  background-color: @accent_bg_color;
+}
+
+navigation-split-view > .content-pane switch slider {
+  min-width: 24px;
+  min-height: 24px;
+  margin: 2px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  border: none;
+}
+
 /* Hub header card (#77, decision #73): squircle icon, bold title, gray
  * description, blue link. The hero variant is centered with a 100px icon. */
 .pulsar-hub-header {
@@ -349,7 +372,7 @@ navigation-split-view > .content-pane row.combo > box.header > box.title label.s
 }
 
 .pulsar-hub-header.hero .pulsar-hub-title {
-  font-size: 22px;
+  font-size: 26px;
 }
 
 .pulsar-hub-header.hero .pulsar-hub-description {

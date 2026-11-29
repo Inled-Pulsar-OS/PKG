@@ -16,3 +16,7 @@ row.pulsar-ua-red image.icon,
 row.pulsar-ua-red .prefixes image { background-color: #ff375f; }
 row.pulsar-ua-blue image.icon,
 row.pulsar-ua-blue .prefixes image { background-color: #0088ff; }
+row.pulsar-ua-green image.icon,
+row.pulsar-ua-green .prefixes image { background-color: #30d158; }
+row.pulsar-ua-gray image.icon,
+row.pulsar-ua-gray .prefixes image { background-color: #8e8e93; }
