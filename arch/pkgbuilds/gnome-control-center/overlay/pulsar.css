@@ -24,7 +24,7 @@
 
 /* Sidebar group boundary: spacing only, no title or line */
 .pulsar-group-gap {
-  min-height: 18px;
+  min-height: 12px;
 }
 
 /* Sidebar top: search pill and profile row (#57) */
