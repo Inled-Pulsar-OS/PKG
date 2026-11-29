@@ -37,6 +37,17 @@ button.pulsar-profile-row {
   border-radius: 10px;
 }
 
+button.pulsar-profile-row.selected,
+button.pulsar-profile-row.selected:hover,
+button.pulsar-profile-row.selected:active {
+  background-color: var(--accent-bg-color);
+  color: #ffffff;
+}
+
+button.pulsar-profile-row.selected label {
+  color: #ffffff;
+}
+
 /* Sidebar (decision #53, issue #59). Scoped to the main list (.cc-sidebar);
  * the search list keeps stock libadwaita styling. */
 .cc-sidebar-pane,

@@ -55,6 +55,7 @@ struct _CcWindow {
     CcPanelList *panel_list;
     GtkSearchEntry *search_entry;
 
+  GtkWidget         *user_account_banner;
   AdwAvatar         *user_avatar;
   GtkLabel          *user_name_label;
   GtkLabel          *user_email_label;
@@ -386,6 +387,12 @@ set_active_panel_from_id (CcWindow *self, const gchar *start_id, GVariant *param
     /* Don't activate the panel list in single panel mode. */
     if (!self->single_panel_mode)
         cc_panel_list_set_active_panel (self->panel_list, start_id);
+
+    /* The profile row is not a list row, so mirror the selected state by hand. */
+    if (g_strcmp0 (start_id, "users") == 0)
+        gtk_widget_add_css_class (self->user_account_banner, "selected");
+    else
+        gtk_widget_remove_css_class (self->user_account_banner, "selected");
 
     /* Move focus to the newly loaded panel so screen readers announce
      * the category change instead of leaving focus stuck in the sidebar.
@@ -1004,6 +1011,7 @@ cc_window_class_init (CcWindowClass *klass)
     gtk_widget_class_bind_template_child (widget_class, CcWindow, panel_list);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, search_entry);
 
+    gtk_widget_class_bind_template_child (widget_class, CcWindow, user_account_banner);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, user_avatar);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, user_name_label);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, user_email_label);
