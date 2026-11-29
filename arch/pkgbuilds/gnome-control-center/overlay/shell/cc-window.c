@@ -606,8 +606,23 @@ show_panel_cb (CcWindow *self, const gchar *panel_id, const gchar *parent_id)
     GVariant *parameters;
     GVariantBuilder builder;
 
+    static gboolean wallpaper_busy = FALSE;
+
     if (!panel_id)
         return;
+
+    /* "Wallpaper" sidebar row: open the background panel at its wallpaper group (#274) */
+    if (g_str_equal (panel_id, "wallpaper")) {
+        if (wallpaper_busy)
+            return;
+        wallpaper_busy = TRUE;
+        set_active_panel_from_id (self, "background", NULL, TRUE, FALSE, NULL);
+        cc_panel_list_set_active_panel (self->panel_list, "wallpaper");
+        if (self->current_panel)
+            gtk_widget_activate_action (GTK_WIDGET (self->current_panel), "background.show-wallpaper", NULL);
+        wallpaper_busy = FALSE;
+        return;
+    }
 
     if (!parent_id) {
         set_active_panel_from_id (self, panel_id, NULL, TRUE, FALSE, NULL);

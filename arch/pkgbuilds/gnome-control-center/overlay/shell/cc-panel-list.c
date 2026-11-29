@@ -20,6 +20,7 @@
 
 #define G_LOG_DOMAIN "cc-panel-list"
 
+#include <glib/gi18n.h>
 #include <string.h>
 
 #include "cc-log.h"
@@ -371,10 +372,11 @@ static const gchar * const panel_order[] = {
   "system",
   "universal-access",
   "background",
+  "multitasking",
   "display",
   "color",
-  "multitasking",
   "search",
+  "wallpaper",
   "applications",
   "sharing",
   "separator",
@@ -821,6 +823,27 @@ cc_panel_list_add_panel (CcPanelList *self, CcPanelCategory category, const gcha
     RowData *data, *search_data;
 
     g_return_if_fail (CC_IS_PANEL_LIST (self));
+
+    /* macOS sidebar labels (#274) */
+    if (g_str_equal (id, "search"))
+        title = _("Spotlight");
+    else if (g_str_equal (id, "multitasking"))
+        title = _("Desktop & Dock");
+
+    /* "Wallpaper" is a second row that opens the background panel at its
+     * wallpaper group; CcWindow maps the id. Main list only. */
+    if (g_str_equal (id, "background")) {
+        RowData *wp = row_data_new (category, "wallpaper", _("Wallpaper"), description, keywords,
+                                    "preferences-desktop-wallpaper-symbolic", visibility, TRUE);
+        GtkWidget *grid = gtk_list_box_row_get_child (GTK_LIST_BOX_ROW (wp->row));
+
+        gtk_widget_set_visible (wp->row, visibility == CC_PANEL_VISIBLE);
+        gtk_widget_set_margin_top (grid, 4);
+        gtk_widget_set_margin_bottom (grid, 4);
+        gtk_grid_set_column_spacing (GTK_GRID (grid), 10);
+        gtk_list_box_append (GTK_LIST_BOX (self->main_listbox), wp->row);
+        g_hash_table_insert (self->id_to_data, wp->id, wp);
+    }
 
     /* Add the panel to the proper listbox */
     data = row_data_new (category, id, title, description, keywords, icon, visibility, TRUE);
