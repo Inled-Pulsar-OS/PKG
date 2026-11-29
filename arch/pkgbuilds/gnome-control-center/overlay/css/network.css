@@ -11,8 +11,20 @@ navigation-split-view > .content-pane row.pulsar-status-dot > box.prefixes image
   background-color: #8e8e93;
 }
 
-navigation-split-view > .content-pane row.pulsar-status-dot.pulsar-status-on > box.prefixes image {
+/* Tile color is keyed by row type, not by state: VPN rows are blue (class
+ * from patch 1200), device rows stay gray whether connected or not. */
+navigation-split-view > .content-pane row.pulsar-vpn > box.prefixes image {
   background-color: #0a84ff;
+}
+
+/* Add VPN button (V3): same capsule look as the nav capsule. The class is
+ * set on the button in cc-network-panel.blp. */
+navigation-split-view > .content-pane button.pulsar-add-capsule {
+  border-radius: 999px;
+  min-width: 32px;
+  min-height: 34px;
+  background-color: alpha(currentColor, 0.07);
+  border: 1px solid alpha(currentColor, 0.15);
 }
 
 navigation-split-view > .content-pane row.pulsar-status-dot > box.header > box.title label.subtitle {

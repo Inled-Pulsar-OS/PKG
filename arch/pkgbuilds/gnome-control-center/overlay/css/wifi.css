@@ -1,16 +1,18 @@
 /* Wi-Fi panel (#87): network rows as in the macOS reference: lock and
- * signal icons on the right, gray "Connected" subtitle, round option buttons. */
-navigation-split-view > .content-pane list.boxed-list > row > box.header > image {
+ * signal icons on the right, gray "Connected" subtitle, round option buttons.
+ * Scoped to .pulsar-wifi (class on the panel page, patch 1100) so other
+ * panels keep their rows. libadwaita puts row suffixes in box.suffixes. */
+navigation-split-view > .content-pane .pulsar-wifi list.boxed-list > row > box.header > box.suffixes > image {
   color: alpha(currentColor, 0.85);
   margin-left: 6px;
 }
 
-navigation-split-view > .content-pane list.boxed-list > row > box.header > box.title label.subtitle {
+navigation-split-view > .content-pane .pulsar-wifi list.boxed-list > row > box.header > box.title label.subtitle {
   color: alpha(currentColor, 0.6);
 }
 
-navigation-split-view > .content-pane list.boxed-list > row button#options_button,
-navigation-split-view > .content-pane list.boxed-list > row button#qr_code_button {
+/* The builder id is not a CSS name, so match the suffix buttons by type. */
+navigation-split-view > .content-pane .pulsar-wifi list.boxed-list > row > box.header > box.suffixes > button {
   min-width: 28px;
   min-height: 28px;
   padding: 0;

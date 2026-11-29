@@ -1,8 +1,12 @@
 --- a/panels/network/cc-wifi-panel.blp
 +++ b/panels/network/cc-wifi-panel.blp
-@@ -22,6 +22,17 @@
+@@ -22,6 +22,21 @@
  
      content: Adw.PreferencesPage {
++      styles [
++        "pulsar-wifi",
++      ]
++
        Adw.PreferencesGroup {
 +        $CcHubHeader {
 +          icon-name: "network-wireless-symbolic";

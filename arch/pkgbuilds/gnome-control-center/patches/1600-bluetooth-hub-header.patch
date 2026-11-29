@@ -1,6 +1,6 @@
 --- a/panels/bluetooth/cc-bluetooth-panel.blp	2026-11-09 23:30:21.113166769 -0400
 +++ b/panels/bluetooth/cc-bluetooth-panel.blp	2026-11-09 23:31:01.521674235 -0400
-@@ -76,9 +76,30 @@
+@@ -76,9 +76,34 @@
        StackPage {
          name: "bluetooth-page";
  
@@ -9,6 +9,10 @@
 -          adapter-status-changed => $adapter_status_changed_cb(template);
 +        child: Box {
 +          orientation: vertical;
++
++          styles [
++            "pulsar-bluetooth",
++          ]
 +
 +          Adw.Clamp {
 +            maximum-size: 600;

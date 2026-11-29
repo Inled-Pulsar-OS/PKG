@@ -44,10 +44,14 @@ diff -ru a/panels/network/network-ethernet.blp b/panels/network/network-ethernet
 diff -ru a/panels/network/network-vpn.blp b/panels/network/network-vpn.blp
 --- a/panels/network/network-vpn.blp
 +++ b/panels/network/network-vpn.blp
-@@ -4,6 +4,11 @@
+@@ -4,6 +4,15 @@
  template $NetVpn: Adw.ActionRow {
    activatable-widget: device_off_switch;
  
++  styles [
++    "pulsar-vpn",
++  ]
++
 +  [prefix]
 +  Image {
 +    icon-name: "network-vpn-symbolic";

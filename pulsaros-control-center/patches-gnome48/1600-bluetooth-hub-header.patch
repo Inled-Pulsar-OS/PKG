@@ -20,7 +20,7 @@
  
 --- a/panels/bluetooth/cc-bluetooth-panel.ui
 +++ b/panels/bluetooth/cc-bluetooth-panel.ui
-@@ -88,9 +88,33 @@
+@@ -88,9 +88,36 @@
                <object class="GtkStackPage">
                  <property name="name">bluetooth-page</property>
                  <property name="child">
@@ -29,6 +29,9 @@
 -                    <signal name="adapter-status-changed" handler="adapter_status_changed_cb" object="CcBluetoothPanel" swapped="yes"/>
 +                  <object class="GtkBox">
 +                    <property name="orientation">vertical</property>
++                    <style>
++                      <class name="pulsar-bluetooth"/>
++                    </style>
 +                    <child>
 +                      <object class="AdwClamp">
 +                        <property name="maximum-size">600</property>

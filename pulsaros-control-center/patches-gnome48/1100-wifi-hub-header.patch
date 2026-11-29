@@ -55,10 +55,13 @@
    gtk_widget_class_bind_template_child (widget_class, CcWifiPanel, center_stack);
 --- a/panels/network/cc-wifi-panel.ui
 +++ b/panels/network/cc-wifi-panel.ui
-@@ -28,6 +28,20 @@
+@@ -28,6 +28,23 @@
  
          <property name="content">
            <object class="AdwPreferencesPage">
++            <style>
++              <class name="pulsar-wifi"/>
++            </style>
 +            <child>
 +              <object class="AdwPreferencesGroup">
 +                <child>

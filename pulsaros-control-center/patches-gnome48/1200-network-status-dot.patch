@@ -40,10 +40,13 @@
                      <property name="valign">center</property>
 --- a/panels/network/network-vpn.ui
 +++ b/panels/network/network-vpn.ui
-@@ -3,6 +3,11 @@
+@@ -3,6 +3,14 @@
    <!-- interface-requires gtk+ 3.0 -->
    <template class="NetVpn" parent="AdwActionRow">
      <property name="activatable-widget">device_off_switch</property>
++    <style>
++      <class name="pulsar-vpn"/>
++    </style>
 +    <child type="prefix">
 +      <object class="GtkImage">
 +        <property name="icon-name">network-vpn-symbolic</property>
