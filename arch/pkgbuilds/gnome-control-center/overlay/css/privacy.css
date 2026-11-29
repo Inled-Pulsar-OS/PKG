@@ -1,0 +1,26 @@
+/* Privacy & Security and Users (#292): row icons as colored squircles and
+ * grey pill suffix buttons, as in the macOS reference. Scoped to the two
+ * panels so no other page changes. */
+navigation-split-view > .content-pane ccprivacypanel row > box.header > box.prefixes > image.icon {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 7px;
+  color: #ffffff;
+  background-color: #0088FF;
+  -gtk-icon-size: 16px;
+}
+
+navigation-split-view > .content-pane ccprivacypanel row > box.header > box.prefixes > image.icon-dropshadow {
+  -gtk-icon-shadow: none;
+}
+
+navigation-split-view > .content-pane ccprivacypanel row > box.header > box.suffixes button:not(.circular):not(.flat),
+navigation-split-view > .content-pane ccuserspage button:not(.circular):not(.flat):not(.suggested-action):not(.destructive-action) {
+  border-radius: 999px;
+  padding: 2px 14px;
+  min-height: 24px;
+  background-color: alpha(currentColor, 0.1);
+  background-image: none;
+  box-shadow: none;
+}

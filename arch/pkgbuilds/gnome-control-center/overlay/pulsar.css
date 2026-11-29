@@ -157,6 +157,7 @@ navigation-split-view > .content-pane .card {
 .pulsar-icon-color,
 .pulsar-icon-search,
 .pulsar-icon-users,
+.pulsar-icon-privacy,
 .pulsar-icon-online-accounts {
   background-color: #0088FF;
 }
@@ -179,8 +180,7 @@ navigation-split-view > .content-pane .card {
 
 .pulsar-icon-background,
 .pulsar-icon-multitasking,
-.pulsar-icon-wallpaper,
-.pulsar-icon-privacy {
+.pulsar-icon-wallpaper {
   background-color: #1c1c1e;
 }
 
