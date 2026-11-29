@@ -60,10 +60,27 @@ button.pulsar-profile-row.selected label {
   box-shadow: none;
 }
 
-/* Floating sidebar (#275): inset rounded panel instead of a flush column. */
+/* Sidebar fills its whole column: the 8px inset exposed the window
+ * background around the panel (VM screenshot, wrong-control-panel.png). The
+ * page behind it gets the sidebar color too, so no strip shows at any edge. */
+navigation-split-view > .sidebar-pane {
+  background-color: var(--sidebar-bg-color);
+}
+
+/* Outer corners follow the window radius (libadwaita csd: 15px), like the
+ * macOS window. Inner edges stay square where the two panes meet. */
 .cc-sidebar-pane {
-  margin: 8px 0 8px 8px;
-  border-radius: 12px;
+  margin: 0;
+  border-radius: 15px 0 0 15px;
+  overflow: hidden;
+}
+
+navigation-split-view > .sidebar-pane {
+  border-radius: 15px 0 0 15px;
+}
+
+navigation-split-view > .content-pane {
+  border-radius: 0 15px 15px 0;
 }
 
 list.navigation-sidebar.cc-sidebar > row {
