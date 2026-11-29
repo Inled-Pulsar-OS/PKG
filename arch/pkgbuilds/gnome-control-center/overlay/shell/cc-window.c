@@ -68,9 +68,8 @@ struct _CcWindow {
   GtkWidget  *back_button;
   GtkWidget  *forward_button;
   GtkWidget  *capsule;
-  GtkWidget  *main_menu_button;
 
-  /* Header bar of the visible page that currently hosts the capsule, the menu
+  /* Header bar of the visible page that currently hosts the capsule
    * and the title (weak pointers, the bar can go away with its panel). */
   GtkWidget  *adopted_bar;
   GtkWidget  *adopted_title;
@@ -466,7 +465,7 @@ on_forward_button_clicked_cb (CcWindow *self)
 }
 
 /* One header row (#76): the panel's own AdwHeaderBar hosts the capsule, a
- * left-aligned title and the main menu; the shell bar is hidden meanwhile. */
+ * left-aligned title; the shell bar is hidden meanwhile. */
 static GtkWidget *
 find_header_bar (GtkWidget *widget)
 {
@@ -526,7 +525,6 @@ release_header (CcWindow *self)
 
     /* Back to the shell bar, which is the fallback when no panel bar exists */
     move_to_header_bar (self->capsule, self->content_header, FALSE);
-    move_to_header_bar (self->main_menu_button, self->content_header, TRUE);
     gtk_widget_set_visible (self->content_header, TRUE);
 }
 
@@ -553,7 +551,7 @@ update_header (CcWindow *self)
     g_object_add_weak_pointer (G_OBJECT (bar), (gpointer *) &self->adopted_bar);
     self->adopted_show_title = adw_header_bar_get_show_title (ADW_HEADER_BAR (bar));
 
-    /* Subpages keep their native back button, so they only get title and menu */
+    /* Subpages keep their native back button, so they only get the title */
     if (!is_subpage)
         move_to_header_bar (self->capsule, bar, FALSE);
 
@@ -569,8 +567,6 @@ update_header (CcWindow *self)
         adw_header_bar_pack_start (ADW_HEADER_BAR (bar), self->adopted_title);
         adw_header_bar_set_show_title (ADW_HEADER_BAR (bar), FALSE);
     }
-
-    move_to_header_bar (self->main_menu_button, bar, TRUE);
 
     /* Window buttons follow the shell bar (none, or close when collapsed) */
     self->adopted_layout_binding = g_object_ref (g_object_bind_property (self->content_header, "decoration-layout", bar,
@@ -840,7 +836,6 @@ cc_window_dispose (GObject *object)
     if (self->capsule) {
         release_header (self);
         g_clear_object (&self->capsule);
-        g_clear_object (&self->main_menu_button);
     }
 
     g_clear_pointer (&self->current_panel_id, g_free);
@@ -1005,7 +1000,6 @@ cc_window_class_init (CcWindowClass *klass)
     gtk_widget_class_bind_template_child (widget_class, CcWindow, back_button);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, forward_button);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, capsule);
-    gtk_widget_class_bind_template_child (widget_class, CcWindow, main_menu_button);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, split_view);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, panel_list);
     gtk_widget_class_bind_template_child (widget_class, CcWindow, search_entry);
@@ -1041,7 +1035,6 @@ cc_window_init (CcWindow *self)
 
     /* Own refs: these move between header bars and must outlive panel bars */
     g_object_ref (self->capsule);
-    g_object_ref (self->main_menu_button);
 
     setup_user_account_banner (self);
 

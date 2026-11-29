@@ -110,6 +110,25 @@ template $CcWindow: Adw.ApplicationWindow {
             show-panel => $show_panel_cb(template);
           }
         };
+
+        [bottom]
+        Box {
+          margin-start: 8;
+          margin-end: 8;
+          margin-top: 6;
+          margin-bottom: 6;
+
+          MenuButton {
+            icon-name: "open-menu-symbolic";
+            menu-model: primary_menu;
+            primary: true;
+            tooltip-text: _("Main Menu");
+            direction: up;
+            styles [
+              "flat",
+            ]
+          }
+        }
       };
     };
 
@@ -147,14 +166,6 @@ template $CcWindow: Adw.ApplicationWindow {
                 "flat",
               ]
             }
-          }
-
-          [end]
-          MenuButton main_menu_button {
-            icon-name: "open-menu-symbolic";
-            menu-model: primary_menu;
-            primary: true;
-            tooltip-text: _("Main Menu");
           }
         }
 

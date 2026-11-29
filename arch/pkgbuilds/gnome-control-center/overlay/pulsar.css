@@ -49,6 +49,12 @@ button.pulsar-profile-row {
   box-shadow: none;
 }
 
+/* Floating sidebar (#275): inset rounded panel instead of a flush column. */
+.cc-sidebar-pane {
+  margin: 8px 0 8px 8px;
+  border-radius: 12px;
+}
+
 list.navigation-sidebar.cc-sidebar > row {
   min-height: 32px;
   margin: 0 8px;
@@ -107,14 +113,20 @@ navigation-split-view > .content-pane .card {
  * holds two linked flat buttons. */
 .pulsar-nav-capsule {
   background-color: alpha(currentColor, 0.07);
+  border: 1px solid alpha(currentColor, 0.15);
   border-radius: 999px;
+  min-height: 36px;
 }
 
 .pulsar-nav-capsule > button.flat {
   border-radius: 999px;
-  min-width: 28px;
-  min-height: 28px;
+  min-width: 32px;
+  min-height: 34px;
   padding: 0 6px;
+}
+
+.pulsar-nav-capsule > button.flat + button.flat {
+  border-left: 1px solid alpha(currentColor, 0.15);
 }
 
 /* Sidebar icon squircles (#61): fixed per-panel colors, white glyph. */
@@ -223,9 +235,9 @@ navigation-split-view > .content-pane preferencesgroup > box > box.header label.
   font-weight: 700;
 }
 
-/* One header row (#76): bold ~28px left-aligned page title in the header bar. */
+/* One header row (#76): bold ~22px left-aligned page title in the header bar. */
 .pulsar-page-title {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 700;
   margin-left: 6px;
 }
