@@ -61,6 +61,7 @@ struct _CcBackgroundPanel {
     CcBackgroundItem *current_background;
 
   GtkWidget *accent_box;
+  GtkWidget *wallpaper_group;
   CcBackgroundChooser *background_chooser;
   AdwToastOverlay *toast_overlay;
   CcBackgroundPreview *default_preview;
@@ -1258,6 +1259,22 @@ on_download_wallpapers_clicked_cb (CcBackgroundPanel *self)
 }
 
 static void
+show_wallpaper_action (GtkWidget *widget, const char *action_name, GVariant *parameter)
+{
+  CcBackgroundPanel *self = CC_BACKGROUND_PANEL (widget);
+  GtkWidget *scrolled = gtk_widget_get_ancestor (self->wallpaper_group, GTK_TYPE_SCROLLED_WINDOW);
+  graphene_point_t p;
+
+  if (scrolled &&
+      gtk_widget_compute_point (self->wallpaper_group, scrolled, &GRAPHENE_POINT_INIT (0, 0), &p))
+    {
+      GtkAdjustment *adj = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (scrolled));
+
+      gtk_adjustment_set_value (adj, gtk_adjustment_get_value (adj) + p.y);
+    }
+}
+
+static void
 cc_background_panel_class_init (CcBackgroundPanelClass *klass)
 {
     GObjectClass *object_class = G_OBJECT_CLASS (klass);
@@ -1276,6 +1293,8 @@ cc_background_panel_class_init (CcBackgroundPanelClass *klass)
                                                  "/org/gnome/control-center/background/cc-background-panel.ui");
 
   gtk_widget_class_bind_template_child (widget_class, CcBackgroundPanel, accent_box);
+  gtk_widget_class_bind_template_child (widget_class, CcBackgroundPanel, wallpaper_group);
+  gtk_widget_class_install_action (widget_class, "background.show-wallpaper", NULL, show_wallpaper_action);
   gtk_widget_class_bind_template_child (widget_class, CcBackgroundPanel, background_chooser);
   gtk_widget_class_bind_template_child (widget_class, CcBackgroundPanel, toast_overlay);
   gtk_widget_class_bind_template_child (widget_class, CcBackgroundPanel, default_preview);
