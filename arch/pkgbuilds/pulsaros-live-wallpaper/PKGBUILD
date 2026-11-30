@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-live-wallpaper
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Native Animated and Video Wallpaper Engine for Pulsar OS"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(python ffmpeg)
+depends=(python ffmpeg hidamari)
 options=(!strip)
 
 package() {

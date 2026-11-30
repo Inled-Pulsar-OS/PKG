@@ -178,9 +178,14 @@ def play_video_engine(video_path):
         pass
 
     # 2. If DBus server was not active, kill any stale instance and start background player
-    subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    subprocess.Popen(["flatpak", "run", "io.github.jeffshee.Hidamari", "-b"],
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    if shutil.which("hidamari"):
+        subprocess.run(["pkill", "-f", "hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.Popen(["hidamari", "-b"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    else:
+        subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.Popen(["flatpak", "run", "io.github.jeffshee.Hidamari", "-b"],
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 def stop_video_engine():
     # 1. Try DBus quit
@@ -194,6 +199,8 @@ def stop_video_engine():
     except Exception:
         pass
     # 2. Clean kill
+    if shutil.which("hidamari"):
+        subprocess.run(["pkill", "-f", "hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def get_hidamari_video_dir():
