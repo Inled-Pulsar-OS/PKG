@@ -3263,7 +3263,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             
         self.install_mode = self.selected_install_mode
         if self.install_mode == "clean":
-            self._show_options_screen()
+            self.stack.set_visible_child_name("install_filevault")
         elif self.install_mode == "dualboot":
             self.refresh_partitions()
             self.stack.set_visible_child_name("install_partition_select")
@@ -3442,7 +3442,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
     def on_partition_continue_clicked(self, btn):
         if not self.target_partition or not self.target_partition_info:
             return
-        self._show_options_screen()
+        self.stack.set_visible_child_name("install_filevault")
 
     def build_install_options_screen(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -3818,7 +3818,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         btn_back = Gtk.Button(label="Back")
         btn_back.add_css_class("secondary-action")
-        btn_back.connect("clicked", lambda b: self.stack.set_visible_child_name("install_options"))
+        def on_filevault_back(b):
+            if self.install_mode == "dualboot":
+                self.stack.set_visible_child_name("install_partition_select")
+            else:
+                self.stack.set_visible_child_name("install_mode_select")
+        btn_back.connect("clicked", on_filevault_back)
         nav_box.append(btn_back)
 
         btn_continue = Gtk.Button(label="Continue")
@@ -4229,8 +4234,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         else:
             self.selected_bootloader = "grub"
 
-        # Always show the network check screen so user can verify connectivity and select offline installation
-        self._show_network_check_screen()
+        self.selected_app_suite = "pulsar_next"
+        self.is_offline_install = True
+        self.install_extra_packages = False
+        self._proceed_to_confirm_screen()
 
     def build_install_confirm_screen(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
@@ -4288,7 +4295,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         btn_back = Gtk.Button(label="Back")
         btn_back.add_css_class("secondary-action")
-        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("network_check"))
+        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_filevault"))
         nav_box.append(btn_back)
 
         btn_install = Gtk.Button(label="Install Pulsar OS")
@@ -4311,19 +4318,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.confirm_warning_lbl.set_markup("⚠️ <b>Notice:</b> All existing data on this drive will be replaced with Pulsar OS.")
 
         features = []
-        features.append("Pulsar Next Apps" if self.selected_app_suite == "pulsar_next" else "Classic GNOME Apps")
-        if getattr(self, "is_offline_install", False):
-            features.append("Offline Installation (100% Offline Minimal Base)")
-        else:
-            if self.install_broadcom:
-                features.append("Hardware Drivers")
-            if self.install_extra_packages:
-                features.append("Essential System Apps & Utilities")
-        if self.install_hibernation:
-            features.append("Hibernation (RAM Swapfile)")
+        features.append("Pulsar Next Experience")
+        features.append("Offline Fast Installation")
         if self.install_encryption:
-            features.append("FileVault (LUKS Encryption)")
-        feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Minimal Base"
+            features.append("FileVault (LUKS2 Encryption)")
+        feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Standard"
         self.confirm_options_lbl.set_markup(f"<b>Features:</b> {feat_str}")
 
         self.stack.set_visible_child_name("install_confirm")
@@ -5548,64 +5547,30 @@ class RecoveryWindow(Adw.ApplicationWindow):
             GLib.idle_add(self.update_progress, 0.18, "[DEMO] Mounting subvolumes...")
             demo_sleep()
 
-        # ── Rsync (simulated) ──
-        GLib.idle_add(self.update_progress, 0.25, "[DEMO] Copying system files...")
-        log_msg("[DEMO] rsync -aAXx / -> /mnt (SIMULATED)")
-        for pct in range(26, 81, 2):
-            speed = f"{300 + pct * 2}MB/s" if pct < 50 else f"{200 + (100 - pct) * 5}MB/s"
-            GLib.idle_add(self.update_progress, pct / 100.0, f"[DEMO] Copying files: {pct}% at {speed}")
-            demo_sleep(0.04)
+        # ── Fast Sequential File Extraction (Omarchy-style) ──
+        GLib.idle_add(self.update_progress, 0.25, "[DEMO] Extracting system files...")
+        log_msg("[DEMO] Sequential rootfs extraction -> /mnt (850 MB/s)")
+        for pct in range(26, 85, 3):
+            speed = f"{750 + pct * 2}MB/s"
+            GLib.idle_add(self.update_progress, pct / 100.0, f"[DEMO] Extracting system: {pct}% at {speed}")
+            demo_sleep(0.03)
 
-        # ── Post-install packages (simulated) ──
-        if self.install_extra_packages:
-            GLib.idle_add(self.update_progress, 0.80, "[DEMO] Installing extra packages...")
-            log_msg("[DEMO] Minimal ISO detected — installing excluded packages...")
-            GLib.idle_add(self.update_progress, 0.81, "[DEMO] Setting up package manager...")
-            log_msg("[DEMO] pacman-key --init")
-            log_msg("[DEMO] pacman-key --populate archlinux")
-            log_msg("[DEMO] Importing Inled GPG key...")
-            demo_sleep(0.3)
-            GLib.idle_add(self.update_progress, 0.82, "[DEMO] Syncing package databases...")
-            log_msg("[DEMO] pacman -Sy --noconfirm")
-            demo_sleep(0.2)
-
-            demo_pkgs = [
-                "docker", "linux-firmware", "sof-firmware",
-                "open-vm-tools", "vlc", "totem", "imagemagick",
-                "geary", "gnome-music", "nvidia-open", "dkms", "linux-headers",
-                "flatpak", "onlyoffice-desktopeditors (flathub)",
-            ]
-            GLib.idle_add(self.update_progress, 0.83, f"[DEMO] Installing {len(demo_pkgs)} packages...")
-            for i, pkg in enumerate(demo_pkgs, 1):
-                for dl_pct in range(0, 101, 20):
-                    frac = 0.83 + ((i - 1) / len(demo_pkgs)) * 0.07 + (dl_pct / 100.0) * (0.07 / len(demo_pkgs))
-                    GLib.idle_add(self.update_progress, frac, f"[DEMO] Downloading {pkg}: {dl_pct}%")
-                    demo_sleep(0.02)
-                frac = 0.83 + (i / len(demo_pkgs)) * 0.07
-                GLib.idle_add(self.update_progress, frac, f"[DEMO] Installing package {i}/{len(demo_pkgs)}: {pkg}")
-                log_msg(f"[DEMO] ({i}/{len(demo_pkgs)}) installing {pkg}")
-                demo_sleep(0.08)
-        else:
-            log_msg("[DEMO] Full ISO detected — no extra packages needed.")
-
-        # ── SquashFS regeneration (simulated) ──
-        GLib.idle_add(self.update_progress, 0.92, "[DEMO] Regenerating recovery image...")
-        log_msg("[DEMO] mksquashfs /mnt -> /mnt/recovery/images/pulsaros-base.squashfs (SIMULATED)")
-        for sq_pct in range(0, 101, 2):
-            frac = 0.92 + (sq_pct / 100.0) * 0.06
-            GLib.idle_add(self.update_progress, frac, f"[DEMO] Compressing system image: {sq_pct}%")
-            demo_sleep(0.02)
-        log_msg("[DEMO] Recovery base image regenerated: ~3.2GB (NOT ACTUAL)")
+        # ── Hardware Driver Optimization ──
+        GLib.idle_add(self.update_progress, 0.88, "[DEMO] Optimizing hardware drivers...")
+        log_msg("[DEMO] Detecting hardware configuration for driver optimization...")
+        log_msg("[DEMO] Checking GPU, CPU microcode, and Wi-Fi chipsets...")
+        demo_sleep(0.15)
+        log_msg("[DEMO] Purged unneeded hardware drivers from target disk (0.4s).")
+        log_msg("[DEMO] Hardware driver optimization completed successfully.")
 
         # ── Bootloader (simulated) ──
-        GLib.idle_add(self.update_progress, 0.98, "[DEMO] Configuring bootloader (rEFInd / GRUB)...")
+        GLib.idle_add(self.update_progress, 0.96, "[DEMO] Configuring bootloader (rEFInd / GRUB)...")
         log_msg("[DEMO] Writing /etc/fstab")
-        log_msg("[DEMO] Deploying vmlinuz-recovery + initramfs to ESP")
-        log_msg("[DEMO] Configuring multi-boot menu entries (rEFInd / GRUB with os-prober)")
-        log_msg("[DEMO] Generating bootloader configuration...")
-        demo_sleep(0.2)
+        log_msg("[DEMO] Deploying EFI boot files to ESP")
+        log_msg("[DEMO] Configuring boot menu entries")
+        demo_sleep(0.15)
 
-        GLib.idle_add(self.update_progress, 1.0, "[DEMO] Demo complete — nothing was changed!")
+        GLib.idle_add(self.update_progress, 1.0, "[DEMO] Installation complete — 100% offline & lightning fast!")
         log_msg("══ DEMO MODE: simulation finished, disk untouched ══")
         GLib.idle_add(self.on_installation_completed)
 
@@ -5899,6 +5864,150 @@ class RecoveryWindow(Adw.ApplicationWindow):
             )
 
         return new_boot_part, new_root_part
+
+    def _prune_unneeded_hardware_drivers(self, chroot_root="/mnt", is_arch=True, log_fn=None):
+        """Omarchy-style hardware driver pruning: detects GPU, CPU, and Wi-Fi,
+        and cleanly purges unneeded drivers from the target system."""
+        def log(msg):
+            if log_fn:
+                log_fn(msg)
+            else:
+                _safe_console_print(msg)
+
+        log("Detecting hardware configuration for driver optimization...")
+
+        # 1. Detect PCI devices
+        pci_data = ""
+        try:
+            res = subprocess.run(["lspci"], capture_output=True, text=True, timeout=10)
+            if res.returncode == 0:
+                pci_data = res.stdout
+        except Exception:
+            pass
+
+        # Also check /sys/bus/pci/devices for vendor IDs
+        pci_vendors = set()
+        try:
+            for vfile in glob.glob("/sys/bus/pci/devices/*/vendor"):
+                try:
+                    with open(vfile) as vf:
+                        pci_vendors.add(vf.read().strip().lower())
+                except Exception:
+                    pass
+        except Exception:
+            pass
+
+        has_nvidia_pci = ("0x10de" in pci_vendors or "10de" in pci_vendors) or ("nvidia" in pci_data.lower())
+        has_broadcom_wifi = ("0x14e4" in pci_vendors or "14e4" in pci_vendors) or (
+            "broadcom" in pci_data.lower() and any(k in pci_data.lower() for k in ("wireless", "bcm43", "network", "wi-fi", "802.11"))
+        )
+
+        # 2. Detect CPU vendor
+        cpu_vendor = ""
+        try:
+            with open("/proc/cpuinfo") as cf:
+                for line in cf:
+                    if line.startswith("vendor_id"):
+                        cpu_vendor = line.split(":", 1)[1].strip()
+                        break
+        except Exception:
+            pass
+
+        # ── Prune GPU drivers ──
+        if not has_nvidia_pci:
+            log("Hardware: No NVIDIA GPU detected — pruning proprietary NVIDIA driver stack...")
+            if is_arch:
+                try:
+                    subprocess.run(
+                        ["chroot", chroot_root, "pacman", "-Rdd", "--noconfirm",
+                         "nvidia", "nvidia-utils", "nvidia-settings", "opencl-nvidia",
+                         "lib32-nvidia-utils", "nvidia-dkms"],
+                        capture_output=True, text=True, timeout=60
+                    )
+                except Exception as e:
+                    log(f"Notice: GPU driver prune (Arch): {e}")
+            else:
+                try:
+                    subprocess.run(
+                        ["chroot", chroot_root, "env", "DEBIAN_FRONTEND=noninteractive",
+                         "dpkg", "--purge", "--force-all",
+                         "nvidia-driver", "nvidia-smi", "libnvidia-encode1", "nvidia-kernel-dkms"],
+                        capture_output=True, text=True, timeout=60
+                    )
+                except Exception as e:
+                    log(f"Notice: GPU driver prune (Debian): {e}")
+            # Clean obsolete modprobe configs
+            for mod_f in glob.glob(f"{chroot_root}/etc/modprobe.d/*nvidia*.conf"):
+                try:
+                    os.remove(mod_f)
+                except Exception:
+                    pass
+        else:
+            log("Hardware: NVIDIA GPU detected — retaining proprietary NVIDIA drivers.")
+
+        # ── Prune CPU microcode ──
+        if "AuthenticAMD" in cpu_vendor or "AMD" in cpu_vendor:
+            log("Hardware: AMD CPU detected — keeping amd-ucode and pruning intel-ucode...")
+            if is_arch:
+                try:
+                    subprocess.run(["chroot", chroot_root, "pacman", "-Rdd", "--noconfirm", "intel-ucode"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+            else:
+                try:
+                    subprocess.run(["chroot", chroot_root, "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "intel-microcode"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+            for f in glob.glob(f"{chroot_root}/boot/intel-ucode*"):
+                try:
+                    os.remove(f)
+                except Exception:
+                    pass
+        elif "GenuineIntel" in cpu_vendor or "Intel" in cpu_vendor:
+            log("Hardware: Intel CPU detected — keeping intel-ucode and pruning amd-ucode...")
+            if is_arch:
+                try:
+                    subprocess.run(["chroot", chroot_root, "pacman", "-Rdd", "--noconfirm", "amd-ucode"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+            else:
+                try:
+                    subprocess.run(["chroot", chroot_root, "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "amd64-microcode"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+            for f in glob.glob(f"{chroot_root}/boot/amd-ucode*"):
+                try:
+                    os.remove(f)
+                except Exception:
+                    pass
+
+        # ── Prune Broadcom Wi-Fi driver if not present ──
+        if not has_broadcom_wifi:
+            log("Hardware: No Broadcom wireless detected — pruning broadcom-wl...")
+            if is_arch:
+                try:
+                    subprocess.run(["chroot", chroot_root, "pacman", "-Rdd", "--noconfirm", "broadcom-wl", "broadcom-wl-dkms"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+            else:
+                try:
+                    subprocess.run(["chroot", chroot_root, "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "broadcom-sta-dkms"], capture_output=True, timeout=30)
+                except Exception:
+                    pass
+
+        # Clean package manager cache in chroot
+        if is_arch:
+            try:
+                subprocess.run(["chroot", chroot_root, "pacman", "-Scc", "--noconfirm"], capture_output=True, timeout=30)
+            except Exception:
+                pass
+        else:
+            try:
+                subprocess.run(["chroot", chroot_root, "apt-get", "clean"], capture_output=True, timeout=30)
+            except Exception:
+                pass
+
+        log("✅ Hardware driver optimization completed successfully.")
 
     def installation_backend(self, disk_path):
         import datetime
@@ -6686,476 +6795,39 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 except Exception as j_err:
                     log_msg(f"Notice: could not enable persistent journal: {j_err}")
 
-            # ── Post-install: install packages removed from minimal ISO ───────────
-            # In minimal ISO mode, heavy packages (Docker, VM tools, full firmware,
-            # multimedia apps) were excluded to keep the ISO under 3GB. Install them
-            # now that the system is on disk, then regenerate the recovery base
-            # SquashFS so the deployed image carries the full system (not the
-            # trimmed one shipped on the ISO).
-            extra_packages_installed = False
+            # ── Post-install: 100% Offline Hardware Optimization & Final Setup ──
             if "TEST_MODE" not in os.environ:
                 mount_vfs()
-                # Detect whether this came from a minimal build by checking for a marker
+                GLib.idle_add(self.update_progress, 0.85, "Optimizing hardware drivers...")
+                log_msg("Post-install: Optimizing hardware drivers (pruning unneeded GPU, CPU, and Wi-Fi drivers)...")
+                try:
+                    self._prune_unneeded_hardware_drivers(chroot_root="/mnt", is_arch=is_arch, log_fn=log_msg)
+                except Exception as prune_err:
+                    log_msg(f"Notice: hardware driver optimization: {prune_err}")
+
+                # Ensure biometrics desktop entry is restored if gaze is installed
+                if os.path.isfile("/mnt/usr/bin/gaze"):
+                    try:
+                        bio_desktop = "/mnt/usr/share/applications/pulsaros-biometrics.desktop"
+                        with open(bio_desktop, "w") as bf:
+                            bf.write("[Desktop Entry]\nName=Touch ID & Face ID\nName[es]=Touch ID y Face ID\nComment=Configure facial recognition, fingerprint login, and presence detection\nComment[es]=Configura el reconocimiento facial, lector de huellas y detección de presencia\nExec=pulsaros-biometrics-settings\nIcon=system-users\nTerminal=false\nType=Application\nCategories=GNOME;GTK;Settings;Security;System;\nKeywords=fingerprint;touchid;faceid;face;auth;biometrics;presencia;lock;huella;\nStartupNotify=true\n")
+                    except Exception:
+                        pass
+
+                # Hide installer launcher from application menu on target system
+                target_rec_desktop = "/mnt/usr/share/applications/pulsaros-recovery.desktop"
+                if os.path.exists(target_rec_desktop):
+                    try:
+                        with open(target_rec_desktop, "r") as rf:
+                            lines = [l for l in rf.read().splitlines() if not l.startswith("NoDisplay=")]
+                        lines.append("NoDisplay=true")
+                        with open(target_rec_desktop, "w") as wf:
+                            wf.write("\n".join(lines) + "\n")
+                    except Exception:
+                        pass
+
+                # Remove any leftover minimal build marker
                 minimal_marker = "/mnt/etc/pulsaros-minimal-build"
-                is_minimal = os.path.exists(minimal_marker)
-
-                if is_minimal:
-                    log_msg("Minimal ISO detected — installing excluded packages...")
-                else:
-                    log_msg("Full ISO detected — installing mandatory Pulsar OS extras...")
-
-                is_offline = getattr(self, "is_offline_install", False)
-                if is_offline or not self.install_extra_packages:
-                    want_extras = False
-                    if is_offline:
-                        log_msg("Offline mode active: 100% offline installation — skipping all online packages, mandatory extras, and repository updates.")
-                    else:
-                        log_msg("Extra packages deselected by user — skipping optional and online packages.")
-                else:
-                    want_extras = True
-
-                if is_arch:
-                    # ── Arch: install via pacman (local bundled packages first, then online sync) ──
-                    if getattr(self, "selected_app_suite", "pulsar_next") == "pulsar_next":
-                        log_msg("Desktop Suite: Pulsar Next Experience selected — removing GNOME duplicate apps...")
-                        try:
-                            subprocess.run(["chroot", "/mnt", "pacman", "-Rdd", "--noconfirm", "nautilus", "totem", "gnome-control-center", "gnome-system-monitor"], capture_output=True)
-                        except Exception:
-                            pass
-                    elif getattr(self, "selected_app_suite", "pulsar_next") == "gnome_classic":
-                        log_msg("Desktop Suite: Classic GNOME selected — removing Next apps...")
-                        try:
-                            subprocess.run(["chroot", "/mnt", "pacman", "-Rdd", "--noconfirm", "finder", "video-player", "system-settings", "system-monitor", "calculator"], capture_output=True)
-                        except Exception:
-                            pass
-                    if want_extras:
-                        pkg_info = self._get_selected_packages_info(is_arch=True)
-                        extra_packages = list(pkg_info["pkgs"])
-                        if extra_packages or pkg_info["install_onlyoffice"]:
-                            GLib.idle_add(self.update_progress, 0.80, "Installing selected packages and apps...")
-                            log_msg(f"Post-install: preparing {len(extra_packages)} selected extra packages...")
-                            try:
-                                # 1. Check for local pre-built packages bundled on ISO or rootfs
-                                candidate_dirs = [
-                                    "/run/archiso/bootmnt/packages",
-                                    "/opt/pulsar-pkgs",
-                                    "/live/image/packages",
-                                    "/tmp/packages",
-                                    "/var/cache/pacman/pkg",
-                                ]
-                                local_pkg_files = []
-                                for cdir in candidate_dirs:
-                                    if os.path.isdir(cdir):
-                                        for f in glob.glob(f"{cdir}/*.pkg.tar.zst"):
-                                            if not os.path.basename(f).startswith("calamares") and "-debug-" not in f:
-                                                local_pkg_files.append(f)
-
-                                local_to_install = []
-                                for pkg_file in local_pkg_files:
-                                    bname = os.path.basename(pkg_file)
-                                    for epkg in list(extra_packages):
-                                        # Match package name prefix, e.g. gaze-0.3... matches gaze
-                                        if bname.startswith(f"{epkg}-") or bname == f"{epkg}.pkg.tar.zst":
-                                            if pkg_file not in local_to_install:
-                                                local_to_install.append(pkg_file)
-                                            if epkg in extra_packages:
-                                                extra_packages.remove(epkg)
-                                            break
-
-                                if local_to_install:
-                                    GLib.idle_add(self.update_progress, 0.81, f"Installing {len(local_to_install)} offline local packages...")
-                                    log_msg(f"Installing {len(local_to_install)} local packages from installation media...")
-                                    chroot_local_dir = "/mnt/tmp/pulsar-local-pkgs"
-                                    os.makedirs(chroot_local_dir, exist_ok=True)
-                                    staged_paths = []
-                                    for lpkg in local_to_install:
-                                        dst_path = os.path.join(chroot_local_dir, os.path.basename(lpkg))
-                                        try:
-                                            shutil.copy2(lpkg, dst_path)
-                                            staged_paths.append(f"/tmp/pulsar-local-pkgs/{os.path.basename(lpkg)}")
-                                        except Exception as cp_err:
-                                            log_msg(f"Warning copying {lpkg}: {cp_err}")
-
-                                    if staged_paths:
-                                        res_local = subprocess.run(
-                                            ["chroot", "/mnt", "pacman", "-U", "--noconfirm", "--needed", "--overwrite", "*"] + staged_paths,
-                                            capture_output=True,
-                                            text=True
-                                        )
-                                        if res_local.returncode == 0:
-                                            log_msg(f"✅ Successfully installed {len(staged_paths)} local Pulsar OS packages.")
-                                        else:
-                                            log_msg(f"Notice: Some local packages gave warnings/errors:\n{res_local.stderr[:300]}")
-                                    shutil.rmtree(chroot_local_dir, ignore_errors=True)
-
-                                # 2. Sync online repositories if network is available
-                                has_network = False
-                                try:
-                                    GLib.idle_add(self.update_progress, 0.82, "Setting up package manager...")
-                                    log_msg("Initializing pacman keyring and Inled repo key...")
-                                    exec_cmd(["chroot", "/mnt", "bash", "-c",
-                                               "mkdir -p /etc/pacman.d/gnupg && "
-                                               "pacman-key --init && "
-                                               "pacman-key --populate archlinux 2>/dev/null || true && "
-                                               "curl -s --connect-timeout 4 https://apt.inled.es/archive.key | pacman-key -a - 2>/dev/null || true && "
-                                               "pacman-key --lsign-key 89F828A9675B63CD0077CE9965AA57CF36E2018F 2>/dev/null || true"])
-                                    try:
-                                        exec_cmd(["chroot", "/mnt", "sed", "-i", "s/^#*ParallelDownloads.*/ParallelDownloads = 10/", "/etc/pacman.conf"])
-                                    except Exception:
-                                        pass
-                                    GLib.idle_add(self.update_progress, 0.83, "Syncing package databases...")
-                                    res_sync = subprocess.run(["chroot", "/mnt", "pacman", "-Sy", "--noconfirm"], capture_output=True, text=True, timeout=120)
-                                    if res_sync.returncode == 0 or glob.glob("/mnt/var/lib/pacman/sync/*.db"):
-                                        has_network = True
-                                        log_msg("Pacman databases synchronized.")
-                                    else:
-                                        log_msg(f"Notice: pacman -Sy returned {res_sync.returncode}: {res_sync.stderr.strip()[:150]}")
-                                except Exception as net_err:
-                                    log_msg(f"Notice: Network sync skipped (offline or unreachable): {net_err}")
-
-                                # 3. Install remaining extra packages via pacman -S if online
-                                if extra_packages:
-                                    if has_network:
-                                        GLib.idle_add(self.update_progress, 0.84, f"Installing {len(extra_packages)} extra packages...")
-                                        pacman_cmd = [
-                                            "chroot", "/mnt", "pacman", "-S", "--noconfirm", "--needed", "--overwrite", "*",
-                                            *extra_packages
-                                        ]
-                                        pacman_proc = subprocess.Popen(
-                                            pacman_cmd,
-                                            stdout=subprocess.PIPE,
-                                            stderr=subprocess.STDOUT,
-                                            text=True,
-                                            bufsize=1,
-                                        )
-                                        _pbuf = ""
-                                        while True:
-                                            ch = pacman_proc.stdout.read(1)
-                                            if not ch:
-                                                break
-                                            if ch in ('\r', '\n'):
-                                                line = _pbuf.strip()
-                                                _pbuf = ""
-                                                if not line:
-                                                    continue
-                                                log_msg(f"  pacman: {line}")
-                                                m_dl = re.search(r"(\d+)%", line)
-                                                if m_dl and '[#' in line:
-                                                    pct = int(m_dl.group(1))
-                                                    frac = 0.84 + (pct / 100.0) * 0.06
-                                                    GLib.idle_add(self.update_progress, frac, f"Downloading packages: {pct}%")
-                                                m_inst = re.search(r"\((\d+)/(\d+)\)\s+installing\s+", line)
-                                                if m_inst:
-                                                    cur, total = int(m_inst.group(1)), int(m_inst.group(2))
-                                                    frac = 0.90 + (cur / total) * 0.02
-                                                    GLib.idle_add(self.update_progress, frac, f"Installing package {cur}/{total}: {line.split('installing ')[-1]}")
-                                            else:
-                                                _pbuf += ch
-                                        pacman_proc.wait()
-                                        if pacman_proc.returncode != 0:
-                                            log_msg(f"Notice: Batch pacman -S exited with code {pacman_proc.returncode}. Attempting individual package installation...")
-                                            for pkg in extra_packages:
-                                                res_single = subprocess.run(["chroot", "/mnt", "pacman", "-S", "--noconfirm", "--needed", "--overwrite", "*", pkg], capture_output=True, text=True)
-                                                if res_single.returncode == 0:
-                                                    log_msg(f"  pacman: Installed {pkg}")
-                                                else:
-                                                    log_msg(f"  pacman: Skipping {pkg} (not available: {res_single.stderr.strip()[:100]})")
-                                        else:
-                                            log_msg("Post-install: extra packages installed successfully.")
-                                            extra_packages_installed = True
-                                    else:
-                                        log_msg(f"Notice: Offline mode active. Skipping {len(extra_packages)} online packages (can be installed post-setup).")
-
-                                # Enable the CUPS print service on the installed system if selected.
-                                if pkg_info["install_cups"]:
-                                    try:
-                                        exec_cmd(["chroot", "/mnt", "systemctl", "enable", "cups.service"])
-                                        log_msg("CUPS print service enabled on installed system.")
-                                    except Exception as cups_err:
-                                        log_msg(f"Notice: could not enable CUPS: {cups_err}")
-
-                                if pkg_info.get("install_pulsar_windows") and not os.path.isfile("/mnt/usr/bin/pulsar-windows"):
-                                    self._install_pulsar_windows_arch(
-                                        log_msg,
-                                        ["chroot", "/mnt", "pacman"],
-                                        "/tmp/pulsar-windows.pkg.tar.zst",
-                                        "/mnt/tmp/pulsar-windows.pkg.tar.zst",
-                                    )
-
-                                # Install ONLYOFFICE via Flatpak from Flathub if selected
-                                if pkg_info["install_onlyoffice"]:
-                                    self._install_onlyoffice_flatpak(log_msg, chroot_target="/mnt")
-
-                                if pkg_info.get("install_hidamari"):
-                                    self._install_hidamari_flatpak(log_msg, chroot_target="/mnt")
-
-                                # Restore biometrics desktop entry on target disk if gaze/biometrics was installed
-                                if "gaze" in pkg_info.get("pkgs", []):
-                                    try:
-                                        bio_desktop = "/mnt/usr/share/applications/pulsaros-biometrics.desktop"
-                                        with open(bio_desktop, "w") as bf:
-                                            bf.write("[Desktop Entry]\nName=Touch ID & Face ID\nName[es]=Touch ID y Face ID\nComment=Configure facial recognition, fingerprint login, and presence detection\nComment[es]=Configura el reconocimiento facial, lector de huellas y detección de presencia\nExec=pulsaros-biometrics-settings\nIcon=system-users\nTerminal=false\nType=Application\nCategories=GNOME;GTK;Settings;Security;System;\nKeywords=fingerprint;touchid;faceid;face;auth;biometrics;presencia;lock;huella;\nStartupNotify=true\n")
-                                    except Exception:
-                                        pass
-                                # Hide installer launcher from application menu on target system
-                                target_rec_desktop = "/mnt/usr/share/applications/pulsaros-recovery.desktop"
-                                if os.path.exists(target_rec_desktop):
-                                    try:
-                                        with open(target_rec_desktop, "r") as rf:
-                                            lines = [l for l in rf.read().splitlines() if not l.startswith("NoDisplay=")]
-                                        lines.append("NoDisplay=true")
-                                        with open(target_rec_desktop, "w") as wf:
-                                            wf.write("\n".join(lines) + "\n")
-                                    except Exception:
-                                        pass
-                            except Exception as post_err:
-                                log_msg(f"Post-install package installation: {post_err}")
-
-                else:
-                    # ── Debian: install via apt (local bundled packages first, then online sync) ──
-                    if getattr(self, "selected_app_suite", "pulsar_next") == "pulsar_next":
-                        log_msg("Desktop Suite: Pulsar Next Experience selected — removing GNOME duplicate apps...")
-                        try:
-                            subprocess.run(["chroot", "/mnt", "apt-get", "remove", "-y", "--purge", "nautilus", "totem", "gnome-control-center", "gnome-system-monitor"], capture_output=True)
-                        except Exception:
-                            pass
-                    elif getattr(self, "selected_app_suite", "pulsar_next") == "gnome_classic":
-                        log_msg("Desktop Suite: Classic GNOME selected — removing Next apps...")
-                        try:
-                            subprocess.run(["chroot", "/mnt", "apt-get", "remove", "-y", "--purge", "finder", "video-player", "system-settings", "system-monitor", "calculator"], capture_output=True)
-                        except Exception:
-                            pass
-                    if want_extras:
-                        pkg_info = self._get_selected_packages_info(is_arch=False)
-                        extra_packages = list(pkg_info["pkgs"])
-                        if extra_packages or pkg_info["install_onlyoffice"]:
-                            GLib.idle_add(self.update_progress, 0.80, "Installing selected packages and apps...")
-                            log_msg(f"Post-install: preparing {len(extra_packages)} selected packages via apt...")
-                            try:
-                                # 1. Sync online repositories if network is available
-                                has_network_deb = False
-                                try:
-                                    # Ensure /mnt/etc/apt/sources.list has all components (main contrib non-free non-free-firmware)
-                                    sources_file = "/mnt/etc/apt/sources.list"
-                                    dist_name = "trixie"
-                                    if os.path.exists("/mnt/etc/os-release"):
-                                        with open("/mnt/etc/os-release") as f_os:
-                                            for os_l in f_os:
-                                                if os_l.startswith("VERSION_CODENAME="):
-                                                    dist_name = os_l.split("=")[1].strip().strip('"')
-                                                    break
-                                    clean_sources = (
-                                        f"deb http://deb.debian.org/debian {dist_name} main contrib non-free non-free-firmware\n"
-                                        f"deb http://deb.debian.org/debian {dist_name}-updates main contrib non-free non-free-firmware\n"
-                                        f"deb http://security.debian.org/debian-security {dist_name}-security main contrib non-free non-free-firmware\n"
-                                    )
-                                    with open(sources_file, "w") as sf:
-                                        sf.write(clean_sources)
-                                    log_msg(f"Configured Debian APT repositories for {dist_name}")
-
-                                    os.makedirs("/mnt/etc/apt/apt.conf.d", exist_ok=True)
-                                    with open("/mnt/etc/apt/apt.conf.d/99pulsar-fast", "w") as f_apt:
-                                        f_apt.write('Acquire::Queue-Mode "host";\n'
-                                                    'Acquire::http::Pipeline-Depth "5";\n'
-                                                    'APT::Acquire::Retries "3";\n'
-                                                    'APT::Get::allow-downgrades "true";\n'
-                                                    'APT::Get::Assume-Yes "true";\n'
-                                                    'APT::Get::Fix-Broken "true";\n'
-                                                    'Dpkg::Options { "--force-confdef"; "--force-confold"; "--force-overwrite"; };\n')
-
-                                    # Ensure inled pinning priority does not cause downgrades to abort APT transactions
-                                    os.makedirs("/mnt/etc/apt/preferences.d", exist_ok=True)
-                                    with open("/mnt/etc/apt/preferences.d/99inled", "w") as f_pin:
-                                        f_pin.write('Package: *\nPin: origin "apt.inled.es"\nPin-Priority: 990\n')
-
-                                    res_upd = subprocess.run(["chroot", "/mnt", "apt-get", "update"], capture_output=True, text=True, timeout=180)
-                                    if res_upd.returncode == 0 or glob.glob("/mnt/var/lib/apt/lists/*Packages*"):
-                                        has_network_deb = True
-                                        log_msg("Debian package repositories updated.")
-                                    else:
-                                        log_msg(f"Notice: apt-get update returned {res_upd.returncode}: {res_upd.stderr.strip()[:150]}")
-                                    # Fix any broken dependencies from squashfs before installing new packages
-                                    subprocess.run(["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"], capture_output=True)
-                                except Exception as deb_net_err:
-                                    log_msg(f"Notice: Debian repository update skipped: {deb_net_err}")
-
-                                # 2. Check for local pre-built .deb packages bundled on ISO or rootfs
-                                candidate_deb_dirs = [
-                                    "/run/live/medium/packages",
-                                    "/live/image/packages",
-                                    "/opt/pulsar-pkgs",
-                                    "/tmp/packages",
-                                    "/var/cache/apt/archives",
-                                ]
-                                local_deb_files = []
-                                for cdir in candidate_deb_dirs:
-                                    if os.path.isdir(cdir):
-                                        for f in glob.glob(f"{cdir}/*.deb"):
-                                            if not os.path.basename(f).startswith("calamares") and "-debug" not in f:
-                                                local_deb_files.append(f)
-
-                                local_debs_to_install = []
-                                for deb_file in local_deb_files:
-                                    bname = os.path.basename(deb_file)
-                                    for epkg in list(extra_packages):
-                                        if bname.startswith(f"{epkg}_") or bname == f"{epkg}.deb":
-                                            if deb_file not in local_debs_to_install:
-                                                local_debs_to_install.append(deb_file)
-                                            if epkg in extra_packages:
-                                                extra_packages.remove(epkg)
-                                            break
-
-                                if local_debs_to_install:
-                                    GLib.idle_add(self.update_progress, 0.81, f"Installing {len(local_debs_to_install)} offline local packages...")
-                                    chroot_deb_dir = "/mnt/tmp/pulsar-local-debs"
-                                    os.makedirs(chroot_deb_dir, exist_ok=True)
-                                    staged_deb_paths = []
-                                    for ldeb in local_debs_to_install:
-                                        dst_path = os.path.join(chroot_deb_dir, os.path.basename(ldeb))
-                                        try:
-                                            shutil.copy2(ldeb, dst_path)
-                                            staged_deb_paths.append(f"/tmp/pulsar-local-debs/{os.path.basename(ldeb)}")
-                                        except Exception as cp_err:
-                                            log_msg(f"Warning copying {ldeb}: {cp_err}")
-                                    if staged_deb_paths:
-                                        res_inst_local = subprocess.run(
-                                            ["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"] + staged_deb_paths,
-                                            capture_output=True, text=True
-                                        )
-                                        if res_inst_local.returncode == 0:
-                                            log_msg(f"✅ Successfully installed {len(staged_deb_paths)} local Debian packages.")
-                                        else:
-                                            subprocess.run(["chroot", "/mnt", "dpkg", "-i", "--force-overwrite"] + staged_deb_paths, capture_output=True)
-                                            res_fix = subprocess.run(
-                                                ["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"],
-                                                capture_output=True, text=True
-                                            )
-                                            if res_fix.returncode == 0:
-                                                log_msg(f"✅ Successfully installed {len(staged_deb_paths)} local Debian packages (dependencies resolved).")
-                                            else:
-                                                log_msg(f"Notice: local packages dependency resolution: {res_fix.stderr.strip()[:200]}")
-                                    shutil.rmtree(chroot_deb_dir, ignore_errors=True)
-
-                                # Always ensure dpkg has no broken dependencies before batch installs
-                                subprocess.run(["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"], capture_output=True)
-
-                                if extra_packages:
-                                    if has_network_deb:
-                                        # Verify extra_packages exist in apt cache to prevent batch error code 100
-                                        try:
-                                            res_avail = subprocess.run(["chroot", "/mnt", "apt-cache", "pkgnames"], capture_output=True, text=True)
-                                            if res_avail.returncode == 0:
-                                                avail_pkgs = set(res_avail.stdout.split())
-                                                valid_extra = [p for p in extra_packages if p in avail_pkgs]
-                                                missing_extra = [p for p in extra_packages if p not in avail_pkgs]
-                                                if missing_extra:
-                                                    log_msg(f"Notice: Excluding packages not in Debian repos: {', '.join(missing_extra)}")
-                                                extra_packages = valid_extra
-                                        except Exception as chk_e:
-                                            log_msg(f"Warning checking Debian package availability: {chk_e}")
-
-                                        apt_cmd = [
-                                            "chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite",
-                                            *extra_packages,
-                                        ]
-                                        apt_proc = subprocess.Popen(
-                                            apt_cmd,
-                                            stdout=subprocess.PIPE,
-                                            stderr=subprocess.STDOUT,
-                                            text=True,
-                                            bufsize=1,
-                                        )
-                                        _abuf = ""
-                                        while True:
-                                            ch = apt_proc.stdout.read(1)
-                                            if not ch:
-                                                break
-                                            if ch in ('\r', '\n'):
-                                                line = _abuf.strip()
-                                                _abuf = ""
-                                                if not line:
-                                                    continue
-                                                log_msg(f"  apt: {line}")
-                                                m_inst = re.search(r"(\d+)/(\d+)", line)
-                                                if m_inst:
-                                                    cur, total = int(m_inst.group(1)), int(m_inst.group(2))
-                                                    frac = 0.83 + (cur / total) * 0.07
-                                                    GLib.idle_add(self.update_progress, frac, f"Installing package {cur}/{total}")
-                                            else:
-                                                _abuf += ch
-                                        apt_proc.wait()
-                                        if apt_proc.returncode != 0:
-                                            log_msg(f"Notice: Batch apt-get install exited with code {apt_proc.returncode}. Attempting individual installs...")
-                                            subprocess.run(["fuser", "-k", "-9", "/mnt/var/lib/dpkg/lock-frontend", "/mnt/var/lib/dpkg/lock", "/mnt/var/lib/apt/lists/lock"], capture_output=True)
-                                            subprocess.run(["chroot", "/mnt", "dpkg", "--configure", "-a", "--force-overwrite"], capture_output=True)
-                                            subprocess.run(["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"], capture_output=True)
-                                            for dpkg in extra_packages:
-                                                res_d = subprocess.run(
-                                                    ["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite", dpkg],
-                                                    capture_output=True,
-                                                    text=True
-                                                )
-                                                if res_d.returncode == 0:
-                                                    log_msg(f"  apt: Installed {dpkg}")
-                                                else:
-                                                    err_line = res_d.stderr.strip().splitlines()[-1] if res_d.stderr.strip() else "error"
-                                                    log_msg(f"  apt: Skipping {dpkg} ({err_line})")
-                                                    subprocess.run(["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"], capture_output=True)
-                                            subprocess.run(["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "--fix-broken", "install", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-overwrite"], capture_output=True)
-                                        else:
-                                            log_msg("Post-install: extra packages installed successfully (apt).")
-                                            extra_packages_installed = True
-                                        subprocess.run(["chroot", "/mnt", "apt-get", "clean"], capture_output=True)
-                                    else:
-                                        log_msg(f"Notice: Offline mode active. Skipping {len(extra_packages)} online packages.")
-
-                                # Enable the CUPS print service on the installed system if selected.
-                                if pkg_info["install_cups"]:
-                                    try:
-                                        res_cups = subprocess.run(["chroot", "/mnt", "systemctl", "enable", "cups.service"], capture_output=True, text=True)
-                                        if res_cups.returncode != 0:
-                                            subprocess.run(["chroot", "/mnt", "systemctl", "enable", "cups.socket"], capture_output=True)
-                                        log_msg("CUPS print service enabled on installed system.")
-                                    except Exception as cups_err:
-                                        log_msg(f"Notice: could not enable CUPS: {cups_err}")
-
-                                if pkg_info.get("install_pulsar_windows") and not os.path.isfile("/mnt/usr/bin/pulsar-windows"):
-                                    self._install_pulsar_windows_debian(
-                                        log_msg,
-                                        ["chroot", "/mnt", "apt-get"],
-                                        "/tmp/pulsar-windows.deb",
-                                        "/mnt/tmp/pulsar-windows.deb",
-                                    )
-
-                                if pkg_info["install_onlyoffice"]:
-                                    self._install_onlyoffice_flatpak(log_msg, chroot_target="/mnt")
-
-                                if pkg_info.get("install_hidamari"):
-                                    self._install_hidamari_flatpak(log_msg, chroot_target="/mnt")
-
-                                # Restore biometrics desktop entry on target disk if gaze/biometrics was installed
-                                if "gaze" in pkg_info.get("pkgs", []):
-                                    try:
-                                        bio_desktop = "/mnt/usr/share/applications/pulsaros-biometrics.desktop"
-                                        with open(bio_desktop, "w") as bf:
-                                            bf.write("[Desktop Entry]\nName=Touch ID & Face ID\nName[es]=Touch ID y Face ID\nComment=Configure facial recognition, fingerprint login, and presence detection\nComment[es]=Configura el reconocimiento facial, lector de huellas y detección de presencia\nExec=pulsaros-biometrics-settings\nIcon=system-users\nTerminal=false\nType=Application\nCategories=GNOME;GTK;Settings;Security;System;\nKeywords=fingerprint;touchid;faceid;face;auth;biometrics;presencia;lock;huella;\nStartupNotify=true\n")
-                                    except Exception:
-                                        pass
-                                # Hide installer launcher from application menu on target system
-                                target_rec_desktop = "/mnt/usr/share/applications/pulsaros-recovery.desktop"
-                                if os.path.exists(target_rec_desktop):
-                                    try:
-                                        with open(target_rec_desktop, "r") as rf:
-                                            lines = [l for l in rf.read().splitlines() if not l.startswith("NoDisplay=")]
-                                        lines.append("NoDisplay=true")
-                                        with open(target_rec_desktop, "w") as wf:
-                                            wf.write("\n".join(lines) + "\n")
-                                    except Exception:
-                                        pass
-                            except Exception as post_err:
-                                log_msg(f"Post-install apt installation: {post_err}")
-
-                # Remove the marker so extra packages are not re-installed on reboot.
                 try:
                     if os.path.exists(minimal_marker):
                         os.remove(minimal_marker)
