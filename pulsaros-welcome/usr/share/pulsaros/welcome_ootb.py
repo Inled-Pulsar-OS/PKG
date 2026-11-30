@@ -1023,11 +1023,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Next pill arrow button (→)
         self.btn_next = Gtk.Button()
         self.btn_next.add_css_class("apple-pill-arrow-btn")
-        next_svg = "/usr/share/pulsaros/icons/arrow-right.svg"
-        if os.path.exists(next_svg):
-            self.btn_next.set_child(Gtk.Image.new_from_file(next_svg))
-        else:
-            self.btn_next.set_child(Gtk.Image.new_from_icon_name("go-next-symbolic"))
+        self.set_next_button_arrow()
         self.btn_next.connect("clicked", self.on_next_clicked)
         self.btn_next.set_sensitive(True)
         self.nav_box.append(self.btn_next)
@@ -1096,7 +1092,17 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.stack.connect("notify::visible-child-name", lambda *args: self.update_nav_buttons())
         self.update_nav_buttons()
 
+    def set_next_button_arrow(self):
+        if not hasattr(self, "btn_next") or self.btn_next is None:
+            return
+        next_svg = "/usr/share/pulsaros/icons/arrow-right.svg"
+        if os.path.exists(next_svg):
+            self.btn_next.set_child(Gtk.Image.new_from_file(next_svg))
+        else:
+            self.btn_next.set_child(Gtk.Image.new_from_icon_name("go-next-symbolic"))
+
     def update_nav_buttons(self):
+        self.set_next_button_arrow()
         current_page = self.stack.get_visible_child_name()
 
         # Manage Back button visibility
@@ -2504,7 +2510,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         GLib.idle_add(_update)
 
     def build_finished_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
 
@@ -2514,27 +2520,40 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(image)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>All Set</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{self.tr('All Set', 'Todo listo')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="Your computer is ready to use.")
+        desc = Gtk.Label(label=self.tr("Your computer is ready to use.", "Tu equipo está listo para usarse."))
         desc.add_css_class("welcome-subtitle")
         box.append(desc)
+
+        # Primary action: Restart Now button
+        self.btn_restart_now = Gtk.Button(label=self.tr("Restart Now", "Reiniciar ahora"))
+        self.btn_restart_now.add_css_class("suggested-action")
+        self.btn_restart_now.add_css_class("pulsar-continue-btn")
+        self.btn_restart_now.set_halign(Gtk.Align.CENTER)
+        self.btn_restart_now.set_margin_top(16)
+        self.btn_restart_now.connect("clicked", self.on_restart_now_clicked)
+        box.append(self.btn_restart_now)
 
         # Buffer retained in memory for copying
         if not hasattr(self, 'log_buffer') or not self.log_buffer:
             self.log_buffer = Gtk.TextBuffer()
 
-        # Copy Log Button (no visible log box in UI)
-        copy_btn = Gtk.Button(label="Copy Setup Log")
+        # Copy Log Button (secondary action)
+        copy_btn = Gtk.Button(label=self.tr("Copy Setup Log", "Copiar registro de configuración"))
         copy_btn.add_css_class("secondary-action")
         copy_btn.connect("clicked", self.on_copy_log_clicked)
         copy_btn.set_halign(Gtk.Align.CENTER)
-        copy_btn.set_margin_top(12)
+        copy_btn.set_margin_top(6)
         box.append(copy_btn)
 
         self.stack.add_named(box, "finished")
+
+    def on_restart_now_clicked(self, btn):
+        btn.set_sensitive(False)
+        self.run_final_cleanup(reboot=True)
 
     def on_copy_log_clicked(self, btn):
         content = ""
@@ -2631,7 +2650,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.update_nav_buttons()
         elif current_page == "theme_select":
             self.btn_next.set_sensitive(True)
-            self.btn_next.set_label("Continue")
+            self.set_next_button_arrow()
             if self.has_camera:
                 self.stack.set_visible_child_name("presence_select")
             elif self.has_face_id:
@@ -2758,7 +2777,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.saved_password = password
 
             self.btn_next.set_sensitive(True)
-            self.btn_next.set_label("Continue")
+            self.set_next_button_arrow()
 
             if self.has_fingerprint:
                 self.stack.set_visible_child_name("touch_id")
@@ -3439,12 +3458,10 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.progress_label.set_text("Configuration complete!")
         self.load_log_to_view()
         self.stack.set_visible_child_name("finished")
-        self.btn_next.set_label("Start using Pulsar OS")
-        self.btn_next.set_visible(True)
+        self.btn_next.set_visible(False)
         self.btn_back.set_visible(False)
         self.btn_header_back.set_visible(False)
         self.preselect_defaults()
-        self.btn_next.set_sensitive(True)
 
     def on_setup_failed(self, error_message):
         if hasattr(self, 'progress_spinner') and self.progress_spinner:
@@ -3453,15 +3470,16 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.progress_label.set_text(f"Error: {error_message}")
         self.show_error(error_message)
         self.stack.set_visible_child_name("account")
+        self.set_next_button_arrow()
         self.btn_next.set_visible(True)
         self.btn_next.set_sensitive(True)
         self.btn_back.set_visible(True)
         self.btn_header_back.set_visible(True)
 
-    def run_final_cleanup(self):
+    def run_final_cleanup(self, reboot=True):
         try:
             if "TEST_MODE" in os.environ:
-                print("[TEST_MODE] Simulating final system cleanup and reboot...")
+                print(f"[TEST_MODE] Simulating final system cleanup (reboot={reboot})...")
                 self.close()
                 sys.exit(0)
             else:
@@ -3525,9 +3543,21 @@ class OOTBWindow(Adw.ApplicationWindow):
                 )
                 log_msg("Disabled pulsar-ootb.service")
 
-                # 6. Restart SDDM so it immediately autologs into the new user session
-                # NOTE: pulsar-cleanup-live.sh is triggered on first login of the new user by
-                # pulsar-cleanup-user (avoiding pkill -u live killing this script prematurely)
+                # 6. Reboot immediately if requested (or restart display-manager)
+                if reboot:
+                    log_msg("Rebooting system now as requested by user...")
+                    try:
+                        subprocess.run(["sudo", "systemctl", "reboot"], capture_output=True)
+                    except Exception:
+                        pass
+                    try:
+                        subprocess.run(["systemctl", "reboot"], capture_output=True)
+                    except Exception:
+                        pass
+                    self.close()
+                    sys.exit(0)
+
+                # Restart SDDM so it immediately autologs into the new user session
                 log_msg("Restarting display manager to enter user session...")
                 res = subprocess.run(
                     ["sudo", "systemctl", "restart", "sddm"],

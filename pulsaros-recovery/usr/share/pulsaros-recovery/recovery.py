@@ -4386,20 +4386,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.progress_label.add_css_class("progress-text")
         self.progress_info_box.append(self.progress_label)
         box.append(self.progress_info_box)
-
-        # ── Feature Showcase Slide Carousel (Center stage, Dynamic Video/site.json, No Icons) ──
-        self.feature_stack = Gtk.Stack()
-        self.feature_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.feature_stack.set_transition_duration(600)
-        self.feature_stack.set_size_request(560, 310)
-        self.feature_stack.set_halign(Gtk.Align.CENTER)
-        self.feature_stack.set_valign(Gtk.Align.CENTER)
-        self.feature_stack.set_margin_top(10)
-        self.feature_stack.set_margin_bottom(8)
-
-        self.feature_slide_names = []
-        self._setup_feature_slides()
-        box.append(self.feature_stack)
         
         # ── Inline log panel (hidden by default, toggled by terminal button) ──
         self.log_panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
@@ -4492,115 +4478,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.stack.add_named(self.progress_box, "install_progress")
 
     def _setup_feature_slides(self):
-        default_items = [
-            {"title": "Touch & Face ID", "description": "Touch ID and Face ID, with protection against identity theft.", "video": "https://hosted.inled.es/videos/touch-face-id.webm"},
-            {"title": "Live Wallpapers", "description": "Dynamic live wallpapers on the desktop with fluid motion physics.", "video": "https://hosted.inled.es/videos/live-wallpaper.webm"},
-            {"title": "Liquid Glass", "description": "A gorgeous, translucent material design that flows across the UI.", "video": "https://hosted.inled.es/videos/liquid-glass.webm"},
-            {"title": "Dynamic Notch", "description": "Adaptive dynamic status center giving instant glanceable context.", "video": "https://hosted.inled.es/videos/notch.webm"},
-            {"title": "Circle to Search", "description": "Instantly search anything on your screen by circling it.", "video": "https://hosted.inled.es/videos/circle-to-search.webm"},
-            {"title": "Pulsar Firewall", "description": "Granular application network control and real-time outbound connection filtering.", "video": "https://hosted.inled.es/videos/firewall.webm"},
-            {"title": "Sayri AI Assistant", "description": "Your intelligent assistant, designed to make everyday desktop tasks effortless.", "video": "https://hosted.inled.es/videos/sayri.webm"},
-            {"title": "Lightning Fast Spotlight", "description": "Search apps, documents, and answer quick calculations instantly at your fingertips.", "video": "https://hosted.inled.es/videos/spotlight.webm"},
-            {"title": "Curated App Ecosystem", "description": "Discover and install your favorite apps with a single click — no terminal commands needed.", "video": "https://hosted.inled.es/videos/app-store.webm"}
-        ]
-        self._populate_feature_stack(default_items)
-
-        def _fetch_site_json():
-            try:
-                import urllib.request, json
-                req = urllib.request.Request("https://bittenfruit.inled.es/site.json", headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"})
-                with urllib.request.urlopen(req, timeout=4) as resp:
-                    remote_data = json.loads(resp.read().decode("utf-8"))
-                    if isinstance(remote_data, list) and len(remote_data) > 0:
-                        parsed = []
-                        for item in remote_data:
-                            t = item.get("title", "")
-                            d = item.get("description", "")
-                            v = item.get("video", "")
-                            if v:
-                                if "bittenfruit.inled.es" in v:
-                                    v = v.replace("bittenfruit.inled.es", "hosted.inled.es")
-                                elif not v.startswith("http"):
-                                    if not v.startswith("/"):
-                                        v = "/" + v
-                                    v = f"https://hosted.inled.es{v}"
-                            parsed.append({"title": t, "description": d, "video": v})
-                        if parsed:
-                            GLib.idle_add(self._populate_feature_stack, parsed)
-            except Exception:
-                pass
-
-        threading.Thread(target=_fetch_site_json, daemon=True).start()
+        pass
 
     def _populate_feature_stack(self, items):
-        while child := self.feature_stack.get_first_child():
-            self.feature_stack.remove(child)
-        self.feature_slide_names = []
-
-        for i, item in enumerate(items):
-            f_title = item.get("title", "")
-            f_desc = item.get("description", "")
-            f_video = item.get("video", "")
-
-            slide_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-            slide_box.set_halign(Gtk.Align.CENTER)
-            slide_box.set_valign(Gtk.Align.CENTER)
-
-            if f_video:
-                try:
-                    video_widget = Gtk.Video.new_for_file(Gio.File.new_for_uri(f_video))
-                    video_widget.set_autoplay(True)
-                    video_widget.set_loop(True)
-                    video_widget.set_size_request(360, 180)
-                    video_widget.add_css_class("feature-video")
-                    slide_box.append(video_widget)
-                except Exception:
-                    pass
-
-            lbl_t = Gtk.Label()
-            lbl_t.set_markup(f"<span font_weight='bold' size='14000' color='#ffffff'>{GLib.markup_escape_text(f_title)}</span>")
-            lbl_t.set_halign(Gtk.Align.CENTER)
-            slide_box.append(lbl_t)
-
-            lbl_d = Gtk.Label(label=f_desc)
-            lbl_d.add_css_class("progress-text")
-            lbl_d.set_wrap(True)
-            lbl_d.set_max_width_chars(54)
-            lbl_d.set_justify(Gtk.Justification.CENTER)
-            slide_box.append(lbl_d)
-
-            slide_name = f"slide_{i}"
-            self.feature_stack.add_named(slide_box, slide_name)
-            self.feature_slide_names.append(slide_name)
-
-        if self.feature_slide_names:
-            self._current_slide_idx = 0
-            self.feature_stack.set_visible_child_name(self.feature_slide_names[0])
-            self._start_feature_carousel()
+        pass
 
     def _start_feature_carousel(self):
-        self._current_slide_idx = 0
-        if hasattr(self, '_carousel_timer_id') and self._carousel_timer_id:
-            try:
-                GLib.source_remove(self._carousel_timer_id)
-            except Exception:
-                pass
-        self._carousel_timer_id = GLib.timeout_add_seconds(6, self._advance_feature_slide)
+        pass
 
     def _advance_feature_slide(self):
-        if not hasattr(self, 'feature_slide_names') or not self.feature_slide_names:
-            return GLib.SOURCE_REMOVE
-        self._current_slide_idx = (self._current_slide_idx + 1) % len(self.feature_slide_names)
-        self.feature_stack.set_visible_child_name(self.feature_slide_names[self._current_slide_idx])
-        return GLib.SOURCE_CONTINUE
+        return GLib.SOURCE_REMOVE
 
     def _stop_feature_carousel(self):
-        if hasattr(self, '_carousel_timer_id') and self._carousel_timer_id:
-            try:
-                GLib.source_remove(self._carousel_timer_id)
-            except Exception:
-                pass
-            self._carousel_timer_id = 0
+        self._carousel_timer_id = 0
 
     def build_install_error_screen(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -5981,20 +5871,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 except Exception:
                     pass
 
-        # ── Prune Broadcom Wi-Fi driver if not present ──
-        if not has_broadcom_wifi:
-            log("Hardware: No Broadcom wireless detected — pruning broadcom-wl...")
-            if is_arch:
-                try:
-                    subprocess.run(["chroot", chroot_root, "pacman", "-Rdd", "--noconfirm", "broadcom-wl", "broadcom-wl-dkms"], capture_output=True, timeout=30)
-                except Exception:
-                    pass
-            else:
-                try:
-                    subprocess.run(["chroot", chroot_root, "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "broadcom-sta-dkms"], capture_output=True, timeout=30)
-                except Exception:
-                    pass
-
         # Clean package manager cache in chroot
         if is_arch:
             try:
@@ -6650,9 +6526,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
                 unsquash_bin = shutil.which("unsquashfs") or "/usr/bin/unsquashfs"
                 if found_squash and unsquash_bin and os.path.isfile(unsquash_bin):
-                    log_msg(f"⚡ Fast multi-threaded extraction from {found_squash} to /mnt...")
+                    cpu_threads = str(os.cpu_count() or 4)
+                    log_msg(f"⚡ Omarchy-style parallel extraction ({cpu_threads} threads) from {found_squash} to /mnt...")
                     GLib.idle_add(self.update_progress, 0.20, "Extracting system files: 0%")
-                    unsquash_cmd = [unsquash_bin, "-f", "-d", "/mnt", "-percentage", found_squash]
+                    unsquash_cmd = [unsquash_bin, "-f", "-d", "/mnt", "-percentage", "-processors", cpu_threads, found_squash]
                     proc = subprocess.Popen(
                         unsquash_cmd,
                         stdout=subprocess.PIPE,
@@ -8550,11 +8427,17 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
 
                 preserve_live_initramfs_for_recovery()
 
-                try:
-                    exec_cmd(["chroot", "/mnt", "mkinitcpio", "-P"])
-                    subprocess.run(["sync"])
-                except Exception as mki_err:
-                    log_msg(f"Warning: mkinitcpio -P failed (non-fatal): {mki_err}")
+                # Omarchy optimization: If initramfs-linux.img already exists and no encryption is requested,
+                # skip the slow mkinitcpio chroot execution (saves 20-30 seconds of install time).
+                has_prebaked_initramfs = os.path.isfile("/mnt/boot/initramfs-linux.img") and os.path.getsize("/mnt/boot/initramfs-linux.img") > 1024 * 1024
+                if has_prebaked_initramfs and not self.install_encryption:
+                    log_msg("⚡ Omarchy method: Pre-baked initramfs-linux.img present — skipping mkinitcpio regeneration.")
+                else:
+                    try:
+                        exec_cmd(["chroot", "/mnt", "mkinitcpio", "-P"])
+                        subprocess.run(["sync"])
+                    except Exception as mki_err:
+                        log_msg(f"Warning: mkinitcpio -P failed (non-fatal): {mki_err}")
 
                 deploy_kernel_to_recovery()
 

@@ -41,6 +41,8 @@ struct Browser {
     std::function<void(mayo::Widget& from, mayo::Point at, bool onItem)> contextMenu;
     std::function<void(const std::string& path, const std::string& newName)> rename;
     std::function<void(const std::vector<std::string>& paths, const std::string& folder, bool copy)> drop;
+    /// Folder drags dropped on the sidebar itself (adds them as places).
+    std::function<void(const std::vector<std::string>& paths, const std::string& beforeId)> dropSidebar;
     std::function<void()> quickLook;
     std::function<void()> sortChanged;
     std::function<void()> renameSelection;
@@ -169,6 +171,9 @@ private:
     bool m_external = false;  // the drag left the window and was handed to the system (other apps)
     std::vector<std::string> m_dragPaths;
     std::shared_ptr<mayo::Widget> m_ghost;
+    mayo::SidebarView* m_sidebarHover = nullptr;
+    bool m_sidebarTarget = false;
+    std::string m_sidebarBefore;
     // Type-to-select.
     std::string m_typed;
     double m_typedAt = 0;

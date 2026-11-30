@@ -27,6 +27,10 @@ void SidebarView::setItems(std::vector<SidebarItem> items) {
     m_hovered = -1;
     m_pressedAction.clear();
     m_actionHovered = false;
+    m_rowDrag = false;
+    m_dragRow = -1;
+    m_hasInsertion = false;
+    m_insertionId.clear();
     m_highlight.set({});
     invalidateLayout();
 }
@@ -119,6 +123,54 @@ std::string SidebarView::itemIdAt(Point p) const {
     return item.enabled ? item.id : std::string();
 }
 
+std::pair<int, int> SidebarView::sectionBounds(int row) const {
+    if (row < 0 || row >= static_cast<int>(m_items.size())) return {0, 0};
+    int start = row;
+    while (start > 0 && !m_items[static_cast<size_t>(start)].isHeader) --start;
+    if (m_items[static_cast<size_t>(start)].isHeader) ++start;
+    int end = row;
+    while (end < static_cast<int>(m_items.size()) && !m_items[static_cast<size_t>(end)].isHeader) ++end;
+    return {start, end};
+}
+
+std::string SidebarView::insertionIdAt(Point p) const {
+    if (p.y < listTop()) return {};
+    for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
+        const auto& item = m_items[static_cast<size_t>(i)];
+        if (item.isHeader) continue;
+        if (rowRect(i).center().y > p.y) return item.id;
+    }
+    return {};
+}
+
+std::string SidebarView::dropBeforeIdAt(Point p) const { return insertionIdAt(p); }
+
+void SidebarView::setDropHint(const std::string& beforeId, bool active) {
+    if (m_externalInsertion == active && m_externalInsertionId == beforeId) return;
+    m_externalInsertion = active;
+    m_externalInsertionId = beforeId;
+    invalidate();
+}
+
+void SidebarView::drawInsertionLine(Painter& p) const {
+    const std::string& anchor = m_rowDrag ? m_insertionId : m_externalInsertionId;
+    if (!m_rowDrag && !m_externalInsertion) return;
+    float y = listTop() - m_scroll;
+    bool placed = false;
+    for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
+        const auto& item = m_items[static_cast<size_t>(i)];
+        if (!item.isHeader && item.id == anchor) {
+            placed = true;
+            break;
+        }
+        if (item.isHeader && i > 0) y += kHeaderGap;
+        y += rowHeight(item);
+    }
+    if (!placed) y = listTop() - m_scroll + contentHeight() - 8;
+    const Rect line{frame().x + kRowInset + 4, y - 1, frame().width - kRowInset * 2 - 8, 2};
+    p.fillRoundedRect(line, 1, theme().colors.accent);
+}
+
 Rect SidebarView::actionRect(int index) const {
     const auto row = rowRect(index);
     return {row.right() - 30, row.center().y - 13, 26, 26};
@@ -193,7 +245,10 @@ void SidebarView::draw(Painter& p) {
         const bool onAccent = isSel && accent && key;
         Color text = onAccent ? c.onAccent : item.enabled ? c.label : c.secondaryLabel;
         float x = row.x + 8;
-        if (item.image) {
+        if (item.dot) {
+            p.fillCircle({x + 11, row.center().y}, 5.0f, onAccent ? c.onAccent : *item.dot);
+            x += 28;
+        } else if (item.image) {
             const auto& art = onAccent && item.imageSelected ? item.imageSelected : item.image;
             if (item.tile) {
                 Rect tile{x, row.center().y - 10, 20, 20};
@@ -248,12 +303,17 @@ void SidebarView::draw(Painter& p) {
         }
         p.popClip();
     }
+    drawInsertionLine(p);
     p.popClip();
 }
 
 bool SidebarView::onPointerDown(const PointerEvent& e) {
     if (e.button != MouseButton::Left) return false;
     m_pressed = rowAt(e.position);
+    m_pressPoint = e.position;
+    m_leftDown = true;
+    m_dragRow = -1;
+    m_rowDrag = false;
     if (m_pressed < 0) return false;
     const auto& item = m_items[static_cast<size_t>(m_pressed)];
     if (item.busy || !item.enabled) return true;
@@ -269,14 +329,40 @@ bool SidebarView::onPointerDown(const PointerEvent& e) {
 
 void SidebarView::onPointerMove(const PointerEvent& e) {
     int r = rowAt(e.position);
+    if (m_leftDown && m_pressed >= 0 && !m_items[static_cast<size_t>(m_pressed)].isHeader &&
+        m_items[static_cast<size_t>(m_pressed)].enabled) {
+        const float dx = e.position.x - m_pressPoint.x;
+        const float dy = e.position.y - m_pressPoint.y;
+        if (!m_rowDrag && std::sqrt(dx * dx + dy * dy) >= m_dragThreshold && m_onMoveItem) {
+            m_rowDrag = true;
+            m_dragRow = m_pressed;
+        }
+        if (m_rowDrag) {
+            auto [start, end] = sectionBounds(m_dragRow);
+            int insertion = end;
+            for (int i = start; i < end; ++i) {
+                if (i == m_dragRow) continue;
+                if (rowRect(i).center().y > e.position.y) { insertion = i; break; }
+            }
+            int before = insertion;
+            while (before < end && m_items[static_cast<size_t>(before)].isHeader) ++before;
+            m_insertionId = before < end ? m_items[static_cast<size_t>(before)].id : std::string();
+            m_hasInsertion = true;
+            invalidate();
+            return;
+        }
+    }
     const bool action = r >= 0 && actionRect(r).contains(e.position);
     if (r != m_hovered || action != m_actionHovered) {
         m_hovered = r;
         m_actionHovered = action;
         if (r >= 0) {
             const auto& item = m_items[static_cast<size_t>(r)];
-            setTooltip(action && item.actionIcon != Icon::None ? "安全弹出“" + item.title + "”" :
-                       item.subtitle.empty() ? std::string() : item.title + " · " + item.subtitle);
+                            const std::string actionVerb = item.actionIcon == Icon::Eject   ? uiText("Eject")
+                                               : item.actionIcon == Icon::Minus ? uiText("Remove from Sidebar")
+                                                                                : std::string();
+                setTooltip(action && !actionVerb.empty() ? actionVerb + " “" + item.title + "”" :
+                           item.subtitle.empty() ? std::string() : item.title + " · " + item.subtitle);
         } else setTooltip({});
         invalidate();
     }
@@ -285,7 +371,22 @@ void SidebarView::onPointerMove(const PointerEvent& e) {
 void SidebarView::onPointerUp(const PointerEvent& e) {
     const auto pressed = std::move(m_pressedAction);
     m_pressedAction.clear();
+    const bool rowDrag = m_rowDrag;
+    const int draggedRow = m_dragRow;
+    const std::string insertion = m_insertionId;
     m_pressed = -1;
+    m_leftDown = false;
+    m_rowDrag = false;
+    m_dragRow = -1;
+    m_hasInsertion = false;
+    m_insertionId.clear();
+    if (rowDrag && draggedRow >= 0 && m_onMoveItem) {
+        const std::string dragged = m_items[static_cast<size_t>(draggedRow)].id;
+        if (insertion != dragged) m_onMoveItem(dragged, insertion);
+        invalidate();
+        return;
+    }
+    invalidate();
     const int row = rowAt(e.position);
     if (!pressed.empty() && row >= 0 && actionRect(row).contains(e.position)) {
         const auto& item = m_items[static_cast<size_t>(row)];

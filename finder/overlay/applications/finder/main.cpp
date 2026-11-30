@@ -587,6 +587,52 @@ int main(int argc, char** argv) {
     std::vector<Place> customFavorites;
     std::function<void()> rebuildSidebar;
 
+    // Sidebar order chosen by dragging rows, one entry per section.
+    std::map<std::string, std::vector<std::string>> sidebarOrder;
+    std::map<std::string, std::string> sidebarSectionOf;
+    auto sidebarOrderPath = [] {
+        const char* h = std::getenv("HOME");
+        std::string base = h ? h : "/home/jaime";
+        return base + "/.config/mayonnaise/finder/sidebar_order.txt";
+    };
+    auto saveSidebarOrder = [&] {
+        const std::string cp = sidebarOrderPath();
+        std::error_code ec;
+        fs::create_directories(fs::path(cp).parent_path(), ec);
+        std::ofstream out(cp, std::ios::trunc);
+        if (!out.is_open()) return;
+        for (const auto& [section, ids] : sidebarOrder) {
+            for (const auto& id : ids) out << section << '\t' << id << '\n';
+        }
+    };
+    {
+        std::ifstream in(sidebarOrderPath());
+        std::string line;
+        while (std::getline(in, line)) {
+            const auto tab = line.find('\t');
+            if (tab == std::string::npos) continue;
+            sidebarOrder[line.substr(0, tab)].push_back(line.substr(tab + 1));
+        }
+    }
+    // Sort a section by the saved order; unknown ids keep their natural order at the end.
+    auto applySidebarOrder = [&](const std::string& section, std::vector<SidebarItem> list) {
+        auto& order = sidebarOrder[section];
+        auto position = [&](const std::string& id) {
+            const auto it = std::find(order.begin(), order.end(), id);
+            return it == order.end() ? order.size() : static_cast<size_t>(it - order.begin());
+        };
+        std::stable_sort(list.begin(), list.end(), [&](const SidebarItem& a, const SidebarItem& b) {
+            return position(a.id) < position(b.id);
+        });
+        order.clear();
+        for (const auto& item : list) {
+            if (item.id.empty()) continue;
+            order.push_back(item.id);
+            sidebarSectionOf[item.id] = section;
+        }
+        return list;
+    };
+
     auto bookmarksPath = [] {
         const char* h = std::getenv("HOME");
         std::string base = h ? h : "/home/jaime";
@@ -644,7 +690,8 @@ int main(int argc, char** argv) {
         }
     };
 
-    auto addFavorite = [&](const std::string& folderPath, const std::string& name = "") {
+    auto addFavorite = [&](const std::string& folderPath, const std::string& name = "",
+                           const std::string& beforeId = "") {
         std::error_code ec;
         if (!fs::is_directory(folderPath, ec)) return;
         for (const auto& f : customFavorites) {
@@ -655,7 +702,13 @@ int main(int argc, char** argv) {
         }
         std::string title = name.empty() ? fs::path(folderPath).filename().string() : name;
         customFavorites.push_back({folderPath, title});
+        if (!beforeId.empty()) {
+            auto& order = sidebarOrder["favorites"];
+            const auto at = std::find(order.begin(), order.end(), beforeId);
+            if (at != order.end()) order.insert(at, folderPath);
+        }
         saveCustomFavorites();
+        saveSidebarOrder();
         if (rebuildSidebar) rebuildSidebar();
     };
 
@@ -2410,22 +2463,31 @@ int main(int argc, char** argv) {
     };
     rebuildSidebar = [&] {
         std::vector<SidebarItem> items{SidebarItem::header(tr("Favorites"))};
-        items.push_back(withIconArt(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications"))));
-        for (const auto& f : favorites) items.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
-        for (const auto& f : customFavorites) items.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
+        std::vector<SidebarItem> favoriteItems;
+        favoriteItems.push_back(withIconArt(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications"))));
+        for (const auto& f : favorites) favoriteItems.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
+        for (const auto& f : customFavorites) {
+            SidebarItem item = withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title));
+            item.actionIcon = Icon::Minus;
+            favoriteItems.push_back(std::move(item));
+        }
+        for (auto& item : applySidebarOrder("favorites", std::move(favoriteItems))) items.push_back(std::move(item));
+
         items.push_back(SidebarItem::header(tr("Locations")));
-        items.push_back(withIconArt(SidebarItem("/", Icon::Display, tr("Computer"))));
+        std::vector<SidebarItem> locationItems;
+        locationItems.push_back(withIconArt(SidebarItem("/", Icon::Display, tr("Computer"))));
         for (const auto& v : mountedVolumes()) {
             if (std::none_of(devices.begin(), devices.end(), [&](const auto& d) { return d.mountPoint == v.mountPoint; }))
-                items.push_back(withPlaceArt(SidebarItem(v.mountPoint, Icon::HardDrive, v.name)));
+                locationItems.push_back(withPlaceArt(SidebarItem(v.mountPoint, Icon::HardDrive, v.name)));
         }
-        items.push_back(withPlaceArt(SidebarItem(trashFilesDirectory(), Icon::Trash, tr("Trash"))));
+        locationItems.push_back(withPlaceArt(SidebarItem(trashFilesDirectory(), Icon::Trash, tr("Trash"))));
+        for (auto& item : applySidebarOrder("locations", std::move(locationItems))) items.push_back(std::move(item));
+
         const DeviceVolume* active = nullptr;
         for (const auto& v : devices) if (v.id == activeDevice) active = &v;
-        size_t count = 0;
+        std::vector<SidebarItem> deviceItems;
         for (const auto& v : devices) {
             if (!v.visible()) continue;
-            if (count++ == 0) items.push_back(SidebarItem::header(tr("External Devices")));
             const Icon volumeIcon = v.external ? Icon::UsbDrive : Icon::HardDrive;
             SidebarItem item(v.id, volumeIcon, v.name);
             PlaceArt volumeArt = placeArtForIcon(volumeIcon);
@@ -2437,23 +2499,35 @@ int main(int argc, char** argv) {
                                                                  v.readOnly ? tr("Mounted (Read-Only)") : tr("Mounted"));
             item.enabled = !diskBusy;
             if (v.canRemove()) item.actionIcon = Icon::Eject;
-            items.push_back(std::move(item));
+            deviceItems.push_back(std::move(item));
         }
-        auto clouds = cloudVolumes();
+        if (!deviceItems.empty()) {
+            items.push_back(SidebarItem::header(tr("External Devices")));
+            for (auto& item : applySidebarOrder("devices", std::move(deviceItems))) items.push_back(std::move(item));
+        }
+
         auto cloudHeader = SidebarItem::header(tr("Cloud"));
         cloudHeader.id = "cloud_header_add";
         cloudHeader.actionIcon = Icon::Plus;
         items.push_back(std::move(cloudHeader));
-        for (const auto& c : clouds) {
-            items.emplace_back(c.mountPoint, Icon::Globe, c.name);
+        std::vector<SidebarItem> cloudItems;
+        for (const auto& c : cloudVolumes()) {
+            SidebarItem item(c.mountPoint, Icon::Globe, c.name);
+            item.actionIcon = Icon::Eject;
+            cloudItems.push_back(std::move(item));
         }
+        for (auto& item : applySidebarOrder("cloud", std::move(cloudItems))) items.push_back(std::move(item));
         items.push_back(SidebarItem("pulsar-cloud://choose", Icon::Plus, tr("Add Cloud Account…")));
+
         items.push_back(SidebarItem::header(tr("Tags")));
+        std::vector<SidebarItem> tagItems;
         for (const auto& tag : TagManager::instance().allTags()) {
             SidebarItem item("tag:" + tag.name, tag.name);
             item.withDot(tag.color);
-            items.push_back(std::move(item));
+            tagItems.push_back(std::move(item));
         }
+        for (auto& item : applySidebarOrder("tags", std::move(tagItems))) items.push_back(std::move(item));
+
         sidebar.setItems(std::move(items));
         updateChrome();
     };
@@ -2536,10 +2610,34 @@ int main(int argc, char** argv) {
             if (!result.error.empty()) showAlert(tr("Cannot eject") + " “" + name + "”", result.error);
         });
     };
+    const std::string cloudAccountsRoot = home + "/Cloud/";
+    auto cloudAccountOf = [&](const std::string& id) {
+        if (id.rfind(cloudAccountsRoot, 0) != 0) return std::string();
+        const std::string account = id.substr(cloudAccountsRoot.size());
+        return account.find('/') == std::string::npos ? account : std::string();
+    };
+    auto unmountCloudAccount = [&](const std::string& id, const std::string& account) {
+        if (isInside(browser->path, id)) {
+            quickLook->dismiss();
+            navigateTo(home, {}, false);
+        }
+        spawnDetached({"pulsar-cloud", "unmount", account});
+        app.after(1.5, [&] { rebuildSidebar(); });
+    };
     sidebar.node()->setOnAction([&](const std::string& id) {
         if (id == "pulsar-cloud://choose" || id == "cloud_header_add") {
             spawnDetached({"pulsar-cloud", "choose"});
             return;
+        }
+        if (const std::string account = cloudAccountOf(id); !account.empty()) {
+            unmountCloudAccount(id, account);
+            return;
+        }
+        for (const auto& f : customFavorites) {
+            if (f.path == id) {
+                removeFavorite(id);
+                return;
+            }
         }
         removeVolume(id);
     });
@@ -2554,21 +2652,13 @@ int main(int argc, char** argv) {
             if (auto* h = page->host()) h->setFocus(menu.get(), false);
         };
         // rclone accounts live under ~/Cloud/<account>; pulsar-cloud owns their units and credentials.
-        const std::string cloudRoot = home + "/Cloud/";
-        if (id.rfind(cloudRoot, 0) == 0) {
-            const std::string account = id.substr(cloudRoot.size());
-            if (!account.empty() && account.find('/') == std::string::npos) {
+        if (const std::string account = cloudAccountOf(id); !account.empty()) {
+            {
                 std::string removeTitle = tr("Remove Account “%1”?");
                 if (auto p = removeTitle.find("%1"); p != std::string::npos) removeTitle.replace(p, 2, account);
                 showMenu({
-                    MenuItem(tr("Unmount"), [&, id, account] {
-                        if (isInside(browser->path, id)) {
-                            quickLook->dismiss();
-                            navigateTo(home, {}, false);
-                        }
-                        spawnDetached({"pulsar-cloud", "unmount", account});
-                        app.after(1.5, [&] { rebuildSidebar(); });
-                    }).withIcon(Icon::Eject),
+                    MenuItem(tr("Unmount"), [&, id, account] { unmountCloudAccount(id, account); })
+                        .withIcon(Icon::Eject),
                     MenuItem(tr("Remove Account…"), [&, id, account, removeTitle] {
                         if (!page->host()) return;
                         std::make_shared<AlertView>(
@@ -2600,6 +2690,28 @@ int main(int argc, char** argv) {
             showMenu({MenuItem(tr("Remove from Sidebar"), [&, id] { removeFavorite(id); }).withIcon(Icon::Trash)});
         }
     });
+    sidebar.node()->setOnMoveItem([&](const std::string& id, const std::string& beforeId) {
+        const auto sectionIt = sidebarSectionOf.find(id);
+        if (sectionIt == sidebarSectionOf.end()) return;
+        const std::string section = sectionIt->second;
+        auto& order = sidebarOrder[section];
+        order.erase(std::remove(order.begin(), order.end(), id), order.end());
+        auto at = order.end();
+        if (!beforeId.empty()) {
+            const auto beforeIt = sidebarSectionOf.find(beforeId);
+            if (beforeIt != sidebarSectionOf.end() && beforeIt->second == section)
+                at = std::find(order.begin(), order.end(), beforeId);
+        }
+        order.insert(at, id);
+        saveSidebarOrder();
+        rebuildSidebar();
+    });
+    browser->dropSidebar = [&](const std::vector<std::string>& paths, const std::string& beforeId) {
+        for (const auto& path : paths) {
+            std::error_code ec;
+            if (fs::is_directory(path, ec)) addFavorite(path, "", beforeId);
+        }
+    };
     sidebar.onSelect([&](std::string id) {
         if (id.empty()) return;
         if (id == "applications://pulsar") {

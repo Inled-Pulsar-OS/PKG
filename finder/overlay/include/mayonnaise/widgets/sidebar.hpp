@@ -4,6 +4,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "../icon.hpp"
@@ -67,6 +68,14 @@ public:
     void setOnSelect(std::function<void(const std::string&)> fn) { m_onSelect = std::move(fn); }
     void setOnAction(std::function<void(const std::string&)> fn) { m_onAction = std::move(fn); }
     void setOnContextMenu(std::function<void(const std::string&, Point)> fn) { m_onContextMenu = std::move(fn); }
+    /// Called when a row is dragged to a new spot: (moved id, id it was dropped before; empty = end of section).
+    void setOnMoveItem(std::function<void(const std::string&, const std::string&)> fn) { m_onMoveItem = std::move(fn); }
+    /// Distance (points) the pointer must travel before a press turns into a row drag.
+    void setDragThreshold(float points) { m_dragThreshold = points; }
+    /// Insertion anchor under `p` for an external drop ("" means the list is empty or the drop is past the end).
+    [[nodiscard]] std::string dropBeforeIdAt(Point p) const;
+    /// Highlights (or clears, with `active=false`) the insertion line for an external drop.
+    void setDropHint(const std::string& beforeId, bool active = true);
     void setSelectionStyle(SidebarSelectionStyle s);
     /// Optional widget shown above the list (search field, account card).
     void setHeader(std::shared_ptr<Widget> header);
@@ -91,6 +100,10 @@ private:
     [[nodiscard]] float contentHeight() const;
     [[nodiscard]] int rowAt(Point p) const;
     [[nodiscard]] Rect rowRect(int index) const;
+    /// First and one-past-last row of the section (delimited by headers) containing `row`.
+    [[nodiscard]] std::pair<int, int> sectionBounds(int row) const;
+    [[nodiscard]] std::string insertionIdAt(Point p) const;
+    void drawInsertionLine(Painter& p) const;
     [[nodiscard]] Rect actionRect(int index) const;
     void moveSelection(int delta);
     void clampScroll();  // updates the scroll range; m_scroll follows m_physics
@@ -101,7 +114,19 @@ private:
     std::function<void(const std::string&)> m_onSelect;
     std::function<void(const std::string&)> m_onAction;
     std::function<void(const std::string&, Point)> m_onContextMenu;
+    std::function<void(const std::string&, const std::string&)> m_onMoveItem;
     SidebarSelectionStyle m_style = SidebarSelectionStyle::Neutral;
+    // Row drag (reordering).
+    Point m_pressPoint{};
+    bool m_leftDown = false;
+    bool m_rowDrag = false;
+    float m_dragThreshold = 4.0f;
+    int m_dragRow = -1;
+    std::string m_insertionId;
+    bool m_hasInsertion = false;
+    // Insertion line while a file-list drag hovers the sidebar.
+    std::string m_externalInsertionId;
+    bool m_externalInsertion = false;
     std::shared_ptr<Widget> m_header;
     int m_hovered = -1;
     int m_pressed = -1;

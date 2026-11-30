@@ -419,18 +419,36 @@ void FileView::updateDrag(Point p) {
         ghost->invalidateLayout();
     }
     std::string folder;
+    SidebarView* sidebarHover = nullptr;
     for (Widget* w = windowRoot()->hitTest(p); w; w = w->parent()) {
         if (auto* target = dynamic_cast<DropTarget*>(w)) {
             folder = target->dropFolderAt(p);
             break;
         }
         if (auto* sb = dynamic_cast<SidebarView*>(w)) {
+            sidebarHover = sb;
             std::string id = sb->itemIdAt(p);
             std::error_code ec;
             if (!id.empty() && fs::is_directory(id, ec)) {
                 folder = id;
                 break;
             }
+        }
+    }
+    if (m_sidebarHover && m_sidebarHover != sidebarHover) m_sidebarHover->setDropHint("", false);
+    m_sidebarHover = sidebarHover;
+    m_sidebarTarget = false;
+    m_sidebarBefore.clear();
+    if (sidebarHover) {
+        std::error_code ec;
+        const bool dragsFolder = std::any_of(m_dragPaths.begin(), m_dragPaths.end(),
+                                             [&](const std::string& src) { return fs::is_directory(src, ec); });
+        if (folder.empty() && dragsFolder) {
+            m_sidebarTarget = true;
+            m_sidebarBefore = sidebarHover->dropBeforeIdAt(p);
+            sidebarHover->setDropHint(m_sidebarBefore, true);
+        } else {
+            sidebarHover->setDropHint("", false);
         }
     }
     // Never into one of the dragged folders (or below it).
@@ -497,6 +515,20 @@ void FileView::endDrag(Point p, bool copy) {
         if (auto* h = host()) h->dismissOverlay(m_ghost.get());
         m_ghost.reset();
     }
+    if (m_sidebarHover) m_sidebarHover->setDropHint("", false);
+    if (m_sidebarTarget && m_browser->dropSidebar) {
+        auto paths = m_dragPaths;
+        const std::string before = m_sidebarBefore;
+        m_sidebarTarget = false;
+        m_sidebarBefore.clear();
+        m_sidebarHover = nullptr;
+        invalidate();
+        m_browser->dropSidebar(paths, before);
+        return;
+    }
+    m_sidebarTarget = false;
+    m_sidebarBefore.clear();
+    m_sidebarHover = nullptr;
     invalidate();
     if (folder.empty() || !m_browser->drop) return;
     const bool alreadyThere = std::all_of(m_dragPaths.begin(), m_dragPaths.end(),

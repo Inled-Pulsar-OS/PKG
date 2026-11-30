@@ -231,7 +231,7 @@ if len(sys.argv) > 1:
             state["step"] = "setup"
             break
 
-app = App("Pulsar Cloud", width=760, height=560)
+app = App("Pulsar Cloud", width=860, height=600)
 
 
 def view():

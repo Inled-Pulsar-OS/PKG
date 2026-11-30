@@ -6,6 +6,9 @@
 #include <filesystem>
 #include <iomanip>
 #include <sstream>
+#ifdef FORMA_HAVE_WEBP
+#include <webp/decode.h>
+#endif
 
 namespace fs = std::filesystem;
 using namespace mayo;
@@ -198,6 +201,34 @@ static std::string shellEscape(const std::string& s) {
     return out;
 }
 
+#ifdef FORMA_HAVE_WEBP
+/// stb_image (used by ImageData) cannot decode WebP; decode it with libwebp instead.
+std::shared_ptr<ImageData> loadWebp(const std::string& path, int maxDimension) {
+    std::ifstream in(path, std::ios::binary | std::ios::ate);
+    if (!in.is_open()) return nullptr;
+    const auto size = in.tellg();
+    if (size <= 0 || static_cast<std::uintmax_t>(size) > kMaxImageFile) return nullptr;
+    std::vector<std::uint8_t> bytes(static_cast<size_t>(size));
+    in.seekg(0);
+    if (!in.read(reinterpret_cast<char*>(bytes.data()), size)) return nullptr;
+    int w = 0, h = 0;
+    if (!WebPGetInfo(bytes.data(), bytes.size(), &w, &h) || w <= 0 || h <= 0) return nullptr;
+    std::uint8_t* rgba = WebPDecodeRGBA(bytes.data(), bytes.size(), &w, &h);
+    if (!rgba) return nullptr;
+    std::shared_ptr<ImageData> image = ImageData::create(w, h);
+    if (!image) {
+        WebPFree(rgba);
+        return nullptr;
+    }
+    image->update(std::vector<std::uint8_t>(rgba, rgba + static_cast<size_t>(w) * h * 4), false);
+    WebPFree(rgba);
+    if (maxDimension > 0) {
+        if (auto scaled = image->scaledToFit(maxDimension)) return scaled;
+    }
+    return image;
+}
+#endif
+
 std::shared_ptr<ImageData> loadOrGenerateThumbnail(const std::string& path, int pixels) {
     std::error_code ec;
     std::string canonical = fs::canonical(path, ec).string();
@@ -207,6 +238,11 @@ std::shared_ptr<ImageData> loadOrGenerateThumbnail(const std::string& path, int 
     if (!ext.empty() && ext[0] == '.') ext = ext.substr(1);
     std::transform(ext.begin(), ext.end(), ext.begin(), [](unsigned char c) { return std::tolower(c); });
 
+#ifdef FORMA_HAVE_WEBP
+    if (ext == "webp") {
+        if (auto img = loadWebp(path, pixels)) return img;
+    }
+#endif
     if (isImageExtension(ext) && ext != "svg") {
         if (auto img = ImageData::load(path, pixels)) return img;
     }

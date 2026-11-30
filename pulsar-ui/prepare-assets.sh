@@ -28,6 +28,11 @@ else
     git -C "$WORK_DIR/forma" checkout -q "$FORMA_COMMIT"
 fi
 
+if [ -d "$SCRIPT_DIR/overlay" ]; then
+    echo "🎨 Applying Pulsar OS customizations from overlay..."
+    cp -rf "$SCRIPT_DIR/overlay/"* "$WORK_DIR/forma/"
+fi
+
 echo "🔨 Compiling the PulsarUI runtime..."
 cmake -S "$WORK_DIR/forma" -B "$WORK_DIR/build" \
     -DCMAKE_BUILD_TYPE=Release \

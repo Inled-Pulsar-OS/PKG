@@ -34,6 +34,8 @@ const DBUS_NODE = Gio.DBusNodeInfo.new_for_xml(`
 <node>
   <interface name="org.gnome.Shell.Extensions.PulsarSpotlight">
     <method name="Paste"/>
+    <method name="ShowApplications"/>
+    <method name="ToggleApplications"/>
   </interface>
 </node>
 `);
@@ -198,6 +200,9 @@ export class PulsarosSpotlightLauncherExtension {
                 (connection, sender, objectPath, interfaceName, methodName, parameters, invocation) => {
                     if (methodName === 'Paste') {
                         this.Paste();
+                        invocation.return_value(null);
+                    } else if (methodName === 'ShowApplications' || methodName === 'ToggleApplications') {
+                        this.ToggleApplications();
                         invocation.return_value(null);
                     }
                 },
@@ -393,6 +398,26 @@ export class PulsarosSpotlightLauncherExtension {
         }
         this._spotlightSignals.clear();
         this._virtualKeyboard = null;
+    }
+
+    ToggleApplications() {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            try {
+                if (Main.overview.isDummy) return GLib.SOURCE_REMOVE;
+                if (Main.overview.visible) {
+                    Main.overview.hide();
+                } else {
+                    Main.overview.showApps();
+                }
+            } catch (e) {
+                console.error('[SpotlightLauncher] Error toggling applications overview:', e);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    ShowApplications() {
+        this.ToggleApplications();
     }
 
     /**

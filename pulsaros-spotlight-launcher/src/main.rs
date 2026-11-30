@@ -70,8 +70,25 @@ thread_local! {
 }
 
 fn main() -> gtk4::glib::ExitCode {
-    // dmenu mode never touches the normal single-instance app. The GTK window is wired separately.
     let argv: Vec<String> = std::env::args().collect();
+    if argv.iter().any(|arg| arg == "--apps" || arg == "-a") {
+        // Trigger full applications overview via GNOME Shell extension or native shell
+        let _ = std::process::Command::new("gdbus")
+            .args(&[
+                "call",
+                "--session",
+                "--dest",
+                "org.gnome.Shell.Extensions.PulsarSpotlight",
+                "--object-path",
+                "/org/gnome/Shell/Extensions/PulsarSpotlight",
+                "--method",
+                "org.gnome.Shell.Extensions.PulsarSpotlight.ToggleApplications",
+            ])
+            .status();
+        return gtk4::glib::ExitCode::SUCCESS;
+    }
+
+    // dmenu mode never touches the normal single-instance app. The GTK window is wired separately.
     if core::dmenu::Args::wants_dmenu(&argv) {
         match core::dmenu::Args::parse(&argv) {
             Ok(args) => ui::dmenu::run(args, load_css),
