@@ -23,6 +23,8 @@ use gtk4::prelude::*;
 use std::cell::RefCell;
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::sync::mpsc;
+use std::time::Duration;
 
 const APP_ID: &str = "es.inled.pulsaros-spotlight";
 
@@ -154,6 +156,17 @@ fn main() -> gtk4::glib::ExitCode {
                         win.handle_global_pointer(x, y);
                     }
                 });
+            }, || {
+                // The shell extension asks for the pill/button rectangles so it can put a
+                // separate backdrop blur behind each rounded shape without blurring the gap.
+                let (tx, rx) = mpsc::channel();
+                glib::MainContext::default().invoke(move || {
+                    let shapes = HIDE_WIN
+                        .with(|h| h.borrow().as_ref().map(|win| win.shapes()))
+                        .unwrap_or_default();
+                    let _ = tx.send(shapes);
+                });
+                rx.recv_timeout(Duration::from_millis(250)).unwrap_or_default()
             });
 
             *win_borrow = Some(spotlight_win);

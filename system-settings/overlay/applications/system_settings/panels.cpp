@@ -43,7 +43,7 @@ const PanelInfo kPanels[] = {
     {"datetime", "Date & Time", Icon::Clock, &TC::blue, 4, "clock timezone ntp calendar", dateTimePanel},
     {"region", "Language & Region", Icon::Globe, &TC::blue, 4, "locale formats language region", regionPanel},
     {"apps", "Default Apps", Icon::Grid, &TC::purple, 4, "default applications browser mail removable media autorun", appsPanel},
-    {"account", "Cuenta de Inled", Icon::PersonCircle, &TC::orange, -1, "apple id inled pulsar account login sync cloud", accountPanel},
+    {"account", "Inled Account", Icon::PersonCircle, &TC::orange, -1, "apple id inled pulsar account login sync cloud", accountPanel},
     {"autostart", "Login Items", Icon::Play, &TC::green, 4, "autostart startup login apps session", autostartPanel},
 };
 

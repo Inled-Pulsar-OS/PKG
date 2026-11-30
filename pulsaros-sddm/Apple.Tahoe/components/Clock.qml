@@ -9,6 +9,16 @@ Item {
     implicitHeight: clockLayout.implicitHeight
 
     FontLoader {
+        id: fontdisplay
+        source: "../fonts/SF-Pro-Display-Regular.otf"
+    }
+
+    FontLoader {
+        id: fontlight
+        source: "../fonts/SF-Pro-Display-Light.otf"
+    }
+
+    FontLoader {
         id: fontbold
         source: "../fonts/SFUIText-Semibold.otf"
     }
@@ -28,25 +38,25 @@ Item {
     ColumnLayout {
         id: clockLayout
         anchors.centerIn: parent
-        spacing: 4
+        spacing: 0
 
         Label {
             text: Qt.formatDateTime(clockRoot.currentTime, "dddd, MMMM d")
             color: "#ffffff"
-            opacity: 0.9
+            opacity: 0.92
             style: softwareRendering ? Text.Outline : Text.Normal
             styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent"
-            font.pointSize: 16
-            font.weight: Font.DemiBold
+            font.pointSize: 18
+            font.weight: Font.Medium
             font.capitalization: Font.Capitalize
             Layout.alignment: Qt.AlignHCenter
-            font.family: fontbold.name
+            font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
 
             layer.enabled: true
             layer.effect: DropShadow {
                 horizontalOffset: 0
                 verticalOffset: 2
-                radius: 8
+                radius: 10
                 samples: 16
                 color: "#60000000"
             }
@@ -57,18 +67,18 @@ Item {
             color: "#ffffff"
             style: softwareRendering ? Text.Outline : Text.Normal
             styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent"
-            font.pointSize: 84
-            font.bold: true
+            font.pointSize: 108
+            font.weight: Font.DemiBold
             Layout.alignment: Qt.AlignHCenter
-            font.family: fontbold.name
+            font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
 
             layer.enabled: true
             layer.effect: DropShadow {
                 horizontalOffset: 0
                 verticalOffset: 4
-                radius: 18
+                radius: 24
                 samples: 24
-                color: "#70000000"
+                color: "#75000000"
             }
         }
     }

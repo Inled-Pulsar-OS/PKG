@@ -134,6 +134,18 @@ class Config:
 
     @property
     def fingerprint(self):
+        for candidate in [
+            os.path.join(CONFIG_DIR, "flydrop_cert.pem"),
+            os.path.join(CONFIG_DIR, "certs", "flydrop_cert.pem")
+        ]:
+            if os.path.exists(candidate):
+                try:
+                    from .tls_cert import get_certificate_fingerprint
+                    fp = get_certificate_fingerprint(candidate)
+                    if fp:
+                        return fp
+                except Exception:
+                    pass
         if "fingerprint" not in self.data or not self.data["fingerprint"]:
             self.data["fingerprint"] = str(uuid.uuid4())
             self.save()

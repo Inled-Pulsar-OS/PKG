@@ -54,17 +54,17 @@
     padding: 6px !important;
 }
 
-/* Panel Buttons Glass Hover (Square with slightly rounded corners) */
+/* Panel Buttons Glass Hover (Oval pill shape) */
 #panel .panel-button {
     border: none !important;
-    border-radius: 6px !important;
+    border-radius: 9999px !important;
     box-shadow: none !important;
 }
 
 #panel .panel-button:hover {
     background-color: rgba(255, 255, 255, 0.15) !important;
     box-shadow: none !important;
-    border-radius: 6px !important;
+    border-radius: 9999px !important;
 }
 
 #panel .panel-button:active,
@@ -73,7 +73,7 @@
 #panel .panel-button:overview {
     background-color: rgba(255, 255, 255, 0.25) !important;
     box-shadow: none !important;
-    border-radius: 6px !important;
+    border-radius: 9999px !important;
 }
 
 .popup-menu-item {
@@ -772,4 +772,9 @@
     font-size: 9.5pt;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.9);
+}
+
+/* Smooth fade to black before logout / suspend / reboot / shutdown */
+.pulsaros-fade-to-black {
+    background-color: #000000;
 }

@@ -1,0 +1,14 @@
+Package: pulsaros-reims-vgpu
+Version: 1.3.3
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, qemu-system-x86, qemu-utils
+Recommends: git, curl, qemu-system-x86
+Maintainer: Jaime <jaime@inled.es>
+Description: Mac VM: macOS virtual machines with accelerated graphics
+ Simple GTK4/Libadwaita interface for reims-vgpu. Runs reims-ctl doctor to
+ check whether this computer can run macOS with graphics acceleration on its
+ Vulkan driver, creates VMs picking the macOS version, CPUs, memory, disk and
+ resolution, and switches their window between a normal window and a borderless
+ fullscreen one.

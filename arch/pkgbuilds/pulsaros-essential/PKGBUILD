@@ -1,6 +1,6 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-essential
-pkgver=1.0.129
+pkgver=1.0.130
 pkgrel=6
 pkgdesc="Essential configurations and system utilities for Pulsar OS (Arch edition)"
 arch=(any)

@@ -575,10 +575,6 @@ class DmgViewerApp(Adw.Application):
 
 
 if __name__ == "__main__":
-    if not os.path.exists("/usr/lib/pulsar-appexec/bin/appexec"):
-        subprocess.Popen(["/usr/bin/pulsar-runtime-downloader"] + sys.argv[1:])
-        sys.exit(0)
-
     dmg_arg = sys.argv[1] if len(sys.argv) > 1 else None
     app = DmgViewerApp(dmg_arg)
     app.run(sys.argv)

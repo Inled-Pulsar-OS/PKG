@@ -40,6 +40,7 @@ cmake -S "$FORMA_DIR" -B "$WORK_DIR/build" \
     -DMAYONNAISE_BUILD_APPS=ON \
     -DMAYONNAISE_BUILD_TESTS=OFF \
     -DMAYONNAISE_USE_SYSTEM_DEPS=ON \
+    -DCMAKE_EXE_LINKER_FLAGS="-Wl,--allow-shlib-undefined" \
     -Wno-dev
 cmake --build "$WORK_DIR/build" --target "$APP_COMPONENT" -j"$(nproc)"
 

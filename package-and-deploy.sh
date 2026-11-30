@@ -26,6 +26,15 @@ BUILD_DIR="$PKG_DIR/build"
 STAGING_DIR="$BUILD_DIR/pkg-staging"
 OUTPUT_DIR="$BUILD_DIR/packages"
 
+if [ -z "${FORMA_SRC:-}" ]; then
+    for cand in "$PKG_DIR/../Forma" "$PKG_DIR/Forma"; do
+        if [ -d "$cand" ]; then
+            export FORMA_SRC="$(realpath "$cand")"
+            break
+        fi
+    done
+fi
+
 # Parámetros / Parameters
 PACKAGE_NAME=""
 DEPLOY_FLAG=""
@@ -388,6 +397,8 @@ build_single_package() {
           "$STAGING_DIR/$name/Cargo."* "$STAGING_DIR/$name/package.json" "$STAGING_DIR/$name/pnpm-lock.yaml" \
           "$STAGING_DIR/$name/tsconfig.json" "$STAGING_DIR/$name/prepare-assets.sh" 2>/dev/null || true
     rm -rf "$STAGING_DIR/$name/docs" "$STAGING_DIR/$name/tests" "$STAGING_DIR/$name/web" "$STAGING_DIR/$name/overlay" 2>/dev/null || true
+    # Fuentes y parches de reims-ctl: se usan al construir, no se instalan.
+    rm -rf "$STAGING_DIR/$name/patches" "$STAGING_DIR/$name/build-reims.sh" 2>/dev/null || true
 
     # Ejecutar dpkg-deb
     local deb_file=""

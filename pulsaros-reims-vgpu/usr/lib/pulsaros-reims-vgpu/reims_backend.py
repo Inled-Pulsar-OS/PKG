@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Backend for the MacOS app: finds reims-ctl / reims-util and drives them.
+
+reims-vgpu (https://github.com/steelbrain/reims-vgpu) gives macOS guests in QEMU
+accelerated graphics through the host's Vulkan driver. Its reims-ctl tool creates,
+boots and configures those VMs; this module is the thin layer that talks to it so
+the GTK interface never has to build shell strings itself.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+
+try:  # Python 3.11+
+    import tomllib
+except ImportError:  # pragma: no cover - older interpreters
+    tomllib = None
+
+# reims-ctl and reims-util ship inside this package; the app runs those copies and
+# never downloads or builds anything from third parties at run time.
+BUNDLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin")
+
+CARGO_BIN = os.path.expanduser("~/.cargo/bin")
+EXTRA_BIN_DIRS = (CARGO_BIN, os.path.expanduser("~/.local/bin"), "/usr/local/bin")
+
+# Fallback list, used when reims-util cannot be queried. reims-ctl knows these
+# names itself; the app asks reims-util first so newer releases show up too.
+FALLBACK_VERSIONS = [
+    {"slug": "tahoe", "name": "macOS Tahoe 26"},
+    {"slug": "sequoia", "name": "macOS Sequoia 15"},
+    {"slug": "sonoma", "name": "macOS Sonoma 14"},
+    {"slug": "ventura", "name": "macOS Ventura 13"},
+]
+
+# A few sensible window sizes; the guest follows the window, so this is only
+# the size it opens at.
+RESOLUTIONS = [
+    "1920x1080",
+    "2560x1440",
+    "2560x1600",
+    "2880x1800",
+    "3840x2160",
+    "1680x1050",
+    "1440x900",
+    "1366x768",
+    "1280x800",
+]
+
+
+def find_binary(name):
+    """Locate an executable on PATH or in the usual per-user bin directories."""
+    path = shutil.which(name)
+    if path:
+        return path
+    for directory in EXTRA_BIN_DIRS:
+        candidate = os.path.join(directory, name)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return candidate
+    return None
+
+
+def bundled(name):
+    """The executable of `name` shipped with this package, if it is there."""
+    candidate = os.path.join(BUNDLE_DIR, name)
+    if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+        return candidate
+    return None
+
+
+def ctl_path():
+    return bundled("reims-ctl") or find_binary("reims-ctl")
+
+
+def util_path():
+    return bundled("reims-util") or find_binary("reims-util")
+
+
+def is_bundled():
+    """True when reims-ctl comes from this package instead of a user install."""
+    return bundled("reims-ctl") is not None
+
+
+def _data_home():
+    value = os.environ.get("XDG_DATA_HOME", "")
+    if value.startswith("/"):
+        return value
+    return os.path.expanduser("~/.local/share")
+
+
+# The QEMU reims-ctl builds for itself (it carries reims-vgpu's GPU device).
+ACCEL_QEMU = os.path.join(
+    _data_home(), "reims-ctl", "qemu", "current", "bin", "qemu-system-x86_64"
+)
+
+
+def accelerated_qemu():
+    """True when a QEMU built on reims-vgpu is installed for this user."""
+    return os.path.isfile(ACCEL_QEMU) and os.access(ACCEL_QEMU, os.X_OK)
+
+
+def system_qemu():
+    """The distro's qemu-system-x86_64, which the package depends on."""
+    return shutil.which("qemu-system-x86_64")
+
+
+def qemu_path():
+    """The QEMU reims-ctl will run."""
+    if accelerated_qemu():
+        return ACCEL_QEMU
+    return system_qemu()
+
+
+def graphics_default():
+    """The graphics reims-ctl can actually run here."""
+    return "reims-vgpu" if accelerated_qemu() else "vmware-svga"
+
+
+def child_env():
+    """Environment for reims-ctl: its bundled reims-util and the host's QEMU."""
+    env = os.environ.copy()
+    util = util_path()
+    if util:
+        env["REIMS_CTL_UTIL"] = util
+    env["PATH"] = BUNDLE_DIR + os.pathsep + env.get("PATH", "")
+    qemu = qemu_path()
+    if qemu and not accelerated_qemu():
+        env["REIMS_CTL_QEMU"] = qemu
+    return env
+
+
+def host_defaults():
+    """The defaults reims-ctl itself picks: half the host's CPUs and RAM."""
+    try:
+        cpus = len(os.sched_getaffinity(0))
+    except AttributeError:  # pragma: no cover
+        cpus = os.cpu_count() or 4
+    cpus = max(2, min(8, cpus // 2))
+
+    memory_mib = 16 * 1024
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as handle:
+            for line in handle:
+                if line.startswith("MemTotal:"):
+                    memory_mib = int(line.split()[1]) // 1024
+                    break
+    except OSError:
+        pass
+    memory_gb = max(4, min(16, (memory_mib // 2) // 1024))
+    return {
+        "cpus": cpus,
+        "memory_gb": memory_gb,
+        "host_cpus": os.cpu_count() or cpus,
+        "host_memory_gb": memory_mib // 1024,
+    }
+
+
+def run(args, timeout=180):
+    """Run a command, stdin closed (so nothing can prompt), stdout+stderr merged."""
+    return subprocess.run(
+        args,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        timeout=timeout,
+        env=child_env(),
+    )
+
+
+def run_stream(args, on_line):
+    """Run a command streaming each output line to `on_line`."""
+    process = subprocess.Popen(
+        args,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        bufsize=1,
+        env=child_env(),
+    )
+    lines = []
+    assert process.stdout is not None
+    for raw in process.stdout:
+        line = raw.rstrip("\n")
+        lines.append(line)
+        on_line(line)
+    process.stdout.close()
+    return process.wait(), "\n".join(lines)
+
+
+def doctor():
+    """Run `reims-ctl doctor`. Returns (exit status, output)."""
+    ctl = ctl_path()
+    if not ctl:
+        return 127, "reims-ctl not found"
+    result = run([ctl, "doctor"], timeout=240)
+    return result.returncode, result.stdout
+
+
+def list_vms():
+    """The VMs reims-ctl knows: [{'name', 'dir', 'state', 'pid'}]."""
+    ctl = ctl_path()
+    if not ctl:
+        return []
+    result = run([ctl, "list", "--json"], timeout=60)
+    if result.returncode != 0:
+        raise RuntimeError(result.stdout.strip() or "reims-ctl list failed")
+    try:
+        data = json.loads(result.stdout or "[]")
+    except ValueError as error:
+        raise RuntimeError("unexpected output from reims-ctl list: %s" % error)
+    out = []
+    for entry in data:
+        if not isinstance(entry, dict) or not entry.get("name"):
+            continue
+        out.append(
+            {
+                "name": entry.get("name", ""),
+                "dir": entry.get("dir", ""),
+                "state": entry.get("state", "stopped"),
+                "pid": entry.get("pid"),
+            }
+        )
+    return out
+
+
+def versions():
+    """macOS versions reims-util offers. Returns (list, note)."""
+    note = None
+    util = util_path()
+    if util:
+        try:
+            result = run([util, "online-installer", "list"], timeout=120)
+            if result.returncode == 0:
+                data = json.loads(result.stdout or "[]")
+                parsed = []
+                for item in data:
+                    if not isinstance(item, dict):
+                        continue
+                    slug = item.get("slug") or ""
+                    if slug:
+                        parsed.append({"slug": slug, "name": item.get("name") or slug})
+                if parsed:
+                    return parsed, None
+            else:
+                note = result.stdout.strip()
+        except Exception as error:  # noqa: BLE001 - any failure falls back
+            note = str(error)
+    else:
+        note = "reims-util not found"
+    return list(FALLBACK_VERSIONS), note
+
+
+def read_vm_config(directory):
+    """Read a VM's settings from its vm.toml (best effort)."""
+    config = {}
+    if not directory or tomllib is None:
+        return config
+    try:
+        with open(os.path.join(directory, "vm.toml"), "rb") as handle:
+            config = tomllib.load(handle)
+    except (OSError, ValueError):
+        return {}
+    display = config.get("display") or {}
+    audio = config.get("audio") or {}
+    network = config.get("network") or {}
+    memory_mib = config.get("memory_mib")
+    return {
+        "cpus": config.get("cpus"),
+        "memory_mib": memory_mib,
+        "memory_gb": int(round(memory_mib / 1024)) if memory_mib else None,
+        "resolution": display.get("resolution"),
+        "borderless": bool(display.get("borderless")),
+        "audio": audio.get("enabled"),
+        "network": network.get("enabled"),
+        "graphics": config.get("graphics"),
+    }
+
+
+def stdout_of(name, *args, timeout=120):
+    """Run `reims-ctl ARGS...` and return its output; raises on failure."""
+    ctl = ctl_path()
+    if not ctl:
+        raise RuntimeError("reims-ctl not found")
+    result = run([ctl, name, *args], timeout=timeout)
+    if result.returncode != 0:
+        raise RuntimeError(result.stdout.strip() or "reims-ctl %s failed" % name)
+    return result.stdout
+
+
+def start_vm(name):
+    return stdout_of("start", name, timeout=300)
+
+
+def stop_vm(name, force=False):
+    args = ["stop", name]
+    if force:
+        args.append("--force")
+    return stdout_of(*args, timeout=3600)
+
+
+def delete_vm(name):
+    return stdout_of("delete", name, "--yes", timeout=300)
+
+
+def logs(name, lines=300, serial=False):
+    args = ["logs", name, "-n", str(lines)]
+    if serial:
+        args.append("--serial")
+    return stdout_of(*args, timeout=120)
+
+
+def create_command(
+    name,
+    version,
+    cpus,
+    memory_gb,
+    disk_gb,
+    resolution,
+    borderless,
+    audio,
+    network,
+    offline=False,
+    start=False,
+    graphics=None,
+):
+    ctl = ctl_path()
+    if not ctl:
+        raise RuntimeError("reims-ctl not found")
+    args = [
+        ctl,
+        "create",
+        name,
+        "--macos",
+        version,
+        "--cpus",
+        str(cpus),
+        "--memory",
+        "%dG" % memory_gb,
+        "--disk-size",
+        "%dG" % disk_gb,
+        "--resolution",
+        resolution,
+        "--borderless=%s" % ("true" if borderless else "false"),
+        "--audio=%s" % ("true" if audio else "false"),
+        "--network=%s" % ("true" if network else "false"),
+    ]
+    if graphics:
+        args.extend(["--graphics", graphics])
+    if offline:
+        args.append("--offline")
+    if start:
+        args.append("--start")
+    return args
+
+
+def set_command(
+    name,
+    cpus,
+    memory_gb,
+    resolution,
+    borderless,
+    audio,
+    network,
+):
+    ctl = ctl_path()
+    if not ctl:
+        raise RuntimeError("reims-ctl not found")
+    return [
+        ctl,
+        "set",
+        name,
+        "--cpus",
+        str(cpus),
+        "--memory",
+        "%dG" % memory_gb,
+        "--resolution",
+        resolution,
+        "--borderless=%s" % ("true" if borderless else "false"),
+        "--audio=%s" % ("true" if audio else "false"),
+        "--network=%s" % ("true" if network else "false"),
+    ]

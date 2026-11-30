@@ -11,3 +11,4 @@ endif()
 mayonnaise_app(video_player ID io.github.egely1337.Mayonnaise.VideoPlayer
   SOURCES main.cpp media_player.cpp library.cpp subtitles.cpp gallery.cpp)
 target_link_libraries(video_player PRIVATE PkgConfig::MAYO_FFMPEG)
+target_link_options(video_player PRIVATE "-Wl,--allow-shlib-undefined")

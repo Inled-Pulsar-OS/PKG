@@ -3,9 +3,11 @@ import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import Meta from 'gi://Meta';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Workspace from 'resource:///org/gnome/shell/ui/workspace.js';
+import * as WorkspaceThumbnail from 'resource:///org/gnome/shell/ui/workspaceThumbnail.js';
 import { UnlockDialog } from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -51,6 +53,9 @@ export default class MissionControlOverviewExtension extends Extension {
         // 5. Setup Workspaces Shelf scaling and visibility
         this._setupSpacesShelf();
 
+        // 5b. Make thumbnail activation always switch workspace and exit overview
+        this._patchThumbnailActivate();
+
         // 6. Hide workspace card backgrounds so wallpaper is seamless
         this._setupOverviewBackground();
 
@@ -70,10 +75,23 @@ export default class MissionControlOverviewExtension extends Extension {
         });
 
         // 8. Workspaces change notification
-        this._wsSwitchedId = global.workspace_manager.connect('active-workspace-changed', () => {
-            const controls = Main.overview._overview?._controls;
-            controls?._thumbnailsBox?._workspacesChanged?.();
-        });
+        // GNOME Shell's ThumbnailsBox handles the signals itself. Only do a
+        // coalesced, delayed sanity sync so we don't rebuild thumbnails while a
+        // fullscreen-space transition/animation is still in flight.
+        const deferRefresh = () => {
+            if (this._syncTimerId)
+                GLib.source_remove(this._syncTimerId);
+            this._syncTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 800, () => {
+                this._syncTimerId = 0;
+                if (Main.overview.visible)
+                    this._forceThumbnailResync();
+                this._refreshThumbnailNames();
+                return GLib.SOURCE_REMOVE;
+            });
+        };
+        this._wsSwitchedId = global.workspace_manager.connect('active-workspace-changed', () => deferRefresh());
+        this._wsAddedId = global.workspace_manager.connect('workspace-added', () => deferRefresh());
+        this._wsRemovedId = global.workspace_manager.connect('workspace-removed', () => deferRefresh());
     }
 
     _setupOverviewWallpaper() {
@@ -247,8 +265,7 @@ export default class MissionControlOverviewExtension extends Extension {
                     if (newWs) {
                         newWs.activate(time);
                     }
-                    const controls = Main.overview._overview?._controls;
-                    controls?._thumbnailsBox?._createThumbnails?.();
+                    // Meta emits workspace-added; ThumbnailsBox rebuilds itself.
                     this._updateTopBarGeometry();
                 } catch (err) {
                     console.error('[MissionControl] Error adding workspace:', err);
@@ -301,6 +318,33 @@ export default class MissionControlOverviewExtension extends Extension {
             if (controls && this._origGestureBegin) {
                 controls.gestureBegin = this._origGestureBegin;
                 this._origGestureBegin = null;
+            }
+        } catch (e) {}
+    }
+
+    _patchThumbnailActivate() {
+        try {
+            const proto = WorkspaceThumbnail.WorkspaceThumbnail.prototype;
+            if (this._origThumbnailActivate) return;
+            this._origThumbnailActivate = proto.activate;
+            const ThumbnailState = WorkspaceThumbnail.ThumbnailState;
+            proto.activate = function(time) {
+                if (ThumbnailState && this.state > ThumbnailState.NORMAL)
+                    return;
+                if (this.metaWorkspace && !this.metaWorkspace.active)
+                    this.metaWorkspace.activate(time);
+                Main.overview.hide();
+            };
+        } catch (e) {
+            console.error('[MissionControl] Error patching thumbnail activate:', e);
+        }
+    }
+
+    _unpatchThumbnailActivate() {
+        try {
+            if (this._origThumbnailActivate) {
+                WorkspaceThumbnail.WorkspaceThumbnail.prototype.activate = this._origThumbnailActivate;
+                this._origThumbnailActivate = null;
             }
         } catch (e) {}
     }
@@ -553,17 +597,38 @@ export default class MissionControlOverviewExtension extends Extension {
                 }
                 thumbnailsBox._updateShouldShow?.();
 
-                // Patch _activateThumbnailAtPoint so clicking on thumbnails in the top bar always converts stage coords correctly
-                if (!this._origActivateThumbnailAtPoint && thumbnailsBox._activateThumbnailAtPoint) {
-                    this._origActivateThumbnailAtPoint = thumbnailsBox._activateThumbnailAtPoint;
-                    thumbnailsBox._activateThumbnailAtPoint = function(x, y, time) {
-                        const [success, localX] = this.transform_stage_point(x, y);
-                        const targetX = success ? localX : x;
-                        const thumbnail = this._thumbnails.find(t => targetX >= t.x && targetX <= t.x + t.width);
-                        if (thumbnail) {
-                            thumbnail.activate(time);
-                            Main.overview.hide();
+                // GNOME Shell 45+ gives _activateThumbnailAtPoint() actor-local coords
+                // already, so do NOT transform_stage_point() here (that shifts the
+                // index and activates the wrong workspace).
+
+                // GNOME always keeps one empty workspace at the end when
+                // dynamic-workspaces=true. In Mission Control that is just noise,
+                // so drop its thumbnail after GNOME creates it.
+                if (!this._origAddThumbnails && thumbnailsBox.addThumbnails) {
+                    this._origAddThumbnails = thumbnailsBox.addThumbnails;
+                    const self = this;
+                    thumbnailsBox.addThumbnails = function(start, count) {
+                        const result = self._origAddThumbnails.call(this, start, count);
+                        const wm = global.workspace_manager;
+                        for (let i = this._thumbnails.length - 1; i >= 0; i--) {
+                            const t = this._thumbnails[i];
+                            if (self._isHiddenTrailingWorkspace(t.metaWorkspace,
+                                    t.metaWorkspace?.index?.() ?? i, wm)) {
+                                this._thumbnails.splice(i, 1);
+                                t.destroy();
+                            }
                         }
+                        this.queue_relayout();
+                        return result;
+                    };
+                }
+
+                // Let our coalesced delayed resync handle workspace changes;
+                // GNOME's immediate handler races with fullscreen-space transitions.
+                if (!this._origWorkspacesChanged && thumbnailsBox._workspacesChanged) {
+                    this._origWorkspacesChanged = thumbnailsBox._workspacesChanged;
+                    thumbnailsBox._workspacesChanged = function() {
+                        // Handled by MissionControlOverviewExtension._forceThumbnailResync().
                     };
                 }
 
@@ -584,6 +649,7 @@ export default class MissionControlOverviewExtension extends Extension {
                     }
                 }
 
+                this._refreshThumbnailNames();
                 thumbnailsBox.show();
                 thumbnailsBox.visible = true;
                 thumbnailsBox.opacity = 255;
@@ -595,6 +661,60 @@ export default class MissionControlOverviewExtension extends Extension {
         }
     }
 
+    _refreshThumbnailNames() {
+        try {
+            const thumbnailsBox = Main.overview._overview?._controls?._thumbnailsBox;
+            if (!thumbnailsBox?._thumbnails) return;
+            for (const t of thumbnailsBox._thumbnails)
+                t._mcRefreshName?.();
+        } catch (e) {}
+    }
+
+    _isHiddenTrailingWorkspace(ws, index, wm) {
+        try {
+            if (!ws || wm.n_workspaces <= 1)
+                return false;
+            if (index !== wm.n_workspaces - 1)
+                return false;
+            if (ws.active)
+                return false;
+            return ws.list_windows()
+                .filter(w => !w.is_on_all_workspaces())
+                .length === 0;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    _forceThumbnailResync() {
+        try {
+            const thumbnailsBox = Main.overview._overview?._controls?._thumbnailsBox;
+            if (!thumbnailsBox?._thumbnails) return;
+
+            const wm = global.workspace_manager;
+            const expected = [];
+            for (let i = 0; i < wm.n_workspaces; i++) {
+                const ws = wm.get_workspace_by_index(i);
+                if (!this._isHiddenTrailingWorkspace(ws, i, wm))
+                    expected.push(ws);
+            }
+
+            const mismatch =
+                thumbnailsBox._thumbnails.length !== expected.length ||
+                thumbnailsBox._thumbnails.some(
+                    (t, i) => t.metaWorkspace !== expected[i]);
+
+            if (!mismatch)
+                return;
+
+            thumbnailsBox._destroyThumbnails();
+            thumbnailsBox._createThumbnails();
+            this._setupSpacesShelf();
+        } catch (e) {
+            console.error('[MissionControl] Error resyncing thumbnails:', e);
+        }
+    }
+
     _enhanceThumbnail(thumbnail) {
         if (!thumbnail || thumbnail._mcEnhanced) return;
         thumbnail._mcEnhanced = true;
@@ -603,28 +723,50 @@ export default class MissionControlOverviewExtension extends Extension {
         thumbnail.can_focus = true;
         thumbnail.track_hover = true;
 
-        // Ensure windows on this workspace are visible for thumbnail clones
+        // 0. Miniature wallpaper inside thumbnail (makes it look like a true desktop capture/snapshot)
+        // Skip if another mod (e.g. pulsaros-ui-tweaks restore-thumbnails-background) already added one.
         try {
-            const ws = thumbnail.metaWorkspace;
-            if (ws) {
-                const windows = ws.list_windows().filter(w => !w.is_on_all_workspaces());
-                for (const win of windows) {
-                    const actor = win.get_compositor_private();
-                    if (actor && actor.visible === false) {
-                        actor.visible = true;
-                    }
-                }
-            }
-        } catch (e) {}
+            if (!thumbnail._bgManager && !thumbnail._mcWallpaper && thumbnail._contents) {
+                const bgMgr = new Background.BackgroundManager({
+                    monitorIndex: thumbnail.monitorIndex,
+                    container: thumbnail._contents,
+                    vignette: false,
+                });
+                thumbnail._mcWallpaper = bgMgr;
 
-        // 1. Direct Click to activate workspace and exit overview
-        const clickAction = new Clutter.ClickAction();
-        clickAction.connect('clicked', () => {
-            const time = global.get_current_time();
-            thumbnail.metaWorkspace.activate(time);
-            Main.overview.hide();
-        });
-        thumbnail.add_action(clickAction);
+                // Shell 50+: force relayout when wallpaper loads/swaps, otherwise thumbnails can stay blank.
+                const syncBg = () => {
+                    if (bgMgr.backgroundActor && thumbnail._contents)
+                        thumbnail._contents.set_child_at_index(bgMgr.backgroundActor, 0);
+                    thumbnail._contents?.queue_relayout();
+                };
+                thumbnail._mcWallpaperLoadedId = bgMgr.connect('loaded', syncBg);
+                thumbnail._mcWallpaperChangedId = bgMgr.connect('changed', syncBg);
+                syncBg();
+
+                thumbnail.connect('destroy', () => {
+                    if (thumbnail._mcWallpaper) {
+                        try {
+                            if (thumbnail._mcWallpaperLoadedId) {
+                                thumbnail._mcWallpaper.disconnect(thumbnail._mcWallpaperLoadedId);
+                                thumbnail._mcWallpaperLoadedId = 0;
+                            }
+                            if (thumbnail._mcWallpaperChangedId) {
+                                thumbnail._mcWallpaper.disconnect(thumbnail._mcWallpaperChangedId);
+                                thumbnail._mcWallpaperChangedId = 0;
+                            }
+                            thumbnail._mcWallpaper.destroy();
+                        } catch (e) {}
+                        thumbnail._mcWallpaper = null;
+                    }
+                });
+            }
+        } catch (e) {
+            console.error('[MissionControl] Error adding thumbnail wallpaper:', e);
+        }
+
+        // Window clones are managed by GNOME Shell's WorkspaceThumbnail.
+        // Avoid injecting private _addWindowClone calls, which can desync thumbnails.
 
         // 2. Hover Close Button (x)
         const closeBtn = new St.Button({
@@ -656,8 +798,6 @@ export default class MissionControlOverviewExtension extends Extension {
                     win.delete(time);
                 }
                 wsMgr.remove_workspace(currentWs, time);
-                const controls = Main.overview._overview?._controls;
-                controls?._thumbnailsBox?._createThumbnails?.();
             } catch (err) {
                 console.error('[MissionControl] Error closing workspace:', err);
             }
@@ -678,12 +818,13 @@ export default class MissionControlOverviewExtension extends Extension {
             y_align: Clutter.ActorAlign.END,
             x_expand: true,
             y_expand: true,
-            reactive: true,
+            reactive: false,
         });
 
         const wmSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.wm.preferences' });
-        const wsIdx = thumbnail.metaWorkspace.index();
+        const getWsIdx = () => thumbnail.metaWorkspace?.index?.() ?? 0;
         const getWsName = () => {
+            const wsIdx = getWsIdx();
             const names = wmSettings.get_strv('workspace-names');
             return (names && names[wsIdx] && names[wsIdx].trim()) ? names[wsIdx] : `Escritorio ${wsIdx + 1}`;
         };
@@ -696,14 +837,20 @@ export default class MissionControlOverviewExtension extends Extension {
         nameBin.set_child(nameLabel);
         thumbnail.add_child(nameBin);
 
+        const refreshName = () => {
+            try { nameLabel.text = getWsName(); } catch (e) {}
+        };
+        thumbnail._mcRefreshName = refreshName;
+
         // Click on name to edit inline
-        const nameClick = new Clutter.ClickAction();
-        nameClick.connect('clicked', () => {
+        const startEdit = () => {
+            const wsIdx = getWsIdx();
             const entry = new St.Entry({
                 text: getWsName(),
                 style_class: 'mission-control-workspace-name-entry',
                 can_focus: true,
             });
+            nameBin.reactive = true;
             nameBin.set_child(entry);
             entry.grab_key_focus();
 
@@ -718,12 +865,23 @@ export default class MissionControlOverviewExtension extends Extension {
                 wmSettings.set_strv('workspace-names', currentNames);
                 nameLabel.text = newName;
                 nameBin.set_child(nameLabel);
+                nameBin.reactive = false;
             };
 
             entry.clutter_text.connect('activate', finishEdit);
             entry.clutter_text.connect('key-focus-out', finishEdit);
-        });
-        nameLabel.add_action(nameClick);
+        };
+
+        if (Clutter.ClickGesture) {
+            const nameClick = new Clutter.ClickGesture();
+            nameClick.connect('recognize', startEdit);
+            nameLabel.add_action(nameClick);
+        } else {
+            nameLabel.connect('button-press-event', () => {
+                startEdit();
+                return Clutter.EVENT_STOP;
+            });
+        }
     }
 
     _cleanEmptyWorkspaces() {
@@ -816,6 +974,11 @@ export default class MissionControlOverviewExtension extends Extension {
 
 
     disable() {
+        if (this._syncTimerId) {
+            GLib.source_remove(this._syncTimerId);
+            this._syncTimerId = 0;
+        }
+
         if (this._monitorsChangedId) {
             Main.layoutManager.disconnect(this._monitorsChangedId);
             this._monitorsChangedId = 0;
@@ -840,6 +1003,14 @@ export default class MissionControlOverviewExtension extends Extension {
             global.workspace_manager.disconnect(this._wsSwitchedId);
             this._wsSwitchedId = 0;
         }
+        if (this._wsAddedId) {
+            global.workspace_manager.disconnect(this._wsAddedId);
+            this._wsAddedId = 0;
+        }
+        if (this._wsRemovedId) {
+            global.workspace_manager.disconnect(this._wsRemovedId);
+            this._wsRemovedId = 0;
+        }
 
         // Unpatch layout manager
         this._unpatchControlsLayout();
@@ -855,6 +1026,9 @@ export default class MissionControlOverviewExtension extends Extension {
 
         // Restore swipe gesture snap points
         this._unpatchTouchpadGesture();
+
+        // Restore thumbnail activation behavior
+        this._unpatchThumbnailActivate();
 
         // Restore top panel
         Main.panel.visible = true;
@@ -919,13 +1093,46 @@ export default class MissionControlOverviewExtension extends Extension {
         try {
             const controls = Main.overview._overview?._controls;
             if (controls?._thumbnailsBox) {
+                const thumbnailsBox = controls._thumbnailsBox;
                 if (this._origMaxThumbnailScale !== undefined) {
-                    controls._thumbnailsBox._maxThumbnailScale = this._origMaxThumbnailScale;
+                    thumbnailsBox._maxThumbnailScale = this._origMaxThumbnailScale;
                     this._origMaxThumbnailScale = undefined;
                 }
                 if (this._origUpdateShouldShow) {
-                    controls._thumbnailsBox._updateShouldShow = this._origUpdateShouldShow;
+                    thumbnailsBox._updateShouldShow = this._origUpdateShouldShow;
                     this._origUpdateShouldShow = null;
+                }
+                if (this._origAddThumbnails) {
+                    thumbnailsBox.addThumbnails = this._origAddThumbnails;
+                    this._origAddThumbnails = null;
+                }
+                if (this._origWorkspacesChanged) {
+                    thumbnailsBox._workspacesChanged = this._origWorkspacesChanged;
+                    this._origWorkspacesChanged = null;
+                }
+                if (this._origAddThumbnail) {
+                    thumbnailsBox._addThumbnail = this._origAddThumbnail;
+                    this._origAddThumbnail = null;
+                }
+
+                if (thumbnailsBox._thumbnails) {
+                    for (const t of thumbnailsBox._thumbnails) {
+                        if (t._mcWallpaper) {
+                            try {
+                                if (t._mcWallpaperLoadedId) {
+                                    t._mcWallpaper.disconnect(t._mcWallpaperLoadedId);
+                                    t._mcWallpaperLoadedId = 0;
+                                }
+                                if (t._mcWallpaperChangedId) {
+                                    t._mcWallpaper.disconnect(t._mcWallpaperChangedId);
+                                    t._mcWallpaperChangedId = 0;
+                                }
+                                t._mcWallpaper.destroy();
+                            } catch (e) {}
+                            t._mcWallpaper = null;
+                        }
+                        t._mcEnhanced = false;
+                    }
                 }
             }
         } catch (e) {}

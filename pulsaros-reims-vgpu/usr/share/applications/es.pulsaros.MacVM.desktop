@@ -1,0 +1,18 @@
+[Desktop Entry]
+Name=MacOS
+GenericName=macOS Virtual Machines
+GenericName[es]=Máquinas virtuales macOS
+GenericName[fr]=Machines virtuelles macOS
+GenericName[it]=Macchine virtuali macOS
+Comment=Create and run macOS virtual machines with graphics acceleration
+Comment[es]=Crea y ejecuta máquinas virtuales macOS con aceleración gráfica
+Comment[fr]=Créez et exécutez des machines virtuelles macOS avec accélération graphique
+Comment[it]=Crea ed esegui macchine virtuali macOS con accelerazione grafica
+Exec=/usr/bin/pulsar-macvm
+Icon=pulsar-macvm
+Terminal=false
+Type=Application
+Categories=System;GTK;Emulator;
+Keywords=Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;virtual machine;
+StartupNotify=true
+StartupWMClass=es.pulsaros.MacVM

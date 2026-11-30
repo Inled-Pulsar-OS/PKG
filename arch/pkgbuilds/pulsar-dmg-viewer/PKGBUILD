@@ -7,7 +7,7 @@ arch=('any')
 url="https://inled.es"
 license=('GPL-3.0-or-later')
 depends=('p7zip' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'python-pillow')
-optdepends=('pulsar-appexec: macOS application compatibility runtime (downloadable on-demand)')
+optdepends=('cutefish-reef: Cutefish OS macOS compatibility layer (downloadable on-demand)')
 options=('!strip')
 install=pulsar-dmg-viewer.install
 

@@ -60,6 +60,8 @@ type SectionList = Vec<(String, Vec<RowData>)>;
 
 pub struct SpotlightWindow {
     window: gtk4::ApplicationWindow,
+    /// The rounded search/panel surface, reported to the Shell for per-shape blur.
+    main_box: gtk4::Box,
     search_entry: gtk4::Entry,
     mode_icon: gtk4::Image,
     result_view: Rc<ResultView>,
@@ -176,12 +178,12 @@ impl SpotlightWindow {
         let window = gtk4::ApplicationWindow::builder()
             .application(app)
             .title("Spotlight")
-            .default_width(BASE_W)
-            .default_height(BASE_H)
+            .default_width(PILL_W)
+            .default_height(PILL_H)
             .resizable(false)
             .decorated(false)
             .build();
-        window.set_size_request((BASE_W as f64 * zoom) as i32, (BASE_H as f64 * zoom) as i32);
+        window.set_size_request((PILL_W as f64 * zoom) as i32, (PILL_H as f64 * zoom) as i32);
         window.add_css_class("spotlight-window");
 
         if pulsar_liquid_glass_enabled() {
@@ -224,7 +226,9 @@ impl SpotlightWindow {
         let SearchHeader { container: search_container, mode_icon, entry: search_entry, more_button } = SearchHeader::build(&x);
 
         let (mode_buttons, buttons_revealer) = build_mode_buttons();
-        outer.append(&buttons_revealer);
+        // Spotlight is a single rounded text box that grows with results. The round
+        // mode buttons are no longer attached to the window: a single surface lets
+        // the normal compositor glass/blur apply cleanly with no joining bar.
         main_box.append(&search_container);
 
         let (category_scroll, cat_buttons) = build_category_bar();
@@ -319,6 +323,7 @@ impl SpotlightWindow {
 
         let spotlight = Rc::new(Self {
             window,
+            main_box: main_box.clone(),
             search_entry,
             mode_icon,
             result_view,
@@ -424,6 +429,39 @@ impl SpotlightWindow {
 
 
 
+
+    /// Rectangles the Shell extension should blur individually: the search pill and
+    /// each visible round mode button. `inset` keeps the rectangular blur inside the
+    /// rounded shape so the transparent gap never receives blur and corners have no
+    /// square spikes. Coordinates are window-local.
+    pub fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
+        let rect = |widget: &gtk4::Widget, inset: f64| -> Option<(f64, f64, f64, f64, f64)> {
+            let (x, y) = widget.translate_coordinates(&self.window, 0.0, 0.0)?;
+            let width = widget.width() as f64;
+            let height = widget.height() as f64;
+            if width <= 0.0 || height <= 0.0 {
+                return None;
+            }
+            Some((x, y, width, height, inset))
+        };
+
+        let mut shapes = Vec::new();
+        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), 8.0) {
+            shapes.push(r);
+        }
+        if self.bar.buttons_revealer.is_child_revealed() {
+            let mut child = self.bar.mode_buttons.first_child();
+            while let Some(widget) = child {
+                if widget.downcast_ref::<gtk4::Button>().is_some() {
+                    if let Some(r) = rect(&widget, 10.0) {
+                        shapes.push(r);
+                    }
+                }
+                child = widget.next_sibling();
+            }
+        }
+        shapes
+    }
 
     pub fn present_with_focus(self: &Rc<Self>) {
         // Follow the Liquid Glass switch from Pulsar Settings.

@@ -40,6 +40,7 @@ cmake -S "$FORMA_DIR" -B "$WORK_DIR/build" \
     -DMAYONNAISE_BUILD_APPS=ON \
     -DMAYONNAISE_BUILD_TESTS=OFF \
     -DMAYONNAISE_USE_SYSTEM_DEPS=ON \
+    -DCMAKE_EXE_LINKER_FLAGS="-Wl,--allow-shlib-undefined" \
     -Wno-dev
 cmake --build "$WORK_DIR/build" --target "$APP_COMPONENT" -j"$(nproc)"
 
@@ -52,7 +53,12 @@ if [ -f "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Finder
     mv "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Finder.desktop" \
        "$STAGE_DIR/usr/share/applications/finder.desktop"
 fi
-rm -f "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Finder.desktop"
+if [ -f "$STAGE_DIR/usr/share/applications/finder.desktop" ]; then
+    if ! grep -q "^StartupWMClass=" "$STAGE_DIR/usr/share/applications/finder.desktop"; then
+        echo "StartupWMClass=io.github.egely1337.Mayonnaise.Finder" >> "$STAGE_DIR/usr/share/applications/finder.desktop"
+    fi
+fi
+ln -sf finder.desktop "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Finder.desktop"
 
 # Default file manager associations
 if [ -f "$FORMA_DIR/applications/finder/portal/mimeapps.list" ]; then

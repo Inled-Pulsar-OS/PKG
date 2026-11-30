@@ -129,138 +129,141 @@ def create_animated_fingerprint_widget(size=130):
     return NativeAnimatedFingerprint(size)
 
 
-# Custom CSS for Apple macOS OOTB Setup Look-and-Feel (LIGHT MODE)
+# Custom CSS for Apple macOS OOTB Setup Look-and-Feel (Tahoe 26 Style)
 CSS_DATA = """
-/* ── Native Touch ID Fingerprint Widget ───────────────────────────── */
-.touchid-circle-frame {
-    border-radius: 9999px;
-    border: 3.5px solid rgba(0, 113, 227, 0.4);
-    background-color: rgba(0, 113, 227, 0.08);
-    transition: all 300ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-.touchid-fp-icon {
-    color: #0071e3;
-    transition: all 300ms ease;
-}
-.touchid-circle-frame.pulse {
-    border-color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.22);
-    box-shadow: 0 0 20px rgba(0, 113, 227, 0.6);
-    transform: scale(1.06);
-}
-.touchid-circle-frame.retry {
-    border-color: #ff9f0a;
-    background-color: rgba(255, 159, 10, 0.18);
-    box-shadow: 0 0 24px rgba(255, 159, 10, 0.65);
-}
-.touchid-circle-frame.completed {
-    background-color: #30d158;
-    border-color: #30d158;
-    box-shadow: 0 0 28px rgba(48, 209, 88, 0.7);
-    transform: scale(1.08);
-}
-.touchid-circle-frame.completed .touchid-fp-icon {
-    color: #ffffff !important;
-}
-
-/* ── Design System Variables ──────────────────────────────────────── */
+/* ── Window & Backdrop ───────────────────────────────────────────── */
 window {
+    background-color: transparent;
     --bg-color: #f5f5f7;
     --card-bg: #ffffff;
-    --card-border: #d2d2d7;
+    --card-border: rgba(0, 0, 0, 0.08);
     --text-color: #1d1d1f;
     --text-secondary: #86868b;
-    --list-hover: #f5f5f7;
+    --list-hover: rgba(0, 113, 227, 0.08);
     --entry-bg: #ffffff;
-    --avatar-hover: rgba(0,0,0,0.05);
 }
 .dark-theme {
     --bg-color: #1e1e1f;
-    --card-bg: #2d2d2d;
-    --card-border: #424242;
+    --card-bg: #242426;
+    --card-border: rgba(255, 255, 255, 0.12);
     --text-color: #f5f5f7;
     --text-secondary: #a1a1a6;
-    --list-hover: #3a3a3c;
-    --entry-bg: #1e1e1f;
-    --avatar-hover: rgba(255,255,255,0.08);
+    --list-hover: rgba(255, 255, 255, 0.08);
+    --entry-bg: #1c1c1e;
 }
-/* ── Base & Fonts ── */
 window, window * {
-    font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
 }
 window, window label, window entry, window list, window list row {
     color: var(--text-color);
 }
-window {
-    background-color: var(--bg-color);
-}
+
+/* ── Centered Card Box ───────────────────────────────────────────── */
 window .apple-box {
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 32px 48px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    border-radius: 26px;
+    padding: 34px 40px 22px 40px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+    min-width: 560px;
+    min-height: 440px;
 }
+.dark-theme window .apple-box,
+.dark-theme .apple-box {
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+}
+
 /* ── Typography ───────────────────────────────────────────────────── */
-window label.welcome-title {
+window label.welcome-title,
+label.welcome-title {
     font-size: 24px;
     font-weight: 700;
     color: var(--text-color);
-    margin-top: 10px;
-    margin-bottom: 6px;
+    margin-top: 4px;
+    margin-bottom: 8px;
 }
-window label.welcome-subtitle {
+window label.welcome-subtitle,
+label.welcome-subtitle {
     font-size: 13px;
     color: var(--text-secondary);
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
-/* ── Buttons ──────────────────────────────────────────────────────── */
+
+/* ── Navigation Buttons (Pill Redondeados Medio Gordos) ───────────── */
+button.apple-pill-arrow-btn {
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 9999px;
+    border: none;
+    padding: 0;
+    transition: all 120ms ease;
+    background-color: rgba(142, 142, 147, 0.22);
+    color: rgba(255, 255, 255, 0.30);
+    box-shadow: none;
+}
+
+/* Enabled state: Vibrant Apple Blue */
+button.apple-pill-arrow-btn:not(:disabled):not(.secondary) {
+    background-color: #0071e3;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 113, 227, 0.35);
+}
+button.apple-pill-arrow-btn:not(:disabled):not(.secondary):hover {
+    background-color: #007bf5;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.45);
+    transform: scale(1.04);
+}
+button.apple-pill-arrow-btn:not(:disabled):not(.secondary):active {
+    background-color: #0063c6;
+    transform: scale(0.98);
+}
+
+/* Disabled state: strictly NOT blue, subtle translucent gray, unclickable */
+button.apple-pill-arrow-btn:disabled,
+button.apple-pill-arrow-btn:disabled:hover,
+button.apple-pill-arrow-btn:disabled:active {
+    background-color: rgba(142, 142, 147, 0.20);
+    color: rgba(255, 255, 255, 0.25);
+    box-shadow: none;
+    transform: none;
+    opacity: 0.38;
+}
+button.apple-pill-arrow-btn:disabled image {
+    opacity: 0.30;
+}
+
+/* Secondary (Back button) */
+button.apple-pill-arrow-btn.secondary {
+    background-color: rgba(142, 142, 147, 0.18);
+    color: var(--text-color);
+    box-shadow: none;
+}
+.dark-theme button.apple-pill-arrow-btn.secondary {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #f5f5f7;
+}
+button.apple-pill-arrow-btn.secondary:hover {
+    background-color: rgba(142, 142, 147, 0.28);
+}
+.dark-theme button.apple-pill-arrow-btn.secondary:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+button.apple-pill-arrow-btn.secondary:disabled {
+    opacity: 0.25;
+    background-color: rgba(142, 142, 147, 0.10);
+}
+
+/* Legacy button class fallback */
 window .apple-box button.pulsar-continue-btn,
 window button.pulsar-continue-btn {
     background-color: #0071e3;
-    background-image: none;
-    background: #0071e3;
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 500;
-    padding: 5px 20px;
-    min-height: 28px;
+    padding: 6px 20px;
+    min-height: 32px;
     border: none;
-    box-shadow: none;
-}
-window .apple-box button.pulsar-continue-btn label,
-window .apple-box button.pulsar-continue-btn *,
-window button.pulsar-continue-btn label,
-window button.pulsar-continue-btn * {
     color: #ffffff;
-}
-window .apple-box button.pulsar-continue-btn:hover,
-window button.pulsar-continue-btn:hover {
-    background-color: #007bf5;
-    background-image: none;
-    background: #007bf5;
-    box-shadow: none;
-}
-window .apple-box button.pulsar-continue-btn:active,
-window button.pulsar-continue-btn:active {
-    background-color: #0063c6;
-    background-image: none;
-    background: #0063c6;
-    box-shadow: none;
-}
-window .apple-box button.pulsar-continue-btn:disabled,
-window button.pulsar-continue-btn:disabled {
-    background-color: #e8e8ed;
-    background-image: none;
-    background: #e8e8ed;
-    border: 1px solid #d2d2d7;
-    box-shadow: none;
-}
-window .apple-box button.pulsar-continue-btn:disabled label,
-window .apple-box button.pulsar-continue-btn:disabled *,
-window button.pulsar-continue-btn:disabled label,
-window button.pulsar-continue-btn:disabled * {
-    color: #86868b;
 }
 window button.secondary-action {
     background-color: var(--bg-color);
@@ -268,164 +271,170 @@ window button.secondary-action {
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 500;
-    padding: 5px 20px;
-    min-height: 28px;
-    border: 1px solid var(--card-border);
-    box-shadow: none;
-}
-window button.secondary-action:hover  { background-color: var(--list-hover); }
-window button.secondary-action:active { background-color: var(--card-border); }
-/* ── Back arrow ───────────────────────────────────────────────────── */
-window button.back-arrow-btn {
-    border-radius: 9999px;
-    padding: 0;
-    min-width: 32px;
+    padding: 6px 20px;
     min-height: 32px;
-    background: transparent;
-    border: none;
-    color: var(--text-color);
+    border: 1px solid var(--card-border);
 }
-window button.back-arrow-btn:hover { background-color: var(--list-hover); }
-/* ── Lists / Scrolled Windows (Ultra-high Specificity Overrides) ───── */
-window scrolledwindow,
-window scrolledwindow,
-window scrolledwindow viewport,
-window scrolledwindow list,
-window scrolledwindow list row,
-window list,
-window list row,
-window listview,
-window listview row {
-    background-color: var(--card-bg);
-    background: var(--card-bg);
-    color: var(--text-color);
-}
-window list row label,
-window list row .country-row-label,
-window listview row label {
+
+/* ── Apple Setup Assistant Lists (Finitas y Centradas) ────────────── */
+.apple-thin-list-box {
     background-color: transparent;
-    background: transparent;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 2px;
+}
+.apple-thin-list-box list {
+    background-color: transparent;
+}
+.apple-thin-list-box list row {
+    padding: 3px 8px;
+    min-height: 25px;
+    border-radius: 6px;
+    margin: 1px 2px;
+    background-color: transparent;
+    border: none;
+    transition: all 100ms ease;
+}
+.apple-thin-list-box list row label {
+    font-size: 13px;
+    font-weight: 400;
     color: var(--text-color);
 }
-window list row,
-window listview row {
-    padding: 8px 14px;
-    border-bottom: 1px solid var(--card-border);
-    transition: background-color 0.1s ease;
-}
-window list row:last-child { border-bottom: none; }
-window list row:hover,
-window listview row:hover {
+.apple-thin-list-box list row:hover:not(:selected) {
     background-color: var(--list-hover);
 }
-/* Blue selection — override Adw accent completely */
+.apple-thin-list-box list row:selected,
 window list row:selected,
-window listview row:selected,
-window scrolledwindow list row:selected {
+window listview row:selected {
     background-color: #0071e3;
     background: #0071e3;
-    color: #ffffff;
 }
-window list row:selected label,
-window listview row:selected label,
-window list row:selected .country-row-label,
-window scrolledwindow list row:selected label {
+.apple-thin-list-box list row:selected label,
+window list row:selected label {
     color: #ffffff;
+    font-weight: 600;
 }
-/* ── Entries ──────────────────────────────────────────────────────── */
-window entry {
+
+/* ── Entries & Search ────────────────────────────────────────────── */
+window entry,
+entry.apple-search-entry {
     background-color: var(--entry-bg);
     border: 1px solid var(--card-border);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--text-color);
-    padding: 6px 10px;
+    padding: 5px 10px;
     font-size: 13px;
 }
 window entry:focus {
     border-color: #0071e3;
-    box-shadow: 0 0 0 2px rgba(0,113,227,0.2);
 }
-/* ── Avatar: ring outside the Adw.Avatar circle ──────────────────── */
-window button.avatar-btn {
+
+/* ── Legal Disclaimer Footer ─────────────────────────────────────── */
+.ootb-legal-footer {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.88);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 22px;
+    line-height: 1.4;
+}
+
+/* ── User Avatar Selection ───────────────────────────────────────── */
+button.avatar-btn {
     border-radius: 9999px;
-    padding: 6px;
+    padding: 3px;
+    background-color: transparent;
     border: 3.5px solid transparent;
-    background-color: transparent;
-    background: transparent;
-    box-shadow: none;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+    transition: all 120ms ease;
 }
-window button.avatar-btn:hover {
-    background-color: var(--avatar-hover);
-    transform: scale(1.04);
+button.avatar-btn:hover {
+    background-color: rgba(0, 113, 227, 0.12);
+    border-color: rgba(0, 113, 227, 0.35);
 }
-window button.avatar-btn.selected {
-    border: 3.5px solid #0071e3;
-    background-color: transparent;
-    background: transparent;
-    transform: scale(1.1);
-}
-/* ── Theme Selection ─────────────────────────────────────────────── */
-window .theme-card {
-    border-radius: 12px;
-    border: 2px solid var(--card-border);
-    background-color: var(--card-bg);
-    padding: 16px;
-    transition: all 0.2s ease;
-}
-window .theme-card.selected {
+button.avatar-btn.selected {
     border-color: #0071e3;
-    box-shadow: 0 0 0 2px rgba(0,113,227,0.25);
+    background-color: rgba(0, 113, 227, 0.22);
 }
-window label.theme-card-title {
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 8px;
+
+/* ── Express Setup Summary Card ──────────────────────────────────── */
+.summary-card {
+    background-color: transparent;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    min-width: 320px;
+}
+.summary-row-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+.summary-row-value {
+    font-size: 13px;
+    font-weight: 600;
     color: var(--text-color);
 }
-window label.theme-card-badge {
-    font-size: 11px;
-    font-weight: 600;
+button.customize-settings-btn {
+    background: transparent;
+    border: none;
     color: #0071e3;
-    margin-top: 2px;
-}
-window .theme-preview-light {
-    min-width: 140px;
-    min-height: 90px;
-    border-radius: 8px;
-    background-color: #f5f5f7;
-    border: 1px solid #d2d2d7;
-}
-window .theme-preview-dark {
-    min-width: 140px;
-    min-height: 90px;
-    border-radius: 8px;
-    background-color: #1e1e1f;
-    border: 1px solid #424242;
-}
-window .theme-preview-glass {
-    min-width: 140px;
-    min-height: 90px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, rgba(45, 45, 58, 0.88) 0%, rgba(20, 20, 26, 0.95) 100%);
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-/* ── Misc ─────────────────────────────────────────────────────────── */
-.search-box    { margin-bottom: 6px; }
-.symbolic-blue { color: #0071e3; }
-.input-label   { font-size: 13px; font-weight: 600; color: var(--text-color, #1d1d1f); }
-.dark-theme .input-label { color: #f5f5f7; }
-.input-subtext { font-size: 11px; color: var(--text-secondary, #86868b); }
-.dark-theme .input-subtext { color: #a1a1a6; }
-.error-text    { font-size: 11px; font-weight: bold; margin-top: 2px; }
-.wifi-badge {
-    background-color: rgba(0, 113, 227, 0.08);
-    color: #0071e3;
-    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
     padding: 6px 14px;
-    font-size: 12px;
+    border-radius: 9999px;
+}
+button.customize-settings-btn:hover {
+    background-color: rgba(0, 113, 227, 0.08);
+}
+
+/* ── Theme Cards ─────────────────────────────────────────────────── */
+.theme-card {
+    border-radius: 12px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--card-border);
+    background-color: var(--entry-bg);
+    transition: all 150ms ease;
+}
+.theme-card.selected {
+    border-color: #0071e3;
+    box-shadow: 0 0 0 1px #0071e3, 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+.theme-preview-dark {
+    min-width: 110px;
+    min-height: 70px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.theme-preview-glass {
+    min-width: 110px;
+    min-height: 70px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(30, 30, 40, 0.85) 0%, rgba(50, 60, 80, 0.7) 100%);
+    border: 1px solid rgba(0, 113, 227, 0.4);
+}
+.theme-preview-light {
+    min-width: 110px;
+    min-height: 70px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f5f5f7 0%, #ffffff 100%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+.theme-card-title {
+    font-size: 13px;
     font-weight: 600;
+    color: var(--text-color);
+}
+.theme-card-badge {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ── Wi-Fi Status Badge ──────────────────────────────────────────── */
+.wifi-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background-color: rgba(142, 142, 147, 0.15);
+    color: var(--text-secondary);
 }
 .wifi-badge.connected {
     background-color: rgba(52, 199, 89, 0.15);
@@ -447,20 +456,9 @@ window .theme-preview-glass {
 }
 .progress-text {
     font-size: 12px;
-    color: #86868b;
-}
-.live-log-view-flat {
-    background-color: rgba(0, 0, 0, 0.05);
-    border-radius: 8px;
-    border: 1px solid rgba(128, 128, 128, 0.2);
-}
-.live-log-text {
-    font-family: monospace;
-    font-size: 11px;
-    padding: 8px;
+    color: var(--text-secondary);
 }
 """
-
 
 
 COMMON_LANGS = {
@@ -704,6 +702,231 @@ def get_num_enroll_stages():
     return 13
 
 
+
+def get_country_defaults(country_name):
+    if not country_name:
+        return {'locale': 'en_US.UTF-8', 'layout': 'us', 'timezone': 'UTC'}
+    c_lower = country_name.lower()
+    if any(s in c_lower for s in ['spain', 'españa']):
+        return {'locale': 'es_ES.UTF-8', 'layout': 'es', 'timezone': 'Europe/Madrid'}
+    elif any(s in c_lower for s in ['mexico', 'méxico']):
+        return {'locale': 'es_MX.UTF-8', 'layout': 'latam', 'timezone': 'America/Mexico_City'}
+    elif any(s in c_lower for s in ['argentina']):
+        return {'locale': 'es_AR.UTF-8', 'layout': 'latam', 'timezone': 'America/Argentina/Buenos_Aires'}
+    elif any(s in c_lower for s in ['colombia']):
+        return {'locale': 'es_CO.UTF-8', 'layout': 'latam', 'timezone': 'America/Bogota'}
+    elif any(s in c_lower for s in ['chile']):
+        return {'locale': 'es_CL.UTF-8', 'layout': 'latam', 'timezone': 'America/Santiago'}
+    elif any(s in c_lower for s in ['peru', 'perú']):
+        return {'locale': 'es_PE.UTF-8', 'layout': 'latam', 'timezone': 'America/Lima'}
+    elif any(s in c_lower for s in ['united kingdom']):
+        return {'locale': 'en_GB.UTF-8', 'layout': 'gb', 'timezone': 'Europe/London'}
+    elif any(s in c_lower for s in ['united states']):
+        return {'locale': 'en_US.UTF-8', 'layout': 'us', 'timezone': 'America/New_York'}
+    elif any(s in c_lower for s in ['france']):
+        return {'locale': 'fr_FR.UTF-8', 'layout': 'fr', 'timezone': 'Europe/Paris'}
+    elif any(s in c_lower for s in ['germany', 'deutschland']):
+        return {'locale': 'de_DE.UTF-8', 'layout': 'de', 'timezone': 'Europe/Berlin'}
+    elif any(s in c_lower for s in ['italy', 'italia']):
+        return {'locale': 'it_IT.UTF-8', 'layout': 'it', 'timezone': 'Europe/Rome'}
+    elif any(s in c_lower for s in ['brazil', 'brasil']):
+        return {'locale': 'pt_BR.UTF-8', 'layout': 'br', 'timezone': 'America/Sao_Paulo'}
+    elif any(s in c_lower for s in ['portugal']):
+        return {'locale': 'pt_PT.UTF-8', 'layout': 'pt', 'timezone': 'Europe/Lisbon'}
+    return {'locale': 'en_US.UTF-8', 'layout': 'us', 'timezone': 'UTC'}
+
+
+def detect_system_defaults():
+    alpha2 = None
+    country = None
+    tz = None
+    online_success = False
+
+    # 1. Multi-source GeoIP probes (fast 1.8s timeout per provider)
+    endpoints = [
+        ('https://ipwho.is/', lambda d: (d.get('country_code'), d.get('country'), d.get('timezone', {}).get('id')) if d.get('success') else None),
+        ('http://ip-api.com/json/', lambda d: (d.get('countryCode'), d.get('country'), d.get('timezone')) if d.get('status') == 'success' else None),
+        ('https://freeipapi.com/api/json', lambda d: (d.get('countryCode'), d.get('countryName'), (d.get('timeZones') or [None])[0]) if d.get('countryCode') else None)
+    ]
+    for url, parser in endpoints:
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (PulsarOS)'})
+            with urllib.request.urlopen(req, timeout=1.8) as resp:
+                if resp.status == 200:
+                    data = json.loads(resp.read().decode('utf-8'))
+                    res = parser(data)
+                    if res and res[0]:
+                        alpha2, country, tz = res
+                        online_success = True
+                        break
+        except Exception:
+            continue
+
+    # 2. Hardware Wi-Fi regulatory domain probe (iw reg get)
+    if not alpha2:
+        try:
+            out = subprocess.check_output(['iw', 'reg', 'get'], text=True, stderr=subprocess.DEVNULL)
+            for m in re.finditer(r'country\s+([A-Z]{2}):', out):
+                code = m.group(1).upper()
+                if code not in ('00', 'ZZ'):
+                    alpha2 = code
+                    break
+        except Exception:
+            pass
+
+    # 3. System Timezone probe (timedatectl / /etc/localtime / /etc/timezone)
+    if not tz or tz == 'UTC':
+        try:
+            out = subprocess.check_output(
+                ['timedatectl', 'show', '--property=Timezone', '--value'],
+                text=True, stderr=subprocess.DEVNULL
+            ).strip()
+            if out and out != 'UTC':
+                tz = out
+        except Exception:
+            pass
+        if (not tz or tz == 'UTC') and os.path.islink('/etc/localtime'):
+            try:
+                target = os.path.realpath('/etc/localtime')
+                if 'zoneinfo/' in target:
+                    t = target.split('zoneinfo/')[-1]
+                    if t and t != 'UTC':
+                        tz = t
+            except Exception:
+                pass
+        if (not tz or tz == 'UTC') and os.path.exists('/etc/timezone'):
+            try:
+                with open('/etc/timezone', 'r', encoding='utf-8') as f:
+                    c = f.read().strip()
+                    if c and c != 'UTC':
+                        tz = c
+            except Exception:
+                pass
+
+    # 4. Map Timezone -> Country Code if alpha2 still missing
+    if not alpha2 and tz and tz != 'UTC':
+        tz_to_cc = {}
+        for zpath in ['/usr/share/zoneinfo/zone1970.tab', '/usr/share/zoneinfo/zone.tab']:
+            if os.path.exists(zpath):
+                try:
+                    with open(zpath, 'r', encoding='utf-8') as f:
+                        for line in f:
+                            line = line.strip()
+                            if not line or line.startswith('#'): continue
+                            parts = line.split('\t')
+                            if len(parts) >= 3:
+                                cc = parts[0].split(',')[0].strip()
+                                zone = parts[2].strip()
+                                tz_to_cc[zone] = cc
+                except Exception:
+                    pass
+        alpha2 = tz_to_cc.get(tz)
+        if not alpha2:
+            tz_base = tz.split('/')[-1]
+            for zone, cc in tz_to_cc.items():
+                if zone.endswith('/' + tz_base):
+                    alpha2 = cc
+                    break
+
+    # 5. System Locale & Layout probe
+    system_locale = os.environ.get('LANG', '')
+    system_layout = ''
+    try:
+        out = subprocess.check_output(['localectl', 'status'], text=True, stderr=subprocess.DEVNULL)
+        for line in out.splitlines():
+            line = line.strip()
+            if line.startswith('System Locale:'):
+                m = re.search(r'LANG=([^\s]+)', line)
+                if m: system_locale = m.group(1)
+            elif line.startswith('X11 Layout:'):
+                system_layout = line.split(':', 1)[1].strip()
+            elif line.startswith('VC Keymap:') and not system_layout:
+                system_layout = line.split(':', 1)[1].strip()
+    except Exception:
+        pass
+    if not system_locale and os.path.exists('/etc/locale.conf'):
+        try:
+            with open('/etc/locale.conf') as f:
+                for line in f:
+                    if line.startswith('LANG='):
+                        system_locale = line.split('=', 1)[1].strip().strip('"\'')
+        except Exception:
+            pass
+
+    if not alpha2 and system_locale and '_' in system_locale:
+        part = system_locale.split('_')[1].split('.')[0]
+        if len(part) == 2:
+            alpha2 = part.upper()
+
+    # 6. Map alpha2 to Country Name in iso_3166-1.json
+    if alpha2:
+        try:
+            with open('/usr/share/iso-codes/json/iso_3166-1.json') as f:
+                d = json.load(f)
+                for e in d.get('3166-1', []):
+                    if e.get('alpha_2') == alpha2:
+                        country = e.get('name')
+                        break
+        except Exception:
+            pass
+
+    # 7. Defaults mapping by country code
+    country_defaults = {
+        'ES': {'locale': 'es_ES.UTF-8', 'layout': 'es', 'tz': 'Europe/Madrid', 'name': 'Spain'},
+        'MX': {'locale': 'es_MX.UTF-8', 'layout': 'latam', 'tz': 'America/Mexico_City', 'name': 'Mexico'},
+        'AR': {'locale': 'es_AR.UTF-8', 'layout': 'latam', 'tz': 'America/Argentina/Buenos_Aires', 'name': 'Argentina'},
+        'CO': {'locale': 'es_CO.UTF-8', 'layout': 'latam', 'tz': 'America/Bogota', 'name': 'Colombia'},
+        'CL': {'locale': 'es_CL.UTF-8', 'layout': 'latam', 'tz': 'America/Santiago', 'name': 'Chile'},
+        'PE': {'locale': 'es_PE.UTF-8', 'layout': 'latam', 'tz': 'America/Lima', 'name': 'Peru'},
+        'US': {'locale': 'en_US.UTF-8', 'layout': 'us', 'tz': 'America/New_York', 'name': 'United States'},
+        'GB': {'locale': 'en_GB.UTF-8', 'layout': 'gb', 'tz': 'Europe/London', 'name': 'United Kingdom'},
+        'FR': {'locale': 'fr_FR.UTF-8', 'layout': 'fr', 'tz': 'Europe/Paris', 'name': 'France'},
+        'DE': {'locale': 'de_DE.UTF-8', 'layout': 'de', 'tz': 'Europe/Berlin', 'name': 'Germany'},
+        'IT': {'locale': 'it_IT.UTF-8', 'layout': 'it', 'tz': 'Europe/Rome', 'name': 'Italy'},
+        'PT': {'locale': 'pt_PT.UTF-8', 'layout': 'pt', 'tz': 'Europe/Lisbon', 'name': 'Portugal'},
+        'BR': {'locale': 'pt_BR.UTF-8', 'layout': 'br', 'tz': 'America/Sao_Paulo', 'name': 'Brazil'},
+    }
+
+    c_def = country_defaults.get(alpha2, {})
+    if not country and c_def.get('name'):
+        country = c_def.get('name')
+
+    final_tz = tz if (tz and tz != 'UTC') else c_def.get('tz')
+    final_layout = system_layout if (system_layout and system_layout != 'us') or alpha2 == 'US' else (c_def.get('layout') or 'us')
+    final_locale = system_locale if system_locale else (c_def.get('locale') or 'en_US.UTF-8')
+
+    # Success condition: Must have concrete country, non-UTC timezone, layout and locale
+    is_success = bool(country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
+
+    return {
+        'success': is_success,
+        'country': country,
+        'country_code': alpha2,
+        'timezone': final_tz,
+        'layout': final_layout,
+        'locale': final_locale
+    }
+
+
+def create_hero_icon(name, fallback="preferences-desktop-locale-symbolic"):
+    svg_paths = [
+        f"/usr/share/pulsaros/icons/{name}.svg",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", f"{name}.svg") if "__file__" in globals() else ""
+    ]
+    for p in svg_paths:
+        if p and os.path.exists(p):
+            img = Gtk.Image.new_from_file(p)
+            img.set_pixel_size(64)
+            img.set_halign(Gtk.Align.CENTER)
+            img.set_margin_bottom(6)
+            return img
+    img = Gtk.Image.new_from_icon_name(fallback)
+    img.set_pixel_size(64)
+    img.add_css_class("symbolic-blue")
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_margin_bottom(6)
+    return img
+
 class OOTBWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
@@ -720,73 +943,116 @@ class OOTBWindow(Adw.ApplicationWindow):
             else:
                 self.set_default_size(1920, 1080)
             self.fullscreen()
+        else:
+            self.set_default_size(1120, 750)
 
         self.apply_css()
 
-        # Center layout
-        root_overlay = Gtk.CenterBox()
+        # Root layout with blurred background wallpaper
+        root_overlay = Gtk.Overlay()
         root_overlay.set_hexpand(True)
         root_overlay.set_vexpand(True)
 
+        bg_pic = Gtk.Picture()
+        blurred_bg = "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png"
+        if not os.path.exists(blurred_bg):
+            blurred_bg = "/usr/share/backgrounds/pulsar-os-tahoe.png"
+        if os.path.exists(blurred_bg):
+            bg_pic.set_file(Gio.File.new_for_path(blurred_bg))
+        bg_pic.set_content_fit(Gtk.ContentFit.COVER)
+        bg_pic.set_hexpand(True)
+        bg_pic.set_vexpand(True)
+        root_overlay.set_child(bg_pic)
+
+        fg_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        fg_vbox.set_hexpand(True)
+        fg_vbox.set_vexpand(True)
+
+        top_spacer = Gtk.Box()
+        top_spacer.set_vexpand(True)
+        fg_vbox.append(top_spacer)
+
         self.card_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.card_box.add_css_class("apple-box")
-        self.card_box.set_size_request(700, 520)
+        self.card_box.set_size_request(560, 440)
         self.card_box.set_valign(Gtk.Align.CENTER)
         self.card_box.set_halign(Gtk.Align.CENTER)
+        fg_vbox.append(self.card_box)
 
-        # Custom Header Bar with back arrow on top-left of the card
-        self.header_bar_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.header_bar_box.set_margin_bottom(10)
+        bottom_spacer = Gtk.Box()
+        bottom_spacer.set_vexpand(True)
+        fg_vbox.append(bottom_spacer)
 
-        self.btn_header_back = Gtk.Button()
-        self.btn_header_back.set_child(Gtk.Image.new_from_icon_name("go-previous-symbolic"))
-        self.btn_header_back.add_css_class("back-arrow-btn")
-        self.btn_header_back.connect("clicked", self.on_back_clicked)
-        self.btn_header_back.set_visible(False)
-        self.header_bar_box.append(self.btn_header_back)
-
-        spacer = Gtk.Box()
-        spacer.set_hexpand(True)
-        self.header_bar_box.append(spacer)
-
-        self.card_box.append(self.header_bar_box)
+        # Footer legal text
+        self.legal_footer = Gtk.Label(
+            label="Licensed under MIT-INLED (license.inled.es)"
+        )
+        self.legal_footer.add_css_class("ootb-legal-footer")
+        self.legal_footer.set_justify(Gtk.Justification.CENTER)
+        fg_vbox.append(self.legal_footer)
 
         # ViewStack for pages
         self.stack = Adw.ViewStack()
+        self.stack.set_vexpand(True)
         self.card_box.append(self.stack)
 
         # Navigation bar
         self.nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
-        self.nav_box.set_margin_top(16)
-        self.nav_box.set_margin_bottom(10)
+        self.nav_box.set_margin_top(14)
+        self.nav_box.set_margin_bottom(2)
 
-        self.btn_back = Gtk.Button(label="Back")
-        self.btn_back.add_css_class("secondary-action")
+        # Back pill arrow button (←)
+        self.btn_back = Gtk.Button()
+        self.btn_back.add_css_class("apple-pill-arrow-btn")
+        self.btn_back.add_css_class("secondary")
+        back_svg = "/usr/share/pulsaros/icons/arrow-left.svg"
+        if os.path.exists(back_svg):
+            self.btn_back.set_child(Gtk.Image.new_from_file(back_svg))
+        else:
+            self.btn_back.set_child(Gtk.Image.new_from_icon_name("go-previous-symbolic"))
         self.btn_back.connect("clicked", self.on_back_clicked)
+        self.btn_back.set_visible(False)
         self.nav_box.append(self.btn_back)
 
-        spacer2 = Gtk.Box()
-        spacer2.set_hexpand(True)
-        self.nav_box.append(spacer2)
+        self.btn_header_back = self.btn_back  # compatibility alias
 
-        # Next Button
-        self.btn_next = Gtk.Button(label="Continue")
-        self.btn_next.add_css_class("pulsar-continue-btn")
+        nav_spacer = Gtk.Box()
+        nav_spacer.set_hexpand(True)
+        self.nav_box.append(nav_spacer)
+
+        # Next pill arrow button (→)
+        self.btn_next = Gtk.Button()
+        self.btn_next.add_css_class("apple-pill-arrow-btn")
+        next_svg = "/usr/share/pulsaros/icons/arrow-right.svg"
+        if os.path.exists(next_svg):
+            self.btn_next.set_child(Gtk.Image.new_from_file(next_svg))
+        else:
+            self.btn_next.set_child(Gtk.Image.new_from_icon_name("go-next-symbolic"))
         self.btn_next.connect("clicked", self.on_next_clicked)
-        self.btn_next.set_sensitive(False)
+        self.btn_next.set_sensitive(True)
         self.nav_box.append(self.btn_next)
 
         self.card_box.append(self.nav_box)
 
-        root_overlay.set_center_widget(self.card_box)
+        root_overlay.add_overlay(fg_vbox)
         self.set_content(root_overlay)
 
-        # Load system configurations dynamically
+        # Load system configurations dynamically and auto-detect
         self.country_list = get_all_countries()
         self.locale_list = get_all_supported_locales()
         self.keymap_list = get_all_keymaps()
         self.timezone_list = get_all_timezones()
         self.face_images = get_system_face_images()
+
+        self.defaults = detect_system_defaults()
+        self.detection_successful = self.defaults.get('success', False)
+        self.selected_country = self.defaults.get('country')
+        self.selected_wifi_ssid = None
+        self.selected_language = self.defaults.get('locale')
+        self.selected_keymap = self.defaults.get('layout')
+        self.selected_timezone = self.defaults.get('timezone')
+        self.selected_avatar_path = self.face_images[0] if self.face_images else None
+        self.selected_theme = 'liquid_glass' 
 
         # Probe the biometric hardware once so every navigation path agrees on
         # whether the Touch ID / Face ID / presence pages must be shown at all.
@@ -795,9 +1061,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.has_camera = has_camera_hardware()
 
         # Build pages
+        self.is_customizing = not self.detection_successful
+        if self.detection_successful:
+            self.build_quick_setup_page()
         self.build_country_page()
         self.build_wifi_page()
-        self.build_language_page()
         self.build_keymap_page()
         self.build_timezone_page()
         self.build_account_page()
@@ -815,18 +1083,49 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.face_id_enrolled = False
 
         # Show first page
-        self.stack.set_visible_child_name("country_select")
-        self.btn_back.set_visible(False)
-        self.btn_header_back.set_visible(False)
+        if self.detection_successful:
+            self.update_quick_setup_summary()
+            self.stack.set_visible_child_name("quick_setup")
+        else:
+            self.stack.set_visible_child_name("country_select")
 
-        # States
-        self.selected_country = None
-        self.selected_wifi_ssid = None
-        self.selected_language = None
-        self.selected_keymap = None
-        self.selected_timezone = None
-        self.selected_avatar_path = self.face_images[0] if self.face_images else None
-        self.selected_theme = "dark"
+        self.btn_header_back.set_visible(False)
+        self.preselect_defaults()
+
+        # Connect stack changes to dynamically update button sensitivity & states
+        self.stack.connect("notify::visible-child-name", lambda *args: self.update_nav_buttons())
+        self.update_nav_buttons()
+
+    def update_nav_buttons(self):
+        current_page = self.stack.get_visible_child_name()
+
+        # Manage Back button visibility
+        if current_page == "quick_setup":
+            self.btn_back.set_visible(False)
+        elif current_page == "country_select":
+            self.btn_back.set_visible(getattr(self, "detection_successful", False))
+        elif current_page in ("progress", "finished"):
+            self.btn_back.set_visible(False)
+            self.btn_next.set_visible(False)
+        else:
+            self.btn_back.set_visible(True)
+            self.btn_next.set_visible(True)
+
+        # Manage Next button sensitivity according to page requirements
+        if current_page == "quick_setup":
+            self.btn_next.set_sensitive(True)
+        elif current_page == "country_select":
+            self.btn_next.set_sensitive(bool(getattr(self, "selected_country", None)))
+        elif current_page == "keymap_select":
+            self.btn_next.set_sensitive(bool(getattr(self, "selected_keymap", None)))
+        elif current_page == "wifi_select":
+            self.btn_next.set_sensitive(True)
+        elif current_page == "timezone":
+            self.btn_next.set_sensitive(bool(getattr(self, "selected_timezone", None)))
+        elif current_page == "account":
+            self.validate_passwords(None)
+        elif current_page in ("touch_id", "face_id", "presence_select", "theme_select"):
+            self.btn_next.set_sensitive(True)
 
     def apply_css(self):
         # Apply dark theme by default matching self.selected_theme
@@ -897,51 +1196,126 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         return box
 
-    def build_country_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+
+    def build_quick_setup_page(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
 
-        globe_icon = Gtk.Image.new_from_icon_name("preferences-desktop-locale-symbolic")
-        globe_icon.set_pixel_size(72)
-        globe_icon.add_css_class("symbolic-blue")
-        box.append(globe_icon)
+        icon = create_hero_icon("sparkles", "preferences-system-symbolic")
+        box.append(icon)
+
+        self.quick_setup_title = Gtk.Label()
+        self.quick_setup_title.set_markup("<span font_weight='bold' size='17000'>Express Setup</span>")
+        self.quick_setup_title.add_css_class("welcome-title")
+        box.append(self.quick_setup_title)
+
+        self.quick_setup_subtitle = Gtk.Label(label="Pulsar OS has configured these settings based on your location:")
+        self.quick_setup_subtitle.add_css_class("welcome-subtitle")
+        self.quick_setup_subtitle.set_max_width_chars(42)
+        self.quick_setup_subtitle.set_wrap(True)
+        self.quick_setup_subtitle.set_justify(Gtk.Justification.CENTER)
+        box.append(self.quick_setup_subtitle)
+
+        # Preset Summary Card (Clean text without emojis)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        card.add_css_class("summary-card")
+        card.set_halign(Gtk.Align.CENTER)
+
+        def make_preset_row(label_text, value_widget):
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+            row.set_size_request(320, 26)
+            lbl_name = Gtk.Label(label=label_text)
+            lbl_name.add_css_class("summary-row-label")
+            lbl_name.set_halign(Gtk.Align.START)
+            lbl_name.set_hexpand(True)
+            value_widget.add_css_class("summary-row-value")
+            value_widget.set_halign(Gtk.Align.END)
+            row.append(lbl_name)
+            row.append(value_widget)
+            return row, lbl_name
+
+        self.val_country = Gtk.Label(label=self.selected_country or "Spain")
+        self.val_language = Gtk.Label(label=get_readable_locale_name(self.selected_language or "es_ES.UTF-8"))
+        self.val_keymap = Gtk.Label(label=(self.selected_keymap or "es").upper())
+        self.val_timezone = Gtk.Label(label=self.selected_timezone or "Europe/Madrid")
+
+        r1, self.lbl_card_country = make_preset_row("Country / Region:", self.val_country)
+        r2, self.lbl_card_lang = make_preset_row("Language:", self.val_language)
+        r3, self.lbl_card_keymap = make_preset_row("Keyboard:", self.val_keymap)
+        r4, self.lbl_card_tz = make_preset_row("Time Zone:", self.val_timezone)
+
+        card.append(r1)
+        card.append(r2)
+        card.append(r3)
+        card.append(r4)
+        box.append(card)
+
+        # Secondary Button: Customize Settings
+        self.btn_customize = Gtk.Button(label="Customize Settings")
+        self.btn_customize.add_css_class("customize-settings-btn")
+        self.btn_customize.set_halign(Gtk.Align.CENTER)
+        self.btn_customize.set_margin_top(8)
+        self.btn_customize.connect("clicked", self.on_customize_settings_clicked)
+        box.append(self.btn_customize)
+
+        self.stack.add_named(box, "quick_setup")
+
+    def update_quick_setup_summary(self):
+        if hasattr(self, 'quick_setup_title'):
+            self.quick_setup_title.set_markup("<span font_weight='bold' size='17000'>Express Setup</span>")
+        if hasattr(self, 'quick_setup_subtitle'):
+            self.quick_setup_subtitle.set_text("Pulsar OS has configured these settings based on your location:")
+        if hasattr(self, 'btn_customize'):
+            self.btn_customize.set_label("Customize Settings")
+        if hasattr(self, 'lbl_card_country'):
+            self.lbl_card_country.set_text("Country / Region:")
+        if hasattr(self, 'lbl_card_lang'):
+            self.lbl_card_lang.set_text("Language:")
+        if hasattr(self, 'lbl_card_keymap'):
+            self.lbl_card_keymap.set_text("Keyboard:")
+        if hasattr(self, 'lbl_card_tz'):
+            self.lbl_card_tz.set_text("Time Zone:")
+        if hasattr(self, 'val_country'):
+            self.val_country.set_text(self.selected_country or "")
+        if hasattr(self, 'val_language'):
+            self.val_language.set_text(get_readable_locale_name(self.selected_language or "en_US.UTF-8"))
+        if hasattr(self, 'val_keymap'):
+            self.val_keymap.set_text((self.selected_keymap or "es").upper())
+        if hasattr(self, 'val_timezone'):
+            self.val_timezone.set_text(self.selected_timezone or "")
+
+    def on_customize_settings_clicked(self, btn):
+        self.is_customizing = True
+        self.stack.set_visible_child_name("country_select")
+        self.btn_back.set_visible(True)
+        self.btn_next.set_sensitive(bool(self.selected_country))
+
+    def build_country_page(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+
+        icon = create_hero_icon("globe", "preferences-desktop-locale-symbolic")
+        box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Select Your Country or Region</span>")
+        title.set_markup("<span font_weight='bold' size='17000'>Select Your Country or Region</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        # Theme Selector (Light / Dark) right at the start
-        theme_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=0)
-        theme_box.set_halign(Gtk.Align.CENTER)
-        theme_box.set_margin_bottom(8)
-        theme_box.add_css_class("linked")
-
-        self.btn_dark = Gtk.ToggleButton(label="Dark Mode (Recommended)")
-        self.btn_dark.set_active(True)
-        self.btn_dark.connect("toggled", self.on_theme_toggled, True)
-        theme_box.append(self.btn_dark)
-
-        self.btn_light = Gtk.ToggleButton(label="Light Mode")
-        self.btn_light.connect("toggled", self.on_theme_toggled, False)
-        theme_box.append(self.btn_light)
-
-        self.btn_light.set_group(self.btn_dark)
-        box.append(theme_box)
-
-        # Search Entry for filtering countries
         self.country_search = Gtk.SearchEntry()
-        self.country_search.set_placeholder_text("Search country...")
-        self.country_search.add_css_class("search-box")
-        self.country_search.set_size_request(320, -1)
+        self.country_search.set_placeholder_text("Search...")
+        self.country_search.set_size_request(280, -1)
+        self.country_search.set_halign(Gtk.Align.CENTER)
         self.country_search.connect("search-changed", self.on_country_search_changed)
         box.append(self.country_search)
 
         scrolled = Gtk.ScrolledWindow()
-        scrolled.set_size_request(320, 180)
-        scrolled.add_css_class("country-scroll")
+        scrolled.set_size_request(280, 160)
+        scrolled.add_css_class("apple-thin-list-box")
         scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.set_halign(Gtk.Align.CENTER)
 
         self.country_listbox = Gtk.ListBox()
         self.country_listbox.connect("row-selected", self.on_country_row_selected)
@@ -949,14 +1323,21 @@ class OOTBWindow(Adw.ApplicationWindow):
         scrolled.set_child(self.country_listbox)
         box.append(scrolled)
 
+        self.country_listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.country_listbox.set_activate_on_single_click(True)
+        self.country_listbox.connect("row-activated", lambda lb, r: lb.select_row(r))
+
         for c in self.country_list:
             row = Gtk.ListBoxRow()
             row.country_name = c
-            row.add_css_class("country-row")
+            row.set_selectable(True)
+            row.set_activatable(True)
             lbl = Gtk.Label(label=c)
-            lbl.add_css_class("country-row-label")
-            lbl.set_halign(Gtk.Align.START)
+            lbl.set_halign(Gtk.Align.CENTER)
             row.set_child(lbl)
+            gesture = Gtk.GestureClick.new()
+            gesture.connect("pressed", lambda g, n, x, y, r=row: (self.country_listbox.select_row(r), self.on_country_row_selected(self.country_listbox, r)))
+            row.add_controller(gesture)
             self.country_listbox.append(row)
 
         self.stack.add_named(box, "country_select")
@@ -978,6 +1359,21 @@ class OOTBWindow(Adw.ApplicationWindow):
         if row is not None:
             self.selected_country = row.country_name
             self.btn_next.set_sensitive(True)
+            c_def = get_country_defaults(self.selected_country)
+            if c_def:
+                if c_def.get('locale'):
+                    self.selected_language = c_def['locale']
+                if c_def.get('layout'):
+                    self.selected_keymap = c_def['layout']
+                    if hasattr(self, 'keymap_listbox'):
+                        self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
+                if c_def.get('timezone') and c_def['timezone'] != 'UTC':
+                    self.selected_timezone = c_def['timezone']
+                    if hasattr(self, 'tz_listbox'):
+                        self.select_listbox_row_by_value(self.tz_listbox, "tz_val", self.selected_timezone)
+        else:
+            self.selected_country = None
+            self.btn_next.set_sensitive(False)
 
     def build_wifi_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
@@ -1073,120 +1469,55 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.wifi_status_badge.remove_css_class("error")
         self.btn_next.set_sensitive(True)
 
-    def build_language_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        box.set_valign(Gtk.Align.CENTER)
-        box.set_halign(Gtk.Align.CENTER)
 
-        icon_theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
-        icon_name = "languages-symbolic" if icon_theme.has_icon("languages-symbolic") else "preferences-desktop-locale-symbolic"
-
-        icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(72)
-        icon.add_css_class("symbolic-blue")
-        box.append(icon)
-
-        title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Primary Language</span>")
-        title.add_css_class("welcome-title")
-        box.append(title)
-
-        desc = Gtk.Label(label="Select the primary language to use for the system.")
-        desc.add_css_class("welcome-subtitle")
-        box.append(desc)
-
-        # Search Box
-        self.lang_search = Gtk.SearchEntry()
-        self.lang_search.set_placeholder_text("Search language...")
-        self.lang_search.add_css_class("search-box")
-        self.lang_search.set_size_request(320, -1)
-        self.lang_search.connect("search-changed", self.on_lang_search_changed)
-        box.append(self.lang_search)
-
-        scrolled = Gtk.ScrolledWindow()
-        scrolled.set_size_request(320, 140)
-        scrolled.add_css_class("country-scroll")
-        self.lang_listbox = Gtk.ListBox()
-        self.lang_listbox.connect("row-selected", self.on_lang_row_selected)
-        self.lang_listbox.set_filter_func(self.filter_lang_row)
-        scrolled.set_child(self.lang_listbox)
-        box.append(scrolled)
-
-        for loc in self.locale_list:
-            row = Gtk.ListBoxRow()
-            row.lang_val = loc
-            row.lang_name = get_readable_locale_name(loc)
-            row.add_css_class("country-row")
-            lbl = Gtk.Label(label=row.lang_name)
-            lbl.add_css_class("country-row-label")
-            lbl.set_halign(Gtk.Align.START)
-            row.set_child(lbl)
-            self.lang_listbox.append(row)
-
-        self.stack.add_named(box, "language_select")
-
-    def filter_lang_row(self, row):
-        query = self.lang_search.get_text().lower().strip()
-        if not query:
-            return True
-        name = row.lang_name.lower()
-        val = row.lang_val.lower()
-        return (query in name) or (query in val)
-
-    def on_lang_search_changed(self, entry):
-        self.lang_listbox.invalidate_filter()
-        if self.selected_language:
-            self.btn_next.set_sensitive(True)
-
-    def on_lang_row_selected(self, listbox, row):
-        if row is not None:
-            self.selected_language = row.lang_val
-            self.btn_next.set_sensitive(True)
 
     def build_keymap_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
 
-        icon = Gtk.Image.new_from_icon_name("input-keyboard-symbolic")
-        icon.set_pixel_size(72)
-        icon.add_css_class("symbolic-blue")
+        icon = create_hero_icon("keyboard", "input-keyboard-symbolic")
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Keyboard Layout</span>")
+        title.set_markup("<span font_weight='bold' size='17000'>Keyboard Layout</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="Select the input method for your keyboard.")
-        desc.add_css_class("welcome-subtitle")
-        box.append(desc)
-
-        # Search Box
         self.keymap_search = Gtk.SearchEntry()
         self.keymap_search.set_placeholder_text("Search keyboard...")
-        self.keymap_search.add_css_class("search-box")
-        self.keymap_search.set_size_request(320, -1)
+        self.keymap_search.set_size_request(280, -1)
+        self.keymap_search.set_halign(Gtk.Align.CENTER)
         self.keymap_search.connect("search-changed", self.on_keymap_search_changed)
         box.append(self.keymap_search)
 
         scrolled = Gtk.ScrolledWindow()
-        scrolled.set_size_request(320, 140)
-        scrolled.add_css_class("country-scroll")
+        scrolled.set_size_request(280, 160)
+        scrolled.add_css_class("apple-thin-list-box")
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.set_halign(Gtk.Align.CENTER)
+
         self.keymap_listbox = Gtk.ListBox()
         self.keymap_listbox.connect("row-selected", self.on_keymap_row_selected)
         self.keymap_listbox.set_filter_func(self.filter_keymap_row)
         scrolled.set_child(self.keymap_listbox)
         box.append(scrolled)
 
+        self.keymap_listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.keymap_listbox.set_activate_on_single_click(True)
+        self.keymap_listbox.connect("row-activated", lambda lb, r: lb.select_row(r))
+
         for k in self.keymap_list:
             row = Gtk.ListBoxRow()
             row.key_val = k
-            row.add_css_class("country-row")
+            row.set_selectable(True)
+            row.set_activatable(True)
             lbl = Gtk.Label(label=k)
-            lbl.add_css_class("country-row-label")
-            lbl.set_halign(Gtk.Align.START)
+            lbl.set_halign(Gtk.Align.CENTER)
             row.set_child(lbl)
+            gesture = Gtk.GestureClick.new()
+            gesture.connect("pressed", lambda g, n, x, y, r=row: (self.keymap_listbox.select_row(r), self.on_keymap_row_selected(self.keymap_listbox, r)))
+            row.add_controller(gesture)
             self.keymap_listbox.append(row)
 
         self.stack.add_named(box, "keymap_select")
@@ -1206,51 +1537,57 @@ class OOTBWindow(Adw.ApplicationWindow):
         if row is not None:
             self.selected_keymap = row.key_val
             self.btn_next.set_sensitive(True)
+        else:
+            self.selected_keymap = None
+            self.btn_next.set_sensitive(False)
 
     def build_timezone_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
 
-        icon = Gtk.Image.new_from_icon_name("mark-location-symbolic")
-        icon.set_pixel_size(72)
-        icon.add_css_class("symbolic-blue")
+        icon = create_hero_icon("clock", "preferences-system-time-symbolic")
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Time Zone</span>")
+        title.set_markup("<span font_weight='bold' size='17000'>Time Zone</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="Configure your local time zone.")
-        desc.add_css_class("welcome-subtitle")
-        box.append(desc)
-
-        # Search Box
         self.tz_search = Gtk.SearchEntry()
         self.tz_search.set_placeholder_text("Search timezone...")
-        self.tz_search.add_css_class("search-box")
-        self.tz_search.set_size_request(320, -1)
+        self.tz_search.set_size_request(280, -1)
+        self.tz_search.set_halign(Gtk.Align.CENTER)
         self.tz_search.connect("search-changed", self.on_tz_search_changed)
         box.append(self.tz_search)
 
         scrolled = Gtk.ScrolledWindow()
-        scrolled.set_size_request(320, 140)
-        scrolled.add_css_class("country-scroll")
+        scrolled.set_size_request(280, 160)
+        scrolled.add_css_class("apple-thin-list-box")
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.set_halign(Gtk.Align.CENTER)
+
         self.tz_listbox = Gtk.ListBox()
         self.tz_listbox.connect("row-selected", self.on_tz_row_selected)
         self.tz_listbox.set_filter_func(self.filter_tz_row)
         scrolled.set_child(self.tz_listbox)
         box.append(scrolled)
 
+        self.tz_listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.tz_listbox.set_activate_on_single_click(True)
+        self.tz_listbox.connect("row-activated", lambda lb, r: lb.select_row(r))
+
         for tz in self.timezone_list:
             row = Gtk.ListBoxRow()
             row.tz_val = tz
-            row.add_css_class("country-row")
+            row.set_selectable(True)
+            row.set_activatable(True)
             lbl = Gtk.Label(label=tz)
-            lbl.add_css_class("country-row-label")
-            lbl.set_halign(Gtk.Align.START)
+            lbl.set_halign(Gtk.Align.CENTER)
             row.set_child(lbl)
+            gesture = Gtk.GestureClick.new()
+            gesture.connect("pressed", lambda g, n, x, y, r=row: (self.tz_listbox.select_row(r), self.on_tz_row_selected(self.tz_listbox, r)))
+            row.add_controller(gesture)
             self.tz_listbox.append(row)
 
         self.stack.add_named(box, "timezone")
@@ -1270,13 +1607,19 @@ class OOTBWindow(Adw.ApplicationWindow):
         if row is not None:
             self.selected_timezone = row.tz_val
             self.btn_next.set_sensitive(True)
+        else:
+            self.selected_timezone = None
+            self.btn_next.set_sensitive(False)
 
     def build_account_page(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
         box.set_margin_start(20)
         box.set_margin_end(20)
+
+        icon = create_hero_icon("person", "avatar-default-symbolic")
+        box.append(icon)
 
         title = Gtk.Label()
         title.set_markup("<span font_weight='bold' size='16000'>Create a Pulsar Account</span>")
@@ -1347,6 +1690,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         form_box.append(self.create_input_field("Full name", self.fullname_entry))
 
         self.username_entry = Gtk.Entry()
+        self.username_entry.connect("changed", lambda e: self.validate_passwords(None))
         form_box.append(self.create_input_field("Account name", self.username_entry, "This will be the name of your home folder."))
 
         self.password_entry = Gtk.PasswordEntry()
@@ -1369,26 +1713,30 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.stack.add_named(box, "account")
 
-    def validate_passwords(self, entry):
+    def validate_passwords(self, entry=None):
+        if not hasattr(self, 'fullname_entry') or not hasattr(self, 'password_entry'):
+            return
+
         p1 = self.password_entry.get_text()
         p2 = self.confirm_entry.get_text()
         fullname = self.fullname_entry.get_text().strip()
         username = self.username_entry.get_text().strip()
 
-        self.btn_next.set_sensitive(False)
+        has_all_fields = bool(fullname and username and p1 and p2)
+        passwords_match = (p1 == p2)
+        password_valid_len = (len(p1) >= 4)
 
         if not p1 or not p2:
             self.error_label.set_label("")
-            return
-
-        if p1 != p2:
+        elif not passwords_match:
             self.error_label.set_markup("<span color='#ff3b30'>Passwords do not match</span>")
-        elif len(p1) < 4:
-            self.error_label.set_markup("<span color='#ff3b30'>Password is too short</span>")
+        elif not password_valid_len:
+            self.error_label.set_markup("<span color='#ff3b30'>Password must be at least 4 characters</span>")
         else:
             self.error_label.set_markup("<span color='#34c759'>Passwords match</span>")
-            if fullname and username:
-                self.btn_next.set_sensitive(True)
+
+        is_valid = bool(has_all_fields and passwords_match and password_valid_len)
+        self.btn_next.set_sensitive(is_valid)
 
     def on_fullname_changed(self, entry):
         fullname = entry.get_text()
@@ -1401,18 +1749,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             b.remove_css_class("selected")
         btn.add_css_class("selected")
         self.selected_avatar_path = btn.avatar_path
+        self.validate_passwords(None)
 
     def is_spanish(self):
-        if getattr(self, "selected_language", None):
-            return self.selected_language.lower().startswith("es")
-        for k in ("LC_ALL", "LC_MESSAGES", "LANG"):
-            v = os.environ.get(k, "")
-            if v:
-                return v.lower().startswith("es")
         return False
 
     def tr(self, en_text, es_text):
-        return es_text if self.is_spanish() else en_text
+        return en_text
 
     # ==========================================================================
     # Touch ID / Fingerprint Page
@@ -2242,31 +2585,42 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_back_clicked(self, btn):
         current_page = self.stack.get_visible_child_name()
 
-        if current_page == "wifi_select":
-            self.btn_next.set_sensitive(bool(self.selected_country))
-            self.stack.set_visible_child_name("country_select")
-            self.btn_back.set_visible(False)
-            self.btn_header_back.set_visible(False)
-        elif current_page == "language_select":
-            self.btn_next.set_sensitive(True)
-            self.stack.set_visible_child_name("wifi_select")
+        if current_page == "country_select":
+            if getattr(self, "detection_successful", False):
+                self.stack.set_visible_child_name("quick_setup")
+                self.btn_back.set_visible(False)
+                self.btn_next.set_sensitive(True)
         elif current_page == "keymap_select":
-            self.btn_next.set_sensitive(bool(self.selected_language))
-            self.stack.set_visible_child_name("language_select")
-        elif current_page == "timezone":
-            self.btn_next.set_sensitive(bool(self.selected_keymap))
-            self.stack.set_visible_child_name("keymap_select")
-        elif current_page == "account":
-            self.btn_next.set_sensitive(bool(self.selected_timezone))
-            self.stack.set_visible_child_name("timezone")
-        elif current_page == "touch_id":
+            self.stack.set_visible_child_name("country_select")
+            if not getattr(self, "detection_successful", False):
+                self.btn_back.set_visible(False)
+            self.btn_next.set_sensitive(bool(self.selected_country))
+        elif current_page == "wifi_select":
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("keymap_select")
+            else:
+                self.stack.set_visible_child_name("quick_setup")
+                self.btn_back.set_visible(False)
             self.btn_next.set_sensitive(True)
+        elif current_page == "timezone":
+            self.stack.set_visible_child_name("wifi_select")
+            self.btn_next.set_sensitive(True)
+        elif current_page == "account":
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("timezone")
+            else:
+                self.stack.set_visible_child_name("quick_setup")
+                self.btn_back.set_visible(False)
+            self.btn_next.set_sensitive(True)
+        elif current_page == "touch_id":
             self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
         elif current_page == "face_id":
             if self.has_fingerprint:
                 self.stack.set_visible_child_name("touch_id")
             else:
                 self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
         elif current_page == "presence_select":
             if self.has_face_id:
                 self.stack.set_visible_child_name("face_id")
@@ -2274,6 +2628,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 self.stack.set_visible_child_name("touch_id")
             else:
                 self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
         elif current_page == "theme_select":
             self.btn_next.set_sensitive(True)
             self.btn_next.set_label("Continue")
@@ -2285,6 +2640,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 self.stack.set_visible_child_name("touch_id")
             else:
                 self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
 
     def show_error(self, message):
         dialog = Adw.MessageDialog(
@@ -2303,6 +2659,19 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         dialog.connect("response", on_response)
         dialog.present()
+
+
+    def preselect_defaults(self):
+        if self.selected_country and hasattr(self, 'country_listbox'):
+            self.select_listbox_row_by_value(self.country_listbox, "country_name", self.selected_country)
+
+        if self.selected_keymap and hasattr(self, 'keymap_listbox'):
+            self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
+
+        if self.selected_timezone and hasattr(self, 'tz_listbox'):
+            self.select_listbox_row_by_value(self.tz_listbox, "tz_val", self.selected_timezone)
+
+        self.update_nav_buttons()
 
     def select_listbox_row_by_value(self, listbox, key_attr, target_value):
         row = listbox.get_first_child()
@@ -2326,37 +2695,38 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_next_clicked(self, btn):
         current_page = self.stack.get_visible_child_name()
 
-        if current_page == "country_select":
-            if not self.selected_country:
-                return
-            self.btn_next.set_sensitive(True)
-            self.stack.set_visible_child_name("wifi_select")
-            self.btn_back.set_visible(True)
-            self.btn_header_back.set_visible(True)
-            self.refresh_wifi_status()
+        # Guard: do not allow proceeding if button is not sensitive
+        if not self.btn_next.get_sensitive():
+            return
 
-        elif current_page == "wifi_select":
-            self.btn_next.set_sensitive(bool(self.selected_language))
-            self.stack.set_visible_child_name("language_select")
+        if current_page == "quick_setup":
+            # Accepted presets -> go to Wi-Fi / Account
+            active_net = get_active_network()
+            if active_net:
+                self.stack.set_visible_child_name("account")
+            else:
+                self.stack.set_visible_child_name("wifi_select")
+            self.update_nav_buttons()
 
-        elif current_page == "language_select":
-            if not self.selected_language:
-                return
-            self.btn_next.set_sensitive(bool(self.selected_keymap))
+        elif current_page == "country_select":
             self.stack.set_visible_child_name("keymap_select")
+            self.update_nav_buttons()
 
         elif current_page == "keymap_select":
-            if not self.selected_keymap:
-                return
-            self.btn_next.set_sensitive(bool(self.selected_timezone))
-            self.stack.set_visible_child_name("timezone")
+            self.stack.set_visible_child_name("wifi_select")
+            self.refresh_wifi_status()
+            self.update_nav_buttons()
+
+        elif current_page == "wifi_select":
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("timezone")
+            else:
+                self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
 
         elif current_page == "timezone":
-            if not self.selected_timezone:
-                return
-            # Account page: enable if passwords already filled (e.g. going back and forward)
-            self.btn_next.set_sensitive(False)
             self.stack.set_visible_child_name("account")
+            self.update_nav_buttons()
 
         elif current_page == "account":
             fullname = self.fullname_entry.get_text().strip()
@@ -3073,6 +3443,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.btn_next.set_visible(True)
         self.btn_back.set_visible(False)
         self.btn_header_back.set_visible(False)
+        self.preselect_defaults()
         self.btn_next.set_sensitive(True)
 
     def on_setup_failed(self, error_message):
@@ -3179,9 +3550,11 @@ class OOTBWindow(Adw.ApplicationWindow):
 
 class OOTBApp(Adw.Application):
     def __init__(self):
+        app_flags = Gio.ApplicationFlags.NON_UNIQUE if "TEST_MODE" in os.environ else Gio.ApplicationFlags.FLAGS_NONE
+        app_id = f"es.inled.pulsaros.welcome_ootb.test_{os.getpid()}" if "TEST_MODE" in os.environ else "es.inled.pulsaros.welcome_ootb"
         super().__init__(
-            application_id="es.inled.pulsaros.welcome_ootb",
-            flags=Gio.ApplicationFlags.FLAGS_NONE
+            application_id=app_id,
+            flags=app_flags
         )
 
     def do_activate(self):

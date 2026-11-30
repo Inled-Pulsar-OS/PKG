@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="pulsarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3584e4"/>
+      <stop offset="50%" stop-color="#9141ac"/>
+      <stop offset="100%" stop-color="#e01b24"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rectangle (Pulsar squircle) -->
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="url(#pulsarGrad)" filter="url(#shadow)"/>
+
+  <!-- Pulsar Phone (Smartphone Icon) -->
+  <g transform="translate(64, 64) scale(1.4) translate(-54, -54)"
+     fill="none"
+     stroke="#FFFFFF"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <path stroke-width="3.5" d="M46,32 L62,32 A5,5 0 0,1 67,37 L67,71 A5,5 0 0,1 62,76 L46,76 A5,5 0 0,1 41,71 L41,37 A5,5 0 0,1 46,32 Z"/>
+    <path stroke-width="2.5" d="M51,37 L57,37"/>
+    <path stroke-width="3.5" d="M54,71 L54.01,71"/>
+  </g>
+</svg>

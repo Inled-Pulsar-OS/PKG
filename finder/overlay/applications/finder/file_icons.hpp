@@ -33,4 +33,13 @@ mayo::Icon folderGlyphFor(const std::string& path);
 /// Sidebar / path bar symbol for a location.
 mayo::Icon placeIcon(const std::string& path);
 
+/// SF Symbol artwork for a location in the sidebar: the accent-tinted icon and the white variant used
+/// on the accent selection.
+struct PlaceArt {
+    std::shared_ptr<mayo::ImageData> normal;
+    std::shared_ptr<mayo::ImageData> selected;
+};
+PlaceArt placeArt(const std::string& path, int size = 32);
+PlaceArt placeArtForIcon(mayo::Icon icon, int size = 32);
+
 }  // namespace finder

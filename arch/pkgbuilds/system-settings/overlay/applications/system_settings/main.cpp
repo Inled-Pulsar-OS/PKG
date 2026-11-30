@@ -1,3 +1,4 @@
+#include "../common/app_icons.hpp"
 #include "../common/l10n.hpp"
 // Settings — a System Settings-style control centre for GNOME and KDE Plasma (and other GNU/Linux desktops
 // where the services exist) built on Mayonnaise.
@@ -15,7 +16,9 @@
 // Screenshot runs (MAYO_SCREENSHOT) and SETTINGS_READ_ONLY=1 never change the system.
 #include <mayonnaise/mayonnaise.hpp>
 
+#include <clocale>
 #include <cstdlib>
+#include <filesystem>
 #include <map>
 #include <vector>
 
@@ -25,7 +28,33 @@
 
 using namespace mayo;
 
+static std::string adwaitaSymbolForPanel(std::string_view id) {
+    if (id == "wifi") return "network-wireless-symbolic";
+    if (id == "bluetooth") return "bluetooth-symbolic";
+    if (id == "network") return "network-wired-symbolic";
+    if (id == "notifications") return "preferences-system-notifications-symbolic";
+    if (id == "sound") return "audio-volume-high-symbolic";
+    if (id == "about") return "emblem-system-symbolic";
+    if (id == "appearance") return "preferences-desktop-appearance-symbolic";
+    if (id == "accessibility") return "preferences-desktop-accessibility-symbolic";
+    if (id == "multitasking") return "focus-windows-symbolic";
+    if (id == "displays") return "video-display-symbolic";
+    if (id == "power") return "battery-symbolic";
+    if (id == "privacy") return "preferences-system-privacy-symbolic";
+    if (id == "keyboard") return "input-keyboard-symbolic";
+    if (id == "mouse") return "input-mouse-symbolic";
+    if (id == "printers") return "printer-symbolic";
+    if (id == "search") return "system-search-symbolic";
+    if (id == "users") return "system-users-symbolic";
+    if (id == "datetime") return "preferences-system-time-symbolic";
+    if (id == "region") return "preferences-desktop-locale-symbolic";
+    if (id == "apps") return "view-app-grid-symbolic";
+    if (id == "autostart") return "system-run-symbolic";
+    return "";
+}
+
 int main(int argc, char** argv) {
+    std::setlocale(LC_ALL, "");
     forma::localizeUi();
     App app("system-settings", MAYO_DESKTOP_ID);
     auto& prefs = app.settings();
@@ -46,7 +75,46 @@ int main(int argc, char** argv) {
         Button(Icon::ChevronRight).style(ButtonStyle::Borderless).tooltip("Forward (Alt+→)").disabled();
 
     auto search = SearchField("Search").padding(Insets(0, 10, 8, 10));
-    auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(search);
+
+    std::string displayName = g_get_real_name() ? g_get_real_name() : "";
+    if (displayName.empty() || displayName == "Unknown") {
+        displayName = g_get_user_name() ? g_get_user_name() : "Usuario";
+    }
+    if (!displayName.empty() && std::islower(static_cast<unsigned char>(displayName[0]))) {
+        displayName[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(displayName[0])));
+    }
+
+    std::shared_ptr<ImageData> userFace;
+    const char* homeDir = g_get_home_dir();
+    if (homeDir) {
+        std::string facePath = std::string(homeDir) + "/.face";
+        if (std::filesystem::exists(facePath)) {
+            userFace = ImageData::load(facePath, 96);
+        }
+    }
+
+    Element avatarWidget;
+    if (userFace) {
+        avatarWidget = Canvas([userFace](Painter& p, const Rect& r) {
+            const float radius = r.width * 0.5f;
+            p.drawImage(r, *userFace, radius);
+        }).frame(32, 32);
+    } else {
+        avatarWidget = ui::tile(Icon::PersonCircle, theme().colors.orange, 32);
+    }
+
+    auto accountRow = ui::ClickRow({
+        avatarWidget,
+        VStack({
+            Label(displayName).font(TextStyle::Headline).lineLimit(1),
+            Label("Internet Accounts").secondary().font(TextStyle::Caption).lineLimit(1)
+        }).spacing(1),
+        Spacer(),
+        ui::glyph(Icon::ChevronRight, 10, true)
+    }).padding(Insets(2, 6, 4, 6));
+
+    auto sidebarHeader = VStack({search, accountRow}).spacing(4);
+    auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(sidebarHeader);
     auto placeholder = VStack({});
     auto split = SplitView(sidebar, placeholder).sidebarWidth(230).sidebarLimits(190, 320);
 
@@ -63,13 +131,19 @@ int main(int argc, char** argv) {
         const std::string q = ui::lower(query);
         int group = -1;
         for (const auto& p : panels()) {
+            if (p.group < 0) continue;
             if (!q.empty() && ui::lower(mayo::uiText(p.title)).find(q) == std::string::npos &&
                 std::string(p.keywords).find(q) == std::string::npos)
                 continue;
             // Groups are separated by an untitled header (a gap), like System Settings.
             if (q.empty() && group != -1 && p.group != group) items.push_back(SidebarItem::header(""));
             group = p.group;
-            items.push_back(SidebarItem(p.id, p.icon, p.title).withTile(theme().colors.*p.tint));
+            auto item = SidebarItem(p.id, p.icon, mayo::uiText(p.title)).withTile(theme().colors.*p.tint);
+            const std::string sym = adwaitaSymbolForPanel(p.id);
+            if (!sym.empty()) {
+                item.image = forma::adwaitaIconTinted(sym, 32, 0xFFFFFF);
+            }
+            items.push_back(std::move(item));
         }
         sidebar.setItems(std::move(items));
         sidebar.selection(current);
@@ -83,10 +157,11 @@ int main(int argc, char** argv) {
             forward.clear();
         }
         current = id;
+        if (id == "account") built.erase("account");
         auto it = built.find(id);
         if (it == built.end()) it = built.emplace(id, info->build(ctx)).first;
         split.setDetail(it->second);
-        titleLabel.setText(info->title);
+        titleLabel.setText(mayo::uiText(info->title));
         window.setTitle(mayo::uiText(info->title) + " — " + mayo::uiText("Settings"));
         sidebar.selection(id);
         backButton.setDisabled(back.empty());
@@ -96,6 +171,7 @@ int main(int argc, char** argv) {
         for (auto h = hooks.first; h != hooks.second; ++h) h->second();
     };
     ctx.show = [&](const std::string& id) { show(id, true); };
+    accountRow.onClick([&] { show("account", true); });
     auto goBack = [&] {
         if (back.empty()) return;
         forward.push_back(current);

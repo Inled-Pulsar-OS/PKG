@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Launcher for Mac VM, the GTK4 / Libadwaita front-end for reims-vgpu.
+exec /usr/bin/python3 /usr/lib/pulsaros-reims-vgpu/macvm_gui.py "$@"

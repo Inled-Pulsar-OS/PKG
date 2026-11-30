@@ -1,0 +1,32 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsaros-symbols
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Apple SF Symbols icon theme for Pulsar OS"
+arch=(any)
+url="https://inled.es"
+license=(custom)
+depends=(hicolor-icon-theme)
+optdepends=('pulsaros-theme: full-colour application icons')
+options=(!strip)
+
+prepare() {
+    _src="$(cd "$startdir"/../../../pulsaros-symbols && pwd)"
+    cd "$_src"
+    mkdir -p "$srcdir/staging"
+    if [ -d "$_src/usr/share/icons/PulsarSymbols" ]; then
+        mkdir -p "$srcdir/staging/usr/share/icons"
+        cp -rf "$_src/usr/share/icons/PulsarSymbols" "$srcdir/staging/usr/share/icons/"
+    else
+        bash prepare-assets.sh "$srcdir/staging"
+    fi
+}
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-symbols && pwd)"
+    cd "$_src"
+    [ -d usr ] && cp -r usr "$pkgdir/"
+    if [ -d "$srcdir/staging" ]; then
+        cp -r "$srcdir/staging"/* "$pkgdir/"
+    fi
+}

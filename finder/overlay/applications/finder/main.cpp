@@ -2307,25 +2307,41 @@ int main(int argc, char** argv) {
         actionMenu.setItems(std::move(items));
     };
     // Sidebar ----------------------------------------------------------------------------------------------
+    auto withPlaceArt = [](SidebarItem item) {
+        PlaceArt art = placeArt(item.id);
+        item.image = std::move(art.normal);
+        item.imageSelected = std::move(art.selected);
+        return item;
+    };
+    auto withIconArt = [](SidebarItem item) {
+        PlaceArt art = placeArtForIcon(item.icon);
+        item.image = std::move(art.normal);
+        item.imageSelected = std::move(art.selected);
+        return item;
+    };
     rebuildSidebar = [&] {
         std::vector<SidebarItem> items{SidebarItem::header(tr("Favorites"))};
-        items.emplace_back("applications://pulsar", Icon::Folder, tr("Applications"));
-        for (const auto& f : favorites) items.emplace_back(f.path, placeIcon(f.path), f.title);
-        for (const auto& f : customFavorites) items.emplace_back(f.path, placeIcon(f.path), f.title);
+        items.push_back(withIconArt(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications"))));
+        for (const auto& f : favorites) items.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
+        for (const auto& f : customFavorites) items.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
         items.push_back(SidebarItem::header(tr("Locations")));
-        items.emplace_back("/", Icon::HardDrive, tr("Computer"));
+        items.push_back(withIconArt(SidebarItem("/", Icon::Display, tr("Computer"))));
         for (const auto& v : mountedVolumes()) {
             if (std::none_of(devices.begin(), devices.end(), [&](const auto& d) { return d.mountPoint == v.mountPoint; }))
-                items.emplace_back(v.mountPoint, Icon::HardDrive, v.name);
+                items.push_back(withPlaceArt(SidebarItem(v.mountPoint, Icon::HardDrive, v.name)));
         }
-        items.emplace_back(trashFilesDirectory(), Icon::Trash, tr("Trash"));
+        items.push_back(withPlaceArt(SidebarItem(trashFilesDirectory(), Icon::Trash, tr("Trash"))));
         const DeviceVolume* active = nullptr;
         for (const auto& v : devices) if (v.id == activeDevice) active = &v;
         size_t count = 0;
         for (const auto& v : devices) {
             if (!v.visible()) continue;
             if (count++ == 0) items.push_back(SidebarItem::header(tr("External Devices")));
-            SidebarItem item(v.id, v.external ? Icon::UsbDrive : Icon::HardDrive, v.name);
+            const Icon volumeIcon = v.external ? Icon::UsbDrive : Icon::HardDrive;
+            SidebarItem item(v.id, volumeIcon, v.name);
+            PlaceArt volumeArt = placeArtForIcon(volumeIcon);
+            item.image = std::move(volumeArt.normal);
+            item.imageSelected = std::move(volumeArt.selected);
             item.busy = diskBusy && active && sameDevice(*active, v);
             const std::string capacity = v.size ? formatSize(v.size) + " · " : "";
             item.subtitle = item.busy ? (diskStatus.find("Mount") != std::string::npos ? tr("Mounting…") : tr("Ejecting…")) : capacity + (v.mountPoint.empty() ? tr("Not mounted") :

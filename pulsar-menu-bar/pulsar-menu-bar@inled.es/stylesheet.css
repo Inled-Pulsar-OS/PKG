@@ -37,22 +37,26 @@
     box-shadow: inset 0 0 0 1000px rgba(255, 255, 255, 0.20) !important;
 }
 
-/* Prevent accidental pill on unrelated right-side buttons */
-#panel .panel-button:not(.pulsar-bar-button):hover {
-    background-color: transparent !important;
-    background-image: none !important;
-    box-shadow: none !important;
+/* Pill hover on all top bar panel buttons */
+#panel .panel-button {
+    border-radius: 9999px !important;
 }
 
-#panel .panel-button.pulsar-bar-button .system-status-icon {
-    icon-size: 16px;
-    padding: 0;
-    margin: 0;
+#panel .panel-button:hover {
+    border-radius: 9999px !important;
+}
+
+#panel .panel-button.pulsar-bar-button .system-status-icon,
+#panel .panel-button .system-status-icon,
+#panel StIcon.system-status-icon {
+    icon-size: 18px !important;
+    padding: 0 1px !important;
+    margin: 0 !important;
 }
 
 .pulsar-cc-icon {
-    width: 16px;
-    height: 16px;
+    width: 18px !important;
+    height: 18px !important;
 }
 
 /* ── Status menus: dark Tahoe glass ───────────────────────────────────── */
@@ -253,8 +257,41 @@
     background-color: #30d158;
 }
 
+.pulsar-phone-box {
+    spacing: 6px;
+    align-items: center;
+}
+
+.pulsar-phone-label {
+    font-size: 9.5pt;
+    font-weight: 500;
+    margin-right: 4px;
+}
+
 .pulsar-stat-row {
     min-height: 22px !important;
     padding: 2px 9px !important;
     font-size: 9.5pt !important;
+}
+
+
+/* When Liquid Glass is active, clear background, gradients, borders and shadows so only the glass shader shows */
+.liquid-glass-transparent.pulsar-status-menu-content,
+.liquid-glass-menu-root.pulsar-status-menu-content,
+.liquid-glass-transparent .pulsar-status-menu-content,
+.pulsar-status-menu.liquid-glass-transparent .pulsar-status-menu-content,
+.pulsar-status-menu .pulsar-status-menu-content.liquid-glass-transparent,
+.liquid-glass-transparent.popup-menu-content,
+.liquid-glass-menu-root.popup-menu-content,
+.liquid-glass-transparent .popup-menu-content,
+.popup-menu.liquid-glass-transparent .popup-menu-content,
+.popup-menu-content.liquid-glass-transparent {
+    background-color: transparent !important;
+    background-gradient-direction: none !important;
+    background-gradient-start: transparent !important;
+    background-gradient-end: transparent !important;
+    background-image: none !important;
+    border-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
 }

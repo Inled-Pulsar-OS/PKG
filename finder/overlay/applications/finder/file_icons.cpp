@@ -4,6 +4,8 @@
 #include <cctype>
 #include <cmath>
 
+#include "../common/app_icons.hpp"
+
 using namespace mayo;
 
 namespace finder {
@@ -229,6 +231,32 @@ Icon placeIcon(const std::string& path) {
     if (path == trashFilesDirectory()) return Icon::Trash;
     Icon g = folderGlyphFor(path);
     return g != Icon::None ? g : Icon::Folder;
+}
+
+PlaceArt placeArt(const std::string& path, int size) { return placeArtForIcon(placeIcon(path), size); }
+
+PlaceArt placeArtForIcon(Icon glyph, int size) {
+    const char* symbol = "folder-symbolic";
+    switch (glyph) {
+        case Icon::Clock: symbol = "document-open-recent-symbolic"; break;
+        case Icon::House: symbol = "user-home-symbolic"; break;
+        case Icon::ArrowDownCircle: symbol = "folder-download-symbolic"; break;
+        case Icon::Document: symbol = "folder-documents-symbolic"; break;
+        case Icon::Display: symbol = "folder-desktop-symbolic"; break;
+        case Icon::Photo: symbol = "folder-pictures-symbolic"; break;
+        case Icon::MusicNote: symbol = "folder-music-symbolic"; break;
+        case Icon::Film: symbol = "folder-videos-symbolic"; break;
+        case Icon::Share: symbol = "folder-publicshare-symbolic"; break;
+        case Icon::HardDrive: symbol = "drive-harddisk-symbolic"; break;
+        case Icon::UsbDrive: symbol = "drive-removable-media-symbolic"; break;
+        case Icon::Trash: symbol = "user-trash-symbolic"; break;
+        case Icon::Grid: symbol = "view-grid-symbolic"; break;
+        default: break;
+    }
+    // macOS tints sidebar glyphs with the accent colour; the white variant keeps them legible when the
+    // row is selected.
+    return {forma::themedIconTinted(symbol, size, 0x0A84FF),
+            forma::themedIconTinted(symbol, size, 0xFFFFFF)};
 }
 
 }  // namespace finder

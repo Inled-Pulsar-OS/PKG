@@ -106,22 +106,10 @@ Rect SidebarView::rowRect(int index) const {
 int SidebarView::rowAt(Point p) const {
     if (p.y < listTop()) return -1;
     for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
-        if (m_items[static_cast<size_t>(i)].isHeader) {
-            if (m_items[static_cast<size_t>(i)].actionIcon != Icon::None && actionRect(i).contains(p))
-                return i;
-            continue;
-        }
+        if (m_items[static_cast<size_t>(i)].isHeader) continue;
         if (rowRect(i).contains(p)) return i;
     }
     return -1;
-}
-
-std::string SidebarView::itemIdAt(Point p) const {
-    int r = rowAt(p);
-    if (r >= 0 && static_cast<size_t>(r) < m_items.size() && !m_items[static_cast<size_t>(r)].isHeader) {
-        return m_items[static_cast<size_t>(r)].id;
-    }
-    return {};
 }
 
 Rect SidebarView::actionRect(int index) const {
@@ -191,12 +179,6 @@ void SidebarView::draw(Painter& p) {
         if (row.bottom() < listTop() || row.y > frame().bottom()) continue;
         if (item.isHeader) {
             p.drawText(item.title, {row.x + 8, row.y + 4, row.width - 8, row.height - 4}, headerFont, c.tertiaryLabel);
-            if (item.actionIcon != Icon::None) {
-                const auto action = actionRect(i);
-                if (i == m_hovered && m_actionHovered)
-                    p.fillRoundedRect(action, 7, c.fill);
-                p.drawIcon(item.actionIcon, action.inset(6), c.secondaryLabel);
-            }
             continue;
         }
         const bool isSel = i == selected;
@@ -204,17 +186,24 @@ void SidebarView::draw(Painter& p) {
         const bool onAccent = isSel && accent && key;
         Color text = onAccent ? c.onAccent : item.enabled ? c.label : c.secondaryLabel;
         float x = row.x + 8;
-        if (item.dot) {
-            Point center{x + 7.0f, row.center().y};
-            p.fillCircle(center, 5.0f, *item.dot);
-            p.strokeCircle(center, 5.0f, Color::black(0.15f), 0.75f);
-            x += 24;
+        if (item.image) {
+            const auto& art = onAccent && item.imageSelected ? item.imageSelected : item.image;
+            if (item.tile) {
+                Rect tile{x, row.center().y - 10, 20, 20};
+                p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
+                p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
+                p.drawImage(tile.inset(5.0f), *art, 0.0f, item.enabled ? 1.0f : 0.45f);
+            } else {
+                Rect iconRect{x + 1, row.center().y - 8, 16, 16};
+                p.drawImage(iconRect, *art, 0.0f, item.enabled ? 1.0f : 0.45f);
+            }
+            x += 28;
         } else if (item.icon != Icon::None) {
             if (item.tile) {
                 Rect tile{x, row.center().y - 10, 20, 20};
                 p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
                 p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
-                p.drawIcon(item.icon, tile.inset(3.5f), Color::white(), 1.05f);
+                p.drawIcon(item.icon, tile.inset(5.0f), Color::white(), 1.05f);
             } else {
                 Color ic = onAccent ? c.onAccent : c.accent;
                 p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic);
@@ -279,8 +268,7 @@ void SidebarView::onPointerMove(const PointerEvent& e) {
         m_actionHovered = action;
         if (r >= 0) {
             const auto& item = m_items[static_cast<size_t>(r)];
-            setTooltip(action && item.actionIcon != Icon::None ?
-                       (item.actionIcon == Icon::Plus ? uiText("Add Cloud Account") : uiText("Safely eject “") + item.title + "”") :
+            setTooltip(action && item.actionIcon != Icon::None ? "安全弹出“" + item.title + "”" :
                        item.subtitle.empty() ? std::string() : item.title + " · " + item.subtitle);
         } else setTooltip({});
         invalidate();

@@ -25,6 +25,15 @@ BUILD_DIR="$PKG_DIR/build"
 PKGBUILDS_DIR="$PKG_DIR/pkgbuilds"
 OUTPUT_DIR="$BUILD_DIR/packages"
 
+if [ -z "${FORMA_SRC:-}" ]; then
+    for cand in "$PKG_DIR/../../Forma" "$PKG_DIR/../Forma"; do
+        if [ -d "$cand" ]; then
+            export FORMA_SRC="$(realpath "$cand")"
+            break
+        fi
+    done
+fi
+
 PACKAGE_NAME=""
 DEPLOY_FLAG=""
 DEPLOY_ONLY_FLAG=""

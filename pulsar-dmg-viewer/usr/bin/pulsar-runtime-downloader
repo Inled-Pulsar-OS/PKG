@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ==============================================================================
-# Pulsar OS - macOS Runtime Component Downloader
+# Pulsar OS - macOS Compatibility Layer (Reef) Downloader
 # (c) Inled Group / Pulsar OS Project
 # ==============================================================================
 
@@ -12,83 +12,169 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk, Adw, GLib, Gio
+from gi.repository import Gtk, Adw, GLib, Gio, Pango
 
 
-RUNTIME_PATH = "/usr/lib/pulsar-appexec/bin/appexec"
+DISCLAIMER_TEXT = (
+    "<b>Third-Party Software Notice &amp; Legal Disclaimer</b>\n\n"
+    "• <b>Runtime Component:</b> Reef (macOS Application Compatibility Layer)\n"
+    "• <b>Developer:</b> Cutefish OS Team\n"
+    "• <b>License / Nature:</b> Proprietary &amp; closed-source third-party software\n"
+    "• <b>Download Source:</b> Official Cutefish OS repositories (https://download.cutefish.org/reef)\n\n"
+    "<b>Repository Configuration:</b>\n"
+    "Installing this component configures official Cutefish OS repositories on your system "
+    "to ensure the compatibility layer receives future updates.\n\n"
+    "<b>Legal Waiver of Liability:</b>\n"
+    "Pulsar OS and Inled Group do NOT develop, host, mirror, or distribute Reef or any "
+    "macOS proprietary libraries. All components are retrieved directly from official Cutefish OS servers.\n\n"
+    "Any intellectual property, copyright, or licensing questions or claims must be directed "
+    "strictly to the upstream developers (Cutefish OS). By proceeding, you acknowledge that you "
+    "install and use this third-party runtime at your own discretion and sole risk, and you agree to "
+    "release, hold harmless, and indemnify Pulsar OS, Inled Group, and their contributors from any "
+    "legal claims, damages, or liabilities arising from the use of this software."
+)
 
 
 class DownloaderWindow(Adw.ApplicationWindow):
     def __init__(self, app, target_arg=None):
-        super().__init__(application=app, title="macOS Support")
+        super().__init__(application=app, title="macOS Compatibility Layer (Reef)")
         self.target_arg = target_arg
 
-        self.set_default_size(440, 360)
-        self.set_resizable(False)
+        self.set_default_size(540, 580)
+        self.set_resizable(True)
 
         main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.set_content(main_box)
 
+        # HeaderBar
         header = Adw.HeaderBar()
         header.set_show_end_title_buttons(True)
         main_box.append(header)
 
-        self.status_page = Adw.StatusPage()
-        self.status_page.set_icon_name("system-software-install")
-        self.status_page.set_title("macOS Runtime Required")
-        self.status_page.set_description(
-            "To open macOS disk images (.dmg) and applications (.app), "
-            "Pulsar OS requires additional compatibility components (~38 MB).\n\n"
-            "Would you like to download and install them now?"
-        )
-        self.status_page.set_vexpand(True)
-        main_box.append(self.status_page)
+        # Top Header Banner
+        banner_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        banner_box.set_margin_top(16)
+        banner_box.set_margin_bottom(12)
+        banner_box.set_margin_start(20)
+        banner_box.set_margin_end(20)
+        banner_box.set_halign(Gtk.Align.CENTER)
 
-        # Action Box (Buttons)
+        icon = Gtk.Image.new_from_icon_name("system-software-install-symbolic")
+        icon.set_pixel_size(48)
+        icon.set_margin_bottom(4)
+        banner_box.append(icon)
+
+        title_lbl = Gtk.Label(label="macOS Compatibility Runtime")
+        title_lbl.add_css_class("title-2")
+        banner_box.append(title_lbl)
+
+        subtitle_lbl = Gtk.Label(
+            label="Third-party Cutefish Reef runtime is required to run macOS apps."
+        )
+        subtitle_lbl.add_css_class("dim-label")
+        banner_box.append(subtitle_lbl)
+
+        main_box.append(banner_box)
+
+        # Middle Scrolled Area for Disclaimer
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_vexpand(True)
+        scrolled.set_margin_start(20)
+        scrolled.set_margin_end(20)
+        scrolled.set_margin_top(4)
+        scrolled.set_margin_bottom(8)
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+
+        card_frame = Gtk.Frame()
+        card_frame.add_css_class("card")
+
+        card_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        card_box.set_margin_top(14)
+        card_box.set_margin_bottom(14)
+        card_box.set_margin_start(16)
+        card_box.set_margin_end(16)
+        card_frame.set_child(card_box)
+
+        disclaimer_label = Gtk.Label()
+        disclaimer_label.set_markup(DISCLAIMER_TEXT)
+        disclaimer_label.set_wrap(True)
+        disclaimer_label.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        disclaimer_label.set_xalign(0)
+        disclaimer_label.set_selectable(True)
+        card_box.append(disclaimer_label)
+
+        scrolled.set_child(card_frame)
+        main_box.append(scrolled)
+
+        # Bottom Pinned Section (Always Visible)
+        bottom_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        bottom_container.set_margin_start(20)
+        bottom_container.set_margin_end(20)
+        bottom_container.set_margin_bottom(16)
+        bottom_container.set_margin_top(8)
+
+        separator = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
+        bottom_container.append(separator)
+
+        # Checkbox
+        self.accept_checkbox = Gtk.CheckButton()
+        check_lbl = Gtk.Label(
+            label="I accept the third-party disclaimer, repository addition, and legal terms."
+        )
+        check_lbl.set_wrap(True)
+        check_lbl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
+        check_lbl.set_xalign(0)
+        self.accept_checkbox.set_child(check_lbl)
+        self.accept_checkbox.connect("toggled", self.on_consent_toggled)
+        bottom_container.append(self.accept_checkbox)
+
+        # Buttons Box
         self.action_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.action_box.set_halign(Gtk.Align.CENTER)
-        self.action_box.set_margin_bottom(24)
+        self.action_box.set_halign(Gtk.Align.END)
+        self.action_box.set_margin_top(4)
 
         cancel_btn = Gtk.Button(label="Cancel")
         cancel_btn.connect("clicked", lambda b: self.close())
-        cancel_btn.set_size_request(120, 36)
+        cancel_btn.set_size_request(100, 36)
         self.action_box.append(cancel_btn)
 
-        install_btn = Gtk.Button(label="Download & Install")
-        install_btn.add_css_class("suggested-action")
-        install_btn.set_size_request(160, 36)
-        install_btn.connect("clicked", self.start_installation)
-        self.action_box.append(install_btn)
+        self.install_btn = Gtk.Button(label="Download & Install")
+        self.install_btn.add_css_class("suggested-action")
+        self.install_btn.set_size_request(160, 36)
+        self.install_btn.set_sensitive(False)
+        self.install_btn.connect("clicked", self.start_installation)
+        self.action_box.append(self.install_btn)
 
         # Progress Box
-        self.progress_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        self.progress_box.set_halign(Gtk.Align.CENTER)
-        self.progress_box.set_margin_bottom(24)
-        self.progress_box.set_margin_start(40)
-        self.progress_box.set_margin_end(40)
+        self.progress_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.progress_box.set_margin_top(4)
 
         self.progress_bar = Gtk.ProgressBar()
-        self.progress_bar.set_size_request(300, 8)
+        self.progress_bar.set_size_request(-1, 8)
         self.progress_box.append(self.progress_bar)
 
-        self.status_label = Gtk.Label(label="Connecting to repository...")
+        self.status_label = Gtk.Label(label="Connecting to official Cutefish OS repository...")
         self.status_label.add_css_class("dim-label")
+        self.status_label.set_xalign(0.5)
         self.progress_box.append(self.status_label)
 
         self.bottom_stack = Gtk.Stack()
         self.bottom_stack.add_named(self.action_box, "actions")
         self.bottom_stack.add_named(self.progress_box, "progress")
         self.bottom_stack.set_visible_child_name("actions")
-        main_box.append(self.bottom_stack)
+        bottom_container.append(self.bottom_stack)
+
+        main_box.append(bottom_container)
 
         self.pulse_timer = None
 
+    def on_consent_toggled(self, check):
+        self.install_btn.set_sensitive(check.get_active())
+
     def start_installation(self, btn):
+        self.accept_checkbox.set_sensitive(False)
         self.bottom_stack.set_visible_child_name("progress")
-        self.status_page.set_description(
-            "Downloading and installing macOS compatibility runtime.\n"
-            "Please authenticate if prompted."
-        )
+        self.status_label.set_text("Connecting to Cutefish OS repository...")
         self.pulse_timer = GLib.timeout_add(100, self.do_pulse)
         threading.Thread(target=self.run_install, daemon=True).start()
 
@@ -97,28 +183,61 @@ class DownloaderWindow(Adw.ApplicationWindow):
         return True
 
     def run_install(self):
-        GLib.idle_add(self.status_label.set_text, "Downloading components from Inled repo...")
+        GLib.idle_add(self.status_label.set_text, "Querying official Cutefish OS servers...")
+
+        if os.path.exists("/etc/arch-release"):
+            # Arch Linux: download and adapt Cutefish Reef, Toolkit, and runtime libs on-the-fly
+            install_script = (
+                "set -e\n"
+                "TMPDIR=$(mktemp -d)\n"
+                "trap 'rm -rf \"$TMPDIR\"' EXIT\n"
+                "cd \"$TMPDIR\"\n"
+                "echo 'Connecting to Cutefish OS repository...'\n"
+                "PKG_REL=$(curl -sL https://download.cutefish.org/reef/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -m 1 '^Filename: ' | awk '{print $2}')\n"
+                "if [ -z \"$PKG_REL\" ]; then\n"
+                "    PKG_REL='pool/trixie-nightly/main/cutefish-reef/cutefish-reef_0.1~git20261124000526.11bd348+ci20261124000852_amd64.deb'\n"
+                "fi\n"
+                "curl -sL \"https://download.cutefish.org/reef/$PKG_REL\" -o cutefish-reef.deb\n"
+                "TOOLKIT_REL=$(curl -sL https://download.cutefish.org/debian/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -A 10 '^Package: cutefish-toolkit$' | grep '^Filename: ' | head -n 1 | awk '{print $2}')\n"
+                "WEBKIT_REL=$(curl -sL https://download.cutefish.org/debian/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -A 10 '^Package: cutefish-webkit$' | grep '^Filename: ' | head -n 1 | awk '{print $2}')\n"
+                "if [ -n \"$TOOLKIT_REL\" ]; then curl -sL \"https://download.cutefish.org/debian/$TOOLKIT_REL\" -o cutefish-toolkit.deb; fi\n"
+                "if [ -n \"$WEBKIT_REL\" ]; then curl -sL \"https://download.cutefish.org/debian/$WEBKIT_REL\" -o cutefish-webkit.deb; fi\n"
+                "curl -sL http://ftp.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.0.6-4_amd64.deb -o libjpeg.deb\n"
+                "curl -sL http://ftp.debian.org/debian/pool/main/i/icu/libicu76_76.1-4+b1_amd64.deb -o libicu76.deb\n"
+                "curl -sL http://ftp.debian.org/debian/pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb -o libicu72.deb\n"
+                "curl -sL http://ftp.debian.org/debian/pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb -o libxml2.deb\n"
+                "curl -sL http://ftp.debian.org/debian/pool/main/j/jpeg-xl/libjxl0.11_0.11.2-0.1~deb13u3_amd64.deb -o libjxl.deb\n"
+                "for deb in *.deb; do\n"
+                "    if [ -f \"$deb\" ]; then\n"
+                "        bsdtar -xf \"$deb\"\n"
+                "        tar -xf data.tar.* -C / 2>/dev/null || true\n"
+                "        rm -rf data.tar.* control.tar.* debian-binary\n"
+                "    fi\n"
+                "done\n"
+                "mkdir -p /etc/ld.so.conf.d /etc/cutefish\n"
+                "echo '/usr/lib/x86_64-linux-gnu' > /etc/ld.so.conf.d/x86_64-linux-gnu.conf\n"
+                "echo 'https://download.cutefish.org/reef' > /etc/cutefish/repo.conf\n"
+                "ldconfig\n"
+                "chmod 755 /usr/bin/reef /usr/bin/reef-authhelper /usr/bin/reef-diagnose 2>/dev/null || true\n"
+            )
+            cmd = ["pkexec", "bash", "-c", install_script]
+        else:
+            # Debian / Ubuntu: configure official Cutefish repository and install cutefish-reef via apt
+            install_script = (
+                "set -e\n"
+                "mkdir -p /etc/apt/keyrings /etc/apt/sources.list.d\n"
+                "curl -fsSLo /etc/apt/keyrings/cutefish.asc https://download.cutefish.org/debian/cutefish.asc\n"
+                "cat << 'EOF' > /etc/apt/sources.list.d/cutefish.list\n"
+                "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/debian trixie-nightly main\n"
+                "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/reef trixie-nightly main\n"
+                "EOF\n"
+                "apt-get update -qq\n"
+                "apt-get install -y -o Dpkg::Options::='--force-overwrite' cutefish-reef\n"
+            )
+            cmd = ["pkexec", "bash", "-c", install_script]
 
         success = False
         error_msg = ""
-
-        if os.path.exists("/etc/arch-release"):
-            cmd = [
-                "pkexec",
-                "pacman",
-                "-Sy",
-                "--noconfirm",
-                "--overwrite",
-                "*",
-                "pulsar-appexec",
-            ]
-        else:
-            cmd = [
-                "pkexec",
-                "bash",
-                "-c",
-                "apt-get update -qq && apt-get install -y -o Dpkg::Options::='--force-overwrite' pulsar-appexec",
-            ]
 
         try:
             res = subprocess.run(cmd, capture_output=True, text=True)
@@ -139,17 +258,9 @@ class DownloaderWindow(Adw.ApplicationWindow):
         if success:
             self.progress_bar.set_fraction(1.0)
             self.status_label.set_text("Installation complete!")
-            self.status_page.set_title("Runtime Ready")
-            self.status_page.set_description(
-                "The macOS compatibility runtime was installed successfully."
-            )
-            GLib.timeout_add(800, self.finish_and_launch)
+            GLib.timeout_add(1000, self.finish_and_launch)
         else:
-            self.status_page.set_icon_name("dialog-error-symbolic")
-            self.status_page.set_title("Installation Failed")
-            self.status_page.set_description(
-                f"Could not install the runtime components:\n{error_msg[:200]}"
-            )
+            self.status_label.set_text("Installation failed.")
             for child in list(self.action_box):
                 self.action_box.remove(child)
             close_btn = Gtk.Button(label="Close")

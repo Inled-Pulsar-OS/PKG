@@ -12,10 +12,16 @@
 
 namespace mayo {
 
+class ImageData;
+
 struct SidebarItem {
     std::string id;
     std::string title;
     Icon icon = Icon::None;
+    /// Optional artwork (typically a tinted SF Symbol) drawn instead of the vector icon.
+    std::shared_ptr<ImageData> image;
+    /// Variant drawn on the accent selection (white). Falls back to `image`.
+    std::shared_ptr<ImageData> imageSelected;
     /// When set, the icon is drawn white on a coloured rounded tile (System Settings style).
     std::optional<Color> tile;
     /// When set, a simple circular colour dot is drawn instead of an icon (macOS Finder tag style).

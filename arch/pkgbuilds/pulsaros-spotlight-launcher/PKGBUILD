@@ -1,15 +1,16 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-spotlight-launcher
 pkgver=2.0.44
-pkgrel=1
+pkgrel=2
 pkgdesc="Spotlight search for Pulsar OS"
 arch=(x86_64 aarch64)
 url="https://inled.es"
 license=(GPL-3.0-or-later)
 install=pulsaros-spotlight-launcher.install
-depends=(gtk4 libadwaita glib2 sqlite json-glib curl wl-clipboard gnome-shell nautilus python)
+depends=(gtk4 libadwaita glib2 sqlite json-glib curl wl-clipboard gnome-shell python)
 makedepends=(cargo pkgconf)
 optdepends=(
+    'nautilus: integration with GNOME Files search provider'
     'ydotool: paste fallback when the Shell extension is unavailable'
     'poppler: PDF thumbnails (pdftoppm)'
     'ffmpeg: video thumbnails'

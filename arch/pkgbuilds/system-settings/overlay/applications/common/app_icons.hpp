@@ -9,6 +9,7 @@
 // PNG and SVG icons are both supported through gdk-pixbuf. When GIO or gdk-pixbuf is unavailable at build
 // time the functions return nullptr and callers keep their letter-tile fallback.
 
+#include <cstdint>
 #include <memory>
 #include <string>
 
@@ -28,6 +29,12 @@ std::shared_ptr<mayo::ImageData> appIconForProcess(const std::string& processNam
 std::shared_ptr<mayo::ImageData> appIconForName(const std::string& displayName, int size = 64);
 
 /// Icon for an explicit themed icon name or absolute path.
+/// Icon for an explicit themed icon name tinted with an RGB colour (e.g. 0x0A84FF).
+std::shared_ptr<mayo::ImageData> themedIconTinted(const std::string& iconName, int size = 64, std::uint32_t rgb = 0xFFFFFF);
+
 std::shared_ptr<mayo::ImageData> themedIcon(const std::string& iconName, int size = 64);
+
+/// Adwaita symbolic icon tinted with an RGB colour (default white 0xFFFFFF).
+std::shared_ptr<mayo::ImageData> adwaitaIconTinted(const std::string& iconName, int size = 32, std::uint32_t rgb = 0xFFFFFF);
 
 }  // namespace forma

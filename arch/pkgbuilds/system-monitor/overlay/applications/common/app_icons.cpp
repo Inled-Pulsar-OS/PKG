@@ -118,6 +118,8 @@ std::string inheritedThemes(const fs::path& themeDir) {
 #endif
 }
 
+std::vector<fs::path> iconRoots();
+
 std::string activeIconTheme() {
 #ifdef FORMA_HAVE_APP_ICONS
     if (const char* forced = g_getenv("FORMA_ICON_THEME"); forced && *forced) return forced;
@@ -153,6 +155,10 @@ std::string activeIconTheme() {
         }
     }
 #endif
+    for (const auto& root : iconRoots()) {
+        std::error_code ec;
+        if (fs::is_directory(root / "PulsarSymbols", ec)) return "PulsarSymbols";
+    }
     return "hicolor";
 }
 
@@ -168,10 +174,10 @@ std::vector<fs::path> iconRoots() {
 }
 
 struct ThemeIndex {
-    std::unordered_map<std::string, std::string> best;
+    std::unordered_map<std::string, std::pair<std::string, int>> best;
 };
 
-void scanThemeDir(const fs::path& dir, ThemeIndex& index, std::unordered_set<std::string>& visited) {
+void scanThemeDir(const fs::path& dir, ThemeIndex& index, std::unordered_set<std::string>& visited, int priorityBonus = 0) {
     std::error_code ec;
     const fs::path canonical = fs::weakly_canonical(dir, ec);
     if (ec || !visited.insert(canonical.string()).second) return;
@@ -187,9 +193,11 @@ void scanThemeDir(const fs::path& dir, ThemeIndex& index, std::unordered_set<std
         if (ext != ".png" && ext != ".svg" && ext != ".xpm") continue;
         const std::string name = it->path().stem().string();
         if (name.empty() || name.front() == '.') continue;
-        const int score = scoreIcon(it->path());
+        const int score = scoreIcon(it->path()) + priorityBonus;
         auto found = index.best.find(name);
-        if (found == index.best.end() || score > scoreIcon(found->second)) index.best[name] = it->path().string();
+        if (found == index.best.end() || score > found->second.second) {
+            index.best[name] = {it->path().string(), score};
+        }
     }
 }
 
@@ -203,8 +211,16 @@ std::shared_ptr<const ThemeIndex> themeIndex(const std::string& theme) {
     std::vector<std::string> chain;
     std::unordered_set<std::string> seenThemes;
     std::vector<std::string> pending{theme};
+    // Ensure PulsarSymbols is in pending search if available
+    for (const auto& root : iconRoots()) {
+        std::error_code ec;
+        if (fs::is_directory(root / "PulsarSymbols", ec)) {
+            pending.push_back("PulsarSymbols");
+            break;
+        }
+    }
     // Resolve Inherits up front: the current theme wins, then its parents, then hicolor.
-    for (size_t i = 0; i < pending.size() && i < 12; ++i) {
+    for (size_t i = 0; i < pending.size() && i < 16; ++i) {
         const std::string name = pending[i];
         if (name.empty() || !seenThemes.insert(name).second) continue;
         chain.push_back(name);
@@ -219,17 +235,19 @@ std::shared_ptr<const ThemeIndex> themeIndex(const std::string& theme) {
     }
     if (!seenThemes.contains("hicolor")) chain.push_back("hicolor");
 
-    for (const auto& name : chain) {
+    for (size_t idx = 0; idx < chain.size(); ++idx) {
+        const auto& name = chain[idx];
+        const int priorityBonus = static_cast<int>(chain.size() - idx) * 100000;
         for (const auto& root : iconRoots()) {
             const fs::path dir = root / name;
             std::error_code ec;
-            if (fs::is_directory(dir, ec)) scanThemeDir(dir, *index, visited);
+            if (fs::is_directory(dir, ec)) scanThemeDir(dir, *index, visited, priorityBonus);
         }
     }
     // Loose icons (and themes that live directly in pixmaps) still count.
     for (const auto& root : iconRoots()) {
         std::error_code ec;
-        if (fs::is_directory(root, ec)) scanThemeDir(root, *index, visited);
+        if (fs::is_directory(root, ec)) scanThemeDir(root, *index, visited, 0);
     }
     cachedTheme = theme;
     cached = index;
@@ -243,14 +261,14 @@ std::string findIconPath(const std::string& name) {
     if (direct.is_absolute() && fs::is_regular_file(direct, ec)) return direct.string();
     const std::shared_ptr<const ThemeIndex> index = themeIndex(activeIconTheme());
     auto it = index->best.find(name);
-    if (it != index->best.end()) return it->second;
+    if (it != index->best.end()) return it->second.first;
     it = index->best.find(lowerAscii(name));
-    if (it != index->best.end()) return it->second;
+    if (it != index->best.end()) return it->second.first;
     return {};
 }
 
 #ifdef FORMA_HAVE_APP_ICONS
-std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size) {
+std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size, std::uint32_t tintRgb = 0) {
     if (path.empty()) return nullptr;
     GError* error = nullptr;
     GdkPixbuf* pixbuf = gdk_pixbuf_new_from_file_at_size(path.c_str(), size, size, &error);
@@ -274,9 +292,15 @@ std::shared_ptr<mayo::ImageData> loadPixbuf(const std::string& path, int size) {
         const guchar* row = pixels + static_cast<size_t>(y) * static_cast<size_t>(stride);
         for (int x = 0; x < width; ++x) {
             std::uint8_t* out = &rgba[(static_cast<size_t>(y) * static_cast<size_t>(width) + static_cast<size_t>(x)) * 4];
-            out[0] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 0];
-            out[1] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 1];
-            out[2] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 2];
+            if (tintRgb != 0) {
+                out[0] = static_cast<std::uint8_t>((tintRgb >> 16) & 0xFF);
+                out[1] = static_cast<std::uint8_t>((tintRgb >> 8) & 0xFF);
+                out[2] = static_cast<std::uint8_t>(tintRgb & 0xFF);
+            } else {
+                out[0] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 0];
+                out[1] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 1];
+                out[2] = row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 2];
+            }
             out[3] = channels == 4 ? row[static_cast<size_t>(x) * static_cast<size_t>(channels) + 3] : 255;
         }
     }
@@ -453,8 +477,77 @@ std::shared_ptr<mayo::ImageData> appIconForName(const std::string& displayName, 
     return image;
 }
 
+std::shared_ptr<mayo::ImageData> themedIconTinted(const std::string& iconName, int size, std::uint32_t rgb) {
+    static std::mutex mutex;
+    static std::unordered_map<std::string, std::shared_ptr<mayo::ImageData>> cache;
+    const std::string path = findIconPath(iconName);
+    if (path.empty()) return nullptr;
+    const std::string key = path + "#" + std::to_string(size) + "#" + std::to_string(rgb);
+    std::lock_guard lock(mutex);
+    auto found = cache.find(key);
+    if (found != cache.end()) return found->second;
+    std::shared_ptr<mayo::ImageData> image;
+#ifdef FORMA_HAVE_APP_ICONS
+    image = loadPixbuf(path, size, rgb);
+#endif
+    cache.emplace(key, image);
+    return image;
+}
+
 std::shared_ptr<mayo::ImageData> themedIcon(const std::string& iconName, int size) {
     return cachedIcon(iconName, size);
+}
+
+std::string findAdwaitaIconPath(const std::string& name) {
+    if (name.empty()) return {};
+    const fs::path direct(name);
+    std::error_code ec;
+    if (direct.is_absolute() && fs::is_regular_file(direct, ec)) return direct.string();
+
+    std::string base = name;
+    if (endsWith(base, ".svg")) base.resize(base.size() - 4);
+    if (endsWith(base, ".png")) base.resize(base.size() - 4);
+
+    for (const auto& root : iconRoots()) {
+        const fs::path adw = root / "Adwaita";
+        if (!fs::is_directory(adw, ec)) continue;
+
+        for (const char* cat : {"actions", "apps", "categories", "devices", "emblems", "legacy", "mimetypes", "places", "status", "ui"}) {
+            fs::path p = adw / "symbolic" / cat / (base + ".svg");
+            if (fs::is_regular_file(p, ec)) return p.string();
+            if (!endsWith(base, "-symbolic")) {
+                p = adw / "symbolic" / cat / (base + "-symbolic.svg");
+                if (fs::is_regular_file(p, ec)) return p.string();
+            }
+        }
+        for (fs::recursive_directory_iterator it(adw, fs::directory_options::skip_permission_denied, ec), end;
+             it != end; it.increment(ec)) {
+            if (ec) { ec.clear(); continue; }
+            if (!it->is_regular_file(ec)) continue;
+            const std::string stem = it->path().stem().string();
+            if (stem == base || stem == (base + "-symbolic")) {
+                return it->path().string();
+            }
+        }
+    }
+    return findIconPath(name);
+}
+
+std::shared_ptr<mayo::ImageData> adwaitaIconTinted(const std::string& iconName, int size, std::uint32_t rgb) {
+    static std::mutex mutex;
+    static std::unordered_map<std::string, std::shared_ptr<mayo::ImageData>> cache;
+    const std::string path = findAdwaitaIconPath(iconName);
+    if (path.empty()) return nullptr;
+    const std::string key = path + "#" + std::to_string(size) + "#" + std::to_string(rgb);
+    std::lock_guard lock(mutex);
+    auto found = cache.find(key);
+    if (found != cache.end()) return found->second;
+    std::shared_ptr<mayo::ImageData> image;
+#ifdef FORMA_HAVE_APP_ICONS
+    image = loadPixbuf(path, size, rgb);
+#endif
+    cache.emplace(key, image);
+    return image;
 }
 
 }  // namespace forma

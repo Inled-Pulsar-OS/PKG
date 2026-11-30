@@ -4,7 +4,7 @@ window.spotlight-window.light .spotlight-main {
     background-color: rgba(245, 247, 255, 0.50) !important;
     background-image: none !important;
     border: 1px solid rgba(255, 255, 255, 0.65) !important;
-    box-shadow: 0 16px 40px -4px rgba(20, 28, 80, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+    box-shadow: 0 20px 48px -8px rgba(20, 28, 80, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
     color: @glass_ink_light;
 }
 
@@ -43,4 +43,13 @@ window.spotlight-window.light .keycap {
 
 window.spotlight-window.light .action-panel {
     box-shadow: 0 12px 36px rgba(20, 28, 80, 0.26);
+}
+
+window.spotlight-window.light button.mode-button {
+    background-color: alpha(@window_fg_color, 0.06);
+    border-color: alpha(@window_fg_color, 0.14);
+    color: alpha(@window_fg_color, 0.8);
+}
+window.spotlight-window.light button.mode-button:hover {
+    background-color: alpha(@window_fg_color, 0.12);
 }

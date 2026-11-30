@@ -6,4 +6,5 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     SOURCES applications.cpp archives.cpp main.cpp browser.cpp file_icons.cpp file_model.cpp file_ops.cpp file_clipboard.cpp file_panels.cpp panels.cpp
             preview_cache.cpp views.cpp volumes.cpp tag_manager.cpp ../video_player/media_player.cpp)
   target_link_libraries(finder PRIVATE PkgConfig::FINDER_GIO PkgConfig::FINDER_FFMPEG SDL3::SDL3)
+  target_link_options(finder PRIVATE "-Wl,--allow-shlib-undefined")
 endif()

@@ -176,6 +176,36 @@ class GlassButton(Button):
         super().__init__(text=text, id=id, role="glass", icon=icon, **kwargs)
 
 
+class BackButton(Button):
+    """Liquid Glass back navigation button (chevron left)."""
+
+    def __init__(self, text: str = "", id: str = "back", **kwargs: Any):
+        super().__init__(text=text, id=id, role="back", icon="chevron-left", **kwargs)
+
+
+class ForwardButton(Button):
+    """Liquid Glass forward navigation button (chevron right)."""
+
+    def __init__(self, text: str = "", id: str = "forward", **kwargs: Any):
+        super().__init__(text=text, id=id, role="forward", icon="chevron-right", **kwargs)
+
+
+class NavButtons(HStack):
+    """Pair of Back and Forward Liquid Glass navigation buttons."""
+
+    def __init__(self, back_id: str = "back", forward_id: str = "forward",
+                 can_go_back: bool = True, can_go_forward: bool = True,
+                 spacing: float = 6, **kwargs: Any):
+        back_btn = BackButton(id=back_id, disabled=not can_go_back)
+        fwd_btn = ForwardButton(id=forward_id, disabled=not can_go_forward)
+        super().__init__(children=[back_btn, fwd_btn], spacing=spacing, **kwargs)
+
+
+class NavigationButtons(NavButtons):
+    """Alias for NavButtons."""
+    pass
+
+
 class Toggle(Node):
     type = "toggle"
 
@@ -321,10 +351,14 @@ class NavigationLink(Node):
 class NavigationStack(Node):
     type = "navigationstack"
 
-    def __init__(self, children: Iterable[Node] = (), title: str = "", spacing: float = 12, **kwargs: Any):
+    def __init__(self, children: Iterable[Node] = (), title: str = "", spacing: float = 12,
+                 show_back: bool = False, back_id: str = "back", **kwargs: Any):
         props: dict[str, Any] = {"spacing": spacing, "children": [c.to_dict() for c in children]}
         if title:
             props["title"] = title
+        if show_back:
+            props["showBack"] = True
+            props["backId"] = back_id
         super().__init__(**_frame(props, **kwargs))
 
 
@@ -356,8 +390,8 @@ class Sidebar(Node):
     type = "sidebar"
 
     def __init__(self, items: Iterable[SidebarItem] = (), selection: str = "", id: str | None = None,
-                 **kwargs: Any):
-        props: dict[str, Any] = {"items": [i.to_dict() for i in items]}
+                 glass: bool = True, **kwargs: Any):
+        props: dict[str, Any] = {"items": [i.to_dict() for i in items], "glass": bool(glass)}
         if selection:
             props["selection"] = selection
         if id:
@@ -368,9 +402,11 @@ class Sidebar(Node):
 class NavigationSplitView(Node):
     type = "split"
 
-    def __init__(self, sidebar: Node, detail: Node, sidebar_width: float = 220, **kwargs: Any):
-        super().__init__(**_frame({"sidebar": sidebar.to_dict(), "detail": detail.to_dict(),
-                                   "sidebarWidth": sidebar_width}, **kwargs))
+    def __init__(self, sidebar: Node, detail: Node, sidebar_width: float = 220,
+                 glass: bool = True, **kwargs: Any):
+        props = {"sidebar": sidebar.to_dict(), "detail": detail.to_dict(),
+                 "sidebarWidth": sidebar_width, "glass": bool(glass)}
+        super().__init__(**_frame(props, **kwargs))
 
 
 class TabView(Node):
@@ -673,8 +709,9 @@ def run(view: Callable[[], Node], title: str = "PulsarUI", width: int = 820, hei
 
 
 __all__ = [
-    "App", "run", "Node", "VStack", "HStack", "ZStack", "Scroll", "Card", "Label", "Text",
-    "Button", "Toggle", "Slider", "TextField", "Icon", "Image", "Spacer", "Divider", "Section",
+    "App", "run", "Node", "VStack", "HStack", "ZStack", "Scroll", "Card", "GlassCard", "LiquidGlassBar",
+    "Label", "Text", "Button", "GlassButton", "BackButton", "ForwardButton", "NavButtons", "NavigationButtons",
+    "Toggle", "Slider", "TextField", "Icon", "Image", "Spacer", "Divider", "Section",
     "Row", "Group", "Form", "LazyVStack", "LazyHStack", "Grid", "ListView", "List",
     "NavigationLink", "NavigationStack", "NavigationSplitView", "Sidebar", "SidebarItem",
     "TabView", "Picker", "Checkbox", "Stepper", "DisclosureGroup", "LabeledContent",

@@ -204,7 +204,7 @@ class CircularProgressWidget(Gtk.DrawingArea):
                 cr.show_text(self.speed_text)
 
 
-class FlyDropTransferWindow(Gtk.Window):
+class FlyDropTransferWindow(Adw.Window):
     def __init__(self, app, session_id, peer_name, summary, mode="incoming", saved_file=""):
         super().__init__(application=app)
         self.session_id = session_id
@@ -218,16 +218,23 @@ class FlyDropTransferWindow(Gtk.Window):
         self._stall_message = ""
         self._status_poll_id = None
 
-        self.add_css_class("flydrop-window")
         self.set_title("FlyDrop")
-        self.set_decorated(False)
+        self.set_default_size(300, 360)
         self.set_resizable(False)
-        self.set_default_size(280, 310)
 
         self._load_css()
 
-        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
-        card.add_css_class("flydrop-card")
+        toolbar_view = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        header.set_show_title(False)
+        toolbar_view.add_top_bar(header)
+
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        card.add_css_class("flydrop-main-content")
+        card.set_margin_start(16)
+        card.set_margin_end(16)
+        card.set_margin_top(6)
+        card.set_margin_bottom(16)
 
         title_label = Gtk.Label()
         prefix = _("receiving") if mode == "incoming" else _("sending")
@@ -257,7 +264,8 @@ class FlyDropTransferWindow(Gtk.Window):
         btn_box.append(self.cancel_btn)
         card.append(btn_box)
 
-        self.set_child(card)
+        toolbar_view.set_content(card)
+        self.set_content(toolbar_view)
 
         self._setup_dbus_listener()
         GLib.idle_add(self._check_status)
@@ -266,39 +274,19 @@ class FlyDropTransferWindow(Gtk.Window):
     def _load_css(self):
         css_provider = Gtk.CssProvider()
         css = """
-        window.flydrop-window,
-        window.flydrop-window.background,
-        window.flydrop-window.csd,
-        window.flydrop-window.solid-csd,
-        window.flydrop-window decoration,
-        window.flydrop-window > decoration,
-        .flydrop-window,
-        .flydrop-window.background {
-            background-color: transparent !important;
-            background: transparent !important;
-            background-image: none !important;
-            box-shadow: none !important;
-            border: none !important;
-            outline: none !important;
+        window.background {
+            background-color: #1a1a22;
         }
-        window.flydrop-window .flydrop-card {
-            background: rgba(22, 22, 28, 0.96);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 24px;
-            box-shadow: none;
-            padding: 22px 20px;
-            margin: 0;
-        }
-        window.flydrop-window .dim-label {
+        .dim-label {
             color: rgba(255, 255, 255, 0.65);
             font-size: 12px;
         }
-        window.flydrop-window .status-detail {
+        .status-detail {
             color: rgba(255, 255, 255, 0.85);
             font-size: 12px;
             font-weight: 500;
         }
-        window.flydrop-window .cancel-button {
+        .cancel-button {
             background: rgba(255, 255, 255, 0.12);
             color: #ffffff;
             border-radius: 20px;
@@ -307,7 +295,7 @@ class FlyDropTransferWindow(Gtk.Window):
             font-weight: 600;
             border: none;
         }
-        window.flydrop-window .cancel-button:hover {
+        .cancel-button:hover {
             background: rgba(255, 255, 255, 0.22);
         }
         """

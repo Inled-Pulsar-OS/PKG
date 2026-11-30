@@ -73,3 +73,20 @@ def get_or_generate_cert(cert_dir):
     except Exception as e:
         logger.error(f"Failed to generate TLS cert: {e}")
         return None, None
+
+
+def get_certificate_fingerprint(cert_path):
+    """Calculates the SHA-256 hash of the DER-encoded certificate (LocalSend v2 specification)."""
+    if not cert_path or not os.path.exists(cert_path):
+        return ""
+    try:
+        import hashlib
+        with open(cert_path, "rb") as f:
+            cert_data = f.read()
+        cert = x509.load_pem_x509_certificate(cert_data)
+        der_bytes = cert.public_bytes(serialization.Encoding.DER)
+        return hashlib.sha256(der_bytes).hexdigest()
+    except Exception as e:
+        logger.error(f"Failed to calculate cert fingerprint: {e}")
+        return ""
+

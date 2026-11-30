@@ -620,6 +620,27 @@ Element pulsarFeaturesSection() {
     rows.push_back(FormRow("Mouse & Trackpad Cursors", cursorPicker,
                            "Tahoe cursor with drop shadow or classic Adwaita"));
 
+    // 6. Icon Theme
+    std::string curIcon = gx::Key(kInterface, "icon-theme").getString();
+    int iconIdx = 0;
+    if (curIcon.find("macOS-27") != std::string::npos || curIcon.find("macOS-27-Icons") != std::string::npos || curIcon.find("GoldenGate") != std::string::npos) {
+        iconIdx = 1;
+    }
+    auto iconPicker = Picker({std::string(mayo::uiText("macOS 26 Tahoe (Default)")), std::string(mayo::uiText("macOS 27 Golden Gate"))}, iconIdx);
+    iconPicker.onChange([](int idx) {
+        if (idx == 1) {
+            gx::Key(kInterface, "icon-theme").setString("macOS-27-Icons");
+        } else {
+            std::string scheme = gx::Key(kInterface, "color-scheme").getString();
+            if (scheme == "prefer-light" || scheme == "default")
+                gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-light");
+            else
+                gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-dark");
+        }
+    });
+    rows.push_back(FormRow(mayo::uiText("Icon Theme"), iconPicker,
+                           mayo::uiText("Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate")));
+
     // 6. Smooth Cursor Glide Motion
     gx::Key smoothCursorKey("org.gnome.shell.extensions.pulsaros-ui-tweaks", "smooth-cursor");
     rows.push_back(ui::toggleRow("Smooth Cursor Glide", smoothCursorKey,

@@ -9,6 +9,7 @@ import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import * as Appearance from './appearance.js';
+import {fadeToBlack} from './fadeTransition.js';
 
 const I18N = {
     en: {
@@ -1090,11 +1091,13 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
     }
 
     _executeLogout() {
-        try {
-            GLib.spawn_command_line_async("gnome-session-quit --logout --no-prompt");
-        } catch (e) {
-            console.error("[GlobalMenu] Logout error:", e);
-        }
+        fadeToBlack(() => {
+            try {
+                GLib.spawn_command_line_async("gnome-session-quit --logout --no-prompt");
+            } catch (e) {
+                console.error("[GlobalMenu] Logout error:", e);
+            }
+        });
     }
 
     _cleanup() {
@@ -1303,42 +1306,48 @@ export const PulsarLogoButton = GObject.registerClass({
     // reboot). A direct call_sync on the bus routes by well-known name and has
     // no such race.
     _dbusCallSync(bus, busName, objectPath, interfaceName, methodName, parameters = null) {
+        // GJS expects reply_type before the flags (9 arguments in total).
         return bus.call_sync(busName, objectPath, interfaceName, methodName,
-            parameters, Gio.DBusCallFlags.NONE, -1, null);
+            parameters, null, Gio.DBusCallFlags.NONE, -1, null);
     }
 
     _logoutSession() {
-        try {
-            this._dbusCallSync(Gio.DBus.session,
-                'org.gnome.SessionManager', '/org/gnome/SessionManager',
-                'org.gnome.SessionManager', 'Logout', GLib.Variant.new('(u)', [0]));
-            return;
-        } catch (e) {
-            console.error('[GlobalMenu] Logout via D-Bus failed, falling back to gnome-session-quit:', e);
-        }
-        try {
-            GLib.spawn_command_line_async('gnome-session-quit --logout --no-prompt');
-        } catch (e) {
-            console.error('[GlobalMenu] Logout fallback failed:', e);
-        }
+        fadeToBlack(() => {
+            try {
+                this._dbusCallSync(Gio.DBus.session,
+                    'org.gnome.SessionManager', '/org/gnome/SessionManager',
+                    'org.gnome.SessionManager', 'Logout', GLib.Variant.new('(u)', [0]));
+                return;
+            } catch (e) {
+                console.error('[GlobalMenu] Logout via D-Bus failed, falling back to gnome-session-quit:', e);
+            }
+            try {
+                GLib.spawn_command_line_async('gnome-session-quit --logout --no-prompt');
+            } catch (e) {
+                console.error('[GlobalMenu] Logout fallback failed:', e);
+            }
+        });
     }
 
     // login1 (system) actions, with a CLI fallback so a polkit/D-Bus hiccup never
-    // leaves the user without a way to suspend/reboot/power off.
+    // leaves the user without a way to suspend/reboot/power off. The screen fades
+    // to black first; fadeTransition fades it back in automatically on resume.
     _login1Action(methodName, cliFallback) {
-        try {
-            this._dbusCallSync(Gio.DBus.system,
-                'org.freedesktop.login1', '/org/freedesktop/login1',
-                'org.freedesktop.login1.Manager', methodName, GLib.Variant.new('(b)', [true]));
-            return;
-        } catch (e) {
-            console.error(`[GlobalMenu] ${methodName} via D-Bus failed, falling back to "${cliFallback}":`, e);
-        }
-        try {
-            GLib.spawn_command_line_async(cliFallback);
-        } catch (e) {
-            console.error(`[GlobalMenu] "${cliFallback}" failed:`, e);
-        }
+        fadeToBlack(() => {
+            try {
+                this._dbusCallSync(Gio.DBus.system,
+                    'org.freedesktop.login1', '/org/freedesktop/login1',
+                    'org.freedesktop.login1.Manager', methodName, GLib.Variant.new('(b)', [true]));
+                return;
+            } catch (e) {
+                console.error(`[GlobalMenu] ${methodName} via D-Bus failed, falling back to "${cliFallback}":`, e);
+            }
+            try {
+                GLib.spawn_command_line_async(cliFallback);
+            } catch (e) {
+                console.error(`[GlobalMenu] "${cliFallback}" failed:`, e);
+            }
+        });
     }
 
     triggerPowerAction(action) {

@@ -105,8 +105,8 @@
 .workspace-thumbnails .workspace-thumbnail,
 .thumbnails-box .workspace-thumbnail {
     border-radius: 9px !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
-    background-color: rgba(0, 0, 0, 0.45) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    background-color: rgba(18, 22, 32, 0.20) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.40) !important;
     transition-duration: 150ms;
 }

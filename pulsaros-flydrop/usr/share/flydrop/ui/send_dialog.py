@@ -54,17 +54,16 @@ class SendDialogWindow(Adw.Window):
         super().__init__(application=app)
         self.files_list = files_list or []
         self.text_content = text_content or ""
-        self.current_mode = self.MODE_FILES if self.files_list else self.MODE_CLIPBOARD
+        # Default to MODE_FILES when opened manually without specific text:
+        self.current_mode = self.MODE_CLIPBOARD if (self.text_content and not self.files_list) else self.MODE_FILES
 
         self.set_title(_("send"))
         self.set_default_size(480, 560)
         self.set_resizable(False)
 
-        # If no text was passed and no files, read clipboard
+        # If no text was passed and no files, read clipboard in background without forcing clipboard mode
         if not self.files_list and not self.text_content:
             self.text_content = get_clipboard_text_fallback()
-            if not self.text_content:
-                self.current_mode = self.MODE_FILES
 
         main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         main_box.set_margin_top(18)
@@ -232,7 +231,7 @@ class SendDialogWindow(Adw.Window):
             preview = self.text_content.replace("\n", " ")
             if len(preview) > 100:
                 preview = preview[:97] + "..."
-            self.clip_preview_row.set_title(preview)
+            self.clip_preview_row.set_title(GLib.markup_escape_text(preview))
             self.clip_preview_row.set_subtitle(f"{len(self.text_content)} {_('characters')}")
         else:
             self.clip_preview_row.set_title(_("empty_clipboard"))

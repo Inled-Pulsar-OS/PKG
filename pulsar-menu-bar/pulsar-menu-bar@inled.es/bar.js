@@ -1047,6 +1047,133 @@ function normalizeBluetoothIcon(icon) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Phone service (Pulsar Phone connection status & device info)
+ * ------------------------------------------------------------------ */
+
+class PhoneService {
+    constructor(onChanged) {
+        this._onChanged = onChanged;
+        this._connected = false;
+        this._phones = [];
+        this._destroyed = false;
+        this._timerId = 0;
+        this._showName = this._loadShowNameConfig();
+
+        this._checkStatus();
+        this._timerId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 2, () => {
+            if (this._destroyed)
+                return GLib.SOURCE_REMOVE;
+            this._checkStatus();
+            return GLib.SOURCE_CONTINUE;
+        });
+    }
+
+    _loadShowNameConfig() {
+        try {
+            const confPath = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'pulsaros', 'phone_bar_config.json']);
+            const file = Gio.File.new_for_path(confPath);
+            if (file.query_exists(null)) {
+                const [ok, bytes] = file.load_contents(null);
+                if (ok) {
+                    const data = JSON.parse(new TextDecoder().decode(bytes));
+                    if (data && typeof data.show_name === 'boolean')
+                        return data.show_name;
+                }
+            }
+        } catch (e) {}
+        return true;
+    }
+
+    setShowName(show) {
+        this._showName = Boolean(show);
+        try {
+            const confDir = GLib.build_filenamev([GLib.get_home_dir(), '.config', 'pulsaros']);
+            GLib.mkdir_with_parents(confDir, 0o755);
+            const confPath = GLib.build_filenamev([confDir, 'phone_bar_config.json']);
+            const file = Gio.File.new_for_path(confPath);
+            file.replace_contents(
+                JSON.stringify({ show_name: this._showName }, null, 2),
+                null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null
+            );
+        } catch (e) {}
+        this._notify();
+    }
+
+    get showName() {
+        return this._showName;
+    }
+
+    get connected() {
+        return this._connected;
+    }
+
+    get phones() {
+        return this._phones;
+    }
+
+    get primaryPhone() {
+        return this._phones[0] ?? null;
+    }
+
+    _checkStatus() {
+        if (this._destroyed) return;
+        let found = false;
+        let phonesList = [];
+
+        for (const p of ['/tmp/pulsar_phone_status.json',
+                         GLib.build_filenamev([GLib.get_home_dir(), '.config', 'pulsaros', 'phone_status.json'])]) {
+            try {
+                const f = Gio.File.new_for_path(p);
+                if (f.query_exists(null)) {
+                    const [ok, bytes] = f.load_contents(null);
+                    if (ok) {
+                        const data = JSON.parse(new TextDecoder().decode(bytes));
+                        const list = data.phones || [];
+                        if (list.length > 0) {
+                            found = true;
+                            phonesList = list;
+                            break;
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        const wasConnected = this._connected;
+        const oldLength = this._phones.length;
+        const oldFirstName = this._phones[0]?.name ?? '';
+
+        this._connected = found;
+        this._phones = phonesList;
+
+        if (this._connected !== wasConnected ||
+            this._phones.length !== oldLength ||
+            (this._phones[0]?.name ?? '') !== oldFirstName) {
+            this._notify();
+        }
+    }
+
+    _notify() {
+        if (!this._destroyed && this._onChanged) {
+            try {
+                this._onChanged();
+            } catch (e) {
+                console.warn(`pulsar-bar: phone change notification failed: ${e}`);
+            }
+        }
+    }
+
+    destroy() {
+        this._destroyed = true;
+        if (this._timerId) {
+            GLib.source_remove(this._timerId);
+            this._timerId = 0;
+        }
+        this._onChanged = null;
+    }
+}
+
+/* ------------------------------------------------------------------ *
  * Panel widgets
  * ------------------------------------------------------------------ */
 
@@ -1106,8 +1233,8 @@ const CC_KNOB_HEIGHT = 2.8;
 function createControlCenterIcon() {
     const icon = new St.DrawingArea({
         style_class: 'system-status-icon pulsar-bar-icon pulsar-cc-icon',
-        width: 16,
-        height: 16,
+        width: 18,
+        height: 18,
         reactive: false,
     });
 
@@ -1217,6 +1344,15 @@ class MenuBarIcons {
         this._optimizerStatsSection = null;
         this._batterySyncing = false;
 
+        this._phoneService = null;
+        this._phoneButton = null;
+        this._phoneIcon = null;
+        this._phoneIconConnected = null;
+        this._phoneIconDisconnected = null;
+        this._phoneLabel = null;
+        this._phoneStatusItem = null;
+        this._phoneShowNameSwitch = null;
+
         this._ccButton = null;
         this._island = null;
     }
@@ -1237,16 +1373,19 @@ class MenuBarIcons {
         this._wifiService = new WifiService(() => this._syncWifi());
         this._btService = new BluetoothService(() => this._syncBluetooth());
         this._batteryService = new BatteryService(() => this._syncBattery());
+        this._phoneService = new PhoneService(() => this._syncPhone());
 
+        this._phoneButton = this._buildPhone();
         this._wifiButton = this._buildWifi();
         this._btButton = this._buildBluetooth();
         this._batteryButton = this._buildBattery();
         this._ccButton = this._buildControlCenter();
 
-        this._add(this._wifiButton, 'pulsar-wifi', 0);
-        this._add(this._btButton, 'pulsar-bluetooth', 1);
-        this._add(this._batteryButton, 'pulsar-battery', 2);
-        this._add(this._ccButton, 'pulsar-control-center', 3);
+        this._add(this._phoneButton, 'pulsar-phone', 0);
+        this._add(this._wifiButton, 'pulsar-wifi', 1);
+        this._add(this._btButton, 'pulsar-bluetooth', 2);
+        this._add(this._batteryButton, 'pulsar-battery', 3);
+        this._add(this._ccButton, 'pulsar-control-center', 4);
 
         this._repositionButtons();
         later(50, () => this._repositionButtons());
@@ -1276,6 +1415,7 @@ class MenuBarIcons {
         this._watchQuickSettings();
         this._hideStockQuickSettings();
 
+        this._syncPhone();
         this._syncWifi(true);
         this._syncBluetooth(true);
         this._syncBattery();
@@ -1293,12 +1433,21 @@ class MenuBarIcons {
         }
         this._ids = [];
 
+        this._phoneService?.destroy();
         this._wifiService?.destroy();
         this._btService?.destroy();
         this._batteryService?.destroy();
+        this._phoneService = null;
         this._wifiService = null;
         this._btService = null;
         this._batteryService = null;
+        this._phoneButton = null;
+        this._phoneIcon = null;
+        this._phoneIconConnected = null;
+        this._phoneIconDisconnected = null;
+        this._phoneLabel = null;
+        this._phoneStatusItem = null;
+        this._phoneShowNameSwitch = null;
 
         /* If the Quick Settings popup is open it is anchored to the CC button
          * we are about to remove: close it and put the original anchor back. */
@@ -1494,6 +1643,21 @@ class MenuBarIcons {
                     }
                 }
             }
+
+            // 5. Move Pulsar Phone immediately before Wi-Fi
+            const phoneDirectChild = getDirectChild(this._phoneButton, box);
+            if (phoneDirectChild && this._phoneButton?.visible) {
+                children = box.get_children();
+                const anchorChild = wifiDirectChild || btDirectChild || battDirectChild || ccDirectChild;
+                const anchorIdx = children.indexOf(anchorChild);
+                const phoneIdx = children.indexOf(phoneDirectChild);
+                if (phoneIdx >= 0 && anchorIdx > 0) {
+                    const targetPhoneIdx = phoneIdx < anchorIdx ? anchorIdx - 1 : anchorIdx;
+                    if (phoneIdx !== targetPhoneIdx && targetPhoneIdx >= 0) {
+                        box.set_child_at_index(phoneDirectChild, targetPhoneIdx);
+                    }
+                }
+            }
         } catch (e) {
             console.warn(`pulsar-bar: reposition error: ${e}`);
         }
@@ -1590,6 +1754,189 @@ class MenuBarIcons {
             console.warn(`pulsar-bar: could not toggle Control Center: ${e}`);
             return false;
         }
+    }
+
+    /* ---------- Pulsar Phone ---------- */
+
+    _buildPhone() {
+        const button = createBarButton('Pulsar Phone', false, 1.0);
+        button.name = 'pulsar-phone';
+
+        const box = new St.BoxLayout({
+            style_class: 'pulsar-phone-box',
+            orientation: Clutter.Orientation.HORIZONTAL,
+            reactive: false,
+        });
+
+        let phoneIcon;
+        try {
+            const dir = GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url)[0]);
+            const symFile = Gio.File.new_for_path(GLib.build_filenamev([dir, 'icons', 'pulsar-phone-symbolic.svg']));
+            const symDisFile = Gio.File.new_for_path(GLib.build_filenamev([dir, 'icons', 'pulsar-phone-disabled-symbolic.svg']));
+            const file = Gio.File.new_for_path(GLib.build_filenamev([dir, 'icons', 'pulsar-phone.svg']));
+
+            if (symFile.query_exists(null)) {
+                this._phoneIconConnected = new Gio.FileIcon({ file: symFile });
+            } else if (file.query_exists(null)) {
+                this._phoneIconConnected = new Gio.FileIcon({ file });
+            }
+
+            if (symDisFile.query_exists(null)) {
+                this._phoneIconDisconnected = new Gio.FileIcon({ file: symDisFile });
+            }
+
+            const initialGicon = this._phoneService?.connected
+                ? (this._phoneIconConnected || this._phoneIconDisconnected)
+                : (this._phoneIconDisconnected || this._phoneIconConnected);
+
+            if (initialGicon) {
+                phoneIcon = new St.Icon({
+                    gicon: initialGicon,
+                    style_class: 'system-status-icon pulsar-bar-icon pulsar-phone-icon',
+                    icon_size: 16
+                });
+            } else {
+                phoneIcon = createStatusIcon('phone-symbolic');
+            }
+        } catch (e) {
+            phoneIcon = createStatusIcon('phone-symbolic');
+        }
+
+        this._phoneIcon = phoneIcon;
+        box.add_child(phoneIcon);
+
+        this._phoneLabel = new St.Label({
+            text: '',
+            style_class: 'pulsar-phone-label',
+            y_align: Clutter.ActorAlign.CENTER,
+            visible: false
+        });
+        box.add_child(this._phoneLabel);
+
+        button.add_child(box);
+        button.visible = true;
+
+        styleStatusMenu(button.menu, 'pulsar-phone-menu-content');
+        this._buildPhoneMenu(button);
+
+        return button;
+    }
+
+    _buildPhoneMenu(button) {
+        const menu = button.menu;
+        if (!menu) return;
+
+        const headerItem = new PopupMenu.PopupMenuItem('Pulsar Phone', { reactive: false });
+        headerItem.label.add_style_class_name('pulsar-menu-header-title');
+        menu.addMenuItem(headerItem);
+
+        this._phoneStatusItem = new PopupMenu.PopupMenuItem(
+            T('No phone connected', 'Nessun telefono connesso', 'Ningún teléfono conectado'),
+            { reactive: false }
+        );
+        this._phoneStatusItem.label.add_style_class_name('pulsar-menu-subtitle');
+        menu.addMenuItem(this._phoneStatusItem);
+
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        const viewItem = new PopupMenu.PopupMenuItem(
+            T('View phone screen', 'Visualizza schermo telefono', 'Ver pantalla del teléfono')
+        );
+        viewItem.connect('activate', () => {
+            try {
+                Gio.AppInfo.create_from_commandline('pulsar-phone-runner', null, Gio.AppInfoCreateFlags.NONE).launch([], null);
+            } catch (e) {
+                console.warn(`pulsar-bar: could not launch pulsar-phone-runner: ${e}`);
+            }
+        });
+        menu.addMenuItem(viewItem);
+
+        menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+
+        this._phoneShowNameSwitch = new PopupMenu.PopupSwitchMenuItem(
+            T('Show device name in top bar', 'Mostra nome nella barra superiore', 'Mostrar nombre en la barra superior'),
+            this._phoneService?.showName ?? false
+        );
+        this._phoneShowNameSwitch.connect('toggled', (_item, state) => {
+            this._phoneService?.setShowName(state);
+            this._syncPhone();
+        });
+        menu.addMenuItem(this._phoneShowNameSwitch);
+
+        this._phoneDisconnectSeparator = new PopupMenu.PopupSeparatorMenuItem();
+        menu.addMenuItem(this._phoneDisconnectSeparator);
+
+        this._phoneDisconnectItem = new PopupMenu.PopupMenuItem(
+            T('Disconnect stream', 'Disconnetti trasmissione', 'Desconectar transmisión')
+        );
+        this._phoneDisconnectItem.connect('activate', () => {
+            try {
+                const phone = this._phoneService?.primaryPhone;
+                const devId = phone?.deviceId || '';
+                const url = `http://127.0.0.1:8989/api/stream/phone-to-pc/stop`;
+                Gio.AppInfo.create_from_commandline(
+                    `curl -s -X POST -H "Content-Type: application/json" -d '{"deviceId":"${devId}"}' ${url}`,
+                    null, Gio.AppInfoCreateFlags.NONE
+                ).launch([], null);
+            } catch (e) {}
+        });
+        menu.addMenuItem(this._phoneDisconnectItem);
+    }
+
+    _syncPhone() {
+        if (!this._alive || !this._phoneButton || !this._phoneService)
+            return;
+
+        const connected = this._phoneService.connected;
+        const primary = this._phoneService.primaryPhone;
+
+        // Keep visible in the top bar at all times
+        this._phoneButton.visible = true;
+
+        if (connected && primary) {
+            const name = primary.name || T('Phone', 'Telefono', 'Teléfono');
+            this._phoneLabel.text = name;
+            this._phoneLabel.visible = Boolean(this._phoneService.showName);
+            if (this._phoneStatusItem) {
+                const connStr = T('Connected', 'Connesso', 'Conectado');
+                const ipStr = primary.ip ? ` (${primary.ip})` : '';
+                this._phoneStatusItem.label.text = `${name} • ${connStr}${ipStr}`;
+            }
+            if (this._phoneShowNameSwitch) {
+                this._phoneShowNameSwitch.setToggleState(Boolean(this._phoneService.showName));
+            }
+            if (this._phoneDisconnectItem) {
+                this._phoneDisconnectItem.visible = true;
+            }
+            if (this._phoneDisconnectSeparator) {
+                this._phoneDisconnectSeparator.visible = true;
+            }
+            if (this._phoneIcon) {
+                if (this._phoneIconConnected) {
+                    this._phoneIcon.gicon = this._phoneIconConnected;
+                }
+                this._phoneIcon.opacity = 255;
+            }
+        } else {
+            this._phoneLabel.visible = false;
+            if (this._phoneStatusItem) {
+                this._phoneStatusItem.label.text = T('No phone connected', 'Nessun telefono connesso', 'Ningún teléfono conectado');
+            }
+            if (this._phoneDisconnectItem) {
+                this._phoneDisconnectItem.visible = false;
+            }
+            if (this._phoneDisconnectSeparator) {
+                this._phoneDisconnectSeparator.visible = false;
+            }
+            if (this._phoneIcon) {
+                if (this._phoneIconDisconnected) {
+                    this._phoneIcon.gicon = this._phoneIconDisconnected;
+                }
+                this._phoneIcon.opacity = 255;
+            }
+        }
+
+        this._repositionButtons();
     }
 
     /* ---------- Wi-Fi ---------- */

@@ -70,10 +70,10 @@ Colours are named (`accent`, `red`, `green`, `blue`, `orange`, `purple`,
 | `group` | `children`, `spacing` |
 | `section` | `title`, `rows` (`{title, subtitle, control}`) |
 | `card` | `children`, `spacing`, `inset`, `radius`, `material` (`glass` or `none`), `background` |
-| `split`, `navigationsplitview` | `sidebar`, `detail`, `sidebarWidth`, `minSidebarWidth`, `maxSidebarWidth` |
-| `sidebar` | `items`, `selection`, `id` |
+| `split`, `navigationsplitview` | `sidebar`, `detail`, `sidebarWidth`, `minSidebarWidth`, `maxSidebarWidth`, `glass` |
+| `sidebar` | `items`, `selection`, `id`, `glass` (Liquid Glass material) |
 | `tabs`, `tabview` | `tabs`: `[{title, content}]`, `selected`, `id` |
-| `navigationstack`, `navigation` | `title`, `children`, `spacing` (the path is client state) |
+| `navigationstack`, `navigation` | `title`, `children`, `spacing`, `showBack`, `backId` (Liquid Glass back button) |
 
 `sidebar` items are `{id, title, icon, subtitle, badge, header, disabled}`.
 `header: true` renders a group caption. Selecting a row emits `select` with the
@@ -83,7 +83,10 @@ row id. `split` and `tabs` also accept `children` as a fallback.
 
 | `type` | Fields | Event |
 | --- | --- | --- |
-| `button` | `text`, `id`, `icon`, `role`: `default`, `prominent`, `borderless`, `destructive`, `glass` | `click` |
+| `button` | `text`, `id`, `icon`, `role`: `default`, `prominent`, `borderless`, `destructive`, `glass`, `back`, `forward` | `click` |
+| `backbutton` | `id` (default `"back"`), `text` (Liquid Glass back button with chevron) | `click` |
+| `forwardbutton` | `id` (default `"forward"`), `text` (Liquid Glass forward button with chevron) | `click` |
+| `navbuttons`, `navigationbuttons` | `backId`, `forwardId`, `canGoBack`, `canGoForward` (Liquid Glass nav capsule) | `click` |
 | `toggle` | `label`, `value`, `id` | `change` bool |
 | `checkbox` | `label`, `value`, `id` | `change` bool |
 | `slider` | `value`, `min`, `max`, `step`, `id` | `change` number |

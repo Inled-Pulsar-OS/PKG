@@ -40,7 +40,6 @@ ICONS: dict[str, tuple[str, str]] = {
     "pan-up-symbolic": ("actions", "chevron.up"),
     "pan-down-symbolic": ("actions", "chevron.down"),
     "view-refresh-symbolic": ("actions", "arrow.clockwise"),
-    "view-refresh": ("actions", "arrow.clockwise"),
     "edit-copy-symbolic": ("actions", "doc.on.doc"),
     "edit-paste-symbolic": ("actions", "doc.on.clipboard"),
     "edit-delete-symbolic": ("actions", "trash"),
@@ -85,7 +84,6 @@ ICONS: dict[str, tuple[str, str]] = {
     "bluetooth-active-symbolic": ("status", "bluetooth"),
     "bluetooth-paired-symbolic": ("status", "bluetooth"),
     "network-wireless-symbolic": ("status", "wifi"),
-    "network-wireless": ("status", "wifi"),
     "network-wireless-signal-excellent-symbolic": ("status", "wifi"),
     "network-wireless-signal-good-symbolic": ("status", "wifi"),
     "network-wireless-signal-ok-symbolic": ("status", "wifi"),
@@ -100,8 +98,6 @@ ICONS: dict[str, tuple[str, str]] = {
     "audio-volume-medium-symbolic": ("status", "speaker.2.fill"),
     "audio-volume-low-symbolic": ("status", "speaker.1.fill"),
     "audio-volume-muted-symbolic": ("status", "speaker.slash.fill"),
-    "audio-volume-high": ("status", "speaker.3.fill"),
-    "audio-volume-muted": ("status", "speaker.slash.fill"),
     "audio-input-microphone-symbolic": ("status", "mic.fill"),
     "battery-level-0-symbolic": ("status", "battery.0"),
     "battery-level-10-symbolic": ("status", "battery.0"),
@@ -143,7 +139,6 @@ ICONS: dict[str, tuple[str, str]] = {
 
     # Devices -----------------------------------------------------------------
     "audio-speakers-symbolic": ("devices", "speaker.fill"),
-    "audio-speakers": ("devices", "speaker.fill"),
     "audio-headphones-symbolic": ("devices", "headphones"),
     "audio-headset-symbolic": ("devices", "headphones"),
     "camera-web-symbolic": ("devices", "camera.fill"),
@@ -155,13 +150,13 @@ ICONS: dict[str, tuple[str, str]] = {
     "phone-symbolic": ("devices", "phone"),
     "video-display-symbolic": ("devices", "desktopcomputer"),
     "computer-symbolic": ("devices", "desktopcomputer"),
+    "drive-harddisk-symbolic": ("devices", "desktopcomputer"),
+    "drive-removable-media-symbolic": ("devices", "archivebox"),
     "modem-symbolic": ("devices", "antenna.radiowaves.left.and.right"),
 
     # Places ------------------------------------------------------------------
     "folder-symbolic": ("places", "folder"),
     "document-open-recent-symbolic": ("places", "clock"),
-    "document-open-recent": ("places", "clock"),
-    "folder": ("places", "folder"),
     "folder-documents-symbolic": ("places", "doc"),
     "folder-download-symbolic": ("places", "arrow.down.circle"),
     "folder-music-symbolic": ("places", "music.note"),
@@ -172,19 +167,15 @@ ICONS: dict[str, tuple[str, str]] = {
     "folder-templates-symbolic": ("places", "doc.on.doc"),
     "folder-saved-search-symbolic": ("places", "magnifyingglass"),
     "user-home-symbolic": ("places", "house"),
-    "user-home": ("places", "house"),
     "user-trash-symbolic": ("places", "trash"),
     "user-trash-full-symbolic": ("places", "trash.fill"),
-    "user-trash": ("places", "trash"),
     "network-workgroup-symbolic": ("places", "person.2"),
 
     # Applications ------------------------------------------------------------
     "utilities-terminal-symbolic": ("apps", "command"),
-    "utilities-terminal": ("apps", "command"),
     "org.gnome.Terminal-symbolic": ("apps", "command"),
     "system-settings-symbolic": ("apps", "gear"),
     "preferences-system-symbolic": ("apps", "gear"),
-    "preferences-system": ("apps", "gear"),
     "org.gnome.Settings-symbolic": ("apps", "gear"),
     "web-browser-symbolic": ("apps", "globe"),
     "accessories-text-editor-symbolic": ("apps", "doc.text"),
@@ -439,13 +430,12 @@ def install_app_icon(icon_dir: Path, name: str, svg: str) -> None:
 def write_index(stage: Path):
     icon_dir = stage / "usr/share/icons/PulsarSymbols"
     icon_dir.mkdir(parents=True, exist_ok=True)
-    app_dirs = [f"{size}x{size}/apps" for size in APP_SIZES] + ["scalable/apps"]
-    directories = [f"symbolic/{context}" for context in CONTEXTS] + app_dirs
+    directories = [f"symbolic/{context}" for context in CONTEXTS]
     lines = [
         "[Icon Theme]",
         "Name=PulsarSymbols",
         "Comment=Apple SF Symbols icon theme for Pulsar OS",
-        "Inherits=macOS-27-Icons,MacTahoe-blue-dark,Adwaita,hicolor",
+        "Inherits=MacTahoe-blue-dark,Adwaita,hicolor",
         "Example=folder",
         "",
         "Directories=" + ",".join(directories),
@@ -461,25 +451,6 @@ def write_index(stage: Path):
             "Type=Scalable",
             "",
         ]
-    for size in APP_SIZES:
-        lines += [
-            f"[{size}x{size}/apps]",
-            f"Size={size}",
-            f"MinSize={size}",
-            f"MaxSize={size}",
-            "Context=Applications",
-            "Type=Fixed",
-            "",
-        ]
-    lines += [
-        "[scalable/apps]",
-        "Size=512",
-        "MinSize=16",
-        "MaxSize=512",
-        "Context=Applications",
-        "Type=Scalable",
-        "",
-    ]
     (icon_dir / "index.theme").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -487,8 +458,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sf-glyphs", required=True, type=Path, help="sf-symbols-online/glyphs directory")
     parser.add_argument("--stage", required=True, type=Path, help="package staging directory")
-    parser.add_argument("--settings-icon", type=Path, help="Settings app artwork (defaults to the bundled MacTahoe gear)")
-    parser.add_argument("--finder-icon", type=Path, help="Finder app artwork (defaults to the bundled Forma SVG)")
+    parser.add_argument("--settings-icon", type=Path, help="Settings app artwork (ignored, symbolic only)")
+    parser.add_argument("--finder-icon", type=Path, help="Finder app artwork (ignored, symbolic only)")
     args = parser.parse_args()
 
     glyphs = args.sf_glyphs
@@ -512,25 +483,6 @@ def main() -> int:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(cache[key], encoding="utf-8")
         written += 1
-
-    assets = Path(__file__).resolve().parent.parent / "assets"
-    finder_icon = args.finder_icon or assets / "finder.svg"
-    if finder_icon.is_file():
-        finder_svg = finder_icon.read_text(encoding="utf-8")
-        # The finder needs both the launcher name used by Forma and the short one.
-        for name in ("finder", "forma-finder", "io.github.egely1337.Mayonnaise.Finder"):
-            install_app_icon(icon_dir, name, finder_svg)
-
-    settings_icon = args.settings_icon or assets / "preferences-system.svg"
-    if settings_icon.is_file():
-        settings_svg = settings_icon.read_text(encoding="utf-8")
-        for name in (
-            "org.gnome.Settings",
-            "system-settings",
-            "preferences-system",
-            "gnome-control-center",
-        ):
-            install_app_icon(icon_dir, name, settings_svg)
 
     write_index(args.stage)
     print(f"PulsarSymbols: {written} symbolic icons, {len(cache)} source glyphs")

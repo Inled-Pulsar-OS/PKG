@@ -9,6 +9,7 @@ import Meta from 'gi://Meta';
 import Pango from 'gi://Pango';
 import Cairo from 'gi://cairo';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {fadeToBlack} from './fadeTransition.js';
 
 const LOCKSCREEN_BLANK_TIMEOUT_SEC = 30;   // Inactivity timeout before turning off display
 const LOCKSCREEN_SUSPEND_TIMEOUT_SEC = 60; // Total inactivity timeout before suspending PC
@@ -739,8 +740,7 @@ export const LockScreen = GObject.registerClass({
                 })
             });
             suspendBtn.connect('clicked', () => {
-                this._blankDisplay();
-                this._suspendSystem();
+                fadeToBlack(() => this._suspendSystem());
             });
             topBar.add_child(suspendBtn);
 
@@ -754,7 +754,7 @@ export const LockScreen = GObject.registerClass({
                 })
             });
             rebootBtn.connect('clicked', () => {
-                GLib.spawn_command_line_async("systemctl reboot");
+                fadeToBlack(() => GLib.spawn_command_line_async("systemctl reboot"));
             });
             topBar.add_child(rebootBtn);
 
@@ -768,7 +768,7 @@ export const LockScreen = GObject.registerClass({
                 })
             });
             shutdownBtn.connect('clicked', () => {
-                GLib.spawn_command_line_async("systemctl poweroff");
+                fadeToBlack(() => GLib.spawn_command_line_async("systemctl poweroff"));
             });
             topBar.add_child(shutdownBtn);
 

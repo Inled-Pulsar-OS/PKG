@@ -11,7 +11,7 @@ window.spotlight-window.dark .spotlight-main {
     background-color: rgba(22, 24, 34, 0.40) !important;
     background-image: none !important;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 window.spotlight-window.dark .results-list row:hover:not(.section-row) .result-row,
@@ -45,4 +45,13 @@ window.spotlight-window.dark .dialog-card {
 
 window.spotlight-window.dark .keycap {
     background-color: rgba(255, 255, 255, 0.11);
+}
+
+window.spotlight-window.dark button.mode-button {
+    background-color: alpha(@window_fg_color, 0.06);
+    border-color: alpha(@window_fg_color, 0.14);
+    color: alpha(@window_fg_color, 0.8);
+}
+window.spotlight-window.dark button.mode-button:hover {
+    background-color: alpha(@window_fg_color, 0.12);
 }

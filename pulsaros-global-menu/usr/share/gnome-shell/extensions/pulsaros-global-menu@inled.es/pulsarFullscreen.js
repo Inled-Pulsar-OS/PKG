@@ -191,7 +191,7 @@ export class MacOSFullscreenManager {
                 if (dest < wsm.n_workspaces && wsm.reorder_workspace)
                     wsm.reorder_workspace(newWs, dest);
 
-                this._spaceWindows.set(win, { origWsIndex: origI });
+                this._spaceWindows.set(win, { origWsIndex: origI, createdWs: newWs });
                 win.change_workspace(newWs);
                 newWs.activate_with_focus(win, global.get_current_time());
             } catch (e) {
@@ -232,6 +232,28 @@ export class MacOSFullscreenManager {
             win._pulsarLock = false;
             this._syncPanelForCurrentWorkspace();
         }
+
+        // The dedicated space must not linger as an empty desktop.
+        this._removeEmptySpaceWorkspace(saved.createdWs);
+    }
+
+    _removeEmptySpaceWorkspace(ws) {
+        if (!ws) return;
+        GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
+            try {
+                let wsm = global.workspace_manager;
+                if (ws === wsm.get_active_workspace())
+                    return GLib.SOURCE_REMOVE;
+
+                let windows = ws.list_windows()
+                    .filter(w => !w.is_on_all_workspaces());
+                if (windows.length === 0 && wsm.n_workspaces > 1)
+                    wsm.remove_workspace(ws, global.get_current_time());
+            } catch (e) {
+                console.error('[MacOSFullscreen] remove empty space:', e);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // ─── Struts ────────────────────────────────────────────────────────────────
@@ -462,7 +484,10 @@ export class MacOSFullscreenManager {
             for (let s of sigs) try { win.disconnect(s); } catch (_) {}
             this._windowSignals.delete(id);
         }
+        let saved = this._spaceWindows.get(win);
         this._spaceWindows.delete(win);
+        if (saved)
+            this._removeEmptySpaceWorkspace(saved.createdWs);
         this._syncPanelForCurrentWorkspace();
     }
 

@@ -22,6 +22,9 @@ Rectangle {
     property bool startAnimationNames: false
     property bool isAuthenticating: false
 
+    // Smooth fade-to-black for login / suspend / reboot / shutdown. The overlay
+    // lives at the end of this file so it paints above the whole greeter.
+
     // Multi-monitor screen detection:
     // Determine if this view is the primary screen or a secondary screen
     readonly property bool isPrimaryScreen: {
@@ -52,7 +55,7 @@ Rectangle {
         repeat: false
         onTriggered: {
             if (typeof sddm !== "undefined" && sddm.canSuspend) {
-                sddm.suspend()
+                fadeToBlack(function() { sddm.suspend() }, true)
             }
         }
     }
@@ -89,11 +92,83 @@ Rectangle {
         var userToLogin = getTargetLoginUser();
         if (!userToLogin || userToLogin === "") return
         isAuthenticating = true
+        // Begin the visual transition while PAM authenticates. A failed login
+        // fades back in from onLoginFailed().
+        fadeToBlack()
         // A user created via CLI has no saved session (AccountsService / state.conf):
         // sessionModel.lastIndex is -1 and passing that to sddm.login() makes the
         // greeter fail and loop. Clamp to a valid index (0) so the first session
         // (GNOME) is selected.
         sddm.login(userToLogin, password.text, Math.max(0, session.currentIndex))
+    }
+
+    // Fade to black, then optionally run an action. Used for login and for the
+    // greeter power buttons so the display never jumps straight to black.
+    function fadeToBlack(callback, restoreAfter) {
+        // A second trigger while the screen is already mostly black must not
+        // queue a second destructive action.
+        if (fadeOverlay.visible && fadeOverlay.opacity > 0.5)
+            return
+        fadeHideTimer.stop()
+        fadeActionTimer.stop()
+        fadeRestoreTimer.stop()
+        fadeOverlay.visible = true
+        fadeOverlay.opacity = 1
+        if (callback) {
+            fadeActionTimer.action = callback
+            fadeActionTimer.start()
+        }
+        // The greeter survives a suspend, so bring it back on resume. Qt timers
+        // are frozen while the machine sleeps and fire shortly after waking.
+        if (restoreAfter)
+            fadeRestoreTimer.start()
+    }
+
+    function cancelFadeToBlack() {
+        if (!fadeOverlay.visible)
+            return
+        fadeActionTimer.stop()
+        fadeActionTimer.action = null
+        fadeRestoreTimer.stop()
+        fadeOverlay.opacity = 0
+        fadeHideTimer.start()
+    }
+
+    Timer {
+        id: fadeActionTimer
+        interval: 450 // matches the overlay's fade duration
+        repeat: false
+        property var action: null
+        onTriggered: {
+            var pending = action
+            action = null
+            if (pending)
+                pending()
+        }
+    }
+
+    Timer {
+        id: fadeHideTimer
+        interval: 450
+        repeat: false
+        onTriggered: fadeOverlay.visible = false
+    }
+
+    Timer {
+        id: fadeRestoreTimer
+        interval: 3000
+        repeat: false
+        onTriggered: cancelFadeToBlack()
+    }
+
+    FontLoader {
+        id: fontdisplay
+        source: "fonts/SF-Pro-Display-Regular.otf"
+    }
+
+    FontLoader {
+        id: fontlight
+        source: "fonts/SF-Pro-Display-Light.otf"
     }
 
     FontLoader {
@@ -111,8 +186,11 @@ Rectangle {
         target: sddm
         function onLoginSucceeded() {
             isAuthenticating = true
+            // The greeter is about to be torn down; make sure it is fully black.
+            fadeToBlack()
         }
         function onLoginFailed() {
+            cancelFadeToBlack()
             isAuthenticating = false
             password.placeholderText = textConstants.loginFailed
             password.placeholderTextColor = "#ff6b6b"
@@ -168,6 +246,30 @@ Rectangle {
             active: true
             source: "components/VideoWallpaper.qml"
         }
+
+        FastBlur {
+            id: liquidGlassBlur
+            anchors.fill: wallpaper
+            source: wallpaper
+            radius: 64
+            cached: true
+            visible: wallpaper.visible
+            opacity: (typeof password !== "undefined" && (password.activeFocus || (password.text && password.text.length > 0) || isAuthenticating)) ? 0.95 : 0.0
+            Behavior on opacity {
+                NumberAnimation { duration: 380; easing.type: Easing.OutCubic }
+            }
+        }
+
+        Rectangle {
+            id: glassDarkOverlay
+            anchors.fill: parent
+            color: "#000000"
+            opacity: (typeof password !== "undefined" && (password.activeFocus || (password.text && password.text.length > 0) || isAuthenticating)) ? 0.22 : 0.0
+            Behavior on opacity {
+                NumberAnimation { duration: 380; easing.type: Easing.OutCubic }
+            }
+        }
+
     }
 
     Image {
@@ -461,7 +563,7 @@ Rectangle {
                     anchors.topMargin: sizeAvatar + 16
                     anchors.horizontalCenter: parent.horizontalCenter
                     font.pixelSize: 20
-                    font.family: fontbold.name
+                    font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
                     font.capitalization: Font.Capitalize
                     font.weight: Font.DemiBold
                     visible: listuser.visible ? false : true
@@ -517,11 +619,19 @@ Rectangle {
                     background: Rectangle {
                         implicitWidth: parent.width
                         implicitHeight: parent.height
-                        color: "#fff"
-                        opacity: 0.2
+                        color: Qt.rgba(1, 1, 1, 0.22)
                         radius: 16
-                        border.color: Qt.rgba(1, 1, 1, 0.25)
+                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.60) : Qt.rgba(1, 1, 1, 0.32)
                         border.width: 1
+
+                        layer.enabled: true
+                        layer.effect: DropShadow {
+                            horizontalOffset: 0
+                            verticalOffset: 2
+                            radius: 12
+                            samples: 16
+                            color: "#40000000"
+                        }
                     }
 
                     Image {
@@ -701,7 +811,7 @@ Rectangle {
                     onClicked: {
                         suspendButton.source = "images/system-suspend-pressed.svg"
                         if (typeof sddm !== "undefined" && sddm.canSuspend) {
-                            sddm.suspend()
+                            fadeToBlack(function() { sddm.suspend() }, true)
                         }
                     }
                 }
@@ -732,7 +842,7 @@ Rectangle {
                     }
                     onClicked: {
                         reboot.source = "images/system-reboot-pressed.svg"
-                        sddm.reboot()
+                        fadeToBlack(function() { sddm.reboot() })
                     }
                 }
             }
@@ -762,10 +872,31 @@ Rectangle {
                     }
                     onClicked: {
                         shutdown.source = "images/system-shutdown-pressed.svg"
-                        sddm.powerOff()
+                        fadeToBlack(function() { sddm.powerOff() })
                     }
                 }
             }
+        }
+    }
+
+    // Black overlay for session / power transitions. Declared last so it is on
+    // top of every other item on the greeter (multi-monitor views included).
+    Rectangle {
+        id: fadeOverlay
+        anchors.fill: parent
+        color: "#000000"
+        opacity: 0
+        visible: false
+        z: 1000
+
+        Behavior on opacity {
+            NumberAnimation { duration: 450; easing.type: Easing.InOutQuad }
+        }
+
+        // Swallow clicks while the screen is fading out.
+        MouseArea {
+            anchors.fill: parent
+            onPressed: mouse.accepted = true
         }
     }
 }

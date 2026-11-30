@@ -75,20 +75,16 @@ void ButtonView::draw(Painter& p) {
     Color text = c.label;
     switch (m_style) {
         case ButtonStyle::Default: {
-            Color fill = dark ? Color::white(0.12f).mix(Color::white(0.18f), hover).mix(Color::white(0.24f), press)
+            Color fill = dark ? Color::white(0.10f).mix(Color::white(0.16f), hover).mix(Color::white(0.22f), press)
                               : Color::black(0.06f).mix(Color::black(0.10f), hover).mix(Color::black(0.14f), press);
             p.fillRoundedRect(r, radius, fill);
-            p.strokeRoundedRect(r, radius, dark ? Color::white(0.15f) : Color::black(0.10f), 0.75f);
             break;
         }
         case ButtonStyle::Prominent:
         case ButtonStyle::Destructive: {
             Color base = m_style == ButtonStyle::Prominent ? c.accent : c.destructive;
-            Color fill = base.mix(base.lighter(0.08f), hover).mix(base.lighter(-0.16f), press);
-            p.drawShadow(r, radius, base.withAlpha(dark ? 0.35f : 0.28f), 3.0f, {0, 1});
-            // Faint top-to-bottom sheen keeps large filled areas from looking flat.
-            p.fillVerticalGradient(r, radius, fill.lighter(0.06f), fill);
-            p.strokeRoundedRect(r, radius, Color::white(0.12f), 0.5f);
+            Color fill = base.mix(Color::white(0.12f), hover).mix(Color::black(0.16f), press);
+            p.fillRoundedRect(r, radius, fill);
             text = c.onAccent;
             break;
         }
@@ -100,10 +96,9 @@ void ButtonView::draw(Painter& p) {
             break;
         }
         case ButtonStyle::Glass: {
-            MaterialStyle glass = t.material(Material::Glass);
-            glass.tint = glass.tint.mix(dark ? Color::white(0.16f) : Color::white(0.6f), hover * 0.5f + press * 0.5f);
-            p.drawMaterial(r, radius, glass);
-            p.drawShadow(r, radius, c.shadow.multipliedAlpha(0.5f), 8.0f, {0, 2}, 0, true);
+            Color fill = dark ? Color::white(0.12f).mix(Color::white(0.18f), hover).mix(Color::white(0.24f), press)
+                              : Color::black(0.06f).mix(Color::black(0.10f), hover).mix(Color::black(0.14f), press);
+            p.fillRoundedRect(r, radius, fill);
             break;
         }
     }

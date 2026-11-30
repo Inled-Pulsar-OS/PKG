@@ -101,11 +101,12 @@ EXTRA_PACKAGES_ITEMS = [
         "debian_pkgs": ["scrcpy"],
     },
     {
-        "id": "install-macos",
-        "name": "Install macOS (KVM)",
+        "id": "macos",
+        "name": "MacOS (KVM)",
         "desc": "macOS virtual machine creator and installer.",
         "required": True,
-        "is_install_macos": True,
+        "arch_pkgs": ["pulsaros-reims-vgpu"],
+        "debian_pkgs": ["pulsaros-reims-vgpu"],
     },
     {
         "id": "biometrics",
@@ -490,6 +491,11 @@ CSS_DATA = """
 @define-color accent_color #0071e3;
 @define-color accent_bg_color #0071e3;
 @define-color accent_fg_color #ffffff;
+
+.accent-icon {
+    color: #0071e3;
+    margin-bottom: 4px;
+}
 
 window, .root-container {
     background-color: #1e1e1e; /* dark theme base */
@@ -1576,7 +1582,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.build_install_disk_select_screen()
         self.build_install_mode_select_screen()
         self.build_install_partition_select_screen()
+        self.build_install_apps_screen()
         self.build_install_options_screen()
+        self.build_install_filevault_screen()
         self.build_packages_selection_screen()
         self.build_drivers_selection_screen()
         self.build_install_confirm_screen()
@@ -2192,7 +2200,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         aur_pkgs = []
         install_onlyoffice = False
         install_hidamari = False
-        install_macos = False
         install_cups = False
         install_pulsar_windows = False
 
@@ -2203,8 +2210,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     install_onlyoffice = True
                 if item.get("is_flatpak_hidamari"):
                     install_hidamari = True
-                if item.get("is_install_macos"):
-                    install_macos = True
                 if item.get("is_cups"):
                     install_cups = True
                 if item.get("is_pulsar_windows"):
@@ -2248,7 +2253,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "aur_pkgs": aur_pkgs,
             "install_onlyoffice": install_onlyoffice,
             "install_hidamari": install_hidamari,
-            "install_macos": install_macos,
             "install_cups": install_cups,
             "install_pulsar_windows": install_pulsar_windows,
         }
@@ -2674,9 +2678,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 self._install_onlyoffice_flatpak(log_msg, chroot_target=None)
             if pkg_info.get("install_hidamari"):
                 self._install_hidamari_flatpak(log_msg, chroot_target=None)
-            if pkg_info.get("install_macos"):
-                self._install_macos_kvm(log_msg, chroot_target=None)
-
             GLib.idle_add(self.update_progress, 1.0, "Selected packages installed successfully!")
             log_msg("Done! All selected packages have been installed.")
             GLib.idle_add(self.on_installation_completed)
@@ -2851,28 +2852,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     subprocess.run(["umount", "-l", tgt], capture_output=True)
                 except Exception:
                     pass
-
-    def _install_macos_kvm(self, log_msg, chroot_target=None):
-        """Install macOS virtual machine helper into /opt/.ultimate-macOS-KVM."""
-        base_dir = f"{chroot_target}/opt/.ultimate-macOS-KVM" if chroot_target else "/opt/.ultimate-macOS-KVM"
-        try:
-            log_msg("Installing macOS virtual machine support (ultimate-macOS-KVM)...")
-            GLib.idle_add(self.update_progress, 0.95, "Setting up macOS VM environment...")
-            os.makedirs(os.path.dirname(base_dir), exist_ok=True)
-            if not os.path.exists(f"{base_dir}/main.py"):
-                shutil.rmtree(base_dir, ignore_errors=True)
-                subprocess.run(
-                    ["git", "clone", "--depth=1", "https://github.com/Coopydood/ultimate-macOS-KVM", base_dir],
-                    capture_output=True, timeout=180,
-                )
-            subprocess.run(["chmod", "-R", "777", base_dir], capture_output=True)
-            apps_dir = f"{chroot_target}/usr/share/applications" if chroot_target else "/usr/share/applications"
-            os.makedirs(apps_dir, exist_ok=True)
-            with open(f"{apps_dir}/install-macos.desktop", "w") as f:
-                f.write("[Desktop Entry]\nName=Install macOS\nGenericName=macOS KVM Installer\nComment=Install and manage macOS Virtual Machines on KVM\nExec=gnome-terminal -- /usr/bin/install-macos\nIcon=install-macos\nTerminal=false\nType=Application\nCategories=System;Utility;Virtualization;\nKeywords=macos;kvm;qemu;virtual machine;apple;installer;mac;\nStartupNotify=true\n")
-            log_msg("ultimate-macOS-KVM setup completed.")
-        except Exception as e:
-            log_msg(f"Notice: could not setup ultimate-macOS-KVM: {e}")
 
     def _install_pulsar_windows_debian(self, log_msg, apt_prefix, deb_install_path, deb_host_path=None):
         """Install Pulsar Windows from its official x86-64 .deb (best-effort)."""
@@ -3501,47 +3480,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         opt_group.add_css_class("options-group")
         opt_group.set_size_request(440, -1)
 
-        # Row 0: Desktop Application Experience (Pulsar Next vs Classic GNOME)
-        row_suite = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        row_suite.add_css_class("option-row")
-
-        txt_suite = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        lbl_suite_title = Gtk.Label()
-        lbl_suite_title.set_markup("<b>Desktop Application Experience</b> <span foreground='#3584e4' size='smaller'>● Select Default</span>")
-        lbl_suite_title.add_css_class("option-title")
-        lbl_suite_title.set_halign(Gtk.Align.START)
-        txt_suite.append(lbl_suite_title)
-        lbl_suite_desc = Gtk.Label(label="Choose your preferred system apps for file browsing, video playback, settings, and activity monitoring.")
-        lbl_suite_desc.add_css_class("option-desc")
-        lbl_suite_desc.set_halign(Gtk.Align.START)
-        lbl_suite_desc.set_wrap(True)
-        lbl_suite_desc.set_max_width_chars(42)
-        txt_suite.append(lbl_suite_desc)
-        row_suite.append(txt_suite)
-
-        suite_choices = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        suite_choices.set_margin_start(8)
-
-        self.radio_suite_next = Gtk.CheckButton.new_with_label("Pulsar Next Experience (Finder, QuickTime, Settings, Activity Monitor)")
-        self.radio_suite_next.set_active(True)
-        self.radio_suite_gnome = Gtk.CheckButton.new_with_label("Classic GNOME Desktop (Nautilus, Totem, Control Center, System Monitor)")
-        self.radio_suite_gnome.set_group(self.radio_suite_next)
-
-        def _on_suite_changed(rb):
-            if self.radio_suite_next.get_active():
-                self.selected_app_suite = "pulsar_next"
-            else:
-                self.selected_app_suite = "gnome_classic"
-
-        self.radio_suite_next.connect("toggled", _on_suite_changed)
-        suite_choices.append(self.radio_suite_next)
-        suite_choices.append(self.radio_suite_gnome)
-        row_suite.append(suite_choices)
-
-        opt_group.append(row_suite)
-        sep0 = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-        opt_group.append(sep0)
-
         # Row 1: Broadcom / Hardware drivers
         row_broadcom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         row_broadcom.add_css_class("option-row")
@@ -3618,7 +3556,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         sep2 = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
         opt_group.append(sep2)
 
-        # Row 3: Hibernation & Session Restore (RAM-sized swapfile)
+        # Row 2: Hibernation & Session Restore (RAM-sized swapfile)
         row_hibernation = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         row_hibernation.add_css_class("option-row")
         
@@ -3645,11 +3583,162 @@ class RecoveryWindow(Adw.ApplicationWindow):
         row_hibernation.append(self.chk_hibernation)
         opt_group.append(row_hibernation)
 
-        # Separator
-        sep3 = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-        opt_group.append(sep3)
+        box.append(opt_group)
 
-        # Row 4: Full Disk Encryption (LUKS)
+        # UEFI Compatibility Banner (if running GRUB ISO on UEFI hardware)
+        self.uefi_notice_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        self.uefi_notice_box.add_css_class("uefi-notice-card")
+        icon_info = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
+        icon_info.set_pixel_size(20)
+        icon_info.set_valign(Gtk.Align.CENTER)
+        self.uefi_notice_box.append(icon_info)
+        
+        self.uefi_notice_lbl = Gtk.Label()
+        self.uefi_notice_lbl.set_markup("<b>Incompatible Edition:</b> UEFI system detected. Please download and install the <b>rEFInd Edition (UEFI)</b>.")
+        self.uefi_notice_lbl.add_css_class("uefi-notice-text")
+        self.uefi_notice_lbl.set_wrap(True)
+        self.uefi_notice_lbl.set_max_width_chars(42)
+        self.uefi_notice_box.append(self.uefi_notice_lbl)
+        box.append(self.uefi_notice_box)
+
+        # Navigation row
+        nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        nav_box.set_halign(Gtk.Align.CENTER)
+        nav_box.set_margin_top(10)
+
+        btn_back = Gtk.Button(label="Back")
+        btn_back.add_css_class("secondary-action")
+        btn_back.connect("clicked", self._on_options_back_clicked)
+        nav_box.append(btn_back)
+
+        btn_continue = Gtk.Button(label="Continue")
+        btn_continue.add_css_class("suggested-action")
+        btn_continue.connect("clicked", self._on_options_continue_clicked)
+        nav_box.append(btn_continue)
+
+        box.append(nav_box)
+        self.stack.add_named(box, "install_options")
+
+    def build_install_apps_screen(self):
+        """Dedicated step for the desktop app suite: Pulsar Next or classic GNOME."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_size_request(460, -1)
+
+        if "DEMO_MODE" in os.environ:
+            demo_banner = Gtk.Label(label="⚠ DEMO MODE — No changes will be made to your system")
+            demo_banner.add_css_class("demo-banner")
+            box.append(demo_banner)
+
+        image = self.get_logo_image(72, is_installer=True)
+        box.append(image)
+
+        title = Gtk.Label()
+        title.set_markup("<span font_weight='bold' size='18000'>Experience the future of Pulsar OS</span>")
+        title.set_wrap(True)
+        title.set_max_width_chars(38)
+        title.set_justify(Gtk.Justification.CENTER)
+        box.append(title)
+
+        subtitle = Gtk.Label()
+        subtitle.set_markup("<span foreground='#3584e4' font_weight='bold'>The new apps.</span> Say hello to a faster, cleaner and more delightful desktop.")
+        subtitle.add_css_class("progress-text")
+        subtitle.set_wrap(True)
+        subtitle.set_max_width_chars(46)
+        subtitle.set_justify(Gtk.Justification.CENTER)
+        box.append(subtitle)
+
+        apps_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        apps_box.set_margin_top(4)
+        apps_box.set_margin_bottom(8)
+
+        self.app_card_next = InstallModeCard(
+            "pulsar_next",
+            "Pulsar Next Apps",
+            "Finder, QuickTime, System Settings, Activity Monitor and the full Pulsar experience, built from scratch.",
+            "applications-system",
+            self.on_app_suite_selected,
+        )
+        self.app_card_next.add_css_class("selected")
+        apps_box.append(self.app_card_next)
+
+        self.app_card_gnome = InstallModeCard(
+            "gnome_classic",
+            "Classic GNOME Apps",
+            "Nautilus, Totem, GNOME Settings and System Monitor. The familiar, standard GNOME desktop.",
+            "org.gnome.Settings",
+            self.on_app_suite_selected,
+        )
+        apps_box.append(self.app_card_gnome)
+
+        box.append(apps_box)
+
+        nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        nav_box.set_halign(Gtk.Align.CENTER)
+        nav_box.set_margin_top(8)
+
+        btn_back = Gtk.Button(label="Back")
+        btn_back.add_css_class("secondary-action")
+        btn_back.connect("clicked", self._on_apps_back_clicked)
+        nav_box.append(btn_back)
+
+        btn_continue = Gtk.Button(label="Continue")
+        btn_continue.add_css_class("suggested-action")
+        btn_continue.connect("clicked", self._on_apps_continue_clicked)
+        nav_box.append(btn_continue)
+
+        box.append(nav_box)
+        self.stack.add_named(box, "install_apps")
+
+    def on_app_suite_selected(self, selected_card):
+        self.app_card_next.remove_css_class("selected")
+        self.app_card_gnome.remove_css_class("selected")
+        selected_card.add_css_class("selected")
+        self.selected_app_suite = selected_card.mode_id
+
+    def _on_apps_back_clicked(self, btn):
+        # The app-suite step comes right after disk/mode selection.
+        # "Back" must leave the installer options flow, not reopen this step.
+        if self.install_mode == "dualboot":
+            self.stack.set_visible_child_name("install_partition_select")
+        else:
+            self.stack.set_visible_child_name("install_mode_select")
+
+    def _on_apps_continue_clicked(self, btn):
+        self._show_options_screen(show_apps=False)
+
+    def build_install_filevault_screen(self):
+        """Dedicated FileVault (LUKS full-disk encryption) step."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_size_request(460, -1)
+
+        if "DEMO_MODE" in os.environ:
+            demo_banner = Gtk.Label(label="⚠ DEMO MODE — No changes will be made to your system")
+            demo_banner.add_css_class("demo-banner")
+            box.append(demo_banner)
+
+        icon = Gtk.Image.new_from_icon_name("security-high-symbolic")
+        icon.set_pixel_size(64)
+        box.append(icon)
+
+        title = Gtk.Label()
+        title.set_markup("<span font_weight='bold' size='18000'>FileVault</span>")
+        box.append(title)
+
+        subtitle = Gtk.Label(label="FileVault secures the data on your disk with full-disk encryption. Your files stay protected and you will be asked for your password when your computer starts up.")
+        subtitle.add_css_class("progress-text")
+        subtitle.set_wrap(True)
+        subtitle.set_max_width_chars(46)
+        subtitle.set_justify(Gtk.Justification.CENTER)
+        box.append(subtitle)
+
+        opt_group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        opt_group.add_css_class("options-group")
+        opt_group.set_size_request(440, -1)
+
         row_encryption = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         row_encryption.add_css_class("option-row")
 
@@ -3657,13 +3746,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         txt_enc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         txt_enc.set_hexpand(True)
         lbl_enc_title = Gtk.Label()
-        lbl_enc_title.set_markup("<b>Disk Encryption (LUKS)</b> <span foreground='#f59e0b' size='smaller'>● Optional</span>")
+        lbl_enc_title.set_markup("<b>Turn On FileVault</b> <span foreground='#f59e0b' size='smaller'>● Optional</span>")
         lbl_enc_title.add_css_class("option-title")
         lbl_enc_title.set_halign(Gtk.Align.START)
         lbl_enc_title.set_wrap(True)
         lbl_enc_title.set_max_width_chars(42)
         txt_enc.append(lbl_enc_title)
-        lbl_enc_desc = Gtk.Label(label="Protects your system, files, and partitions with high-security LUKS encryption. You will be prompted visually for your password on startup.")
+        lbl_enc_desc = Gtk.Label(label="Protects your system, files, and partitions with high-security LUKS encryption.")
         lbl_enc_desc.add_css_class("option-desc")
         lbl_enc_desc.set_halign(Gtk.Align.START)
         lbl_enc_desc.set_wrap(True)
@@ -3721,42 +3810,24 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         self.chk_encryption.connect("toggled", on_enc_toggled)
         opt_group.append(row_encryption)
-
         box.append(opt_group)
 
-        # UEFI Compatibility Banner (if running GRUB ISO on UEFI hardware)
-        self.uefi_notice_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        self.uefi_notice_box.add_css_class("uefi-notice-card")
-        icon_info = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
-        icon_info.set_pixel_size(20)
-        icon_info.set_valign(Gtk.Align.CENTER)
-        self.uefi_notice_box.append(icon_info)
-        
-        self.uefi_notice_lbl = Gtk.Label()
-        self.uefi_notice_lbl.set_markup("<b>Incompatible Edition:</b> UEFI system detected. Please download and install the <b>rEFInd Edition (UEFI)</b>.")
-        self.uefi_notice_lbl.add_css_class("uefi-notice-text")
-        self.uefi_notice_lbl.set_wrap(True)
-        self.uefi_notice_lbl.set_max_width_chars(42)
-        self.uefi_notice_box.append(self.uefi_notice_lbl)
-        box.append(self.uefi_notice_box)
-
-        # Navigation row
         nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
         nav_box.set_halign(Gtk.Align.CENTER)
         nav_box.set_margin_top(10)
 
         btn_back = Gtk.Button(label="Back")
         btn_back.add_css_class("secondary-action")
-        btn_back.connect("clicked", self._on_options_back_clicked)
+        btn_back.connect("clicked", lambda b: self.stack.set_visible_child_name("install_options"))
         nav_box.append(btn_back)
 
         btn_continue = Gtk.Button(label="Continue")
         btn_continue.add_css_class("suggested-action")
-        btn_continue.connect("clicked", self._on_options_continue_clicked)
+        btn_continue.connect("clicked", self._on_filevault_continue_clicked)
         nav_box.append(btn_continue)
 
         box.append(nav_box)
-        self.stack.add_named(box, "install_options")
+        self.stack.add_named(box, "install_filevault")
 
     def _on_broadcom_chk_toggled(self, chk):
         if getattr(self, '_updating_master_checkbox', False):
@@ -4100,25 +4171,28 @@ class RecoveryWindow(Adw.ApplicationWindow):
             pass
         self._popen_as_user(f"nautilus {log_dir} || gio open {log_dir} || xdg-open {log_dir} || gnome-text-editor {log_dir}/installer.log || xterm -title 'Pulsar OS Logs' -e less {log_dir}/installer.log")
 
-    def _show_options_screen(self):
+    def _show_options_screen(self, show_apps=True):
         self._update_packages_summary_label()
         self._update_drivers_summary_label()
 
         # Check UEFI on GRUB ISO
         self.uefi_notice_box.set_visible(self._is_uefi_grub_incompatible())
-        self.stack.set_visible_child_name("install_options")
+        self.stack.set_visible_child_name("install_apps" if show_apps else "install_options")
 
     def _on_options_back_clicked(self, btn):
-        if self.install_mode == "dualboot":
-            self.stack.set_visible_child_name("install_partition_select")
-        else:
-            self.stack.set_visible_child_name("install_mode_select")
+        self.stack.set_visible_child_name("install_apps")
 
     def _on_options_continue_clicked(self, btn):
         if self._is_uefi_grub_incompatible():
             self.stack.set_visible_child_name("install_uefi_incompatible")
             return
 
+        self.install_broadcom = self.chk_broadcom.get_active()
+        self.install_extra_packages = self.chk_extra.get_active()
+        self.install_hibernation = self.chk_hibernation.get_active()
+        self.stack.set_visible_child_name("install_filevault")
+
+    def _on_filevault_continue_clicked(self, btn):
         if self.chk_encryption.get_active():
             pass1 = self.entry_enc_pass.get_text().strip()
             pass2 = self.entry_enc_confirm.get_text().strip()
@@ -4140,10 +4214,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         else:
             self.install_encryption = False
             self.encryption_passphrase = ""
-
-        self.install_broadcom = self.chk_broadcom.get_active()
-        self.install_extra_packages = self.chk_extra.get_active()
-        self.install_hibernation = self.chk_hibernation.get_active()
 
         is_efi = os.path.exists("/sys/firmware/efi")
         refind_available = any(
@@ -4241,6 +4311,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.confirm_warning_lbl.set_markup("⚠️ <b>Notice:</b> All existing data on this drive will be replaced with Pulsar OS.")
 
         features = []
+        features.append("Pulsar Next Apps" if self.selected_app_suite == "pulsar_next" else "Classic GNOME Apps")
         if getattr(self, "is_offline_install", False):
             features.append("Offline Installation (100% Offline Minimal Base)")
         else:
@@ -4251,7 +4322,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         if self.install_hibernation:
             features.append("Hibernation (RAM Swapfile)")
         if self.install_encryption:
-            features.append("LUKS Encryption")
+            features.append("FileVault (LUKS Encryption)")
         feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Minimal Base"
         self.confirm_options_lbl.set_markup(f"<b>Features:</b> {feat_str}")
 
@@ -4317,77 +4388,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.progress_info_box.append(self.progress_label)
         box.append(self.progress_info_box)
 
-        # ── Feature Showcase Slide Carousel (Center stage, English, No Icons) ──
+        # ── Feature Showcase Slide Carousel (Center stage, Dynamic Video/site.json, No Icons) ──
         self.feature_stack = Gtk.Stack()
         self.feature_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.feature_stack.set_transition_duration(600)
-        self.feature_stack.set_size_request(560, 110)
+        self.feature_stack.set_size_request(560, 310)
         self.feature_stack.set_halign(Gtk.Align.CENTER)
         self.feature_stack.set_valign(Gtk.Align.CENTER)
-        self.feature_stack.set_margin_top(14)
-        self.feature_stack.set_margin_bottom(10)
-
-        features = [
-            ("Sayri AI",
-             "The intelligent AI assistant built for Pulsar OS — smarter, safer, and ready out of the box."),
-            ("Pulsar Phone",
-             "Seamless continuity connecting your desktop experience directly to your mobile device."),
-            ("Pulsar VPN",
-             "Securely access your desktop from anywhere in the world, even when you're away from home."),
-            ("Pulsar AdBlock",
-             "System-wide ad and tracker blocker that eliminates intrusive ads at the core."),
-            ("Pulsar Firewall",
-             "The only Linux firewall designed to be effortless to configure while keeping you fully protected."),
-            ("Pulsar Optimizer",
-             "Intelligent system tuning that unlocks maximum performance to make your hardware fly."),
-            ("Pulsar Windows",
-             "Run Windows applications with native feel and performance, powered by real virtualization."),
-            ("Face ID & Touch ID",
-             "Instant biometric authentication so you never have to type your password again."),
-            ("Smart Auto-Lock",
-             "Intelligent automatic locking the moment you step away from your computer."),
-            ("Dynamic Notch",
-             "macOS-inspired notch, redesigned to be infinitely more functional and interactive."),
-            ("Control & Notification Center",
-             "Refined control panel and notifications, crafted with sleek, intuitive macOS aesthetics."),
-            ("Next-Gen Spotlight",
-             "Supercharged search: launch apps, find files, and solve calculations at lightning speed."),
-            ("Circle to Search",
-             "The best convenience of modern mobile search, effortlessly brought to your desktop."),
-            ("Terminal-Free Experience",
-             "Zero terminal required — explore, install, and update everything right from the App Store."),
-            ("Trustworthy & Open",
-             "Pure open-source craftsmanship with no telemetry or slop: you are in complete control."),
-            ("Community-Driven",
-             "Built with and for the community. You call the shots — join our Discord and Telegram."),
-            ("Global Menus",
-             "macOS-style top bar menus seamlessly integrated for native desktop productivity."),
-            ("Session Restore",
-             "Instantly pick up right where you left off after restarts and system updates.")
-        ]
+        self.feature_stack.set_margin_top(10)
+        self.feature_stack.set_margin_bottom(8)
 
         self.feature_slide_names = []
-        for i, (f_title, f_desc) in enumerate(features):
-            slide_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-            slide_box.set_halign(Gtk.Align.CENTER)
-            slide_box.set_valign(Gtk.Align.CENTER)
-
-            lbl_t = Gtk.Label()
-            lbl_t.set_markup(f"<span font_weight='bold' size='14500' color='#ffffff'>{GLib.markup_escape_text(f_title)}</span>")
-            lbl_t.set_halign(Gtk.Align.CENTER)
-            slide_box.append(lbl_t)
-
-            lbl_d = Gtk.Label(label=f_desc)
-            lbl_d.add_css_class("progress-text")
-            lbl_d.set_wrap(True)
-            lbl_d.set_max_width_chars(54)
-            lbl_d.set_justify(Gtk.Justification.CENTER)
-            slide_box.append(lbl_d)
-
-            slide_name = f"slide_{i}"
-            self.feature_stack.add_named(slide_box, slide_name)
-            self.feature_slide_names.append(slide_name)
-
+        self._setup_feature_slides()
         box.append(self.feature_stack)
         
         # ── Inline log panel (hidden by default, toggled by terminal button) ──
@@ -4479,6 +4491,93 @@ class RecoveryWindow(Adw.ApplicationWindow):
         box.append(bottom_row)
         
         self.stack.add_named(self.progress_box, "install_progress")
+
+    def _setup_feature_slides(self):
+        default_items = [
+            {"title": "Touch & Face ID", "description": "Touch ID and Face ID, with protection against identity theft.", "video": "https://hosted.inled.es/videos/touch-face-id.webm"},
+            {"title": "Live Wallpapers", "description": "Dynamic live wallpapers on the desktop with fluid motion physics.", "video": "https://hosted.inled.es/videos/live-wallpaper.webm"},
+            {"title": "Liquid Glass", "description": "A gorgeous, translucent material design that flows across the UI.", "video": "https://hosted.inled.es/videos/liquid-glass.webm"},
+            {"title": "Dynamic Notch", "description": "Adaptive dynamic status center giving instant glanceable context.", "video": "https://hosted.inled.es/videos/notch.webm"},
+            {"title": "Circle to Search", "description": "Instantly search anything on your screen by circling it.", "video": "https://hosted.inled.es/videos/circle-to-search.webm"},
+            {"title": "Pulsar Firewall", "description": "Granular application network control and real-time outbound connection filtering.", "video": "https://hosted.inled.es/videos/firewall.webm"},
+            {"title": "Sayri AI Assistant", "description": "Your intelligent assistant, designed to make everyday desktop tasks effortless.", "video": "https://hosted.inled.es/videos/sayri.webm"},
+            {"title": "Lightning Fast Spotlight", "description": "Search apps, documents, and answer quick calculations instantly at your fingertips.", "video": "https://hosted.inled.es/videos/spotlight.webm"},
+            {"title": "Curated App Ecosystem", "description": "Discover and install your favorite apps with a single click — no terminal commands needed.", "video": "https://hosted.inled.es/videos/app-store.webm"}
+        ]
+        self._populate_feature_stack(default_items)
+
+        def _fetch_site_json():
+            try:
+                import urllib.request, json
+                req = urllib.request.Request("https://bittenfruit.inled.es/site.json", headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"})
+                with urllib.request.urlopen(req, timeout=4) as resp:
+                    remote_data = json.loads(resp.read().decode("utf-8"))
+                    if isinstance(remote_data, list) and len(remote_data) > 0:
+                        parsed = []
+                        for item in remote_data:
+                            t = item.get("title", "")
+                            d = item.get("description", "")
+                            v = item.get("video", "")
+                            if v:
+                                if "bittenfruit.inled.es" in v:
+                                    v = v.replace("bittenfruit.inled.es", "hosted.inled.es")
+                                elif not v.startswith("http"):
+                                    if not v.startswith("/"):
+                                        v = "/" + v
+                                    v = f"https://hosted.inled.es{v}"
+                            parsed.append({"title": t, "description": d, "video": v})
+                        if parsed:
+                            GLib.idle_add(self._populate_feature_stack, parsed)
+            except Exception:
+                pass
+
+        threading.Thread(target=_fetch_site_json, daemon=True).start()
+
+    def _populate_feature_stack(self, items):
+        while child := self.feature_stack.get_first_child():
+            self.feature_stack.remove(child)
+        self.feature_slide_names = []
+
+        for i, item in enumerate(items):
+            f_title = item.get("title", "")
+            f_desc = item.get("description", "")
+            f_video = item.get("video", "")
+
+            slide_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+            slide_box.set_halign(Gtk.Align.CENTER)
+            slide_box.set_valign(Gtk.Align.CENTER)
+
+            if f_video:
+                try:
+                    video_widget = Gtk.Video.new_for_file(Gio.File.new_for_uri(f_video))
+                    video_widget.set_autoplay(True)
+                    video_widget.set_loop(True)
+                    video_widget.set_size_request(360, 180)
+                    video_widget.add_css_class("feature-video")
+                    slide_box.append(video_widget)
+                except Exception:
+                    pass
+
+            lbl_t = Gtk.Label()
+            lbl_t.set_markup(f"<span font_weight='bold' size='14000' color='#ffffff'>{GLib.markup_escape_text(f_title)}</span>")
+            lbl_t.set_halign(Gtk.Align.CENTER)
+            slide_box.append(lbl_t)
+
+            lbl_d = Gtk.Label(label=f_desc)
+            lbl_d.add_css_class("progress-text")
+            lbl_d.set_wrap(True)
+            lbl_d.set_max_width_chars(54)
+            lbl_d.set_justify(Gtk.Justification.CENTER)
+            slide_box.append(lbl_d)
+
+            slide_name = f"slide_{i}"
+            self.feature_stack.add_named(slide_box, slide_name)
+            self.feature_slide_names.append(slide_name)
+
+        if self.feature_slide_names:
+            self._current_slide_idx = 0
+            self.feature_stack.set_visible_child_name(self.feature_slide_names[0])
+            self._start_feature_carousel()
 
     def _start_feature_carousel(self):
         self._current_slide_idx = 0
@@ -6790,9 +6889,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
                                 if pkg_info.get("install_hidamari"):
                                     self._install_hidamari_flatpak(log_msg, chroot_target="/mnt")
 
-                                if pkg_info.get("install_macos"):
-                                    self._install_macos_kvm(log_msg, chroot_target="/mnt")
-
                                 # Restore biometrics desktop entry on target disk if gaze/biometrics was installed
                                 if "gaze" in pkg_info.get("pkgs", []):
                                     try:
@@ -7036,9 +7132,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
                                 if pkg_info.get("install_hidamari"):
                                     self._install_hidamari_flatpak(log_msg, chroot_target="/mnt")
-
-                                if pkg_info.get("install_macos"):
-                                    self._install_macos_kvm(log_msg, chroot_target="/mnt")
 
                                 # Restore biometrics desktop entry on target disk if gaze/biometrics was installed
                                 if "gaze" in pkg_info.get("pkgs", []):

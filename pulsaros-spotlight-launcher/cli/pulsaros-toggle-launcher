@@ -10,7 +10,7 @@ import subprocess
 import ast
 
 APP_ID = "pulsaros-spotlight.desktop"
-FINDER_IDS = ["org.gnome.Nautilus.desktop", "nautilus.desktop"]
+FINDER_IDS = ["io.github.egely1337.Mayonnaise.Finder.desktop", "finder.desktop", "org.gnome.Nautilus.desktop", "nautilus.desktop"]
 
 def get_favorites():
     try:

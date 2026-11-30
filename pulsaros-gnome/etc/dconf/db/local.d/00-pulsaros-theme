@@ -25,7 +25,7 @@ name='MacTahoe-Dark'
 [org/gnome/shell]
 # Keep in sync with /usr/share/glib-2.0/schemas/90_pulsaros.gschema.override.
 enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'wiggle@mechtifs', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'liquid-glass@thinkingcoding1231.gmail.com', 'pulsar-menu-bar@inled.es', 'flydrop@pulsaros.org', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local']
-favorite-apps=['finder.desktop', 'pulsaros-recovery.desktop', 'pulsaros-spotlight.desktop', 'brave-browser.desktop', 'seafari.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'calculator.desktop', 'com.github.xournalpp.xournalpp.desktop', 'org.gnome.Loupe.desktop', 'io.bassi.Amberol.desktop', 'org.gnome.clocks.desktop', 'org.gnome.Weather.desktop', 'es.inled.PulsarStore.desktop', 'es.inled.AppInstall.desktop', 'org.gnome.Settings.desktop']
+favorite-apps=['finder.desktop', 'pulsaros-recovery.desktop', 'pulsaros-spotlight.desktop', 'brave-browser.desktop', 'seafari.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'calculator.desktop', 'com.github.xournalpp.xournalpp.desktop', 'org.gnome.Loupe.desktop', 'io.bassi.Amberol.desktop', 'org.gnome.clocks.desktop', 'org.gnome.Weather.desktop', 'es.inled.PulsarStore.desktop', 'es.inled.AppInstall.desktop', 'system-settings.desktop']
 disable-extension-version-validation=true
 disabled-extensions=@as []
 
@@ -55,6 +55,7 @@ preferred-monitor-by-connector='primary'
 
 [org/gnome/shell/extensions/pulsaros-ui-tweaks]
 activities-button=false
+smooth-cursor=false
 clock-menu-position=1
 clock-menu-position-offset=12
 panel-size=32
@@ -149,7 +150,7 @@ application-saturation=2.0
 application-tint-color='#000000'
 application-tint-strength=0.10
 application-window-whitelist=@as []
-application-window-blacklist=['es.pulsaros.NotchNuxHelper', 'notchnux-drop-helper', 'notchnux', 'NotchNux']
+application-window-blacklist=['es.pulsaros.NotchNuxHelper', 'notchnux-drop-helper', 'notchnux', 'Notchnux', 'sayri', 'Sayri', 'es.inled.sayri', 'sayri-overlay', 'sayri-indicator', 'sayri-tray']
 blur-method=0
 blur-my-shell-popup-blur=false
 desktop-menu-corner-radius=14.0

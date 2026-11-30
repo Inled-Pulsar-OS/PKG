@@ -9,13 +9,8 @@ impl SpotlightWindow {
             self.apply_layout(LayoutState::Panel);
         }
         if empty {
-            let typed = std::mem::replace(&mut self.nav.borrow_mut().typed, false);
-            let ctx = LayoutCtx { query_typed: typed, ..self.panel_ctx() };
-            let o = layout::transition(self.layout.get(), &ctx, LayoutEvent::QueryEmptied);
-            if o.action == LayoutAction::Collapse {
-                self.reset_to_root();
-                return;
-            }
+            self.reset_to_root();
+            return;
         } else {
             self.nav_apply(NavEvent::Typed(true));
         }

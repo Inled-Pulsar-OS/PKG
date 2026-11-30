@@ -34,7 +34,7 @@ window.spotlight-window,
     background-image: none;
     color: @window_fg_color;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     font-size: 13px;
 }
 

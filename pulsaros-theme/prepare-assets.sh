@@ -852,6 +852,9 @@ for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
         ln -sf safari.svg "$apps_dir/seafari.svg"
         ln -sf safari.svg "$apps_dir/io.github.seafari.svg"
     fi
+    if [ -f "$theme_dir/index.theme" ]; then
+        grep -q "PulsarSymbols" "$theme_dir/index.theme" || sed -i 's/^Inherits=/Inherits=PulsarSymbols,/' "$theme_dir/index.theme"
+    fi
 done
 
 # 2.2 Clonar e instalar macOS-27-Icons theme
@@ -860,6 +863,9 @@ git -c http.version=HTTP/1.1 clone --depth=1 "https://github.com/Agnell02010/mac
 if [ -d "$TEMP_BUILD/macos27/theme" ]; then
     rm -rf "$STAGE_DIR/usr/share/icons/macOS-27-Icons"
     cp -rf "$TEMP_BUILD/macos27/theme" "$STAGE_DIR/usr/share/icons/macOS-27-Icons"
+fi
+if [ -f "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme" ]; then
+    grep -q "PulsarSymbols" "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme" || sed -i 's/^Inherits=/Inherits=PulsarSymbols,/' "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme"
 fi
 
 # 3. Limpiar compilación temporal

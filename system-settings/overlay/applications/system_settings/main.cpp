@@ -1,3 +1,4 @@
+#include "../common/app_icons.hpp"
 #include "../common/l10n.hpp"
 // Settings — a System Settings-style control centre for GNOME and KDE Plasma (and other GNU/Linux desktops
 // where the services exist) built on Mayonnaise.
@@ -27,6 +28,31 @@
 
 using namespace mayo;
 
+static std::string adwaitaSymbolForPanel(std::string_view id) {
+    if (id == "wifi") return "network-wireless-symbolic";
+    if (id == "bluetooth") return "bluetooth-symbolic";
+    if (id == "network") return "network-wired-symbolic";
+    if (id == "notifications") return "preferences-system-notifications-symbolic";
+    if (id == "sound") return "audio-volume-high-symbolic";
+    if (id == "about") return "emblem-system-symbolic";
+    if (id == "appearance") return "preferences-desktop-appearance-symbolic";
+    if (id == "accessibility") return "preferences-desktop-accessibility-symbolic";
+    if (id == "multitasking") return "focus-windows-symbolic";
+    if (id == "displays") return "video-display-symbolic";
+    if (id == "power") return "battery-symbolic";
+    if (id == "privacy") return "preferences-system-privacy-symbolic";
+    if (id == "keyboard") return "input-keyboard-symbolic";
+    if (id == "mouse") return "input-mouse-symbolic";
+    if (id == "printers") return "printer-symbolic";
+    if (id == "search") return "system-search-symbolic";
+    if (id == "users") return "system-users-symbolic";
+    if (id == "datetime") return "preferences-system-time-symbolic";
+    if (id == "region") return "preferences-desktop-locale-symbolic";
+    if (id == "apps") return "view-app-grid-symbolic";
+    if (id == "autostart") return "system-run-symbolic";
+    return "";
+}
+
 int main(int argc, char** argv) {
     std::setlocale(LC_ALL, "");
     forma::localizeUi();
@@ -40,9 +66,7 @@ int main(int argc, char** argv) {
                                      .height = 680,
                                      .minWidth = 720,
                                      .minHeight = 460,
-                                     .autosaveName = "main",
-                                     .backgroundBlur = true,
-                                     .backgroundOpacity = 0.78f});
+                                     .autosaveName = "main"});
     window.setTitleVisible(false);  // the toolbar shows the panel title after the navigation buttons
 
     auto titleLabel = Label("").font(TextStyle::Title3).lineLimit(1);
@@ -83,7 +107,7 @@ int main(int argc, char** argv) {
         avatarWidget,
         VStack({
             Label(displayName).font(TextStyle::Headline).lineLimit(1),
-            Label("Cuentas de Internet").secondary().font(TextStyle::Caption).lineLimit(1)
+            Label("Internet Accounts").secondary().font(TextStyle::Caption).lineLimit(1)
         }).spacing(1),
         Spacer(),
         ui::glyph(Icon::ChevronRight, 10, true)
@@ -115,6 +139,10 @@ int main(int argc, char** argv) {
             if (q.empty() && group != -1 && p.group != group) items.push_back(SidebarItem::header(""));
             group = p.group;
             auto item = SidebarItem(p.id, p.icon, mayo::uiText(p.title)).withTile(theme().colors.*p.tint);
+            const std::string sym = adwaitaSymbolForPanel(p.id);
+            if (!sym.empty()) {
+                item.image = forma::adwaitaIconTinted(sym, 32, 0xFFFFFF);
+            }
             items.push_back(std::move(item));
         }
         sidebar.setItems(std::move(items));

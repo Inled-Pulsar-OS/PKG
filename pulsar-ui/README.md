@@ -35,6 +35,8 @@ app.run(view)
 
 PulsarUI includes native support for Apple-grade **Liquid Glass** translucent materials, specular refraction, and vibrancy. In accordance with Apple's Human Interface Guidelines:
 - **Glass navigation & toolbars** (`LiquidGlassBar`): Floating capsules and pill bars with backdrop blur and dynamic light refraction.
+- **Glass navigation buttons** (`BackButton`, `ForwardButton`, `NavButtons`): Liquid Glass back and forward navigation controls with chevron icons.
+- **Glass sidebars** (`Sidebar`, `NavigationSplitView` with `glass=True`): Floating sidebars with refractive lens borders and translucent backdrop vibrancy matching the Liquid Glass system extension.
 - **Glass cards** (`GlassCard`): Translucent depth containers for modals, HUDs, and panels (`material="glass"`).
 - **Glass buttons** (`GlassButton`): Interactive controls with translucent specular highlight (`role="glass"`).
 - **Glass frame modifier** (`glass=True` or `glass="clear"`): Applied to any container to enable real-time backdrop blur and refractive borders.

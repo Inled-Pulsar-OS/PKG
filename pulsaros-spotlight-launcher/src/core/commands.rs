@@ -169,8 +169,8 @@ pub fn builtin() -> Vec<Command> {
     // Files / trash / screenshots
     let i = b.add("trash.empty", "Empty Trash", "Files > Trash > Empty", "delete bin rubbish clean", "user-trash-full-symbolic", &["gio", "trash", "--empty"]);
     b.confirm(i);
-    b.add("trash.open", "Open Trash", "Files > Trash", "bin deleted", "user-trash-symbolic", &["nautilus", "trash:///"]);
-    b.add("files.home", "Open Home Folder", "Files > Home", "nautilus files folder", "user-home-symbolic", &["nautilus", "--new-window"]);
+    b.add("trash.open", "Open Trash", "Files > Trash", "bin deleted", "user-trash-symbolic", &["gio", "open", "trash:///"]);
+    b.add("files.home", "Open Home Folder", "Files > Home", "finder nautilus files folder", "user-home-symbolic", &["gio", "open", "."]);
     b.add("files.downloads", "Open Downloads", "Files > Downloads", "nautilus folder", "folder-download-symbolic", &["xdg-open", "Downloads"]);
     b.add("screenshot.ui", "Take Screenshot", "Screenshot > Interactive", "capture screen snip", "applets-screenshooter-symbolic", &["gnome-screenshot", "--interactive"]);
     b.add("screenshot.screen", "Screenshot Entire Screen", "Screenshot > Screen", "capture screen full", "applets-screenshooter-symbolic", &["gnome-screenshot"]);

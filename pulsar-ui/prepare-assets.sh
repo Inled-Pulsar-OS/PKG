@@ -35,6 +35,7 @@ cmake -S "$WORK_DIR/forma" -B "$WORK_DIR/build" \
     -DMAYONNAISE_BUILD_APPS=ON \
     -DMAYONNAISE_BUILD_TESTS=OFF \
     -DMAYONNAISE_USE_SYSTEM_DEPS=ON \
+    -DCMAKE_EXE_LINKER_FLAGS="-Wl,--allow-shlib-undefined" \
     -Wno-dev
 cmake --build "$WORK_DIR/build" --target pulsar-ui -j"$(nproc)"
 DESTDIR="$STAGE_DIR" cmake --install "$WORK_DIR/build" --component pulsar_ui

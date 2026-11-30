@@ -34,4 +34,7 @@ std::shared_ptr<mayo::ImageData> themedIconTinted(const std::string& iconName, i
 
 std::shared_ptr<mayo::ImageData> themedIcon(const std::string& iconName, int size = 64);
 
+/// Adwaita symbolic icon tinted with an RGB colour (default white 0xFFFFFF).
+std::shared_ptr<mayo::ImageData> adwaitaIconTinted(const std::string& iconName, int size = 32, std::uint32_t rgb = 0xFFFFFF);
+
 }  // namespace forma

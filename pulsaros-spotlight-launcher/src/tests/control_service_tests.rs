@@ -10,6 +10,7 @@ fn hide_calls_the_callback_once_per_call() {
             n2.fetch_add(1, Ordering::SeqCst);
         }),
         on_pointer: Arc::new(|_, _| {}),
+        on_shapes: Arc::new(|| Vec::new()),
     };
     iface.hide();
     iface.hide();
@@ -23,6 +24,7 @@ fn pointer_moved_forwards_the_coordinates() {
     let iface = ControlIface {
         on_hide: Arc::new(|| {}),
         on_pointer: Arc::new(move |x, y| seen2.lock().unwrap().push((x, y))),
+        on_shapes: Arc::new(|| Vec::new()),
     };
     iface.pointer_moved(10.0, 20.5);
     assert_eq!(*seen.lock().unwrap(), vec![(10.0, 20.5)]);

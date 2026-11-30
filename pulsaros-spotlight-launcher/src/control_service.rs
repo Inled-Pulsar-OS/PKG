@@ -16,6 +16,10 @@ const PATH: &str = "/es/inled/PulsarosSpotlight/Control";
 struct ControlIface {
     on_hide: Arc<dyn Fn() + Send + Sync>,
     on_pointer: Arc<dyn Fn(f64, f64) + Send + Sync>,
+    /// Returns the rounded shapes the Shell should blur: (x, y, width, height, inset)
+    /// in window-local coordinates. The Shell keeps each blur rectangle inside its shape
+    /// so the transparent gap between the pill and the mode buttons never gets blurred.
+    on_shapes: Arc<dyn Fn() -> Vec<(f64, f64, f64, f64, f64)> + Send + Sync>,
 }
 
 #[interface(name = "es.inled.PulsarosSpotlight.Control")]
@@ -32,6 +36,12 @@ impl ControlIface {
     fn pointer_moved(&self, x: f64, y: f64) {
         (self.on_pointer)(x, y);
     }
+
+    /// Window-local (x, y, width, height, inset) for each surface that should have its
+    /// own backdrop blur: the search pill and, when visible, every round mode button.
+    fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
+        (self.on_shapes)()
+    }
 }
 
 /// Starts the control service on a background thread. `on_hide` runs on that thread once per
@@ -41,11 +51,17 @@ impl ControlIface {
 ///
 /// Failures (no session bus, name already owned, etc.) are logged and degrade to "the
 /// click-outside path never fires" rather than crashing the launcher.
-pub fn spawn(on_hide: impl Fn() + Send + Sync + 'static, on_pointer: impl Fn(f64, f64) + Send + Sync + 'static) {
+pub fn spawn(
+    on_hide: impl Fn() + Send + Sync + 'static,
+    on_pointer: impl Fn(f64, f64) + Send + Sync + 'static,
+    on_shapes: impl Fn() -> Vec<(f64, f64, f64, f64, f64)> + Send + Sync + 'static,
+) {
     let on_hide: Arc<dyn Fn() + Send + Sync> = Arc::new(on_hide);
     let on_pointer: Arc<dyn Fn(f64, f64) + Send + Sync> = Arc::new(on_pointer);
+    let on_shapes: Arc<dyn Fn() -> Vec<(f64, f64, f64, f64, f64)> + Send + Sync> =
+        Arc::new(on_shapes);
     std::thread::spawn(move || {
-        let iface = ControlIface { on_hide, on_pointer };
+        let iface = ControlIface { on_hide, on_pointer, on_shapes };
         let conn = match zbus::blocking::Connection::session() {
             Ok(c) => c,
             Err(e) => {

@@ -1171,14 +1171,10 @@ public:
         if (!defSink.empty()) m_defaultSink = defSink;
         if (!defSource.empty()) m_defaultSource = defSource;
 
-        if (!sinksRes.out.empty()) {
-            auto outputs = parseDevices(sinksRes.out, false);
-            if (!outputs.empty()) m_outputs = std::move(outputs);
-        }
-        if (!sourcesRes.out.empty()) {
-            auto inputs = parseDevices(sourcesRes.out, true);
-            if (!inputs.empty()) m_inputs = std::move(inputs);
-        }
+        auto outputs = parseDevices(sinksRes.out, false);
+        if (!outputs.empty()) m_outputs = std::move(outputs);
+        auto inputs = parseDevices(sourcesRes.out, true);
+        if (!inputs.empty()) m_inputs = std::move(inputs);
 
         if (m_defaultSink.empty() && !m_outputs.empty()) m_defaultSink = m_outputs.front().name;
         if (m_defaultSource.empty() && !m_inputs.empty()) m_defaultSource = m_inputs.front().name;

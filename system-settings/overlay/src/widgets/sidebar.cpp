@@ -188,15 +188,22 @@ void SidebarView::draw(Painter& p) {
         float x = row.x + 8;
         if (item.image) {
             const auto& art = onAccent && item.imageSelected ? item.imageSelected : item.image;
-            Rect tile{x, row.center().y - 10, 20, 20};
-            p.drawImage(tile, *art, 5.0f, item.enabled ? 1.0f : 0.45f);
+            if (item.tile) {
+                Rect tile{x, row.center().y - 10, 20, 20};
+                p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
+                p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
+                p.drawImage(tile.inset(5.0f), *art, 0.0f, item.enabled ? 1.0f : 0.45f);
+            } else {
+                Rect iconRect{x + 1, row.center().y - 8, 16, 16};
+                p.drawImage(iconRect, *art, 0.0f, item.enabled ? 1.0f : 0.45f);
+            }
             x += 28;
         } else if (item.icon != Icon::None) {
             if (item.tile) {
                 Rect tile{x, row.center().y - 10, 20, 20};
                 p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
                 p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
-                p.drawIcon(item.icon, tile.inset(3.5f), Color::white(), 1.05f);
+                p.drawIcon(item.icon, tile.inset(5.0f), Color::white(), 1.05f);
             } else {
                 Color ic = onAccent ? c.onAccent : c.accent;
                 p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic);

@@ -690,13 +690,25 @@ class LocalSendClient:
             file_id_map[fid] = path
             total_bytes += fsize
 
+        client_cert = self._get_client_cert()
+        cert_path, key_path = client_cert if client_cert else (None, None)
+        fp = self.config.fingerprint
+        if cert_path and os.path.exists(cert_path):
+            try:
+                from .tls_cert import get_certificate_fingerprint
+                cert_fp = get_certificate_fingerprint(cert_path)
+                if cert_fp:
+                    fp = cert_fp
+            except Exception:
+                pass
+
         session_meta = {
             "info": {
                 "alias": self.config.alias,
                 "version": self.config.version,
                 "deviceModel": self.config.device_model,
                 "deviceType": self.config.device_type,
-                "fingerprint": self.config.fingerprint,
+                "fingerprint": fp,
                 "port": self.config.port,
                 "protocol": self.config.protocol,
                 "download": True
@@ -704,44 +716,52 @@ class LocalSendClient:
             "files": files_dict
         }
 
-        client_cert = self._get_client_cert()
-
         # Una sola sesion HTTP para prepare-upload + todos los uploads: con el
         # servidor en HTTP/1.1 keep-alive se reutiliza la conexion (y su TLS) en
         # lugar de abrir un TCP+TLS nuevo por archivo.
         http = requests.Session()
         http.verify = False
-        if client_cert:
-            http.cert = client_cert
         adapter = requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=MAX_PARALLEL_UPLOADS + 4)
         http.mount("http://", adapter)
         http.mount("https://", adapter)
 
-        protocols_to_try = ["https", "http"] if target_protocol == "https" else ["http", "https"]
+        # Intentar en orden:
+        # 1. HTTPS con certificado cliente mTLS (LocalSend v2 estándar con verificación de huella)
+        # 2. HTTPS sin certificado cliente (por si el receptor rechaza mTLS)
+        # 3. HTTP plano
+        if target_protocol == "https":
+            attempts = [("https", True), ("https", False), ("http", False)]
+        else:
+            attempts = [("http", False), ("https", True), ("https", False)]
+
         used_url_base = None
         session_id = None
         tokens = {}
+        used_cert = None
 
         try:
-            for proto in protocols_to_try:
+            for proto, with_cert in attempts:
                 url_base = f"{proto}://{target_ip}:{target_port}/api/localsend/v2"
+                cert_to_pass = client_cert if (with_cert and proto == "https") else None
+                http.cert = cert_to_pass
                 try:
-                    logger.info(f"Connecting to {url_base}/prepare-upload with mTLS cert...")
+                    logger.info(f"Connecting to {url_base}/prepare-upload (mTLS cert={bool(cert_to_pass)})...")
                     resp = http.post(f"{url_base}/prepare-upload", json=session_meta, timeout=30)
                     if resp.status_code == 200:
                         prep_data = resp.json()
                         session_id = prep_data.get("sessionId")
                         tokens = prep_data.get("files", {})
                         used_url_base = url_base
+                        used_cert = cert_to_pass
                         break
                     elif resp.status_code == 403:
                         if on_completed:
                             on_completed(False, "El destinatario rechazó la transferencia")
                         return
                     else:
-                        logger.warning(f"prepare-upload failed on {proto} with status {resp.status_code}: {resp.text}")
+                        logger.warning(f"prepare-upload failed on {proto} (cert={bool(cert_to_pass)}) with status {resp.status_code}: {resp.text}")
                 except Exception as e:
-                    logger.warning(f"Connection failed on {proto} to {url_base}: {e}")
+                    logger.warning(f"Connection failed on {proto} (cert={bool(cert_to_pass)}) to {url_base}: {e}")
                     continue
 
             if not session_id or not used_url_base:
@@ -847,19 +867,50 @@ class LocalSendClient:
         }
 
         client_cert = self._get_client_cert()
-        protocols_to_try = ["https", "http"] if target_protocol == "https" else ["http", "https"]
+        cert_path, key_path = client_cert if client_cert else (None, None)
+        fp = self.config.fingerprint
+        if cert_path and os.path.exists(cert_path):
+            try:
+                from .tls_cert import get_certificate_fingerprint
+                cert_fp = get_certificate_fingerprint(cert_path)
+                if cert_fp:
+                    fp = cert_fp
+            except Exception:
+                pass
+
+        session_meta = {
+            "info": {
+                "alias": self.config.alias,
+                "version": self.config.version,
+                "deviceModel": self.config.device_model,
+                "deviceType": self.config.device_type,
+                "fingerprint": fp,
+                "port": self.config.port,
+                "protocol": self.config.protocol,
+                "download": False
+            },
+            "files": files_dict
+        }
+
+        if target_protocol == "https":
+            attempts = [("https", True), ("https", False), ("http", False)]
+        else:
+            attempts = [("http", False), ("https", True), ("https", False)]
+
         prep_data = None
         used_url_base = None
         session_id = None
         tokens = {}
+        used_cert = None
 
-        for proto in protocols_to_try:
+        for proto, with_cert in attempts:
             url_base = f"{proto}://{target_ip}:{target_port}/api/localsend/v2"
+            cert_to_pass = client_cert if (with_cert and proto == "https") else None
             try:
                 resp = requests.post(
                     f"{url_base}/prepare-upload",
                     json=session_meta,
-                    cert=client_cert if proto == "https" else None,
+                    cert=cert_to_pass,
                     verify=False,
                     timeout=30
                 )
@@ -868,13 +919,14 @@ class LocalSendClient:
                     session_id = prep_data.get("sessionId")
                     tokens = prep_data.get("files", {})
                     used_url_base = url_base
+                    used_cert = cert_to_pass
                     break
                 elif resp.status_code == 403:
                     if on_completed:
                         on_completed(False, "El destinatario rechazó la transferencia")
                     return
             except Exception as e:
-                logger.warning(f"Connection failed on {proto} to {url_base}: {e}")
+                logger.warning(f"Connection failed on {proto} (cert={bool(cert_to_pass)}) to {url_base}: {e}")
                 continue
 
         if not session_id or not used_url_base:

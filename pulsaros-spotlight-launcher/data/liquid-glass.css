@@ -1,4 +1,4 @@
-/* PulsarOS Spotlight - Pulsar Liquid Glass (more translucent; relies on compositor blur) */
+/* PulsarOS Spotlight - custom solid surface (no compositor blur/glass dependency) */
 
 window.spotlight-window.liquid-glass.dark .spotlight-main {
     background-color: rgba(22, 24, 34, 0.40);

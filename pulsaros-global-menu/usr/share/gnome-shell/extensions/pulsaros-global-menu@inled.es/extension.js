@@ -21,6 +21,7 @@ import * as KeySynth from './keySynth.js';
 
 import {PulsarLogoButton, ThemeLogoutPromptDialog} from './pulsarAppleMenu.js';
 import {LockScreen} from './pulsarLockScreen.js';
+import {cancelFade} from './fadeTransition.js';
 import {DesktopLiveWallpaperManager} from './pulsarWallpaper.js';
 import {MacOSFullscreenManager} from './pulsarFullscreen.js';
 
@@ -543,6 +544,9 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 					this._ifaceSettings.set_string('gtk-theme', targetTheme);
 				}
 				let currentIcons = this._ifaceSettings.get_string('icon-theme');
+				if (GLib.file_test('/usr/share/icons/PulsarSymbols', GLib.FileTest.IS_DIR)) {
+					targetIcons = 'PulsarSymbols';
+				}
 				if (currentIcons !== targetIcons) {
 					this._ifaceSettings.set_string('icon-theme', targetIcons);
 				}
@@ -585,15 +589,14 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 			console.error("[GlobalMenu] Theme sync error:", e);
 		}
 
-		// 8. macOS Fullscreen Spaces & Top Bar Auto-hide
-		try {
-			this._macOSFullscreenManager = new MacOSFullscreenManager(this);
-		} catch (e) {
-			console.error("[GlobalMenu] FullscreenManager error:", e);
-		}
+		// (macOS Fullscreen Spaces & Top Bar Auto-hide is started in step 5 above.)
 	}
 
 	disable() {
+		// Never leave a black overlay behind if the extension is reloaded
+		// while a session/power transition is in progress.
+		cancelFade();
+
 		if (this._activeThemePrompt) {
 			try {
 				this._activeThemePrompt._cleanup();

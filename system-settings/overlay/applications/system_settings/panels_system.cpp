@@ -879,8 +879,8 @@ Element accountPanel(Context& ctx) {
 
     auto header = VStack({
         HStack({Spacer(), logoWidget, Spacer()}),
-        HStack({Spacer(), Label("Cuentas de Internet y Cloud").font(TextStyle::Title2).lineLimit(1), Spacer()}),
-        HStack({Spacer(), Label("Configura tus cuentas de servicios y almacenamiento en la nube para sincronizar tus datos.")
+        HStack({Spacer(), Label("Internet & Cloud Accounts").font(TextStyle::Title2).lineLimit(1), Spacer()}),
+        HStack({Spacer(), Label("Configure your service accounts and cloud storage to sync your data.")
             .secondary()
             .lineLimit(2), Spacer()}),
     }).spacing(6).padding(Insets(12, 24, 16, 24));
@@ -1025,7 +1025,7 @@ Element accountPanel(Context& ctx) {
         Element titleStack = HStack(std::vector<Element>{
             Label(item.displayName).font(TextStyle::Headline).lineLimit(1),
             statusDot,
-            Label(item.isGoa ? "Conectado" : "Montado").font(TextStyle::Caption).secondary()
+            Label(item.isGoa ? "Connected" : "Mounted").font(TextStyle::Caption).secondary()
         }).spacing(6).align(Alignment::Center);
 
         Element detailsStack = VStack(std::vector<Element>{
@@ -1039,7 +1039,7 @@ Element accountPanel(Context& ctx) {
         rowWidgets.push_back(Spacer());
 
         if (!item.isGoa) {
-            auto openBtn = Button("Abrir en Finder");
+            auto openBtn = Button("Open in Finder");
             std::string openPath = std::string(home ? home : "") + "/Cloud/" + item.id;
             openBtn.onClick([openPath] {
                 gx::run({"xdg-open", openPath.c_str()});
@@ -1047,7 +1047,7 @@ Element accountPanel(Context& ctx) {
             rowWidgets.push_back(openBtn);
         }
 
-        auto unlinkBtn = Button("Desvincular");
+        auto unlinkBtn = Button("Unlink");
         unlinkBtn.style(ButtonStyle::Destructive);
         unlinkBtn.onClick([item, &ctx] {
             if (item.isGoa) {
@@ -1083,7 +1083,7 @@ Element accountPanel(Context& ctx) {
     if (connectedRows.empty()) {
         connectedRows.push_back(HStack({
             Spacer(),
-            Label("No hay cuentas ni unidades vinculadas actualmente.").secondary().font(TextStyle::Callout),
+            Label("No accounts or drives currently linked.").secondary().font(TextStyle::Callout),
             Spacer()
         }).padding(Insets(10, 14, 10, 14)));
     }
@@ -1093,10 +1093,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("google"),
         VStack({
             Label("Google").font(TextStyle::Headline).lineLimit(1),
-            Label("Correo, Contactos, Calendarios y Documentos").secondary().font(TextStyle::Caption)
+            Label("Mail, Contacts, Calendars and Documents").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Conectar").font(TextStyle::Callout),
+        Label("Connect").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "google"});
@@ -1106,10 +1106,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("ms365"),
         VStack({
             Label("Microsoft 365").font(TextStyle::Headline).lineLimit(1),
-            Label("OneDrive, Outlook, Calendarios y Contactos").secondary().font(TextStyle::Caption)
+            Label("OneDrive, Outlook, Calendars and Contacts").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Conectar").font(TextStyle::Callout),
+        Label("Connect").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "ms_graph"});
@@ -1119,10 +1119,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("nextcloud"),
         VStack({
             Label("Nextcloud / ownCloud").font(TextStyle::Headline).lineLimit(1),
-            Label("Archivos, Calendarios, Contactos y Tareas").secondary().font(TextStyle::Caption)
+            Label("Files, Calendars, Contacts and Tasks").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Conectar").font(TextStyle::Callout),
+        Label("Connect").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "owncloud"});
@@ -1132,10 +1132,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("exchange"),
         VStack({
             Label("Microsoft Exchange").font(TextStyle::Headline).lineLimit(1),
-            Label("Servidor corporativo Exchange y Office 365").secondary().font(TextStyle::Caption)
+            Label("Corporate Exchange and Office 365 server").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Conectar").font(TextStyle::Callout),
+        Label("Connect").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "exchange"});
@@ -1144,11 +1144,11 @@ Element accountPanel(Context& ctx) {
     auto imapRow = ui::ClickRow({
         brandLogo("imap"),
         VStack({
-            Label("Correo IMAP y SMTP").font(TextStyle::Headline).lineLimit(1),
-            Label("Servidores de correo electrónico estándar").secondary().font(TextStyle::Caption)
+            Label("IMAP and SMTP Mail").font(TextStyle::Headline).lineLimit(1),
+            Label("Standard email servers").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Configurar").font(TextStyle::Callout),
+        Label("Configure").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "imap_smtp"});
@@ -1157,11 +1157,11 @@ Element accountPanel(Context& ctx) {
     auto enterpriseRow = ui::ClickRow({
         brandLogo("kerberos"),
         VStack({
-            Label("Inicio de Sesión Empresarial (Kerberos)").font(TextStyle::Headline).lineLimit(1),
-            Label("Redes corporativas e institucionales").secondary().font(TextStyle::Caption)
+            Label("Enterprise Login (Kerberos)").font(TextStyle::Headline).lineLimit(1),
+            Label("Corporate and institutional networks").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Iniciar").font(TextStyle::Callout),
+        Label("Sign In").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-goa-login", "kerberos"});
@@ -1180,11 +1180,11 @@ Element accountPanel(Context& ctx) {
     auto rcloneChooser = ui::ClickRow({
         brandLogo("rclone"),
         VStack({
-            Label("Asistente Pulsar Cloud (70+ Proveedores)").font(TextStyle::Headline).lineLimit(1),
-            Label("Configurador visual dinámico con interfaz Liquid Glass sin terminal").secondary().font(TextStyle::Caption)
+            Label("Pulsar Cloud Assistant (70+ Providers)").font(TextStyle::Headline).lineLimit(1),
+            Label("Dynamic visual configurator with Liquid Glass interface without terminal").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Abrir…").font(TextStyle::Callout),
+        Label("Open").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud-wizard"});
@@ -1194,10 +1194,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("google-drive"),
         VStack({
             Label("Google Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
-            Label("Montar en ~/Cloud/google-drive mediante rclone").secondary().font(TextStyle::Caption)
+            Label("Mount at ~/Cloud/google-drive via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Montar").font(TextStyle::Callout),
+        Label("Mount").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud-wizard", "drive"});
@@ -1207,10 +1207,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("onedrive"),
         VStack({
             Label("Microsoft OneDrive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
-            Label("Montar en ~/Cloud/onedrive mediante rclone").secondary().font(TextStyle::Caption)
+            Label("Mount at ~/Cloud/onedrive via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Montar").font(TextStyle::Callout),
+        Label("Mount").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud-wizard", "onedrive"});
@@ -1220,10 +1220,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("dropbox"),
         VStack({
             Label("Dropbox (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
-            Label("Montar en ~/Cloud/dropbox mediante rclone").secondary().font(TextStyle::Caption)
+            Label("Mount at ~/Cloud/dropbox via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Montar").font(TextStyle::Callout),
+        Label("Mount").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud-wizard", "dropbox"});
@@ -1233,10 +1233,10 @@ Element accountPanel(Context& ctx) {
         brandLogo("icloud"),
         VStack({
             Label("Apple iCloud Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
-            Label("Montar en ~/Cloud/icloud mediante rclone").secondary().font(TextStyle::Caption)
+            Label("Mount at ~/Cloud/icloud via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Montar").font(TextStyle::Callout),
+        Label("Mount").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud-wizard", "icloud"});
@@ -1245,11 +1245,11 @@ Element accountPanel(Context& ctx) {
     auto rcloneGui = ui::ClickRow({
         brandLogo("rclone"),
         VStack({
-            Label("Dashboard Web de Rclone").font(TextStyle::Headline).lineLimit(1),
-            Label("Administrar y autorizar todas las unidades en interfaz web").secondary().font(TextStyle::Caption)
+            Label("Rclone Web Dashboard").font(TextStyle::Headline).lineLimit(1),
+            Label("Manage and authorize all drives in web interface").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
-        Label("Abrir").font(TextStyle::Callout),
+        Label("Open").font(TextStyle::Callout),
         ui::glyph(Icon::ChevronRight, 11, true)
     }).onClick([] {
         gx::run({"/usr/bin/pulsar-cloud", "gui"});
@@ -1266,12 +1266,12 @@ Element accountPanel(Context& ctx) {
 
     std::vector<Element> sections;
     sections.push_back(header);
-    sections.push_back(ui::section("Cuentas y Unidades Vinculadas", connectedRows,
-                                   "Cuentas activas sincronizadas en este equipo."));
-    sections.push_back(ui::section("Cuentas de Servicios (GNOME Online Accounts)", goaRows,
-                                   "Selecciona un proveedor para iniciar sesión o administrar tus cuentas vinculadas."));
-    sections.push_back(ui::section("Unidades en la Nube (Pulsar Cloud / Rclone)", rcloneRows,
-                                   "Las unidades vinculadas se montan automáticamente en ~/Cloud y aparecen en Finder."));
+    sections.push_back(ui::section("Linked Accounts & Drives", connectedRows,
+                                   "Active accounts synced on this computer."));
+    sections.push_back(ui::section("Service Accounts (GNOME Online Accounts)", goaRows,
+                                   "Select a provider to sign in or manage your linked accounts."));
+    sections.push_back(ui::section("Cloud Drives (Pulsar Cloud / Rclone)", rcloneRows,
+                                   "Linked drives are automatically mounted in ~/Cloud and appear in Finder."));
 
     return ui::page(sections);
 }

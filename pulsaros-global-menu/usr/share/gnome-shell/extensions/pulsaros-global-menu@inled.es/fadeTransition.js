@@ -1,0 +1,218 @@
+// Smooth fade-to-black used before session and power transitions.
+// The overlay is placed on Main.uiGroup so it covers the panel, windows,
+// modal dialogs and the Pulsar lock screen, on every monitor.
+
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
+const FADE_OUT_MS = 500;
+const FADE_IN_MS = 350;
+// Safety net: if the animation callback is lost, still perform the action.
+const ACTION_FALLBACK_MS = FADE_OUT_MS + 150;
+// If logout/reboot fails, or the machine stays awake after a suspend request,
+// bring the desktop back instead of leaving a permanent black screen.
+const SAFETY_TIMEOUT_SEC = 8;
+
+class FadeToBlack {
+	constructor() {
+		this._actor = null;
+		this._running = false;
+		this._executed = false;
+		this._safetyId = 0;
+		this._actionId = 0;
+		this._sleepId = Gio.DBus.system.signal_subscribe(
+			'org.freedesktop.login1',
+			'org.freedesktop.login1.Manager',
+			'PrepareForSleep',
+			'/org/freedesktop/login1',
+			null,
+			Gio.DBusSignalFlags.NONE,
+			(_conn, _sender, _path, _iface, _signal, params) => {
+				try {
+					const args = typeof params.deepUnpack === 'function'
+						? params.deepUnpack()
+						: params.recursiveUnpack();
+					// Resume: the request that triggered the fade has completed.
+					if (args[0] === false)
+						this.fadeBack();
+				} catch (e) {
+					// A malformed signal must never leave the screen black.
+					this.fadeBack();
+				}
+			});
+	}
+
+	_bounds() {
+		const monitors = Main.layoutManager?.monitors ?? [];
+		if (monitors.length === 0) {
+			return {
+				x: 0,
+				y: 0,
+				width: global.stage?.width ?? global.screen_width ?? 1920,
+				height: global.stage?.height ?? global.screen_height ?? 1080,
+			};
+		}
+
+		let minX = monitors[0].x;
+		let minY = monitors[0].y;
+		let maxX = monitors[0].x + monitors[0].width;
+		let maxY = monitors[0].y + monitors[0].height;
+		for (const monitor of monitors.slice(1)) {
+			minX = Math.min(minX, monitor.x);
+			minY = Math.min(minY, monitor.y);
+			maxX = Math.max(maxX, monitor.x + monitor.width);
+			maxY = Math.max(maxY, monitor.y + monitor.height);
+		}
+		// A couple of pixels of overscan avoid hairline gaps on fractional layouts.
+		return {x: minX - 2, y: minY - 2, width: maxX - minX + 4, height: maxY - minY + 4};
+	}
+
+	_ensureActor() {
+		if (this._actor)
+			return this._actor;
+
+		this._actor = new St.Widget({
+			// Inline style so the overlay is black even if the extension
+			// stylesheet has not been (re)loaded yet.
+			style: 'background-color: #000000;',
+			style_class: 'pulsaros-fade-to-black',
+			// Never swallow input: a stuck overlay must not freeze the desktop.
+			reactive: false,
+			visible: false,
+			opacity: 0,
+		});
+		Main.uiGroup.add_child(this._actor);
+		return this._actor;
+	}
+
+	_positionActor() {
+		if (!this._actor)
+			return;
+		const bounds = this._bounds();
+		this._actor.set_position(bounds.x, bounds.y);
+		this._actor.set_size(bounds.width, bounds.height);
+	}
+
+	_clearTimers() {
+		if (this._safetyId) {
+			GLib.source_remove(this._safetyId);
+			this._safetyId = 0;
+		}
+		if (this._actionId) {
+			GLib.source_remove(this._actionId);
+			this._actionId = 0;
+		}
+	}
+
+	_finish() {
+		this._running = false;
+		this._clearTimers();
+	}
+
+	// Fade the whole screen to black, then run the action (logout, suspend,
+	// reboot, power off). Extra triggers while a transition is pending are
+	// ignored so a double click cannot queue two destructive actions.
+	run(callback) {
+		if (this._running)
+			return;
+		this._running = true;
+		this._executed = false;
+
+		const actor = this._ensureActor();
+		actor.remove_all_transitions();
+		this._positionActor();
+		actor.opacity = 0;
+		actor.show();
+		actor.raise_top();
+
+		const execute = () => {
+			if (this._executed || !this._running)
+				return;
+			this._executed = true;
+			if (this._actionId) {
+				GLib.source_remove(this._actionId);
+				this._actionId = 0;
+			}
+			try {
+				if (callback)
+					callback();
+			} catch (e) {
+				console.error('[GlobalMenu] Fade transition action failed:', e);
+				this.fadeBack();
+			}
+		};
+
+		// The action must happen even if the animation completion is lost.
+		this._actionId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ACTION_FALLBACK_MS, () => {
+			this._actionId = 0;
+			execute();
+			return GLib.SOURCE_REMOVE;
+		});
+
+		this._safetyId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, SAFETY_TIMEOUT_SEC, () => {
+			this._safetyId = 0;
+			this.fadeBack();
+			return GLib.SOURCE_REMOVE;
+		});
+
+		actor.ease({
+			opacity: 255,
+			duration: FADE_OUT_MS,
+			mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
+			onComplete: execute,
+		});
+	}
+
+	// Used after a resume or when the requested action did not take the system
+	// down, so the desktop is never left behind a black rectangle.
+	fadeBack() {
+		if (!this._actor || !this._actor.visible) {
+			this._finish();
+			return;
+		}
+		this._finish();
+		this._actor.remove_all_transitions();
+		this._positionActor();
+		this._actor.ease({
+			opacity: 0,
+			duration: FADE_IN_MS,
+			mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+			onComplete: () => {
+				if (this._actor)
+					this._actor.hide();
+			},
+		});
+	}
+
+	destroy() {
+		this._finish();
+		if (this._sleepId) {
+			Gio.DBus.system.signal_unsubscribe(this._sleepId);
+			this._sleepId = 0;
+		}
+		if (this._actor) {
+			this._actor.remove_all_transitions();
+			Main.uiGroup.remove_child(this._actor);
+			this._actor.destroy();
+			this._actor = null;
+		}
+	}
+}
+
+let instance = null;
+
+export function fadeToBlack(callback) {
+	if (!instance)
+		instance = new FadeToBlack();
+	instance.run(callback);
+}
+
+export function cancelFade() {
+	if (!instance)
+		return;
+	instance.destroy();
+	instance = null;
+}

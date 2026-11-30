@@ -182,11 +182,33 @@ if [ -f "$BMS_ZIP" ]; then
     bsdtar -xf "$BMS_ZIP" -C "$BMS_DEST"
 fi
 
+# 15. Compiz Windows Effect (Smooth Windows physics)
+echo "📦 Instalando Compiz Windows Effect..."
+CWE_SRC="$PKG_ROOT/compiz-windows-effect"
+if [ -d "$CWE_SRC" ]; then
+    CWE_DEST="$EXT_DIR/compiz-windows-effect@hermes83.github.com"
+    rm -rf "$CWE_DEST"
+    mkdir -p "$CWE_DEST"
+    cp -r "$CWE_SRC"/* "$CWE_DEST/"
+    rm -rf "$CWE_DEST/.git" "$CWE_DEST/.github"
+fi
+
+# 16. Mission Control Overview (macOS Mission Control experience)
+echo "📦 Instalando Mission Control Overview..."
+MCO_SRC="$PKG_ROOT/mission-control-overview"
+if [ -d "$MCO_SRC" ]; then
+    MCO_DEST="$EXT_DIR/mission-control-overview@pulsar.local"
+    rm -rf "$MCO_DEST"
+    mkdir -p "$MCO_DEST"
+    cp -r "$MCO_SRC"/* "$MCO_DEST/"
+fi
+
 # ------------------------------------------------------------------------------
 # PURGAR EXTENSIONES OBSOLETAS Y DESCONTINUADAS DEL DESTINO
 # ------------------------------------------------------------------------------
 echo "🧹 Purgando extensiones obsoletas de la imagen..."
-rm -rf "$EXT_DIR/ding@rastersoft.com" \
+rm -rf "$EXT_DIR/smooth-cursor@danMoksh.github.io" \
+       "$EXT_DIR/ding@rastersoft.com" \
        "$EXT_DIR/gsconnect@andyholmes.github.io" \
        "$EXT_DIR/macos-control-centre@pulsar.local" \
        "$EXT_DIR/just-perfection-desktop@just-perfection" \
