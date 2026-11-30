@@ -12,10 +12,16 @@
 
 namespace mayo {
 
+class ImageData;
+
 struct SidebarItem {
     std::string id;
     std::string title;
     Icon icon = Icon::None;
+    /// Optional artwork (typically a tinted SF Symbol) drawn instead of the vector icon.
+    std::shared_ptr<ImageData> image;
+    /// Variant drawn on the accent selection (white). Falls back to `image`.
+    std::shared_ptr<ImageData> imageSelected;
     /// When set, the icon is drawn white on a coloured rounded tile (System Settings style).
     std::optional<Color> tile;
     /// When set, a simple circular colour dot is drawn instead of an icon (macOS Finder tag style).
@@ -60,6 +66,7 @@ public:
     [[nodiscard]] const std::string& selection() const { return m_selection; }
     void setOnSelect(std::function<void(const std::string&)> fn) { m_onSelect = std::move(fn); }
     void setOnAction(std::function<void(const std::string&)> fn) { m_onAction = std::move(fn); }
+    void setOnContextMenu(std::function<void(const std::string&, Point)> fn) { m_onContextMenu = std::move(fn); }
     void setSelectionStyle(SidebarSelectionStyle s);
     /// Optional widget shown above the list (search field, account card).
     void setHeader(std::shared_ptr<Widget> header);
@@ -93,6 +100,7 @@ private:
     std::string m_selection;
     std::function<void(const std::string&)> m_onSelect;
     std::function<void(const std::string&)> m_onAction;
+    std::function<void(const std::string&, Point)> m_onContextMenu;
     SidebarSelectionStyle m_style = SidebarSelectionStyle::Neutral;
     std::shared_ptr<Widget> m_header;
     int m_hovered = -1;
@@ -114,6 +122,9 @@ public:
     Sidebar& selection(const std::string& id) { return apply([&](SidebarView& n) { n.setSelection(id); }); }
     Sidebar& onSelect(std::function<void(const std::string&)> fn) {
         return apply([&](SidebarView& n) { n.setOnSelect(std::move(fn)); });
+    }
+    Sidebar& onContextMenu(std::function<void(const std::string&, Point)> fn) {
+        return apply([&](SidebarView& n) { n.setOnContextMenu(std::move(fn)); });
     }
     Sidebar& selectionStyle(SidebarSelectionStyle s) { return apply([&](SidebarView& n) { n.setSelectionStyle(s); }); }
     Sidebar& header(const Element& e) { return apply([&](SidebarView& n) { n.setHeader(e.widget()); }); }
