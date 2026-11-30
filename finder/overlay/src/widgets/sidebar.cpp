@@ -112,6 +112,13 @@ int SidebarView::rowAt(Point p) const {
     return -1;
 }
 
+std::string SidebarView::itemIdAt(Point p) const {
+    const int index = rowAt(p);
+    if (index < 0 || index >= static_cast<int>(m_items.size())) return {};
+    const auto& item = m_items[static_cast<size_t>(index)];
+    return item.enabled ? item.id : std::string();
+}
+
 Rect SidebarView::actionRect(int index) const {
     const auto row = rowRect(index);
     return {row.right() - 30, row.center().y - 13, 26, 26};

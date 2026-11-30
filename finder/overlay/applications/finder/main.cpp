@@ -465,6 +465,7 @@ int main(int argc, char** argv) {
     std::string customTitle;
     std::string saveFilename;
     std::string startFolder;
+    bool pickerLocationReady = false;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -559,6 +560,15 @@ int main(int argc, char** argv) {
 
     // Places ------------------------------------------------------------------------------------
     const std::string home = homeDirectory();
+    // Cloud mounts are FUSE file systems backed by a remote. Checking the cached volume list is cheap;
+    // listing, statvfs or inotify on them is not, because they can block until the remote answers.
+    auto isCloudPath = [&](const std::string& path) {
+        if (path.empty() || path == kRecents || path.starts_with("tag:")) return false;
+        if (path.rfind(home + "/Cloud/", 0) == 0) return true;
+        for (const auto& v : cloudVolumes())
+            if (isInside(path, v.mountPoint)) return true;
+        return false;
+    };
     struct Place {
         std::string path;
         std::string title;
@@ -711,6 +721,38 @@ int main(int argc, char** argv) {
 
     loadFolderConfigs();
 
+    // The file chooser owns a separate "last folder" from normal Finder windows. A dedicated file
+    // survives a still-open Finder window overwriting settings.conf when it quits.
+    auto pickerLocationPath = [] {
+        const char* h = std::getenv("HOME");
+        std::string base = h ? h : "/home/jaime";
+        return base + "/.config/mayonnaise/finder/picker_location.txt";
+    };
+    auto loadPickerLocation = [&] {
+        std::error_code ec;
+        std::ifstream in(pickerLocationPath());
+        std::string path;
+        if (!std::getline(in, path) || path.empty() || !fs::is_directory(path, ec)) return std::string();
+        return fs::absolute(path, ec).lexically_normal().string();
+    };
+    auto savePickerLocation = [&](const std::string& path) {
+        if (path.empty() || path == kRecents || path.starts_with("tag:")) return;
+        std::error_code ec;
+        if (!fs::is_directory(path, ec)) return;
+        const std::string cp = pickerLocationPath();
+        fs::create_directories(fs::path(cp).parent_path(), ec);
+        const std::string tmp = cp + ".tmp";
+        std::ofstream out(tmp, std::ios::trunc);
+        if (!out) return;
+        out << fs::absolute(path, ec).lexically_normal().string() << "\n";
+        out.flush();
+        out.close();
+        fs::rename(tmp, cp, ec);
+    };
+    auto rememberPickerFolder = [&] {
+        if (pickerMode) savePickerLocation(browser->path);
+    };
+
     // Widgets ----------------------------------------------------------------------------------
     std::function<void()> updateAfterPreview;
     PreviewCache previews(app, [&] {
@@ -769,6 +811,8 @@ int main(int argc, char** argv) {
     }
     auto submitPicker = [&] {
         if (!pickerMode) return;
+        if (!saveMode && !chooseFolder && browser->selectedPaths().empty()) return;
+        rememberPickerFolder();
         if (saveMode) {
             std::string name = pickerFilenameField.value();
             if (name.empty()) name = saveFilename.empty() ? "Untitled" : saveFilename;
@@ -916,7 +960,11 @@ int main(int argc, char** argv) {
         } else {
             text = itemCount(n);
         }
-        if (auto free = availableSpace(b.path == kRecents ? home : b.path)) text += ", " + formatSize(*free) + " " + tr("available");
+        // statvfs on a FUSE mount waits for the remote; keep cloud folders from blocking the status bar.
+        if (!isCloudPath(b.path)) {
+            if (auto free = availableSpace(b.path == kRecents ? home : b.path))
+                text += ", " + formatSize(*free) + " " + tr("available");
+        }
         statusLabel.setText(text);
         const bool busy = ops.busy() || diskBusy;
         opSpinner.setHidden(!busy);
@@ -1001,13 +1049,18 @@ int main(int argc, char** argv) {
 
     Searcher searcher(app);
     std::string listError;
+    int reloadGeneration = 0;
+    bool cloudLoading = false;
 
     auto updateEmptyState = [&] {
         const bool none = browser->entries.empty();
-        bool show = none && (browser->searching || !listError.empty() || browser->path == kRecents || inTrash());
+        bool show = none && (cloudLoading || browser->searching || !listError.empty() || browser->path == kRecents || inTrash());
         if (browser->searching && searcher.running()) show = false;
         empty.setHidden(!show || mode == ViewMode::Columns);
-        if (!listError.empty()) {
+        if (cloudLoading) {
+            emptyLabel.setText(tr("Connecting…"));
+            emptyDetail.setText(tr("Waiting for the cloud mount to respond."));
+        } else if (!listError.empty()) {
             emptyLabel.setText(tr("Cannot open") + " “" + displayName(browser->path) + "”");
             emptyDetail.setText(tr("You may not have permission to view its contents."));
         } else if (browser->searching) {
@@ -1025,11 +1078,44 @@ int main(int argc, char** argv) {
     // Re-reads the folder, keeping the selection where it still exists.
     auto reload = [&] {
         listingCache.clear();
+        const int generation = ++reloadGeneration;
+        cloudLoading = false;
         if (browser->searching) {
             updateStatus();
             return;
         }
         listError.clear();
+        if (isCloudPath(browser->path)) {
+            // Listing a FUSE folder can wait for the remote, so it runs off the UI thread. The loading
+            // state stays visible and results from a previous navigation are discarded.
+            const std::string folder = browser->path;
+            const bool showHidden = browser->showHidden;
+            const SortOrder order = browser->sort;
+            browser->entries.clear();
+            cloudLoading = true;
+            refreshViews(false);
+            updateEmptyState();
+            std::thread([&, folder, showHidden, order, generation] {
+                std::string error;
+                auto entries = listDirectory(folder, showHidden, &error);
+                sortEntries(entries, order);
+                app.post([&, folder, generation, entries = std::move(entries), error = std::move(error)]() mutable {
+                    if (generation != reloadGeneration || browser->path != folder) return;
+                    cloudLoading = false;
+                    listError = std::move(error);
+                    const auto listed = [&](const std::string& p) {
+                        return std::any_of(entries.begin(), entries.end(),
+                                           [&](const FileEntry& e) { return e.path == p; });
+                    };
+                    std::erase_if(browser->selection, [&](const std::string& p) { return !listed(p); });
+                    std::erase_if(browser->cut, [&](const std::string& p) { return !listed(p); });
+                    browser->entries = std::move(entries);
+                    refreshViews(false);
+                    updateEmptyState();
+                });
+            }).detach();
+            return;
+        }
         auto entries = listDirectory(browser->path, browser->showHidden, &listError);
         sortEntries(entries, browser->sort);
         browser->entries = std::move(entries);
@@ -1119,7 +1205,8 @@ int main(int argc, char** argv) {
             updateChrome();
             return;
         }
-        if (path != kRecents) {
+        const bool cloudFolder = isCloudPath(path);
+        if (path != kRecents && !cloudFolder) {
             std::error_code ec;
             if (!fs::is_directory(path, ec)) {
                 if (fs::exists(path, ec)) {  // a file: show it selected in its folder
@@ -1147,9 +1234,11 @@ int main(int argc, char** argv) {
         }
         if (changed) {
             browser->path = path;
-            prefs.set("lastFolder", path);
+            if (!pickerMode) prefs.set("lastFolder", path);
+            if (pickerLocationReady) rememberPickerFolder();
             previews.cancelPending();
-            watcher.watch(path);
+            if (cloudFolder) watcher.watch("");  // inotify_add_watch on a stalled FUSE mount would block
+            else watcher.watch(path);
             listRows->collapseAll();
             iconScroll.scrollTo({0, 0}, false);
             listScroll.scrollTo({0, 0}, false);
@@ -2455,19 +2544,60 @@ int main(int argc, char** argv) {
         removeVolume(id);
     });
     ejectButton.onClick([&] { if (const auto* v = deviceForPath(browser->path)) removeVolume(v->id); });
-    sidebar.onContextMenu([&](const std::string& id, Point at) {
+    sidebar.onContextMenu([&](const std::string& rawId, Point at) {
+        const std::string id = rawId;
+        auto showMenu = [&](std::vector<MenuItem> items) {
+            menu->setItems(std::move(items));
+            menu->setGap(2);
+            page->menuAnchor->arrange({at.x, at.y, 1, 1});
+            menu->showFrom(*page->menuAnchor);
+            if (auto* h = page->host()) h->setFocus(menu.get(), false);
+        };
+        // rclone accounts live under ~/Cloud/<account>; pulsar-cloud owns their units and credentials.
+        const std::string cloudRoot = home + "/Cloud/";
+        if (id.rfind(cloudRoot, 0) == 0) {
+            const std::string account = id.substr(cloudRoot.size());
+            if (!account.empty() && account.find('/') == std::string::npos) {
+                std::string removeTitle = tr("Remove Account “%1”?");
+                if (auto p = removeTitle.find("%1"); p != std::string::npos) removeTitle.replace(p, 2, account);
+                showMenu({
+                    MenuItem(tr("Unmount"), [&, id, account] {
+                        if (isInside(browser->path, id)) {
+                            quickLook->dismiss();
+                            navigateTo(home, {}, false);
+                        }
+                        spawnDetached({"pulsar-cloud", "unmount", account});
+                        app.after(1.5, [&] { rebuildSidebar(); });
+                    }).withIcon(Icon::Eject),
+                    MenuItem(tr("Remove Account…"), [&, id, account, removeTitle] {
+                        if (!page->host()) return;
+                        std::make_shared<AlertView>(
+                            removeTitle,
+                            tr("The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."),
+                            std::vector<AlertButton>{
+                                {tr("Cancel"), {}},
+                                {tr("Remove"), [&, id, account] {
+                                     if (isInside(browser->path, id)) {
+                                         quickLook->dismiss();
+                                         navigateTo(home, {}, false);
+                                     }
+                                     spawnDetached({"pulsar-cloud", "remove", account});
+                                     app.after(2, [&] { rebuildSidebar(); });
+                                 },
+                                 ButtonStyle::Destructive}},
+                            true)
+                            ->show(*page->host());
+                    }).withIcon(Icon::Trash),
+                });
+                return;
+            }
+        }
         bool isCustom = false;
         for (const auto& cf : customFavorites) {
             if (cf.path == id) { isCustom = true; break; }
         }
         if (isCustom) {
-            menu->setItems({
-                MenuItem(tr("Remove from Sidebar"), [&, id] { removeFavorite(id); }).withIcon(Icon::Trash)
-            });
-            menu->setGap(2);
-            page->menuAnchor->arrange({at.x, at.y, 1, 1});
-            menu->showFrom(*page->menuAnchor);
-            if (auto* h = page->host()) h->setFocus(menu.get(), false);
+            showMenu({MenuItem(tr("Remove from Sidebar"), [&, id] { removeFavorite(id); }).withIcon(Icon::Trash)});
         }
     });
     sidebar.onSelect([&](std::string id) {
@@ -2680,6 +2810,8 @@ int main(int argc, char** argv) {
         const std::string last = prefs.getString("lastFolder");
         if (last == kRecents || (!last.empty() && fs::is_directory(last, ec))) start = last;
     }
+    // A chooser starts where the previous chooser left off unless the calling app supplied a folder.
+    if (pickerMode && startFolder.empty() && selectItem.empty()) startFolder = loadPickerLocation();
     if (!startFolder.empty()) {
         std::error_code ec;
         if (fs::is_directory(startFolder, ec)) start = startFolder;
@@ -2706,6 +2838,7 @@ int main(int argc, char** argv) {
         tabs[0].mode = mode;
     }
     navigateTo(start, initialSelect, false);
+    pickerLocationReady = true;
 
     // MAYO_DEMO=<step>[,<step>...] drives the window for screenshots and smoke tests. Steps: list, columns,
     // select:<name>, shiftselect:<name> (list mode, no expanded folders; Shift double-click regression),
@@ -2713,7 +2846,7 @@ int main(int argc, char** argv) {
     // perms:<owner|group|others>:<rw|r|none>, menu[:name], rename[:name], search:<query>, size:<points>, narrow,
     // scroll:<points>, overflow, goto, open:<name>, back, up, newfolder, trash:<name>, undo, duplicate:<name>,
     // copy:<name>, cut:<name>, paste, renameto:<old>=<new>, drop:<item>=<folder>, hidden, type:<letters>, settings,
-    // closesettings, input:<text>, key:<enter|escape>, wait:<seconds>.
+    // closesettings, submitpicker, input:<text>, key:<enter|escape>, wait:<seconds>.
     if (const char* env = std::getenv("MAYO_DEMO")) {
         auto selectNamed = [&](const std::string& name) {
             for (const auto& e : browser->entries) {
@@ -2834,6 +2967,8 @@ int main(int argc, char** argv) {
                     openSettings();
                 } else if (what == "closesettings") {
                     if (settingsWindow) settingsWindow->close();
+                } else if (what == "submitpicker") {
+                    submitPicker();
                 } else if (what == "open") {
                     selectNamed(arg);
                     openSelection();
