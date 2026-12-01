@@ -1377,6 +1377,19 @@ def format_partition_display(part):
     }
 
 
+def _make_disk_image(filename, fallback_icon, pixel_size):
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    for base in (script_dir, "/usr/share/pulsaros-recovery"):
+        p = os.path.join(base, filename)
+        if os.path.exists(p):
+            img = Gtk.Image.new_from_file(p)
+            img.set_pixel_size(pixel_size)
+            return img
+    img = Gtk.Image.new_from_icon_name(fallback_icon)
+    img.set_pixel_size(pixel_size)
+    return img
+
+
 class DiskCard(Gtk.Box):
     def __init__(self, disk_info, select_callback):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -1386,8 +1399,7 @@ class DiskCard(Gtk.Box):
         self.set_valign(Gtk.Align.CENTER)
         self.set_halign(Gtk.Align.CENTER)
         
-        icon = Gtk.Image.new_from_icon_name("drive-harddisk")
-        icon.set_pixel_size(48)
+        icon = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 48)
         self.append(icon)
         
         name_lbl = Gtk.Label(label=disk_info["path"].replace("/dev/", ""))
@@ -1416,8 +1428,11 @@ class InstallModeCard(Gtk.Box):
         self.select_callback = select_callback
         self.add_css_class("mode-card")
         
-        icon = Gtk.Image.new_from_icon_name(icon_name)
-        icon.set_pixel_size(36)
+        if icon_name.endswith((".svg", ".png")):
+            icon = _make_disk_image(icon_name, "drive-harddisk", 36)
+        else:
+            icon = Gtk.Image.new_from_icon_name(icon_name)
+            icon.set_pixel_size(36)
         icon.set_valign(Gtk.Align.CENTER)
         self.append(icon)
         
@@ -3216,7 +3231,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "clean",
             "Erase Entire Disk",
             "Erase all contents on the disk and perform a clean installation with dedicated recovery.",
-            "drive-harddisk",
+            "drive-harddisk.svg",
             self.on_mode_selected
         )
         modes_box.append(self.card_clean)
@@ -4358,8 +4373,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.target_disk_box.add_css_class("target-disk-box")
         self.target_disk_box.set_halign(Gtk.Align.CENTER)
         
-        self.target_disk_icon = Gtk.Image.new_from_icon_name("drive-harddisk")
-        self.target_disk_icon.set_pixel_size(42)
+        self.target_disk_icon = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 42)
         self.target_disk_box.append(self.target_disk_icon)
         
         self.target_disk_name_lbl = Gtk.Label(label="Target Disk")
@@ -6454,180 +6468,278 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     )
                     time.sleep(0.08)
             else:
-                # ── Fast multi-threaded installation via unsquashfs (Omarchy/Calamares method) ──
-                def _is_valid_desktop_squashfs(cand_path):
-                    """Ensure candidate is the real desktop OS and NEVER the minimal recovery environment."""
-                    if not cand_path or not os.path.isfile(cand_path):
-                        return False
-                    try:
-                        sz = os.path.getsize(cand_path)
-                        if sz < 200 * 1024 * 1024:
-                            return False
-                        p_low = cand_path.lower()
-                        if any(k in p_low for k in [
-                            "recovery/filesystem.squashfs",
-                            "recovery/live/filesystem.squashfs",
-                            "recovery-filesystem.squashfs",
-                            "recovery.squashfs",
-                            "pulsar_recovery/filesystem.squashfs",
-                            "/boot/live/filesystem.squashfs",
-                            "/boot/recovery",
-                            "/boot/filesystem.squashfs",
-                        ]):
-                            return False
-                        # Inspect the squashfs: confirm it is a full desktop OS (contains gnome-shell)
-                        res_rec = subprocess.run(
-                            ["unsquashfs", "-l", cand_path, "usr/bin/gnome-shell"],
-                            capture_output=True, text=True, timeout=10
-                        )
-                        if "gnome-shell" in res_rec.stdout:
-                            return True
-                        # If gnome-shell was not found, reject if it is the minimal openbox recovery environment
-                        res_ob = subprocess.run(
-                            ["unsquashfs", "-l", cand_path, "etc/xdg/openbox"],
-                            capture_output=True, text=True, timeout=10
-                        )
-                        if "openbox" in res_ob.stdout:
-                            return False
-                        return True
-                    except Exception:
-                        return False
-
-                squash_candidates = [
-                    # Arch live ISO paths
-                    "/run/archiso/bootmnt/live/x86_64/airootfs.sfs",
-                    "/run/archiso/bootmnt/arch/x86_64/airootfs.sfs",
-                    # Debian live ISO paths
-                    "/run/live/medium/live/filesystem.squashfs",
-                    "/lib/live/mount/medium/live/filesystem.squashfs",
-                    "/live/filesystem.squashfs",
-                    # Generic / fallback paths
-                    "/run/archiso/bootmnt/images/pulsaros-base.squashfs",
-                    "/run/live/medium/images/pulsaros-base.squashfs",
-                    "/images/pulsaros-base.squashfs",
-                    "/recovery/images/pulsaros-base.squashfs",
-                    "/run/archiso/airootfs",
+                # ── 1. Omarchy-style Sequential Block-Level Btrfs Stream (zstd -dc | btrfs receive) ──
+                btrfs_stream_candidates = [
+                    "/run/archiso/bootmnt/images/rootfs.btrfs.zst",
+                    "/run/live/medium/images/rootfs.btrfs.zst",
+                    "/lib/live/mount/medium/images/rootfs.btrfs.zst",
+                    "/images/rootfs.btrfs.zst",
+                    "/recovery/images/rootfs.btrfs.zst",
                 ]
-                found_squash = next((p for p in squash_candidates if _is_valid_desktop_squashfs(p)), None)
-                if not found_squash:
-                    for base_dir in ("/run/archiso/bootmnt", "/run/live/medium", "/lib/live/mount/medium", "/media", "/run/media"):
-                        if os.path.isdir(base_dir):
-                            for root_d, _, files in os.walk(base_dir):
-                                for f in files:
-                                    if (f.endswith(".sfs") or f.endswith(".squashfs")) and "recovery" not in f.lower():
-                                        full_p = os.path.join(root_d, f)
-                                        if _is_valid_desktop_squashfs(full_p):
-                                            found_squash = full_p
-                                            break
-                                if found_squash:
-                                    break
-                        if found_squash:
-                            break
+                found_btrfs_stream = next(
+                    (p for p in btrfs_stream_candidates if os.path.isfile(p) and os.path.getsize(p) > 200 * 1024 * 1024),
+                    None
+                )
+                btrfs_bin = shutil.which("btrfs") or "/usr/bin/btrfs"
+                zstd_bin = shutil.which("zstd") or "/usr/bin/zstd"
 
-                unsquash_bin = shutil.which("unsquashfs") or "/usr/bin/unsquashfs"
-                if found_squash and unsquash_bin and os.path.isfile(unsquash_bin):
-                    cpu_threads = str(os.cpu_count() or 4)
-                    log_msg(f"⚡ Omarchy-style parallel extraction ({cpu_threads} threads) from {found_squash} to /mnt...")
-                    GLib.idle_add(self.update_progress, 0.20, "Extracting system files: 0%")
-                    unsquash_cmd = [unsquash_bin, "-f", "-d", "/mnt", "-percentage", "-processors", cpu_threads, found_squash]
-                    proc = subprocess.Popen(
-                        unsquash_cmd,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.STDOUT,
-                        text=True,
-                        bufsize=1
-                    )
-                    last_pct = -1
-                    for line in proc.stdout:
-                        l = line.strip()
-                        if l.isdigit():
-                            pct = int(l)
-                            if pct != last_pct:
-                                last_pct = pct
-                                frac = 0.20 + (pct / 100.0) * 0.60
-                                GLib.idle_add(
-                                    self.update_progress,
-                                    frac,
-                                    f"Extracting system files: {pct}%"
-                                )
-                    proc.wait()
-                    if proc.returncode != 0:
-                        raise Exception(f"Fast system extraction failed (unsquashfs exited with code {proc.returncode})")
-                    log_msg("✅ Fast system extraction completed successfully.")
-                else:
-                    # Detect if we are running in the recovery environment
-                    is_rec_boot = False
+                if found_btrfs_stream and root_part_dev and os.path.isfile(btrfs_bin) and os.path.isfile(zstd_bin):
+                    log_msg(f"⚡ Omarchy-style block stream detected: {found_btrfs_stream}")
+                    GLib.idle_add(self.update_progress, 0.20, "Streaming system blocks: 0%")
+
+                    # Unmount sub-mounts temporarily so we can receive directly into Btrfs top-level subvolid=5
+                    for sub_mp in ("/mnt/boot/efi", "/mnt/boot", "/mnt/recovery", "/mnt/home", "/mnt"):
+                        if os.path.ismount(sub_mp):
+                            subprocess.run(["umount", sub_mp], capture_output=True)
+
+                    stream_top = "/tmp/btrfs_stream_top"
+                    os.makedirs(stream_top, exist_ok=True)
+                    if os.path.ismount(stream_top):
+                        subprocess.run(["umount", stream_top], capture_output=True)
+                    exec_cmd(["mount", "-t", "btrfs", "-o", "subvolid=5,compress=zstd:1", root_part_dev, stream_top])
+
                     try:
-                        with open("/proc/cmdline", "r") as f_cmd:
-                            c = f_cmd.read()
-                            if "live-media-path=recovery" in c or "vmlinuz-recovery" in c:
-                                is_rec_boot = True
-                    except Exception:
-                        pass
-                    # Recovery environment runs under Openbox without GNOME Shell installed
-                    if not os.path.isfile("/usr/bin/gnome-shell") and os.path.isdir("/etc/xdg/openbox"):
-                        is_rec_boot = True
+                        # Remove empty placeholder @ subvolume created by setup_and_mount_root
+                        for old_sub in (f"{stream_top}/@", f"{stream_top}/@_ro"):
+                            if os.path.exists(old_sub):
+                                subprocess.run([btrfs_bin, "subvolume", "delete", old_sub], capture_output=True)
 
-                    if is_rec_boot:
-                        raise RuntimeError(
-                            "Cannot restore: No valid Pulsar OS desktop base image (pulsaros-base.squashfs or airootfs.sfs) "
-                            "was found on your drive.\n\n"
-                            "To restore Pulsar OS without losing personal files, please plug in the Pulsar OS installation USB "
-                            "or use Internet Recovery."
+                        total_stream_sz = os.path.getsize(found_btrfs_stream)
+                        proc_zstd = subprocess.Popen(
+                            [zstd_bin, "-dc", "-T0"],
+                            stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE
                         )
+                        proc_recv = subprocess.Popen(
+                            [btrfs_bin, "receive", stream_top],
+                            stdin=proc_zstd.stdout,
+                            stdout=subprocess.DEVNULL,
+                            stderr=subprocess.PIPE
+                        )
+                        proc_zstd.stdout.close()
 
-                    log_msg("Notice: base squashfs not found directly; falling back to rsync replication...")
-                    rsync_cmd = [
-                        "rsync", "-aAXxW",
-                        "--inplace",
-                        "--numeric-ids",
-                        "--no-compress",
-                        "--info=progress2",
-                        "--exclude=/dev/*",
-                        "--exclude=/proc/*",
-                        "--exclude=/sys/*",
-                        "--exclude=/tmp/*",
-                        "--exclude=/run/*",
-                        "--exclude=/mnt/*",
-                        "--exclude=/media/*",
-                        "--exclude=/lost+found",
-                        "--exclude=/var/tmp/*",
-                        "--exclude=/var/log/*",
-                        "--exclude=/home/*/.local/share/gvfs-metadata/*",
-                        "--exclude=/home/*/.cache/*",
-                        "--exclude=/root/.cache/*",
-                        "--exclude=/recovery/*",
-                        "--exclude=/live/*",
-                        "/", "/mnt"
-                    ]
-                    proc = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-                    buf = ""
-                    last_pct = -1
-                    while True:
-                        ch = proc.stdout.read(1)
-                        if not ch:
-                            break
-                        if ch in ('\r', '\n'):
-                            line = buf.strip()
-                            buf = ""
-                            m = re.search(r"(\d+)%\s+([\d\.,]+[KMGTkmgt]?[Bb]/s)?", line)
-                            if m:
-                                pct = int(m.group(1))
-                                speed = m.group(2) or ""
+                        sent_bytes = 0
+                        last_pct = -1
+                        chunk_sz = 4 * 1024 * 1024
+                        with open(found_btrfs_stream, "rb") as sf:
+                            while True:
+                                buf = sf.read(chunk_sz)
+                                if not buf:
+                                    break
+                                proc_zstd.stdin.write(buf)
+                                sent_bytes += len(buf)
+                                pct = min(100, int((sent_bytes / total_stream_sz) * 100))
                                 if pct != last_pct:
                                     last_pct = pct
                                     frac = 0.20 + (pct / 100.0) * 0.60
-                                    status_txt = f"Copying files: {pct}%"
-                                    if speed:
-                                        status_txt += f" ({speed})"
-                                    GLib.idle_add(self.update_progress, frac, status_txt)
-                        else:
-                            buf += ch
+                                    GLib.idle_add(self.update_progress, frac, f"Streaming system blocks: {pct}%")
 
-                    proc.wait()
-                    # Exit code 24 = vanished source files during transfer (normal for running live system)
-                    if proc.returncode not in (0, 24):
-                        raise Exception(f"System replication failed (code {proc.returncode})")
+                        proc_zstd.stdin.close()
+                        zstd_err = proc_zstd.stderr.read().decode("utf-8", errors="ignore")
+                        recv_err = proc_recv.stderr.read().decode("utf-8", errors="ignore")
+                        proc_zstd.wait()
+                        proc_recv.wait()
+                        if proc_zstd.returncode != 0 or proc_recv.returncode != 0:
+                            raise Exception(
+                                f"Btrfs block stream failed (zstd={proc_zstd.returncode}, receive={proc_recv.returncode}): "
+                                f"{zstd_err} {recv_err}"
+                            )
+
+                        # Snapshot received read-only @_ro into writable @ subvolume
+                        exec_cmd([btrfs_bin, "subvolume", "snapshot", f"{stream_top}/@_ro", f"{stream_top}/@"])
+                        exec_cmd([btrfs_bin, "subvolume", "delete", f"{stream_top}/@_ro"])
+                    finally:
+                        if os.path.ismount(stream_top):
+                            subprocess.run(["umount", stream_top], capture_output=True)
+
+                    # Remount @, @home, /boot, and /recovery for post-install configuration
+                    exec_cmd(["mount", "-t", "btrfs", "-o", "subvol=@,compress=zstd:1", root_part_dev, "/mnt"])
+                    exec_cmd(["mount", "--make-rprivate", "/mnt"])
+                    os.makedirs("/mnt/home", exist_ok=True)
+                    exec_cmd(["mount", "-t", "btrfs", "-o", "subvol=@home,compress=zstd:1", root_part_dev, "/mnt/home"])
+                    if boot_part:
+                        os.makedirs("/mnt/boot", exist_ok=True)
+                        exec_cmd(["mount", "-t", "ext4", boot_part, "/mnt/boot"])
+                    if recovery_part:
+                        os.makedirs("/mnt/recovery", exist_ok=True)
+                        exec_cmd(["mount", "-t", "ext4", recovery_part, "/mnt/recovery"])
+                    log_msg("✅ Omarchy-style Btrfs block stream installation completed successfully.")
+                else:
+                    # ── 2. Fallback: Fast multi-threaded installation via unsquashfs ──
+                    def _is_valid_desktop_squashfs(cand_path):
+                        """Ensure candidate is the real desktop OS and NEVER the minimal recovery environment."""
+                        if not cand_path or not os.path.isfile(cand_path):
+                            return False
+                        try:
+                            sz = os.path.getsize(cand_path)
+                            if sz < 200 * 1024 * 1024:
+                                return False
+                            p_low = cand_path.lower()
+                            if any(k in p_low for k in [
+                                "recovery/filesystem.squashfs",
+                                "recovery/live/filesystem.squashfs",
+                                "recovery-filesystem.squashfs",
+                                "recovery.squashfs",
+                                "pulsar_recovery/filesystem.squashfs",
+                                "/boot/live/filesystem.squashfs",
+                                "/boot/recovery",
+                                "/boot/filesystem.squashfs",
+                            ]):
+                                return False
+                            # Inspect the squashfs: confirm it is a full desktop OS (contains gnome-shell)
+                            res_rec = subprocess.run(
+                                ["unsquashfs", "-l", cand_path, "usr/bin/gnome-shell"],
+                                capture_output=True, text=True, timeout=10
+                            )
+                            if "gnome-shell" in res_rec.stdout:
+                                return True
+                            # If gnome-shell was not found, reject if it is the minimal openbox recovery environment
+                            res_ob = subprocess.run(
+                                ["unsquashfs", "-l", cand_path, "etc/xdg/openbox"],
+                                capture_output=True, text=True, timeout=10
+                            )
+                            if "openbox" in res_ob.stdout:
+                                return False
+                            return True
+                        except Exception:
+                            return False
+
+                    squash_candidates = [
+                        # Arch live ISO paths
+                        "/run/archiso/bootmnt/live/x86_64/airootfs.sfs",
+                        "/run/archiso/bootmnt/arch/x86_64/airootfs.sfs",
+                        # Debian live ISO paths
+                        "/run/live/medium/live/filesystem.squashfs",
+                        "/lib/live/mount/medium/live/filesystem.squashfs",
+                        "/live/filesystem.squashfs",
+                        # Generic / fallback paths
+                        "/run/archiso/bootmnt/images/pulsaros-base.squashfs",
+                        "/run/live/medium/images/pulsaros-base.squashfs",
+                        "/images/pulsaros-base.squashfs",
+                        "/recovery/images/pulsaros-base.squashfs",
+                        "/run/archiso/airootfs",
+                    ]
+                    found_squash = next((p for p in squash_candidates if _is_valid_desktop_squashfs(p)), None)
+                    if not found_squash:
+                        for base_dir in ("/run/archiso/bootmnt", "/run/live/medium", "/lib/live/mount/medium", "/media", "/run/media"):
+                            if os.path.isdir(base_dir):
+                                for root_d, _, files in os.walk(base_dir):
+                                    for f in files:
+                                        if (f.endswith(".sfs") or f.endswith(".squashfs")) and "recovery" not in f.lower():
+                                            full_p = os.path.join(root_d, f)
+                                            if _is_valid_desktop_squashfs(full_p):
+                                                found_squash = full_p
+                                                break
+                                    if found_squash:
+                                        break
+                            if found_squash:
+                                break
+
+                    unsquash_bin = shutil.which("unsquashfs") or "/usr/bin/unsquashfs"
+                    if found_squash and unsquash_bin and os.path.isfile(unsquash_bin):
+                        cpu_threads = str(os.cpu_count() or 4)
+                        log_msg(f"⚡ Omarchy-style parallel extraction ({cpu_threads} threads) from {found_squash} to /mnt...")
+                        GLib.idle_add(self.update_progress, 0.20, "Extracting system files: 0%")
+                        unsquash_cmd = [unsquash_bin, "-f", "-d", "/mnt", "-percentage", "-processors", cpu_threads, found_squash]
+                        proc = subprocess.Popen(
+                            unsquash_cmd,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT,
+                            text=True,
+                            bufsize=1
+                        )
+                        last_pct = -1
+                        for line in proc.stdout:
+                            l = line.strip()
+                            if l.isdigit():
+                                pct = int(l)
+                                if pct != last_pct:
+                                    last_pct = pct
+                                    frac = 0.20 + (pct / 100.0) * 0.60
+                                    GLib.idle_add(
+                                        self.update_progress,
+                                        frac,
+                                        f"Extracting system files: {pct}%"
+                                    )
+                        proc.wait()
+                        if proc.returncode != 0:
+                            raise Exception(f"Fast system extraction failed (unsquashfs exited with code {proc.returncode})")
+                        log_msg("✅ Fast system extraction completed successfully.")
+                    else:
+                        # Detect if we are running in the recovery environment
+                        is_rec_boot = False
+                        try:
+                            with open("/proc/cmdline", "r") as f_cmd:
+                                c = f_cmd.read()
+                                if "live-media-path=recovery" in c or "vmlinuz-recovery" in c:
+                                    is_rec_boot = True
+                        except Exception:
+                            pass
+                        # Recovery environment runs under Openbox without GNOME Shell installed
+                        if not os.path.isfile("/usr/bin/gnome-shell") and os.path.isdir("/etc/xdg/openbox"):
+                            is_rec_boot = True
+
+                        if is_rec_boot:
+                            raise RuntimeError(
+                                "Cannot restore: No valid Pulsar OS desktop base image (pulsaros-base.squashfs or airootfs.sfs) "
+                                "was found on your drive.\n\n"
+                                "To restore Pulsar OS without losing personal files, please plug in the Pulsar OS installation USB "
+                                "or use Internet Recovery."
+                            )
+
+                        log_msg("Notice: base squashfs not found directly; falling back to rsync replication...")
+                        rsync_cmd = [
+                            "rsync", "-aAXxW",
+                            "--inplace",
+                            "--numeric-ids",
+                            "--no-compress",
+                            "--info=progress2",
+                            "--exclude=/dev/*",
+                            "--exclude=/proc/*",
+                            "--exclude=/sys/*",
+                            "--exclude=/tmp/*",
+                            "--exclude=/run/*",
+                            "--exclude=/mnt/*",
+                            "--exclude=/media/*",
+                            "--exclude=/lost+found",
+                            "--exclude=/var/tmp/*",
+                            "--exclude=/var/log/*",
+                            "--exclude=/home/*/.local/share/gvfs-metadata/*",
+                            "--exclude=/home/*/.cache/*",
+                            "--exclude=/root/.cache/*",
+                            "--exclude=/recovery/*",
+                            "--exclude=/live/*",
+                            "/", "/mnt"
+                        ]
+                        proc = subprocess.Popen(rsync_cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+                        buf = ""
+                        last_pct = -1
+                        while True:
+                            ch = proc.stdout.read(1)
+                            if not ch:
+                                break
+                            if ch in ('\r', '\n'):
+                                line = buf.strip()
+                                buf = ""
+                                m = re.search(r"(\d+)%\s+([\d\.,]+[KMGTkmgt]?[Bb]/s)?", line)
+                                if m:
+                                    pct = int(m.group(1))
+                                    speed = m.group(2) or ""
+                                    if pct != last_pct:
+                                        last_pct = pct
+                                        frac = 0.20 + (pct / 100.0) * 0.60
+                                        status_txt = f"Copying files: {pct}%"
+                                        if speed:
+                                            status_txt += f" ({speed})"
+                                        GLib.idle_add(self.update_progress, frac, status_txt)
+                            else:
+                                buf += ch
+
+                        proc.wait()
+                        # Exit code 24 = vanished source files during transfer (normal for running live system)
+                        if proc.returncode not in (0, 24):
+                            raise Exception(f"System replication failed (code {proc.returncode})")
 
                 # ── Remove live-only systemd state copied by the rsync ──────────
                 # The live session masks plymouth-quit(.wait) via
