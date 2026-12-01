@@ -24,8 +24,11 @@ use thumbs::{fnv1a64, has_thumbnail_support, spawn_thumbnail_pool, thumb_cache_d
 
 pub struct ResultView {
     list_box: gtk4::ListBox,
+    flow_box: gtk4::FlowBox,
     scroll: gtk4::ScrolledWindow,
     items: Rc<RefCell<Vec<Item>>>,
+    grid_row_indices: Rc<RefCell<Vec<usize>>>,
+    grid_mode: Rc<Cell<bool>>,
     selected: Rc<Cell<Option<usize>>>,
     last_pointer: Rc<Cell<(f64, f64)>>,
     thumb_job_tx: RefCell<Option<mpsc::Sender<ThumbJob>>>,
@@ -42,11 +45,26 @@ impl ResultView {
         G: Fn() + 'static,
         S: Fn(Option<RowData>) + 'static,
     {
+        let on_activate = Rc::new(on_activate);
+        let on_context = Rc::new(on_context);
+        let on_select = Rc::new(on_select);
+
         let list_box = gtk4::ListBox::builder()
             .selection_mode(gtk4::SelectionMode::Single)
             .activate_on_single_click(true)
             .build();
         list_box.add_css_class("results-list");
+
+        let flow_box = gtk4::FlowBox::builder()
+            .selection_mode(gtk4::SelectionMode::Single)
+            .activate_on_single_click(true)
+            .homogeneous(true)
+            .min_children_per_line(4)
+            .max_children_per_line(5)
+            .row_spacing(10)
+            .column_spacing(10)
+            .build();
+        flow_box.add_css_class("results-grid");
 
         let scroll = gtk4::ScrolledWindow::builder()
             .hscrollbar_policy(gtk4::PolicyType::Never)
@@ -58,8 +76,11 @@ impl ResultView {
 
         let view = Self {
             list_box,
+            flow_box,
             scroll,
             items: Rc::new(RefCell::new(Vec::new())),
+            grid_row_indices: Rc::new(RefCell::new(Vec::new())),
+            grid_mode: Rc::new(Cell::new(false)),
             selected: Rc::new(Cell::new(None)),
             last_pointer: Rc::new(Cell::new((-1.0, -1.0))),
             thumb_job_tx: RefCell::new(None),
@@ -70,6 +91,7 @@ impl ResultView {
         let sel = view.selected.clone();
         let items = view.items.clone();
         let lb_clone = view.list_box.clone();
+        let on_select_list = on_select.clone();
         view.list_box.connect_row_selected(move |_, row| {
             let mut child = lb_clone.first_child();
             while let Some(c) = child {
@@ -93,23 +115,59 @@ impl ResultView {
                 Some(Item::Row(r)) => Some(r.clone()),
                 _ => None,
             });
-            on_select(data);
+            on_select_list(data);
         });
 
-        view.list_box.connect_row_activated(move |_, _| on_activate());
+        let on_act_list = on_activate.clone();
+        view.list_box.connect_row_activated(move |_, _| on_act_list());
 
         let click = gtk4::GestureClick::builder().button(3).build();
         let lb = view.list_box.clone();
+        let on_ctx_list = on_context.clone();
         click.connect_pressed(move |g, _, _, y| {
             g.set_state(gtk4::EventSequenceState::Claimed);
             if let Some(r) = lb.row_at_y(y as i32) {
                 if r.is_selectable() {
                     lb.select_row(Some(&r));
-                    on_context();
+                    on_ctx_list();
                 }
             }
         });
         view.list_box.add_controller(click);
+
+        // FlowBox (Grid view) signals
+        let sel_g = view.selected.clone();
+        let items_g = view.items.clone();
+        let grid_idx = view.grid_row_indices.clone();
+        let on_select_grid = on_select.clone();
+        view.flow_box.connect_selected_children_changed(move |fb| {
+            let sel_children = fb.selected_children();
+            let item_idx = sel_children.first().and_then(|c| {
+                let pos = c.index() as usize;
+                grid_idx.borrow().get(pos).copied()
+            });
+            sel_g.set(item_idx);
+            let data = item_idx.and_then(|i| match items_g.borrow().get(i) {
+                Some(Item::Row(r)) => Some(r.clone()),
+                _ => None,
+            });
+            on_select_grid(data);
+        });
+
+        let on_act_grid = on_activate.clone();
+        view.flow_box.connect_child_activated(move |_, _| on_act_grid());
+
+        let click_g = gtk4::GestureClick::builder().button(3).build();
+        let fb = view.flow_box.clone();
+        let on_ctx_grid = on_context.clone();
+        click_g.connect_pressed(move |g, _, x, y| {
+            g.set_state(gtk4::EventSequenceState::Claimed);
+            if let Some(child) = fb.child_at_pos(x as i32, y as i32) {
+                fb.select_child(&child);
+                on_ctx_grid();
+            }
+        });
+        view.flow_box.add_controller(click_g);
 
         // Hover selects only after real pointer motion: `motion` is not
         // emitted when rows scroll or are rebuilt under a still pointer.
@@ -140,12 +198,65 @@ impl ResultView {
         &self.scroll
     }
 
+    pub fn is_grid_mode(&self) -> bool {
+        self.grid_mode.get()
+    }
+
+    pub fn set_grid_mode(&self, grid: bool) {
+        if self.grid_mode.get() == grid {
+            return;
+        }
+        self.grid_mode.set(grid);
+        if grid {
+            self.scroll.set_child(Some(&self.flow_box));
+        } else {
+            self.scroll.set_child(Some(&self.list_box));
+        }
+        self.items.borrow_mut().clear();
+    }
+
+    pub fn force_clear(&self) {
+        self.items.borrow_mut().clear();
+    }
+
     pub fn selected_row(&self) -> Option<RowData> {
         let idx = self.selected.get()?;
         match self.items.borrow().get(idx) {
             Some(Item::Row(r)) => Some(r.clone()),
             _ => None,
         }
+    }
+
+    fn build_grid_tile(&self, data: &RowData) -> gtk4::Box {
+        let card = gtk4::Box::new(gtk4::Orientation::Vertical, 6);
+        card.add_css_class("app-grid-tile");
+        card.set_halign(gtk4::Align::Fill);
+        card.set_valign(gtk4::Align::Start);
+
+        let desktop = data.row.id.strip_prefix("app:").unwrap_or(&data.row.id);
+        let icon = if data.row.kind == RowKind::App {
+            app_icon(&data.row.icon_name, desktop)
+        } else if let Some(p) = &data.payload {
+            result_icon(p)
+        } else {
+            gtk4::Image::from_icon_name(&data.row.icon_name)
+        };
+        icon.set_pixel_size(48);
+        icon.set_halign(gtk4::Align::Center);
+        icon.add_css_class("app-grid-icon");
+        card.append(&icon);
+
+        let title = gtk4::Label::builder()
+            .label(&data.row.title)
+            .justify(gtk4::Justification::Center)
+            .lines(2)
+            .wrap(true)
+            .ellipsize(gtk4::pango::EllipsizeMode::End)
+            .max_width_chars(14)
+            .build();
+        title.add_css_class("app-grid-title");
+        card.append(&title);
+        card
     }
 
     /// Replace the list. With `keep_selection` the previously selected row id
@@ -180,25 +291,40 @@ impl ResultView {
         while let Some(child) = self.list_box.first_child() {
             self.list_box.remove(&child);
         }
+        while let Some(child) = self.flow_box.first_child() {
+            self.flow_box.remove(&child);
+        }
+        self.grid_row_indices.borrow_mut().clear();
 
-        let mut n = 0usize;
-        for it in &items {
-            match it {
-                Item::Header(t) => {
-                    let row = gtk4::ListBoxRow::new();
-                    row.set_selectable(false);
-                    row.set_activatable(false);
-                    row.add_css_class("section-row");
-                    let l = gtk4::Label::builder().label(t).xalign(0.0).build();
-                    l.add_css_class("section-header");
-                    row.set_child(Some(&l));
-                    self.list_box.append(&row);
+        if self.grid_mode.get() {
+            let mut g_idx = self.grid_row_indices.borrow_mut();
+            for (item_i, it) in items.iter().enumerate() {
+                if let Item::Row(r) = it {
+                    let tile = self.build_grid_tile(r);
+                    self.flow_box.insert(&tile, -1);
+                    g_idx.push(item_i);
                 }
-                Item::Row(r) => {
-                    let row = gtk4::ListBoxRow::new();
-                    row.set_child(Some(&self.build_row(r, n)));
-                    self.list_box.append(&row);
-                    n += 1;
+            }
+        } else {
+            let mut n = 0usize;
+            for it in &items {
+                match it {
+                    Item::Header(t) => {
+                        let row = gtk4::ListBoxRow::new();
+                        row.set_selectable(false);
+                        row.set_activatable(false);
+                        row.add_css_class("section-row");
+                        let l = gtk4::Label::builder().label(t).xalign(0.0).build();
+                        l.add_css_class("section-header");
+                        row.set_child(Some(&l));
+                        self.list_box.append(&row);
+                    }
+                    Item::Row(r) => {
+                        let row = gtk4::ListBoxRow::new();
+                        row.set_child(Some(&self.build_row(r, n)));
+                        self.list_box.append(&row);
+                        n += 1;
+                    }
                 }
             }
         }
@@ -234,6 +360,15 @@ impl ResultView {
     }
 
     fn select_index(&self, idx: usize) {
+        if self.grid_mode.get() {
+            if let Some(pos) = self.grid_row_indices.borrow().iter().position(|&i| i == idx) {
+                if let Some(child) = self.flow_box.child_at_index(pos as i32) {
+                    self.flow_box.select_child(&child);
+                    self.selected.set(Some(idx));
+                }
+            }
+            return;
+        }
         if let Some(row) = self.list_box.row_at_index(idx as i32) {
             self.list_box.select_row(Some(&row));
             self.update_active_selection(&row);

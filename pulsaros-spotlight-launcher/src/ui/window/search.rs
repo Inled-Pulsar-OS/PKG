@@ -13,12 +13,18 @@ impl SpotlightWindow {
                 id.remove();
             }
             self.nav_apply(NavEvent::ToRoot);
-            self.set_mode(Category::Applications);
             self.do_search(false);
             return;
         } else {
             if self.category.get() == Category::Applications {
                 self.set_mode(Category::All);
+                let entry = self.search_entry.clone();
+                entry.select_region(-1, -1);
+                entry.set_position(-1);
+                glib::idle_add_local_once(move || {
+                    entry.select_region(-1, -1);
+                    entry.set_position(-1);
+                });
             }
             self.nav_apply(NavEvent::Typed(true));
         }

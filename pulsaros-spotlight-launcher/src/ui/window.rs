@@ -83,6 +83,7 @@ pub struct SpotlightWindow {
     // ui pieces
     panel: Panel,
     dialog: Dialog,
+    view_toggle: gtk4::Button,
     more_popover: gtk4::Popover,
     category_buttons: RefCell<HashMap<Category, gtk4::ToggleButton>>,
     loading: Loading,
@@ -223,7 +224,7 @@ impl SpotlightWindow {
         outer.append(&main_box);
         window.set_child(Some(&outer));
 
-        let SearchHeader { container: search_container, mode_icon, entry: search_entry, more_button } = SearchHeader::build(&x);
+        let SearchHeader { container: search_container, mode_icon, entry: search_entry, view_toggle, more_button } = SearchHeader::build(&x);
 
         let (mode_buttons, buttons_revealer) = build_mode_buttons();
         // Spotlight is a single rounded text box that grows with results. The round
@@ -348,6 +349,7 @@ impl SpotlightWindow {
             current: RefCell::new(Vec::new()),
             panel,
             dialog,
+            view_toggle,
             more_popover,
             category_buttons: RefCell::new(cat_buttons),
             loading: Loading { bar: loading_bar, count: Cell::new(0), timer: RefCell::new(None) },
@@ -637,6 +639,15 @@ impl SpotlightWindow {
 
     fn setup_ui_interactions(self: &Rc<Self>) {
         let s = self.clone();
+        self.view_toggle.connect_clicked(move |btn| {
+            let next_grid = !s.result_view.is_grid_mode();
+            s.result_view.set_grid_mode(next_grid);
+            btn.set_icon_name(if next_grid { "view-list-symbolic" } else { "view-grid-symbolic" });
+            s.result_view.force_clear();
+            s.do_search(false);
+        });
+
+        let s = self.clone();
         self.search_entry.connect_changed(move |_| s.on_search_changed());
 
         // Window focus out -> hide
@@ -717,6 +728,12 @@ impl SpotlightWindow {
         self.category.set(cat);
         set_mode_icon(&self.mode_icon, cat.glyph());
         self.search_entry.set_placeholder_text(Some(cat.placeholder()));
+        let is_apps = cat == Category::Applications;
+        self.view_toggle.set_visible(is_apps);
+        if !is_apps && self.result_view.is_grid_mode() {
+            self.result_view.set_grid_mode(false);
+            self.view_toggle.set_icon_name("view-grid-symbolic");
+        }
 
         if let Ok(buttons) = self.category_buttons.try_borrow() {
             for (cid, btn) in buttons.iter() {

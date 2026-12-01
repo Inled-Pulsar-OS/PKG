@@ -121,13 +121,6 @@ class FadeToBlack {
 		this._running = true;
 		this._executed = false;
 
-		const actor = this._ensureActor();
-		actor.remove_all_transitions();
-		this._positionActor();
-		actor.opacity = 0;
-		actor.show();
-		actor.raise_top();
-
 		const execute = () => {
 			if (this._executed || !this._running)
 				return;
@@ -145,7 +138,7 @@ class FadeToBlack {
 			}
 		};
 
-		// The action must happen even if the animation completion is lost.
+		// Schedule fallback and safety timers FIRST so a Clutter error can never block power/session actions.
 		this._actionId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ACTION_FALLBACK_MS, () => {
 			this._actionId = 0;
 			execute();
@@ -158,12 +151,25 @@ class FadeToBlack {
 			return GLib.SOURCE_REMOVE;
 		});
 
-		actor.ease({
-			opacity: 255,
-			duration: FADE_OUT_MS,
-			mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
-			onComplete: execute,
-		});
+		try {
+			const actor = this._ensureActor();
+			actor.remove_all_transitions();
+			this._positionActor();
+			actor.opacity = 0;
+			actor.show();
+			if (actor.get_parent() === Main.uiGroup)
+				Main.uiGroup.set_child_above_sibling(actor, null);
+
+			actor.ease({
+				opacity: 255,
+				duration: FADE_OUT_MS,
+				mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
+				onComplete: execute,
+			});
+		} catch (e) {
+			console.error('[GlobalMenu] Fade animation failed, executing action directly:', e);
+			execute();
+		}
 	}
 
 	// Used after a resume or when the requested action did not take the system

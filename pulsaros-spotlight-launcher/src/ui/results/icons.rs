@@ -1,4 +1,5 @@
 use crate::utils::get_file_icon;
+use gtk4::gio::prelude::FileExt;
 use std::collections::HashMap;
 use std::sync::Mutex;
 use std::sync::OnceLock;
@@ -31,6 +32,9 @@ pub fn warm_icon_cache() {
                 let Ok(subdirs) = std::fs::read_dir(&path) else { continue };
                 for subdir in subdirs.filter_map(Result::ok) {
                     let subpath = subdir.path();
+                    if subpath.file_name().is_some_and(|n| n == "symbolic") {
+                        continue;
+                    }
                     if subpath.is_dir() {
                         let apps_dir = subpath.join("apps");
                         if let Ok(app_entries) = std::fs::read_dir(&apps_dir) {
@@ -83,14 +87,24 @@ pub fn app_icon(icon: &str, desktop_file: &str) -> gtk4::Image {
     }
 
     let theme = gtk4::IconTheme::default();
+    let is_symbolic_path = |name: &str| -> bool {
+        let p = theme.lookup_icon(name, &[], 32, 1, gtk4::TextDirection::None, gtk4::IconLookupFlags::empty());
+        p.file()
+            .and_then(|f| f.path())
+            .is_some_and(|path| path.to_string_lossy().contains("symbolic"))
+    };
 
-    // 2. Themed lookup, as-is and stripped of any file extension
-    let mut candidates = vec![icon.to_string()];
-    if let Some(dot) = icon.rfind('.') {
-        candidates.push(icon[..dot].to_string());
+    // 2. Themed lookup, preferring non-symbolic variants first
+    let base_icon = icon.strip_suffix("-symbolic").unwrap_or(icon);
+    let mut candidates = vec![base_icon.to_string()];
+    if let Some(dot) = base_icon.rfind('.') {
+        candidates.push(base_icon[..dot].to_string());
+    }
+    if base_icon != icon {
+        candidates.push(icon.to_string());
     }
     for candidate in &candidates {
-        if !candidate.is_empty() && theme.has_icon(candidate) {
+        if !candidate.is_empty() && theme.has_icon(candidate) && !is_symbolic_path(candidate) {
             return gtk4::Image::from_icon_name(candidate);
         }
     }
@@ -102,7 +116,7 @@ pub fn app_icon(icon: &str, desktop_file: &str) -> gtk4::Image {
         .and_then(|s| s.to_str())
         .unwrap_or("")
         .to_string();
-    for name in [icon.to_string(), stem] {
+    for name in [base_icon.to_string(), stem] {
         if name.is_empty() || name.starts_with('/') {
             continue;
         }
@@ -120,6 +134,13 @@ pub fn app_icon(icon: &str, desktop_file: &str) -> gtk4::Image {
         }
         if let Some(p) = find_icon_file_cached(&name) {
             return gtk4::Image::from_file(p);
+        }
+    }
+
+    // 4. Last resort: themed icon even if symbolic
+    for candidate in &candidates {
+        if !candidate.is_empty() && theme.has_icon(candidate) {
+            return gtk4::Image::from_icon_name(candidate);
         }
     }
 

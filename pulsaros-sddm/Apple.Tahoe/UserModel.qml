@@ -34,8 +34,9 @@ Item {
         model: userModel
         delegate: Item {
             Component.onCompleted: {
+                if (!model.name || model.name.indexOf("/") === 0) return;
                 customUserModel.append({ name: model.name, icon: model.icon });
-                if (model.lastUser && model.lastUser !== "") {
+                if (model.lastUser && model.lastUser !== "" && model.lastUser.indexOf("/") !== 0) {
                     userModelRoot.lastNameUser = model.lastUser
                     userModelRoot.finalLoginUserName = model.lastUser
                 } else if (!userModelRoot.finalLoginUserName || userModelRoot.finalLoginUserName === "") {

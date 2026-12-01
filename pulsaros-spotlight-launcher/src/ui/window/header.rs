@@ -7,6 +7,7 @@ pub(super) struct SearchHeader {
     pub(super) container: gtk4::Box,
     pub(super) mode_icon: gtk4::Image,
     pub(super) entry: gtk4::Entry,
+    pub(super) view_toggle: gtk4::Button,
     pub(super) more_button: gtk4::Button,
 }
 
@@ -28,6 +29,13 @@ impl SearchHeader {
             .build();
         search_entry.add_css_class("search-input");
 
+        let view_toggle = gtk4::Button::from_icon_name("view-grid-symbolic");
+        view_toggle.add_css_class("disc-button");
+        view_toggle.set_valign(gtk4::Align::Center);
+        view_toggle.set_focusable(false);
+        view_toggle.set_tooltip_text(Some("Toggle Grid / List View"));
+        view_toggle.set_visible(false);
+
         let more_button = gtk4::Button::new();
         let more_img = gtk4::Image::new();
         more_img.set_pixel_size(22);
@@ -41,8 +49,9 @@ impl SearchHeader {
         search_container.append(&mode_icon);
         search_container.append(&search_entry);
         search_container.append(&x.arg_box);
+        search_container.append(&view_toggle);
         search_container.append(&more_button);
-        SearchHeader { container: search_container, mode_icon, entry: search_entry, more_button }
+        SearchHeader { container: search_container, mode_icon, entry: search_entry, view_toggle, more_button }
     }
 }
 

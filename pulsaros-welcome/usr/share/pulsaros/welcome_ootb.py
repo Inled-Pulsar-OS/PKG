@@ -3545,11 +3545,13 @@ class OOTBWindow(Adw.ApplicationWindow):
                     except Exception:
                         pass
 
-                # 4. Create cleanup sentinel for first login of the created user
+                # 4. Create cleanup sentinel and one-time autologin flag for first boot of created user
                 try:
                     with open("/etc/pulsar-need-cleanup", "w") as f:
                         f.write(username)
-                    log_msg("Created /etc/pulsar-need-cleanup")
+                    with open("/etc/pulsar-autologin-once", "w") as f:
+                        f.write(username)
+                    log_msg("Created /etc/pulsar-need-cleanup and /etc/pulsar-autologin-once")
                 except Exception as ex_sc:
                     log_msg(f"Notice creating cleanup sentinel: {ex_sc}")
 

@@ -195,6 +195,8 @@ pub fn parse_desktop_file(path: &Path) -> Option<DesktopApp> {
 pub fn load_apps() -> Vec<DesktopApp> {
     let mut apps = Vec::new();
     let mut seen_ids = std::collections::HashSet::new();
+    let mut seen_canonical = std::collections::HashSet::new();
+    let mut seen_names = std::collections::HashSet::new();
 
     for dir in get_desktop_dirs() {
         if !dir.is_dir() {
@@ -206,13 +208,24 @@ pub fn load_apps() -> Vec<DesktopApp> {
                 .map(|e| e.path())
                 .filter(|p| p.extension().is_some_and(|ext| ext == "desktop"))
                 .collect();
-            paths.sort();
+            // Prefer real files before symlinks so canonical IDs (e.g. finder.desktop, system-settings.desktop) win
+            paths.sort_by_key(|p| {
+                let is_sym = std::fs::symlink_metadata(p).map(|m| m.file_type().is_symlink()).unwrap_or(false);
+                (is_sym, p.clone())
+            });
 
             for path in paths {
+                let canonical = std::fs::canonicalize(&path).unwrap_or_else(|_| path.clone());
+                if seen_canonical.contains(&canonical) {
+                    continue;
+                }
                 if let Some(app) = parse_desktop_file(&path) {
                     let app_id = app.filename.clone();
-                    if !seen_ids.contains(&app_id) {
+                    let name_key = format!("{}::{}", app.name.to_lowercase(), app.icon.to_lowercase());
+                    if !seen_ids.contains(&app_id) && !seen_names.contains(&name_key) {
                         seen_ids.insert(app_id);
+                        seen_canonical.insert(canonical);
+                        seen_names.insert(name_key);
                         apps.push(app);
                     }
                 }
