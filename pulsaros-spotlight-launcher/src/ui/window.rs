@@ -499,10 +499,12 @@ impl SpotlightWindow {
         self.close_dialog();
         self.leave_view();
         self.nav_apply(NavEvent::ToRoot);
-        self.category.set(Category::All);
-        self.apply_layout(if self.bar.revealed.get() { LayoutState::IdleModes } else { LayoutState::Idle });
-        self.set_mode(Category::All);
-        self.search_entry.set_text("");
+        self.set_mode(Category::Applications);
+        self.apply_layout(LayoutState::Panel);
+        if !self.search_entry.text().is_empty() {
+            self.search_entry.set_text("");
+        }
+        self.do_search(false);
     }
 
     /// Show only the header row in a bar state, the full window in the Panel.

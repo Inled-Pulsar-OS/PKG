@@ -221,9 +221,36 @@ int main(int argc, char** argv) {
     });
 
     rebuildSidebar();
-    // Start-up panel: command line (like gnome-control-center), MAYO_DEMO, then the last one shown.
+    // Start-up panel: command line (compatible with gnome-control-center panel names), MAYO_DEMO, then last shown.
+    auto mapPanelAlias = [](std::string_view raw) -> std::string {
+        if (raw == "display") return "displays";
+        if (raw == "background" || raw == "screen" || raw == "color") return "appearance";
+        if (raw == "universal-access") return "accessibility";
+        if (raw == "info-overview" || raw == "system" || raw == "firmware-security" || raw == "diagnostics") return "about";
+        if (raw == "language") return "region";
+        if (raw == "applications" || raw == "default-apps") return "apps";
+        if (raw == "startup-applications") return "autostart";
+        if (raw == "wwan") return "network";
+        if (raw == "camera" || raw == "location" || raw == "microphone" || raw == "file-history" || raw == "usage") return "privacy";
+        if (raw == "sharing" || raw == "online-accounts") return "users";
+        return std::string(raw);
+    };
     std::string first = prefs.getString("panel", "wifi");
-    if (argc > 1 && findPanel(argv[1])) first = argv[1];
+    for (int i = 1; i < argc; ++i) {
+        std::string arg = argv[i];
+        if ((arg == "--panel" || arg == "-p") && i + 1 < argc) {
+            arg = argv[++i];
+        } else if (arg.rfind("--panel=", 0) == 0) {
+            arg = arg.substr(8);
+        } else if (!arg.empty() && arg[0] == '-') {
+            continue;
+        }
+        std::string mapped = mapPanelAlias(arg);
+        if (findPanel(mapped)) {
+            first = mapped;
+            break;
+        }
+    }
     if (const char* demo = std::getenv("MAYO_DEMO")) {
         const std::string d = demo;
         const std::string panel = d.substr(0, d.find(':'));

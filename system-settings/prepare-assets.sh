@@ -51,6 +51,7 @@ elif [ -f "$STAGE_DIR/usr/bin/forma-settings" ]; then
     mv "$STAGE_DIR/usr/bin/forma-settings" "$STAGE_DIR/usr/bin/system-settings"
     ln -sf system-settings "$STAGE_DIR/usr/bin/forma-settings"
 fi
+ln -sf system-settings "$STAGE_DIR/usr/bin/gnome-control-center"
 
 mkdir -p "$STAGE_DIR/usr/share/applications"
 if [ -f "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settings.desktop" ]; then
@@ -63,7 +64,8 @@ if [ -f "$STAGE_DIR/usr/share/applications/system-settings.desktop" ]; then
     fi
 fi
 ln -sf system-settings.desktop "$STAGE_DIR/usr/share/applications/io.github.egely1337.Mayonnaise.Settings.desktop"
-rm -f "$STAGE_DIR/usr/share/applications/gnome-control-center.desktop"
+ln -sf system-settings.desktop "$STAGE_DIR/usr/share/applications/gnome-control-center.desktop"
+ln -sf system-settings.desktop "$STAGE_DIR/usr/share/applications/org.gnome.Settings.desktop"
 
 mkdir -p "$STAGE_DIR/usr/share/system-settings/icons"
 if [ -d "$SCRIPT_DIR/icons" ]; then

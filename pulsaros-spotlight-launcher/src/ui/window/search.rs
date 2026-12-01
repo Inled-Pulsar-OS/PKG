@@ -5,13 +5,21 @@ impl SpotlightWindow {
     pub(super) fn on_search_changed(self: &Rc<Self>) {
         self.nav_apply(NavEvent::QueryChanged);
         let empty = self.search_entry.text().is_empty();
-        if self.layout.get() != LayoutState::Panel && !empty {
+        if self.layout.get() != LayoutState::Panel {
             self.apply_layout(LayoutState::Panel);
         }
         if empty {
-            self.reset_to_root();
+            if let Some(id) = self.search_state.debounce_id.borrow_mut().take() {
+                id.remove();
+            }
+            self.nav_apply(NavEvent::ToRoot);
+            self.set_mode(Category::Applications);
+            self.do_search(false);
             return;
         } else {
+            if self.category.get() == Category::Applications {
+                self.set_mode(Category::All);
+            }
             self.nav_apply(NavEvent::Typed(true));
         }
         if let Some(id) = self.search_state.debounce_id.borrow_mut().take() {

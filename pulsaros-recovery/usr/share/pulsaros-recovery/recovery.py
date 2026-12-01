@@ -6557,6 +6557,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
                                 dst_h = os.path.join(f"{stream_top}/@home", home_entry)
                                 if not os.path.exists(dst_h):
                                     shutil.move(src_h, dst_h)
+                        # Ensure /home/live is owned by live (1000:1002 or passwd UID/GID) so SDDM autologin succeeds
+                        live_home = os.path.join(f"{stream_top}/@home", "live")
+                        if os.path.isdir(live_home):
+                            subprocess.run(["chown", "-R", "1000:1002", live_home], capture_output=True)
                     finally:
                         if os.path.ismount(stream_top):
                             subprocess.run(["umount", stream_top], capture_output=True)
@@ -8772,6 +8776,8 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                         if "Xcursor.theme" not in xres_content:
                             with open(xres_path, "a") as xf:
                                 xf.write("\nXcursor.theme: MacTahoe-dark\nXcursor.size: 24\n")
+                        if os.path.basename(target_home) == "live":
+                            subprocess.run(["chroot", "/mnt", "chown", "-R", "live:live", "/home/live"], capture_output=True)
 
                 exec_cmd(["chroot", "/mnt", "glib-compile-schemas", "/usr/share/glib-2.0/schemas/"])
                 exec_cmd(["chroot", "/mnt", "dconf", "update"])
@@ -8782,6 +8788,8 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                     with open("/mnt/etc/modules-load.d/zram.conf", "w") as zf:
                         zf.write("zram\n")
                     exec_cmd(["chroot", "/mnt", "systemctl", "enable", "pulsaros-optimizer.service"])
+                    subprocess.run(["chroot", "/mnt", "systemctl", "enable", "NetworkManager.service"], capture_output=True)
+                    subprocess.run(["chroot", "/mnt", "systemctl", "enable", "qemu-guest-agent.service"], capture_output=True)
                     try:
                         if os.path.exists("/mnt/usr/lib/systemd/system/ufw.service") or os.path.exists("/mnt/etc/systemd/system/ufw.service"):
                             exec_cmd(["chroot", "/mnt", "systemctl", "enable", "ufw.service"])

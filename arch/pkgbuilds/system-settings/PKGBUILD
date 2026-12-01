@@ -15,9 +15,9 @@ optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'upower: battery information'
             'power-profiles-daemon: power modes'
             'accountsservice: user accounts')
-provides=('mayo-system-settings-git')
-conflicts=('mayo-system-settings-git' 'forma-settings')
-replaces=('forma-settings')
+provides=('mayo-system-settings-git' 'gnome-control-center')
+conflicts=('mayo-system-settings-git' 'forma-settings' 'gnome-control-center')
+replaces=('forma-settings' 'gnome-control-center')
 options=('!strip')
 
 prepare() {
