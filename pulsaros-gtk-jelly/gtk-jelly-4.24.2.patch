@@ -1,0 +1,2472 @@
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkbutton.c gtk-4.24.2/gtk/gtkbutton.c
+--- pristine-4.24.2/gtk/gtkbutton.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkbutton.c	2026-12-01 18:15:22.985198295 +0100
+@@ -72,6 +72,9 @@
+ #include "gtkactionhelperprivate.h"
+ #include "gtkbuildable.h"
+ #include "gtkgestureclick.h"
++#include "gtkgesturedrag.h"
++#include "gtkeventcontrollermotion.h"
++#include "gtkdragsourceprivate.h"
+ #include "gtkeventcontrollerkey.h"
+ #include "gtkbinlayout.h"
+ #include "gtkimage.h"
+@@ -132,7 +135,6 @@
+   WIDGET_CHILD
+ };
+ 
+-
+ static void gtk_button_dispose        (GObject            *object);
+ static void gtk_button_set_property   (GObject            *object,
+                                        guint               prop_id,
+@@ -343,6 +345,10 @@
+   gtk_widget_class_set_css_name (widget_class, I_("button"));
+ }
+ 
++/* Pulsar: i pallini hanno gesto di drag dedicato; il gesto di click non deve
++ * rimettere la scala a 1.0 mentre il drag e' in corso. */
++static gboolean pulsar_button_is_dot (GtkWidget *widget);
++
+ static void
+ click_pressed_cb (GtkGestureClick *gesture,
+                   guint            n_press,
+@@ -358,6 +364,15 @@
+ 
+   if (!priv->activate_timeout)
+     priv->button_down = TRUE;
++
++  /* Pulsar: i pallini del semaforo si allargano sotto il dito, gli altri
++   * pulsanti si schiacciano come prima. */
++  if (gtk_widget_has_css_class (widget, "close") ||
++      gtk_widget_has_css_class (widget, "minimize") ||
++      gtk_widget_has_css_class (widget, "maximize"))
++    _gtk_widget_jelly_pull_at (widget, 1.120, 1.120, 0.5, 0.5, 950.0, 18.0);
++  else
++    _gtk_widget_jelly_pull (widget, 0.930, 0.930, 1100.0, 20.0);
+ }
+ 
+ static void
+@@ -370,6 +385,13 @@
+   GtkButton *button = GTK_BUTTON (widget);
+ 
+   gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
++
++  /* bouncy release: the wobble is the point. Durante un drag il rilascio lo fa
++   * il gesto di drag, non questo. */
++  if (!(pulsar_button_is_dot (widget) &&
++        g_object_get_data (G_OBJECT (widget), "-pulsar-dot-dragging") != NULL))
++    _gtk_widget_jelly_pull (widget, 1.0, 1.0, 520.0, 12.0);
++
+   gtk_button_do_release (button,
+                          gtk_widget_is_sensitive (GTK_WIDGET (button)) &&
+                          gtk_widget_contains (widget, x, y));
+@@ -386,6 +408,12 @@
+     gtk_button_finish_activate (button, FALSE);
+ 
+   gtk_button_do_release (button, FALSE);
++
++  if (pulsar_button_is_dot (GTK_WIDGET (button)) &&
++      g_object_get_data (G_OBJECT (button), "-pulsar-dot-dragging") != NULL)
++    return;
++
++  _gtk_widget_jelly_pull (GTK_WIDGET (button), 1.0, 1.0, 560.0, 14.0);
+ }
+ 
+ static gboolean
+@@ -451,6 +479,175 @@
+   priv->child_type = child_type;
+ }
+ 
++/* Pulsar: un drag partito da un pallino del semaforo non deve muovere la
++ * finestra: il bottone si allunga seguendo il puntatore e torna indietro con
++ * la molla al rilascio. Il gesto sta sul bottone (fase capture), quindi vince
++ * prima di quello della barra del titolo, anche nelle app libadwaita. */
++static gboolean
++pulsar_button_is_dot (GtkWidget *widget)
++{
++  return gtk_widget_has_css_class (widget, "close") ||
++         gtk_widget_has_css_class (widget, "minimize") ||
++         gtk_widget_has_css_class (widget, "maximize");
++}
++
++
++
++
++
++/* Pulsar: il tema disegna il simbolo (x, -, freccia) sugli stati :hover.
++ * Comportamento macOS: basta entrare su UN pallino e i simboli compaiono su
++ * tutti e tre; durante il trascinamento invece nessun simbolo. */
++static void
++pulsar_dots_prelight (GtkWidget *dot,
++                      gboolean   on)
++{
++  GtkWidget *parent = gtk_widget_get_parent (dot);
++  GtkWidget *sibling;
++
++  if (parent == NULL)
++    return;
++
++  for (sibling = gtk_widget_get_first_child (parent);
++       sibling != NULL;
++       sibling = gtk_widget_get_next_sibling (sibling))
++    {
++      if (!pulsar_button_is_dot (sibling))
++        continue;
++
++      if (on)
++        gtk_widget_set_state_flags (sibling, GTK_STATE_FLAG_PRELIGHT, FALSE);
++      else
++        gtk_widget_unset_state_flags (sibling, GTK_STATE_FLAG_PRELIGHT);
++    }
++}
++
++
++static void
++pulsar_dot_motion_enter (GtkEventControllerMotion *motion,
++                         double                    x,
++                         double                    y,
++                         GtkWidget                *dot)
++{
++  if (!pulsar_button_is_dot (dot))
++    return;
++
++  pulsar_dots_prelight (dot, TRUE);
++}
++
++static void
++pulsar_dot_motion_leave (GtkEventControllerMotion *motion,
++                         GtkWidget                *dot)
++{
++  if (!pulsar_button_is_dot (dot))
++    return;
++
++  pulsar_dots_prelight (dot, FALSE);
++}
++
++
++
++/* Pulsar: trascinamento dei pallini. Stretch leggero (max 1.22) lungo la
++ * direzione del cursore, deformazione a volume costante e, oltre 70 px, un
++ * piccolo scostamento (max 6 px). Il perno emerge dal centro man mano che ti
++ * allontani: vicino al centro il pallino e' praticamente com'era. */
++static void
++pulsar_stretch_dot (GtkWidget *widget,
++                    double     offset_x,
++                    double     offset_y)
++{
++  double dist, angle, w, h, r, ax, ay, along, slide;
++
++  dist = sqrt (offset_x * offset_x + offset_y * offset_y);
++  angle = atan2 (offset_y, offset_x);
++
++  if (dist < 4.0)
++    {
++      double cdx = 1.0, cdy = 0.0;
++
++      if (_gtk_widget_jelly_get_dir (widget, &cdx, &cdy))
++        angle = atan2 (cdy, cdx);
++      else
++        angle = 0.0;
++    }
++
++  w = gtk_widget_get_width (widget);
++  h = gtk_widget_get_height (widget);
++  ax = 0.5;
++  ay = 0.5;
++
++  if (w > 0 && h > 0)
++    {
++      double t;
++
++      r = MIN (w, h) / 2.0;
++      ax = (w / 2.0 - r * cos (angle)) / w;
++      ay = (h / 2.0 - r * sin (angle)) / h;
++
++      t = CLAMP ((dist - 4.0) / 40.0, 0.0, 1.0);
++      ax = 0.5 + (ax - 0.5) * t;
++      ay = 0.5 + (ay - 0.5) * t;
++    }
++
++  along = CLAMP (1.0 + dist / 220.0, 1.0, 1.22);
++  slide = dist > 70.0 ? MIN ((dist - 70.0) * 0.05, 6.0) : 0.0;
++
++  _gtk_widget_jelly_pull_dir (widget,
++                              along,
++                              CLAMP (1.0 / sqrt (along), 0.86, 1.0),
++                              angle,
++                              slide,
++                              CLAMP (ax, 0.0, 1.0),
++                              CLAMP (ay, 0.0, 1.0),
++                              300.0, 26.0);
++}
++
++static void
++pulsar_dot_drag_update (GtkGestureDrag *drag,
++                        double          offset_x,
++                        double          offset_y,
++                        GtkButton      *button)
++{
++  GtkWidget *widget = GTK_WIDGET (button);
++
++  if (!pulsar_button_is_dot (widget))
++    return;
++
++  if (!gtk_drag_check_threshold_double (widget, 0, 0, offset_x, offset_y))
++    return;
++
++  gtk_gesture_set_state (GTK_GESTURE (drag), GTK_EVENT_SEQUENCE_CLAIMED);
++  g_object_set_data (G_OBJECT (widget), "-pulsar-dot-dragging", GINT_TO_POINTER (1));
++
++  pulsar_stretch_dot (widget, offset_x, offset_y);
++}
++
++static void
++pulsar_dot_drag_end (GtkGestureDrag *drag,
++                     double          offset_x,
++                     double          offset_y,
++                     GtkButton      *button)
++{
++  GtkWidget *widget = GTK_WIDGET (button);
++
++  if (!pulsar_button_is_dot (widget))
++    return;
++
++  g_object_set_data (G_OBJECT (widget), "-pulsar-dot-dragging", NULL);
++
++  if (!gtk_drag_check_threshold_double (widget, 0, 0, offset_x, offset_y))
++    return;
++
++  /* rilascio: torna con la molla dal perno in cui si trova, senza riportare
++   * il perno al centro di scatto (era un saltino di lato) */
++  {
++    double ax = 0.5, ay = 0.5;
++
++    _gtk_widget_jelly_get_anchor (widget, &ax, &ay);
++    _gtk_widget_jelly_pull_at (widget, 1.0, 1.0, ax, ay, 300.0, 8.0);
++  }
++}
++
+ static void
+ gtk_button_init (GtkButton *button)
+ {
+@@ -473,6 +670,25 @@
+   gtk_event_controller_set_propagation_phase (GTK_EVENT_CONTROLLER (priv->gesture), GTK_PHASE_CAPTURE);
+   gtk_widget_add_controller (GTK_WIDGET (button), GTK_EVENT_CONTROLLER (priv->gesture));
+ 
++
++  {
++    GtkGesture *dot_drag = gtk_gesture_drag_new ();
++
++    gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (dot_drag), GDK_BUTTON_PRIMARY);
++    g_signal_connect (dot_drag, "drag-update", G_CALLBACK (pulsar_dot_drag_update), button);
++    g_signal_connect (dot_drag, "drag-end", G_CALLBACK (pulsar_dot_drag_end), button);
++    gtk_event_controller_set_propagation_phase (GTK_EVENT_CONTROLLER (dot_drag), GTK_PHASE_CAPTURE);
++    gtk_widget_add_controller (GTK_WIDGET (button), GTK_EVENT_CONTROLLER (dot_drag));
++  }
++
++  {
++    GtkEventController *motion = gtk_event_controller_motion_new ();
++
++    g_signal_connect (motion, "enter", G_CALLBACK (pulsar_dot_motion_enter), button);
++    g_signal_connect (motion, "leave", G_CALLBACK (pulsar_dot_motion_leave), button);
++    gtk_widget_add_controller (GTK_WIDGET (button), motion);
++  }
++
+   key_controller = gtk_event_controller_key_new ();
+   g_signal_connect (key_controller, "key-pressed", G_CALLBACK (key_controller_key_pressed_cb), button);
+   g_signal_connect (key_controller, "key-released", G_CALLBACK (key_controller_key_released_cb), button);
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkcheckbutton.c gtk-4.24.2/gtk/gtkcheckbutton.c
+--- pristine-4.24.2/gtk/gtkcheckbutton.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkcheckbutton.c	2026-11-30 18:55:22.549412715 +0100
+@@ -378,6 +378,13 @@
+                   double           y,
+                   GtkWidget       *widget)
+ {
++  GtkCheckButton *self = GTK_CHECK_BUTTON (widget);
++  GtkCheckButtonPrivate *priv = gtk_check_button_get_instance_private (self);
++
++  /* jelly: squash the indicator only, so a wide row with a label does not
++   * look like it is bending toward the label */
++  _gtk_widget_jelly_pull (priv->indicator_widget, 0.900, 0.880, 1500.0, 28.0);
++
+   if (gtk_widget_get_focus_on_click (widget) && !gtk_widget_has_focus (widget))
+     gtk_widget_grab_focus (widget);
+ }
+@@ -392,6 +399,9 @@
+   GtkCheckButton *self = GTK_CHECK_BUTTON (widget);
+   GtkCheckButtonPrivate *priv = gtk_check_button_get_instance_private (self);
+ 
++  /* jelly: release, the spring wobbles back */
++  _gtk_widget_jelly_pull (priv->indicator_widget, 1.0, 1.0, 780.0, 15.0);
++
+   if (priv->active && (priv->group_prev || priv->group_next))
+     return;
+ 
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkentry.c gtk-4.24.2/gtk/gtkentry.c
+--- pristine-4.24.2/gtk/gtkentry.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkentry.c	2026-11-30 18:55:22.550257083 +0100
+@@ -1480,10 +1480,23 @@
+                       double           y,
+                       gpointer         user_data)
+ {
++  /* jelly: the field gives under the click, like a button */
++  _gtk_widget_jelly_pull (GTK_WIDGET (user_data), 0.970, 0.970, 1100.0, 20.0);
++
+   gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+ }
+ 
+ static void
++catchall_click_release (GtkGestureClick *gesture,
++                        int              n_press,
++                        double           x,
++                        double           y,
++                        gpointer         user_data)
++{
++  _gtk_widget_jelly_pull (GTK_WIDGET (user_data), 1.0, 1.0, 560.0, 14.0);
++}
++
++static void
+ gtk_entry_init (GtkEntry *entry)
+ {
+   GtkEntryPrivate *priv = gtk_entry_get_instance_private (entry);
+@@ -1497,6 +1510,8 @@
+   catchall = gtk_gesture_click_new ();
+   g_signal_connect (catchall, "pressed",
+                     G_CALLBACK (catchall_click_press), entry);
++  g_signal_connect (catchall, "released",
++                    G_CALLBACK (catchall_click_release), entry);
+   gtk_widget_add_controller (GTK_WIDGET (entry),
+                              GTK_EVENT_CONTROLLER (catchall));
+ 
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkprivate.h gtk-4.24.2/gtk/gtkprivate.h
+--- pristine-4.24.2/gtk/gtkprivate.h	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkprivate.h	2026-11-30 18:55:22.551046918 +0100
+@@ -157,6 +157,14 @@
+                                      GdkCrossingMode  mode,
+                                      GdkDrop         *drop);
+ 
++/* Pulsar: accent color of the desktop, used to tint the liquid glass */
++void _gtk_pulsar_accent_color (GdkRGBA *color);
++void _gtk_pulsar_draw_glass_liquid (cairo_t       *cr,
++                                    double         width,
++                                    double         height,
++                                    GtkOrientation orientation,
++                                    double         track_px);
++
+ #ifdef G_OS_WIN32
+ 
+ void _gtk_load_dll_with_libgtk3_manifest (const wchar_t *dllname);
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkrange.c gtk-4.24.2/gtk/gtkrange.c
+--- pristine-4.24.2/gtk/gtkrange.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkrange.c	2026-11-30 19:37:12.345814190 +0100
+@@ -38,6 +38,7 @@
+ #include "gtkgesturedrag.h"
+ #include "gtkgesturelongpressprivate.h"
+ #include "gtkgestureclick.h"
++#include "gtksettingsprivate.h"
+ #include "gtkgizmoprivate.h"
+ #include "gtkmarshalers.h"
+ #include "gtkorientable.h"
+@@ -129,6 +130,25 @@
+ 
+   GtkScrollType autoscroll_mode;
+   guint autoscroll_id;
++
++  /* Pulsar jelly physics: velocity in px/s sampled from the drag gesture */
++  gint64 jelly_last_time;
++  double jelly_last_x;
++  double jelly_last_y;
++  double jelly_velocity;
++  guint  jelly_tick;
++
++  /* Pulsar: animated slide to the clicked position */
++  double anim_from;
++  double anim_to;
++  gint64 anim_start;
++  guint  anim_tick;
++
++  /* Pulsar glass platter growth (0 = resting handle, 1 = pressed glass) */
++  double glass_t;
++  double glass_v;
++  gint64 glass_last;
++  guint  glass_tick;
+ };
+ 
+ 
+@@ -1734,6 +1754,420 @@
+   GTK_WIDGET_CLASS (gtk_range_parent_class)->direction_changed (widget, previous_direction);
+ }
+ 
++/* ===================== Pulsar glass platter =====================
++ * A piece of liquid glass drawn *behind* the handle (the handle itself stays
++ * an opaque white pill, like Apple's knob inside its glass capsule): frost,
++ * a bloom on top, an inner shade at the bottom, a bright rim and a soft drop
++ * shadow. It is drawn by the trough so it sits under the slider child.
++ */
++
++static gboolean
++range_glass_active (GtkRange *range)
++{
++  /* "dragging" is set by range_grab_add() on press, "sliding" by the
++   * animated jump, so this matches exactly the pressed states in CSS.
++   * The drawn capsule is opt-in ("jelly-capsule"): without it the slider
++   * keeps the glass of the theme and only the spring moves it. */
++  if (!gtk_widget_has_css_class (GTK_WIDGET (range), "jelly-capsule"))
++    return FALSE;
++
++  return gtk_widget_has_css_class (GTK_WIDGET (range), "dragging") ||
++         gtk_widget_has_css_class (GTK_WIDGET (range), "sliding");
++}
++
++static gboolean
++range_glass_tick (GtkWidget     *widget,
++                  GdkFrameClock *frame_clock,
++                  gpointer       data)
++{
++  GtkRange *range = GTK_RANGE (widget);
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  double target;
++
++  /* The draw is gated on the pressed classes, so a settle after release is
++   * invisible. Stop it right away and start the next press from zero. */
++  if (!range_glass_active (range))
++    {
++      priv->glass_t = 0.0;
++      priv->glass_v = 0.0;
++      priv->glass_last = 0.0;
++      priv->glass_tick = 0;
++      return G_SOURCE_REMOVE;
++    }
++
++  target = 1.0;
++  double now = frame_clock ? gdk_frame_clock_get_frame_time (frame_clock) / 1000000.0
++                           : g_get_monotonic_time () / 1000000.0;
++  double dt = priv->glass_last > 0 ? now - priv->glass_last : 1.0 / 60.0;
++  int i;
++
++  priv->glass_last = now;
++  dt = CLAMP (dt, 0.0, 0.05);
++
++  /* underdamped spring: it overshoots a little, and that is the wobble */
++  for (i = 0; i < 4; i++)
++    {
++      double h = dt * 0.25;
++
++      /* underdamped spring: it overshoots a little, and that is the wobble */
++      priv->glass_v += ((target - priv->glass_t) * 280.0 - priv->glass_v * 11.0) * h;
++      priv->glass_t += priv->glass_v * h;
++    }
++
++  if (fabs (priv->glass_t - target) < 0.002 && fabs (priv->glass_v) < 0.02)
++    {
++      priv->glass_t = target;
++      priv->glass_v = 0.0;
++      priv->glass_last = 0.0;
++
++      if (target == 0.0)
++        {
++          priv->glass_tick = 0;
++          gtk_widget_queue_draw (widget);
++          if (priv->trough_widget)
++            gtk_widget_queue_draw (priv->trough_widget);
++          return G_SOURCE_REMOVE;
++        }
++    }
++
++  gtk_widget_queue_draw (widget);
++  if (priv->trough_widget)
++    gtk_widget_queue_draw (priv->trough_widget);
++
++  return G_SOURCE_CONTINUE;
++}
++
++static void
++range_glass_kick (GtkRange *range)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++
++  if (priv->glass_tick != 0)
++    return;
++
++  priv->glass_last = 0.0;
++
++  /* an impulse, so the capsule snaps open instead of easing open: the
++   * overshoot that follows is the wobble you see on press */
++  if (priv->glass_t < 0.05)
++    priv->glass_v = 22.0;
++
++  priv->glass_tick = gtk_widget_add_tick_callback (GTK_WIDGET (range),
++                                                   range_glass_tick, NULL, NULL);
++}
++
++/* ===================== Pulsar glass liquid =====================
++ * The liquid of the GTK theme (slider-glass.svg, 80x52 viewBox): a thin line
++ * that flares open in a V groove and turns into the thick rounded bar, drawn
++ * in the system accent colour. The cairo context must have its origin on the
++ * capsule's top-left corner; the function works at any capsule size and both
++ * orientations, so the slider and the switch share exactly the same shape.
++ */
++void
++_gtk_pulsar_draw_glass_liquid (cairo_t       *cr,
++                               double         width,
++                               double         height,
++                               GtkOrientation orientation,
++                               double         track_px)
++{
++  GdkRGBA accent;
++
++  if (width <= 0 || height <= 0)
++    return;
++
++  _gtk_pulsar_accent_color (&accent);
++
++  cairo_save (cr);
++
++  if (orientation == GTK_ORIENTATION_VERTICAL)
++    {
++      cairo_scale (cr, width / 52.0, height / 80.0);
++      cairo_translate (cr, 52.0, 0.0);
++      cairo_rotate (cr, G_PI / 2.0);
++    }
++  else
++    {
++      cairo_scale (cr, width / 80.0, height / 52.0);
++    }
++
++  /* The bar is exactly as thick as the track outside (track_px, converted to
++   * the 52-unit space of the capsule), so the blue line runs through the rim
++   * without changing thickness. The V is the local flare at the rim: its base
++   * stays 18 units (it has to stay visible), and it melts into the bar with a
++   * monotonic curve, so there is no hump where the taper starts. */
++  {
++    double bar = CLAMP (track_px * 52.0 / height, 5.0, 26.0);
++    double mouth = MAX (18.0, bar * 1.6);
++    double bt = 26.0 - bar * 0.5;
++    double bb = 26.0 + bar * 0.5;
++    double mt = 26.0 - mouth * 0.5;
++    double mb = 26.0 + mouth * 0.5;
++
++    cairo_move_to (cr, 0.0, mt);
++    cairo_curve_to (cr, 2.0, mt, 11.0, bt, 14.0, bt);
++    cairo_line_to (cr, 46.0, bt);
++    cairo_arc (cr, 46.0, 26.0, bar * 0.5, -G_PI / 2.0, G_PI / 2.0);
++    cairo_line_to (cr, 14.0, bb);
++    cairo_curve_to (cr, 11.0, bb, 2.0, mb, 0.0, mb);
++    cairo_close_path (cr);
++  }
++
++  cairo_set_source_rgba (cr, accent.red, accent.green, accent.blue, 1.0);
++  cairo_fill (cr);
++
++  cairo_restore (cr);
++}
++
++/* The glass takes its colour from the desktop scheme: on a light UI the body
++ * is smoked black (as it was), on a dark UI it turns white. */
++static gboolean
++pulsar_glass_is_light (void)
++{
++  GtkSettings *settings = gtk_settings_get_default ();
++  gint scheme;
++  gboolean prefer_dark;
++
++  if (!settings)
++    return TRUE;
++
++  g_object_get (settings,
++                "gtk-interface-color-scheme", &scheme,
++                "gtk-application-prefer-dark-theme", &prefer_dark,
++                NULL);
++
++  if (scheme == GTK_INTERFACE_COLOR_SCHEME_DARK)
++    return FALSE;
++  if (scheme == GTK_INTERFACE_COLOR_SCHEME_LIGHT)
++    return TRUE;
++
++  return !prefer_dark;
++}
++
++static void
++snapshot_glass_liquid (GtkSnapshot   *snapshot,
++                       const graphene_rect_t *b,
++                       GtkOrientation  orientation,
++                       double          track_px)
++{
++  cairo_t *cr = gtk_snapshot_append_cairo (snapshot, b);
++
++  cairo_save (cr);
++  cairo_translate (cr, b->origin.x, b->origin.y);
++  _gtk_pulsar_draw_glass_liquid (cr, b->size.width, b->size.height,
++                                 orientation, track_px);
++  cairo_restore (cr);
++}
++
++static void
++range_draw_glass (GtkRange    *range,
++                  GtkWidget   *gizmo,
++                  GtkSnapshot *snapshot)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  graphene_rect_t b;
++  GskRoundedRect outline;
++  GdkRGBA shadow = { 0.0f, 0.0f, 0.0f, 0.26f };
++  GdkRGBA rim[4];
++  float widths[4];
++  GskColorStop body[3];
++  GskColorStop bloom[3];
++  GdkRGBA accent;
++  graphene_point_t start, end;
++
++  double t;
++  double grow;
++  double jx = 1.0, jy = 1.0;
++
++  /* first frame with the pressed class: start the growth */
++  if (priv->glass_tick == 0 && range_glass_active (range))
++    priv->glass_tick = gtk_widget_add_tick_callback (GTK_WIDGET (range),
++                                                     range_glass_tick, NULL, NULL);
++
++  t = priv->glass_t;
++
++  /* Only while pressed. After release the underdamped spring rings through
++   * zero, so a plain "t > 0" test would pop the capsule on and off at almost
++   * full size: that was the white<->glass flicker. The handle turns white in
++   * the same frame the class goes away, so this is one clean swap. */
++  if (!range_glass_active (range) || t <= 0.002)
++    return;
++
++  if (GTK_IS_COLOR_SCALE (gtk_widget_get_parent (gizmo)))
++    return;
++
++  if (!gtk_widget_compute_bounds (priv->slider_widget, gizmo, &b))
++    return;
++
++  /* The knob of the reference: a rounded lens, not a circle (a circle read too
++   * "bubble"). Only the pressed capsule is 40x34: the handle at rest keeps its
++   * 30x20 pill in CSS, so this height is what you see under the finger. */
++  grow = 0.86 + 0.14 * t;
++
++  {
++    double cx = b.origin.x + b.size.width * 0.5;
++    double cy = b.origin.y + b.size.height * 0.5;
++    double w = 40.0 * grow;
++    double h = 34.0 * grow;
++
++    graphene_rect_init (&b, cx - w * 0.5, cy - h * 0.5, w, h);
++  }
++
++  if (b.size.width <= 0 || b.size.height <= 0)
++    return;
++
++  /* the glass squashes with the handle while dragging */
++  if (_gtk_widget_jelly_get_scale (priv->slider_widget, &jx, &jy))
++    {
++      double cx = b.origin.x + b.size.width * 0.5;
++      double cy = b.origin.y + b.size.height * 0.5;
++      double w = b.size.width * jx;
++      double h = b.size.height * jy;
++
++      graphene_rect_init (&b, cx - w * 0.5, cy - h * 0.5, w, h);
++    }
++
++  if (b.size.width <= 0 || b.size.height <= 0)
++    return;
++
++  /* nearly a capsule: 0.48 of the short side, so the corners are round and the
++   * lens does not look squared off */
++  gsk_rounded_rect_init_from_rect (&outline, &b,
++                                   MIN (b.size.width, b.size.height) * 0.48f);
++
++  gtk_snapshot_append_outset_shadow (snapshot, &outline, &shadow, 0.0f, 5.0f, 0.0f, 14.0f);
++
++  gtk_snapshot_push_rounded_clip (snapshot, &outline);
++
++  _gtk_pulsar_accent_color (&accent);
++
++  /* Dark glass, like the reference: smoked black body, slightly lighter in the
++   * middle, a little deeper at the bottom. No white wash at all. */
++  {
++    gboolean light = pulsar_glass_is_light ();
++    float c = light ? 0.0f : 1.0f;
++
++    /* dark desktop: one flat white veil over the whole pill, no gradient.
++     * light desktop: the black wash with its vertical reflection. */
++    body[0].offset = 0.0;
++    body[0].color = (GdkRGBA) { c, c, c, light ? 0.18f : 0.14f };
++    body[1].offset = 0.50;
++    body[1].color = (GdkRGBA) { c, c, c, light ? 0.09f : 0.14f };
++    body[2].offset = 1.0;
++    body[2].color = (GdkRGBA) { c, c, c, light ? 0.23f : 0.14f };
++  }
++
++  start = GRAPHENE_POINT_INIT (b.origin.x, b.origin.y);
++  end = GRAPHENE_POINT_INIT (b.origin.x, b.origin.y + b.size.height);
++  gtk_snapshot_append_linear_gradient (snapshot, &b, &start, &end, body, 3);
++
++  /* The liquid sits *inside* the glass: it is drawn in a rect inset by 2px and
++   * clipped to that same rounded rect, so neither the bar nor the blur halo can
++   * cross the rim (before, the flare started on the very edge and the halo bled
++   * out of the pill). Twice: the blurred copy is the glow, the crisp one is the
++   * core. */
++  {
++    graphene_rect_t lb = b;
++    GskRoundedRect lclip;
++    /* the visible line: the trough plus the 1px margin of its fill/highlight */
++    double track = (priv->orientation == GTK_ORIENTATION_VERTICAL
++                    ? gtk_widget_get_width (gizmo)
++                    : gtk_widget_get_height (gizmo)) + 2.0;
++
++    graphene_rect_inset (&lb, 2.0f, 2.0f);
++    gsk_rounded_rect_init_from_rect (&lclip, &lb,
++                                     MIN (lb.size.width, lb.size.height) * 0.48f);
++
++    gtk_snapshot_push_rounded_clip (snapshot, &lclip);
++
++    gtk_snapshot_push_blur (snapshot, 2.0);
++    snapshot_glass_liquid (snapshot, &lb, priv->orientation, track);
++    gtk_snapshot_pop (snapshot);
++
++    snapshot_glass_liquid (snapshot, &lb, priv->orientation, track);
++
++    gtk_snapshot_pop (snapshot);
++  }
++
++  /* Two reflections, not a soft wash: bright right on the edge, then a quick
++   * fall to nothing within 12% of the height. The three stops are what give the
++   * visible step where each reflection starts. */
++  bloom[0].offset = 0.0;
++  bloom[0].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.52f };
++  bloom[1].offset = 0.45;
++  bloom[1].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.14f };
++  bloom[2].offset = 1.0;
++  bloom[2].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.0f };
++
++  {
++    /* On the dark desktop the reflections live strictly *inside* the pill. The
++     * bands are clipped to an inner rounded rect, inset on every side (the old
++     * vertical-only inset still touched the border where it curves at the two
++     * ends). The border itself is drawn after, outside this clip, and stays
++     * clean. */
++    double inset = pulsar_glass_is_light () ? 0.0
++                                            : MAX (3.5, b.size.height * 0.10);
++    graphene_rect_t gb;
++
++    bloom[1].offset = 0.45;
++
++    if (inset > 0)
++      {
++        graphene_rect_t ib = b;
++        GskRoundedRect iclip;
++
++        graphene_rect_inset (&ib, inset, inset);
++        gsk_rounded_rect_init_from_rect (&iclip, &ib,
++                                         MIN (ib.size.width, ib.size.height) * 0.48f);
++        gtk_snapshot_push_rounded_clip (snapshot, &iclip);
++      }
++
++    gb = b;
++    gb.size.height = b.size.height * 0.18;
++    gb.origin.y = b.origin.y + inset;
++
++    bloom[0].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.52f };
++    bloom[2].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.0f };
++
++    start = GRAPHENE_POINT_INIT (gb.origin.x, gb.origin.y);
++    end = GRAPHENE_POINT_INIT (gb.origin.x, gb.origin.y + gb.size.height);
++    gtk_snapshot_append_linear_gradient (snapshot, &gb, &start, &end, bloom, 3);
++
++    bloom[0].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.0f };
++    bloom[1].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.12f };
++    bloom[2].color = (GdkRGBA) { 1.0f, 1.0f, 1.0f, 0.48f };
++
++    gb.origin.y = b.origin.y + b.size.height - inset - gb.size.height;
++
++    start = GRAPHENE_POINT_INIT (gb.origin.x, gb.origin.y);
++    end = GRAPHENE_POINT_INIT (gb.origin.x, gb.origin.y + gb.size.height);
++    gtk_snapshot_append_linear_gradient (snapshot, &gb, &start, &end, bloom, 3);
++
++    if (inset > 0)
++      gtk_snapshot_pop (snapshot);
++  }
++
++  gtk_snapshot_pop (snapshot); /* clip */
++
++  /* Grey outline, softer than black: the brightness comes from the two
++   * reflections inside, not from the border. */
++  widths[0] = 1.6f;
++  widths[1] = 1.6f;
++  widths[2] = 1.6f;
++  widths[3] = 1.6f;
++  {
++    /* one border for both schemes: the dark one from before the white veil,
++     * same colour and same 1.6px width, no per-scheme variant */
++    GdkRGBA border = { 0.07f, 0.07f, 0.07f, 0.55f };
++
++    rim[0] = border;
++    rim[1] = border;
++    rim[2] = border;
++    rim[3] = border;
++  }
++
++  gtk_snapshot_append_border (snapshot, &outline, widths, rim);
++}
++
+ static void
+ gtk_range_render_trough (GtkGizmo    *gizmo,
+                          GtkSnapshot *snapshot)
+@@ -1770,7 +2204,186 @@
+       gtk_snapshot_pop (snapshot);
+     }
+ 
+-  gtk_widget_snapshot_child (GTK_WIDGET (gizmo), priv->slider_widget, snapshot);
++  range_draw_glass (range, GTK_WIDGET (gizmo), snapshot);
++
++  /* While the capsule is on screen the theme's own knob (and its active SVG)
++   * must not be painted over it. This used to be done by CSS inside the demo
++   * only; doing it here makes every app behave the same. */
++  if (!(range_glass_active (range) &&
++        priv->glass_t > 0.002 &&
++        !GTK_IS_COLOR_SCALE (GTK_WIDGET (range))))
++    gtk_widget_snapshot_child (GTK_WIDGET (gizmo), priv->slider_widget, snapshot);
++}
++
++/* ===================== Pulsar animated slide =====================
++ * A click on the trough does not teleport the handle: the value is tweened
++ * with an ease-out curve and the handle keeps the pressed glass look for the
++ * whole slide.
++ */
++
++#define RANGE_SLIDE_DURATION 0.22
++
++static gboolean
++range_anim_tick (GtkWidget     *widget,
++                 GdkFrameClock *frame_clock,
++                 gpointer       data)
++{
++  GtkRange *range = GTK_RANGE (widget);
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  double t = (g_get_monotonic_time () - priv->anim_start) / 1000000.0 / RANGE_SLIDE_DURATION;
++
++  if (t >= 1.0)
++    {
++      gtk_adjustment_set_value (priv->adjustment, priv->anim_to);
++      priv->anim_tick = 0;
++      gtk_widget_remove_css_class (widget, "sliding");
++      range_glass_kick (range);
++      return G_SOURCE_REMOVE;
++    }
++
++  {
++    double eased = 1.0 - pow (1.0 - t, 3.0);
++
++    gtk_adjustment_set_value (priv->adjustment,
++                              priv->anim_from + (priv->anim_to - priv->anim_from) * eased);
++  }
++
++  return G_SOURCE_CONTINUE;
++}
++
++static void
++range_anim_stop (GtkRange *range)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++
++  if (priv->anim_tick == 0)
++    return;
++
++  gtk_widget_remove_tick_callback (GTK_WIDGET (range), priv->anim_tick);
++  priv->anim_tick = 0;
++  gtk_widget_remove_css_class (GTK_WIDGET (range), "sliding");
++  range_glass_kick (range);
++}
++
++static void
++range_anim_to_value (GtkRange *range,
++                     double    target)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  double lower = gtk_adjustment_get_lower (priv->adjustment);
++  double upper = gtk_adjustment_get_upper (priv->adjustment) -
++                 gtk_adjustment_get_page_size (priv->adjustment);
++
++  if (upper < lower)
++    upper = lower;
++
++  priv->anim_from = gtk_adjustment_get_value (priv->adjustment);
++  priv->anim_to = CLAMP (target, lower, upper);
++  priv->anim_start = g_get_monotonic_time ();
++
++  gtk_widget_add_css_class (GTK_WIDGET (range), "sliding");
++  range_glass_kick (range);
++
++  if (priv->anim_tick != 0)
++    gtk_widget_remove_tick_callback (GTK_WIDGET (range), priv->anim_tick);
++
++  priv->anim_tick = gtk_widget_add_tick_callback (GTK_WIDGET (range),
++                                                  range_anim_tick, NULL, NULL);
++}
++
++/* ===================== Pulsar jelly physics ===================== */
++
++/* Pressed and still = no deformation at all (the capsule grows with its own
++ * spring); the squash then grows with the drag speed. Springy, as before. */
++#define RANGE_JELLY_BASE_GROW_X  0.200
++#define RANGE_JELLY_BASE_GROW_Y  0.080
++#define RANGE_JELLY_MAX_STRETCH  0.320
++#define RANGE_JELLY_RAIL_BASE    0.000
++#define RANGE_JELLY_RAIL_MAX     0.000
++#define RANGE_JELLY_SPEED_REF    1800.0
++
++static void range_jelly_pull (GtkRange *range, double normalized_speed);
++
++static gboolean
++range_jelly_tick (GtkWidget     *widget,
++                  GdkFrameClock *frame_clock,
++                  gpointer       data)
++{
++  GtkRange *range = GTK_RANGE (widget);
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  gint64 now = g_get_monotonic_time ();
++
++  if (priv->grab_location == NULL && priv->jelly_velocity < 3.0)
++    {
++      priv->jelly_tick = 0;
++      return G_SOURCE_REMOVE;
++    }
++
++  if (now - priv->jelly_last_time > 55000)
++    priv->jelly_velocity *= 0.55;
++
++  range_jelly_pull (range, CLAMP (priv->jelly_velocity / RANGE_JELLY_SPEED_REF, 0.0, 1.0));
++
++  return G_SOURCE_CONTINUE;
++}
++
++static void
++range_jelly_pull (GtkRange *range,
++                  double    normalized_speed)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  gboolean grabbing = priv->grab_location != NULL;
++  double grow_x = grabbing ? RANGE_JELLY_BASE_GROW_X : 0.0;
++  double grow_y = grabbing ? RANGE_JELLY_BASE_GROW_Y : 0.0;
++  double stretch = grabbing ? RANGE_JELLY_MAX_STRETCH * normalized_speed : 0.0;
++  double rail = grabbing ? RANGE_JELLY_RAIL_BASE + RANGE_JELLY_RAIL_MAX * normalized_speed : 0.0;
++  double sx = 1.0 + grow_x + stretch;
++  double sy = 1.0 + grow_y - stretch * 0.72;
++
++  if (priv->orientation == GTK_ORIENTATION_VERTICAL)
++    {
++      _gtk_widget_jelly_pull (priv->slider_widget, sy, sx, 620.0, 12.0);
++      _gtk_widget_jelly_pull (priv->trough_widget, 1.0 - rail, 1.0, 520.0, 14.0);
++    }
++  else
++    {
++      _gtk_widget_jelly_pull (priv->slider_widget, sx, sy, 620.0, 12.0);
++      _gtk_widget_jelly_pull (priv->trough_widget, 1.0, 1.0 - rail, 520.0, 14.0);
++    }
++}
++
++static void
++range_jelly_track (GtkRange *range,
++                   double    offset_x,
++                   double    offset_y)
++{
++  GtkRangePrivate *priv = gtk_range_get_instance_private (range);
++  gint64 now = g_get_monotonic_time ();
++
++  if (priv->jelly_last_time != 0)
++    {
++      double dt = (now - priv->jelly_last_time) / 1000000.0;
++
++      if (dt > 0.0001)
++        {
++          double dx = offset_x - priv->jelly_last_x;
++          double dy = offset_y - priv->jelly_last_y;
++          double speed = MIN (sqrt (dx * dx + dy * dy) / dt, 4000.0);
++          double alpha = 1.0 - exp (-dt / 0.060);
++
++          /* Pointer offsets arrive quantized, so a per-event average makes the
++           * squish jump between two sizes. Low-pass over ~60ms instead. */
++          priv->jelly_velocity += (speed - priv->jelly_velocity) * CLAMP (alpha, 0.0, 1.0);
++        }
++    }
++
++  priv->jelly_last_time = now;
++  priv->jelly_last_x = offset_x;
++  priv->jelly_last_y = offset_y;
++
++  if (priv->jelly_tick == 0)
++    priv->jelly_tick = gtk_widget_add_tick_callback (GTK_WIDGET (range),
++                                                     range_jelly_tick, NULL, NULL);
+ }
+ 
+ static void
+@@ -1787,6 +2400,19 @@
+   priv->grab_location = location;
+ 
+   gtk_widget_add_css_class (GTK_WIDGET (range), "dragging");
++
++  priv->jelly_velocity = 0.0;
++  priv->jelly_last_time = 0;
++  /* the growth is the *target* of the spring here: the jelly tick keeps
++   * pulling towards it every frame, so a one-off kick would be overwritten
++   * on the very next frame (that is why no wobble was visible before). */
++  range_jelly_pull (range, 0.0);
++
++  range_glass_kick (range);
++
++  if (priv->jelly_tick == 0)
++    priv->jelly_tick = gtk_widget_add_tick_callback (GTK_WIDGET (range),
++                                                     range_jelly_tick, NULL, NULL);
+ }
+ 
+ static void
+@@ -1816,6 +2442,10 @@
+   update_zoom_state (range, FALSE);
+ 
+   gtk_widget_remove_css_class (GTK_WIDGET (range), "dragging");
++
++  priv->jelly_velocity = 0.0;
++  range_jelly_pull (range, 0.0);
++  range_glass_kick (range);
+ }
+ 
+ static GtkScrollType
+@@ -2068,6 +2698,9 @@
+     }
+   else if (mouse_location == priv->trough_widget &&
+            (source == GDK_SOURCE_TOUCHSCREEN ||
++            /* Pulsar: a plain press anywhere on the scale jumps the handle
++             * under the pointer, so a click without a drag still works. */
++            (!shift_pressed && button == GDK_BUTTON_PRIMARY) ||
+             (primary_warps && !shift_pressed && button == GDK_BUTTON_PRIMARY) ||
+             (!primary_warps && shift_pressed && button == GDK_BUTTON_PRIMARY) ||
+             (!primary_warps && button == GDK_BUTTON_MIDDLE)))
+@@ -2092,7 +2725,9 @@
+ 
+       range_grab_add (range, priv->slider_widget);
+ 
+-      update_slider_position (range, x, y);
++      range_anim_to_value (range,
++                           coord_to_value (range,
++                                           priv->orientation == GTK_ORIENTATION_VERTICAL ? y : x));
+     }
+   else if (mouse_location == priv->trough_widget &&
+            ((primary_warps && shift_pressed && button == GDK_BUTTON_PRIMARY) ||
+@@ -2459,6 +3094,8 @@
+       mouse_x = start_x + offset_x;
+       mouse_y = start_y + offset_y;
+       priv->in_drag = TRUE;
++      range_anim_stop (range);
++      range_jelly_track (range, offset_x, offset_y);
+       update_autoscroll_mode (range, mouse_x, mouse_y);
+ 
+       if (priv->autoscroll_mode == GTK_SCROLL_NONE)
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkscale.c gtk-4.24.2/gtk/gtkscale.c
+--- pristine-4.24.2/gtk/gtkscale.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkscale.c	2026-11-30 19:37:12.344944914 +0100
+@@ -821,6 +821,10 @@
+ static void
+ gtk_scale_init (GtkScale *scale)
+ {
++  /* Pulsar: every scale gets the liquid-glass capsule on press, not just the
++   * demo (the draw is opt-in through this class). */
++  gtk_widget_add_css_class (GTK_WIDGET (scale), "jelly-capsule");
++
+   GtkScalePrivate *priv = gtk_scale_get_instance_private (scale);
+   GtkRange *range = GTK_RANGE (scale);
+ 
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtksettings.c gtk-4.24.2/gtk/gtksettings.c
+--- pristine-4.24.2/gtk/gtksettings.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtksettings.c	2026-11-30 20:05:55.288947798 +0100
+@@ -1088,6 +1088,18 @@
+ 
+   g_object_get (G_OBJECT (settings), "gtk-accent-color", &rgba, NULL);
+ 
++  /* Pulsar: the stock blue accent (#3584e4) is #0086fd here, for good. The
++   * theme files define the same colour, so both the theme and the accent that
++   * libadwaita derives agree on one blue. Only that exact colour is replaced. */
++  if (fabs (rgba->red   - 0x35 / 255.0) < 0.004 &&
++      fabs (rgba->green - 0x84 / 255.0) < 0.004 &&
++      fabs (rgba->blue  - 0xe4 / 255.0) < 0.004)
++    {
++      rgba->red   = 0x00 / 255.0;
++      rgba->green = 0x86 / 255.0;
++      rgba->blue  = 0xfd / 255.0;
++    }
++
+   value = gtk_css_color_value_new_from_rgba (rgba);
+ 
+   gdk_rgba_free (rgba);
+@@ -1156,6 +1168,86 @@
+   return new_cascade;
+ }
+ 
++
++/* ===================== Pulsar: our own CSS =====================
++ * Loaded above everything else (USER + 100) from
++ * $XDG_CONFIG_HOME/gtk-4.0/pulsar.css and pulsar-dark.css, so switching or
++ * reinstalling the theme cannot take the accent, the thicker trough and the
++ * switch colour away.
++ */
++static GtkCssProvider *pulsar_provider = NULL;
++static GtkCssProvider *pulsar_dark_provider = NULL;
++
++static gboolean
++pulsar_settings_is_dark (GtkSettings *settings)
++{
++  int scheme = GTK_INTERFACE_COLOR_SCHEME_DEFAULT;
++  gboolean prefer_dark = FALSE;
++  char *theme_name = NULL;
++
++  g_object_get (settings,
++                "gtk-interface-color-scheme", &scheme,
++                "gtk-application-prefer-dark-theme", &prefer_dark,
++                "gtk-theme-name", &theme_name,
++                NULL);
++
++  if (scheme == GTK_INTERFACE_COLOR_SCHEME_DARK)
++    {
++      g_free (theme_name);
++      return TRUE;
++    }
++  if (scheme == GTK_INTERFACE_COLOR_SCHEME_LIGHT)
++    {
++      g_free (theme_name);
++      return FALSE;
++    }
++
++  /* Il cambio chiaro/scuro di GNOME spesso cambia solo il NOME del tema
++   * (MacTahoe-Dark <-> MacTahoe-Light) e lascia color-scheme a DEFAULT:
++   * quindi il nome conta almeno quanto prefer-dark. */
++  if (theme_name != NULL)
++    {
++      gboolean dark = strstr (theme_name, "Dark") != NULL ||
++                      strstr (theme_name, "-dark") != NULL;
++      gboolean light = g_str_has_suffix (theme_name, "Light") ||
++                       strstr (theme_name, "-light") != NULL;
++
++      if (dark || light)
++        {
++          g_free (theme_name);
++          return dark;
++        }
++    }
++
++  g_free (theme_name);
++
++  return prefer_dark;
++}
++
++static void
++pulsar_css_update (GtkSettings *settings)
++{
++  char *path;
++
++  if (pulsar_provider == NULL)
++    {
++      pulsar_provider = gtk_css_provider_new ();
++      pulsar_dark_provider = gtk_css_provider_new ();
++    }
++
++  path = g_build_filename (g_get_user_config_dir (), "gtk-4.0", "pulsar.css", NULL);
++  if (g_file_test (path, G_FILE_TEST_IS_REGULAR))
++    gtk_css_provider_load_from_path (pulsar_provider, path);
++  g_free (path);
++
++  path = g_build_filename (g_get_user_config_dir (), "gtk-4.0", "pulsar-dark.css", NULL);
++  if (pulsar_settings_is_dark (settings) && g_file_test (path, G_FILE_TEST_IS_REGULAR))
++    gtk_css_provider_load_from_path (pulsar_dark_provider, path);
++  else
++    gtk_css_provider_load_from_string (pulsar_dark_provider, "");
++  g_free (path);
++}
++
+ static void
+ settings_init_style (GtkSettings *settings)
+ {
+@@ -1210,6 +1302,16 @@
+                                    GTK_STYLE_PROVIDER (css_provider),
+                                    GTK_STYLE_PROVIDER_PRIORITY_USER);
+ 
++  pulsar_css_update (settings);
++
++  _gtk_style_cascade_add_provider (cascade,
++                                   GTK_STYLE_PROVIDER (pulsar_provider),
++                                   GTK_STYLE_PROVIDER_PRIORITY_USER + 100);
++
++  _gtk_style_cascade_add_provider (cascade,
++                                   GTK_STYLE_PROVIDER (pulsar_dark_provider),
++                                   GTK_STYLE_PROVIDER_PRIORITY_USER + 110);
++
+   _gtk_style_cascade_add_provider (cascade,
+                                    GTK_STYLE_PROVIDER (settings),
+                                    GTK_STYLE_PROVIDER_PRIORITY_SETTINGS);
+@@ -1234,6 +1336,10 @@
+   if (!pspec)
+     return;
+ 
++  if (g_strcmp0 (name, "gtk-interface-color-scheme") == 0 ||
++      g_strcmp0 (name, "gtk-application-prefer-dark-theme") == 0)
++    pulsar_css_update (settings);
++
+   if (settings_update_xsetting (settings, pspec, TRUE))
+     g_object_notify_by_pspec (G_OBJECT (settings), pspec);
+ }
+@@ -1800,6 +1906,11 @@
+ 
+   g_free (theme_name);
+   g_free (theme_variant);
++
++  /* Pulsar: il tema puo' cambiare anche solo di nome (MacTahoe-Dark <->
++   * MacTahoe-Light), senza toccare color-scheme: ricaricare qui il nostro CSS
++   * mantiene il verde/il blu giusti dopo ogni switch. */
++  pulsar_css_update (settings);
+ }
+ 
+ const cairo_font_options_t *
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkswitch.c gtk-4.24.2/gtk/gtkswitch.c
+--- pristine-4.24.2/gtk/gtkswitch.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkswitch.c	2026-11-30 18:55:22.554484569 +0100
+@@ -76,6 +76,7 @@
+ #include "gtkswitch.h"
+ 
+ #include "gtkactionable.h"
++#include "gtkwidgetprivate.h"
+ #include "gtkactionhelperprivate.h"
+ #include "gtkgestureclick.h"
+ #include "gtkgesturepan.h"
+@@ -87,6 +88,7 @@
+ #include "gtkprivate.h"
+ #include "gtkprogresstrackerprivate.h"
+ #include "gtksettingsprivate.h"
++#include "gtksnapshot.h"
+ #include "gtkwidgetprivate.h"
+ 
+ typedef struct _GtkSwitchClass   GtkSwitchClass;
+@@ -111,6 +113,11 @@
+   GtkWidget *on_image;
+   GtkWidget *off_image;
+   GtkWidget *slider;
++
++  gint64 jelly_last_time;
++  double jelly_last_offset;
++  double jelly_last_speed;
++
+ };
+ 
+ struct _GtkSwitchClass
+@@ -220,6 +227,16 @@
+ }
+ 
+ static void
++gtk_switch_snapshot (GtkWidget   *widget,
++                     GtkSnapshot *snapshot)
++{
++  /* Nothing of ours on top any more: the switch is drawn entirely by the
++   * theme (track, hue, handle, pressed state). We only keep the jelly, which
++   * is a transform of the handle child applied by GtkWidget itself. */
++  GTK_WIDGET_CLASS (gtk_switch_parent_class)->snapshot (widget, snapshot);
++}
++
++static void
+ gtk_switch_click_gesture_pressed (GtkGestureClick *gesture,
+                                   int              n_press,
+                                   double           x,
+@@ -228,6 +245,14 @@
+ {
+   graphene_rect_t switch_bounds;
+ 
++  /* jelly: the handle gives under the finger, no matter where the press lands
++   * (handle or track background) */
++  self->jelly_last_time = 0;
++  self->jelly_last_offset = 0.0;
++  self->jelly_last_speed = 0.0;
++  _gtk_widget_jelly_pull (self->slider, 1.200, 1.320, 700.0, 8.0);
++
++
+   if (!gtk_widget_compute_bounds (GTK_WIDGET (self), GTK_WIDGET (self), &switch_bounds))
+     return;
+ 
+@@ -250,6 +275,11 @@
+ 
+   sequence = gtk_gesture_single_get_current_sequence (GTK_GESTURE_SINGLE (gesture));
+ 
++  /* jelly: spring back, the spring keeps whatever speed the drag built up */
++  self->jelly_last_time = 0;
++  _gtk_widget_jelly_pull (self->slider, 1.0, 1.0, 620.0, 11.0);
++
++
+   if (gtk_widget_contains (GTK_WIDGET (self), x, y) &&
+       gtk_gesture_handles_sequence (GTK_GESTURE (gesture), sequence))
+     {
+@@ -269,6 +299,44 @@
+ 
+   width = gtk_widget_get_width (widget);
+ 
++  /* jelly: squash proportional to how fast the slider is being dragged */
++  {
++    gint64 now = g_get_monotonic_time ();
++    double d = offset < 0 ? -offset : offset;
++    double prev = self->jelly_last_offset < 0 ? -self->jelly_last_offset : self->jelly_last_offset;
++
++    if (self->jelly_last_time > 0)
++      {
++        double dt = (now - self->jelly_last_time) / 1000000.0;
++        if (dt > 0.0005 && dt < 0.2)
++          {
++            double v = (d - prev) / dt;
++            double alpha;
++
++            if (v < 0)
++              v = -v;
++            if (v > 4000.0)
++              v = 4000.0;
++
++            /* Pointer offsets arrive quantized; average over ~60ms so the
++             * squish cannot flip between two sizes from event to event. */
++            alpha = CLAMP (dt / 0.060, 0.0, 1.0);
++            self->jelly_last_speed += (v - self->jelly_last_speed) * alpha;
++          }
++      }
++    self->jelly_last_time = now;
++    self->jelly_last_offset = offset;
++
++    {
++      double t = self->jelly_last_speed / 1300.0;
++      double s;
++      if (t > 1.0)
++        t = 1.0;
++      s = 0.050 + 0.320 * t;
++      _gtk_widget_jelly_pull (self->slider, 1.18 + s, 1.32 - s * 0.62, 820.0, 10.0);
++    }
++  }
++
+   if (direction == GTK_PAN_DIRECTION_LEFT)
+     offset = -offset;
+ 
+@@ -295,6 +363,10 @@
+   GdkEventSequence *sequence;
+   gboolean active;
+ 
++  self->jelly_last_time = 0;
++  _gtk_widget_jelly_pull (self->slider, 1.0, 1.0, 620.0, 11.0);
++
++
+   sequence = gtk_gesture_single_get_current_sequence (GTK_GESTURE_SINGLE (gesture));
+ 
+   if (gtk_gesture_get_sequence_state (GTK_GESTURE (gesture), sequence) == GTK_EVENT_SEQUENCE_CLAIMED)
+@@ -609,6 +681,7 @@
+   gobject_class->dispose = gtk_switch_dispose;
+   gobject_class->finalize = gtk_switch_finalize;
+ 
++  widget_class->snapshot = gtk_switch_snapshot;
+   widget_class->direction_changed = gtk_switch_direction_changed;
+ 
+   klass->activate = gtk_switch_activate;
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkwidget.c gtk-4.24.2/gtk/gtkwidget.c
+--- pristine-4.24.2/gtk/gtkwidget.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkwidget.c	2026-12-01 18:18:19.051233812 +0100
+@@ -779,10 +779,30 @@
+ {
+   GtkWidget *child;
+ 
++  /* Pulsar: il widget che si sta allungando va disegnato sopra i fratelli
++   * (altrimenti lo stretch finisce sotto i pallini accanto). Due passate:
++   * prima tutti gli altri, poi quelli con il jelly attivo. */
+   for (child = _gtk_widget_get_first_child (widget);
+        child != NULL;
+        child = _gtk_widget_get_next_sibling (child))
+-    gtk_widget_snapshot_child (widget, child, snapshot);
++    {
++      double sx, sy;
++
++      if (!_gtk_widget_jelly_get_scale (child, &sx, &sy) ||
++          (G_APPROX_VALUE (sx, 1.0, 0.0005) && G_APPROX_VALUE (sy, 1.0, 0.0005)))
++        gtk_widget_snapshot_child (widget, child, snapshot);
++    }
++
++  for (child = _gtk_widget_get_first_child (widget);
++       child != NULL;
++       child = _gtk_widget_get_next_sibling (child))
++    {
++      double sx, sy;
++
++      if (_gtk_widget_jelly_get_scale (child, &sx, &sy) &&
++          !(G_APPROX_VALUE (sx, 1.0, 0.0005) && G_APPROX_VALUE (sy, 1.0, 0.0005)))
++        gtk_widget_snapshot_child (widget, child, snapshot);
++    }
+ }
+ 
+ static gboolean
+@@ -1203,6 +1223,10 @@
+     }
+ }
+ 
++static void gtk_widget_jelly_pull_action (GtkWidget  *widget,
++                                          const char *action_name,
++                                          GVariant   *parameter);
++
+ static void
+ gtk_widget_class_init (GtkWidgetClass *klass)
+ {
+@@ -1212,6 +1236,11 @@
+   g_type_class_adjust_private_offset (klass, &GtkWidget_private_offset);
+   gtk_widget_parent_class = g_type_class_peek_parent (klass);
+ 
++  /* Pulsar: "jelly-pull" (sx, sy, stiffness, damping) lets application code
++   * drive the jelly from the outside (widget.activate_action ()). */
++  gtk_widget_class_install_action (klass, "jelly-pull", "(dddd)",
++                                   gtk_widget_jelly_pull_action);
++
+   quark_pango_context = g_quark_from_static_string ("gtk-pango-context");
+   quark_mnemonic_labels = g_quark_from_static_string ("gtk-mnemonic-labels");
+   quark_size_groups = g_quark_from_static_string ("gtk-widget-size-groups");
+@@ -12142,6 +12171,8 @@
+   return (GtkEventController **)g_ptr_array_free (controllers, FALSE);
+ }
+ 
++static gboolean gtk_widget_jelly_active (GtkWidget *widget, double *sx, double *sy);
++
+ static GskRenderNode *
+ gtk_widget_create_render_node (GtkWidget   *widget,
+                                GtkSnapshot *snapshot)
+@@ -12602,6 +12633,589 @@
+     }
+ }
+ 
++/* ===================== Pulsar jelly physics =====================
++ * A real spring, integrated per widget: the scale factors chase a target with
++ * stiffness/damping, so every reaction is computed from actual state (and from
++ * the pointer velocity the caller measured) instead of a fixed CSS curve.
++ */
++
++typedef struct
++{
++  GtkWidget *widget;
++  double x, vx, tx;
++  double y, vy, ty;
++  double k, c;
++  /* perno dello stretch, in frazione della dimensione (0.5 = centro).
++   * 0.0 = bordo sinistro/alto fermo, 1.0 = bordo destro/basso fermo. */
++  double ax, ay;
++  /* Direzione dello stretch espressa come vettore (cos, sin) *e non* come
++   * angolo: lo stretch e' simmetrico (allungare di +x equivale a -x), e un
++   * angolo che attraversa +-pi si rigirava visibilmente quando il cursore
++   * passava per il centro. Col vettore filtrato, attraversare il centro fa
++   * solo afflosciare il blocco: niente rotazioni. */
++  double dx, dy, ndx, ndy;
++  /* scivolamento in px lungo la direzione del cursore: oltre una certa
++   * trazione il widget non solo si allunga, ma si sposta un pochino.
++   * tslide e' il bersaglio, vslide la velocita': al rilascio lo scivolamento
++   * torna a zero con la molla, senza saltare di colpo indietro. */
++  double slide;
++  double tslide;
++  double vslide;
++  double sag;
++  gboolean snap;
++  double rate;
++  double last_time;
++  guint  tick;
++} GtkJellyState;
++
++/* Lo scivolamento non e' la scala: torna a posto in ~120 ms e senza
++ * rimbalzo, altrimenti il pallino restava spostato per un secondo dopo il
++ * rilascio (sembrava che non tornasse mai). */
++#define JELLY_SLIDE_K 1200.0
++#define JELLY_SLIDE_C 70.0
++
++static void
++gtk_jelly_state_free (gpointer data)
++{
++  g_free (data);
++}
++
++static void
++gtk_jelly_state_advance (GtkJellyState *state,
++                         double         dt)
++{
++  int steps, i;
++
++  if (dt <= 0)
++    return;
++
++  if (dt > 0.05)
++    dt = 0.05;
++
++  steps = (int) (dt / 0.004) + 1;
++  if (steps > 16)
++    steps = 16;
++
++  for (i = 0; i < steps; i++)
++    {
++      double h = dt / steps;
++      double ax = -state->k * (state->x - state->tx) - state->c * state->vx;
++      double ay = -state->k * (state->y - state->ty) - state->c * state->vy;
++      double as = -JELLY_SLIDE_K * (state->slide - state->tslide) - JELLY_SLIDE_C * state->vslide;
++
++      state->vx += ax * h;
++      state->x  += state->vx * h;
++      state->vy += ay * h;
++      state->y  += state->vy * h;
++      state->vslide += as * h;
++      state->slide  += state->vslide * h;
++    }
++
++  /* La direzione insegue quella richiesta con un filtro esponenziale sul
++   * vettore: niente angoli, niente avvolgimenti. Attraversando il centro il
++   * vettore passa per lo zero, quindi la deformazione si affloscia e poi si
++   * ricompone dall'altra parte. */
++  state->sag = 1.0;
++  {
++    double len = sqrt (state->dx * state->dx + state->dy * state->dy);
++    double alpha = 1.0 - exp (-state->rate * dt);
++
++    /* Afflosciamento SOLO mentre la direzione si ricompone, misurato
++     * sull'angolo fra direzione applicata e bersaglio: cambiando verso il
++     * blocco si abbassa di un 10% e si rimodella appena si riallinea. */
++    if (!state->snap && len > 0.0001)
++      {
++        double dot = (state->dx * state->ndx + state->dy * state->ndy) / len;
++        double off = 1.0 - CLAMP (dot, -1.0, 1.0);
++
++        state->sag = 1.0 - 0.10 * CLAMP (off, 0.0, 1.0);
++      }
++
++    state->dx += (state->ndx - state->dx) * alpha;
++    state->dy += (state->ndy - state->dy) * alpha;
++
++    len = sqrt (state->dx * state->dx + state->dy * state->dy);
++    if (len > 0.05)
++      {
++        state->dx /= len;
++        state->dy /= len;
++      }
++    else
++      {
++        /* sotto questa soglia la direzione non e' piu' definita: si tiene
++         * l'ultima valida e si continua a inseguire il bersaglio */
++        state->dx = state->ndx != 0.0 || state->ndy != 0.0 ? state->ndx : state->dx;
++        state->dy = state->ndx != 0.0 || state->ndy != 0.0 ? state->ndy : state->dy;
++
++        len = sqrt (state->dx * state->dx + state->dy * state->dy);
++        if (len > 0.0)
++          {
++            state->dx /= len;
++            state->dy /= len;
++          }
++      }
++
++    state->snap = FALSE;
++  }
++
++  /* A stale or very large dt can make the spring overshoot; keep the visible
++   * squish inside a range where it still reads as jelly and never explodes. */
++  /* Il clamp deve stare sopra il max richiesto dai pallini (2.4), altrimenti
++   * lo stretch si ferma a 1.75 e sembra "muro". */
++  state->x = CLAMP (state->x, 0.30, 2.80);
++  state->y = CLAMP (state->y, 0.30, 2.80);
++  state->vx = CLAMP (state->vx, -25.0, 25.0);
++  state->vy = CLAMP (state->vy, -25.0, 25.0);
++  state->slide = CLAMP (state->slide, -10.0, 10.0);
++  state->vslide = CLAMP (state->vslide, -25.0, 25.0);
++}
++
++static gboolean
++gtk_jelly_tick (GtkWidget     *widget,
++                GdkFrameClock *frame_clock,
++                gpointer       data)
++{
++  GtkJellyState *state = data;
++  gint64 now = g_get_monotonic_time ();
++  gboolean settled;
++
++  gtk_jelly_state_advance (state, (now - state->last_time) / 1000000.0);
++  state->last_time = now;
++
++  settled = G_APPROX_VALUE (state->x, state->tx, 0.0006) &&
++            G_APPROX_VALUE (state->y, state->ty, 0.0006) &&
++            G_APPROX_VALUE (state->slide, state->tslide, 0.010) &&
++            state->vx > -0.010 && state->vx < 0.010 &&
++            state->vy > -0.010 && state->vy < 0.010 &&
++            state->vslide > -0.10 && state->vslide < 0.10 &&
++            G_APPROX_VALUE (state->dx, state->ndx, 0.002) &&
++            G_APPROX_VALUE (state->dy, state->ndy, 0.002);
++
++  if (settled)
++    {
++      state->x = state->tx;
++      state->y = state->ty;
++      state->vx = 0;
++      state->vy = 0;
++      state->slide = state->tslide;
++      state->vslide = 0;
++      state->dx = state->ndx;
++      state->dy = state->ndy;
++      state->sag = 1.0;
++      state->tick = 0;
++    }
++
++  if (getenv ("PULSAR_DEBUG") != NULL)
++    g_printerr ("TICK %p x=%.3f y=%.3f tx=%.3f ty=%.3f dir=(%.3f,%.3f) sag=%.3f slide=%.2f k=%.0f c=%.0f settled=%d\n",
++                (void *) widget, state->x, state->y, state->tx, state->ty,
++                state->dx, state->dy, state->sag, state->slide,
++                state->k, state->c, settled);
++
++  gtk_widget_queue_draw (widget);
++
++  return !settled;
++}
++
++/* Stato del jelly di un widget, creato alla prima richiesta. Non tocca la
++ * direzione: chi chiama decide se prenderla subito o inseguirla. */
++static GtkJellyState *
++gtk_jelly_ensure (GtkWidget *widget,
++                  double     scale_x,
++                  double     scale_y,
++                  double     stiffness,
++                  double     damping)
++{
++  GtkJellyState *state;
++
++  state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL)
++    {
++      state = g_new0 (GtkJellyState, 1);
++      state->widget = widget;
++      state->x = 1.0;
++      state->y = 1.0;
++      state->tx = 1.0;
++      state->ty = 1.0;
++      state->ax = 0.5;
++      state->ay = 0.5;
++      /* direzione neutra valida: con (0,0) la matrice di deformazione veniva
++       * degenere e il widget spariva (sfarfallio). */
++      state->dx = 1.0;
++      state->dy = 0.0;
++      state->ndx = 1.0;
++      state->ndy = 0.0;
++      state->sag = 1.0;
++      state->slide = 0.0;
++      state->tslide = 0.0;
++      state->vslide = 0.0;
++      state->rate = 14.0;
++      state->snap = TRUE;
++      g_object_set_data_full (G_OBJECT (widget), "-gtk-jelly-state", state,
++                              gtk_jelly_state_free);
++    }
++
++  state->tx = scale_x;
++  state->ty = scale_y;
++  state->k = stiffness;
++  state->c = damping;
++
++  if (state->tick == 0)
++    {
++      state->last_time = g_get_monotonic_time ();
++      state->tick = gtk_widget_add_tick_callback (widget, gtk_jelly_tick, state, NULL);
++    }
++
++  gtk_widget_queue_draw (widget);
++
++  return state;
++}
++
++void
++_gtk_widget_jelly_pull (GtkWidget *widget,
++                        double     scale_x,
++                        double     scale_y,
++                        double     stiffness,
++                        double     damping)
++{
++  g_return_if_fail (GTK_IS_WIDGET (widget));
++
++  gtk_jelly_ensure (widget, scale_x, scale_y, stiffness, damping);
++
++  if (getenv ("PULSAR_DEBUG") != NULL && scale_x == 1.0 && scale_y == 1.0)
++    g_printerr ("RELEASE %p k=%.0f c=%.0f\n", (void *) widget, stiffness, damping);
++}
++
++static gboolean
++gtk_widget_jelly_active (GtkWidget *widget,
++                         double    *sx,
++                         double    *sy)
++{
++  GtkJellyState *state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL ||
++      (G_APPROX_VALUE (state->x, 1.0, 0.0005) &&
++       G_APPROX_VALUE (state->y, 1.0, 0.0005)))
++    return FALSE;
++
++  if (sx)
++    *sx = state->x;
++  if (sy)
++    *sy = state->y;
++
++  return TRUE;
++}
++
++
++void
++_gtk_widget_jelly_pull_at (GtkWidget *widget,
++                           double     scale_x,
++                           double     scale_y,
++                           double     anchor_x,
++                           double     anchor_y,
++                           double     stiffness,
++                           double     damping)
++{
++  GtkJellyState *state;
++  gboolean fresh;
++
++  g_return_if_fail (GTK_IS_WIDGET (widget));
++
++  fresh = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state") == NULL;
++
++  state = gtk_jelly_ensure (widget, scale_x, scale_y, stiffness, damping);
++  if (state == NULL)
++    return;
++
++  state->ax = CLAMP (anchor_x, 0.0, 1.0);
++  state->ay = CLAMP (anchor_y, 0.0, 1.0);
++
++  if (fresh)
++    {
++      state->dx = 1.0;
++      state->dy = 0.0;
++      state->ndx = 1.0;
++      state->ndy = 0.0;
++      state->sag = 1.0;
++      state->snap = TRUE;
++    }
++
++  /* al rilascio lo scivolamento torna a zero con la molla, non di scatto: un
++   * azzeramento immediato faceva saltare indietro il widget di 6 px */
++  state->tslide = 0.0;
++
++  gtk_widget_queue_draw (widget);
++}
++
++
++
++/* Pulsar: lo stesso trascinamento gommoso, ma per un widget qualsiasi.
++ * Deformazione volutamente leggera (max 1.28x) e scivolamento solo se si tira
++ * molto: e' un effetto, non deve stravolgere il layout. */
++void
++_gtk_widget_pulsar_elastic_drag (GtkWidget *widget,
++                                 double     offset_x,
++                                 double     offset_y)
++{
++  double dist, angle, along, slide;
++  double w, h, r, ax, ay;
++
++  if (widget == NULL)
++    return;
++
++  dist = sqrt (offset_x * offset_x + offset_y * offset_y);
++
++  if (dist < 8.0)
++    return;
++
++  angle = atan2 (offset_y, offset_x);
++  along = CLAMP (1.0 + dist / 450.0, 1.0, 1.12);
++  slide = dist > 90.0 ? MIN ((dist - 90.0) * 0.04, 4.0) : 0.0;
++
++  w = gtk_widget_get_width (widget);
++  h = gtk_widget_get_height (widget);
++  r = MIN (w, h) / 2.0;
++  ax = w > 0 ? (w / 2.0 - r * cos (angle)) / w : 0.5;
++  ay = h > 0 ? (h / 2.0 - r * sin (angle)) / h : 0.5;
++
++  _gtk_widget_jelly_pull_dir (widget,
++                              along,
++                              CLAMP (1.0 / sqrt (along), 0.92, 1.0),
++                              angle,
++                              slide,
++                              CLAMP (ax, 0.0, 1.0),
++                              CLAMP (ay, 0.0, 1.0),
++                              300.0, 26.0);
++}
++
++void
++_gtk_widget_jelly_pull_dir (GtkWidget *widget,
++                            double     along,
++                            double     across,
++                            double     angle,
++                            double     slide,
++                            double     anchor_x,
++                            double     anchor_y,
++                            double     stiffness,
++                            double     damping)
++{
++    GtkJellyState *previous;
++  GtkJellyState *state;
++  gboolean idle;
++
++  g_return_if_fail (GTK_IS_WIDGET (widget));
++
++  previous = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  idle = previous == NULL || previous->tick == 0;
++
++  state = gtk_jelly_ensure (widget, along, across, stiffness, damping);
++  if (state == NULL)
++    return;
++
++  /* Trascinamento: scala e scivolamento seguono il puntatore subito, senza
++   * molla. Con la molla la deformazione inseguiva il cursore con ~150 ms di
++   * ritardo (sembrava lag); la molla resta solo per il rilascio, dove deve
++   * rimbalzare. */
++  state->x = along;
++  state->y = across;
++  state->vx = 0.0;
++  state->vy = 0.0;
++
++  state->ax = CLAMP (anchor_x, 0.0, 1.0);
++  state->ay = CLAMP (anchor_y, 0.0, 1.0);
++
++  state->ndx = cos (angle);
++  state->ndy = sin (angle);
++  /* la direzione insegue in ~2 frame: abbastanza da non far scattare l'asse,
++   * troppo poco per percepirla come ritardo */
++  state->rate = 60.0;
++
++  if (idle)
++    {
++      /* al primo frame del gesto la direzione si prende subito, altrimenti
++       * partirebbe ruotando dall'asse x */
++      state->dx = state->ndx;
++      state->dy = state->ndy;
++      state->sag = 1.0;
++      state->snap = TRUE;
++    }
++  else
++    {
++      /* il tick resta vivo finche' l'asse non ha raggiunto il bersaglio */
++      state->snap = FALSE;
++    }
++
++  /* durante il drag lo scivolamento e' esattamente quello del puntatore */
++  state->slide = slide;
++  state->tslide = slide;
++  state->vslide = 0.0;
++
++  gtk_widget_queue_draw (widget);
++}
++
++double
++_gtk_widget_jelly_get_sag (GtkWidget *widget)
++{
++  GtkJellyState *state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL)
++    return 1.0;
++
++  return state->sag > 0.0 ? state->sag : 1.0;
++}
++
++gboolean
++_gtk_widget_jelly_get_slide (GtkWidget *widget,
++                             double    *slide)
++{
++  GtkJellyState *state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL)
++    return FALSE;
++
++  if (slide)
++    *slide = state->slide;
++
++  return TRUE;
++}
++
++gboolean
++_gtk_widget_jelly_get_dir (GtkWidget *widget,
++                           double    *dx,
++                           double    *dy)
++{
++  GtkJellyState *state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL)
++    return FALSE;
++
++  if (dx)
++    *dx = state->dx;
++  if (dy)
++    *dy = state->dy;
++
++  return TRUE;
++}
++
++gboolean
++_gtk_widget_jelly_get_anchor (GtkWidget *widget,
++                              double    *anchor_x,
++                              double    *anchor_y)
++{
++  GtkJellyState *state = g_object_get_data (G_OBJECT (widget), "-gtk-jelly-state");
++
++  if (state == NULL)
++    return FALSE;
++
++  if (anchor_x)
++    *anchor_x = state->ax;
++  if (anchor_y)
++    *anchor_y = state->ay;
++
++  return TRUE;
++}
++
++gboolean
++_gtk_widget_jelly_get_scale (GtkWidget *widget,
++                             double    *scale_x,
++                             double    *scale_y)
++{
++  return gtk_widget_jelly_active (widget, scale_x, scale_y);
++}
++
++static void
++gtk_widget_jelly_pull_action (GtkWidget  *widget,
++                              const char *action_name,
++                              GVariant   *parameter)
++{
++  double sx, sy, k, c;
++
++  if (parameter == NULL ||
++      !g_variant_is_of_type (parameter, G_VARIANT_TYPE ("(dddd)")))
++    return;
++
++  g_variant_get (parameter, "(dddd)", &sx, &sy, &k, &c);
++
++  _gtk_widget_jelly_pull (widget, sx, sy,
++                          k > 0.0 ? k : 900.0,
++                          c > 0.0 ? c : 16.0);
++}
++
++/* Accent color of the desktop (GSettings "accent-color" on GNOME 47+), so the
++ * liquid inside the Pulsar glass is tinted with the color of the line itself
++ * instead of a black shade. Cached: this is called from the draw path. */
++void
++_gtk_pulsar_accent_color (GdkRGBA *color)
++{
++  static GdkRGBA cached = { 0x00 / 255.0f, 0x86 / 255.0f, 0xfd / 255.0f, 1.0f };
++  static gboolean cached_valid = FALSE;
++  static gint64 cached_at = 0;
++  static const struct { const char *name; guint8 r, g, b; } accents[] = {
++    { "blue",   0x00, 0x86, 0xfd },
++    { "teal",   0x21, 0x90, 0xa3 },
++    { "green",  0x26, 0xa2, 0x69 },
++    { "yellow", 0xe5, 0xa5, 0x0a },
++    { "orange", 0xe6, 0x61, 0x00 },
++    { "red",    0xc0, 0x1c, 0x28 },
++    { "pink",   0xe4, 0x70, 0xa5 },
++    { "purple", 0x91, 0x41, 0xac },
++    { "slate",  0x6f, 0x83, 0x96 },
++  };
++
++  /* riletto ogni secondo: cosi' il vetro segue l'accent cambiato dalle
++   * Impostazioni senza riavviare l'app (questo e' nel percorso di disegno) */
++  if (cached_valid && g_get_monotonic_time () - cached_at < G_USEC_PER_SEC)
++    {
++      *color = cached;
++      return;
++    }
++
++  cached = (GdkRGBA) { 0x00 / 255.0f, 0x86 / 255.0f, 0xfd / 255.0f, 1.0f };
++
++  {
++    GSettingsSchemaSource *source;
++    GSettingsSchema *schema;
++
++    source = g_settings_schema_source_get_default ();
++    schema = source ? g_settings_schema_source_lookup (source,
++                                                       "org.gnome.desktop.interface",
++                                                       TRUE) : NULL;
++
++    if (schema != NULL)
++      {
++        if (g_settings_schema_has_key (schema, "accent-color"))
++          {
++            GSettings *settings = g_settings_new_full (schema, NULL, NULL);
++            char *name = g_settings_get_string (settings, "accent-color");
++            guint i;
++
++            for (i = 0; i < G_N_ELEMENTS (accents); i++)
++              {
++                if (g_strcmp0 (name, accents[i].name) == 0)
++                  {
++                    cached = (GdkRGBA) { accents[i].r / 255.0f,
++                                         accents[i].g / 255.0f,
++                                         accents[i].b / 255.0f,
++                                         1.0f };
++                    break;
++                  }
++              }
++
++            g_free (name);
++            g_object_unref (settings);
++          }
++
++        g_settings_schema_unref (schema);
++      }
++  }
++
++  cached_valid = TRUE;
++  cached_at = g_get_monotonic_time ();
++
++  *color = cached;
++}
++
+ /**
+  * gtk_widget_snapshot_child:
+  * @widget: a widget
+@@ -12646,18 +13260,91 @@
+   if (!priv->render_node)
+     return;
+ 
+-  if (priv->transform)
+-    {
+-      GskRenderNode *transform_node = gsk_transform_node_new (priv->render_node,
+-                                                              priv->transform);
++  {
++    double jsx = 1.0, jsy = 1.0;
+ 
+-      gtk_snapshot_append_node (snapshot, transform_node);
+-      gsk_render_node_unref (transform_node);
+-    }
+-  else
+-    {
+-      gtk_snapshot_append_node (snapshot, priv->render_node);
+-    }
++    if (gtk_widget_jelly_active (child, &jsx, &jsy))
++      {
++        graphene_point_t center, negative_center;
++        GskTransform *transform;
++        GskRenderNode *node;
++
++        /* Scale inside the child's own coordinate space, then apply exactly the
++         * transform that places its node. The anchor is the child's center no
++         * matter where the parent puts it, and it cannot lag one allocation
++         * behind while the widget is being dragged.
++         */
++        {
++          double ax = 0.5, ay = 0.5, slide = 0.0, sag = 1.0;
++          double ux = 1.0, uy = 0.0, s1, s2, xx, yx, yy;
++
++          _gtk_widget_jelly_get_anchor (child, &ax, &ay);
++          _gtk_widget_jelly_get_dir (child, &ux, &uy);
++          _gtk_widget_jelly_get_slide (child, &slide);
++          sag = _gtk_widget_jelly_get_sag (child);
++          center.x = gtk_widget_get_width (child) * ax;
++          center.y = gtk_widget_get_height (child) * ay;
++          negative_center.x = -center.x;
++          negative_center.y = -center.y;
++
++          /* Deformazione anisotropa scritta come matrice nella direzione del
++           * trascinamento: M = s1*u u^T + s2*v v^T (v perpendicolare a u).
++           * Usando il vettore e non un angolo non esiste piu' nessuna
++           * ambiguita' di verso: attraversare il centro non rigira niente. */
++          if (ux * ux + uy * uy < 0.01)
++            {
++              ux = 1.0;
++              uy = 0.0;
++            }
++
++          /* Limite di sicurezza sull'output: qualunque cosa entri nello stato,
++           * la deformazione disegnata non supera il progetto (1.26x lungo,
++           * 0.86x di traverso). Serve a impedire i "pallini giganti" visti in
++           * registrazione quando due sorgenti sommano la loro scala. */
++          s1 = CLAMP (jsx * sag, 0.72, 1.26);
++          s2 = CLAMP (jsy * sag, 0.86, 1.04);
++          xx = s1 * ux * ux + s2 * uy * uy;
++          yx = (s1 - s2) * ux * uy;
++          yy = s1 * uy * uy + s2 * ux * ux;
++
++          transform = gsk_transform_translate (NULL, &center);
++          transform = gsk_transform_matrix_2d (transform, xx, yx, yx, yy, 0.0, 0.0);
++          transform = gsk_transform_translate (transform, &negative_center);
++
++          if (priv->transform)
++            transform = gsk_transform_transform (gsk_transform_ref (priv->transform),
++                                                 transform);
++
++          /* scivolamento: traslazione applicata per ultima, lungo la stessa
++           * direzione dello stretch */
++          if (slide != 0.0)
++            {
++              graphene_point_t offset = GRAPHENE_POINT_INIT (ux * slide,
++                                                            uy * slide);
++              GskTransform *shift = gsk_transform_translate (NULL, &offset);
++
++              transform = gsk_transform_transform (shift, transform);
++            }
++
++          node = gsk_transform_node_new (priv->render_node, transform);
++          gtk_snapshot_append_node (snapshot, node);
++          gsk_render_node_unref (node);
++          gsk_transform_unref (transform);
++        }
++      }
++    else if (priv->transform)
++      {
++        GskRenderNode *transform_node = gsk_transform_node_new (priv->render_node,
++                                                                priv->transform);
++
++        gtk_snapshot_append_node (snapshot, transform_node);
++        gsk_render_node_unref (transform_node);
++      }
++    else
++      {
++        gtk_snapshot_append_node (snapshot, priv->render_node);
++      }
++  }
+ }
+ 
+ /**
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkwidgetprivate.h gtk-4.24.2/gtk/gtkwidgetprivate.h
+--- pristine-4.24.2/gtk/gtkwidgetprivate.h	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkwidgetprivate.h	2026-12-01 17:35:49.669537293 +0100
+@@ -474,4 +474,50 @@
+ void gtk_widget_set_accessible_role (GtkWidget        *self,
+                                      GtkAccessibleRole role);
+ 
++void _gtk_widget_jelly_pull (GtkWidget *widget,
++                             double     scale_x,
++                             double     scale_y,
++                             double     stiffness,
++                             double     damping);
++
++gboolean _gtk_widget_jelly_get_scale (GtkWidget *widget,
++                                      double    *scale_x,
++                                      double    *scale_y);
++
++void _gtk_widget_jelly_pull_at (GtkWidget *widget,
++                                double     scale_x,
++                                double     scale_y,
++                                double     anchor_x,
++                                double     anchor_y,
++                                double     stiffness,
++                                double     damping);
++
++gboolean _gtk_widget_jelly_get_anchor (GtkWidget *widget,
++                                       double    *anchor_x,
++                                       double    *anchor_y);
++
++void _gtk_widget_jelly_pull_dir (GtkWidget *widget,
++                                 double     along,
++                                 double     across,
++                                 double     angle,
++                                 double     slide,
++                                 double     anchor_x,
++                                 double     anchor_y,
++                                 double     stiffness,
++                                 double     damping);
++
++gboolean _gtk_widget_jelly_get_dir (GtkWidget *widget,
++                                    double    *dx,
++                                    double    *dy);
++
++gboolean _gtk_widget_jelly_get_slide (GtkWidget *widget,
++                                      double    *slide);
++
++double _gtk_widget_jelly_get_sag (GtkWidget *widget);
++
++void _gtk_widget_pulsar_elastic_drag (GtkWidget *widget,
++                                      double     offset_x,
++                                      double     offset_y);
++
++
+ G_END_DECLS
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkwindow.c gtk-4.24.2/gtk/gtkwindow.c
+--- pristine-4.24.2/gtk/gtkwindow.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkwindow.c	2026-12-01 18:15:23.658205849 +0100
+@@ -57,6 +57,16 @@
+ #include "gtksnapshot.h"
+ #include "gtktypebuiltins.h"
+ #include "gtkwidgetprivate.h"
++#include "gtkgesturedrag.h"
++#include "gtkrange.h"
++#include "gtkswitch.h"
++#include "gtkentry.h"
++#include "gtktext.h"
++#include "gtkpaned.h"
++#include "gtkscrolledwindow.h"
++#include "gtkscrollbar.h"
++#include "gtklabel.h"
++#include "gtkimage.h"
+ #include "gtkwindowgroup.h"
+ #include "gtkpopovermenubarprivate.h"
+ #include "gtkcssboxesimplprivate.h"
+@@ -1816,6 +1826,113 @@
+   return TRUE;
+ }
+ 
++
++/* ===================== Pulsar elastic drag (globale) =====================
++ * Il trascinamento gommoso vale per QUALSIASI widget della finestra, non solo
++ * per i pallini. Il gesto sta in fase capture e non rivendica la sequenza:
++ * quindi non "ruba" il click ne' il drag a chi lo gestisce davvero. Parte solo
++ * dopo la soglia di trascinamento, mai su un semplice click.
++ */
++typedef struct
++{
++  GtkWidget *target;
++  gboolean   engaged;
++} PulsarElasticDrag;
++
++static GtkWidget *
++pulsar_elastic_target_at (GtkWindow *window,
++                          double     x,
++                          double     y)
++{
++  GtkWidget *picked;
++
++  picked = gtk_widget_pick (GTK_WIDGET (window), x, y, GTK_PICK_DEFAULT);
++
++  /* testo e icone non si deformano da soli: si risale al controllo che li
++   * contiene, altrimenti si vedrebbe il testo allungarsi da solo. */
++  while (picked != NULL && (GTK_IS_LABEL (picked) || GTK_IS_IMAGE (picked)))
++    picked = gtk_widget_get_parent (picked);
++
++  if (picked == NULL || picked == GTK_WIDGET (window))
++    return NULL;
++
++  /* Chi trascina per mestiere non va deformato: slider e scrollbar hanno il
++   * loro drag (la pillola spariva/sfarfallava), gli switch hanno lo swipe, il
++   * testo la selezione, e dentro uno scrolled window si scrolla. */
++  for (GtkWidget *w = picked; w != NULL && w != GTK_WIDGET (window);
++       w = gtk_widget_get_parent (w))
++    {
++      if (GTK_IS_RANGE (w) || GTK_IS_SCROLLBAR (w) || GTK_IS_SWITCH (w) ||
++          GTK_IS_ENTRY (w) || GTK_IS_TEXT (w) || GTK_IS_PANED (w) ||
++          GTK_IS_SCROLLED_WINDOW (w))
++        return NULL;
++    }
++
++  /* i pallini del semaforo hanno gia' il loro trascinamento dedicato */
++  if (gtk_widget_has_css_class (picked, "close") ||
++      gtk_widget_has_css_class (picked, "minimize") ||
++      gtk_widget_has_css_class (picked, "maximize"))
++    return NULL;
++
++  return picked;
++}
++
++static void
++pulsar_elastic_drag_begin (GtkGestureDrag *gesture,
++                           double          start_x,
++                           double          start_y,
++                           GtkWindow      *window)
++{
++  PulsarElasticDrag *data = g_object_get_data (G_OBJECT (gesture),
++                                               "-pulsar-elastic-drag");
++
++  data->target = pulsar_elastic_target_at (window, start_x, start_y);
++  data->engaged = FALSE;
++}
++
++static void
++pulsar_elastic_drag_update (GtkGestureDrag *gesture,
++                            double          offset_x,
++                            double          offset_y,
++                            GtkWindow      *window)
++{
++  PulsarElasticDrag *data = g_object_get_data (G_OBJECT (gesture),
++                                               "-pulsar-elastic-drag");
++
++  if (data->target == NULL)
++    return;
++
++  /* niente effetto se e' solo un click: serve un vero trascinamento */
++  if (offset_x * offset_x + offset_y * offset_y < 64.0)
++    return;
++
++  data->engaged = TRUE;
++  _gtk_widget_pulsar_elastic_drag (data->target, offset_x, offset_y);
++}
++
++static void
++pulsar_elastic_drag_end (GtkGestureDrag *gesture,
++                         double          offset_x,
++                         double          offset_y,
++                         GtkWindow      *window)
++{
++  PulsarElasticDrag *data = g_object_get_data (G_OBJECT (gesture),
++                                               "-pulsar-elastic-drag");
++
++  if (data->target != NULL && data->engaged)
++    {
++      double ax = 0.5, ay = 0.5;
++
++      /* stesso perno del drag: riportarlo al centro di colpo spostava il
++       * widget di qualche pixel nell'istante del rilascio */
++      _gtk_widget_jelly_get_anchor (data->target, &ax, &ay);
++      _gtk_widget_jelly_pull_at (data->target, 1.0, 1.0, ax, ay, 300.0, 8.0);
++    }
++
++  data->target = NULL;
++  data->engaged = FALSE;
++}
++
+ static void
+ gtk_window_init (GtkWindow *window)
+ {
+@@ -1830,6 +1947,25 @@
+ 
+   gtk_widget_set_overflow (widget, GTK_OVERFLOW_HIDDEN);
+ 
++  {
++    GtkGesture *elastic = gtk_gesture_drag_new ();
++    PulsarElasticDrag *data = g_new0 (PulsarElasticDrag, 1);
++
++    gtk_event_controller_set_static_name (GTK_EVENT_CONTROLLER (elastic),
++                                          "pulsar-elastic-drag");
++    gtk_event_controller_set_propagation_phase (GTK_EVENT_CONTROLLER (elastic),
++                                                GTK_PHASE_CAPTURE);
++    g_object_set_data_full (G_OBJECT (elastic), "-pulsar-elastic-drag",
++                            data, g_free);
++    g_signal_connect (elastic, "drag-begin",
++                      G_CALLBACK (pulsar_elastic_drag_begin), window);
++    g_signal_connect (elastic, "drag-update",
++                      G_CALLBACK (pulsar_elastic_drag_update), window);
++    g_signal_connect (elastic, "drag-end",
++                      G_CALLBACK (pulsar_elastic_drag_end), window);
++    gtk_widget_add_controller (widget, GTK_EVENT_CONTROLLER (elastic));
++  }
++
+   priv->title = NULL;
+   priv->geometry_info = NULL;
+   priv->focus_widget = NULL;
+diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-4.24.2/gtk/gtkwindowhandle.c gtk-4.24.2/gtk/gtkwindowhandle.c
+--- pristine-4.24.2/gtk/gtkwindowhandle.c	2026-11-22 18:37:38.000000000 +0100
++++ gtk-4.24.2/gtk/gtkwindowhandle.c	2026-12-01 17:21:45.132875150 +0100
+@@ -34,9 +34,9 @@
+ #include "gtkpopovermenuprivate.h"
+ #include "gtkprivate.h"
+ #include "gtkseparator.h"
++#include "gtkbutton.h"
+ #include "gtkwidgetprivate.h"
+ 
+-
+ /**
+  * GtkWindowHandle:
+  *
+@@ -66,6 +66,12 @@
+ 
+   GtkWidget *child;
+   GtkWidget *fallback_menu;
++
++  /* Pulsar: il bottone del semaforo sotto il puntatore, se il drag e' partito
++   * da li'. In quel caso il drag allunga il bottone invece di muovere la
++   * finestra. */
++  GtkWidget *jelly_button;
++  gboolean   jelly_checked;
+ };
+ 
+ enum {
+@@ -191,7 +197,6 @@
+   gtk_popover_set_has_arrow (GTK_POPOVER (self->fallback_menu), FALSE);
+   gtk_widget_set_halign (self->fallback_menu, GTK_ALIGN_START);
+ 
+-
+   device = gdk_event_get_device (event);
+   seat = gdk_event_get_seat (event);
+ 
+@@ -420,6 +425,52 @@
+     }
+ }
+ 
++/* Pulsar: e' un pallino del semaforo? (windowcontrols button.close/minimize/
++ * maximize). Serve a distinguere un drag partito dal bottone da uno partito
++ * dalla barra: solo il primo allunga, l'altro muove la finestra. */
++static GtkWidget *
++pulsar_titlebutton_at (GtkWindowHandle *self,
++                       double           x,
++                       double           y)
++{
++  GtkWidget *w = gtk_widget_pick (GTK_WIDGET (self), x, y, GTK_PICK_DEFAULT);
++
++  while (w != NULL)
++    {
++      if (GTK_IS_BUTTON (w) &&
++          (gtk_widget_has_css_class (w, "close") ||
++           gtk_widget_has_css_class (w, "minimize") ||
++           gtk_widget_has_css_class (w, "maximize")))
++        return w;
++
++      w = gtk_widget_get_parent (w);
++    }
++
++  return NULL;
++}
++
++static void
++drag_gesture_begin_cb (GtkGestureDrag  *gesture,
++                       double           start_x,
++                       double           start_y,
++                       GtkWindowHandle *self)
++{
++  self->jelly_button = NULL;
++  self->jelly_checked = FALSE;
++}
++
++static void
++drag_gesture_end_cb (GtkGestureDrag  *gesture,
++                     double           offset_x,
++                     double           offset_y,
++                     GtkWindowHandle *self)
++{
++  /* niente rilascio da qui: se il drag era su un pallino lo gestisce il bottone */
++  self->jelly_button = NULL;
++
++  self->jelly_checked = FALSE;
++}
++
+ static void
+ drag_gesture_update_cb (GtkGestureDrag  *gesture,
+                         double           offset_x,
+@@ -434,10 +485,27 @@
+       GtkNative *native;
+       GdkSurface *surface;
+ 
+-      gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+-
+       gtk_gesture_drag_get_start_point (gesture, &start_x, &start_y);
+ 
++      /* Pulsar: se il drag e' partito su un pallino del semaforo, il bottone si
++       * allunga seguendo il puntatore invece di trascinare la finestra. */
++      if (!self->jelly_checked)
++        {
++          self->jelly_button = pulsar_titlebutton_at (self, start_x, start_y);
++          self->jelly_checked = TRUE;
++        }
++
++      if (self->jelly_button != NULL)
++        {
++          /* Il pallino ha gia' il suo gesto sul bottone: qui non si tocca
++           * niente. Scrivere da due gesti diversi faceva partire la molla di
++           * rilascio quando questo gesto veniva negato (il pallino tornava
++           * indietro e poi scattava). */
++          return;
++        }
++
++      gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
++
+       native = gtk_widget_get_native (GTK_WIDGET (self));
+ 
+       if (!gtk_widget_compute_point (GTK_WIDGET (self),
+@@ -565,8 +633,12 @@
+   gtk_widget_add_controller (GTK_WIDGET (self), GTK_EVENT_CONTROLLER (self->click_gesture));
+ 
+   self->drag_gesture = gtk_gesture_drag_new ();
++  g_signal_connect (self->drag_gesture, "drag-begin",
++                    G_CALLBACK (drag_gesture_begin_cb), self);
+   g_signal_connect (self->drag_gesture, "drag-update",
+                     G_CALLBACK (drag_gesture_update_cb), self);
++  g_signal_connect (self->drag_gesture, "drag-end",
++                    G_CALLBACK (drag_gesture_end_cb), self);
+   gtk_widget_add_controller (GTK_WIDGET (self), GTK_EVENT_CONTROLLER (self->drag_gesture));
+ }
+ 

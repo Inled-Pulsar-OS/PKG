@@ -1,0 +1,16 @@
+post_install() {
+    for home_dir in /home/*; do
+        [ -d "$home_dir" ] || continue
+        user_name="$(basename "$home_dir")"
+        [ "$user_name" = "lost+found" ] && continue
+        mkdir -p "$home_dir/.config/gtk-4.0"
+        cp -f /usr/share/gtk-jelly/pulsar.css "$home_dir/.config/gtk-4.0/pulsar.css" 2>/dev/null || true
+        cp -f /usr/share/gtk-jelly/pulsar-dark.css "$home_dir/.config/gtk-4.0/pulsar-dark.css" 2>/dev/null || true
+        chown -R "$user_name:$user_name" "$home_dir/.config/gtk-4.0" 2>/dev/null || true
+    done
+    ldconfig || true
+}
+
+post_upgrade() {
+    post_install
+}

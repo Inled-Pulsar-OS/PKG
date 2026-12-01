@@ -1,0 +1,25 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsaros-gtk-jelly
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Patched GTK 4.24.2 runtime with anisotropic jelly physics and macOS traffic lights"
+arch=('x86_64')
+url="https://inled.es"
+license=('LGPL-2.1-or-later')
+depends=('gtk4')
+makedepends=('meson' 'ninja' 'curl' 'patch' 'pkgconf' 'python' 'glib2' 'pango' 'cairo' 'gdk-pixbuf2' 'graphene' 'libepoxy' 'wayland' 'wayland-protocols' 'libxkbcommon' 'libx11' 'libxrandr' 'libxi' 'libxext' 'libxcursor' 'libxdamage' 'libxfixes' 'libxinerama' 'fontconfig' 'freetype2' 'harfbuzz' 'fribidi' 'libpng' 'libjpeg-turbo' 'libtiff' 'librsvg' 'libglvnd')
+install=pulsaros-gtk-jelly.install
+options=('!strip')
+
+prepare() {
+    _src="$(cd "$startdir"/../../../pulsaros-gtk-jelly && pwd)"
+    rm -rf "$srcdir/staging"
+    mkdir -p "$srcdir/staging"
+    bash "$_src/prepare-assets.sh" "$srcdir/staging"
+}
+
+package() {
+    if [ -d "$srcdir/staging" ]; then
+        cp -a "$srcdir/staging"/* "$pkgdir/"
+    fi
+}

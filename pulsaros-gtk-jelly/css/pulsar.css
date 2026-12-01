@@ -1,0 +1,44 @@
+/* >>> PULSAR (caricato dalla GTK patchata a priorita' massima) >>> */
+/* Accent */
+@define-color accent_color #0086fd;
+@define-color accent_bg_color #0086fd;
+@define-color accent_fg_color #ffffff;
+@define-color theme_selected_bg_color #0086fd;
+@define-color theme_selected_fg_color #ffffff;
+@define-color selected_bg_color #0086fd;
+@define-color selected_fg_color #ffffff;
+@define-color blue_1 #a8cdfe;
+@define-color blue_2 #5aa8fe;
+@define-color blue_3 #0086fd;
+@define-color blue_4 #0068d0;
+@define-color blue_5 #0059b3;
+
+/* Pista dello slider un filo piu' spessa, in tutte le app */
+scale.horizontal > trough { min-height: 6px; }
+scale.vertical > trough { min-width: 6px; }
+
+/* La capsula la disegna la GTK patchata: il pomello del tema (e il suo SVG
+   attivo) non deve finirci sopra, in ogni app e con ogni tema. */
+scale > trough > slider:active,
+scale.dragging > trough > slider,
+scale.sliding > trough > slider,
+scale.horizontal:not(.marks-before):not(.marks-after) > trough > slider:active,
+scale.vertical:not(.marks-before):not(.marks-after) > trough > slider:active {
+  background-image: none;
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Toggle acceso SEMPRE verde, chiaro e scuro. */
+switch:checked,
+switch:checked:hover,
+switch:checked:active,
+switch:checked:backdrop {
+  background-color: #3cbe6e;
+  background-image: none;
+}
+switch:active > slider,
+switch:checked:active > slider {
+  box-shadow: inset 1px 2px 1px -1px #3cbe6e, inset -1px -1px 1px -1px white;
+}

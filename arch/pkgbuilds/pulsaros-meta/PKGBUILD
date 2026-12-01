@@ -16,6 +16,7 @@ depends=(
   pulsar-dmg-viewer
   pulsar-pear-sound-theme
   pulsar-ui
+  pulsaros-gtk-jelly
   pulsaros-boot-icons
   pulsaros-bootsound
   pulsaros-branding

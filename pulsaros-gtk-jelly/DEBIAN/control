@@ -1,0 +1,12 @@
+Package: pulsaros-gtk-jelly
+Version: 1.0.6
+Section: libs
+Priority: optional
+Architecture: amd64
+Maintainer: Jaime <info@inled.es>
+Depends: libgtk-4-1
+Description: Pulsar OS GTK4 Jelly Physics & macOS Traffic Lights
+ Patched GTK 4.24.2 runtime (libgtk-4.so.1) installed in /usr/lib/gtk-jelly
+ with anisotropic spring physics on widgets, sliders, toggles, and macOS
+ traffic lights, activated session-wide via LD_LIBRARY_PATH without replacing
+ the distribution's system GTK4 package.
