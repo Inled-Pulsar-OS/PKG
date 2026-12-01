@@ -180,57 +180,57 @@ export function makeMacAppMapping(win, focusApp) {
 		identifiers: [appName.toLowerCase()],
 		menus: [
 			{
-				label: 'Archivo',
+				label: 'File',
 				items: [
-					{label: 'Nuevo', shortcut: '<Ctrl>N'},
-					{label: 'Abrir...', shortcut: '<Ctrl>O'},
+					{label: 'New', shortcut: '<Ctrl>N'},
+					{label: 'Open…', shortcut: '<Ctrl>O'},
 					{separator: true},
-					{label: 'Cerrar ventana', shortcut: '<Ctrl>W'},
-					{label: 'Guardar', shortcut: '<Ctrl>S'},
-					{label: 'Guardar como...', shortcut: '<Ctrl><Shift>S'},
+					{label: 'Close Window', shortcut: '<Ctrl>W'},
+					{label: 'Save', shortcut: '<Ctrl>S'},
+					{label: 'Save As…', shortcut: '<Ctrl><Shift>S'},
 					{separator: true},
-					{label: 'Imprimir...', shortcut: '<Ctrl>P'}
+					{label: 'Print…', shortcut: '<Ctrl>P'}
 				]
 			},
 			{
-				label: 'Edición',
+				label: 'Edit',
 				items: [
-					{label: 'Deshacer', shortcut: '<Ctrl>Z'},
-					{label: 'Rehacer', shortcut: '<Ctrl><Shift>Z'},
+					{label: 'Undo', shortcut: '<Ctrl>Z'},
+					{label: 'Redo', shortcut: '<Ctrl><Shift>Z'},
 					{separator: true},
-					{label: 'Cortar', shortcut: '<Ctrl>X'},
-					{label: 'Copiar', shortcut: '<Ctrl>C'},
-					{label: 'Pegar', shortcut: '<Ctrl>V'},
-					{label: 'Seleccionar todo', shortcut: '<Ctrl>A'},
+					{label: 'Cut', shortcut: '<Ctrl>X'},
+					{label: 'Copy', shortcut: '<Ctrl>C'},
+					{label: 'Paste', shortcut: '<Ctrl>V'},
+					{label: 'Select All', shortcut: '<Ctrl>A'},
 					{separator: true},
-					{label: 'Buscar...', shortcut: '<Ctrl>F'},
-					{label: 'Buscar siguiente', shortcut: '<Ctrl>G'},
-					{label: 'Buscar anterior', shortcut: '<Ctrl><Shift>G'}
+					{label: 'Find…', shortcut: '<Ctrl>F'},
+					{label: 'Find Next', shortcut: '<Ctrl>G'},
+					{label: 'Find Previous', shortcut: '<Ctrl><Shift>G'}
 				]
 			},
 			{
-				label: 'Ver',
+				label: 'View',
 				items: [
-					{label: 'Pantalla completa', shortcut: '<Ctrl><Super>F'},
+					{label: 'Enter Full Screen', shortcut: '<Ctrl><Super>F'},
 					{separator: true},
-					{label: 'Acercar', shortcut: '<Ctrl>plus'},
-					{label: 'Alejar', shortcut: '<Ctrl>minus'},
-					{label: 'Tamaño real', shortcut: '<Ctrl>0'}
+					{label: 'Zoom In', shortcut: '<Ctrl>plus'},
+					{label: 'Zoom Out', shortcut: '<Ctrl>minus'},
+					{label: 'Actual Size', shortcut: '<Ctrl>0'}
 				]
 			},
 			{
-				label: 'Ventana',
+				label: 'Window',
 				items: [
-					{label: 'Minimizar', shortcut: '<Ctrl>M'},
+					{label: 'Minimize', shortcut: '<Ctrl>M'},
 					{label: 'Zoom', shortcut: '<Ctrl><Alt>Return'},
 					{separator: true},
-					{label: 'Traer todo al frente', shortcut: '<Super>Tab'}
+					{label: 'Bring All to Front', shortcut: '<Super>Tab'}
 				]
 			},
 			{
-				label: 'Ayuda',
+				label: 'Help',
 				items: [
-					{label: `Ayuda de ${appName}`, shortcut: 'F1'}
+					{label: `${appName} Help`, shortcut: 'F1'}
 				]
 			}
 		]

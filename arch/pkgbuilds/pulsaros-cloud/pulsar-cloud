@@ -155,6 +155,9 @@ choose_other_backend() {
 }
 
 cmd_add() {
+    if [ -x /usr/bin/pulsar-cloud-wizard ]; then
+        exec /usr/bin/pulsar-cloud-wizard "${2:-}"
+    fi
     local choice name answer
 
     echo "== Add a cloud account =="
@@ -295,6 +298,9 @@ cmd_gui() {
 # Entry point used by the Files sidebar: ask whether the user wants the
 # graphical rclone web UI or the terminal wizard.
 cmd_choose() {
+    if [ -x /usr/bin/pulsar-cloud-wizard ]; then
+        exec /usr/bin/pulsar-cloud-wizard
+    fi
     if command -v zenity >/dev/null 2>&1; then
         zenity --question \
             --title="Add Cloud Account" \
@@ -324,6 +330,9 @@ case "$cmd" in
     setup)
         require_name "$@"
         name="$2"
+        if [ -x /usr/bin/pulsar-cloud-wizard ]; then
+            exec /usr/bin/pulsar-cloud-wizard "$name"
+        fi
         backend=$(provider_backend "$name") || usage
         label=$(echo "$name" | tr '-' ' ')
         mkdir -p "$(dirname "$CONF")" "${CLOUD_DIR}/${name}"

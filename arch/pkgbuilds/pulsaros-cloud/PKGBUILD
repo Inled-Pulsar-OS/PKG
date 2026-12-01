@@ -8,20 +8,26 @@ license=(GPL-3.0-or-later)
 arch=(x86_64)
 depends=(
   fuse3
-  gnome-terminal
-  zenity
   curl
   rclone
+  pulsar-ui
+  python-gobject
+)
+optdepends=(
+  'zenity: fallback dialog support'
+  'gnome-terminal: fallback terminal wizard'
 )
 source=(pulsar-cloud
+        pulsar-cloud-wizard
         "pulsar-cloud@.service"
         onedrive.svg
         google-drive.svg
         pulsar-cloud-symbolic.svg)
-sha256sums=(SKIP SKIP SKIP SKIP SKIP)
+sha256sums=(SKIP SKIP SKIP SKIP SKIP SKIP)
 
 package() {
   install -Dm755 "${srcdir}/pulsar-cloud" "${pkgdir}/usr/bin/pulsar-cloud"
+  install -Dm755 "${srcdir}/pulsar-cloud-wizard" "${pkgdir}/usr/bin/pulsar-cloud-wizard"
   install -Dm644 "${srcdir}/pulsar-cloud@.service" \
     "${pkgdir}/usr/lib/systemd/user/pulsar-cloud@.service"
   install -Dm644 "${srcdir}/onedrive.svg" \

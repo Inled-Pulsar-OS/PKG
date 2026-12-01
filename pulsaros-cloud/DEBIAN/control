@@ -1,9 +1,9 @@
 Package: pulsaros-cloud
-Version: 1.0.0-16
+Version: 1.0.0-17
 Section: utils
 Priority: optional
 Architecture: all
-Depends: rclone, fuse3, zenity, curl, gnome-terminal
+Depends: rclone, fuse3, curl, pulsar-ui, python3-gi
 Maintainer: Jaime <info@inled.es>
 Description: Cloud drives for the Pulsar OS Finder: any provider supported by rclone.
  Adds the pulsar-cloud helper, a systemd user mount unit and cloud brand icons.

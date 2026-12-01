@@ -284,16 +284,16 @@ function appMenuSpecs() {
 
 	if (!win || appName === 'Finder') {
 		return [
-			{label: 'Acerca de Finder', onActivate: () => executeFallbackAction('open-settings')},
+			{label: 'About Finder', onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
-			{label: 'Ajustes...', onActivate: () => executeFallbackAction('open-settings')},
+			{label: 'Settings…', onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
-			{label: 'Vaciar papelera', onActivate: () => executeFallbackAction('empty-trash')},
+			{label: 'Empty Trash', onActivate: () => executeFallbackAction('empty-trash')},
 		];
 	}
 
 	return [
-		{label: `Acerca de ${appName}`, onActivate: () => {
+		{label: `About ${appName}`, onActivate: () => {
 			const activeWin = global.display.focus_window;
 			GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
 				if (activeWin && !activeWin.is_destroyed?.() && typeof activeWin.activate === 'function')
@@ -303,7 +303,7 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: 'Configuración...', onActivate: () => {
+		{label: 'Settings…', onActivate: () => {
 			const activeWin = global.display.focus_window;
 			GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
 				if (activeWin && !activeWin.is_destroyed?.() && typeof activeWin.activate === 'function')
@@ -313,17 +313,17 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: `Ocultar ${appName}`, onActivate: () => {
+		{label: `Hide ${appName}`, onActivate: () => {
 			new WindowActions().doAction('Minimize');
 		}},
-		{label: 'Ocultar otros', onActivate: () => {
+		{label: 'Hide Others', onActivate: () => {
 			const ws = global.workspace_manager.get_active_workspace();
 			ws.list_windows().forEach(w => {
 				if (w !== win && !w.minimized && !w.is_skip_taskbar())
 					w.minimize();
 			});
 		}},
-		{label: 'Mostrar todo', onActivate: () => {
+		{label: 'Show All', onActivate: () => {
 			const ws = global.workspace_manager.get_active_workspace();
 			ws.list_windows().forEach(w => {
 				if (w.minimized && !w.is_skip_taskbar())
@@ -331,7 +331,7 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: `Salir de ${appName}`, onActivate: () => {
+		{label: `Quit ${appName}`, onActivate: () => {
 			new WindowActions().doAction('Close');
 		}},
 	];
