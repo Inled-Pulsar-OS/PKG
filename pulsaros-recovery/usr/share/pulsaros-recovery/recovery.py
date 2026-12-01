@@ -6549,6 +6549,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         # Snapshot received read-only @_ro into writable @ subvolume
                         exec_cmd([btrfs_bin, "subvolume", "snapshot", f"{stream_top}/@_ro", f"{stream_top}/@"])
                         exec_cmd([btrfs_bin, "subvolume", "delete", f"{stream_top}/@_ro"])
+
+                        # Move any /home contents (e.g. /home/live for OOTB autologin) from @ into @home
+                        if os.path.isdir(f"{stream_top}/@/home") and os.path.isdir(f"{stream_top}/@home"):
+                            for home_entry in os.listdir(f"{stream_top}/@/home"):
+                                src_h = os.path.join(f"{stream_top}/@/home", home_entry)
+                                dst_h = os.path.join(f"{stream_top}/@home", home_entry)
+                                if not os.path.exists(dst_h):
+                                    shutil.move(src_h, dst_h)
                     finally:
                         if os.path.ismount(stream_top):
                             subprocess.run(["umount", stream_top], capture_output=True)
@@ -6784,15 +6792,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 except Exception as j_err:
                     log_msg(f"Notice: could not enable persistent journal: {j_err}")
 
-            # ── Post-install: 100% Offline Hardware Optimization & Final Setup ──
+            # ── Post-install: Final Target Metadata Setup (driver pruning moved to OOTB) ──
             if "TEST_MODE" not in os.environ:
                 mount_vfs()
-                GLib.idle_add(self.update_progress, 0.85, "Optimizing hardware drivers...")
-                log_msg("Post-install: Optimizing hardware drivers (pruning unneeded GPU, CPU, and Wi-Fi drivers)...")
-                try:
-                    self._prune_unneeded_hardware_drivers(chroot_root="/mnt", is_arch=is_arch, log_fn=log_msg)
-                except Exception as prune_err:
-                    log_msg(f"Notice: hardware driver optimization: {prune_err}")
 
                 # Ensure biometrics desktop entry is restored if gaze is installed
                 if os.path.isfile("/mnt/usr/bin/gaze"):

@@ -2541,15 +2541,86 @@ class OOTBWindow(Adw.ApplicationWindow):
         if not hasattr(self, 'log_buffer') or not self.log_buffer:
             self.log_buffer = Gtk.TextBuffer()
 
-        # Copy Log Button (secondary action)
-        copy_btn = Gtk.Button(label=self.tr("Copy Setup Log", "Copiar registro de configuración"))
+        # Secondary actions row: Copy Setup Log & Optional Driver Optimization
+        sec_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        sec_box.set_halign(Gtk.Align.CENTER)
+        sec_box.set_margin_top(6)
+
+        copy_btn = Gtk.Button(label=self.tr("Copy Setup Log", "Copiar registro"))
         copy_btn.add_css_class("secondary-action")
         copy_btn.connect("clicked", self.on_copy_log_clicked)
-        copy_btn.set_halign(Gtk.Align.CENTER)
-        copy_btn.set_margin_top(6)
-        box.append(copy_btn)
+        sec_box.append(copy_btn)
+
+        self.btn_optimize_drivers = Gtk.Button(label=self.tr("Optimize Drivers", "Optimizar drivers"))
+        self.btn_optimize_drivers.set_tooltip_text(self.tr(
+            "Remove unused GPU drivers and CPU microcode to free disk space",
+            "Elimina drivers de GPU y microcódigo de CPU no usados en este equipo"
+        ))
+        self.btn_optimize_drivers.add_css_class("secondary-action")
+        self.btn_optimize_drivers.connect("clicked", self.on_optimize_drivers_clicked)
+        sec_box.append(self.btn_optimize_drivers)
+
+        box.append(sec_box)
 
         self.stack.add_named(box, "finished")
+
+    def on_optimize_drivers_clicked(self, btn):
+        btn.set_sensitive(False)
+        btn.set_label(self.tr("Optimizing...", "Optimizando..."))
+
+        def _worker():
+            try:
+                import glob as _glob
+                pci_data = ""
+                try:
+                    res = subprocess.run(["lspci"], capture_output=True, text=True, timeout=5)
+                    if res.returncode == 0:
+                        pci_data = res.stdout.lower()
+                except Exception:
+                    pass
+                pci_vendors = set()
+                for vf in _glob.glob("/sys/bus/pci/devices/*/vendor"):
+                    try:
+                        with open(vf) as f:
+                            pci_vendors.add(f.read().strip().lower())
+                    except Exception:
+                        pass
+                has_nvidia = ("0x10de" in pci_vendors or "10de" in pci_vendors or "nvidia" in pci_data)
+
+                cpu_vendor = ""
+                try:
+                    with open("/proc/cpuinfo") as cf:
+                        for line in cf:
+                            if line.startswith("vendor_id"):
+                                cpu_vendor = line.split(":", 1)[1].strip()
+                                break
+                except Exception:
+                    pass
+
+                is_deb = os.path.exists("/etc/debian_version")
+                if not has_nvidia:
+                    if is_deb:
+                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "nvidia-driver", "nvidia-kernel-dkms"], capture_output=True, timeout=30)
+                    else:
+                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "nvidia", "nvidia-dkms", "nvidia-utils", "nvidia-settings", "lib32-nvidia-utils"], capture_output=True, timeout=30)
+
+                if "AuthenticAMD" in cpu_vendor or "AMD" in cpu_vendor:
+                    if is_deb:
+                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "intel-microcode"], capture_output=True, timeout=30)
+                    else:
+                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "intel-ucode"], capture_output=True, timeout=30)
+                elif "GenuineIntel" in cpu_vendor or "Intel" in cpu_vendor:
+                    if is_deb:
+                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "amd64-microcode"], capture_output=True, timeout=30)
+                    else:
+                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "amd-ucode"], capture_output=True, timeout=30)
+
+                GLib.idle_add(lambda: btn.set_label(self.tr("✓ Drivers optimized", "✓ Drivers optimizados")))
+            except Exception:
+                GLib.idle_add(lambda: btn.set_label(self.tr("Optimize Drivers", "Optimizar drivers")))
+                GLib.idle_add(lambda: btn.set_sensitive(True))
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     def on_restart_now_clicked(self, btn):
         btn.set_sensitive(False)
@@ -2914,7 +2985,13 @@ class OOTBWindow(Adw.ApplicationWindow):
                 if not found:
                     new_lines.append(f"{locale_full} UTF-8")
                 write_temp_and_move("\n".join(new_lines) + "\n", locale_gen_path)
-                run_cmd(["locale-gen"], check=False)
+                # Speed optimization: skip slow locale-gen if already compiled
+                loc_norm = locale_full.lower().replace("utf-8", "utf8").replace("-", "")
+                existing_locs = subprocess.run(["locale", "-a"], capture_output=True, text=True).stdout.lower().replace("-", "")
+                if loc_norm not in existing_locs:
+                    run_cmd(["locale-gen"], check=False)
+                else:
+                    log_msg(f"Fast-path: locale {locale_full} already generated.")
             except Exception as e:
                 log_msg(f"Warning: could not enable locale in /etc/locale.gen: {e}")
 
@@ -2960,35 +3037,11 @@ class OOTBWindow(Adw.ApplicationWindow):
             except Exception as e:
                 log_msg(f"Warning updating AccountsService locale: {e}")
 
-            # ── OCR & Tesseract Language Pack ──────────────────────
-            try:
-                TESS_MAP = {
-                    "es": "spa", "en": "eng", "fr": "fra", "de": "deu",
-                    "it": "ita", "pt": "por", "zh": "chi_sim", "ja": "jpn",
-                    "ru": "rus", "ar": "ara", "ca": "cat", "gl": "glg", "eu": "eus"
-                }
-                lang_prefix = locale_code.split("_")[0].lower() if "_" in locale_code else locale_code.lower()
-                tess_pkg = TESS_MAP.get(lang_prefix, "eng")
-                log_msg(f"Configuring Tesseract OCR data for language: {tess_pkg} (locale: {locale_code})", fraction=0.25)
-                active_net = get_active_network()
-                if active_net:
-                    log_msg("Network connected, installing OCR data package...")
-                    if os.path.exists("/etc/debian_version"):
-                        run_cmd(["apt-get", "install", "-y", f"tesseract-ocr-{tess_pkg}"], check=False, timeout=30)
-                    else:
-                        run_cmd(["pacman", "-S", "--noconfirm", "--needed", f"tesseract-data-{tess_pkg}"], check=False, timeout=30)
-                else:
-                    log_msg("Offline mode: skipping remote package installation for tesseract data.")
-            except Exception as e:
-                log_msg(f"Warning: failed to install tesseract language pack: {e}")
+            # ── OCR & Tesseract Language Pack (Offline pre-baked) ──
+            log_msg("Using pre-installed Tesseract OCR language packs.", fraction=0.25)
 
             # ── Keyboard ──────────────────────────────────────────
             log_msg(f"Configuring keyboard layout: {self.selected_keymap}...", fraction=0.40)
-            # console-setup / keyboard-configuration only exist on Debian.
-            # On Arch, localectl set-keymap works out of the box and kbd is
-            # already part of the base system, so we skip the package install.
-            if os.path.exists("/etc/debian_version"):
-                run_cmd(["apt-get", "install", "-y", "console-setup", "keyboard-configuration", "kbd"], check=False, timeout=30)
             try:
                 run_cmd(["localectl", "set-keymap", self.selected_keymap], timeout=15)
             except Exception:
@@ -3207,19 +3260,16 @@ class OOTBWindow(Adw.ApplicationWindow):
                     log_msg("accounts-daemon.service not available, trying accounts-daemon")
                     run_cmd(["systemctl", "restart", "--no-block", "accounts-daemon"], check=False, timeout=10)
 
+                import shlex
+                batched_dbus_cmds = []
+
                 # ── GNOME keymap for the new user ─────────────────
-                run_cmd([
-                    "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                    "org.gnome.desktop.input-sources", "sources", f"[('xkb', '{self.selected_keymap}')]"
-                ], check=False)
+                sources_val = f"[('xkb', '{self.selected_keymap}')]"
+                batched_dbus_cmds.append(
+                    f"gsettings set org.gnome.desktop.input-sources sources {shlex.quote(sources_val)}"
+                )
 
                 # ── macOS keybindings + spotlight for the new user ──
-                # Mirrors the PulsarOS system dconf DB (/etc/dconf/db/local) so the
-                # macOS Super<->Ctrl swap (XKB xkb-options), the spotlight on
-                # <Ctrl>space and the rest of the macOS shortcuts survive in the
-                # user DB even if system dconf is absent or a later tool overwrites
-                # them (e.g. the old gnome-macos-remap install.sh used to reset
-                # xkb-options and bind <Primary>space to Show Applications).
                 mac_user_settings = [
                     ("org.gnome.desktop.input-sources", "xkb-options",
                      "['ctrl:swap_lwin_lctl', 'ctrl:swap_rwin_rctl']"),
@@ -3247,10 +3297,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                      "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/']"),
                 ]
                 for schema, key, value in mac_user_settings:
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                        schema, key, value
-                    ], check=False)
+                    batched_dbus_cmds.append(f"gsettings set {shlex.quote(schema)} {shlex.quote(key)} {shlex.quote(value)}")
 
                 spotlight_path_ctrl = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
                 for key, value in [
@@ -3258,11 +3305,9 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ("command", "'pulsaros-spotlight'"),
                     ("binding", "'<Ctrl>space'"),
                 ]:
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                        "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:" + spotlight_path_ctrl,
-                        key, value
-                    ], check=False)
+                    batched_dbus_cmds.append(
+                        f"gsettings set {shlex.quote('org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:' + spotlight_path_ctrl)} {shlex.quote(key)} {shlex.quote(value)}"
+                    )
 
                 spotlight_path_super = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
                 for key, value in [
@@ -3270,11 +3315,9 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ("command", "'pulsaros-spotlight'"),
                     ("binding", "'<Super>space'"),
                 ]:
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                        "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:" + spotlight_path_super,
-                        key, value
-                    ], check=False)
+                    batched_dbus_cmds.append(
+                        f"gsettings set {shlex.quote('org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:' + spotlight_path_super)} {shlex.quote(key)} {shlex.quote(value)}"
+                    )
 
                 # ── Apply chosen appearance theme for user ───────
                 log_msg("Applying theme and desktop settings...", fraction=0.95)
@@ -3294,22 +3337,11 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ("org.gnome.desktop.wm.preferences", "button-layout", "'close,minimize,maximize:'"),
                 ]
                 for schema, key, value in theme_settings:
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                        schema, key, value
-                    ], check=False)
+                    batched_dbus_cmds.append(f"gsettings set {shlex.quote(schema)} {shlex.quote(key)} {shlex.quote(value)}")
 
                 if is_liquid_glass:
-                    # Enable Liquid Glass GNOME Shell extension
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gnome-extensions", "enable",
-                        "liquid-glass@thinkingcoding1231.gmail.com"
-                    ], check=False)
-                    # Turn off blur-my-shell completely: disable extension and disable blur on all components
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gnome-extensions", "disable",
-                        "blur-my-shell@aunetx"
-                    ], check=False)
+                    batched_dbus_cmds.append("gnome-extensions enable liquid-glass@thinkingcoding1231.gmail.com")
+                    batched_dbus_cmds.append("gnome-extensions disable blur-my-shell@aunetx")
                     for bms_schema, bms_key, bms_val in [
                         ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "false"),
                         ("org.gnome.shell.extensions.blur-my-shell.overview", "blur", "false"),
@@ -3317,11 +3349,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                         ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "false"),
                         ("org.gnome.shell.extensions.blur-my-shell.panel", "blur", "false"),
                     ]:
-                        run_cmd([
-                            "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                            bms_schema, bms_key, bms_val
-                        ], check=False)
-                    # Configure Dash to Dock transparency and shrink wrap
+                        batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
                     for d2d_key, d2d_val in [
                         ("apply-custom-theme", "true"),
                         ("transparency-mode", "'FIXED'"),
@@ -3330,11 +3358,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                         ("custom-theme-shrink", "true"),
                         ("height-fraction", "0.9"),
                     ]:
-                        run_cmd([
-                            "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                            "org.gnome.shell.extensions.dash-to-dock", d2d_key, d2d_val
-                        ], check=False)
-                    # Write full Liquid Glass dconf settings with macOS appearance & drop animations
+                        batched_dbus_cmds.append(f"gsettings set org.gnome.shell.extensions.dash-to-dock {shlex.quote(d2d_key)} {shlex.quote(d2d_val)}")
                     lg_dconf = (
                         "dconf write /org/gnome/shell/extensions/liquid-glass/enable-dock-glass 'true' ; "
                         "dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius '16.0' ; "
@@ -3368,24 +3392,17 @@ class OOTBWindow(Adw.ApplicationWindow):
                         "dconf write /org/gnome/shell/extensions/liquid-glass/osd-tint-color \"'#000000'\" ; "
                         "dconf write /org/gnome/shell/extensions/liquid-glass/output-logs 'false'"
                     )
-                    run_cmd(["sudo", "-u", username, "dbus-run-session", "bash", "-c", lg_dconf], check=False)
+                    batched_dbus_cmds.append(lg_dconf)
                 else:
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gnome-extensions", "disable",
-                        "liquid-glass@thinkingcoding1231.gmail.com"
-                    ], check=False)
-                    run_cmd([
-                        "sudo", "-u", username, "dbus-run-session", "gnome-extensions", "enable",
-                        "blur-my-shell@aunetx"
-                    ], check=False)
+                    batched_dbus_cmds.append("gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com")
+                    batched_dbus_cmds.append("gnome-extensions enable blur-my-shell@aunetx")
                     for bms_schema, bms_key, bms_val in [
                         ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "blur", "true"),
                         ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "true"),
                     ]:
-                        run_cmd([
-                            "sudo", "-u", username, "dbus-run-session", "gsettings", "set",
-                            bms_schema, bms_key, bms_val
-                        ], check=False)
+                        batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
+
+                run_cmd(["sudo", "-u", username, "dbus-run-session", "bash", "-c", " ; ".join(batched_dbus_cmds)], check=False)
 
                 # Physically copy correct theme files to the newly created user's .config
                 user_home = f"/home/{username}"
