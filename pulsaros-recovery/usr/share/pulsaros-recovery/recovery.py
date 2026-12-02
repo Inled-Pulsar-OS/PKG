@@ -4395,7 +4395,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         btn_back = Gtk.Button(label="Back")
         btn_back.add_css_class("secondary-action")
-        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_bootloader_select"))
+        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_filevault"))
         nav_box.append(btn_back)
 
         self.btn_boot_continue = Gtk.Button(label="Continue")
