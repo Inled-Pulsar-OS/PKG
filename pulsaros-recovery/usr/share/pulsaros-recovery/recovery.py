@@ -498,35 +498,35 @@ CSS_DATA = """
 }
 
 window, .root-container {
-    background-color: #1e1e1e; /* dark theme base */
-    color: #ffffff;
+    background-color: transparent;
+    color: #1d1d1f;
 }
 window, .root-container, * {
-    font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
 }
 label {
-    color: #ffffff;
+    color: #1d1d1f;
 }
 entry, password-entry {
-    background-color: #2c2c2e;
-    color: #ffffff;
-    border: 1px solid #3c3c3e;
-    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1d1d1f;
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    border-radius: 10px;
 }
 entry:focus, password-entry:focus {
     border-color: #0071e3;
 }
 checkbutton check {
     border-radius: 4px;
-    border: 1.5px solid #8e8e93;
-    background-color: #1a1a1c;
+    border: 1.5px solid #86868b;
+    background-color: #ffffff;
     min-width: 18px;
     min-height: 18px;
     transition: all 0.12s ease-in-out;
 }
 checkbutton:hover check {
-    border-color: #ffffff;
-    background-color: #2c2c2e;
+    border-color: #0071e3;
+    background-color: #f5f5f7;
 }
 checkbutton:checked check {
     background-color: #0071e3;
@@ -538,34 +538,34 @@ checkbutton:checked:hover check {
     border-color: #0077ed;
 }
 .welcome-title {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
-    color: #ffffff;
-    margin-top: 12px;
+    color: #1d1d1f;
+    margin-top: 8px;
     margin-bottom: 4px;
 }
 .welcome-subtitle {
     font-size: 13px;
-    color: #8e8e93;
-    margin-bottom: 24px;
+    color: #6e6e73;
+    margin-bottom: 18px;
 }
 .apple-box {
-    background-color: #2a2a2a;
-    border: 1px solid #3c3c3c;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 26px;
+    padding: 30px 36px 24px 36px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
 }
 .suggested-action, button.suggested-action {
-    background-color: #0071e3; /* Apple Blue */
+    background-color: #0071e3;
     color: #ffffff;
     border-radius: 9999px;
     font-size: 13px;
-    font-weight: 500;
-    padding: 5px 20px;
-    min-height: 28px;
+    font-weight: 600;
+    padding: 6px 22px;
+    min-height: 30px;
     border: none;
-    box-shadow: none;
+    box-shadow: 0 2px 8px rgba(0, 113, 227, 0.30);
 }
 .suggested-action:hover, button.suggested-action:hover {
     background-color: #007bf5;
@@ -574,25 +574,26 @@ checkbutton:checked:hover check {
     background-color: #0063c6;
 }
 .suggested-action:disabled, button.suggested-action:disabled {
-    background-color: #3a3a3c;
-    color: #8e8e93;
+    background-color: rgba(142, 142, 147, 0.22);
+    color: #86868b;
+    box-shadow: none;
 }
 .secondary-action, button.secondary-action {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
     border-radius: 9999px;
     font-size: 13px;
     font-weight: 500;
-    padding: 5px 20px;
-    min-height: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 20px;
+    min-height: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
     box-shadow: none;
 }
 .secondary-action:hover, button.secondary-action:hover {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: #e8e8ed;
 }
 .secondary-action:active, button.secondary-action:active {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: #dcdce2;
 }
 .progress-bar-thin {
     min-height: 6px;
@@ -603,7 +604,7 @@ progressbar.progress-bar-thin trough,
 .progress-bar-thin trough {
     min-height: 6px;
     border-radius: 9999px;
-    background-color: #3a3a3c;
+    background-color: rgba(0, 0, 0, 0.08);
     border: none;
 }
 progressbar.progress-bar-thin progress,
@@ -615,7 +616,7 @@ progressbar.progress-bar-thin progress,
 }
 .progress-text {
     font-size: 12px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 .net-status {
     font-size: 15px;
@@ -623,106 +624,109 @@ progressbar.progress-bar-thin progress,
     margin-top: 6px;
 }
 .net-status.ok {
-    color: #30d158;
+    color: #248a3d;
 }
 .net-status.warn {
-    color: #ff9f0a;
+    color: #c93400;
 }
 .net-status.error {
-    color: #ff453a;
+    color: #d70015;
 }
 .net-detail {
     font-size: 12px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 list, listbox, listview {
     background-color: transparent;
     border: none;
-    color: #ffffff;
+    color: #1d1d1f;
 }
 listrow, listboxrow, row {
-    background-color: #2a2a2a;
-    color: #ffffff;
-    border: none;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    margin: 2px 0;
     transition: background-color 0.15s ease;
 }
 listrow:hover, listboxrow:hover, row:hover {
-    background-color: #323236;
+    background-color: #ebebf0;
 }
 listrow:selected, listboxrow:selected, row:selected {
-    background-color: #323236;
-    color: #ffffff;
+    background-color: rgba(0, 113, 227, 0.12);
+    border-color: rgba(0, 113, 227, 0.35);
+    color: #1d1d1f;
 }
 .utility-row-box {
-    padding: 12px;
+    padding: 10px 12px;
     border-bottom: none;
 }
 .utility-title-lbl {
-    font-size: 14px;
-    font-weight: bold;
-    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1d1d1f;
 }
 .utility-desc-lbl {
     font-size: 11px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 .disk-card {
-    background-color: #2a2a2a;
-    border: 1px solid #3c3c3c;
-    border-radius: 12px;
-    padding: 20px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 18px;
     min-width: 140px;
     margin: 8px;
     transition: all 0.15s ease;
 }
 .disk-card:hover {
-    background-color: #323236;
+    background-color: #ebebf0;
 }
 .disk-card.selected {
-    background-color: #323236;
+    background-color: rgba(0, 113, 227, 0.08);
     border-color: #0071e3;
     box-shadow: 0 0 0 2px #0071e3;
 }
 .disk-name {
     font-size: 13px;
-    font-weight: bold;
-    color: #ffffff;
+    font-weight: 700;
+    color: #1d1d1f;
     margin-top: 6px;
 }
 .disk-info {
-    font-size: 10px;
-    color: #8e8e93;
+    font-size: 10.5px;
+    color: #6e6e73;
 }
 .mode-card {
-    background-color: #2a2a2a;
-    border: 1px solid #3c3c3c;
-    border-radius: 12px;
-    padding: 16px 20px;
-    margin: 6px 0;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 5px 0;
     transition: all 0.15s ease;
 }
 .mode-card:hover {
-    background-color: #323236;
+    background-color: #ebebf0;
 }
 .mode-card.selected {
-    background-color: #323236;
+    background-color: rgba(0, 113, 227, 0.08);
     border-color: #0071e3;
     box-shadow: 0 0 0 2px #0071e3;
 }
 .mode-title {
     font-size: 14px;
-    font-weight: bold;
-    color: #ffffff;
+    font-weight: 700;
+    color: #1d1d1f;
 }
 .mode-desc {
-    font-size: 11px;
-    color: #aeaeb2;
+    font-size: 11.5px;
+    color: #6e6e73;
     margin-top: 2px;
 }
 .options-group {
-    background-color: #242426;
-    border: 1px solid #38383a;
-    border-radius: 12px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
     padding: 6px 14px;
     margin: 6px 0;
 }
@@ -732,107 +736,107 @@ listrow:selected, listboxrow:selected, row:selected {
 .option-title {
     font-size: 13px;
     font-weight: 600;
-    color: #ffffff;
+    color: #1d1d1f;
 }
 .option-desc {
     font-size: 11px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 .encryption-box {
-    background-color: #1e1e20;
-    border: 1px solid #3c3c3e;
-    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    border-radius: 10px;
     padding: 10px 14px;
     margin-top: 6px;
     margin-bottom: 4px;
 }
 .validation-error {
     font-size: 11px;
-    color: #ff453a;
+    color: #d70015;
     font-weight: 600;
 }
 .uefi-notice-card {
-    background-color: rgba(255, 69, 58, 0.15);
-    border: 1px solid rgba(255, 69, 58, 0.45);
+    background-color: rgba(215, 0, 21, 0.08);
+    border: 1px solid rgba(215, 0, 21, 0.30);
     border-radius: 10px;
     padding: 10px 14px;
     margin-top: 8px;
 }
 .uefi-notice-text {
     font-size: 11px;
-    color: #ffdad6;
+    color: #a30010;
 }
 .summary-box {
-    background-color: #242426;
-    border: 1px solid #38383a;
-    border-radius: 12px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
     padding: 16px 20px;
     margin: 10px 0;
     min-width: 380px;
 }
 .summary-line {
-    font-size: 12px;
-    color: #e5e5ea;
+    font-size: 12.5px;
+    color: #1d1d1f;
     padding: 4px 0;
 }
 .summary-warning {
-    font-size: 11px;
-    color: #ff9f0a;
+    font-size: 11.5px;
+    color: #b25000;
     margin-top: 8px;
 }
 .partition-card {
-    background-color: #2a2a2a;
-    border: 1px solid #3c3c3c;
-    border-radius: 10px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
     padding: 10px 14px;
     margin: 3px 0;
     transition: all 0.15s ease;
 }
 .partition-card:hover {
-    background-color: #323236;
+    background-color: #ebebf0;
 }
 .partition-card.selected {
-    background-color: #323236;
+    background-color: rgba(0, 113, 227, 0.08);
     border-color: #0071e3;
     box-shadow: 0 0 0 2px #0071e3;
 }
 .partition-name {
     font-size: 13px;
     font-weight: 700;
-    color: #ffffff;
+    color: #1d1d1f;
 }
 .partition-desc {
     font-size: 11px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 .partition-badge {
-    background-color: #3a3a3c;
-    color: #30d158;
+    background-color: rgba(36, 138, 61, 0.12);
+    color: #248a3d;
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 10px;
     font-weight: bold;
 }
 .partition-badge-win {
-    background-color: #1e3a5f;
-    color: #5ac8fa;
+    background-color: rgba(0, 113, 227, 0.12);
+    color: #0071e3;
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 10px;
     font-weight: bold;
 }
 .partition-badge-efi {
-    background-color: #3a3a3c;
-    color: #ff9f0a;
+    background-color: rgba(178, 80, 0, 0.12);
+    color: #b25000;
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 10px;
     font-weight: bold;
 }
 .efi-info-box {
-    background-color: #222224;
-    border: 1px solid #333336;
-    border-radius: 8px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
     padding: 8px 14px;
     margin-top: 6px;
 }
@@ -1479,13 +1483,14 @@ class InstallModeCard(Gtk.Box):
         self.select_callback = select_callback
         self.add_css_class("mode-card")
         
-        if icon_name.endswith((".svg", ".png")):
-            icon = _make_disk_image(icon_name, "drive-harddisk", 36)
-        else:
-            icon = Gtk.Image.new_from_icon_name(icon_name)
-            icon.set_pixel_size(36)
-        icon.set_valign(Gtk.Align.CENTER)
-        self.append(icon)
+        if icon_name:
+            if icon_name.endswith((".svg", ".png")):
+                icon = _make_disk_image(icon_name, "drive-harddisk", 36)
+            else:
+                icon = Gtk.Image.new_from_icon_name(icon_name)
+                icon.set_pixel_size(36)
+            icon.set_valign(Gtk.Align.CENTER)
+            self.append(icon)
         
         text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         text_box.set_valign(Gtk.Align.CENTER)
@@ -1584,12 +1589,33 @@ class RecoveryWindow(Adw.ApplicationWindow):
         except Exception:
             pass
         
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_LIGHT)
         self.apply_css()
         
         # Always fullscreen (except in test mode)
         if "TEST_MODE" not in os.environ:
             self.fullscreen()
             
+        # Root layout with blurred Tahoe wallpaper behind the white OOTB-style card
+        root_overlay = Gtk.Overlay()
+        root_overlay.set_hexpand(True)
+        root_overlay.set_vexpand(True)
+
+        bg_pic = Gtk.Picture()
+        for wp in (
+            "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
+            "/usr/share/backgrounds/pulsar-os-tahoe.png",
+            "/usr/share/pulsaros-recovery/wallpaper.png",
+            "/usr/share/pulsaros-recovery/background.png",
+        ):
+            if os.path.exists(wp):
+                bg_pic.set_file(Gio.File.new_for_path(wp))
+                break
+        bg_pic.set_content_fit(Gtk.ContentFit.COVER)
+        bg_pic.set_hexpand(True)
+        bg_pic.set_vexpand(True)
+        root_overlay.set_child(bg_pic)
+
         # Centered container
         center_container = Gtk.CenterBox()
         center_container.add_css_class("root-container")
@@ -1600,7 +1626,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         self.card_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self.card_box.add_css_class("apple-box")
-        self.card_box.set_size_request(500, 420)
+        self.card_box.set_size_request(540, 440)
         self.card_box.set_valign(Gtk.Align.CENTER)
         self.card_box.set_halign(Gtk.Align.CENTER)
         
@@ -1611,7 +1637,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.card_box.append(self.stack)
         
         center_container.set_center_widget(self.card_box)
-        self.set_content(center_container)
+        root_overlay.add_overlay(center_container)
+        self.set_content(root_overlay)
         
         # State variables
         self.install_mode = "clean"  # "clean" or "dualboot"
@@ -1809,6 +1836,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         
         self.add_utility_row(self.listbox, "install", "Install Pulsar OS", 
                              "Install a fresh copy of Pulsar OS onto your computer.", "logo")
+        self.add_utility_row(self.listbox, "wifi", "Configure Wi-Fi",
+                             "Connect to a wireless network or manage network settings.", "network-wireless-symbolic")
         self.add_utility_row(self.listbox, "safari", "Seafari", 
                              "Browse the web to get help with your computer.", "safari")
         self.add_utility_row(self.listbox, "disk", "Disk Utility", 
@@ -1975,6 +2004,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 self.stack.set_visible_child_name("install_uefi_incompatible")
             else:
                 self.stack.set_visible_child_name("install_welcome")
+        elif self.selected_action == "wifi":
+            self._popen_as_user("nm-connection-editor || x-terminal-emulator -e nmtui || gnome-control-center wifi")
         elif self.selected_action == "safari":
             self._popen_as_user("seafari || epiphany || firefox")
         elif self.selected_action == "disk":
@@ -4373,7 +4404,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "refind",
             "rEFInd (Default)",
             "Modern graphical UEFI boot menu with macOS-inspired styling.",
-            "drive-harddisk.svg",
+            None,
             self.on_bootloader_selected
         )
         cards_box.append(self.card_boot_refind)
@@ -4382,7 +4413,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "grub",
             "GRUB",
             "Classic bootloader. Recommended for Dual Boot alongside Windows or other Linux systems.",
-            "preferences-system-windows",
+            None,
             self.on_bootloader_selected
         )
         cards_box.append(self.card_boot_grub)
@@ -4593,6 +4624,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom_row.set_margin_top(8)
         bottom_row.set_size_request(340, -1)
         
+        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
+        self.btn_finish_flydrop.add_css_class("secondary-action")
+        self.btn_finish_flydrop.set_visible(False)
+        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        bottom_row.set_start_widget(self.btn_finish_flydrop)
+
         self.btn_install_action = Gtk.Button(label="Cancel")
         self.btn_install_action.add_css_class("secondary-action")
         self.btn_install_action.set_size_request(130, -1)
@@ -4639,6 +4676,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom_row.set_margin_top(8)
         bottom_row.set_size_request(340, -1)
         
+        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
+        self.btn_finish_flydrop.add_css_class("secondary-action")
+        self.btn_finish_flydrop.set_visible(False)
+        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        bottom_row.set_start_widget(self.btn_finish_flydrop)
+
         self.btn_install_action = Gtk.Button(label="Cancel")
         self.btn_install_action.add_css_class("secondary-action")
         self.btn_install_action.set_size_request(130, -1)
@@ -4715,6 +4758,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
         btn_back.add_css_class("secondary-action")
         btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_disk_select"))
         nav_box.append(btn_back)
+
+        btn_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
+        btn_flydrop.add_css_class("secondary-action")
+        btn_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        nav_box.append(btn_flydrop)
         
         btn_reboot = Gtk.Button(label="Restart System")
         btn_reboot.add_css_class("suggested-action")
@@ -6561,13 +6609,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 subprocess.run(["modprobe", "vfat"], capture_output=True)
                 
                 if boot_part:
+                    subprocess.run(["blockdev", "--setrw", boot_part], capture_output=True)
                     os.makedirs("/mnt/boot", exist_ok=True)
-                    exec_cmd(["mount", "-t", "ext4", boot_part, "/mnt/boot"])
+                    exec_cmd(["mount", "-o", "rw", "-t", "ext4", boot_part, "/mnt/boot"])
+                    if not os.access("/mnt/boot", os.W_OK):
+                        exec_cmd(["mount", "-o", "remount,rw", "/mnt/boot"])
 
+                subprocess.run(["blockdev", "--setrw", efi_part], capture_output=True)
                 os.makedirs("/mnt/boot/efi", exist_ok=True)
-                exec_cmd(["mount", "-t", "vfat", efi_part, "/mnt/boot/efi"])
+                exec_cmd(["mount", "-o", "rw", "-t", "vfat", efi_part, "/mnt/boot/efi"])
+                subprocess.run(["blockdev", "--setrw", recovery_part], capture_output=True)
                 os.makedirs("/mnt/recovery", exist_ok=True)
-                exec_cmd(["mount", "-t", "ext4", recovery_part, "/mnt/recovery"])
+                exec_cmd(["mount", "-o", "rw", "-t", "ext4", recovery_part, "/mnt/recovery"])
             else:
                 GLib.idle_add(self.update_progress, 0.05, "Cleaning and partitioning (MBR for BIOS: Recovery, Btrfs)...")
                 # Dynamically calculate recovery partition size based on target disk capacity
@@ -9170,9 +9223,17 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
             if "TEST_MODE" not in os.environ:
                 subprocess.run(["systemctl", "start", "udisks2.service"], capture_output=True)
 
+    def _send_logs_via_flydrop(self):
+        log_file = "/tmp/pulsaros-install.log"
+        if not os.path.exists(log_file):
+            log_file = "/tmp/pulsar-recovery.log"
+        self._popen_as_user(f"flydrop send '{log_file}' || flydrop '{log_file}' || flydrop")
+
     def on_installation_completed(self):
         self._stop_feature_carousel()
         self.update_progress(1.0, "Pulsar OS has been successfully installed!")
+        if hasattr(self, "btn_finish_flydrop"):
+            self.btn_finish_flydrop.set_visible(True)
         self.btn_install_action.set_label("Restart System")
         self.btn_install_action.add_css_class("suggested-action")
         self.btn_install_action.remove_css_class("secondary-action")
