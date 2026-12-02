@@ -567,6 +567,9 @@ checkbutton:checked:hover check {
     border: none;
     box-shadow: 0 2px 8px rgba(0, 113, 227, 0.30);
 }
+.suggested-action label, button.suggested-action label {
+    color: #ffffff;
+}
 .suggested-action:hover, button.suggested-action:hover {
     background-color: #007bf5;
 }
@@ -577,6 +580,9 @@ checkbutton:checked:hover check {
     background-color: rgba(142, 142, 147, 0.22);
     color: #86868b;
     box-shadow: none;
+}
+.suggested-action:disabled label, button.suggested-action:disabled label {
+    color: #86868b;
 }
 .secondary-action, button.secondary-action {
     background-color: #f5f5f7;
