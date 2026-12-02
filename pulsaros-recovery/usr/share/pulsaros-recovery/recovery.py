@@ -1778,8 +1778,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         
         self.add_utility_row(self.listbox, "install", "Install Pulsar OS", 
                              "Install a fresh copy of Pulsar OS onto your computer.", "logo")
-        self.add_utility_row(self.listbox, "try_live", "Try Pulsar OS (Live Session)", 
-                             "Explore the live desktop environment without installing anything.", "logo")
         self.add_utility_row(self.listbox, "safari", "Seafari", 
                              "Browse the web to get help with your computer.", "safari")
         self.add_utility_row(self.listbox, "disk", "Disk Utility", 
@@ -7079,6 +7077,33 @@ class RecoveryWindow(Adw.ApplicationWindow):
                                 shutil.copy2(base_dst, alias_arch)
                             except Exception:
                                 pass
+                else:
+                    # Lightweight ISO mode: deploy rootfs.btrfs.zst for fast offline recovery reinstall
+                    btrfs_sources = [
+                        "/run/live/medium/images/rootfs.btrfs.zst",
+                        "/lib/live/mount/medium/images/rootfs.btrfs.zst",
+                        "/run/archiso/bootmnt/images/rootfs.btrfs.zst",
+                        "/images/rootfs.btrfs.zst",
+                        "/recovery/images/rootfs.btrfs.zst",
+                    ]
+                    found_btrfs = next((p for p in btrfs_sources if os.path.isfile(p) and os.path.getsize(p) > 200 * 1024 * 1024), None)
+                    if found_btrfs and "TEST_MODE" not in os.environ:
+                        total_sz = os.path.getsize(found_btrfs)
+                        should_deploy_btrfs = bool(recovery_part and os.path.ismount("/mnt/recovery"))
+                        if not should_deploy_btrfs:
+                            try:
+                                subprocess.run(["sync"])
+                                stat_m = os.statvfs("/mnt")
+                                avail_m = stat_m.f_bavail * stat_m.f_frsize
+                                should_deploy_btrfs = avail_m > (total_sz + 4 * 1024 * 1024 * 1024)
+                            except Exception:
+                                should_deploy_btrfs = False
+                        if should_deploy_btrfs:
+                            os.makedirs("/mnt/recovery/images", exist_ok=True)
+                            btrfs_dst = "/mnt/recovery/images/rootfs.btrfs.zst"
+                            if not os.path.isfile(btrfs_dst) or os.path.getsize(btrfs_dst) == 0:
+                                shutil.copy2(found_btrfs, btrfs_dst)
+                                log_msg(f"Pulsar OS Btrfs recovery image deployed from {found_btrfs} -> {btrfs_dst}")
             except Exception as rec_copy_err:
                 _safe_console_print(f"Notice: Recovery squashfs setup: {rec_copy_err}")
 
