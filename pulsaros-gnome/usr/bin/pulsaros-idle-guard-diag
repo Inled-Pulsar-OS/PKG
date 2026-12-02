@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+import json
+import os
+import time
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, GLib, Gtk
+
+
+STATUS_PATH = os.path.join(
+    os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"),
+    "pulsaros-idle-guard-status.json",
+)
+
+
+class IdleGuardDiagWindow(Adw.ApplicationWindow):
+    def __init__(self, app):
+        super().__init__(application=app, title="Pulsar Idle Guard — Diagnóstico")
+        self.set_default_size(460, 420)
+
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        self.set_content(box)
+
+        header = Adw.HeaderBar()
+        box.append(header)
+
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        content.set_margin_top(16)
+        content.set_margin_bottom(16)
+        content.set_margin_start(18)
+        content.set_margin_end(18)
+        box.append(content)
+
+        self.status_banner = Gtk.Label(label="Esperando datos de pulsaros-idle-guard...")
+        self.status_banner.set_wrap(True)
+        self.status_banner.add_css_class("title-3")
+        self.status_banner.set_margin_top(6)
+        self.status_banner.set_margin_bottom(6)
+        content.append(self.status_banner)
+
+        group = Adw.PreferencesGroup(title="Estado en directo")
+        content.append(group)
+
+        self.row_motion = Adw.ActionRow(title="Cambio en pantalla")
+        self.val_motion = Gtk.Label(label="—")
+        self.row_motion.add_suffix(self.val_motion)
+        group.add(self.row_motion)
+
+        self.row_fps = Adw.ActionRow(title="Frames / segundo (actual / media / mínimo)")
+        self.val_fps = Gtk.Label(label="—")
+        self.row_fps.add_suffix(self.val_fps)
+        group.add(self.row_fps)
+
+        self.row_mode = Adw.ActionRow(title="Modo activo")
+        self.val_mode = Gtk.Label(label="—")
+        self.row_mode.add_suffix(self.val_mode)
+        group.add(self.row_mode)
+
+        self.row_static = Adw.ActionRow(title="Tiempo sin cambios en pantalla")
+        self.val_static = Gtk.Label(label="—")
+        self.row_static.add_suffix(self.val_static)
+        group.add(self.row_static)
+
+        self.row_countdown = Adw.ActionRow(title="Suspensión automática en")
+        self.val_countdown = Gtk.Label(label="—")
+        self.row_countdown.add_suffix(self.val_countdown)
+        group.add(self.row_countdown)
+
+        self.progress = Gtk.ProgressBar(show_text=True)
+        self.progress.set_text("Sin cuenta atrás")
+        content.append(self.progress)
+
+        self.footer = Gtk.Label(label=f"Fuente: {STATUS_PATH}")
+        self.footer.add_css_class("dim-label")
+        self.footer.add_css_class("caption")
+        self.footer.set_ellipsize(3)
+        content.append(self.footer)
+
+        self._refresh()
+        GLib.timeout_add(500, self._refresh)
+
+    def _refresh(self):
+        try:
+            with open(STATUS_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except FileNotFoundError:
+            self.status_banner.set_text("Extensión no activa o esperando primer tick...")
+            self.val_motion.set_text("Sin datos")
+            return GLib.SOURCE_CONTINUE
+        except Exception as e:
+            self.status_banner.set_text(f"Error leyendo estado: {e}")
+            return GLib.SOURCE_CONTINUE
+
+        age = int(time.time()) - int(data.get("updated_at", 0))
+        changing = bool(data.get("changing"))
+        presence = bool(data.get("presence_enabled"))
+        suspend_triggered = bool(data.get("suspend_triggered"))
+        frames = data.get("frames", 0)
+        avg_fps = data.get("avg_fps", 0.0)
+        min_fps = data.get("min_fps", 3)
+        static_s = float(data.get("static_seconds", 0.0))
+        timeout_s = int(data.get("suspend_timeout_seconds", 900))
+        remaining = data.get("seconds_until_suspend")
+
+        if age > 5:
+            self.status_banner.set_text("Estado antiguo (reinicia sesión para cargar la extensión)")
+        elif suspend_triggered:
+            self.status_banner.set_text("SUSPENDIENDO SISTEMA...")
+        elif presence:
+            self.status_banner.set_text("MODO PRESENCIA ACTIVO (suspende solo si te ausentas)")
+        elif changing:
+            self.status_banner.set_text("MOVIMIENTO DETECTADO — NO SE SUSPENDE")
+        else:
+            self.status_banner.set_text("PANTALLA ESTÁTICA — CONTANDO PARA SUSPENDER")
+
+        self.val_motion.set_text("Sí (activa)" if changing else "No (estática)")
+        self.val_fps.set_text(f"{frames} / {avg_fps:.1f} / {min_fps} fps")
+        self.val_mode.set_text("Presencia" if presence else "Solo sin cambio en pantalla")
+        self.val_static.set_text(f"{int(static_s)} s")
+
+        if presence or remaining is None:
+            self.val_countdown.set_text("Desactivada (manda presencia)")
+            self.progress.set_fraction(0.0)
+            self.progress.set_text("Controlado por presencia")
+        else:
+            rem_i = max(0, int(remaining))
+            mins, secs = divmod(rem_i, 60)
+            self.val_countdown.set_text(f"{mins:02d}:{secs:02d} ({rem_i} s)")
+            frac = min(1.0, max(0.0, static_s / max(1, timeout_s)))
+            self.progress.set_fraction(frac)
+            self.progress.set_text(
+                "0% — Pantalla en movimiento" if changing else f"{int(frac * 100)}% hacia suspensión"
+            )
+        return GLib.SOURCE_CONTINUE
+
+
+class IdleGuardDiagApp(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id="es.inled.PulsarIdleGuardDiag")
+
+    def do_activate(self):
+        win = self.props.active_window
+        if not win:
+            win = IdleGuardDiagWindow(self)
+        win.present()
+
+
+if __name__ == "__main__":
+    app = IdleGuardDiagApp()
+    app.run(None)

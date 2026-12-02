@@ -180,6 +180,33 @@ export default class PulsarIdleGuardExtension extends Extension {
             this._releaseInhibitor();
             this._maybeSuspendStaticScreen(now);
         }
+        this._writeStatus(now, frames, avg, minFps, grace, changing);
+    }
+
+    _writeStatus(now, frames, avg, minFps, grace, changing) {
+        try {
+            const presence = this._isPresenceEnabled(now);
+            const timeoutSec = this._settings ? this._settings.get_int('suspend-timeout-seconds') : 900;
+            const staticSec = changing ? 0 : Math.max(0, now - this._lastMotionAt);
+            const remainingSec = presence ? null : Math.max(0, timeoutSec - staticSec);
+            const payload = JSON.stringify({
+                active: this._settings ? this._settings.get_boolean('active') : false,
+                presence_enabled: presence,
+                changing,
+                frames,
+                avg_fps: Number(avg.toFixed(2)),
+                min_fps: minFps,
+                grace_seconds: grace,
+                static_seconds: Number(staticSec.toFixed(1)),
+                suspend_timeout_seconds: timeoutSec,
+                seconds_until_suspend: remainingSec === null ? null : Number(remainingSec.toFixed(1)),
+                inhibited: this._held,
+                suspend_triggered: this._suspendTriggered,
+                updated_at: Math.floor(Date.now() / 1000),
+            });
+            const path = `${GLib.get_user_runtime_dir()}/pulsaros-idle-guard-status.json`;
+            GLib.file_set_contents(path, payload);
+        } catch (_) {}
     }
 
     _isPresenceEnabled(now) {
