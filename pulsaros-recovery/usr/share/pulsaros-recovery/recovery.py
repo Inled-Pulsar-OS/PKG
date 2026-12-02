@@ -1492,6 +1492,7 @@ class InstallModeCard(Gtk.Box):
         text_box.set_hexpand(True)
         
         title_lbl = Gtk.Label(label=title)
+        self.title_lbl = title_lbl
         title_lbl.add_css_class("mode-title")
         title_lbl.set_halign(Gtk.Align.START)
         text_box.append(title_lbl)
@@ -4326,9 +4327,93 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.selected_app_suite = "pulsar_next"
         self.is_offline_install = True
         self.install_extra_packages = False
-        self._proceed_to_confirm_screen()
+        self._proceed_to_bootloader_screen()
+
+    def _proceed_to_bootloader_screen(self):
+        is_efi = os.path.exists("/sys/firmware/efi")
+        is_dual = self.install_mode in ("dualboot", "dualboot_auto")
+        self.card_boot_refind.set_sensitive(is_efi)
+        self.card_boot_refind.set_visible(is_efi)
+
+        if is_dual or not is_efi:
+            self.card_boot_refind.title_lbl.set_label("rEFInd")
+            self.card_boot_grub.title_lbl.set_label("GRUB (Recommended for Dual Boot)" if is_dual else "GRUB (BIOS / Legacy)")
+            self.on_bootloader_selected(self.card_boot_grub)
+        else:
+            self.card_boot_refind.title_lbl.set_label("rEFInd (Default)")
+            self.card_boot_grub.title_lbl.set_label("GRUB")
+            self.on_bootloader_selected(self.card_boot_refind)
+
+        self.stack.set_visible_child_name("install_bootloader_select")
+
+    def build_install_bootloader_select_screen(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_size_request(460, -1)
+
+        image = self.get_logo_image(80, is_installer=True)
+        box.append(image)
+
+        title = Gtk.Label()
+        title.set_markup("<span font_weight='bold' size='18000'>Bootloader</span>")
+        box.append(title)
+
+        subtitle = Gtk.Label(label="Choose which bootloader to install for starting Pulsar OS.")
+        subtitle.add_css_class("welcome-subtitle")
+        subtitle.set_wrap(True)
+        subtitle.set_justify(Gtk.Justification.CENTER)
+        box.append(subtitle)
+
+        cards_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        cards_box.set_margin_top(4)
+        cards_box.set_margin_bottom(8)
+
+        self.card_boot_refind = InstallModeCard(
+            "refind",
+            "rEFInd (Default)",
+            "Modern graphical UEFI boot menu with macOS-inspired styling.",
+            "drive-harddisk.svg",
+            self.on_bootloader_selected
+        )
+        cards_box.append(self.card_boot_refind)
+
+        self.card_boot_grub = InstallModeCard(
+            "grub",
+            "GRUB",
+            "Classic bootloader. Recommended for Dual Boot alongside Windows or other Linux systems.",
+            "preferences-system-windows",
+            self.on_bootloader_selected
+        )
+        cards_box.append(self.card_boot_grub)
+
+        box.append(cards_box)
+
+        nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        nav_box.set_halign(Gtk.Align.CENTER)
+        nav_box.set_margin_top(8)
+
+        btn_back = Gtk.Button(label="Back")
+        btn_back.add_css_class("secondary-action")
+        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_bootloader_select"))
+        nav_box.append(btn_back)
+
+        self.btn_boot_continue = Gtk.Button(label="Continue")
+        self.btn_boot_continue.add_css_class("suggested-action")
+        self.btn_boot_continue.connect("clicked", lambda x: self._proceed_to_confirm_screen())
+        nav_box.append(self.btn_boot_continue)
+
+        box.append(nav_box)
+        self.stack.add_named(box, "install_bootloader_select")
+
+    def on_bootloader_selected(self, selected_card):
+        self.card_boot_refind.remove_css_class("selected")
+        self.card_boot_grub.remove_css_class("selected")
+        selected_card.add_css_class("selected")
+        self.selected_bootloader = selected_card.mode_id
 
     def build_install_confirm_screen(self):
+        self.build_install_bootloader_select_screen()
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
@@ -4384,7 +4469,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         btn_back = Gtk.Button(label="Back")
         btn_back.add_css_class("secondary-action")
-        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_filevault"))
+        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_bootloader_select"))
         nav_box.append(btn_back)
 
         btn_install = Gtk.Button(label="Install Pulsar OS")
@@ -4414,6 +4499,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         features = []
         features.append("Pulsar Next Experience")
         features.append("Offline Fast Installation")
+        features.append("Bootloader: rEFInd" if getattr(self, "selected_bootloader", "refind") == "refind" else "Bootloader: GRUB")
         if self.install_encryption:
             features.append("FileVault (LUKS2 Encryption)")
         feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Standard"
@@ -7950,12 +8036,28 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 if self.install_encryption and not boot_part:
                     grub_params["GRUB_ENABLE_CRYPTODISK"] = "y"
 
-                # Check if GRUB theme exists
+                # Check if GRUB theme exists (or copy from live ISO media so GRUB is always styled)
                 theme_candidates = [
                     "/mnt/boot/grub/themes/Particle-circle-window/theme.txt",
                     "/mnt/boot/grub/themes/grub-theme/theme.txt",
                 ]
                 theme_found = next((t for t in theme_candidates if os.path.isfile(t)), None)
+                if not theme_found:
+                    for src_theme in (
+                        "/run/live/medium/boot/grub/themes/Particle-circle-window",
+                        "/lib/live/mount/medium/boot/grub/themes/Particle-circle-window",
+                        "/run/archiso/bootmnt/boot/grub/themes/Particle-circle-window",
+                    ):
+                        if os.path.isfile(os.path.join(src_theme, "theme.txt")):
+                            try:
+                                dst_theme = "/mnt/boot/grub/themes/Particle-circle-window"
+                                os.makedirs("/mnt/boot/grub/themes", exist_ok=True)
+                                shutil.copytree(src_theme, dst_theme, dirs_exist_ok=True)
+                                theme_found = os.path.join(dst_theme, "theme.txt")
+                                log_msg(f"Copied styled GRUB theme from {src_theme} -> {dst_theme}")
+                                break
+                            except Exception as gt_err:
+                                log_msg(f"Notice copying GRUB theme: {gt_err}")
                 if theme_found:
                     rel_theme = theme_found.replace("/mnt", "")
                     grub_params["GRUB_THEME"] = f'"{rel_theme}"'
@@ -8230,7 +8332,7 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
             if is_efi and efi_part and use_refind:
                 GLib.idle_add(self.update_progress, 0.90, "Installing rEFInd bootloader...")
                 try:
-                    live_refind_install = next(
+                    target_refind_bin = next(
                         (
                             p
                             for p in (
@@ -8238,17 +8340,36 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                                 "/usr/sbin/refind-install",
                                 "/bin/refind-install",
                             )
-                            if os.path.exists(p)
+                            if os.path.exists(f"/mnt{p}")
                         ),
                         None,
                     )
-                    if live_refind_install is None:
-                        raise RuntimeError("refind-install not found in the live system")
-                    try:
-                        exec_cmd([live_refind_install, "--root", "/mnt", "--yes"])
-                    except Exception as r_std_err:
-                        log_msg(f"Notice: Standard refind-install failed ({r_std_err}), attempting --usedefault fallback...")
-                        exec_cmd([live_refind_install, "--root", "/mnt", "--yes", "--usedefault", efi_part or disk_path])
+                    if target_refind_bin:
+                        try:
+                            exec_cmd(["chroot", "/mnt", target_refind_bin, "--yes"])
+                        except Exception as r_std_err:
+                            log_msg(f"Notice: Standard chroot refind-install failed ({r_std_err}), attempting --usedefault fallback...")
+                            exec_cmd(["chroot", "/mnt", target_refind_bin, "--yes", "--usedefault", efi_part or disk_path])
+                    else:
+                        live_refind_install = next(
+                            (
+                                p
+                                for p in (
+                                    "/usr/bin/refind-install",
+                                    "/usr/sbin/refind-install",
+                                    "/bin/refind-install",
+                                )
+                                if os.path.exists(p)
+                            ),
+                            None,
+                        )
+                        if live_refind_install is None:
+                            raise RuntimeError("refind-install not found in target /mnt or live system")
+                        try:
+                            exec_cmd([live_refind_install, "--root", "/mnt", "--yes"])
+                        except Exception as r_std_err:
+                            log_msg(f"Notice: Standard refind-install failed ({r_std_err}), attempting --usedefault fallback...")
+                            exec_cmd([live_refind_install, "--root", "/mnt", "--yes", "--usedefault", efi_part or disk_path])
                     refind_installed = True
                 except Exception as ref_err:
                     _safe_console_print(f"Warning: refind-install failed: {ref_err}. Falling back to GRUB.")

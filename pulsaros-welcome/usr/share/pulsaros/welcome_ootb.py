@@ -1121,7 +1121,13 @@ class OOTBWindow(Adw.ApplicationWindow):
         if current_page == "quick_setup":
             self.btn_next.set_sensitive(True)
         elif current_page == "country_select":
-            self.btn_next.set_sensitive(bool(getattr(self, "selected_country", None)))
+            has_country = bool(getattr(self, "selected_country", None))
+            if not has_country and hasattr(self, "country_listbox"):
+                sel_row = self.country_listbox.get_selected_row()
+                if sel_row is not None:
+                    self.selected_country = sel_row.country_name
+                    has_country = True
+            self.btn_next.set_sensitive(has_country)
         elif current_page == "keymap_select":
             self.btn_next.set_sensitive(bool(getattr(self, "selected_keymap", None)))
         elif current_page == "wifi_select":
@@ -1341,9 +1347,6 @@ class OOTBWindow(Adw.ApplicationWindow):
             lbl = Gtk.Label(label=c)
             lbl.set_halign(Gtk.Align.CENTER)
             row.set_child(lbl)
-            gesture = Gtk.GestureClick.new()
-            gesture.connect("pressed", lambda g, n, x, y, r=row: (self.country_listbox.select_row(r), self.on_country_row_selected(self.country_listbox, r)))
-            row.add_controller(gesture)
             self.country_listbox.append(row)
 
         self.stack.add_named(box, "country_select")
@@ -2804,6 +2807,10 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.update_nav_buttons()
 
         elif current_page == "country_select":
+            if not getattr(self, "selected_country", None) and hasattr(self, "country_listbox"):
+                sel_row = self.country_listbox.get_selected_row()
+                if sel_row is not None:
+                    self.selected_country = sel_row.country_name
             c_def = get_country_defaults(self.selected_country)
             if c_def:
                 if c_def.get('locale'):
