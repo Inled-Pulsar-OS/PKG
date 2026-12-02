@@ -52,7 +52,7 @@ pub(crate) fn build_ui(app: &Application) {
     window.maximize();
 
     let style_mgr = libadwaita::StyleManager::default();
-    style_mgr.set_color_scheme(libadwaita::ColorScheme::ForceDark);
+    style_mgr.set_color_scheme(libadwaita::ColorScheme::ForceLight);
 
     let provider = CssProvider::new();
     let _ = provider.load_from_string(APP_CSS);
@@ -75,7 +75,7 @@ pub(crate) fn build_ui(app: &Application) {
 
     let card_box = GtkBox::new(Orientation::Vertical, 0);
     card_box.add_css_class("apple-box");
-    card_box.set_size_request(660, 480);
+    card_box.set_size_request(680, 500);
     card_box.set_valign(Align::Center);
     card_box.set_halign(Align::Center);
 
@@ -224,7 +224,24 @@ pub(crate) fn build_ui(app: &Application) {
 
     root_box.append(&bottom_bar);
 
-    window.set_content(Some(&root_box));
+    let bg_overlay = gtk4::Overlay::new();
+    bg_overlay.set_hexpand(true);
+    bg_overlay.set_vexpand(true);
+    let bg_candidates = [
+        "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
+        "/usr/share/backgrounds/pulsar-os-tahoe.png",
+        "/usr/share/pulsaros-recovery/wallpaper.png",
+    ];
+    if let Some(bg_path) = bg_candidates.iter().find(|p| std::path::Path::new(p).exists()) {
+        let bg_pic = gtk4::Picture::for_filename(bg_path);
+        bg_pic.set_content_fit(gtk4::ContentFit::Cover);
+        bg_pic.set_hexpand(true);
+        bg_pic.set_vexpand(true);
+        bg_pic.set_can_target(false);
+        bg_overlay.set_child(Some(&bg_pic));
+    }
+    bg_overlay.add_overlay(&root_box);
+    window.set_content(Some(&bg_overlay));
 
     // Live clock ticker
     let clock_lbl_c = clock_lbl.clone();
@@ -384,6 +401,13 @@ pub(crate) fn build_ui(app: &Application) {
         "terminal",
     );
     add_row(
+        "opencode",
+        "OpenCode AI Assistant",
+        "Launch OpenCode terminal AI coding & system troubleshooting assistant.",
+        "/usr/share/pixmaps/opencode.png",
+        "terminal",
+    );
+    add_row(
         "chroot_terminal",
         "Open System Terminal (Chroot)",
         "Mount your installed Pulsar OS system and open a root terminal directly inside it.",
@@ -409,7 +433,7 @@ pub(crate) fn build_ui(app: &Application) {
         .hscrollbar_policy(gtk4::PolicyType::Never)
         .vscrollbar_policy(gtk4::PolicyType::Automatic)
         .propagate_natural_height(true)
-        .max_content_height(330)
+        .max_content_height(350)
         .build();
     scrolled_util.set_child(Some(&listbox));
     util_box.append(&scrolled_util);
@@ -2715,6 +2739,12 @@ pub(crate) fn build_ui(app: &Application) {
                 let root_cmd = if is_root() { "bash" } else { "sudo bash" };
                 if let Err(e) = launch_terminal_with_command("Pulsar OS Recovery Terminal", root_cmd) {
                     log_msg(&format!("Failed to open terminal: {}", e));
+                }
+            }
+            "opencode" => {
+                log_msg("Launching OpenCode AI Assistant...");
+                if let Err(e) = launch_terminal_with_command("OpenCode", "/usr/local/bin/opencode || opencode") {
+                    log_msg(&format!("Failed to open OpenCode: {}", e));
                 }
             }
             "chroot_terminal" => {

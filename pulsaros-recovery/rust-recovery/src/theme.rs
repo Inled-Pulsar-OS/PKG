@@ -1,31 +1,36 @@
 //! Estilos globales de la aplicación.
 pub(crate) const APP_CSS: &str = r#"
-/* Force macOS Dark Backdrop */
-window, window.background, .background, .root-container {
-    background-color: #1e1e20;
-    color: #ffffff;
+/* Transparent root over blurred Pulsar OS Tahoe wallpaper (OOTB style) */
+window, window.background, .background {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+.root-container {
+    background-color: transparent;
+    background: transparent;
+    color: #1d1d1f;
 }
 window, .root-container, * {
     font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
 }
 .apple-box {
-    background-color: #323236;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 18px;
-    padding: 16px 22px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 20px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .welcome-title {
     font-size: 19px;
     font-weight: 700;
-    color: #ffffff;
+    color: #1d1d1f;
     margin-top: 2px;
     margin-bottom: 2px;
 }
 .welcome-subtitle {
     font-size: 12px;
-    color: #c7c7cc;
-    margin-bottom: 8px;
+    color: #6e6e73;
+    margin-bottom: 10px;
 }
 .info-card {
     background-color: transparent;
@@ -36,13 +41,13 @@ window, .root-container, * {
 }
 .info-card-text {
     font-size: 13px;
-    color: #e5e5ea;
+    color: #1d1d1f;
     line-height: 1.5;
 }
 .setting-label {
     font-size: 12px;
     font-weight: 600;
-    color: #a1a1a6;
+    color: #6e6e73;
     margin-bottom: 2px;
 }
 .badge-net-ok {
@@ -70,8 +75,8 @@ window, .root-container, * {
     font-weight: bold;
 }
 .wifi-badge-security {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #c7c7cc;
+    background-color: rgba(0, 0, 0, 0.06);
+    color: #6e6e73;
     border-radius: 4px;
     padding: 2px 6px;
     font-size: 10px;
@@ -80,13 +85,13 @@ window, .root-container, * {
 .wifi-card-row {
     background-color: transparent;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 8px 12px;
     transition: background-color 0.15s ease;
 }
 listbox > row:hover .wifi-card-row,
 listboxrow:hover .wifi-card-row {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(0, 0, 0, 0.05);
 }
 listbox > row:selected .wifi-card-row,
 listboxrow:selected .wifi-card-row {
@@ -95,11 +100,11 @@ listboxrow:selected .wifi-card-row {
 .wifi-ssid-text {
     font-size: 14px;
     font-weight: 600;
-    color: #ffffff;
+    color: #1d1d1f;
 }
 .wifi-signal-text {
     font-size: 12px;
-    color: #a1a1a6;
+    color: #6e6e73;
 }
 .badge-demo {
     background-color: rgba(255, 159, 10, 0.18);
@@ -128,14 +133,14 @@ listbox > row, listboxrow, row, .utility-item-row {
 .utility-row-card {
     background-color: transparent;
     border: none;
-    border-radius: 6px;
-    padding: 4px 8px;
+    border-radius: 10px;
+    padding: 6px 10px;
     transition: background-color 0.15s ease;
 }
 listbox > row:hover .utility-row-card,
 listboxrow:hover .utility-row-card,
 .utility-item-row:hover .utility-row-card {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(0, 0, 0, 0.05);
 }
 listbox > row:selected .utility-row-card,
 listboxrow:selected .utility-row-card,
@@ -145,12 +150,12 @@ listboxrow:selected .utility-row-card,
 .utility-title-lbl {
     font-size: 13px;
     font-weight: 600;
-    color: #ffffff;
+    color: #1d1d1f;
 }
 .utility-desc-lbl {
-    font-size: 11px;
-    color: #a1a1a6;
-    line-height: 1.25;
+    font-size: 11.5px;
+    color: #6e6e73;
+    line-height: 1.3;
 }
 listbox > row:selected .utility-title-lbl,
 listboxrow:selected .utility-title-lbl,
@@ -182,53 +187,53 @@ listboxrow:selected .utility-desc-lbl,
     color: #ffffff;
 }
 .suggested-action:disabled, button.suggested-action:disabled {
-    background-color: #38383a;
-    color: #636366;
+    background-color: #e5e5ea;
+    color: #aeaeb2;
 }
 .secondary-action, button.secondary-action {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    background-color: #f2f2f7;
+    color: #1d1d1f;
     border-radius: 9999px;
     font-weight: 500;
     padding: 5px 20px;
-    min-height: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    min-height: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
     font-size: 13px;
     box-shadow: none;
 }
 .secondary-action:hover, button.secondary-action:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    background-color: #e5e5ea;
+    border-color: rgba(0, 0, 0, 0.16);
+    color: #1d1d1f;
 }
 .secondary-action:active, button.secondary-action:active {
-    background-color: rgba(255, 255, 255, 0.28);
-    color: #ffffff;
+    background-color: #d1d1d6;
+    color: #1d1d1f;
 }
 .destructive-action, button.destructive-action {
-    background-color: rgba(255, 69, 58, 0.15);
-    color: #ff453a;
+    background-color: rgba(255, 59, 48, 0.12);
+    color: #d70015;
     border-radius: 9999px;
     font-weight: 500;
     padding: 5px 20px;
-    min-height: 28px;
-    border: 1px solid rgba(255, 69, 58, 0.3);
+    min-height: 30px;
+    border: 1px solid rgba(255, 59, 48, 0.25);
     font-size: 13px;
     box-shadow: none;
 }
 .destructive-action:hover, button.destructive-action:hover {
-    background-color: rgba(255, 69, 58, 0.25);
+    background-color: rgba(255, 59, 48, 0.20);
 }
 .shortcut-btn {
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    border-radius: 6px;
+    background-color: #f2f2f7;
+    color: #1d1d1f;
+    border-radius: 8px;
     padding: 4px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.08);
     font-size: 11px;
 }
 .shortcut-btn:hover {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: #e5e5ea;
 }
 .progress-bar-thin {
     min-height: 8px;
@@ -238,7 +243,7 @@ listboxrow:selected .utility-desc-lbl,
 .progress-bar-thin trough {
     min-height: 8px;
     border-radius: 9999px;
-    background-color: #3a3a3c;
+    background-color: #e5e5ea;
     border: none;
 }
 .progress-bar-thin progress {
@@ -249,7 +254,7 @@ listboxrow:selected .utility-desc-lbl,
 }
 .progress-text {
     font-size: 13px;
-    color: #aeaeb2;
+    color: #6e6e73;
 }
 .live-log-view {
     background-color: #121212;
@@ -270,8 +275,8 @@ listboxrow:selected .utility-desc-lbl,
     font-size: 11px;
 }
 .disk-card {
-    background-color: #2a2a2a;
-    border: 1px solid #3c3c3c;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 12px;
     padding: 14px;
     min-width: 130px;
@@ -279,59 +284,60 @@ listboxrow:selected .utility-desc-lbl,
     transition: all 0.15s ease;
 }
 .disk-card:hover {
-    background-color: #323236;
+    background-color: #ebebef;
 }
 .disk-card.selected {
-    background-color: #323236;
+    background-color: #eff6ff;
     border: 2px solid #0071e3;
 }
 .disk-card.encrypted {
-    border: 1px dashed #f59e0b;
+    border: 1px dashed #d97706;
 }
 .disk-card.encrypted:hover {
-    border: 1px solid #f59e0b;
-    background-color: rgba(245, 158, 11, 0.08);
+    border: 1px solid #d97706;
+    background-color: rgba(245, 158, 11, 0.10);
 }
 .badge-encrypted {
-    background-color: rgba(245, 158, 11, 0.18);
-    color: #f59e0b;
-    border: 1px solid rgba(245, 158, 11, 0.4);
+    background-color: rgba(245, 158, 11, 0.14);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 10px;
     font-weight: bold;
 }
 .unlock-box {
-    background-color: #242426;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.10);
     border-radius: 14px;
     padding: 18px 24px;
     min-width: 380px;
 }
 .bottom-power-btn {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 20px;
-    padding: 4px 16px;
+    padding: 5px 16px;
     font-size: 12px;
     font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     transition: all 0.15s ease;
 }
 .bottom-power-btn:hover {
-    background-color: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.42);
 }
 .keyboard-selector-box {
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 20px;
     padding: 3px 12px;
     transition: all 0.15s ease;
 }
 .keyboard-selector-box:hover {
-    background-color: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.3);
+    background-color: rgba(255, 255, 255, 0.24);
+    border-color: rgba(255, 255, 255, 0.36);
 }
 .keyboard-dropdown,
 .keyboard-dropdown button,
@@ -393,50 +399,56 @@ listboxrow:selected .utility-desc-lbl,
 .app-item-row:hover {
     background-color: rgba(255, 255, 255, 0.08);
 }
-/* Apple Style Top Menu Bar */
+/* Transparent Top Menu Bar over blurred Pulsar OS background */
 .apple-menu-bar {
-    background-color: rgba(30, 30, 32, 0.96);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-    padding: 4px 16px;
-    min-height: 32px;
+    background-color: transparent;
+    background: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 6px 18px;
+    min-height: 34px;
 }
 .apple-menu-title {
     font-size: 13px;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.2px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .apple-menu-item {
     font-size: 12px;
-    color: #e5e5ea;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .apple-menu-btn {
     background: transparent;
     border: none;
-    border-radius: 6px;
-    padding: 2px 8px;
-    color: #e5e5ea;
+    border-radius: 8px;
+    padding: 3px 9px;
+    color: #ffffff;
     box-shadow: none;
     transition: background-color 0.15s ease;
 }
 .apple-menu-btn:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
 }
 .apple-menu-btn:active {
-    background-color: rgba(255, 255, 255, 0.22);
+    background-color: rgba(255, 255, 255, 0.24);
     color: #ffffff !important;
 }
 .apple-menu-clock {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     color: #ffffff;
     padding: 0 4px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .apple-menu-battery {
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 /* QR Fountain Styling */
 .qr-fountain-box {

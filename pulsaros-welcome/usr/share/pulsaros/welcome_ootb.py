@@ -1058,8 +1058,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Build pages
         self.is_customizing = not self.detection_successful
-        if self.detection_successful:
-            self.build_quick_setup_page()
+        self.build_quick_setup_page()
         self.build_country_page()
         self.build_wifi_page()
         self.build_keymap_page()

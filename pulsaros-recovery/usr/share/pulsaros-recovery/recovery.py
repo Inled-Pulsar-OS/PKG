@@ -6859,17 +6859,49 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         if os.path.ismount(stream_top):
                             subprocess.run(["umount", stream_top], capture_output=True)
 
-                    # Remount @, @home, /boot, and /recovery for post-install configuration
-                    exec_cmd(["mount", "-t", "btrfs", "-o", "subvol=@,compress=zstd:1", root_part_dev, "/mnt"])
+                    # Remount @, @home, /boot, /boot/efi, and /recovery for post-install configuration
+                    exec_cmd(["mount", "-t", "btrfs", "-o", "rw,subvol=@,compress=zstd:1", root_part_dev, "/mnt"])
                     exec_cmd(["mount", "--make-rprivate", "/mnt"])
                     os.makedirs("/mnt/home", exist_ok=True)
-                    exec_cmd(["mount", "-t", "btrfs", "-o", "subvol=@home,compress=zstd:1", root_part_dev, "/mnt/home"])
+                    exec_cmd(["mount", "-t", "btrfs", "-o", "rw,subvol=@home,compress=zstd:1", root_part_dev, "/mnt/home"])
                     if boot_part:
+                        # Copy/move /boot contents from the received @ subvolume onto the
+                        # dedicated unencrypted PULSAR_BOOT partition before mounting it over /mnt/boot,
+                        # otherwise @/boot/vmlinuz-linux is hidden underneath /mnt/boot and mkinitcpio/rEFInd fail.
+                        tmp_boot_mp = "/tmp/btrfs_boot_tmp"
+                        os.makedirs(tmp_boot_mp, exist_ok=True)
+                        if os.path.ismount(tmp_boot_mp):
+                            subprocess.run(["umount", tmp_boot_mp], capture_output=True)
+                        exec_cmd(["mount", "-o", "rw", "-t", "ext4", boot_part, tmp_boot_mp])
+                        try:
+                            if os.path.isdir("/mnt/boot"):
+                                for b_item in os.listdir("/mnt/boot"):
+                                    src_b = os.path.join("/mnt/boot", b_item)
+                                    dst_b = os.path.join(tmp_boot_mp, b_item)
+                                    if b_item in ("efi", "lost+found"):
+                                        continue
+                                    if os.path.isdir(src_b) and not os.path.islink(src_b):
+                                        shutil.copytree(src_b, dst_b, symlinks=True, dirs_exist_ok=True)
+                                        shutil.rmtree(src_b, ignore_errors=True)
+                                    else:
+                                        shutil.copy2(src_b, dst_b, follow_symlinks=False)
+                                        try:
+                                            os.unlink(src_b)
+                                        except Exception:
+                                            pass
+                        finally:
+                            subprocess.run(["umount", tmp_boot_mp], capture_output=True)
                         os.makedirs("/mnt/boot", exist_ok=True)
-                        exec_cmd(["mount", "-t", "ext4", boot_part, "/mnt/boot"])
+                        exec_cmd(["mount", "-o", "rw", "-t", "ext4", boot_part, "/mnt/boot"])
+                        subprocess.run(["mount", "-o", "remount,rw", "/mnt/boot"], capture_output=True)
+                    if is_efi and efi_part:
+                        os.makedirs("/mnt/boot/efi", exist_ok=True)
+                        exec_cmd(["mount", "-o", "rw", "-t", "vfat", efi_part, "/mnt/boot/efi"])
+                        subprocess.run(["mount", "-o", "remount,rw", "/mnt/boot/efi"], capture_output=True)
                     if recovery_part:
                         os.makedirs("/mnt/recovery", exist_ok=True)
-                        exec_cmd(["mount", "-t", "ext4", recovery_part, "/mnt/recovery"])
+                        exec_cmd(["mount", "-o", "rw", "-t", "ext4", recovery_part, "/mnt/recovery"])
+                        subprocess.run(["mount", "-o", "remount,rw", "/mnt/recovery"], capture_output=True)
                     log_msg("✅ Omarchy-style Btrfs block stream installation completed successfully.")
                 else:
                     # ── 2. Fallback: Fast multi-threaded installation via unsquashfs ──
@@ -7124,6 +7156,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     pass
 
             # Populate Recovery Partition with dedicated recovery image, clean base image, and assistant.
+            if recovery_part and os.path.ismount("/mnt/recovery"):
+                subprocess.run(["mount", "-o", "remount,rw", "/mnt/recovery"], capture_output=True)
             try:
                 os.makedirs("/mnt/recovery/images/x86_64", exist_ok=True)
                 os.makedirs("/mnt/recovery/live", exist_ok=True)
@@ -7514,6 +7548,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         # 2. Deploy to dedicated recovery partition OR root directory
                         if recovery_part and os.path.ismount("/mnt/recovery"):
                             try:
+                                subprocess.run(["mount", "-o", "remount,rw", "/mnt/recovery"], capture_output=True)
                                 os.makedirs("/mnt/recovery/boot", exist_ok=True)
                                 shutil.copy2(src, "/mnt/recovery/boot/initramfs-recovery.img")
                                 shutil.copy2(src, "/mnt/recovery/initramfs-recovery.img")
@@ -7598,6 +7633,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     # 2. Deploy to dedicated recovery partition OR root directory
                     if recovery_part and os.path.ismount("/mnt/recovery"):
                         try:
+                            subprocess.run(["mount", "-o", "remount,rw", "/mnt/recovery"], capture_output=True)
                             os.makedirs("/mnt/recovery/boot", exist_ok=True)
                             shutil.copy2(found_k, "/mnt/recovery/boot/vmlinuz-recovery")
                             shutil.copy2(found_k, "/mnt/recovery/vmlinuz-recovery")
