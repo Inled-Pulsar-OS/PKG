@@ -9,14 +9,10 @@ COLOR_SCHEME="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/nu
 GTK_NOW="$(gsettings get org.gnome.desktop.interface gtk-theme 2>/dev/null | tr -d "'")"
 CUR_NOW="$(gsettings get org.gnome.desktop.interface cursor-theme 2>/dev/null | tr -d "'")"
 ICON_NOW="$(gsettings get org.gnome.desktop.interface icon-theme 2>/dev/null | tr -d "'")"
-# Use full-color MacTahoe-blue-* icons by default so app icons never fall back
-# to symbolic glyphs from PulsarSymbols.
-if [ -z "$ICON_NOW" ] || [ "$ICON_NOW" = "PulsarSymbols" ] || [ "$ICON_NOW" = "Adwaita" ] || [ "$ICON_NOW" = "hicolor" ]; then
-  if [[ "$COLOR_SCHEME" == *dark* ]]; then
-    ICON_NOW="MacTahoe-blue-dark"
-  else
-    ICON_NOW="MacTahoe-blue-light"
-  fi
+# PulsarSymbols (Apple SF Symbols) is the Pulsar OS icon theme. Adopt it unless
+# the user deliberately picked a different theme.
+if [ -d "/usr/share/icons/PulsarSymbols" ] && { [ -z "$ICON_NOW" ] || [[ "$ICON_NOW" == MacTahoe* ]]; }; then
+  ICON_NOW="PulsarSymbols"
 fi
 
 mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"

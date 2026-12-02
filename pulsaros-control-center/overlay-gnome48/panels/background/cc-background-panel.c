@@ -994,11 +994,16 @@ on_icon_theme_selected_cb (CcBackgroundPanel *self)
     g_settings_set_string (iface_settings, "icon-theme", "macOS-27-Icons");
   else
     {
-      g_autofree gchar *scheme = g_settings_get_string (iface_settings, "color-scheme");
-      if (g_strcmp0 (scheme, "prefer-light") == 0 || g_strcmp0 (scheme, "default") == 0)
-        g_settings_set_string (iface_settings, "icon-theme", "MacTahoe-blue-light");
+      if (g_file_test ("/usr/share/icons/PulsarSymbols/index.theme", G_FILE_TEST_EXISTS))
+        g_settings_set_string (iface_settings, "icon-theme", "PulsarSymbols");
       else
-        g_settings_set_string (iface_settings, "icon-theme", "MacTahoe-blue-dark");
+        {
+          g_autofree gchar *scheme = g_settings_get_string (iface_settings, "color-scheme");
+          if (g_strcmp0 (scheme, "prefer-light") == 0 || g_strcmp0 (scheme, "default") == 0)
+            g_settings_set_string (iface_settings, "icon-theme", "MacTahoe-blue-light");
+          else
+            g_settings_set_string (iface_settings, "icon-theme", "MacTahoe-blue-dark");
+        }
     }
 }
 

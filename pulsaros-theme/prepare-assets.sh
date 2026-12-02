@@ -8,7 +8,6 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STAGE_DIR="$(realpath -m "$1")"
 TEMP_BUILD="/tmp/pulsaros-theme-build"
 
@@ -844,9 +843,8 @@ cd "$TEMP_BUILD/icons"
 sed -i 's/gtk-update-icon-cache/true/g' install.sh || true
 ./install.sh -t blue -d "$STAGE_DIR/usr/share/icons"
 
-# 2.1 Mapear el icono de AppInstall a la App Store y Seafari a Safari, e inyectar SF Symbols en los directorios symbolic
-echo "Mapeando iconos de AppInstall y Seafari + inyectando SF Symbols en symbolic..."
-SF_SYM_DIR="$(cd "$SCRIPT_DIR/../pulsaros-symbols/usr/share/icons/PulsarSymbols/symbolic" 2>/dev/null && pwd || true)"
+# 2.1 Mapear el icono de AppInstall a la App Store y Seafari a Safari
+echo "Mapeando iconos de AppInstall y Seafari..."
 for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
     apps_dir="$theme_dir/apps/scalable"
     if [ -d "$apps_dir" ]; then
@@ -854,24 +852,8 @@ for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
         ln -sf safari.svg "$apps_dir/seafari.svg"
         ln -sf safari.svg "$apps_dir/io.github.seafari.svg"
     fi
-    if [ -n "$SF_SYM_DIR" ] && [ -d "$SF_SYM_DIR" ]; then
-        for pair in "actions:actions" "devices:devices" "places:places" "status:status" "mimetypes:mimes"; do
-            src_sub="${pair%%:*}"
-            dst_sub="${pair##*:}"
-            if [ -d "$SF_SYM_DIR/$src_sub" ] && [ -d "$theme_dir/$dst_sub" ]; then
-                dst_sym="$theme_dir/$dst_sub/symbolic"
-                if [ -L "$dst_sym" ]; then
-                    # Replace symlink with real directory so each variant keeps SF Symbols cleanly
-                    rm -f "$dst_sym"
-                fi
-                mkdir -p "$dst_sym"
-                cp -rf "$SF_SYM_DIR/$src_sub/"* "$dst_sym/" 2>/dev/null || true
-            fi
-        done
-    fi
     if [ -f "$theme_dir/index.theme" ]; then
-        sed -i 's/PulsarSymbols,//g; s/,PulsarSymbols//g' "$theme_dir/index.theme"
-        grep -q "PulsarSymbols" "$theme_dir/index.theme" || sed -i '/^Inherits=/ s/$/,PulsarSymbols/' "$theme_dir/index.theme"
+        grep -q "PulsarSymbols" "$theme_dir/index.theme" || sed -i 's/^Inherits=/Inherits=PulsarSymbols,/' "$theme_dir/index.theme"
     fi
 done
 
