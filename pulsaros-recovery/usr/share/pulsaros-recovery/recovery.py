@@ -1025,6 +1025,36 @@ def get_system_partitions(disk_path):
     return partitions
 
 
+def detect_target_is_arch():
+    """Detect whether the target OS being installed/configured is Arch or Debian."""
+    if os.path.exists("/mnt/etc/pacman.conf"):
+        return True
+    for distro_file in (
+        "/run/live/medium/images/distro",
+        "/lib/live/mount/medium/images/distro",
+        "/run/archiso/bootmnt/images/distro",
+        "/images/distro",
+    ):
+        try:
+            if os.path.isfile(distro_file):
+                val = open(distro_file, "r", encoding="utf-8").read().strip().lower()
+                if val == "arch":
+                    return True
+                if val == "debian":
+                    return False
+        except Exception:
+            pass
+    try:
+        cmdline = open("/proc/cmdline", "r", encoding="utf-8").read()
+        if "pulsar.distro=arch" in cmdline or "archisobasedir=" in cmdline:
+            return True
+        if "pulsar.distro=debian" in cmdline:
+            return False
+    except Exception:
+        pass
+    return os.path.exists("/etc/pacman.conf")
+
+
 def detect_largest_free_region(disk_path, min_bytes=25 * 1024 * 1024 * 1024):
     """Return (start_b, end_b, size_b) of the largest unallocated free region >= min_bytes, or None."""
     try:
@@ -2359,8 +2389,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
             # ── Detect distro ──
             GLib.idle_add(self.update_progress, 0.05, "Detecting system type...")
-            is_arch = os.path.exists("/etc/pacman.conf")
-            is_debian = os.path.exists("/etc/apt/sources.list") or os.path.exists("/etc/apt/sources.list.d")
+            is_arch = detect_target_is_arch()
+            is_debian = (not is_arch) and (os.path.exists("/etc/apt/sources.list") or os.path.exists("/etc/apt/sources.list.d"))
 
             if is_arch:
                 log_msg("Detected Arch Linux system — using pacman")
@@ -2525,8 +2555,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
             # ── Detect distro ──
             GLib.idle_add(self.update_progress, 0.05, "Detecting system type...")
-            is_arch = os.path.exists("/etc/pacman.conf")
-            is_debian = os.path.exists("/etc/apt/sources.list") or os.path.exists("/etc/apt/sources.list.d")
+            is_arch = detect_target_is_arch()
+            is_debian = (not is_arch) and (os.path.exists("/etc/apt/sources.list") or os.path.exists("/etc/apt/sources.list.d"))
 
             if is_arch:
                 log_msg("Detected Arch Linux system — using pacman")
@@ -6128,7 +6158,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     subprocess.run(["udevadm", "settle"], capture_output=True)
                 
             is_efi = os.path.exists("/sys/firmware/efi")
-            is_arch = os.path.exists("/etc/pacman.conf")
+            is_arch = detect_target_is_arch()
             esp_root = "/mnt/boot/efi"
             root_part_dev = None
             luks_raw_part = None
