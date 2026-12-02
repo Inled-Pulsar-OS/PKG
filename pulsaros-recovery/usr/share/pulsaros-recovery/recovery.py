@@ -1191,7 +1191,17 @@ def resolve_recovery_boot_paths(esp_root="/mnt/boot/efi", target="/mnt",
 
     # (volume, loader en refind.conf, initrd en refind.conf, kernel en host, initrd en host)
     candidates = []
-    # 1. Partición dedicada PULSAR_RECOVERY (la fuente primaria cuando existe partición de recovery)
+    # 1. ESP (FAT32 nativo UEFI, sin depender de ext4_x64.efi): volumen de la propia ESP (None)
+    candidates.extend([
+        (None, "/EFI/recovery/vmlinuz-recovery", "/EFI/recovery/initramfs-recovery.img",
+         os.path.join(esp_root, "EFI", "recovery", "vmlinuz-recovery"),
+         os.path.join(esp_root, "EFI", "recovery", "initramfs-recovery.img")),
+        (None, "/EFI/recovery/vmlinuz-recovery.efi", "/EFI/recovery/initramfs-recovery.img",
+         os.path.join(esp_root, "EFI", "recovery", "vmlinuz-recovery.efi"),
+         os.path.join(esp_root, "EFI", "recovery", "initramfs-recovery.img")),
+    ])
+
+    # 2. Partición dedicada PULSAR_RECOVERY (fallback si no cupo en la ESP)
     if rec_is_mounted:
         candidates.extend([
             (rec_vol, "/boot/vmlinuz-recovery", "/boot/initramfs-recovery.img",
@@ -1202,7 +1212,7 @@ def resolve_recovery_boot_paths(esp_root="/mnt/boot/efi", target="/mnt",
              os.path.join(target, "recovery", "initramfs-recovery.img")),
         ])
 
-    # 2. En dual-boot o con /boot separado (PULSAR_BOOT), rEFInd carga mediante ext4_x64.efi
+    # 3. En dual-boot o con /boot separado (PULSAR_BOOT), rEFInd carga mediante ext4_x64.efi
     if boot_is_mounted:
         candidates.extend([
             (boot_label, "/recovery/vmlinuz-recovery", "/recovery/initramfs-recovery.img",
@@ -1212,16 +1222,6 @@ def resolve_recovery_boot_paths(esp_root="/mnt/boot/efi", target="/mnt",
              os.path.join(target, "boot", "vmlinuz-recovery"),
              os.path.join(target, "boot", "initramfs-recovery.img")),
         ])
-
-    # 3. ESP: volumen de la propia ESP (None)
-    candidates.extend([
-        (None, "/EFI/recovery/vmlinuz-recovery", "/EFI/recovery/initramfs-recovery.img",
-         os.path.join(esp_root, "EFI", "recovery", "vmlinuz-recovery"),
-         os.path.join(esp_root, "EFI", "recovery", "initramfs-recovery.img")),
-        (None, "/EFI/recovery/vmlinuz-recovery.efi", "/EFI/recovery/initramfs-recovery.img",
-         os.path.join(esp_root, "EFI", "recovery", "vmlinuz-recovery.efi"),
-         os.path.join(esp_root, "EFI", "recovery", "initramfs-recovery.img")),
-    ])
 
     # 4. Partición PULSAR_OS (@/recovery si dual boot sin partición boot ni recovery dedicada)
     if not rec_is_mounted:
@@ -7613,7 +7613,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     else:
                         rec_media = "live-media=/dev/disk/by-label/PULSAR_OS"
 
-                    rec_opts = f"boot=live components locales=en_US.UTF-8 username=live autologin cow_spacesize=4G {rec_media} live-media-path=recovery module_blacklist=pcspkr i915.modeset=1 amdgpu.modeset=1 nvme_load=yes fsck.mode=skip quiet splash loglevel=3 noprompt"
+                    rec_opts = f"boot=live components locales=en_US.UTF-8 username=live autologin cow_spacesize=4G {rec_media} live-media-path=/recovery module_blacklist=pcspkr i915.modeset=1 amdgpu.modeset=1 amdgpu.dcdebugmask=0x10 radeon.modeset=1 nvme_load=yes fsck.mode=skip quiet splash loglevel=3 noprompt"
                     
                     with open("/mnt/recovery/boot/refind_linux.conf", "w") as f:
                         f.write(f'"Boot Pulsar OS Recovery"  "{rec_opts}"\n')
@@ -7757,7 +7757,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
                 rec_active_opts = (
                     f"boot=live components locales=en_US.UTF-8 username=live autologin cow_spacesize=4G "
-                    f"{rec_media_opt} live-media-path=recovery module_blacklist=pcspkr i915.modeset=1 amdgpu.modeset=1 nvme_load=yes fsck.mode=skip quiet splash loglevel=3 noprompt"
+                    f"{rec_media_opt} live-media-path=/recovery module_blacklist=pcspkr i915.modeset=1 amdgpu.modeset=1 amdgpu.dcdebugmask=0x10 radeon.modeset=1 nvme_load=yes fsck.mode=skip quiet splash loglevel=3 noprompt"
                 )
                 rec_net_opts = "boot=live components locales=en_US.UTF-8 username=live autologin cow_spacesize=4G internet_recovery=1 quiet splash"
 
@@ -7899,33 +7899,97 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
                         if boot_part:
                             # Dedicated unencrypted ext4 /boot partition (PULSAR_BOOT).
-                            # rEFInd loads kernel and initrd directly using ext4_x64.efi driver.
-                            # No ESP copying needed (prevents ESP space exhaustion and truncation).
-                            if is_arch:
-                                boot_ucode_lines = ""
-                            else:
-                                boot_ucode_lines = "".join(
-                                    f"    initrd /{uc}\n"
-                                    for uc in ("amd-ucode.img", "intel-ucode.img")
-                                    if os.path.exists(f"/mnt/boot/{uc}")
-                                )
+                            # Stage kernel and initrd onto the FAT32 ESP (/EFI/PulsarOS/) when
+                            # free space allows so UEFI/rEFInd boots without relying on ext4_x64.efi,
+                            # and fall back to volume PULSAR_BOOT if the ESP is too small.
                             if self.install_encryption and luks_uuid:
                                 boot_opts = f"rd.luks.name={luks_uuid}=pulsar_cryptroot cryptdevice=UUID={luks_uuid}:pulsar_cryptroot root=/dev/mapper/pulsar_cryptroot rootflags=subvol=@ rw quiet splash{resume_opts}"
                             else:
                                 boot_opts = f"root=UUID={root_uuid} rootflags=subvol=@ rw quiet splash{resume_opts}"
-                            pulsar_entry = (
-                                'menuentry "Pulsar OS" {\n'
-                                f"    icon {icon_os}\n"
-                                "    volume PULSAR_BOOT\n"
-                                f"    loader /{k_name}\n"
-                                f"{boot_ucode_lines}"
-                                f"    initrd /{initrd_name}\n"
-                                f'    options "{boot_opts}"\n'
-                                '    submenuentry "Boot to single-user mode" {\n'
-                                f'        options "{boot_opts.replace("quiet splash", "single")}"\n'
-                                "    }\n"
-                                "}\n"
-                            )
+
+                            esp_staged = False
+                            if is_efi and esp_root and installed_k_file and installed_initrd_file:
+                                try:
+                                    free_bytes = shutil.disk_usage(esp_root).free
+                                    k_sz = os.path.getsize(installed_k_file)
+                                    initrd_sz = os.path.getsize(installed_initrd_file)
+                                    if free_bytes > (k_sz + initrd_sz + 15 * 1024 * 1024):
+                                        os.makedirs(f"{esp_root}/EFI/PulsarOS", exist_ok=True)
+                                        shutil.copy2(installed_k_file, f"{esp_root}/EFI/PulsarOS/{k_name}")
+                                        shutil.copy2(installed_initrd_file, f"{esp_root}/EFI/PulsarOS/{initrd_name}")
+                                        if not is_arch:
+                                            for uc in ("amd-ucode.img", "intel-ucode.img"):
+                                                if os.path.exists(f"/mnt/boot/{uc}"):
+                                                    shutil.copy2(f"/mnt/boot/{uc}", f"{esp_root}/EFI/PulsarOS/{uc}")
+                                        esp_staged = True
+                                        log_msg(f"Staged {k_name} and {initrd_name} to ESP EFI/PulsarOS/ for reliable UEFI boot.")
+                                        if is_arch:
+                                            try:
+                                                hooks_dir = "/mnt/etc/pacman.d/hooks"
+                                                os.makedirs(hooks_dir, exist_ok=True)
+                                                with open(f"{hooks_dir}/99-pulsaros-esp-sync.hook", "w") as hf:
+                                                    hf.write(
+                                                        "[Trigger]\n"
+                                                        "Type = Path\n"
+                                                        "Operation = Install\n"
+                                                        "Operation = Upgrade\n"
+                                                        "Target = usr/lib/modules/*/vmlinuz\n"
+                                                        "Target = boot/initramfs-*.img\n\n"
+                                                        "[Action]\n"
+                                                        "Description = Syncing kernel and initramfs to ESP EFI/PulsarOS...\n"
+                                                        "When = PostTransaction\n"
+                                                        "Exec = /bin/sh -c 'mkdir -p /boot/efi/EFI/PulsarOS && cp -f /boot/vmlinuz-* /boot/initramfs-*.img /boot/efi/EFI/PulsarOS/ 2>/dev/null || true'\n"
+                                                    )
+                                            except Exception as hook_err:
+                                                log_msg(f"Notice: could not write ESP sync pacman hook: {hook_err}")
+                                    else:
+                                        log_msg(f"Notice: ESP free space ({free_bytes // 1048576}MB) insufficient for EFI/PulsarOS staging; using PULSAR_BOOT.")
+                                except Exception as esp_stage_err:
+                                    log_msg(f"Notice: ESP kernel/initrd staging skipped: {esp_stage_err}")
+
+                            if esp_staged:
+                                if is_arch:
+                                    esp_ucode_lines = ""
+                                else:
+                                    esp_ucode_lines = "".join(
+                                        f"    initrd /EFI/PulsarOS/{uc}\n"
+                                        for uc in ("amd-ucode.img", "intel-ucode.img")
+                                        if os.path.exists(f"{esp_root}/EFI/PulsarOS/{uc}")
+                                    )
+                                pulsar_entry = (
+                                    'menuentry "Pulsar OS" {\n'
+                                    f"    icon {icon_os}\n"
+                                    f"    loader /EFI/PulsarOS/{k_name}\n"
+                                    f"{esp_ucode_lines}"
+                                    f"    initrd /EFI/PulsarOS/{initrd_name}\n"
+                                    f'    options "{boot_opts}"\n'
+                                    '    submenuentry "Boot to single-user mode" {\n'
+                                    f'        options "{boot_opts.replace("quiet splash", "single")}"\n'
+                                    "    }\n"
+                                    "}\n"
+                                )
+                            else:
+                                if is_arch:
+                                    boot_ucode_lines = ""
+                                else:
+                                    boot_ucode_lines = "".join(
+                                        f"    initrd /{uc}\n"
+                                        for uc in ("amd-ucode.img", "intel-ucode.img")
+                                        if os.path.exists(f"/mnt/boot/{uc}")
+                                    )
+                                pulsar_entry = (
+                                    'menuentry "Pulsar OS" {\n'
+                                    f"    icon {icon_os}\n"
+                                    "    volume PULSAR_BOOT\n"
+                                    f"    loader /{k_name}\n"
+                                    f"{boot_ucode_lines}"
+                                    f"    initrd /{initrd_name}\n"
+                                    f'    options "{boot_opts}"\n'
+                                    '    submenuentry "Boot to single-user mode" {\n'
+                                    f'        options "{boot_opts.replace("quiet splash", "single")}"\n'
+                                    "    }\n"
+                                    "}\n"
+                                )
                         elif self.install_encryption and is_efi and esp_root:
                             # Fallback when encrypted but no dedicated /boot partition:
                             # Deploy kernel and initramfs to ESP EFI/PulsarOS if space allows
