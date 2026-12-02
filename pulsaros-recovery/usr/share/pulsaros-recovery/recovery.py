@@ -1490,7 +1490,18 @@ class InstallModeCard(Gtk.Box):
         self.add_css_class("mode-card")
         
         if icon_name:
-            if icon_name.endswith((".svg", ".png")):
+            if icon_name == "dual-disks":
+                icon = Gtk.Overlay()
+                icon.set_size_request(38, 36)
+                d1 = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 24)
+                d1.set_halign(Gtk.Align.START)
+                d1.set_valign(Gtk.Align.START)
+                d2 = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 24)
+                d2.set_halign(Gtk.Align.END)
+                d2.set_valign(Gtk.Align.END)
+                icon.set_child(d1)
+                icon.add_overlay(d2)
+            elif icon_name.endswith((".svg", ".png")):
                 icon = _make_disk_image(icon_name, "drive-harddisk", 36)
             else:
                 icon = Gtk.Image.new_from_icon_name(icon_name)
@@ -1758,6 +1769,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
             icon_path = get_path("diskutility.png")
             if not try_set_from_file(icon_path):
                 img.set_from_icon_name("drive-harddisk")
+        elif icon_name in ("wifi-symbolic", "network-wireless-symbolic"):
+            sf_wifi = "/usr/share/icons/PulsarSymbols/symbolic/status/wifi-symbolic.svg"
+            display = Gdk.Display.get_default()
+            theme = Gtk.IconTheme.get_for_display(display) if display else None
+            if theme and theme.has_icon("wifi-symbolic"):
+                img.set_from_icon_name("wifi-symbolic")
+            elif os.path.exists(sf_wifi):
+                img.set_from_file(sf_wifi)
+            else:
+                img.set_from_icon_name("network-wireless-symbolic")
+        elif icon_name.endswith("-symbolic"):
+            img.set_from_icon_name(icon_name)
         else:
             img.set_from_icon_name("drive-harddisk")
             
@@ -1843,7 +1866,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.add_utility_row(self.listbox, "install", "Install Pulsar OS", 
                              "Install a fresh copy of Pulsar OS onto your computer.", "logo")
         self.add_utility_row(self.listbox, "wifi", "Configure Wi-Fi",
-                             "Connect to a wireless network or manage network settings.", "network-wireless-symbolic")
+                             "Connect to a wireless network or manage network settings.", "wifi-symbolic")
         self.add_utility_row(self.listbox, "safari", "Seafari", 
                              "Browse the web to get help with your computer.", "safari")
         self.add_utility_row(self.listbox, "disk", "Disk Utility", 
@@ -3340,7 +3363,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "dualboot_auto",
             "Auto Dual Boot (Use Free Space)",
             "Automatically create Pulsar OS partitions in detected unallocated free space.",
-            "drive-harddisk.svg",
+            "dual-disks",
             self.on_mode_selected
         )
         self.card_dual_auto.set_visible(False)
@@ -3350,7 +3373,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "dualboot",
             "Install Alongside (Dual Boot)",
             "Install Pulsar OS on a specific partition alongside existing systems (requires an ext4 partition).",
-            "preferences-system-windows",
+            "dual-disks",
             self.on_mode_selected
         )
         modes_box.append(self.card_dual)
@@ -4625,16 +4648,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.log_panel.append(log_scrolled)
         box.append(self.log_panel)
 
-        # Bottom controls row (Cancel button centered, flat terminal log button on bottom right)
+        # Bottom controls row (Cancel / Restart System button centered, flat terminal log button on bottom right)
         bottom_row = Gtk.CenterBox()
         bottom_row.set_margin_top(8)
         bottom_row.set_size_request(340, -1)
-        
-        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
-        self.btn_finish_flydrop.add_css_class("secondary-action")
-        self.btn_finish_flydrop.set_visible(False)
-        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
-        bottom_row.set_start_widget(self.btn_finish_flydrop)
 
         self.btn_install_action = Gtk.Button(label="Cancel")
         self.btn_install_action.add_css_class("secondary-action")
@@ -4650,6 +4667,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom_row.set_end_widget(self.btn_log)
         
         box.append(bottom_row)
+
+        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
+        self.btn_finish_flydrop.add_css_class("secondary-action")
+        self.btn_finish_flydrop.set_halign(Gtk.Align.CENTER)
+        self.btn_finish_flydrop.set_margin_top(6)
+        self.btn_finish_flydrop.set_visible(False)
+        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        box.append(self.btn_finish_flydrop)
         
         self.stack.add_named(self.progress_box, "install_progress")
 
@@ -4677,16 +4702,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.log_panel.append(log_scrolled)
         box.append(self.log_panel)
 
-        # Bottom controls row (Cancel button centered, flat terminal log button on bottom right)
+        # Bottom controls row (Cancel / Restart System button centered, flat terminal log button on bottom right)
         bottom_row = Gtk.CenterBox()
         bottom_row.set_margin_top(8)
         bottom_row.set_size_request(340, -1)
-        
-        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
-        self.btn_finish_flydrop.add_css_class("secondary-action")
-        self.btn_finish_flydrop.set_visible(False)
-        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
-        bottom_row.set_start_widget(self.btn_finish_flydrop)
 
         self.btn_install_action = Gtk.Button(label="Cancel")
         self.btn_install_action.add_css_class("secondary-action")
@@ -4702,6 +4721,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom_row.set_end_widget(self.btn_log)
         
         box.append(bottom_row)
+
+        self.btn_finish_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
+        self.btn_finish_flydrop.add_css_class("secondary-action")
+        self.btn_finish_flydrop.set_halign(Gtk.Align.CENTER)
+        self.btn_finish_flydrop.set_margin_top(6)
+        self.btn_finish_flydrop.set_visible(False)
+        self.btn_finish_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        box.append(self.btn_finish_flydrop)
         
         self.stack.add_named(self.progress_box, "install_progress")
 
