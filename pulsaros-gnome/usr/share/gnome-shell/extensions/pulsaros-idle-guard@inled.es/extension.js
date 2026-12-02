@@ -62,6 +62,15 @@ const MIN_ACTIVE_SAMPLES = 2;
 export default class PulsarIdleGuardExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
+        // Ensure GNOME's built-in input-idle suspend is disabled for both new and upgraded users,
+        // so only presence detection or static-screen suspend can sleep the machine.
+        try {
+            const power = new Gio.Settings({ schema_id: 'org.gnome.settings-daemon.plugins.power' });
+            if (power.get_string('sleep-inactive-ac-type') !== 'nothing')
+                power.set_string('sleep-inactive-ac-type', 'nothing');
+            if (power.get_string('sleep-inactive-battery-type') !== 'nothing')
+                power.set_string('sleep-inactive-battery-type', 'nothing');
+        } catch (_) {}
         this._frames = 0;
         this._history = [];
         this._lastActive = 0;
