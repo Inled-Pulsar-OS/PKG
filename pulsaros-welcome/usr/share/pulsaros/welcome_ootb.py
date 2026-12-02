@@ -1107,7 +1107,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Manage Back button visibility
         if current_page == "quick_setup":
-            self.btn_back.set_visible(False)
+            self.btn_back.set_visible(not getattr(self, "detection_successful", False))
         elif current_page == "country_select":
             self.btn_back.set_visible(getattr(self, "detection_successful", False))
         elif current_page in ("progress", "finished"):
@@ -2675,7 +2675,12 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_back_clicked(self, btn):
         current_page = self.stack.get_visible_child_name()
 
-        if current_page == "country_select":
+        if current_page == "quick_setup":
+            if not getattr(self, "detection_successful", False):
+                self.stack.set_visible_child_name("country_select")
+                self.btn_back.set_visible(False)
+                self.btn_next.set_sensitive(bool(self.selected_country))
+        elif current_page == "country_select":
             if getattr(self, "detection_successful", False):
                 self.stack.set_visible_child_name("quick_setup")
                 self.btn_back.set_visible(False)
@@ -2799,7 +2804,16 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.update_nav_buttons()
 
         elif current_page == "country_select":
-            self.stack.set_visible_child_name("keymap_select")
+            c_def = get_country_defaults(self.selected_country)
+            if c_def:
+                if c_def.get('locale'):
+                    self.selected_language = c_def['locale']
+                if c_def.get('layout'):
+                    self.selected_keymap = c_def['layout']
+                if c_def.get('timezone') and c_def['timezone'] != 'UTC':
+                    self.selected_timezone = c_def['timezone']
+            self.update_quick_setup_summary()
+            self.stack.set_visible_child_name("quick_setup")
             self.update_nav_buttons()
 
         elif current_page == "keymap_select":
@@ -3524,7 +3538,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 # 1. Configure SDDM autologin for the new real user
                 os.makedirs("/etc/sddm.conf.d", exist_ok=True)
                 with open("/etc/sddm.conf.d/autologin.conf", "w") as f:
-                    f.write(f"[Autologin]\nUser={username}\nSession=gnome\nRelogin=false\n")
+                    f.write(f"[Autologin]\nUser={username}\nSession=gnome.desktop\nRelogin=false\n")
                 os.chmod("/etc/sddm.conf.d/autologin.conf", 0o644)
                 log_msg(f"SDDM autologin configured for '{username}'")
 
@@ -3562,7 +3576,11 @@ class OOTBWindow(Adw.ApplicationWindow):
                 )
                 log_msg("Disabled pulsar-ootb.service")
 
-                # 6. Reboot immediately if requested (or restart display-manager)
+                # 6. Flush filesystem writes and reboot immediately if requested
+                try:
+                    os.sync()
+                except Exception:
+                    pass
                 if reboot:
                     log_msg("Rebooting system now as requested by user...")
                     try:

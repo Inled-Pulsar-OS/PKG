@@ -78,12 +78,12 @@ Rectangle {
     }
 
     function getTargetLoginUser() {
-        if (users && users.finalLoginUserName && users.finalLoginUserName !== "") return users.finalLoginUserName;
+        if (users && users.finalLoginUserName && users.finalLoginUserName !== "" && users.finalLoginUserName.indexOf("/") !== 0) return users.finalLoginUserName;
         if (typeof userModel !== "undefined" && userModel) {
-            if (userModel.lastUser && userModel.lastUser !== "") return userModel.lastUser;
-            if (userModel.count > 0 && typeof userModel.get === "function" && userModel.get(0).name) return userModel.get(0).name;
+            if (userModel.lastUser && userModel.lastUser !== "" && userModel.lastUser.indexOf("/") !== 0) return userModel.lastUser;
+            if (userModel.count > 0 && typeof userModel.get === "function" && userModel.get(0).name && userModel.get(0).name.indexOf("/") !== 0) return userModel.get(0).name;
         }
-        if (biometricsIndicator && biometricsIndicator.targetUser && biometricsIndicator.targetUser !== "") return biometricsIndicator.targetUser;
+        if (biometricsIndicator && biometricsIndicator.targetUser && biometricsIndicator.targetUser !== "" && biometricsIndicator.targetUser.indexOf("/") !== 0) return biometricsIndicator.targetUser;
         return "";
     }
 

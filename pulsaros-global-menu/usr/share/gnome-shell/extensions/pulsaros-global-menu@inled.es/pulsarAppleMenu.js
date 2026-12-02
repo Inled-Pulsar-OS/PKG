@@ -1314,17 +1314,26 @@ export const PulsarLogoButton = GObject.registerClass({
     _logoutSession() {
         fadeToBlack(() => {
             try {
+                // Logout mode 1 = no confirmation dialog (avoid GNOME native dialog behind black overlay)
                 this._dbusCallSync(Gio.DBus.session,
                     'org.gnome.SessionManager', '/org/gnome/SessionManager',
-                    'org.gnome.SessionManager', 'Logout', GLib.Variant.new('(u)', [0]));
+                    'org.gnome.SessionManager', 'Logout', GLib.Variant.new('(u)', [1]));
                 return;
             } catch (e) {
                 console.error('[GlobalMenu] Logout via D-Bus failed, falling back to gnome-session-quit:', e);
             }
             try {
                 GLib.spawn_command_line_async('gnome-session-quit --logout --no-prompt');
+                return;
             } catch (e) {
-                console.error('[GlobalMenu] Logout fallback failed:', e);
+                console.error('[GlobalMenu] gnome-session-quit failed:', e);
+            }
+            try {
+                const sid = GLib.getenv('XDG_SESSION_ID');
+                if (sid)
+                    GLib.spawn_command_line_async(`loginctl terminate-session ${sid}`);
+            } catch (e) {
+                console.error('[GlobalMenu] loginctl terminate-session failed:', e);
             }
         });
     }
@@ -1335,9 +1344,10 @@ export const PulsarLogoButton = GObject.registerClass({
     _login1Action(methodName, cliFallback) {
         fadeToBlack(() => {
             try {
+                // interactive = false so Polkit never pops up a hidden dialog behind the black overlay
                 this._dbusCallSync(Gio.DBus.system,
                     'org.freedesktop.login1', '/org/freedesktop/login1',
-                    'org.freedesktop.login1.Manager', methodName, GLib.Variant.new('(b)', [true]));
+                    'org.freedesktop.login1.Manager', methodName, GLib.Variant.new('(b)', [false]));
                 return;
             } catch (e) {
                 console.error(`[GlobalMenu] ${methodName} via D-Bus failed, falling back to "${cliFallback}":`, e);

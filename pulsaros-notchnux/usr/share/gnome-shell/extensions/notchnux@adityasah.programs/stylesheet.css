@@ -2382,23 +2382,113 @@
     background-color: rgba(255,255,255,0.065) !important;
 }
 
-/* PULSAR_ROUNDED_NOTCH_SHADOW_V1 ------------------------------------- *
- * The island hangs flush off the top edge, so its top corners are square
- * (border-radius 0 0 Npx Npx). A heavy y-offset + small blur makes the drop
- * shadow read as a hard rectangular slab with square side edges. Keep the
- * blur generous and the vertical offset small so the shadow wraps the
- * curved bottom corners as an even, rounded cloud instead of a box.        */
+/* PULSAR_DYNAMIC_ISLAND_V1 -------------------------------------------- *
+ * Floating pure-black Dynamic Island pill with generous click targets,  *
+ * simplified borderless surfaces (no boxes-inside-boxes), and FlyDrop   *
+ * priority controls.                                                     *
+ * ---------------------------------------------------------------------- */
 .notchnux-island {
-    border-radius: 0px 0px 20px 20px !important;
-    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.38) !important;
+    background-color: #000000 !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0px 8px 28px rgba(0, 0, 0, 0.65) !important;
+    padding: 2px 18px !important;
 }
 
 .notchnux-island-expanded {
-    border-radius: 0px 0px 28px 28px !important;
-    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.42) !important;
+    background-color: #000000 !important;
+    border-radius: 32px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0px 14px 40px rgba(0, 0, 0, 0.72) !important;
+    padding: 18px 22px 22px 22px !important;
 }
 
 .notchnux-island-peek {
-    border-radius: 0px 0px 22px 22px !important;
-    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.38) !important;
+    background-color: #000000 !important;
+    border-radius: 26px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.65) !important;
+    padding: 12px 18px 14px 18px !important;
+}
+
+/* Remove nested box chrome around the tab strip and cards */
+.notchnux-tab-strip {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0px !important;
+    spacing: 4px !important;
+}
+
+.notchnux-tab-btn {
+    padding: 8px 15px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    border: none !important;
+}
+
+.notchnux-tab-btn-active {
+    background-color: rgba(10, 132, 255, 0.24) !important;
+    border: none !important;
+    color: #ffffff !important;
+}
+
+.notchnux-settings-btn,
+.notchnux-power-btn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 999px !important;
+    border: none !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.nook-devices-card,
+.nook-wifi-card,
+.nook-tray-mirror,
+.nook-calendar-summary,
+.nook-alert-card,
+.nook-shelf-row,
+.nook-meter-tile,
+.nook-flydrop-progress {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+}
+
+/* Effortless click targets */
+.nook-transport-btn {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+.nook-transport-primary {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+.nook-notif-peek-action {
+    padding: 9px 16px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    border: none !important;
+}
+
+.nook-shelf-add,
+.nook-shelf-paste,
+.nook-shelf-hdr-btn,
+.nook-scan-btn {
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+}
+
+.nook-shelf-action {
+    padding: 8px !important;
+    border-radius: 999px !important;
+}
+
+.nook-tray-mirror-btn {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 999px !important;
 }

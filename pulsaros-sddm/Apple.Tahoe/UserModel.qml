@@ -4,7 +4,7 @@ Item {
     id: userModelRoot
 
     property alias usersList: usersList
-    property string lastNameUser: (typeof userModel !== "undefined" && userModel.lastUser) ? userModel.lastUser : ""
+    property string lastNameUser: (typeof userModel !== "undefined" && userModel.lastUser && userModel.lastUser.indexOf("/") !== 0) ? userModel.lastUser : ""
     property string finalLoginUserName: (lastNameUser && lastNameUser !== "") ? lastNameUser : ""
     property url lastUrlAvatar
 
@@ -76,7 +76,7 @@ Item {
     }
 
     Component.onCompleted: {
-        var initialUser = (typeof userModel !== "undefined" && userModel.lastUser) ? userModel.lastUser : "";
+        var initialUser = (typeof userModel !== "undefined" && userModel.lastUser && userModel.lastUser.indexOf("/") !== 0) ? userModel.lastUser : "";
         if (initialUser && initialUser !== "") {
             finalLoginUserName = initialUser;
         }

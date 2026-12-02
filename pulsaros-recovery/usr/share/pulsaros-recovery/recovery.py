@@ -1025,6 +1025,27 @@ def get_system_partitions(disk_path):
     return partitions
 
 
+def detect_largest_free_region(disk_path, min_bytes=25 * 1024 * 1024 * 1024):
+    """Return (start_b, end_b, size_b) of the largest unallocated free region >= min_bytes, or None."""
+    try:
+        out = subprocess.check_output(
+            ["parted", "-m", "-s", disk_path, "unit", "B", "print", "free"],
+            text=True, stderr=subprocess.DEVNULL, timeout=5
+        )
+        best = None
+        for line in out.splitlines():
+            parts = line.strip().rstrip(";").split(":")
+            if len(parts) >= 5 and parts[4] == "free":
+                start_b = int(parts[1].rstrip("B"))
+                end_b = int(parts[2].rstrip("B"))
+                size_b = int(parts[3].rstrip("B"))
+                if size_b >= min_bytes and (best is None or size_b > best[2]):
+                    best = (start_b, end_b, size_b)
+        return best
+    except Exception:
+        return None
+
+
 def detect_efi_partition(disk_path=None):
     """Find the EFI System Partition (ESP) on a given disk, or across the whole system."""
     candidate_parts = []
@@ -1446,6 +1467,7 @@ class InstallModeCard(Gtk.Box):
         text_box.append(title_lbl)
         
         desc_lbl = Gtk.Label(label=desc)
+        self.desc_lbl = desc_lbl
         desc_lbl.add_css_class("mode-desc")
         desc_lbl.set_halign(Gtk.Align.START)
         desc_lbl.set_wrap(True)
@@ -3194,8 +3216,20 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         # Reset selection on mode cards
         self.card_clean.remove_css_class("selected")
+        if hasattr(self, "card_dual_auto"):
+            self.card_dual_auto.remove_css_class("selected")
         self.card_dual.remove_css_class("selected")
         self.selected_install_mode = None
+        self.auto_free_region = detect_largest_free_region(disk_path)
+        if hasattr(self, "card_dual_auto"):
+            if self.auto_free_region:
+                free_gb = self.auto_free_region[2] / (1024 ** 3)
+                self.card_dual_auto.desc_lbl.set_label(
+                    f"Automatically create Pulsar OS partitions in {free_gb:.1f} GB of unallocated space without touching existing systems."
+                )
+                self.card_dual_auto.set_visible(True)
+            else:
+                self.card_dual_auto.set_visible(False)
         self.btn_mode_continue.set_sensitive(False)
         self.mode_subtitle.set_label(f"Choose an installation method for \"{disk_name}\".")
 
@@ -3236,6 +3270,16 @@ class RecoveryWindow(Adw.ApplicationWindow):
         )
         modes_box.append(self.card_clean)
 
+        self.card_dual_auto = InstallModeCard(
+            "dualboot_auto",
+            "Auto Dual Boot (Use Free Space)",
+            "Automatically create Pulsar OS partitions in detected unallocated free space.",
+            "drive-harddisk.svg",
+            self.on_mode_selected
+        )
+        self.card_dual_auto.set_visible(False)
+        modes_box.append(self.card_dual_auto)
+
         self.card_dual = InstallModeCard(
             "dualboot",
             "Install Alongside (Dual Boot)",
@@ -3267,6 +3311,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def on_mode_selected(self, selected_card):
         self.card_clean.remove_css_class("selected")
+        if hasattr(self, "card_dual_auto"):
+            self.card_dual_auto.remove_css_class("selected")
         self.card_dual.remove_css_class("selected")
         selected_card.add_css_class("selected")
         self.selected_install_mode = selected_card.mode_id
@@ -3277,7 +3323,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             return
             
         self.install_mode = self.selected_install_mode
-        if self.install_mode == "clean":
+        if self.install_mode in ("clean", "dualboot_auto"):
             self.stack.set_visible_child_name("install_filevault")
         elif self.install_mode == "dualboot":
             self.refresh_partitions()
@@ -4327,6 +4373,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Partition {self.target_partition}")
             self.confirm_mode_lbl.set_markup("<b>Type:</b> Install Alongside (Dual Boot)")
             self.confirm_warning_lbl.set_markup("Pulsar OS will be installed on the selected partition without modifying your other drives.")
+        elif self.install_mode == "dualboot_auto" and getattr(self, "auto_free_region", None):
+            free_gb = self.auto_free_region[2] / (1024 ** 3)
+            self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Free space on /dev/{disk_name} ({free_gb:.1f} GB)")
+            self.confirm_mode_lbl.set_markup("<b>Type:</b> Auto Dual Boot (Smart Partitioning)")
+            self.confirm_warning_lbl.set_markup("Pulsar OS will automatically partition only the unallocated space without touching existing systems.")
         else:
             self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Drive /dev/{disk_name}")
             self.confirm_mode_lbl.set_markup("<b>Type:</b> Fresh Installation (Erase Entire Disk)")
@@ -6192,6 +6243,49 @@ class RecoveryWindow(Adw.ApplicationWindow):
             # Clean up all mounts, swap, and containers on the system and target disk before partitioning
             log_msg(f"Preparing disk {disk_path} and cleaning previous mount states...")
             cleanup_mounts(is_efi)
+
+            if self.install_mode == "dualboot_auto":
+                region = getattr(self, "auto_free_region", None) or detect_largest_free_region(disk_path)
+                if not region:
+                    raise Exception("No sufficient unallocated free space found on disk for Auto Dual Boot.")
+                start_b, end_b, _ = region
+                # Align start up to 1 MiB boundary and leave 1 MiB tail margin
+                align = 1024 * 1024
+                aligned_start = ((start_b + align - 1) // align) * align
+                aligned_end = (end_b // align) * align - align
+                if aligned_end <= aligned_start:
+                    raise Exception("Unallocated free space region is too small after alignment.")
+
+                before_parts = {p.get("path") for p in get_system_partitions(disk_path) if p.get("path")}
+                efi_part = detect_efi_partition(disk_path)
+                if is_efi and not efi_part:
+                    efi_end = aligned_start + 512 * align
+                    exec_cmd(["parted", "-s", disk_path, "unit", "B", "mkpart", "EFI", "fat32", f"{aligned_start}B", f"{efi_end}B"])
+                    exec_cmd(["parted", "-s", disk_path, "set", str(len(before_parts) + 1), "esp", "on"])
+                    exec_cmd(["partprobe", disk_path], check=False)
+                    exec_cmd(["udevadm", "settle"])
+                    after_efi = {p.get("path") for p in get_system_partitions(disk_path) if p.get("path")}
+                    new_efi = sorted(after_efi - before_parts)
+                    if new_efi:
+                        efi_part = new_efi[0]
+                        exec_cmd(["mkfs.vfat", "-F32", efi_part])
+                        self.target_efi_partition = efi_part
+                    before_parts = after_efi
+                    aligned_start = efi_end + align
+
+                GLib.idle_add(self.update_progress, 0.04, "Creating Pulsar OS partition in free space...")
+                exec_cmd(["parted", "-s", disk_path, "unit", "B", "mkpart", "PulsarOS", "btrfs", f"{aligned_start}B", f"{aligned_end}B"])
+                exec_cmd(["partprobe", disk_path], check=False)
+                exec_cmd(["udevadm", "settle"])
+                after_parts = {p.get("path") for p in get_system_partitions(disk_path) if p.get("path")}
+                new_parts = sorted(after_parts - before_parts)
+                if not new_parts:
+                    raise Exception("Failed to detect newly created PulsarOS partition in free space.")
+                self.target_partition = new_parts[0]
+                if efi_part and not self.target_efi_partition:
+                    self.target_efi_partition = efi_part
+                self.install_mode = "dualboot"
+                log_msg(f"Auto Dual Boot created partition {self.target_partition} (EFI={self.target_efi_partition})")
 
             if self.install_mode == "dualboot":
                 root_part = self.target_partition

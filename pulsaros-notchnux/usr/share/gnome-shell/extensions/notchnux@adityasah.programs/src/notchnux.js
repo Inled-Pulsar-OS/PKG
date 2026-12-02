@@ -730,7 +730,7 @@ export const NotchNux = GObject.registerClass({
         let monitor = this._getMonitor();
         if (!monitor) return;
         let width = this.isExpanded ? DASHBOARD_WIDTH : this._pillWidth();
-        this.set_position(monitor.x + Math.floor((monitor.width - width) / 2), monitor.y);
+        this.set_position(monitor.x + Math.floor((monitor.width - width) / 2), monitor.y + 6);
         // Keep the top-edge scroll strip aligned to the (possibly new) primary
         // monitor geometry.
         this._positionTopScroll();

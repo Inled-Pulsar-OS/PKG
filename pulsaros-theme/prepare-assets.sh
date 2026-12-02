@@ -853,7 +853,8 @@ for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
         ln -sf safari.svg "$apps_dir/io.github.seafari.svg"
     fi
     if [ -f "$theme_dir/index.theme" ]; then
-        grep -q "PulsarSymbols" "$theme_dir/index.theme" || sed -i 's/^Inherits=/Inherits=PulsarSymbols,/' "$theme_dir/index.theme"
+        sed -i 's/PulsarSymbols,//g; s/,PulsarSymbols//g' "$theme_dir/index.theme"
+        grep -q "PulsarSymbols" "$theme_dir/index.theme" || sed -i '/^Inherits=/ s/$/,PulsarSymbols/' "$theme_dir/index.theme"
     fi
 done
 
@@ -865,7 +866,8 @@ if [ -d "$TEMP_BUILD/macos27/theme" ]; then
     cp -rf "$TEMP_BUILD/macos27/theme" "$STAGE_DIR/usr/share/icons/macOS-27-Icons"
 fi
 if [ -f "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme" ]; then
-    grep -q "PulsarSymbols" "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme" || sed -i 's/^Inherits=/Inherits=PulsarSymbols,/' "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme"
+    sed -i 's/PulsarSymbols,//g; s/,PulsarSymbols//g' "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme"
+    grep -q "PulsarSymbols" "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme" || sed -i '/^Inherits=/ s/$/,PulsarSymbols/' "$STAGE_DIR/usr/share/icons/macOS-27-Icons/index.theme"
 fi
 
 # 3. Limpiar compilación temporal
