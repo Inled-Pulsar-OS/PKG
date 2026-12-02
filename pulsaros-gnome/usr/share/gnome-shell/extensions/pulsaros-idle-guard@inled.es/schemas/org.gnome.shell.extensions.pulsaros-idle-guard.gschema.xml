@@ -29,6 +29,16 @@
         changing. Prevents flickering between active and idle at scene cuts.
       </description>
     </key>
+    <key name="suspend-timeout-seconds" type="i">
+      <range min="60" max="14400"/>
+      <default>900</default>
+      <summary>Seconds with no screen movement before suspending (when presence is off)</summary>
+      <description>
+        When presence detection is disabled and GNOME normal suspend is off,
+        suspend the system only after the display has had no motion/change for
+        this many seconds.
+      </description>
+    </key>
     <key name="debug" type="b">
       <default>false</default>
       <summary>Log frame rate and inhibitor transitions</summary>

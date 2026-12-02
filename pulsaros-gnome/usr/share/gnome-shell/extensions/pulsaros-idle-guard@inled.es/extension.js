@@ -65,11 +65,32 @@ export default class PulsarIdleGuardExtension extends Extension {
         this._frames = 0;
         this._history = [];
         this._lastActive = 0;
+        this._lastMotionAt = GLib.get_monotonic_time() / 1e6;
+        this._presenceCache = { checkedAt: 0, enabled: false };
+        this._suspendTriggered = false;
         this._held = false;
         this._cookie = 0;
         this._pending = false;
         this._generation = 0;
         this._cancellable = new Gio.Cancellable();
+
+        // Reset motion timer on resume from suspend/hibernate
+        this._sleepSigId = Gio.DBus.system.signal_subscribe(
+            'org.freedesktop.login1',
+            'org.freedesktop.login1.Manager',
+            'PrepareForSleep',
+            '/org/freedesktop/login1',
+            null,
+            Gio.DBusSignalFlags.NONE,
+            (_conn, _sender, _path, _iface, _signal, params) => {
+                try {
+                    const [goingToSleep] = params.deepUnpack();
+                    if (!goingToSleep) {
+                        this._lastMotionAt = GLib.get_monotonic_time() / 1e6;
+                        this._suspendTriggered = false;
+                    }
+                } catch (_) {}
+            });
 
         // The stage is repainted only when something on screen changes.
         this._paintId = global.stage.connect('after-paint', () => {
@@ -84,6 +105,10 @@ export default class PulsarIdleGuardExtension extends Extension {
 
     disable() {
         this._generation++;
+        if (this._sleepSigId) {
+            Gio.DBus.system.signal_unsubscribe(this._sleepSigId);
+            this._sleepSigId = 0;
+        }
         if (this._sampleId) {
             GLib.source_remove(this._sampleId);
             this._sampleId = 0;
@@ -135,6 +160,8 @@ export default class PulsarIdleGuardExtension extends Extension {
 
         const changing = this._lastActive > 0 && (now - this._lastActive) <= grace;
         if (changing) {
+            this._lastMotionAt = now;
+            this._suspendTriggered = false;
             if (this._settings.get_boolean('debug'))
                 this._log(`frames/s=${frames} avg=${avg.toFixed(1)} active=${activeSamples}/${this._history.length} -> keep awake`);
             this._ensureInhibitor();
@@ -142,6 +169,55 @@ export default class PulsarIdleGuardExtension extends Extension {
             if (this._held && this._settings.get_boolean('debug'))
                 this._log(`frames/s=${frames} avg=${avg.toFixed(1)} active=${activeSamples}/${this._history.length} -> allow idle`);
             this._releaseInhibitor();
+            this._maybeSuspendStaticScreen(now);
+        }
+    }
+
+    _isPresenceEnabled(now) {
+        if (now - this._presenceCache.checkedAt < 10)
+            return this._presenceCache.enabled;
+        let enabled = false;
+        for (const p of [`${GLib.get_home_dir()}/.config/pulsaros/presence.json`, '/etc/pulsaros/presence.json']) {
+            try {
+                const [ok, bytes] = GLib.file_get_contents(p);
+                if (ok) {
+                    const data = JSON.parse(new TextDecoder().decode(bytes));
+                    if (typeof data.enabled === 'boolean') {
+                        enabled = data.enabled;
+                        break;
+                    }
+                }
+            } catch (_) {}
+        }
+        this._presenceCache = { checkedAt: now, enabled };
+        return enabled;
+    }
+
+    _maybeSuspendStaticScreen(now) {
+        if (this._suspendTriggered || this._isPresenceEnabled(now)) {
+            this._lastMotionAt = now;
+            return;
+        }
+        const timeoutSec = this._settings.get_int('suspend-timeout-seconds');
+        if (now - this._lastMotionAt < timeoutSec)
+            return;
+        this._suspendTriggered = true;
+        this._log(`screen static for ${Math.round(now - this._lastMotionAt)}s (presence off) -> suspending`);
+        try {
+            Gio.DBus.system.call(
+                'org.freedesktop.login1',
+                '/org/freedesktop/login1',
+                'org.freedesktop.login1.Manager',
+                'Suspend',
+                new GLib.Variant('(b)', [false]),
+                null,
+                Gio.DBusCallFlags.NONE,
+                -1,
+                null,
+                null);
+        } catch (e) {
+            this._log(`Suspend failed: ${e}`);
+            this._suspendTriggered = false;
         }
     }
 
