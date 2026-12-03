@@ -611,6 +611,7 @@ Rectangle {
                     font.weight: Font.DemiBold
                     placeholderText: textConstants.password
                     leftPadding: (width - demo.implicitWidth) / 2
+                    rightPadding: 34
                     visible: (!listuser.visible) && (!isAuthenticating)
 
                     onAccepted: submitLogin()
@@ -620,7 +621,7 @@ Rectangle {
                         implicitHeight: parent.height
                         color: password.activeFocus ? Qt.rgba(0.92, 0.92, 0.92, 0.24) : Qt.rgba(0.92, 0.92, 0.92, 0.16)
                         radius: 17
-                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(1, 1, 1, 0.22)
+                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.48) : Qt.rgba(1, 1, 1, 0.28)
                         border.width: 1
 
                         layer.enabled: true
@@ -630,6 +631,37 @@ Rectangle {
                             radius: 18
                             samples: 16
                             color: "#33000000"
+                        }
+                    }
+
+                    // Inline Enter/Submit arrow button inside password field
+                    Rectangle {
+                        id: enterBtn
+                        width: 24
+                        height: 24
+                        radius: 12
+                        anchors.right: parent.right
+                        anchors.rightMargin: 5
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: enterMouse.containsMouse ? Qt.rgba(1, 1, 1, 0.34) : Qt.rgba(1, 1, 1, 0.20)
+                        border.color: Qt.rgba(1, 1, 1, 0.35)
+                        border.width: 1
+                        visible: !keyboard.capsLock
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: "→"
+                            color: "#ffffff"
+                            font.pixelSize: 13
+                            font.weight: Font.Bold
+                        }
+
+                        MouseArea {
+                            id: enterMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: submitLogin()
                         }
                     }
 

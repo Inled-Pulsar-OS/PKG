@@ -865,6 +865,24 @@ export const LockScreen = GObject.registerClass({
                 can_focus: true,
                 reactive: true
             });
+            try {
+                let shellSettings = new Gio.Settings({ schema_id: 'org.gnome.shell' });
+                let enabledExts = shellSettings.get_strv('enabled-extensions') || [];
+                if (enabledExts.includes('liquid-glass@thinkingcoding1231.gmail.com')) {
+                    this._passwordEntry.add_style_class_name('pulsaros-lockscreen-entry-glass');
+                }
+            } catch (e) {}
+
+            let submitIcon = new St.Icon({
+                icon_name: 'go-next-symbolic',
+                icon_size: 16,
+                style_class: 'pulsaros-lockscreen-submit-icon'
+            });
+            this._passwordEntry.set_secondary_icon(submitIcon);
+            this._passwordEntry.connect('secondary-icon-clicked', () => {
+                let password = this._passwordEntry.get_text() || '';
+                this._authenticate(password);
+            });
 
             let clutterText = this._passwordEntry.clutter_text || this._passwordEntry.clutterText;
             if (!clutterText && typeof this._passwordEntry.get_clutter_text === 'function') {
@@ -1125,10 +1143,6 @@ export const LockScreen = GObject.registerClass({
             }
             this._grab = null;
         }
-        try {
-            if (Main.screenShield && Main.screenShield.isLocked)
-                Main.screenShield.deactivate(false);
-        } catch (e) {}
         
         // Clean clock timer
         if (this._timerId) {
@@ -1259,7 +1273,14 @@ export const LockScreen = GObject.registerClass({
         if (username && username !== sessionUser) {
             this._switchUser();
         } else {
-            this.unlock();
+            try {
+                this.unlock();
+            } catch (e) {
+                console.error("[LockScreen] unlock error:", e);
+                this._isLocked = false;
+                this.visible = false;
+                this.reactive = false;
+            }
         }
     }
     

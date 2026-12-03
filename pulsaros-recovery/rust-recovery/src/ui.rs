@@ -559,13 +559,6 @@ pub(crate) fn build_ui(app: &Application) {
     };
 
     add_row(
-        "timemachine",
-        "Restore from Time Machine (Btrfs + Restic)",
-        "Restore system or personal files from a local or network Time Machine backup.",
-        "/usr/share/pulsaros-recovery/timemachine.png",
-        "restore",
-    );
-    add_row(
         "reinstall",
         "Reinstall Pulsar OS (Local Partition)",
         "Install a fresh copy of Pulsar OS while keeping personal files intact.",

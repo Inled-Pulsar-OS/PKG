@@ -170,6 +170,18 @@ class FadeToBlack {
 				mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
 				onComplete: execute,
 			});
+			// Ensure first frame is scheduled in VMs/compositors where ease after show() needs a tick
+			GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+				if (this._actor && this._running && !this._executed && this._actor.opacity === 0) {
+					this._actor.ease({
+						opacity: 255,
+						duration: FADE_OUT_MS,
+						mode: Clutter.AnimationMode.EASE_IN_OUT_QUAD,
+						onComplete: execute,
+					});
+				}
+				return GLib.SOURCE_REMOVE;
+			});
 		} catch (e) {
 			console.error('[GlobalMenu] Fade animation failed, executing action directly:', e);
 			execute();

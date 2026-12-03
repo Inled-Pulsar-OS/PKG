@@ -968,7 +968,10 @@ textview.live-log-text text {
     min-height: 22px;
     color: #ffffff;
 }
-.unified-top-btn:hover,
+.unified-top-btn:hover {
+    background: transparent;
+    background-color: transparent;
+}
 .unified-top-btn > button:hover {
     background-color: rgba(255, 255, 255, 0.16);
 }
@@ -983,7 +986,10 @@ textview.live-log-text text {
     min-height: 22px;
     color: #ffffff;
 }
-.unified-kb-btn:hover,
+.unified-kb-btn:hover {
+    background: transparent;
+    background-color: transparent;
+}
 .unified-kb-btn > button:hover {
     background-color: rgba(255, 255, 255, 0.14);
 }
@@ -2481,75 +2487,107 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self._open_logs_viewer()
 
     def _show_manage_app_suites_dialog(self):
-        """Show an options dialog to select desktop app suite, coexistence, or package packs."""
-        dialog = Adw.MessageDialog(
+        """Show a clean OOTB-style modal to select desktop app suite or coexistence."""
+        dlg = Gtk.Window(
             transient_for=self,
-            heading="Manage Desktop Apps & Packs",
-            body="Choose which desktop application experience or software pack to configure:",
+            modal=True,
+            title="Manage Desktop Apps & Packs",
+            resizable=False,
         )
-        dialog.set_body_use_markup(True)
+        dlg.set_default_size(480, -1)
 
-        content_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        content_box.set_margin_top(8)
-        content_box.set_margin_bottom(8)
-        content_box.set_margin_start(12)
-        content_box.set_margin_end(12)
+        card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        card.set_margin_top(20)
+        card.set_margin_bottom(20)
+        card.set_margin_start(22)
+        card.set_margin_end(22)
 
-        # Suite selection group
-        group = Adw.PreferencesGroup()
-        group.set_title("Desktop Experience Suite")
-        group.set_description("Select an application suite or choose to keep both side-by-side:")
+        hdr = Gtk.Label(label="Manage Desktop Apps & Packs")
+        hdr.add_css_class("welcome-title")
+        hdr.set_halign(Gtk.Align.START)
+        card.append(hdr)
 
+        sub = Gtk.Label(label="Choose which desktop application experience to configure:")
+        sub.add_css_class("welcome-subtitle")
+        sub.set_halign(Gtk.Align.START)
+        sub.set_wrap(True)
+        card.append(sub)
+
+        list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         suites = [
-            ("pulsar_next", "Pulsar Next Suite (Finder, System Settings, Activity Monitor)", True),
-            ("standard_gnome", "Standard GNOME Suite (Nautilus, GNOME Settings, System Monitor)", False),
-            ("both", "Keep Both Suites (Next + Standard GNOME Side-by-Side)", False),
-            ("reinstall", "Reinstall & Repair Current Desktop Suite", False),
+            ("pulsar_next", "Pulsar Next Suite", "Finder, System Settings, and Activity Monitor (Default)", True),
+            ("standard_gnome", "Standard GNOME Suite", "Nautilus, GNOME Settings, and System Monitor", False),
+            ("both", "Keep Both Suites", "Pulsar Next and Standard GNOME side-by-side", False),
+            ("reinstall", "Repair Current Suite", "Reinstall and repair the active desktop suite", False),
         ]
 
         check_group_leader = None
         suite_checks = {}
 
-        for suite_id, suite_title, is_default in suites:
-            row = Adw.ActionRow()
-            row.set_title(suite_title)
+        for suite_id, suite_title, suite_desc, is_default in suites:
+            row_btn = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            row_btn.add_css_class("mode-card")
+
             check = Gtk.CheckButton()
             if check_group_leader is None:
                 check_group_leader = check
             else:
                 check.set_group(check_group_leader)
             check.set_active(is_default)
-            row.add_prefix(check)
-            row.set_activatable_widget(check)
-            group.add(row)
+            check.set_valign(Gtk.Align.CENTER)
+            row_btn.append(check)
+
+            txt_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            txt_box.set_hexpand(True)
+            t_lbl = Gtk.Label(label=suite_title, halign=Gtk.Align.START)
+            t_lbl.add_css_class("mode-title")
+            d_lbl = Gtk.Label(label=suite_desc, halign=Gtk.Align.START, wrap=True)
+            d_lbl.add_css_class("mode-desc")
+            txt_box.append(t_lbl)
+            txt_box.append(d_lbl)
+            row_btn.append(txt_box)
+
+            gesture = Gtk.GestureClick()
+            gesture.connect("released", lambda _g, _n, _x, _y, chk=check: chk.set_active(True))
+            row_btn.add_controller(gesture)
+
+            list_box.append(row_btn)
             suite_checks[suite_id] = check
 
-        content_box.append(group)
+        card.append(list_box)
 
-        dialog.set_extra_child(content_box)
-        dialog.add_response("cancel", "Cancel")
-        dialog.add_response("apply", "Apply Changes")
-        dialog.set_response_appearance("apply", Adw.ResponseAppearance.SUGGESTED)
-        dialog.set_response_appearance("cancel", Adw.ResponseAppearance.DEFAULT)
+        btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        btn_row.set_halign(Gtk.Align.END)
+        btn_row.set_margin_top(6)
 
-        def on_response(d, resp):
-            d.destroy()
-            if resp == "apply":
-                selected_suite = "pulsar_next"
-                for s_id, chk in suite_checks.items():
-                    if chk.get_active():
-                        selected_suite = s_id
-                        break
+        btn_cancel = Gtk.Button(label="Cancel")
+        btn_cancel.add_css_class("secondary-action")
+        btn_cancel.connect("clicked", lambda *_: dlg.destroy())
 
-                self.progress_subtitle.set_label(f"Configuring desktop suite ({selected_suite})...")
-                self.target_disk_name_lbl.set_label("Pulsar Desktop Experience")
-                self.image.set_visible(True)
-                self.title_label.set_visible(True)
-                self.stack.set_visible_child_name("install_progress")
-                threading.Thread(target=self._manage_app_suites_backend, args=(selected_suite,), daemon=True).start()
+        btn_apply = Gtk.Button(label="Apply Changes")
+        btn_apply.add_css_class("suggested-action")
 
-        dialog.connect("response", on_response)
-        dialog.present()
+        def on_apply(*_):
+            selected_suite = "pulsar_next"
+            for s_id, chk in suite_checks.items():
+                if chk.get_active():
+                    selected_suite = s_id
+                    break
+            dlg.destroy()
+            self.progress_subtitle.set_label(f"Configuring desktop suite ({selected_suite})...")
+            self.target_disk_name_lbl.set_label("Pulsar Desktop Experience")
+            self.image.set_visible(True)
+            self.title_label.set_visible(True)
+            self.stack.set_visible_child_name("install_progress")
+            threading.Thread(target=self._manage_app_suites_backend, args=(selected_suite,), daemon=True).start()
+
+        btn_apply.connect("clicked", on_apply)
+        btn_row.append(btn_cancel)
+        btn_row.append(btn_apply)
+        card.append(btn_row)
+
+        dlg.set_child(card)
+        dlg.present()
 
     def _manage_app_suites_backend(self, suite_mode="pulsar_next"):
         """Install or reconfigure desktop app suites on an existing system or running installation."""
@@ -8545,6 +8583,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                             "# Solo se muestran las entradas curadas; en dual boot rEFInd\n"
                             "# además auto-escanea en busca de otros sistemas.\n"
                             f"{scanfor_mode}\n"
+                            "use_graphics_for linux,osx,windows\n"
                             'default_selection "Pulsar OS,+,1"\n'
                             "hideui singleuser,hints\n"
                             "\n"

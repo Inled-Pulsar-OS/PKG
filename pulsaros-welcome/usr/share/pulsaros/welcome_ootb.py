@@ -2797,7 +2797,8 @@ class OOTBWindow(Adw.ApplicationWindow):
             return
 
         if current_page == "quick_setup":
-            # Accepted presets -> go to Wi-Fi / Account
+            # Accepted Express Setup presets -> skip manual timezone/keymap pages
+            self.is_customizing = False
             active_net = get_active_network()
             if active_net:
                 self.stack.set_visible_child_name("account")
@@ -3416,6 +3417,14 @@ class OOTBWindow(Adw.ApplicationWindow):
                 else:
                     batched_dbus_cmds.append("gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com")
                     batched_dbus_cmds.append("gnome-extensions enable blur-my-shell@aunetx")
+                    # Persist disabled-extensions & enabled-extensions explicitly so
+                    # pulsaros-reconcile-extensions does NOT re-enable liquid-glass on first login.
+                    batched_dbus_cmds.append(
+                        "gsettings set org.gnome.shell disabled-extensions \"['liquid-glass@thinkingcoding1231.gmail.com']\""
+                    )
+                    batched_dbus_cmds.append(
+                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'wiggle@mechtifs', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'flydrop@pulsaros.org', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']\""
+                    )
                     for bms_schema, bms_key, bms_val in [
                         ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "blur", "true"),
                         ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "true"),

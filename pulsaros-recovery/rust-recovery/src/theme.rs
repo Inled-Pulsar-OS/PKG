@@ -436,8 +436,11 @@ listboxrow:selected .utility-desc-lbl,
     transition: background-color 0.15s ease;
 }
 .apple-menu-btn:hover,
+.apple-kb-btn:hover {
+    background: transparent;
+    background-color: transparent;
+}
 .apple-menu-btn > button:hover,
-.apple-kb-btn:hover,
 .apple-kb-btn > button:hover {
     background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;

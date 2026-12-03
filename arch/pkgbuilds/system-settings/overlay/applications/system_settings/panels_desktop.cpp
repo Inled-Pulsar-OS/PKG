@@ -176,7 +176,14 @@ Element styleSection() {
                        selected ? c.label : c.secondaryLabel, TextAlign::Center);
         });
         iconStyles.onChoose([iconStyle](int i) {
-            if (i >= 0 && i < 4) iconStyle.setString(kIconStyleIds[i]);
+            if (i >= 0 && i < 4) {
+                iconStyle.setString(kIconStyleIds[i]);
+                if (i == 0) {
+                    gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-light");
+                } else if (i == 1) {
+                    gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-dark");
+                }
+            }
         });
         ui::bindControl(iconStyle, iconStyles, [weak = std::weak_ptr<ui::ChoiceGridView>(iconStyles.node())](const gx::Key& k, bool) {
             if (auto grid = weak.lock()) {
