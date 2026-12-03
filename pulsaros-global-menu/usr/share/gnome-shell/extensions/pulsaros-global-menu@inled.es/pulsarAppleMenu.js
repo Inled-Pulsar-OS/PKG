@@ -1097,7 +1097,7 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
             } catch (e) {
                 console.error("[GlobalMenu] Logout error:", e);
             }
-        });
+        }, true);
     }
 
     _cleanup() {
@@ -1335,13 +1335,14 @@ export const PulsarLogoButton = GObject.registerClass({
             } catch (e) {
                 console.error('[GlobalMenu] loginctl terminate-session failed:', e);
             }
-        });
+        }, true);
     }
 
     // login1 (system) actions, with a CLI fallback so a polkit/D-Bus hiccup never
     // leaves the user without a way to suspend/reboot/power off. The screen fades
     // to black first; fadeTransition fades it back in automatically on resume.
     _login1Action(methodName, cliFallback) {
+        const keepBlack = methodName !== 'Suspend';
         fadeToBlack(() => {
             try {
                 // interactive = false so Polkit never pops up a hidden dialog behind the black overlay
@@ -1357,7 +1358,7 @@ export const PulsarLogoButton = GObject.registerClass({
             } catch (e) {
                 console.error(`[GlobalMenu] "${cliFallback}" failed:`, e);
             }
-        });
+        }, keepBlack);
     }
 
     triggerPowerAction(action) {

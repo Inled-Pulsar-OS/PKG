@@ -754,7 +754,7 @@ export const LockScreen = GObject.registerClass({
                 })
             });
             rebootBtn.connect('clicked', () => {
-                fadeToBlack(() => GLib.spawn_command_line_async("systemctl reboot"));
+                fadeToBlack(() => GLib.spawn_command_line_async("systemctl reboot"), true);
             });
             topBar.add_child(rebootBtn);
 
@@ -768,7 +768,7 @@ export const LockScreen = GObject.registerClass({
                 })
             });
             shutdownBtn.connect('clicked', () => {
-                fadeToBlack(() => GLib.spawn_command_line_async("systemctl poweroff"));
+                fadeToBlack(() => GLib.spawn_command_line_async("systemctl poweroff"), true);
             });
             topBar.add_child(shutdownBtn);
 

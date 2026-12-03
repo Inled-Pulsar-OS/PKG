@@ -939,6 +939,60 @@ textview.live-log-text text {
     color: #ffffff;
     border-color: #0a84ff;
 }
+/* Unified Transparent macOS Top Bar */
+.unified-top-bar {
+    background-color: transparent;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 3px 14px;
+    min-height: 26px;
+}
+.unified-top-bar label,
+.unified-top-bar-text {
+    font-family: 'SF Pro Display', 'Inter', 'Cantarell', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.unified-top-btn,
+.unified-top-btn > button {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 2px 7px;
+    min-height: 22px;
+    color: #ffffff;
+}
+.unified-top-btn:hover,
+.unified-top-btn > button:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+.unified-kb-btn,
+.unified-kb-btn > button {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 6px;
+    padding: 2px 6px;
+    min-height: 22px;
+    color: #ffffff;
+}
+.unified-kb-btn:hover,
+.unified-kb-btn > button:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+.unified-popover-list row {
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+.unified-popover-list row:hover {
+    background-color: rgba(0, 113, 227, 0.10);
+}
 """
 
 def get_system_disks():
@@ -1653,6 +1707,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.stack.set_transition_duration(500)
         self.card_box.append(self.stack)
         
+        center_container.set_start_widget(self.build_unified_top_bar())
         center_container.set_center_widget(self.card_box)
         root_overlay.add_overlay(center_container)
         self.set_content(root_overlay)
@@ -1818,6 +1873,339 @@ class RecoveryWindow(Adw.ApplicationWindow):
             image.set_from_icon_name("system-software-install")
             
         return image
+
+    def build_unified_top_bar(self):
+        """Compact transparent macOS-style top bar shared across Live OS & Recovery OS."""
+        top_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        top_bar.add_css_class("unified-top-bar")
+        top_bar.set_hexpand(True)
+
+        # Left: Pulsar OS logo button -> Popover with Restart & Shut Down
+        apple_btn = Gtk.MenuButton()
+        apple_btn.add_css_class("unified-top-btn")
+        apple_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        apple_box.set_valign(Gtk.Align.CENTER)
+        logo_icon_path = next(
+            (p for p in (
+                "/usr/share/pulsaros-recovery/pulsar-white-sf.png",
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), "pulsar-white-sf.png"),
+            ) if os.path.exists(p)),
+            None,
+        )
+        if logo_icon_path:
+            logo_img = Gtk.Image.new_from_file(logo_icon_path)
+            logo_img.set_pixel_size(15)
+        else:
+            logo_img = Gtk.Image.new_from_icon_name("start-here-symbolic")
+            logo_img.set_pixel_size(15)
+        apple_lbl = Gtk.Label(label="Pulsar OS")
+        apple_lbl.add_css_class("unified-top-bar-text")
+        apple_box.append(logo_img)
+        apple_box.append(apple_lbl)
+        apple_btn.set_child(apple_box)
+
+        apple_pop = Gtk.Popover()
+        apple_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        apple_pop_box.set_margin_top(6)
+        apple_pop_box.set_margin_bottom(6)
+        apple_pop_box.set_margin_start(6)
+        apple_pop_box.set_margin_end(6)
+
+        btn_restart = Gtk.Button(label="Restart…")
+        btn_restart.add_css_class("flat")
+        btn_restart.connect("clicked", lambda *_: (
+            apple_pop.popdown(),
+            subprocess.Popen(["sh", "-c", "systemctl reboot || reboot || sudo reboot"])
+        ))
+        btn_shutdown = Gtk.Button(label="Shut Down…")
+        btn_shutdown.add_css_class("flat")
+        btn_shutdown.connect("clicked", lambda *_: (
+            apple_pop.popdown(),
+            subprocess.Popen(["sh", "-c", "systemctl poweroff || poweroff || sudo poweroff"])
+        ))
+        apple_pop_box.append(btn_restart)
+        apple_pop_box.append(btn_shutdown)
+        apple_pop.set_child(apple_pop_box)
+        apple_btn.set_popover(apple_pop)
+        top_bar.append(apple_btn)
+
+        spacer = Gtk.Box()
+        spacer.set_hexpand(True)
+        top_bar.append(spacer)
+
+        # Right controls
+        right_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        right_box.set_valign(Gtk.Align.CENTER)
+
+        # Wi-Fi / Ethernet MenuButton with GNOME-style scrollable popover
+        net_btn = Gtk.MenuButton()
+        net_btn.add_css_class("unified-top-btn")
+        net_btn.set_tooltip_text("Network & Wi-Fi")
+        net_icon = Gtk.Image.new_from_icon_name("network-wireless-signal-excellent-symbolic")
+        net_icon.set_pixel_size(15)
+        net_btn.set_child(net_icon)
+
+        net_pop = Gtk.Popover()
+        net_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        net_pop_box.set_size_request(280, -1)
+        net_pop_box.set_margin_top(10)
+        net_pop_box.set_margin_bottom(10)
+        net_pop_box.set_margin_start(12)
+        net_pop_box.set_margin_end(12)
+
+        eth_status_lbl = Gtk.Label(label="Ethernet — Connected")
+        eth_status_lbl.set_halign(Gtk.Align.START)
+        eth_status_lbl.set_visible(False)
+        net_pop_box.append(eth_status_lbl)
+
+        wifi_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        wifi_hdr_lbl = Gtk.Label(label="Wi-Fi")
+        wifi_hdr_lbl.set_halign(Gtk.Align.START)
+        wifi_hdr_lbl.set_hexpand(True)
+        wifi_switch = Gtk.Switch()
+        wifi_switch.set_valign(Gtk.Align.CENTER)
+        wifi_hdr.append(wifi_hdr_lbl)
+        wifi_hdr.append(wifi_switch)
+        net_pop_box.append(wifi_hdr)
+
+        net_scroll = Gtk.ScrolledWindow()
+        net_scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        net_scroll.set_max_content_height(220)
+        net_scroll.set_propagate_natural_height(True)
+        wifi_list = Gtk.ListBox()
+        wifi_list.add_css_class("unified-popover-list")
+        wifi_list.set_selection_mode(Gtk.SelectionMode.NONE)
+        net_scroll.set_child(wifi_list)
+        net_pop_box.append(net_scroll)
+
+        btn_hidden = Gtk.Button(label="Connect to Hidden Network…")
+        btn_hidden.add_css_class("flat")
+        net_pop_box.append(btn_hidden)
+
+        net_pop.set_child(net_pop_box)
+        net_btn.set_popover(net_pop)
+
+        def prompt_wifi_dialog(ssid_prefill="", hidden=False):
+            net_pop.popdown()
+            dlg = Gtk.Window(transient_for=self, modal=True, title="Connect to Hidden Network" if hidden else f"Join \"{ssid_prefill}\"")
+            dlg.set_default_size(340, -1)
+            vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+            vbox.set_margin_top(16)
+            vbox.set_margin_bottom(16)
+            vbox.set_margin_start(18)
+            vbox.set_margin_end(18)
+            ssid_entry = Gtk.Entry()
+            ssid_entry.set_placeholder_text("Network Name (SSID)")
+            ssid_entry.set_text(ssid_prefill)
+            if hidden:
+                vbox.append(Gtk.Label(label="Network Name (SSID):", halign=Gtk.Align.START))
+                vbox.append(ssid_entry)
+            pwd_entry = Gtk.PasswordEntry()
+            pwd_entry.set_show_peek_icon(True)
+            pwd_entry.set_property("placeholder-text", "Password (leave blank if open)")
+            vbox.append(Gtk.Label(label="Password:", halign=Gtk.Align.START))
+            vbox.append(pwd_entry)
+            btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, halign=Gtk.Align.END)
+            btn_c = Gtk.Button(label="Cancel")
+            btn_c.add_css_class("secondary-action")
+            btn_c.connect("clicked", lambda *_: dlg.close())
+            btn_j = Gtk.Button(label="Connect")
+            btn_j.add_css_class("suggested-action")
+            def do_connect(*_):
+                s = ssid_entry.get_text().strip()
+                p = pwd_entry.get_text()
+                dlg.close()
+                if not s:
+                    return
+                def run_nm():
+                    cmd = ["nmcli", "dev", "wifi", "connect", s]
+                    if p:
+                        cmd.extend(["password", p])
+                    if hidden:
+                        cmd.extend(["hidden", "yes"])
+                    subprocess.run(cmd, capture_output=True)
+                    GLib.idle_add(refresh_net_icon)
+                threading.Thread(target=run_nm, daemon=True).start()
+            btn_j.connect("clicked", do_connect)
+            pwd_entry.connect("activate", do_connect)
+            btn_row.append(btn_c)
+            btn_row.append(btn_j)
+            vbox.append(btn_row)
+            dlg.set_child(vbox)
+            dlg.present()
+
+        btn_hidden.connect("clicked", lambda *_: prompt_wifi_dialog("", True))
+
+        def _sync_wifi_switch(*_):
+            if getattr(wifi_switch, "_syncing", False):
+                return
+            state = "on" if wifi_switch.get_active() else "off"
+            subprocess.Popen(["nmcli", "radio", "wifi", state])
+            GLib.timeout_add(800, lambda: (populate_wifi_popover(), False)[1])
+
+        wifi_switch.connect("notify::active", _sync_wifi_switch)
+
+        def refresh_net_icon():
+            try:
+                out = subprocess.check_output(["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "dev", "status"], text=True, timeout=2)
+                eth_conn = False
+                wifi_conn = False
+                for line in out.splitlines():
+                    parts = line.split(":")
+                    if len(parts) >= 2:
+                        if parts[0] == "ethernet" and parts[1] == "connected":
+                            eth_conn = True
+                        elif parts[0] == "wifi" and parts[1] == "connected":
+                            wifi_conn = True
+                if eth_conn and not wifi_conn:
+                    net_icon.set_from_icon_name("network-wired-symbolic")
+                elif eth_conn:
+                    net_icon.set_from_icon_name("network-wired-symbolic")
+                elif wifi_conn:
+                    net_icon.set_from_icon_name("network-wireless-signal-excellent-symbolic")
+                else:
+                    r_out = subprocess.check_output(["nmcli", "radio", "wifi"], text=True, timeout=2).strip()
+                    net_icon.set_from_icon_name("network-wireless-signal-none-symbolic" if r_out == "enabled" else "network-wireless-offline-symbolic")
+            except Exception:
+                pass
+            return True
+
+        def populate_wifi_popover():
+            while True:
+                c = wifi_list.get_first_child()
+                if not c:
+                    break
+                wifi_list.remove(c)
+            try:
+                d_out = subprocess.check_output(["nmcli", "-t", "-f", "TYPE,STATE,CONNECTION", "dev", "status"], text=True, timeout=2)
+                eth_name = ""
+                for line in d_out.splitlines():
+                    p = line.split(":")
+                    if len(p) >= 3 and p[0] == "ethernet" and p[1] == "connected":
+                        eth_name = p[2] or "Connected"
+                        break
+                eth_status_lbl.set_visible(bool(eth_name))
+                if eth_name:
+                    eth_status_lbl.set_text(f"Ethernet — {eth_name}")
+            except Exception:
+                eth_status_lbl.set_visible(False)
+
+            try:
+                r_out = subprocess.check_output(["nmcli", "radio", "wifi"], text=True, timeout=2).strip()
+                wifi_switch._syncing = True
+                wifi_switch.set_active(r_out == "enabled")
+                wifi_switch._syncing = False
+            except Exception:
+                pass
+
+            try:
+                w_out = subprocess.check_output(["nmcli", "-t", "-f", "IN-USE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list"], text=True, timeout=4)
+                seen = set()
+                for line in w_out.splitlines():
+                    parts = line.split(":")
+                    if len(parts) < 4:
+                        continue
+                    in_use = parts[0].strip() == "*"
+                    ssid = parts[1].strip()
+                    sig = parts[2].strip()
+                    sec = parts[3].strip()
+                    if not ssid or ssid in seen:
+                        continue
+                    seen.add(ssid)
+                    row_btn = Gtk.Button()
+                    row_btn.add_css_class("flat")
+                    rbox = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+                    w_ico = Gtk.Image.new_from_icon_name("network-wireless-signal-excellent-symbolic" if int(sig or 0) > 60 else "network-wireless-signal-ok-symbolic")
+                    w_ico.set_pixel_size(14)
+                    rbox.append(w_ico)
+                    lbl = Gtk.Label(label=ssid, halign=Gtk.Align.START, hexpand=True)
+                    rbox.append(lbl)
+                    if sec and sec != "--":
+                        l_ico = Gtk.Image.new_from_icon_name("network-wireless-encrypted-symbolic")
+                        l_ico.set_pixel_size(12)
+                        rbox.append(l_ico)
+                    if in_use:
+                        c_ico = Gtk.Image.new_from_icon_name("object-select-symbolic")
+                        c_ico.set_pixel_size(14)
+                        rbox.append(c_ico)
+                    row_btn.set_child(rbox)
+                    def on_net_click(_b, s=ssid, secured=bool(sec and sec != "--"), active=in_use):
+                        if active:
+                            net_pop.popdown()
+                            return
+                        if not secured:
+                            net_pop.popdown()
+                            threading.Thread(target=lambda: (subprocess.run(["nmcli", "dev", "wifi", "connect", s], capture_output=True), GLib.idle_add(refresh_net_icon)), daemon=True).start()
+                        else:
+                            # Try saved connection first, else ask password
+                            res = subprocess.run(["nmcli", "con", "up", s], capture_output=True)
+                            if res.returncode == 0:
+                                net_pop.popdown()
+                                refresh_net_icon()
+                            else:
+                                prompt_wifi_dialog(s, False)
+                    row_btn.connect("clicked", on_net_click)
+                    wifi_list.append(row_btn)
+            except Exception:
+                wifi_list.append(Gtk.Label(label="Scanning networks…"))
+
+        net_pop.connect("show", lambda *_: populate_wifi_popover())
+        refresh_net_icon()
+        GLib.timeout_add_seconds(5, refresh_net_icon)
+        right_box.append(net_btn)
+
+        # Keyboard selector (NO pill, icon + text only, opens popup)
+        kb_btn = Gtk.MenuButton()
+        kb_btn.add_css_class("unified-kb-btn")
+        kb_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
+        kb_ico = Gtk.Image.new_from_icon_name("input-keyboard-symbolic")
+        kb_ico.set_pixel_size(14)
+        kb_lbl = Gtk.Label(label="ES")
+        kb_lbl.add_css_class("unified-top-bar-text")
+        kb_box.append(kb_ico)
+        kb_box.append(kb_lbl)
+        kb_btn.set_child(kb_box)
+
+        kb_pop = Gtk.Popover()
+        kb_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        kb_pop_box.set_margin_top(6)
+        kb_pop_box.set_margin_bottom(6)
+        kb_pop_box.set_margin_start(6)
+        kb_pop_box.set_margin_end(6)
+        for code, title in [
+            ("es", "Spanish (ES)"),
+            ("us", "English (US)"),
+            ("latam", "Spanish (LatAm)"),
+            ("gb", "English (UK)"),
+            ("fr", "French (FR)"),
+            ("de", "German (DE)"),
+            ("it", "Italian (IT)"),
+            ("pt", "Portuguese (PT)"),
+        ]:
+            k_item = Gtk.Button(label=title)
+            k_item.add_css_class("flat")
+            k_item.connect("clicked", lambda _b, c=code: (
+                kb_lbl.set_text(c.upper()),
+                subprocess.Popen(["setxkbmap", c]),
+                kb_pop.popdown(),
+            ))
+            kb_pop_box.append(k_item)
+        kb_pop.set_child(kb_pop_box)
+        kb_btn.set_popover(kb_pop)
+        right_box.append(kb_btn)
+
+        # Live Clock
+        clock_lbl = Gtk.Label()
+        clock_lbl.add_css_class("unified-top-bar-text")
+        def update_clock():
+            clock_lbl.set_text(time.strftime("%a %e %b  %H:%M"))
+            return True
+        update_clock()
+        GLib.timeout_add_seconds(15, update_clock)
+        right_box.append(clock_lbl)
+
+        top_bar.append(right_box)
+        return top_bar
 
     def add_utility_row(self, listbox, action_id, title, desc, icon_name):
         row = Gtk.ListBoxRow()

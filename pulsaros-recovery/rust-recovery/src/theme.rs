@@ -11,7 +11,7 @@ window, window.background, .background {
     color: #1d1d1f;
 }
 window, .root-container, * {
-    font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+    font-family: 'SF Pro Display', 'Inter', 'Cantarell', -apple-system, sans-serif;
 }
 .apple-box {
     background-color: #ffffff;
@@ -399,37 +399,46 @@ listboxrow:selected .utility-desc-lbl,
 .app-item-row:hover {
     background-color: rgba(255, 255, 255, 0.08);
 }
-/* Transparent Top Menu Bar over blurred Pulsar OS background */
+/* Compact Transparent Top Menu Bar over blurred Pulsar OS background */
 .apple-menu-bar {
     background-color: transparent;
     background: transparent;
     border-bottom: none;
     box-shadow: none;
-    padding: 6px 18px;
-    min-height: 34px;
+    padding: 3px 14px;
+    min-height: 26px;
 }
 .apple-menu-title {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 600;
     color: #ffffff;
     letter-spacing: -0.2px;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .apple-menu-item {
     font-size: 12px;
+    font-weight: 600;
     color: #ffffff;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
-.apple-menu-btn {
+.apple-menu-btn,
+.apple-menu-btn > button,
+.apple-kb-btn,
+.apple-kb-btn > button {
     background: transparent;
+    background-color: transparent;
     border: none;
-    border-radius: 8px;
-    padding: 3px 9px;
+    border-radius: 6px;
+    padding: 2px 7px;
+    min-height: 22px;
     color: #ffffff;
     box-shadow: none;
     transition: background-color 0.15s ease;
 }
-.apple-menu-btn:hover {
+.apple-menu-btn:hover,
+.apple-menu-btn > button:hover,
+.apple-kb-btn:hover,
+.apple-kb-btn > button:hover {
     background-color: rgba(255, 255, 255, 0.16);
     color: #ffffff;
 }

@@ -92,24 +92,52 @@ pub(crate) fn build_ui(app: &Application) {
     let top_bar = GtkBox::new(Orientation::Horizontal, 10);
     top_bar.add_css_class("apple-menu-bar");
 
-    // Left: Logo + "PulsarOS Recovery"
-    let top_left = GtkBox::new(Orientation::Horizontal, 8);
+    // Left: Pulsar OS Logo + Title MenuButton -> Popover with Restart & Shut Down
+    let apple_menu_btn = gtk4::MenuButton::new();
+    apple_menu_btn.add_css_class("apple-menu-btn");
+    let top_left = GtkBox::new(Orientation::Horizontal, 6);
     top_left.set_halign(Align::Start);
     top_left.set_valign(Align::Center);
-    let logo_img = create_icon_widget("", "pulsar-white-sf", 20);
-    let top_title_lbl = Label::new(Some("PulsarOS Recovery"));
+    let logo_img = create_icon_widget("", "pulsar-white-sf", 15);
+    let top_title_lbl = Label::new(Some("Pulsar OS"));
     top_title_lbl.add_css_class("apple-menu-title");
     top_left.append(&logo_img);
     top_left.append(&top_title_lbl);
-    top_bar.append(&top_left);
+    apple_menu_btn.set_child(Some(&top_left));
+
+    let apple_pop = gtk4::Popover::new();
+    let apple_pop_box = GtkBox::new(Orientation::Vertical, 4);
+    apple_pop_box.set_margin_top(6);
+    apple_pop_box.set_margin_bottom(6);
+    apple_pop_box.set_margin_start(6);
+    apple_pop_box.set_margin_end(6);
+    let pop_restart = Button::with_label("Restart…");
+    pop_restart.add_css_class("flat");
+    let apple_pop_r = apple_pop.clone();
+    pop_restart.connect_clicked(move |_| {
+        apple_pop_r.popdown();
+        let _ = Command::new("sh").arg("-c").arg("systemctl reboot || reboot || sudo reboot").spawn();
+    });
+    let pop_shutdown = Button::with_label("Shut Down…");
+    pop_shutdown.add_css_class("flat");
+    let apple_pop_s = apple_pop.clone();
+    pop_shutdown.connect_clicked(move |_| {
+        apple_pop_s.popdown();
+        let _ = Command::new("sh").arg("-c").arg("systemctl poweroff || poweroff || sudo poweroff").spawn();
+    });
+    apple_pop_box.append(&pop_restart);
+    apple_pop_box.append(&pop_shutdown);
+    apple_pop.set_child(Some(&apple_pop_box));
+    apple_menu_btn.set_popover(Some(&apple_pop));
+    top_bar.append(&apple_menu_btn);
 
     // Center spacer
     let top_spacer = GtkBox::new(Orientation::Horizontal, 0);
     top_spacer.set_hexpand(true);
     top_bar.append(&top_spacer);
 
-    // Right: Battery, Wi-Fi button, Keyboard dropdown, Clock
-    let top_right = GtkBox::new(Orientation::Horizontal, 12);
+    // Right: Battery, Wi-Fi/Ethernet MenuButton, pill-less Keyboard MenuButton, Clock
+    let top_right = GtkBox::new(Orientation::Horizontal, 10);
     top_right.set_halign(Align::End);
     top_right.set_valign(Align::Center);
 
@@ -117,64 +145,270 @@ pub(crate) fn build_ui(app: &Application) {
     let battery_box = GtkBox::new(Orientation::Horizontal, 4);
     battery_box.set_valign(Align::Center);
     battery_box.add_css_class("apple-menu-battery");
-    let battery_icon = create_icon_widget("", "battery-100", 20);
+    let battery_icon = create_icon_widget("", "battery-100", 16);
     let battery_lbl = Label::new(None);
     battery_lbl.add_css_class("apple-menu-item");
     battery_box.append(&battery_icon);
     battery_box.append(&battery_lbl);
     top_right.append(&battery_box);
 
-    // Wi-Fi top button (white SF symbol, navigates directly to Wi-Fi settings)
-    let btn_top_wifi = Button::new();
+    // Wi-Fi / Ethernet MenuButton with GNOME-style scrollable Popover
+    let btn_top_wifi = gtk4::MenuButton::new();
     btn_top_wifi.add_css_class("apple-menu-btn");
-    btn_top_wifi.set_tooltip_text(Some("Configure Wi-Fi and Network connections"));
-    let wifi_btn_box = GtkBox::new(Orientation::Horizontal, 6);
-    wifi_btn_box.set_valign(Align::Center);
-    let wifi_top_icon = create_icon_widget("", "wifi-off", 18);
-    let wifi_top_lbl = Label::new(Some("Wi-Fi"));
-    wifi_top_lbl.add_css_class("apple-menu-item");
-    wifi_btn_box.append(&wifi_top_icon);
-    wifi_btn_box.append(&wifi_top_lbl);
-    btn_top_wifi.set_child(Some(&wifi_btn_box));
+    btn_top_wifi.set_tooltip_text(Some("Network & Wi-Fi"));
+    let wifi_top_icon = create_icon_widget("", "wifi-off", 16);
+    btn_top_wifi.set_child(Some(&wifi_top_icon));
+
+    let net_pop = gtk4::Popover::new();
+    let net_pop_box = GtkBox::new(Orientation::Vertical, 8);
+    net_pop_box.set_size_request(280, -1);
+    net_pop_box.set_margin_top(10);
+    net_pop_box.set_margin_bottom(10);
+    net_pop_box.set_margin_start(12);
+    net_pop_box.set_margin_end(12);
+
+    let pop_eth_lbl = Label::new(Some("Ethernet — Connected"));
+    pop_eth_lbl.set_halign(Align::Start);
+    pop_eth_lbl.set_visible(false);
+    net_pop_box.append(&pop_eth_lbl);
+
+    let wifi_hdr = GtkBox::new(Orientation::Horizontal, 8);
+    let wifi_hdr_lbl = Label::new(Some("Wi-Fi"));
+    wifi_hdr_lbl.set_halign(Align::Start);
+    wifi_hdr_lbl.set_hexpand(true);
+    let wifi_sw = gtk4::Switch::new();
+    wifi_sw.set_valign(Align::Center);
+    wifi_hdr.append(&wifi_hdr_lbl);
+    wifi_hdr.append(&wifi_sw);
+    net_pop_box.append(&wifi_hdr);
+
+    let net_scroll = ScrolledWindow::builder()
+        .hscrollbar_policy(gtk4::PolicyType::Never)
+        .vscrollbar_policy(gtk4::PolicyType::Automatic)
+        .max_content_height(220)
+        .propagate_natural_height(true)
+        .build();
+    let pop_wifi_list = gtk4::ListBox::new();
+    pop_wifi_list.set_selection_mode(gtk4::SelectionMode::None);
+    net_scroll.set_child(Some(&pop_wifi_list));
+    net_pop_box.append(&net_scroll);
+
+    let btn_hidden_wifi = Button::with_label("Connect to Hidden Network…");
+    btn_hidden_wifi.add_css_class("flat");
+    net_pop_box.append(&btn_hidden_wifi);
+
+    net_pop.set_child(Some(&net_pop_box));
+    btn_top_wifi.set_popover(Some(&net_pop));
+
+    let prompt_wifi_connect = {
+        let win_ref = window.clone();
+        let pop_ref = net_pop.clone();
+        Rc::new(move |ssid_prefill: String, is_hidden: bool| {
+            pop_ref.popdown();
+            let title_str = if is_hidden { "Connect to Hidden Network".to_string() } else { format!("Join \"{}\"", ssid_prefill) };
+            let dlg = gtk4::Window::builder()
+                .transient_for(&win_ref)
+                .modal(true)
+                .title(&title_str)
+                .default_width(340)
+                .build();
+            let vbox = GtkBox::new(Orientation::Vertical, 10);
+            vbox.set_margin_top(16);
+            vbox.set_margin_bottom(16);
+            vbox.set_margin_start(18);
+            vbox.set_margin_end(18);
+            let ssid_entry = gtk4::Entry::new();
+            ssid_entry.set_placeholder_text(Some("Network Name (SSID)"));
+            ssid_entry.set_text(&ssid_prefill);
+            if is_hidden {
+                let l_s = Label::new(Some("Network Name (SSID):"));
+                l_s.set_halign(Align::Start);
+                vbox.append(&l_s);
+                vbox.append(&ssid_entry);
+            }
+            let pwd_entry = gtk4::PasswordEntry::new();
+            pwd_entry.set_show_peek_icon(true);
+            let l_p = Label::new(Some("Password:"));
+            l_p.set_halign(Align::Start);
+            vbox.append(&l_p);
+            vbox.append(&pwd_entry);
+            let btn_row = GtkBox::new(Orientation::Horizontal, 8);
+            btn_row.set_halign(Align::End);
+            let btn_c = Button::with_label("Cancel");
+            btn_c.add_css_class("secondary-action");
+            let dlg_c = dlg.clone();
+            btn_c.connect_clicked(move |_| dlg_c.close());
+            let btn_j = Button::with_label("Connect");
+            btn_j.add_css_class("suggested-action");
+            let dlg_j = dlg.clone();
+            let ssid_e = ssid_entry.clone();
+            let pwd_e = pwd_entry.clone();
+            let do_conn = move || {
+                let s = ssid_e.text().trim().to_string();
+                let p = pwd_e.text().to_string();
+                dlg_j.close();
+                if s.is_empty() { return; }
+                std::thread::spawn(move || {
+                    let mut cmd = Command::new("nmcli");
+                    cmd.args(["dev", "wifi", "connect", &s]);
+                    if !p.is_empty() { cmd.args(["password", &p]); }
+                    if is_hidden { cmd.args(["hidden", "yes"]); }
+                    let _ = cmd.output();
+                });
+            };
+            let do_conn_c = do_conn.clone();
+            btn_j.connect_clicked(move |_| do_conn_c());
+            pwd_entry.connect_activate(move |_| do_conn());
+            btn_row.append(&btn_c);
+            btn_row.append(&btn_j);
+            vbox.append(&btn_row);
+            dlg.set_child(Some(&vbox));
+            dlg.present();
+        })
+    };
+
+    {
+        let pwc = prompt_wifi_connect.clone();
+        btn_hidden_wifi.connect_clicked(move |_| pwc(String::new(), true));
+    }
+
+    let wifi_sw_syncing = Rc::new(RefCell::new(false));
+    {
+        let syncing = wifi_sw_syncing.clone();
+        wifi_sw.connect_state_set(move |_, active| {
+            if !*syncing.borrow() {
+                let st = if active { "on" } else { "off" };
+                let _ = Command::new("nmcli").args(["radio", "wifi", st]).spawn();
+            }
+            glib::Propagation::Proceed
+        });
+    }
+
+    {
+        let list_c = pop_wifi_list.clone();
+        let eth_lbl_c = pop_eth_lbl.clone();
+        let sw_c = wifi_sw.clone();
+        let syncing_c = wifi_sw_syncing.clone();
+        let pwc = prompt_wifi_connect.clone();
+        let pop_c = net_pop.clone();
+        net_pop.connect_show(move |_| {
+            while let Some(ch) = list_c.first_child() {
+                list_c.remove(&ch);
+            }
+            let st = get_network_status();
+            if st.is_connected && st.conn_type == NetConnType::Ethernet {
+                eth_lbl_c.set_text(&format!("Ethernet — {}", if st.conn_name.is_empty() { "Connected" } else { &st.conn_name }));
+                eth_lbl_c.set_visible(true);
+            } else {
+                eth_lbl_c.set_visible(false);
+            }
+            if let Ok(out) = Command::new("nmcli").args(["radio", "wifi"]).output() {
+                let enabled = String::from_utf8_lossy(&out.stdout).trim() == "enabled";
+                *syncing_c.borrow_mut() = true;
+                sw_c.set_active(enabled);
+                *syncing_c.borrow_mut() = false;
+            }
+            if let Ok(out) = Command::new("nmcli").args(["-t", "-f", "IN-USE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list"]).output() {
+                let text = String::from_utf8_lossy(&out.stdout);
+                let mut seen = std::collections::HashSet::new();
+                for line in text.lines() {
+                    let parts: Vec<&str> = line.split(':').collect();
+                    if parts.len() < 4 { continue; }
+                    let in_use = parts[0].trim() == "*";
+                    let ssid = parts[1].trim().to_string();
+                    let sec = parts[3].trim();
+                    if ssid.is_empty() || !seen.insert(ssid.clone()) { continue; }
+                    let secured = !sec.is_empty() && sec != "--";
+                    let row_btn = Button::new();
+                    row_btn.add_css_class("flat");
+                    let rbox = GtkBox::new(Orientation::Horizontal, 8);
+                    let w_ico = gtk4::Image::from_icon_name("network-wireless-signal-excellent-symbolic");
+                    w_ico.set_pixel_size(14);
+                    rbox.append(&w_ico);
+                    let s_lbl = Label::new(Some(&ssid));
+                    s_lbl.set_halign(Align::Start);
+                    s_lbl.set_hexpand(true);
+                    rbox.append(&s_lbl);
+                    if secured {
+                        let l_ico = gtk4::Image::from_icon_name("network-wireless-encrypted-symbolic");
+                        l_ico.set_pixel_size(12);
+                        rbox.append(&l_ico);
+                    }
+                    if in_use {
+                        let c_ico = gtk4::Image::from_icon_name("object-select-symbolic");
+                        c_ico.set_pixel_size(14);
+                        rbox.append(&c_ico);
+                    }
+                    row_btn.set_child(Some(&rbox));
+                    let pwc_row = pwc.clone();
+                    let pop_row = pop_c.clone();
+                    let ssid_c = ssid.clone();
+                    row_btn.connect_clicked(move |_| {
+                        if in_use {
+                            pop_row.popdown();
+                            return;
+                        }
+                        if !secured {
+                            pop_row.popdown();
+                            let s = ssid_c.clone();
+                            std::thread::spawn(move || { let _ = Command::new("nmcli").args(["dev", "wifi", "connect", &s]).output(); });
+                        } else if Command::new("nmcli").args(["con", "up", &ssid_c]).output().map(|o| o.status.success()).unwrap_or(false) {
+                            pop_row.popdown();
+                        } else {
+                            pwc_row(ssid_c.clone(), false);
+                        }
+                    });
+                    list_c.append(&row_btn);
+                }
+            }
+        });
+    }
     top_right.append(&btn_top_wifi);
 
-    // Keyboard selector
+    // Keyboard selector (NO pill, icon + text only, opens Popover)
     let current_kb_code = Rc::new(RefCell::new("es".to_string()));
-    let kb_box = GtkBox::new(Orientation::Horizontal, 6);
-    kb_box.add_css_class("keyboard-selector-box");
-    let kb_icon = create_icon_widget("", "keyboard", 16);
-    let kb_layouts = [
-        "Spanish (ES)",
-        "English (US)",
-        "Spanish (Latin America)",
-        "English (UK)",
-        "French (FR)",
-        "German (DE)",
-        "Italian (IT)",
-        "Portuguese (PT)",
-    ];
-    let kb_list = StringList::new(&kb_layouts);
-    let combo_kb = DropDown::new(Some(kb_list), gtk4::Expression::NONE);
-    combo_kb.add_css_class("keyboard-dropdown");
-    let current_kb_code_cb = current_kb_code.clone();
-    combo_kb.connect_selected_notify(move |dd| {
-        let code = match dd.selected() {
-            0 => "es",
-            1 => "us",
-            2 => "latam",
-            3 => "gb",
-            4 => "fr",
-            5 => "de",
-            6 => "it",
-            7 => "pt",
-            _ => "es",
-        };
-        *current_kb_code_cb.borrow_mut() = code.to_string();
-        let _ = set_keyboard_layout(code);
-    });
+    let kb_btn = gtk4::MenuButton::new();
+    kb_btn.add_css_class("apple-kb-btn");
+    let kb_box = GtkBox::new(Orientation::Horizontal, 4);
+    let kb_icon = create_icon_widget("", "keyboard", 14);
+    let kb_lbl = Label::new(Some("ES"));
+    kb_lbl.add_css_class("apple-menu-item");
     kb_box.append(&kb_icon);
-    kb_box.append(&combo_kb);
-    top_right.append(&kb_box);
+    kb_box.append(&kb_lbl);
+    kb_btn.set_child(Some(&kb_box));
+
+    let kb_pop = gtk4::Popover::new();
+    let kb_pop_box = GtkBox::new(Orientation::Vertical, 2);
+    kb_pop_box.set_margin_top(6);
+    kb_pop_box.set_margin_bottom(6);
+    kb_pop_box.set_margin_start(6);
+    kb_pop_box.set_margin_end(6);
+    for (code, label) in [
+        ("es", "Spanish (ES)"),
+        ("us", "English (US)"),
+        ("latam", "Spanish (LatAm)"),
+        ("gb", "English (UK)"),
+        ("fr", "French (FR)"),
+        ("de", "German (DE)"),
+        ("it", "Italian (IT)"),
+        ("pt", "Portuguese (PT)"),
+    ] {
+        let item = Button::with_label(label);
+        item.add_css_class("flat");
+        let kb_lbl_c = kb_lbl.clone();
+        let kb_code_c = current_kb_code.clone();
+        let kb_pop_c = kb_pop.clone();
+        item.connect_clicked(move |_| {
+            kb_lbl_c.set_text(&code.to_uppercase());
+            *kb_code_c.borrow_mut() = code.to_string();
+            let _ = set_keyboard_layout(code);
+            kb_pop_c.popdown();
+        });
+        kb_pop_box.append(&item);
+    }
+    kb_pop.set_child(Some(&kb_pop_box));
+    kb_btn.set_popover(Some(&kb_pop));
+    top_right.append(&kb_btn);
 
     // Live Clock
     let clock_lbl = Label::new(None);
@@ -183,46 +417,9 @@ pub(crate) fn build_ui(app: &Application) {
 
     top_bar.append(&top_right);
 
-    // Append top_bar and center_box to root container
+    // Append top_bar and center_box to root container (no bottom power bar)
     root_box.append(&top_bar);
     root_box.append(&center_box);
-
-    // Bottom center control buttons: Restart & Shut Down
-    let bottom_bar = GtkBox::new(Orientation::Horizontal, 14);
-    bottom_bar.set_halign(Align::Center);
-    bottom_bar.set_valign(Align::End);
-    bottom_bar.set_margin_bottom(12);
-
-    if is_demo_mode() {
-        let demo_pill = GtkBox::new(Orientation::Horizontal, 6);
-        demo_pill.add_css_class("badge-demo");
-        let warn_icon = create_icon_widget("", "alert-triangle", 14);
-        let warn_lbl = Label::new(Some("DEMO / SIMULATION MODE (No disk changes)"));
-        demo_pill.append(&warn_icon);
-        demo_pill.append(&warn_lbl);
-        bottom_bar.append(&demo_pill);
-    }
-
-    let btn_restart = create_button_with_icon("Restart", "restart", 18, "bottom-power-btn");
-    btn_restart.connect_clicked(|_| {
-        let _ = Command::new("sh")
-            .arg("-c")
-            .arg("systemctl reboot || reboot || sudo reboot")
-            .spawn();
-    });
-
-    let btn_shutdown = create_button_with_icon("Shut Down", "shutdown", 18, "bottom-power-btn");
-    btn_shutdown.connect_clicked(|_| {
-        let _ = Command::new("sh")
-            .arg("-c")
-            .arg("systemctl poweroff || poweroff || sudo poweroff")
-            .spawn();
-    });
-
-    bottom_bar.append(&btn_restart);
-    bottom_bar.append(&btn_shutdown);
-
-    root_box.append(&bottom_bar);
 
     let bg_overlay = gtk4::Overlay::new();
     bg_overlay.set_hexpand(true);
@@ -1742,7 +1939,6 @@ pub(crate) fn build_ui(app: &Application) {
         let btn_dl = btn_net_download.clone();
         let lbl_status = lbl_net_status.clone();
         let top_wifi_icon = wifi_top_icon.clone();
-        let top_wifi_lbl = wifi_top_lbl.clone();
         Rc::new(move || {
             let st = get_network_status();
             lbl_badge.remove_css_class("badge-net-ok");
@@ -1758,9 +1954,12 @@ pub(crate) fn build_ui(app: &Application) {
                 };
                 let icon_p = get_lucide_icon_path(icon_name);
                 img_badge.set_from_file(Some(&icon_p));
-                top_wifi_icon.set_from_file(Some(&get_sf_symbol_path("wifi")));
+                if st.conn_type == NetConnType::Ethernet {
+                    top_wifi_icon.set_icon_name(Some("network-wired-symbolic"));
+                } else {
+                    top_wifi_icon.set_from_file(Some(&get_sf_symbol_path("wifi")));
+                }
                 lbl_badge.set_text(&st.conn_name);
-                top_wifi_lbl.set_text(if st.conn_name.is_empty() { "Connected" } else { &st.conn_name });
                 btn_dl.set_sensitive(true);
             } else {
                 lbl_badge.add_css_class("badge-net-warn");
@@ -1768,7 +1967,6 @@ pub(crate) fn build_ui(app: &Application) {
                 img_badge.set_from_file(Some(&icon_p));
                 top_wifi_icon.set_from_file(Some(&get_sf_symbol_path("wifi-off")));
                 lbl_badge.set_text("Offline / Disconnected");
-                top_wifi_lbl.set_text("Offline");
                 if !is_demo_mode() {
                     btn_dl.set_sensitive(false);
                     lbl_status.set_text("No internet connection detected. Please connect to Wi-Fi or Ethernet.");
@@ -2027,11 +2225,6 @@ pub(crate) fn build_ui(app: &Application) {
     });
 
     btn_configure_wifi.connect_clicked(clone!(@weak stack, @strong populate_wifi_list => move |_| {
-        populate_wifi_list();
-        stack.set_visible_child_name("wifi_select");
-    }));
-
-    btn_top_wifi.connect_clicked(clone!(@weak stack, @strong populate_wifi_list => move |_| {
         populate_wifi_list();
         stack.set_visible_child_name("wifi_select");
     }));

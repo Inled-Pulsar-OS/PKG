@@ -140,6 +140,7 @@ class WifiService {
         this._deviceSignals = [];
         this._apSignals = [];
         this._devices = [];
+        this._ethDevices = [];
         this._cancellable = new Gio.Cancellable();
         this._scanId = 0;
         this._scanning = false;
@@ -192,7 +193,27 @@ class WifiService {
         return this.networks.find(network => network.active)?.name ?? '';
     }
 
+    get ethernetConnected() {
+        return this._ethDevices.some(d =>
+            d.state === NM.DeviceState.ACTIVATED || Boolean(d.active_connection));
+    }
+
+    get activeEthernetName() {
+        const dev = this._ethDevices.find(d =>
+            d.state === NM.DeviceState.ACTIVATED || Boolean(d.active_connection));
+        if (!dev)
+            return '';
+        return dev.active_connection?.get_id() || dev.get_iface() || 'Ethernet';
+    }
+
     get iconName() {
+        const primaryType = this._client?.primary_connection?.get_connection_type?.() ?? '';
+        if (this.ethernetConnected && (primaryType === '802-3-ethernet' || !this.enabled || !this.activeNetwork)) {
+            if (this._client.connectivity !== NM.ConnectivityState.FULL)
+                return 'network-wired-no-route-symbolic';
+            return 'network-wired-symbolic';
+        }
+
         if (!this.enabled)
             return 'network-wireless-disabled-symbolic';
 
@@ -419,8 +440,15 @@ class WifiService {
         this._disconnectAll(this._deviceSignals);
         this._disconnectAll(this._apSignals);
 
-        this._devices = this._client?.get_devices()
-            .filter(device => device.device_type === NM.DeviceType.WIFI) ?? [];
+        const allDevices = this._client?.get_devices() ?? [];
+        this._devices = allDevices.filter(device => device.device_type === NM.DeviceType.WIFI);
+        this._ethDevices = allDevices.filter(device => device.device_type === NM.DeviceType.ETHERNET);
+
+        for (const eth of this._ethDevices) {
+            for (const signal of ['state-changed', 'notify::active-connection']) {
+                this._connect(eth, signal, () => this._changed(), this._deviceSignals);
+            }
+        }
 
         for (const device of this._devices) {
             for (const signal of [
@@ -1991,15 +2019,17 @@ class MenuBarIcons {
         const service = this._wifiService;
         const active = service.enabled ? service.activeNetwork : '';
 
-        /* macOS: voce presente solo mentre il Wi-Fi e' attivo. */
-        this._wifiButton.visible = Boolean(service.enabled && service.hardwareEnabled);
+        /* macOS: show when Ethernet is connected OR Wi-Fi is active. */
+        this._wifiButton.visible = Boolean(service.ethernetConnected || (service.enabled && service.hardwareEnabled));
 
         this._wifiIcon.icon_name = service.iconName;
-        this._wifiButton.accessible_name = active
-            ? T(`Wi-Fi, connected to ${active}`, `Wi-Fi, connesso a ${active}`, `Wi-Fi, conectado a ${active}`)
-            : T(`Wi-Fi, ${service.enabled ? 'not connected' : 'off'}`,
-                `Wi-Fi, ${service.enabled ? 'non connesso' : 'disattivato'}`,
-                `Wi-Fi, ${service.enabled ? 'no conectado' : 'desactivado'}`);
+        this._wifiButton.accessible_name = service.ethernetConnected && !active
+            ? T(`Ethernet, connected (${service.activeEthernetName})`, `Ethernet, connesso (${service.activeEthernetName})`, `Ethernet, conectado (${service.activeEthernetName})`)
+            : active
+                ? T(`Wi-Fi, connected to ${active}`, `Wi-Fi, connesso a ${active}`, `Wi-Fi, conectado a ${active}`)
+                : T(`Wi-Fi, ${service.enabled ? 'not connected' : 'off'}`,
+                    `Wi-Fi, ${service.enabled ? 'non connesso' : 'disattivato'}`,
+                    `Wi-Fi, ${service.enabled ? 'no conectado' : 'desactivado'}`);
 
         this._wifiSyncing = true;
         try {
@@ -2029,7 +2059,9 @@ class MenuBarIcons {
         const other = networks.filter(network => !(network.known || network.active))
             .slice(0, 6);
 
+        const ethName = service.ethernetConnected ? service.activeEthernetName : '';
         const signature = [
+            ethName,
             service.enabled,
             known.map(network => `${network.name}\u0001${network.active ? 1 : 0}\u0001${network.secure ? 1 : 0}`).join('\u0002'),
             other.map(network => `${network.name}\u0001${network.secure ? 1 : 0}`).join('\u0002'),
@@ -2049,6 +2081,19 @@ class MenuBarIcons {
         this._wifiSignature = signature;
         this._wifiSection.removeAll();
         this._wifiRows.clear();
+
+        if (ethName) {
+            const ethItem = new PopupMenu.PopupImageMenuItem(
+                T(`Ethernet — ${ethName}`, `Ethernet — ${ethName}`, `Ethernet — ${ethName}`),
+                'network-wired-symbolic');
+            ethItem.add_style_class_name('pulsar-wifi-active');
+            ethItem.connect('activate', () => {
+                openSettingsPanel('gnome-network-panel.desktop', 'gnome-control-center network');
+            });
+            this._wifiSection.addMenuItem(ethItem);
+            if (service.enabled)
+                this._wifiSection.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
+        }
 
         if (!service.enabled)
             return;

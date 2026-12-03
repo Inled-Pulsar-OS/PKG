@@ -92,14 +92,13 @@ Rectangle {
         var userToLogin = getTargetLoginUser();
         if (!userToLogin || userToLogin === "") return
         isAuthenticating = true
-        // Begin the visual transition while PAM authenticates. A failed login
+        // Fade smoothly to black over 450ms BEFORE invoking sddm.login() so the
+        // transition completes before the greeter tears down. A failed login
         // fades back in from onLoginFailed().
-        fadeToBlack()
-        // A user created via CLI has no saved session (AccountsService / state.conf):
-        // sessionModel.lastIndex is -1 and passing that to sddm.login() makes the
-        // greeter fail and loop. Clamp to a valid index (0) so the first session
-        // (GNOME) is selected.
-        sddm.login(userToLogin, password.text, Math.max(0, session.currentIndex))
+        var sessionIdx = Math.max(0, session.currentIndex);
+        fadeToBlack(function() {
+            sddm.login(userToLogin, password.text, sessionIdx)
+        })
     }
 
     // Fade to black, then optionally run an action. Used for login and for the

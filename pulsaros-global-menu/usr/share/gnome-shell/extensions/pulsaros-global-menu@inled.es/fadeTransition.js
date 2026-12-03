@@ -21,6 +21,7 @@ class FadeToBlack {
 		this._actor = null;
 		this._running = false;
 		this._executed = false;
+		this._keepBlack = false;
 		this._safetyId = 0;
 		this._actionId = 0;
 		this._sleepId = Gio.DBus.system.signal_subscribe(
@@ -115,11 +116,12 @@ class FadeToBlack {
 	// Fade the whole screen to black, then run the action (logout, suspend,
 	// reboot, power off). Extra triggers while a transition is pending are
 	// ignored so a double click cannot queue two destructive actions.
-	run(callback) {
+	run(callback, keepBlack = false) {
 		if (this._running)
 			return;
 		this._running = true;
 		this._executed = false;
+		this._keepBlack = Boolean(keepBlack);
 
 		const execute = () => {
 			if (this._executed || !this._running)
@@ -145,11 +147,13 @@ class FadeToBlack {
 			return GLib.SOURCE_REMOVE;
 		});
 
-		this._safetyId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, SAFETY_TIMEOUT_SEC, () => {
-			this._safetyId = 0;
-			this.fadeBack();
-			return GLib.SOURCE_REMOVE;
-		});
+		if (!this._keepBlack) {
+			this._safetyId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, SAFETY_TIMEOUT_SEC, () => {
+				this._safetyId = 0;
+				this.fadeBack();
+				return GLib.SOURCE_REMOVE;
+			});
+		}
 
 		try {
 			const actor = this._ensureActor();
@@ -193,12 +197,14 @@ class FadeToBlack {
 		});
 	}
 
-	destroy() {
+	destroy(preserveIfActive = false) {
 		this._finish();
 		if (this._sleepId) {
 			Gio.DBus.system.signal_unsubscribe(this._sleepId);
 			this._sleepId = 0;
 		}
+		if (preserveIfActive && this._keepBlack && this._actor && this._actor.visible)
+			return;
 		if (this._actor) {
 			this._actor.remove_all_transitions();
 			Main.uiGroup.remove_child(this._actor);
@@ -210,15 +216,19 @@ class FadeToBlack {
 
 let instance = null;
 
-export function fadeToBlack(callback) {
+export function fadeToBlack(callback, keepBlack = false) {
 	if (!instance)
 		instance = new FadeToBlack();
-	instance.run(callback);
+	instance.run(callback, keepBlack);
 }
 
 export function cancelFade() {
 	if (!instance)
 		return;
-	instance.destroy();
-	instance = null;
+	// During logout/reboot/poweroff, GNOME Shell calls disable() before the
+	// compositor actually exits. Keep the black overlay intact so the desktop
+	// never flashes right before Plymouth or SDDM takes over.
+	instance.destroy(true);
+	if (!instance._keepBlack || !instance._actor)
+		instance = null;
 }
