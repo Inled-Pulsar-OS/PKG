@@ -8551,6 +8551,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                             enc_boot_opts = f"rd.luks.name={luks_uuid}=pulsar_cryptroot cryptdevice=UUID={luks_uuid}:pulsar_cryptroot root=/dev/mapper/pulsar_cryptroot rootflags=subvol=@ rw quiet splash{resume_opts}"
                             pulsar_entry = (
                                 'menuentry "Pulsar OS" {\n'
+                                "    graphics on\n"
                                 f"    icon {icon_os}\n"
                                 f"    loader /EFI/PulsarOS/{k_name}\n"
                                 f"{esp_ucode_lines}"
@@ -8564,6 +8565,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         else:
                             pulsar_entry = (
                                 'menuentry "Pulsar OS" {\n'
+                                "    graphics on\n"
                                 f"    icon {icon_os}\n"
                                 "    volume PULSAR_OS\n"
                                 f"    loader /@/boot/{k_name}\n"
@@ -8590,6 +8592,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                             f"{pulsar_entry}"
                             "\n"
                             'menuentry "Recovery" {\n'
+                            "    graphics on\n"
                             f"    icon {icon_rec}\n"
                             f"{rec_volume_line}"
                             f"    loader {rec_loader}\n"
