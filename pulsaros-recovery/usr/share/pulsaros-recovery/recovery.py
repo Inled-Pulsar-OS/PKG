@@ -948,7 +948,8 @@ textview.live-log-text text {
     padding: 3px 14px;
     min-height: 26px;
 }
-.unified-top-bar label,
+.unified-top-bar > menubutton > button label,
+.unified-top-bar > box > menubutton > button label,
 .unified-top-bar-text {
     font-family: 'SF Pro Display', 'Inter', 'Cantarell', sans-serif;
     font-size: 12px;
@@ -1008,9 +1009,17 @@ popover > contents {
     padding: 6px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
-popover label {
+popover label,
+popover button,
+popover button label,
+.unified-top-bar popover label,
+.unified-top-bar popover button label {
     color: #1d1d1f;
     text-shadow: none;
+}
+popover button.suggested-action,
+popover button.suggested-action label {
+    color: #ffffff;
 }
 """
 

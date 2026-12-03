@@ -1125,6 +1125,10 @@ export const LockScreen = GObject.registerClass({
             }
             this._grab = null;
         }
+        try {
+            if (Main.screenShield && Main.screenShield.isLocked)
+                Main.screenShield.deactivate(false);
+        } catch (e) {}
         
         // Clean clock timer
         if (this._timerId) {
@@ -1147,7 +1151,7 @@ export const LockScreen = GObject.registerClass({
             GLib.source_remove(this._authTimeoutId);
             this._authTimeoutId = 0;
         }
-        this._authTimeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 4, () => {
+        this._authTimeoutId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 10, () => {
             this._authTimeoutId = 0;
             if (this._authenticating) {
                 console.warn("[LockScreen] Auth process timed out, resetting lockscreen auth state.");
@@ -1266,6 +1270,7 @@ export const LockScreen = GObject.registerClass({
         }
         this._authenticating = false;
         if (this._passwordEntry) {
+            this._passwordEntry.set_reactive(true);
             this._passwordEntry.set_text('');
             this._passwordEntry.set_hint_text('Incorrect Password');
             this._passwordEntry.style_class = 'pulsaros-lockscreen-entry-failed';

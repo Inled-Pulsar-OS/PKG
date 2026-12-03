@@ -1,12 +1,12 @@
--auth       [success=done default=ignore] pam_exec.so quiet stdout /usr/lib/pulsaros/pam-bio-check
-auth        sufficient    pam_gaze.so
-auth        sufficient    pam_fprintd.so
 # PAM configuration for Pulsar OS Lock Screen
-# Compatible with Debian (common-auth) and Arch Linux (system-auth)
-
+# Put pam_unix.so BEFORE biometric modules so password auth via pamtester never blocks on gaze/fprintd.
 auth     sufficient   pam_unix.so nullok
 -auth    include      common-auth
 -auth    include      system-auth
+
+-auth       [success=done default=ignore] pam_exec.so quiet stdout /usr/lib/pulsaros/pam-bio-check
+auth        sufficient    pam_gaze.so
+auth        sufficient    pam_fprintd.so
 
 account  sufficient   pam_unix.so
 -account include      common-account

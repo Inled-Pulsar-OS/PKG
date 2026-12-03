@@ -589,6 +589,52 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 			console.error("[GlobalMenu] Theme sync error:", e);
 		}
 
+		// Hook SystemActions & EndSessionDialog so Restart, Suspend, Log Out, and
+		// Shut Down anywhere in GNOME always use Pulsar's fadeToBlack without
+		// showing GNOME's native EndSessionDialog.
+		try {
+			const sysActions = SystemActions.getDefault();
+			this._origSysActions = {
+				activatePowerOff: sysActions.activatePowerOff.bind(sysActions),
+				activateRestart: sysActions.activateRestart?.bind(sysActions),
+				activateLogout: sysActions.activateLogout.bind(sysActions),
+				activateSuspend: sysActions.activateSuspend.bind(sysActions),
+			};
+			sysActions.activatePowerOff = () => {
+				if (global._pulsarTriggerPowerAction) global._pulsarTriggerPowerAction('power-off');
+				else this._origSysActions.activatePowerOff();
+			};
+			if (sysActions.activateRestart) {
+				sysActions.activateRestart = () => {
+					if (global._pulsarTriggerPowerAction) global._pulsarTriggerPowerAction('restart');
+					else this._origSysActions.activateRestart();
+				};
+			}
+			sysActions.activateLogout = () => {
+				if (global._pulsarTriggerPowerAction) global._pulsarTriggerPowerAction('logout');
+				else this._origSysActions.activateLogout();
+			};
+			sysActions.activateSuspend = () => {
+				if (global._pulsarTriggerPowerAction) global._pulsarTriggerPowerAction('suspend');
+				else this._origSysActions.activateSuspend();
+			};
+
+			if (Main.endSessionDialog && typeof Main.endSessionDialog.open === 'function') {
+				this._origEndSessionOpen = Main.endSessionDialog.open.bind(Main.endSessionDialog);
+				Main.endSessionDialog.open = (type, ...rest) => {
+					if (global._pulsarTriggerPowerAction) {
+						// 0=logout, 1=shutdown, 2=restart, 3=restart-update
+						const act = type === 0 ? 'logout' : (type === 2 || type === 3) ? 'restart' : 'power-off';
+						global._pulsarTriggerPowerAction(act);
+						return true;
+					}
+					return this._origEndSessionOpen(type, ...rest);
+				};
+			}
+		} catch (e) {
+			console.error("[GlobalMenu] SystemActions/EndSessionDialog hook error:", e);
+		}
+
 		// (macOS Fullscreen Spaces & Top Bar Auto-hide is started in step 5 above.)
 	}
 
@@ -596,6 +642,22 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 		// Never leave a black overlay behind if the extension is reloaded
 		// while a session/power transition is in progress.
 		cancelFade();
+
+		if (this._origSysActions) {
+			try {
+				const sysActions = SystemActions.getDefault();
+				sysActions.activatePowerOff = this._origSysActions.activatePowerOff;
+				if (this._origSysActions.activateRestart)
+					sysActions.activateRestart = this._origSysActions.activateRestart;
+				sysActions.activateLogout = this._origSysActions.activateLogout;
+				sysActions.activateSuspend = this._origSysActions.activateSuspend;
+			} catch (e) {}
+			this._origSysActions = null;
+		}
+		if (this._origEndSessionOpen && Main.endSessionDialog) {
+			try { Main.endSessionDialog.open = this._origEndSessionOpen; } catch (e) {}
+			this._origEndSessionOpen = null;
+		}
 
 		if (this._activeThemePrompt) {
 			try {
