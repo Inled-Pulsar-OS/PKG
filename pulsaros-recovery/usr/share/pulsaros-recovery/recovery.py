@@ -993,6 +993,25 @@ textview.live-log-text text {
 .unified-popover-list row:hover {
     background-color: rgba(0, 113, 227, 0.10);
 }
+popover,
+popover.background {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+popover > contents {
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #1d1d1f;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+popover label {
+    color: #1d1d1f;
+    text-shadow: none;
+}
 """
 
 def get_system_disks():
@@ -1687,9 +1706,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bg_pic.set_vexpand(True)
         root_overlay.set_child(bg_pic)
 
-        # Centered container
+        # Vertical layout: compact unified top bar at top + centered card below
+        root_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        root_vbox.add_css_class("root-container")
+        root_vbox.set_hexpand(True)
+        root_vbox.set_vexpand(True)
+
+        top_bar = self.build_unified_top_bar()
+        top_bar.set_halign(Gtk.Align.FILL)
+        top_bar.set_valign(Gtk.Align.START)
+        root_vbox.append(top_bar)
+
         center_container = Gtk.CenterBox()
-        center_container.add_css_class("root-container")
         center_container.set_hexpand(True)
         center_container.set_vexpand(True)
         
@@ -1707,9 +1735,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.stack.set_transition_duration(500)
         self.card_box.append(self.stack)
         
-        center_container.set_start_widget(self.build_unified_top_bar())
         center_container.set_center_widget(self.card_box)
-        root_overlay.add_overlay(center_container)
+        root_vbox.append(center_container)
+        root_overlay.add_overlay(root_vbox)
         self.set_content(root_overlay)
         
         # State variables
@@ -1905,6 +1933,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         apple_btn.set_child(apple_box)
 
         apple_pop = Gtk.Popover()
+        apple_pop.set_has_arrow(False)
         apple_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         apple_pop_box.set_margin_top(6)
         apple_pop_box.set_margin_bottom(6)
@@ -1946,6 +1975,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         net_btn.set_child(net_icon)
 
         net_pop = Gtk.Popover()
+        net_pop.set_has_arrow(False)
         net_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         net_pop_box.set_size_request(280, -1)
         net_pop_box.set_margin_top(10)
@@ -2167,6 +2197,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         kb_btn.set_child(kb_box)
 
         kb_pop = Gtk.Popover()
+        kb_pop.set_has_arrow(False)
         kb_pop_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         kb_pop_box.set_margin_top(6)
         kb_pop_box.set_margin_bottom(6)

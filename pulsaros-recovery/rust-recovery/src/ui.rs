@@ -106,6 +106,7 @@ pub(crate) fn build_ui(app: &Application) {
     apple_menu_btn.set_child(Some(&top_left));
 
     let apple_pop = gtk4::Popover::new();
+    apple_pop.set_has_arrow(false);
     let apple_pop_box = GtkBox::new(Orientation::Vertical, 4);
     apple_pop_box.set_margin_top(6);
     apple_pop_box.set_margin_bottom(6);
@@ -160,6 +161,7 @@ pub(crate) fn build_ui(app: &Application) {
     btn_top_wifi.set_child(Some(&wifi_top_icon));
 
     let net_pop = gtk4::Popover::new();
+    net_pop.set_has_arrow(false);
     let net_pop_box = GtkBox::new(Orientation::Vertical, 8);
     net_pop_box.set_size_request(280, -1);
     net_pop_box.set_margin_top(10);
@@ -378,6 +380,7 @@ pub(crate) fn build_ui(app: &Application) {
     kb_btn.set_child(Some(&kb_box));
 
     let kb_pop = gtk4::Popover::new();
+    kb_pop.set_has_arrow(false);
     let kb_pop_box = GtkBox::new(Orientation::Vertical, 2);
     kb_pop_box.set_margin_top(6);
     kb_pop_box.set_margin_bottom(6);

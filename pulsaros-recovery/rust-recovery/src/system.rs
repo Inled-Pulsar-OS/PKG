@@ -710,7 +710,9 @@ pub(crate) fn launch_terminal_with_command(title: &str, command: &str) -> Result
         command
     );
 
-    let candidates: [(&str, Vec<&str>); 6] = [
+    let lx_cmd = format!("bash -c '{}'", wrapped.replace('\'', "'\\''"));
+    let candidates: [(&str, Vec<&str>); 7] = [
+        ("lxterminal", vec!["-t", title, "-e", &lx_cmd]),
         ("gnome-terminal", vec!["--title", title, "--", "bash", "-c", &wrapped]),
         ("ptyxis", vec!["--title", title, "--", "bash", "-c", &wrapped]),
         ("xterm", vec!["-title", title, "-bg", "#18181b", "-fg", "#ffffff", "-fa", "Monospace", "-fs", "11", "-geometry", "110x32", "-e", "bash", "-c", &wrapped]),

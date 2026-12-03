@@ -487,4 +487,23 @@ listboxrow:selected .utility-desc-lbl,
 button:active {
     color: #ffffff !important;
 }
+popover,
+popover.background {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+popover > contents {
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #1d1d1f;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+popover label {
+    color: #1d1d1f;
+    text-shadow: none;
+}
 "#;
