@@ -602,10 +602,10 @@ Rectangle {
 
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: greetingLabel.height * 2
-                    height: 32
-                    width: 250
+                    height: 34
+                    width: 240
                     color: "#fff"
-                    placeholderTextColor: "#66FFFFFF"
+                    placeholderTextColor: "#88FFFFFF"
                     echoMode: TextInput.Password
                     focus: true
                     font.weight: Font.DemiBold
@@ -618,18 +618,18 @@ Rectangle {
                     background: Rectangle {
                         implicitWidth: parent.width
                         implicitHeight: parent.height
-                        color: Qt.rgba(1, 1, 1, 0.22)
-                        radius: 16
-                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.60) : Qt.rgba(1, 1, 1, 0.32)
+                        color: password.activeFocus ? Qt.rgba(0.92, 0.92, 0.92, 0.24) : Qt.rgba(0.92, 0.92, 0.92, 0.16)
+                        radius: 17
+                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.45) : Qt.rgba(1, 1, 1, 0.22)
                         border.width: 1
 
                         layer.enabled: true
                         layer.effect: DropShadow {
                             horizontalOffset: 0
                             verticalOffset: 2
-                            radius: 12
+                            radius: 18
                             samples: 16
-                            color: "#40000000"
+                            color: "#33000000"
                         }
                     }
 

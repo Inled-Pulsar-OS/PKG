@@ -586,12 +586,12 @@ export const LockScreen = GObject.registerClass({
         if (!widget) return;
         widget.destroy_all_children();
         if (user && user.avatarUri) {
-            widget.style = `background-image: url("${user.avatarUri}"); background-size: cover; border-radius: 55px; width: 110px; height: 110px; border: 2px solid rgba(255, 255, 255, 0.9);`;
+            widget.style = `background-image: url("${user.avatarUri}"); background-size: cover; border-radius: 999px; width: 58px; height: 58px;`;
         } else {
-            widget.style = `border-radius: 55px; width: 110px; height: 110px; border: 2px solid rgba(255, 255, 255, 0.9); background-color: rgba(255, 255, 255, 0.15);`;
+            widget.style = `border-radius: 999px; width: 58px; height: 58px; background-color: rgba(236, 236, 236, 0.175);`;
             let defaultIcon = new St.Icon({
                 icon_name: 'avatar-default-symbolic',
-                icon_size: 64,
+                icon_size: 32,
                 style_class: 'pulsaros-lockscreen-avatar-default',
                 x_align: Clutter.ActorAlign.CENTER,
                 y_align: Clutter.ActorAlign.CENTER
@@ -630,7 +630,7 @@ export const LockScreen = GObject.registerClass({
             });
             
             let itemLayout = new St.BoxLayout({
-                orientation: Clutter.Orientation.HORIZONTAL,
+                orientation: Clutter.Orientation.VERTICAL,
                 x_align: Clutter.ActorAlign.CENTER,
                 y_align: Clutter.ActorAlign.CENTER
             });
@@ -642,12 +642,12 @@ export const LockScreen = GObject.registerClass({
                 y_align: Clutter.ActorAlign.CENTER
             });
             if (user.avatarUri) {
-                smallAvatar.style = `background-image: url("${user.avatarUri}"); background-size: cover; border-radius: 22px; width: 44px; height: 44px; border: 2px solid rgba(255, 255, 255, 0.9);`;
+                smallAvatar.style = `background-image: url("${user.avatarUri}"); background-size: cover; border-radius: 999px; width: 58px; height: 58px;`;
             } else {
-                smallAvatar.style = `border-radius: 22px; width: 44px; height: 44px; border: 2px solid rgba(255, 255, 255, 0.9); background-color: rgba(255, 255, 255, 0.2);`;
+                smallAvatar.style = `border-radius: 999px; width: 58px; height: 58px; background-color: rgba(236, 236, 236, 0.175);`;
                 let icon = new St.Icon({
                     icon_name: 'avatar-default-symbolic',
-                    icon_size: 26,
+                    icon_size: 32,
                     x_align: Clutter.ActorAlign.CENTER,
                     y_align: Clutter.ActorAlign.CENTER
                 });
@@ -892,9 +892,9 @@ export const LockScreen = GObject.registerClass({
             }
             this._singleUserBox.add_child(this._passwordEntry);
 
-            // Mode B: Users List Box (Shown when avatar is clicked, matching Sequoia / Tahoe design)
+            // Mode B: Users List Box (Sonoma horizontal circular user avatars)
             this._usersListBox = new St.BoxLayout({
-                orientation: Clutter.Orientation.VERTICAL,
+                orientation: Clutter.Orientation.HORIZONTAL,
                 x_align: Clutter.ActorAlign.CENTER,
                 style_class: 'pulsaros-lockscreen-users-list',
                 visible: false
@@ -923,14 +923,14 @@ export const LockScreen = GObject.registerClass({
 
             let dateLabel = new St.Label({
                 style_class: 'pulsaros-lockscreen-date-label',
-                style: 'font-size: 28px; font-weight: 500; text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4); font-family: "SF Pro Text", "Cantarell", sans-serif; color: rgba(255, 255, 255, 0.9); text-align: center;',
+                style: 'font-size: 28px; font-weight: 600; text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10); font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif; color: rgba(255, 255, 255, 0.72); text-align: center;',
                 text: ''
             });
             clockBox.add_child(dateLabel);
 
             let timeLabel = new St.Label({
                 style_class: 'pulsaros-lockscreen-time-label',
-                style: 'font-size: 140px; font-weight: bold; text-shadow: 0px 4px 18px rgba(0, 0, 0, 0.5); font-family: "SF Pro Display", "SF Pro Text", "Cantarell", sans-serif; color: #ffffff; text-align: center;',
+                style: 'font-size: 128px; font-weight: 600; text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.10); font-family: "Open Runde", ".SF Soft Numeric", "SF Pro Display", "Inter", sans-serif; color: rgba(255, 255, 255, 0.80); text-align: center;',
                 text: '00:00'
             });
             clockBox.add_child(timeLabel);

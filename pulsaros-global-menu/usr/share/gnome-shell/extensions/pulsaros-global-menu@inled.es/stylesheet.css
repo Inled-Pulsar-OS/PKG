@@ -166,25 +166,28 @@
 }
 
 .pulsaros-lockscreen-clock-box {
-    spacing: 5px;
+    spacing: 0px;
+    margin-top: 28px;
 }
 
 .pulsaros-lockscreen-date-label {
-    font-size: 18px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 28px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
     text-align: center;
-    font-family: "SF Pro Text", "Cantarell", sans-serif;
-    text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.3);
+    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    letter-spacing: 0px;
+    text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10);
 }
 
 .pulsaros-lockscreen-time-label {
-    font-size: 80px;
-    font-weight: bold;
-    color: #ffffff;
+    font-size: 128px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.80);
     text-align: center;
-    font-family: "SF Pro Display", "SF Pro Text", "Cantarell", sans-serif;
-    text-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+    font-family: "Open Runde", ".SF Soft Numeric", "SF Pro Display", "Inter", sans-serif;
+    letter-spacing: -2px;
+    text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.10);
 }
 
 .pulsaros-lockscreen-middle-spacer {
@@ -192,76 +195,78 @@
 }
 
 .pulsaros-lockscreen-user-card {
-    spacing: 15px;
+    spacing: 12px;
 }
 
 .pulsaros-lockscreen-avatar {
-    border-radius: 55px;
-    width: 110px;
-    height: 110px;
-    border: 2px solid rgba(255, 255, 255, 0.9);
-    background-color: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border-radius: 999px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    background-color: rgba(236, 236, 236, 0.175);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    transition: all 150ms ease;
 }
 
 .pulsaros-lockscreen-avatar-default {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.85);
 }
 
 .pulsaros-lockscreen-name-label {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
-    color: #ffffff;
+    color: rgba(255, 255, 255, 0.92);
     text-align: center;
-    font-family: "SF Pro Text", "Cantarell", sans-serif;
-    text-shadow: 0px 2px 10px rgba(0, 0, 0, 0.4);
-    margin-bottom: 5px;
+    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    text-shadow: 0px 1px 10px rgba(0, 0, 0, 0.28);
+    margin-bottom: 4px;
 }
 
 .pulsaros-lockscreen-entry {
-    width: 250px;
-    height: 36px;
-    border-radius: 18px;
-    background-color: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
+    width: 240px;
+    height: 34px;
+    border-radius: 999px;
+    background-color: rgba(236, 236, 236, 0.16);
+    border: none;
+    color: rgba(255, 255, 255, 0.90);
     font-size: 14px;
     text-align: center;
-    font-family: "SF Pro Text", "Cantarell", sans-serif;
-    padding: 0px 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    padding: 0px 14px;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.12);
     transition: all 150ms ease;
 }
 
 .pulsaros-lockscreen-entry:focus {
-    background-color: rgba(255, 255, 255, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4), 0 6px 16px rgba(0, 0, 0, 0.35);
+    background-color: rgba(236, 236, 236, 0.24);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.18);
 }
 
 .pulsaros-lockscreen-entry-authenticating {
-    width: 250px;
-    height: 36px;
-    border-radius: 18px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: rgba(255, 255, 255, 0.6);
+    width: 240px;
+    height: 34px;
+    border-radius: 999px;
+    background-color: rgba(236, 236, 236, 0.12);
+    border: none;
+    color: rgba(255, 255, 255, 0.55);
     font-size: 14px;
     text-align: center;
-    padding: 0px 12px;
+    padding: 0px 14px;
 }
 
 .pulsaros-lockscreen-entry-failed {
-    width: 250px;
-    height: 36px;
-    border-radius: 18px;
+    width: 240px;
+    height: 34px;
+    border-radius: 999px;
     background-color: rgba(255, 60, 60, 0.25);
-    border: 1px solid rgba(255, 60, 60, 0.6);
+    border: 1px solid rgba(255, 60, 60, 0.55);
     color: #ffffff;
     font-size: 14px;
     text-align: center;
-    padding: 0px 12px;
-    box-shadow: 0 0 0 2px rgba(255, 60, 60, 0.4), 0 4px 12px rgba(255, 60, 60, 0.3);
+    padding: 0px 14px;
+    box-shadow: 0 2px 24px rgba(255, 60, 60, 0.25);
 }
 
 .pulsaros-lockscreen-switch-btn {
@@ -637,15 +642,15 @@
     transform: scale(0.97);
 }
 
-/* Lockscreen user switcher list (macOS Sequoia / Tahoe style) */
+/* Lockscreen user switcher list (macOS Sonoma horizontal circular avatars) */
 .pulsaros-lockscreen-users-list {
-    spacing: 12px;
-    margin-bottom: 24px;
+    spacing: 20px;
+    margin-bottom: 18px;
 }
 
 .pulsaros-lockscreen-user-row {
-    padding: 6px 18px;
-    border-radius: 9999px;
+    padding: 8px 14px;
+    border-radius: 16px;
     background-color: transparent;
     border: none;
     box-shadow: none;
@@ -654,29 +659,30 @@
 
 .pulsaros-lockscreen-user-row:hover,
 .pulsaros-lockscreen-user-row:focus {
-    background-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    background-color: rgba(236, 236, 236, 0.18);
+    box-shadow: inset 0 0 15px 3px rgba(255, 255, 255, 0.22);
 }
 
 .pulsaros-lockscreen-user-row:active {
-    background-color: rgba(255, 255, 255, 0.28);
+    background-color: rgba(236, 236, 236, 0.28);
 }
 
 .pulsaros-lockscreen-user-row-avatar {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    border-radius: 22px;
-    border: 2px solid rgba(255, 255, 255, 0.9);
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+    border-radius: 999px;
+    border: none;
+    background-color: rgba(236, 236, 236, 0.175);
 }
 
 .pulsaros-lockscreen-user-row-name {
-    font-size: 13.5pt;
-    font-weight: 500;
-    color: #ffffff;
-    margin-left: 14px;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: 6px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.28);
 }
 
 

@@ -23,6 +23,16 @@ Item {
         source: "../fonts/SFUIText-Semibold.otf"
     }
 
+    FontLoader {
+        id: fontOpenRundeSemibold
+        source: "../fonts/OpenRunde-Semibold.otf"
+    }
+
+    FontLoader {
+        id: fontOpenRundeRegular
+        source: "../fonts/OpenRunde-Regular.otf"
+    }
+
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
     property date currentTime: new Date()
 
@@ -42,43 +52,46 @@ Item {
 
         Label {
             text: Qt.formatDateTime(clockRoot.currentTime, "dddd, MMMM d")
-            color: "#ffffff"
-            opacity: 0.92
+            color: "#E8EEF6"
+            opacity: 0.88
             style: softwareRendering ? Text.Outline : Text.Normal
             styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent"
-            font.pointSize: 18
-            font.weight: Font.Medium
+            font.pixelSize: 24
+            font.weight: Font.DemiBold
             font.capitalization: Font.Capitalize
             Layout.alignment: Qt.AlignHCenter
-            font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
+            Layout.bottomMargin: -10
+            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "SF Pro Display")
 
             layer.enabled: true
             layer.effect: DropShadow {
                 horizontalOffset: 0
-                verticalOffset: 2
+                verticalOffset: 1.5
                 radius: 10
                 samples: 16
-                color: "#60000000"
+                color: "#55000000"
             }
         }
 
         Label {
             text: Qt.formatDateTime(clockRoot.currentTime, "H:mm")
             color: "#ffffff"
+            opacity: 0.86
             style: softwareRendering ? Text.Outline : Text.Normal
             styleColor: softwareRendering ? ColorScope.backgroundColor : "transparent"
-            font.pointSize: 108
-            font.weight: Font.DemiBold
+            font.pixelSize: 132
+            font.weight: Font.Bold
+            font.letterSpacing: -2.0
             Layout.alignment: Qt.AlignHCenter
-            font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
+            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "SF Pro Display")
 
             layer.enabled: true
             layer.effect: DropShadow {
                 horizontalOffset: 0
-                verticalOffset: 4
-                radius: 24
+                verticalOffset: 3
+                radius: 20
                 samples: 24
-                color: "#75000000"
+                color: "#60000000"
             }
         }
     }
