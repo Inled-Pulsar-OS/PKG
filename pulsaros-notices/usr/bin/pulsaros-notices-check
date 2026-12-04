@@ -53,6 +53,37 @@ def get_device_id() -> str:
     return hashlib.sha256(os.uname().nodename.encode("utf-8")).hexdigest()[:32]
 
 
+def get_os_type() -> str:
+    if os.path.exists("/etc/arch-release"):
+        return "arch"
+    if os.path.exists("/etc/debian_version"):
+        return "debian"
+    try:
+        txt = Path("/etc/os-release").read_text(encoding="utf-8", errors="ignore").lower()
+        if "debian" in txt or "ubuntu" in txt:
+            return "debian"
+    except Exception:
+        pass
+    return "arch"
+
+
+def get_os_version() -> str:
+    for p in (Path("/etc/pulsaros-version"), Path("/etc/pulsaros_version")):
+        if p.is_file():
+            val = p.read_text(encoding="utf-8", errors="ignore").strip()
+            if val:
+                return val
+    try:
+        for line in Path("/etc/os-release").read_text(encoding="utf-8", errors="ignore").splitlines():
+            if line.startswith("VERSION_ID=") or line.startswith("BUILD_ID="):
+                val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                if val:
+                    return val
+    except Exception:
+        pass
+    return ""
+
+
 def get_branch() -> str:
     p = Path("/etc/pulsaros-branch")
     if p.is_file():
@@ -100,14 +131,25 @@ def track_view(api_base: str, device_id: str, notice_id: str, branch: str):
 
 
 def main():
-    if is_live_environment():
+    if "--device-id" in sys.argv:
+        print(get_device_id())
+        return
+
+    if "--test" not in sys.argv and is_live_environment():
         return
 
     api_base = get_api_base()
     device_id = get_device_id()
     branch = get_branch()
+    os_type = get_os_type()
+    os_version = get_os_version()
 
-    qs = urllib.parse.urlencode({"device_id": device_id, "branch": branch})
+    qs = urllib.parse.urlencode({
+        "device_id": device_id,
+        "branch": branch,
+        "os_type": os_type,
+        "version": os_version,
+    })
     try:
         req = urllib.request.Request(
             f"{api_base}/v1/notices/pending?{qs}",

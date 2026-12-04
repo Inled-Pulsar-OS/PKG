@@ -4,6 +4,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
@@ -13,15 +14,6 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
-
-
-ALLOWED_APPS = {
-    "system-settings": ["system-settings"],
-    "pulsaros-timemachine": ["pulsaros-timemachine"],
-    "pulsaros-recovery": ["pulsaros-recovery"],
-    "seafari": ["seafari"],
-    "pulsaros-update": ["pulsaros-update"],
-}
 
 
 def md_to_pango(md: str) -> str:
@@ -99,8 +91,18 @@ def execute_action(action: dict):
         subprocess.Popen(["pulsaros-update"], start_new_session=True)
     elif atype == "open_url" and (aval.startswith("https://") or aval.startswith("http://")):
         subprocess.Popen(["xdg-open", aval], start_new_session=True)
-    elif atype == "open_app" and aval in ALLOWED_APPS:
-        subprocess.Popen(ALLOWED_APPS[aval], start_new_session=True)
+    elif atype == "open_app" and aval and re.match(r"^[A-Za-z0-9._-]+$", aval):
+        desktop_id = aval if aval.endswith(".desktop") else f"{aval}.desktop"
+        try:
+            app_info = Gio.DesktopAppInfo.new(desktop_id)
+            if app_info:
+                app_info.launch([], None)
+                return
+        except Exception:
+            pass
+        exe = shutil.which(aval)
+        if exe:
+            subprocess.Popen([exe], start_new_session=True)
 
 
 class NoticePopupApp(Adw.Application):
