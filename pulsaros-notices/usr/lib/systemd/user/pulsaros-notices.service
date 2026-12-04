@@ -1,0 +1,7 @@
+[Unit]
+Description=Pulsar OS Global Notices Check
+After=graphical-session.target network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pulsaros-notices-check

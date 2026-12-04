@@ -1,0 +1,17 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsaros-notices
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Pulsar OS global notices popup client (GTK4 Markdown + Cloudflare)"
+arch=('any')
+license=('GPL-3.0-only')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita')
+install=pulsaros-notices.install
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-notices && pwd)"
+    install -Dm755 "$_src/usr/bin/pulsaros-notices-popup" "$pkgdir/usr/bin/pulsaros-notices-popup"
+    install -Dm755 "$_src/usr/bin/pulsaros-notices-check" "$pkgdir/usr/bin/pulsaros-notices-check"
+    install -Dm644 "$_src/usr/lib/systemd/user/pulsaros-notices.service" "$pkgdir/usr/lib/systemd/user/pulsaros-notices.service"
+    install -Dm644 "$_src/usr/lib/systemd/user/pulsaros-notices.timer" "$pkgdir/usr/lib/systemd/user/pulsaros-notices.timer"
+}

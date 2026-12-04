@@ -1,0 +1,8 @@
+Package: pulsaros-notices
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Inled Group <info@inled.es>
+Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1
+Description: Pulsar OS global notices popup client (GTK4 Markdown + Cloudflare backend)

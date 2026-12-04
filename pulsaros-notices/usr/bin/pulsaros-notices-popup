@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Pulsar OS Notices Popup - GTK4 + Libadwaita Markdown & Action Popup."""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+
+
+ALLOWED_APPS = {
+    "system-settings": ["system-settings"],
+    "pulsaros-timemachine": ["pulsaros-timemachine"],
+    "pulsaros-recovery": ["pulsaros-recovery"],
+    "seafari": ["seafari"],
+    "pulsaros-update": ["pulsaros-update"],
+}
+
+
+def md_to_pango(md: str) -> str:
+    """Convert common Markdown (headings, bold, italic, code, links, bullets) to Pango markup."""
+    lines_out = []
+    for raw_line in (md or "").splitlines():
+        line = raw_line.rstrip()
+        if line.startswith("### "):
+            text = _inline_md(line[4:])
+            lines_out.append(f"<span size='large' weight='bold'>{text}</span>")
+        elif line.startswith("## "):
+            text = _inline_md(line[3:])
+            lines_out.append(f"<span size='x-large' weight='bold'>{text}</span>")
+        elif line.startswith("# "):
+            text = _inline_md(line[2:])
+            lines_out.append(f"<span size='xx-large' weight='bold'>{text}</span>")
+        elif re.match(r"^\s*[-*]\s+", line):
+            item = re.sub(r"^\s*[-*]\s+", "", line)
+            lines_out.append(f"  •  {_inline_md(item)}")
+        else:
+            lines_out.append(_inline_md(line))
+    return "\n".join(lines_out)
+
+
+def _inline_md(text: str) -> str:
+    placeholders = []
+
+    def stash(markup: str) -> str:
+        idx = len(placeholders)
+        placeholders.append(markup)
+        return f"@@PH{idx}@@"
+
+    def repl_link(m):
+        label = GLib.markup_escape_text(m.group(1))
+        url = GLib.markup_escape_text(m.group(2))
+        return stash(f'<a href="{url}">{label}</a>')
+
+    def repl_code(m):
+        code = GLib.markup_escape_text(m.group(1))
+        return stash(f'<tt><span background="#00000018"> {code} </span></tt>')
+
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", repl_link, text)
+    text = re.sub(r"`([^`]+)`", repl_code, text)
+    text = GLib.markup_escape_text(text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", text)
+    for idx, val in enumerate(placeholders):
+        text = text.replace(f"@@PH{idx}@@", val)
+    return text
+
+
+def send_track(api_base: str, device_id: str, notice_id: str, event_type: str, action_id: str = ""):
+    try:
+        payload = json.dumps({
+            "device_id": device_id,
+            "notice_id": notice_id,
+            "event_type": event_type,
+            "action_id": action_id,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{api_base.rstrip('/')}/v1/notices/track",
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "PulsarOS-Notices/1.0"},
+            method="POST",
+        )
+        urllib.request.urlopen(req, timeout=5).close()
+    except Exception:
+        pass
+
+
+def execute_action(action: dict):
+    atype = action.get("action_type", "dismiss")
+    aval = (action.get("action_value") or "").strip()
+    if atype == "run_update":
+        subprocess.Popen(["pulsaros-update"], start_new_session=True)
+    elif atype == "open_url" and (aval.startswith("https://") or aval.startswith("http://")):
+        subprocess.Popen(["xdg-open", aval], start_new_session=True)
+    elif atype == "open_app" and aval in ALLOWED_APPS:
+        subprocess.Popen(ALLOWED_APPS[aval], start_new_session=True)
+
+
+class NoticePopupApp(Adw.Application):
+    def __init__(self, notice: dict, api_base: str, device_id: str, image_path: str = ""):
+        super().__init__(application_id="es.inled.pulsaros.notices.popup", flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.notice = notice
+        self.api_base = api_base
+        self.device_id = device_id
+        self.image_path = image_path
+        self.action_taken = False
+
+    def do_activate(self):
+        css = Gtk.CssProvider()
+        css.load_from_data(b"""
+        .notice-hero { border-radius: 14px; }
+        .notice-title { font-size: 20px; font-weight: 700; }
+        .notice-body { font-size: 14px; line-height: 1.45; }
+        .notice-btn-pill { border-radius: 999px; padding: 8px 18px; font-weight: 600; }
+        """)
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        )
+
+        win = Adw.Window(application=self, title=self.notice.get("title", "Pulsar OS"))
+        win.set_default_size(500, -1)
+        win.set_resizable(False)
+
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        hb = Adw.HeaderBar()
+        hb.add_css_class("flat")
+        hb.set_show_title(False)
+        root.append(hb)
+
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        content.set_margin_top(6)
+        content.set_margin_bottom(22)
+        content.set_margin_start(24)
+        content.set_margin_end(24)
+
+        if self.image_path and os.path.isfile(self.image_path):
+            pic = Gtk.Picture.new_for_filename(self.image_path)
+            pic.set_can_shrink(True)
+            pic.set_content_fit(Gtk.ContentFit.COVER)
+            pic.set_size_request(452, 180)
+            pic.add_css_class("notice-hero")
+            pic.set_overflow(Gtk.Overflow.HIDDEN)
+            content.append(pic)
+
+        title_lbl = Gtk.Label(label=self.notice.get("title", ""), xalign=0, wrap=True)
+        title_lbl.add_css_class("notice-title")
+        content.append(title_lbl)
+
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_max_content_height(280)
+        scroll.set_propagate_natural_height(True)
+
+        body_lbl = Gtk.Label(xalign=0, yalign=0, wrap=True, selectable=True)
+        body_lbl.set_use_markup(True)
+        body_lbl.set_markup(md_to_pango(self.notice.get("markdown_body", "")))
+        body_lbl.add_css_class("notice-body")
+        scroll.set_child(body_lbl)
+        content.append(scroll)
+
+        btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        btn_row.set_halign(Gtk.Align.END)
+        btn_row.set_margin_top(6)
+
+        actions = self.notice.get("actions") or [{"id": "dismiss", "label": "Cerrar", "action_type": "dismiss", "style": "primary"}]
+        for idx, act in enumerate(actions):
+            btn = Gtk.Button(label=act.get("label", "OK"))
+            btn.add_css_class("notice-btn-pill")
+            style = act.get("style") or ("primary" if idx == 0 else "secondary")
+            if style == "primary":
+                btn.add_css_class("suggested-action")
+            elif style == "destructive":
+                btn.add_css_class("destructive-action")
+
+            def on_click(_b, a=act):
+                self.action_taken = True
+                nid = self.notice.get("id", "")
+                aid = a.get("id", "")
+                ev_type = "dismiss" if a.get("action_type") == "dismiss" else "click"
+                send_track(self.api_base, self.device_id, nid, ev_type, aid)
+                execute_action(a)
+                win.close()
+
+            btn.connect("clicked", on_click)
+            btn_row.append(btn)
+
+        content.append(btn_row)
+        root.append(content)
+        win.set_content(root)
+
+        def on_close(*_):
+            if not self.action_taken:
+                send_track(self.api_base, self.device_id, self.notice.get("id", ""), "dismiss", "window_close")
+            return False
+
+        win.connect("close-request", on_close)
+        win.present()
+
+
+def main():
+    if len(sys.argv) < 2:
+        sys.exit(1)
+    notice_file = Path(sys.argv[1])
+    notice = json.loads(notice_file.read_text(encoding="utf-8"))
+    api_base = sys.argv[2] if len(sys.argv) > 2 else "https://notices.inled.es"
+    device_id = sys.argv[3] if len(sys.argv) > 3 else ""
+    image_path = sys.argv[4] if len(sys.argv) > 4 else ""
+
+    app = NoticePopupApp(notice, api_base, device_id, image_path)
+    app.run([])
+
+
+if __name__ == "__main__":
+    main()

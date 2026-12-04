@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Poll Pulsar OS Cloudflare Notices endpoint and display GTK4 Markdown popups."""
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+
+DEFAULT_API = "https://notices.inled.es"
+CONFIG_FILE = Path("/etc/pulsaros/notices.conf")
+CACHE_DIR = Path.home() / ".cache" / "pulsaros-notices"
+
+
+def is_live_environment() -> bool:
+    if os.environ.get("PULSAR_NOTICES_FORCE") == "1":
+        return False
+    for p in ("/run/archiso", "/run/live", "/lib/live"):
+        if os.path.exists(p):
+            return True
+    try:
+        cmdline = Path("/proc/cmdline").read_text(encoding="utf-8", errors="ignore")
+        if any(tok in cmdline for tok in ("boot=live", "archisobasedir", "archisolabel")):
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def get_api_base() -> str:
+    env_url = os.environ.get("PULSAR_NOTICES_URL", "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    if CONFIG_FILE.is_file():
+        for line in CONFIG_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line.startswith("API_URL="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'").rstrip("/")
+    return DEFAULT_API
+
+
+def get_device_id() -> str:
+    for p in (Path("/etc/machine-id"), Path("/var/lib/dbus/machine-id")):
+        if p.is_file():
+            raw = p.read_text(encoding="utf-8", errors="ignore").strip()
+            if raw:
+                return hashlib.sha256(f"pulsar-notices:{raw}".encode("utf-8")).hexdigest()[:32]
+    return hashlib.sha256(os.uname().nodename.encode("utf-8")).hexdigest()[:32]
+
+
+def get_branch() -> str:
+    p = Path("/etc/pulsaros-branch")
+    if p.is_file():
+        return p.read_text(encoding="utf-8", errors="ignore").strip() or "stable"
+    return "stable"
+
+
+def download_image(url: str) -> str:
+    if not url or not (url.startswith("https://") or url.startswith("http://")):
+        return ""
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    h = hashlib.sha256(url.encode("utf-8")).hexdigest()[:16]
+    dest = CACHE_DIR / f"{h}.img"
+    if dest.is_file() and dest.stat().st_size > 0:
+        return str(dest)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "PulsarOS-Notices/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = resp.read(5 * 1024 * 1024)
+            if data:
+                dest.write_bytes(data)
+                return str(dest)
+    except Exception:
+        pass
+    return ""
+
+
+def track_view(api_base: str, device_id: str, notice_id: str, branch: str):
+    try:
+        payload = json.dumps({
+            "device_id": device_id,
+            "notice_id": notice_id,
+            "event_type": "view",
+            "branch": branch,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{api_base}/v1/notices/track",
+            data=payload,
+            headers={"Content-Type": "application/json", "User-Agent": "PulsarOS-Notices/1.0"},
+            method="POST",
+        )
+        urllib.request.urlopen(req, timeout=5).close()
+    except Exception:
+        pass
+
+
+def main():
+    if is_live_environment():
+        return
+
+    api_base = get_api_base()
+    device_id = get_device_id()
+    branch = get_branch()
+
+    qs = urllib.parse.urlencode({"device_id": device_id, "branch": branch})
+    try:
+        req = urllib.request.Request(
+            f"{api_base}/v1/notices/pending?{qs}",
+            headers={"User-Agent": "PulsarOS-Notices/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return
+
+    for notice in data.get("notices", []):
+        img_path = download_image(notice.get("image_url", ""))
+        track_view(api_base, device_id, notice.get("id", ""), branch)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tf:
+            json.dump(notice, tf)
+            tmp_path = tf.name
+        try:
+            subprocess.run(
+                ["/usr/bin/pulsaros-notices-popup", tmp_path, api_base, device_id, img_path],
+                check=False,
+            )
+        finally:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for Pulsar OS global notices periodically
+
+[Timer]
+OnStartupSec=90s
+OnUnitActiveSec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,7 @@
+post_install() {
+    systemctl --global enable pulsaros-notices.timer 2>/dev/null || true
+}
+
+post_upgrade() {
+    post_install
+}
