@@ -72,6 +72,13 @@ export default class NotchNuxExtension extends Extension {
 
         this._buildNotches();
 
+        this._overviewShowingId = Main.overview.connect('showing', () => {
+            for (let notch of this._notches ?? []) notch.hide();
+        });
+        this._overviewHidingId = Main.overview.connect('hiding', () => {
+            for (let notch of this._notches ?? []) notch.show();
+        });
+
         this._monitorsChangedId =
             Main.layoutManager.connect('monitors-changed', () => {
                 this._queueRebuild();
@@ -161,6 +168,15 @@ export default class NotchNuxExtension extends Extension {
         if (this._configMonitor) {
             this._configMonitor.cancel();
             this._configMonitor = null;
+        }
+
+        if (this._overviewShowingId) {
+            Main.overview.disconnect(this._overviewShowingId);
+            this._overviewShowingId = 0;
+        }
+        if (this._overviewHidingId) {
+            Main.overview.disconnect(this._overviewHidingId);
+            this._overviewHidingId = 0;
         }
 
         if (this._monitorsChangedId) {

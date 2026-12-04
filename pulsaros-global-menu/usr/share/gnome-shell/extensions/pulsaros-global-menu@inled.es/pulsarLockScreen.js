@@ -111,7 +111,7 @@ export const LockScreen = GObject.registerClass({
                                 this._resetLockscreenIdleTimers();
                                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
                                     if (this._isLocked) {
-                                        this._startBiometrics(false);
+                                        this._startBiometrics(true);
                                     }
                                     return GLib.SOURCE_REMOVE;
                                 });
@@ -711,8 +711,8 @@ export const LockScreen = GObject.registerClass({
 
         // Click anywhere to focus password entry and wake up biometrics if idle
         container.connect('button-press-event', () => {
-            if (this._isLocked && (!this._bioPollTimerId || this._faceState === 'idle')) {
-                this._startBiometrics();
+            if (this._isLocked && (!this._bioPollTimerId || this._faceState === 'idle' || this._faceState === 'paused')) {
+                this._startBiometrics(true);
             }
             if (this._passwordEntry && (!this._usersListBox || !this._usersListBox.visible)) {
                 let activeText = this._passwordEntry.clutter_text || this._passwordEntry.clutterText || this._passwordEntry;
@@ -885,7 +885,8 @@ export const LockScreen = GObject.registerClass({
             });
             this._passwordEntry.set_secondary_icon(submitIcon);
             this._passwordEntry.connect('secondary-icon-clicked', () => {
-                let password = this._passwordEntry.get_text() || '';
+                let ct = this._passwordEntry.clutter_text || this._passwordEntry.clutterText;
+                let password = (ct && ct.get_text ? ct.get_text() : null) ?? this._passwordEntry.get_text() ?? '';
                 this._authenticate(password);
             });
 
@@ -897,7 +898,7 @@ export const LockScreen = GObject.registerClass({
             if (clutterText) {
                 clutterText.set_password_char('●');
                 clutterText.connect('activate', () => {
-                    let password = this._passwordEntry.get_text() || '';
+                    let password = clutterText.get_text() ?? this._passwordEntry.get_text() ?? '';
                     this._authenticate(password);
                 });
                 clutterText.connect('text-changed', () => {
@@ -1229,12 +1230,14 @@ export const LockScreen = GObject.registerClass({
 
     _tryPamtesterAuth(username, password) {
         let pamtesterBin = '/usr/bin/pamtester';
-        let pamFile = Gio.File.new_for_path('/etc/pam.d/pulsaros-lock');
-        
-        if (GLib.file_test(pamtesterBin, GLib.FileTest.IS_EXECUTABLE) && pamFile.query_exists(null)) {
+        let pamService = Gio.File.new_for_path('/etc/pam.d/pulsaros-lock-password').query_exists(null)
+            ? 'pulsaros-lock-password'
+            : (Gio.File.new_for_path('/etc/pam.d/pulsaros-lock').query_exists(null) ? 'pulsaros-lock' : null);
+
+        if (GLib.file_test(pamtesterBin, GLib.FileTest.IS_EXECUTABLE) && pamService) {
             try {
                 let proc = Gio.Subprocess.new(
-                    [pamtesterBin, 'pulsaros-lock', username, 'authenticate'],
+                    [pamtesterBin, pamService, username, 'authenticate'],
                     Gio.SubprocessFlags.STDIN_PIPE | Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
                 );
                 

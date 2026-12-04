@@ -128,9 +128,8 @@ Item {
     }
 
     Component.onCompleted: {
-        // Start biometrics with Face ID in paused mode:
-        // Wait for user to click or use fingerprint, do NOT auto-scan on startup/logout
-        startVerification(false);
+        // Auto-start Face ID scan when SDDM boots
+        startVerification(true);
     }
 
     // ── UI Components Layout ─────────────────────────────────────────

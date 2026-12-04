@@ -93,14 +93,6 @@ EXTRA_PACKAGES_ITEMS = [
         "debian_pkgs": ["flatpak"],
     },
     {
-        "id": "scrcpy",
-        "name": "Scrcpy (Android Screen Mirroring)",
-        "desc": "Display and control Android devices over USB or Wi-Fi.",
-        "required": True,
-        "arch_pkgs": ["scrcpy"],
-        "debian_pkgs": ["scrcpy"],
-    },
-    {
         "id": "macos",
         "name": "MacOS (KVM)",
         "desc": "macOS virtual machine creator and installer.",
@@ -2316,6 +2308,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
                              "Install Wi-Fi Broadcom, NVIDIA, and hardware firmware.", "logo")
         self.add_utility_row(self.listbox, "logs", "System & Installation Logs",
                              "View or inspect installer, recovery, and setup logs.", "disk")
+        self.add_utility_row(self.listbox, "root_terminal", "Root Terminal",
+                             "Open an elevated root terminal shell for advanced tasks.", "disk")
                              
         bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         bottom_box.set_margin_top(12)
@@ -2492,6 +2486,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
             self.install_extra_packages = False
             self.install_broadcom = True
             self._show_drivers_selection_screen(return_screen="utilities")
+        elif self.selected_action == "root_terminal":
+            subprocess.Popen(["/usr/bin/lxterminal", "-t", "Root Terminal", "-e", "/bin/bash"])
         elif self.selected_action == "logs":
             self._open_logs_viewer()
 
@@ -9435,6 +9431,54 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                     self._install_intel_mac_drivers(log_msg, is_arch)
                 except Exception as mac_err:
                     _safe_console_print(f"Warning: Non-fatal Intel Mac driver error: {mac_err}")
+
+            # ── 6. Install Pulsar OS required/selected extra packages (Time Machine, VPN, etc.) onto /mnt ──
+            if not getattr(self, "is_offline_install", False):
+                try:
+                    has_net_target = subprocess.run(
+                        ["ping", "-c", "1", "-W", "3", "1.1.1.1"],
+                        capture_output=True,
+                    ).returncode == 0 or subprocess.run(
+                        ["curl", "-s", "-I", "-m", "3", "https://apt.inled.es"],
+                        capture_output=True,
+                    ).returncode == 0
+                    if has_net_target:
+                        target_pkgs = []
+                        for item in EXTRA_PACKAGES_ITEMS:
+                            if not (item.get("required") or (self.install_extra_packages and self.packages_selected.get(item["id"], False))):
+                                continue
+                            if item.get("is_pulsar_windows") or item.get("is_flatpak_onlyoffice") or item.get("is_flatpak_hidamari"):
+                                continue
+                            for p in item.get("arch_pkgs" if is_arch else "debian_pkgs", []):
+                                if p not in target_pkgs:
+                                    target_pkgs.append(p)
+                        if target_pkgs:
+                            GLib.idle_add(self.update_progress, 0.92, "Installing Pulsar OS apps (Time Machine, etc.)...")
+                            log_msg(f"Installing Pulsar OS apps in target: {' '.join(target_pkgs)}")
+                            if is_arch:
+                                res_tp = subprocess.run(
+                                    ["chroot", "/mnt", "pacman", "-S", "--noconfirm", "--needed", "--overwrite", "*"] + target_pkgs,
+                                    capture_output=True, text=True,
+                                )
+                                if res_tp.returncode != 0:
+                                    for tp in target_pkgs:
+                                        subprocess.run(
+                                            ["chroot", "/mnt", "pacman", "-S", "--noconfirm", "--needed", "--overwrite", "*", tp],
+                                            capture_output=True, text=True,
+                                        )
+                            else:
+                                res_tp = subprocess.run(
+                                    ["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--no-install-recommends"] + target_pkgs,
+                                    capture_output=True, text=True,
+                                )
+                                if res_tp.returncode != 0:
+                                    for tp in target_pkgs:
+                                        subprocess.run(
+                                            ["chroot", "/mnt", "env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--no-install-recommends", tp],
+                                            capture_output=True, text=True,
+                                        )
+                except Exception as tp_err:
+                    log_msg(f"Notice: Extra apps install step finished with warning: {tp_err}")
 
             if is_arch:
                 for f_live in [

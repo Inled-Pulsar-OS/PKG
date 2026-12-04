@@ -1298,9 +1298,9 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def on_customize_settings_clicked(self, btn):
         self.is_customizing = True
-        self.stack.set_visible_child_name("country_select")
+        self.stack.set_visible_child_name("keymap_select")
         self.btn_back.set_visible(True)
-        self.btn_next.set_sensitive(bool(self.selected_country))
+        self.update_nav_buttons()
 
     def build_country_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -2820,7 +2820,10 @@ class OOTBWindow(Adw.ApplicationWindow):
                 if c_def.get('timezone') and c_def['timezone'] != 'UTC':
                     self.selected_timezone = c_def['timezone']
             self.update_quick_setup_summary()
-            self.stack.set_visible_child_name("quick_setup")
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("keymap_select")
+            else:
+                self.stack.set_visible_child_name("quick_setup")
             self.update_nav_buttons()
 
         elif current_page == "keymap_select":

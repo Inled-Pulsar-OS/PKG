@@ -7,7 +7,7 @@ pkgdesc="Pulsar VPN & Phone Bridge for Pulsar OS"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(python python-gobject gtk4 libadwaita qrencode android-tools scrcpy)
+depends=(python python-gobject gtk4 libadwaita qrencode android-tools)
 optdepends=('tailscale: WireGuard mesh network daemon'
             'broadwayd: GTK Broadway HTML5 display daemon'
             'wl-clipboard: Wayland clipboard support'
