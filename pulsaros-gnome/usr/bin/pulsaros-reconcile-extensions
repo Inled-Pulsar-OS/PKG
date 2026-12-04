@@ -135,6 +135,46 @@ OPTIONAL_DEFAULT_EXTENSIONS=(
     "blur-my-shell@aunetx"
 )
 
+# Apply one-time OOTB effect choice (Blur vs Liquid Glass) so first login always honors OOTB
+OOTB_EFFECT_FILE="/etc/pulsaros/ootb-effect-mode"
+OOTB_STAMP_FILE="$HOME/.config/pulsaros/.ootb-effect-applied"
+if [ -r "$OOTB_EFFECT_FILE" ] && [ ! -e "$OOTB_STAMP_FILE" ]; then
+    ootb_mode="$(tr -d '[:space:]' < "$OOTB_EFFECT_FILE" 2>/dev/null || true)"
+    if [ "$ootb_mode" = "blur" ]; then
+        tmp_arr=()
+        for e in "${NEW_ARR[@]}"; do
+            [ "$e" = "liquid-glass@thinkingcoding1231.gmail.com" ] && continue
+            tmp_arr+=("$e")
+        done
+        NEW_ARR=("${tmp_arr[@]}")
+        if ! printf '%s\n' "${CLEAN_DISABLED[@]}" | grep -Fxq "liquid-glass@thinkingcoding1231.gmail.com"; then
+            CLEAN_DISABLED+=("liquid-glass@thinkingcoding1231.gmail.com")
+        fi
+        if ! printf '%s\n' "${NEW_ARR[@]}" | grep -Fxq "blur-my-shell@aunetx"; then
+            NEW_ARR+=("blur-my-shell@aunetx")
+        fi
+        CHANGED=1
+    elif [ "$ootb_mode" = "liquid_glass" ]; then
+        tmp_arr=()
+        for e in "${NEW_ARR[@]}"; do
+            [ "$e" = "blur-my-shell@aunetx" ] && continue
+            tmp_arr+=("$e")
+        done
+        NEW_ARR=("${tmp_arr[@]}")
+        if ! printf '%s\n' "${CLEAN_DISABLED[@]}" | grep -Fxq "blur-my-shell@aunetx"; then
+            CLEAN_DISABLED+=("blur-my-shell@aunetx")
+        fi
+        if ! printf '%s\n' "${NEW_ARR[@]}" | grep -Fxq "liquid-glass@thinkingcoding1231.gmail.com"; then
+            NEW_ARR+=("liquid-glass@thinkingcoding1231.gmail.com")
+        fi
+        CHANGED=1
+    fi
+    if [ "$DRY_RUN" -eq 0 ]; then
+        mkdir -p "$HOME/.config/pulsaros" 2>/dev/null || true
+        touch "$OOTB_STAMP_FILE" 2>/dev/null || true
+    fi
+fi
+
 # 3. Add missing defaults
 while IFS= read -r uuid; do
     [ -n "$uuid" ] || continue

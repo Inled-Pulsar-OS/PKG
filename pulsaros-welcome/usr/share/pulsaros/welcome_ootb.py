@@ -1048,7 +1048,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.selected_keymap = self.defaults.get('layout')
         self.selected_timezone = self.defaults.get('timezone')
         self.selected_avatar_path = self.face_images[0] if self.face_images else None
-        self.selected_theme = 'liquid_glass' 
+        self.selected_theme = 'dark'
 
         # Probe the biometric hardware once so every navigation path agrees on
         # whether the Touch ID / Face ID / presence pages must be shown at all.
@@ -3431,7 +3431,21 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ]:
                         batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
 
-                run_cmd(["sudo", "-u", username, "dbus-run-session", "bash", "-c", " ; ".join(batched_dbus_cmds)], check=False)
+                try:
+                    os.makedirs("/etc/pulsaros", exist_ok=True)
+                    with open("/etc/pulsaros/ootb-effect-mode", "w") as ef:
+                        ef.write("liquid_glass\n" if is_liquid_glass else "blur\n")
+                except Exception:
+                    pass
+
+                batched_dbus_cmds.append("sync; sleep 0.5")
+                run_cmd([
+                    "sudo", "-u", username, "env",
+                    f"HOME=/home/{username}",
+                    f"XDG_CONFIG_HOME=/home/{username}/.config",
+                    f"XDG_DATA_HOME=/home/{username}/.local/share",
+                    "dbus-run-session", "bash", "-c", " ; ".join(batched_dbus_cmds)
+                ], check=False)
 
                 # Physically copy correct theme files to the newly created user's .config
                 user_home = f"/home/{username}"

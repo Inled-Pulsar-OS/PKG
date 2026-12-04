@@ -648,12 +648,16 @@ Rectangle {
                         border.width: 1
                         visible: !keyboard.capsLock
 
-                        Text {
+                        Image {
                             anchors.centerIn: parent
-                            text: "→"
-                            color: "#ffffff"
-                            font.pixelSize: 13
-                            font.weight: Font.Bold
+                            width: 14
+                            height: 14
+                            source: "assets/arrow-right-sf.svg"
+                            sourceSize.width: 28
+                            sourceSize.height: 28
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            antialiasing: true
                         }
 
                         MouseArea {

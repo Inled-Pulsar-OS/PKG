@@ -556,6 +556,9 @@ checkbutton:checked:hover check {
     padding: 30px 36px 24px 36px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
 }
+window.modal-white-window {
+    background-color: #ffffff;
+}
 .suggested-action, button.suggested-action {
     background-color: #0071e3;
     color: #ffffff;
@@ -1959,13 +1962,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         btn_restart.add_css_class("flat")
         btn_restart.connect("clicked", lambda *_: (
             apple_pop.popdown(),
-            subprocess.Popen(["sh", "-c", "systemctl reboot || reboot || sudo reboot"])
+            subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-reboot 2>/dev/null || systemctl --no-wall reboot || reboot || sudo reboot"])
         ))
         btn_shutdown = Gtk.Button(label="Shut Down…")
         btn_shutdown.add_css_class("flat")
         btn_shutdown.connect("clicked", lambda *_: (
             apple_pop.popdown(),
-            subprocess.Popen(["sh", "-c", "systemctl poweroff || poweroff || sudo poweroff"])
+            subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-poweroff 2>/dev/null || systemctl --no-wall poweroff || poweroff || sudo poweroff"])
         ))
         apple_pop_box.append(btn_restart)
         apple_pop_box.append(btn_shutdown)
@@ -2417,6 +2420,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 home = f"/home/{user}"
 
             user_runtime = f"/run/user/{uid}"
+            if not os.path.exists(user_runtime):
+                try:
+                    os.makedirs(user_runtime, mode=0o700, exist_ok=True)
+                    os.chown(user_runtime, uid, gid)
+                except Exception:
+                    pass
             display = os.environ.get("DISPLAY", ":0")
             wayland = os.environ.get("WAYLAND_DISPLAY", "")
             xauth = os.environ.get("XAUTHORITY", "")
@@ -2470,7 +2479,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         elif self.selected_action == "wifi":
             self._popen_as_user("nm-connection-editor || x-terminal-emulator -e nmtui || gnome-control-center wifi")
         elif self.selected_action == "safari":
-            self._popen_as_user("seafari || epiphany || firefox")
+            self._popen_as_user("MOZ_DISABLE_CONTENT_SANDBOX=1 seafari || seafari")
         elif self.selected_action == "disk":
             subprocess.Popen("gparted || pkexec gparted || gnome-disks || gnome-disk-utility", shell=True)
         elif self.selected_action in ("manage_app_suites", "upgrade_next_apps"):
@@ -2495,8 +2504,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
             resizable=False,
         )
         dlg.set_default_size(480, -1)
+        dlg.add_css_class("modal-white-window")
 
         card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        card.add_css_class("apple-box")
         card.set_margin_top(20)
         card.set_margin_bottom(20)
         card.set_margin_start(22)
@@ -3671,7 +3682,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         btn_download = Gtk.Button(label="Download rEFInd Edition")
         btn_download.add_css_class("suggested-action")
-        btn_download.connect("clicked", lambda x: self._popen_as_user("seafari https://downloads-os.inled.es || epiphany https://downloads-os.inled.es || xdg-open https://downloads-os.inled.es"))
+        btn_download.connect("clicked", lambda x: self._popen_as_user("MOZ_DISABLE_CONTENT_SANDBOX=1 seafari https://downloads-os.inled.es || xdg-open https://downloads-os.inled.es"))
         nav_box.append(btn_download)
 
         box.append(nav_box)

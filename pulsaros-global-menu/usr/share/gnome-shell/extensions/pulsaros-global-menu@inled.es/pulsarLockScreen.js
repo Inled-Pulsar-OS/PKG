@@ -873,9 +873,14 @@ export const LockScreen = GObject.registerClass({
                 }
             } catch (e) {}
 
+            let submitIconPath = GLib.build_filenamev([
+                GLib.path_get_dirname(import.meta.url.replace(/^file:\/\//, '')),
+                'icons',
+                'arrow-right-sf.svg'
+            ]);
             let submitIcon = new St.Icon({
-                icon_name: 'go-next-symbolic',
-                icon_size: 16,
+                gicon: Gio.icon_new_for_string(submitIconPath),
+                icon_size: 14,
                 style_class: 'pulsaros-lockscreen-submit-icon'
             });
             this._passwordEntry.set_secondary_icon(submitIcon);
