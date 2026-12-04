@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 
-DEFAULT_API = "https://notices.inled.es"
+DEFAULT_API = "https://pulsarnotify.inled.es"
 CONFIG_FILE = Path("/etc/pulsaros/notices.conf")
 CACHE_DIR = Path.home() / ".cache" / "pulsaros-notices"
 
