@@ -59,9 +59,10 @@ class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
 
 
 class TransferSession:
-    def __init__(self, session_id, sender_info, files_dict, is_incoming=True):
+    def __init__(self, session_id, sender_info, files_dict, is_incoming=True, sender_ip=""):
         self.session_id = session_id
         self.sender_info = sender_info
+        self.sender_ip = sender_ip or ""
         self.files_dict = files_dict  # {file_id: file_meta}
         self.tokens = {}  # {file_id: token}
         self.is_incoming = is_incoming
@@ -399,7 +400,13 @@ class LocalSendServer:
                     outer.discovery_service.add_or_update_device(sender_info, self.client_address[0])
 
                     session_id = str(uuid.uuid4())
-                    session = TransferSession(session_id, sender_info, files_dict, is_incoming=True)
+                    session = TransferSession(
+                        session_id,
+                        sender_info,
+                        files_dict,
+                        is_incoming=True,
+                        sender_ip=self.client_address[0]
+                    )
 
                     for fid in files_dict.keys():
                         session.tokens[fid] = str(uuid.uuid4())

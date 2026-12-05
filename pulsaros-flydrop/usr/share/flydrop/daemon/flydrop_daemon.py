@@ -555,10 +555,16 @@ class FlyDropDaemon:
                     text_script = "/usr/share/flydrop/ui/text_dialog.py"
                 try:
                     sender = session.sender_info.get("alias", "Dispositivo")
+                    sender_ip = getattr(session, "sender_ip", "") or ""
+                    sender_port = str(session.sender_info.get("port", 53317))
+                    sender_proto = str(session.sender_info.get("protocol", "https"))
                     subprocess.Popen([
                         sys.executable, text_script,
                         "--file", last_file,
-                        "--sender", sender
+                        "--sender", sender,
+                        "--ip", sender_ip,
+                        "--port", sender_port,
+                        "--protocol", sender_proto,
                     ], env=get_gui_env())
                 except Exception as e:
                     logger.error(f"Error launching text dialog: {e}")
