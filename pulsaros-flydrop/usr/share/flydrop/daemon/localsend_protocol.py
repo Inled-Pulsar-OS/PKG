@@ -854,8 +854,8 @@ class LocalSendClient:
                 "id": fid,
                 "fileName": "texto.txt",
                 "size": fsize,
-                "fileType": "text/plain",
-                "preview": text[:100]
+                "fileType": "text",
+                "preview": text
             }
         }
 
@@ -921,7 +921,13 @@ class LocalSendClient:
                     verify=False,
                     timeout=30
                 )
-                if resp.status_code == 200:
+                if resp.status_code == 204:
+                    if on_progress:
+                        on_progress(1.0, 0.0, "Completado", fsize, fsize)
+                    if on_completed:
+                        on_completed(True, "Texto enviado correctamente")
+                    return
+                elif resp.status_code == 200:
                     prep_data = resp.json()
                     session_id = prep_data.get("sessionId")
                     tokens = prep_data.get("files", {})
