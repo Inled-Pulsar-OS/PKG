@@ -854,7 +854,7 @@ class LocalSendClient:
                 "id": fid,
                 "fileName": "texto.txt",
                 "size": fsize,
-                "fileType": "text",
+                "fileType": "text/plain",
                 "preview": text
             }
         }
@@ -948,6 +948,13 @@ class LocalSendClient:
             return
 
         token = tokens.get(fid)
+        if not token:
+            # Some LocalSend clients accept inline preview messages with 200 and empty files map
+            if on_progress:
+                on_progress(1.0, 0.0, "Completado", fsize, fsize)
+            if on_completed:
+                on_completed(True, "Texto enviado correctamente")
+            return
         upload_url = f"{used_url_base}/upload?sessionId={session_id}&fileId={fid}&token={token}"
 
         try:

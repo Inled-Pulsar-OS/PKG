@@ -2,7 +2,7 @@
 """
 FlyDrop Received Text Chat Dialog (GTK4 / Libadwaita)
 Displays received text from FlyDrop / LocalSend transfers in a chat-style UI,
-allowing 1-click copying and sending text replies back to the sender.
+allowing 1-click copying on any message, delivery checkmarks, resend, and replies.
 """
 
 import sys
@@ -43,6 +43,16 @@ CHAT_CSS = """
     font-size: 11px;
     opacity: 0.72;
 }
+.chat-status {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+.chat-status-err {
+    color: @error_color;
+    font-size: 11px;
+    font-weight: 700;
+}
 """
 
 
@@ -69,7 +79,7 @@ class TextDialogWindow(Adw.Window):
         self._apply_css()
 
         self.set_title(f"{_('text_received')} — {self.sender}")
-        self.set_default_size(480, 500)
+        self.set_default_size(480, 520)
         self.set_resizable(True)
 
         main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
@@ -87,10 +97,10 @@ class TextDialogWindow(Adw.Window):
         title_lbl.add_css_class("title-3")
         header_text_box.append(title_lbl)
 
-        sub_text = f"{_('text_received')}"
+        self._base_sub_text = f"{_('text_received')}"
         if self.sender_ip:
-            sub_text = f"{sub_text} • {self.sender_ip}:{self.sender_port}"
-        self.status_lbl = Gtk.Label(label=sub_text, xalign=0)
+            self._base_sub_text = f"{self._base_sub_text} • {self.sender_ip}:{self.sender_port}"
+        self.status_lbl = Gtk.Label(label=self._base_sub_text, xalign=0)
         self.status_lbl.add_css_class("dim-label")
         self.status_lbl.add_css_class("caption")
         header_text_box.append(self.status_lbl)
@@ -170,6 +180,19 @@ class TextDialogWindow(Adw.Window):
             Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
         )
 
+    def _copy_text(self, text):
+        if not text:
+            return
+        clipboard = Gdk.Display.get_default().get_clipboard()
+        clipboard.set(text)
+        try:
+            p = subprocess.Popen(["wl-copy"], stdin=subprocess.PIPE)
+            p.communicate(input=text.encode("utf-8"), timeout=1)
+        except Exception:
+            pass
+        self.status_lbl.set_text(_("copied"))
+        GLib.timeout_add(1600, lambda: (self.status_lbl.set_text(self._base_sub_text), False)[1])
+
     def append_bubble(self, author, message, is_outgoing=False):
         row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         row.set_halign(Gtk.Align.END if is_outgoing else Gtk.Align.START)
@@ -181,6 +204,12 @@ class TextDialogWindow(Adw.Window):
         else:
             bubble.set_margin_end(48)
 
+        click = Gtk.GestureClick()
+        click.connect("released", lambda g, n, x, y, txt=message: self._copy_text(txt))
+        bubble.add_controller(click)
+        bubble.set_cursor_from_name("pointer")
+        bubble.set_tooltip_text("Clic para copiar" if self._is_spanish() else "Click to copy")
+
         author_lbl = Gtk.Label(label=author, xalign=0)
         author_lbl.add_css_class("chat-author")
         bubble.append(author_lbl)
@@ -189,8 +218,28 @@ class TextDialogWindow(Adw.Window):
         msg_lbl.set_wrap(True)
         msg_lbl.set_wrap_mode(2)  # Pango.WrapMode.WORD_CHAR
         msg_lbl.set_max_width_chars(44)
-        msg_lbl.set_selectable(True)
         bubble.append(msg_lbl)
+
+        status_check_lbl = None
+        if is_outgoing:
+            footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+            footer.set_halign(Gtk.Align.END)
+
+            resend_btn = Gtk.Button(icon_name="view-refresh-symbolic")
+            resend_btn.add_css_class("flat")
+            resend_btn.add_css_class("circular")
+            resend_btn.set_tooltip_text("Volver a enviar" if self._is_spanish() else "Resend")
+            footer.append(resend_btn)
+
+            status_check_lbl = Gtk.Label(label="✓")
+            status_check_lbl.add_css_class("chat-status")
+            footer.append(status_check_lbl)
+
+            resend_btn.connect(
+                "clicked",
+                lambda b, txt=message, lbl=status_check_lbl: self._send_message(txt, lbl),
+            )
+            bubble.append(footer)
 
         row.append(bubble)
         self.chat_box.append(row)
@@ -201,6 +250,7 @@ class TextDialogWindow(Adw.Window):
             return False
 
         GLib.idle_add(scroll_bottom)
+        return status_check_lbl
 
     def on_send_clicked(self, widget):
         reply_text = self.reply_entry.get_text().strip()
@@ -208,9 +258,18 @@ class TextDialogWindow(Adw.Window):
             return
 
         self.reply_entry.set_text("")
-        self.send_btn.set_sensitive(False)
         you_label = "Tú" if self._is_spanish() else "You"
-        self.append_bubble(you_label, reply_text, is_outgoing=True)
+        status_check_lbl = self.append_bubble(you_label, reply_text, is_outgoing=True)
+        self._send_message(reply_text, status_check_lbl)
+
+    def _send_message(self, reply_text, status_check_lbl):
+        if not self.sender_ip:
+            return
+        if status_check_lbl:
+            status_check_lbl.remove_css_class("chat-status-err")
+            status_check_lbl.add_css_class("chat-status")
+            status_check_lbl.set_text("✓")
+        self.send_btn.set_sensitive(False)
 
         def worker():
             try:
@@ -237,7 +296,17 @@ class TextDialogWindow(Adw.Window):
 
                 def finish_ui():
                     self.send_btn.set_sensitive(True)
-                    if not result_holder["ok"]:
+                    if result_holder["ok"]:
+                        if status_check_lbl:
+                            status_check_lbl.remove_css_class("chat-status-err")
+                            status_check_lbl.add_css_class("chat-status")
+                            status_check_lbl.set_text("✓✓")
+                        self.status_lbl.set_text(self._base_sub_text)
+                    else:
+                        if status_check_lbl:
+                            status_check_lbl.remove_css_class("chat-status")
+                            status_check_lbl.add_css_class("chat-status-err")
+                            status_check_lbl.set_text("✕")
                         err = result_holder["msg"] or "Error"
                         self.status_lbl.set_text(f"Error: {err}")
                     return False
@@ -246,6 +315,10 @@ class TextDialogWindow(Adw.Window):
             except Exception as e:
                 def err_ui():
                     self.send_btn.set_sensitive(True)
+                    if status_check_lbl:
+                        status_check_lbl.remove_css_class("chat-status")
+                        status_check_lbl.add_css_class("chat-status-err")
+                        status_check_lbl.set_text("✕")
                     self.status_lbl.set_text(f"Error: {e}")
                     return False
 
@@ -254,16 +327,7 @@ class TextDialogWindow(Adw.Window):
         threading.Thread(target=worker, daemon=True).start()
 
     def on_copy_clicked(self, btn):
-        clipboard = Gdk.Display.get_default().get_clipboard()
-        clipboard.set(self.text)
-
-        # Fallback to wl-copy
-        try:
-            p = subprocess.Popen(["wl-copy"], stdin=subprocess.PIPE)
-            p.communicate(input=self.text.encode("utf-8"), timeout=1)
-        except Exception:
-            pass
-
+        self._copy_text(self.text)
         self.copy_btn.set_label(_("copied"))
         self.copy_btn.add_css_class("success")
 
