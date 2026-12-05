@@ -124,7 +124,11 @@ EOF
         fi
     fi
 
-    # 5. Regenerate initramfs with correct hooks and nvidia options
+    # 5. Ensure lockscreen PAM/shadow auth helpers keep their setuid bits
+    [ -f /usr/bin/unix_chkpwd ] && chmod 6755 /usr/bin/unix_chkpwd 2>/dev/null || true
+    [ -f /usr/bin/pamtester ] && chmod 4755 /usr/bin/pamtester 2>/dev/null || true
+
+    # 6. Regenerate initramfs with correct hooks and nvidia options
     echo "🔄 Regenerando initramfs..."
     mkinitcpio -P 2>/dev/null || true
 }

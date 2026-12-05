@@ -5678,9 +5678,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 btn_ok.set_halign(Gtk.Align.END)
 
                 def _do_reboot(*_):
-                    dlg.destroy()
-                    subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-reboot 2>/dev/null || systemctl --no-wall reboot || reboot"])
-                    self.close()
+                    btn_ok.set_sensitive(False)
+                    btn_ok.set_label("Restarting...")
+                    subprocess.Popen(
+                        ["/bin/sh", "-c", "systemctl reboot --no-wall || reboot || sudo systemctl reboot || reboot -f"],
+                        start_new_session=True,
+                    )
 
                 btn_ok.connect("clicked", _do_reboot)
                 key_ctrl = Gtk.EventControllerKey()
@@ -7590,6 +7593,18 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         # Exit code 24 = vanished source files during transfer (normal for running live system)
                         if proc.returncode not in (0, 24):
                             raise Exception(f"System replication failed (code {proc.returncode})")
+
+                # ── Preserve setuid bits on PAM/shadow lockscreen auth helpers ──
+                for _helper_path, _mode in (
+                    ("/mnt/usr/bin/unix_chkpwd", 0o6755),
+                    ("/mnt/sbin/unix_chkpwd", 0o6755),
+                    ("/mnt/usr/bin/pamtester", 0o4755),
+                ):
+                    try:
+                        if os.path.isfile(_helper_path) and not os.path.islink(_helper_path):
+                            os.chmod(_helper_path, _mode)
+                    except Exception as chmod_err:
+                        log_msg(f"Notice: could not set mode on {_helper_path}: {chmod_err}")
 
                 # ── Remove live-only systemd state copied by the rsync ──────────
                 # The live session masks plymouth-quit(.wait) via
