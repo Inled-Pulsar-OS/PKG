@@ -78,13 +78,202 @@ PYEOF
 
 if $is_debian_target; then
     OUT_CACHE="$CACHE_DIR/out-debian"
-    PATCH_HASH="$(sha256sum "$SRC_DIR/gtk-jelly-${VER}.patch" | cut -d' ' -f1)"
+    PATCH_HASH="$(cat "$SRC_DIR/gtk-jelly-${VER}.patch" "$SRC_DIR/prepare-assets.sh" | sha256sum | cut -d' ' -f1)"
     if [ -f "$OUT_CACHE/.stamp" ] && [ "$(cat "$OUT_CACHE/.stamp")" = "$PATCH_HASH" ] && [ -f "$OUT_CACHE/libgtk-4.so.1" ]; then
         echo "⚡ Reusing cached Debian Trixie libgtk-4.so.1..."
     elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
         echo "🐳 Compiling GTK Jelly inside debian:trixie for Debian compatibility..."
         BUILD_SRC="$CACHE_DIR/src-debian"
         prepare_patched_src "$BUILD_SRC"
+        # Debian Trixie ships libwayland-client 1.23.1 without wl_fixes_interface (Wayland 1.24).
+        # Build against the system wayland-client instead of the wayland 1.24 subproject so
+        # libgtk-4.so.1 never emits an undefined wl_fixes_interface reference at runtime.
+        python3 - "$BUILD_SRC" <<'PYEOF'
+import os, sys
+root = sys.argv[1]
+
+meson_p = os.path.join(root, "meson.build")
+with open(meson_p, "r", encoding="utf-8") as f:
+    msrc = f.read()
+assert "wayland_req        = '>= 1.24.0'" in msrc, "Expected wayland_req in meson.build"
+msrc = msrc.replace("wayland_req        = '>= 1.24.0'", "wayland_req        = '>= 1.23.0'", 1)
+assert "pango_minor_req = 58" in msrc, "Expected pango_minor_req in meson.build"
+msrc = msrc.replace("pango_minor_req = 58", "pango_minor_req = 56", 1)
+with open(meson_p, "w", encoding="utf-8") as f:
+    f.write(msrc)
+
+h_p = os.path.join(root, "gdk/wayland/gdkdisplay-wayland.h")
+with open(h_p, "r", encoding="utf-8") as f:
+    hsrc = f.read()
+assert "  struct wl_fixes *wl_fixes;" in hsrc, "Expected wl_fixes field in gdkdisplay-wayland.h"
+hsrc = hsrc.replace(
+    "  struct wl_fixes *wl_fixes;",
+    "#if 0\n  struct wl_fixes *wl_fixes;\n#endif",
+    1,
+)
+with open(h_p, "w", encoding="utf-8") as f:
+    f.write(hsrc)
+
+c_p = os.path.join(root, "gdk/wayland/gdkdisplay-wayland.c")
+with open(c_p, "r", encoding="utf-8") as f:
+    csrc = f.read()
+bind_old = '''  else if (match_global (display_wayland, interface, version, wl_fixes_interface.name, 0))
+    {
+      display_wayland->wl_fixes =
+        wl_registry_bind (display_wayland->wl_registry, id,
+                          &wl_fixes_interface, MIN (version, WL_FIXES_VERSION));
+    }'''
+assert bind_old in csrc, "Expected wl_fixes bind block in gdkdisplay-wayland.c"
+csrc = csrc.replace(bind_old, f"#if 0\n{bind_old}\n#endif", 1)
+
+disp_old = '''  if (display_wayland->wl_fixes)
+    {
+      wl_fixes_destroy_registry (display_wayland->wl_fixes, display_wayland->wl_registry);
+      g_clear_pointer (&display_wayland->wl_fixes, wl_fixes_destroy);
+    }'''
+assert disp_old in csrc, "Expected wl_fixes dispose block in gdkdisplay-wayland.c"
+csrc = csrc.replace(disp_old, f"#if 0\n{disp_old}\n#endif", 1)
+
+with open(c_p, "w", encoding="utf-8") as f:
+    f.write(csrc)
+
+seat_p = os.path.join(root, "gdk/wayland/gdkseat-wayland.c")
+with open(seat_p, "r", encoding="utf-8") as f:
+    ssrc = f.read()
+seat_old = '''  if (state_w == WL_KEYBOARD_KEY_STATE_REPEATED &&
+      wl_keyboard_get_version (keyboard) < WL_KEYBOARD_KEY_STATE_REPEATED_SINCE_VERSION)
+    {
+      g_warning ("Unexpected 'repeated' key state, wl_keyboard version is %d\\n",
+                 wl_keyboard_get_version (keyboard));
+      return;
+    }
+
+  press = state_w == WL_KEYBOARD_KEY_STATE_PRESSED ||
+    state_w == WL_KEYBOARD_KEY_STATE_REPEATED;
+  repeat = state_w == WL_KEYBOARD_KEY_STATE_REPEATED;'''
+seat_new = '''#ifdef WL_KEYBOARD_KEY_STATE_REPEATED
+  if (state_w == WL_KEYBOARD_KEY_STATE_REPEATED &&
+      wl_keyboard_get_version (keyboard) < WL_KEYBOARD_KEY_STATE_REPEATED_SINCE_VERSION)
+    {
+      g_warning ("Unexpected 'repeated' key state, wl_keyboard version is %d\\n",
+                 wl_keyboard_get_version (keyboard));
+      return;
+    }
+
+  press = state_w == WL_KEYBOARD_KEY_STATE_PRESSED ||
+    state_w == WL_KEYBOARD_KEY_STATE_REPEATED;
+  repeat = state_w == WL_KEYBOARD_KEY_STATE_REPEATED;
+#else
+  press = state_w == WL_KEYBOARD_KEY_STATE_PRESSED;
+  repeat = FALSE;
+#endif'''
+assert seat_old in ssrc, "Expected WL_KEYBOARD_KEY_STATE_REPEATED block in gdkseat-wayland.c"
+ssrc = ssrc.replace(seat_old, seat_new, 1)
+with open(seat_p, "w", encoding="utf-8") as f:
+    f.write(ssrc)
+
+# Debian Trixie ships Pango 1.56.3 (without Pango 1.57/1.58 APIs); guard them so
+# libgtk-4.so.1 links directly against system libpango-1.0.so.0.
+pango_compat_hdr = '''#if !PANGO_VERSION_CHECK (1, 57, 0)
+typedef enum {
+  PANGO_RENDER_COMPONENT_NONE          = 0,
+  PANGO_RENDER_COMPONENT_PLAIN_GLYPH   = 1 << 0,
+  PANGO_RENDER_COMPONENT_COLOR_GLYPH   = 1 << 1,
+  PANGO_RENDER_COMPONENT_UNDERLINE     = 1 << 2,
+  PANGO_RENDER_COMPONENT_OVERLINE      = 1 << 3,
+  PANGO_RENDER_COMPONENT_STRIKETHROUGH = 1 << 4,
+  PANGO_RENDER_COMPONENT_ALL           = 0x1f
+} PangoRenderComponent;
+#endif'''
+
+pango_width_hdr = '''#if !PANGO_VERSION_CHECK (1, 58, 0) && !defined(PULSAR_PANGO_WIDTH_COMPAT)
+#define PULSAR_PANGO_WIDTH_COMPAT 1
+typedef enum {
+  PANGO_WIDTH_ULTRA_CONDENSED = 500,
+  PANGO_WIDTH_EXTRA_CONDENSED = 625,
+  PANGO_WIDTH_CONDENSED       = 750,
+  PANGO_WIDTH_SEMI_CONDENSED  = 875,
+  PANGO_WIDTH_NORMAL          = 1000,
+  PANGO_WIDTH_SEMI_EXPANDED   = 1125,
+  PANGO_WIDTH_EXPANDED        = 1250,
+  PANGO_WIDTH_EXTRA_EXPANDED  = 1500,
+  PANGO_WIDTH_ULTRA_EXPANDED  = 2000
+} PangoWidth;
+#endif'''
+
+for hdr_rel, anchor in [
+    ("gtk/gtkcssenumvalueprivate.h", "#include <pango/pango.h>"),
+    ("gtk/svg/gtksvgenumprivate.h", "#include \"gtksvgenums.h\""),
+]:
+    hp = os.path.join(root, hdr_rel)
+    with open(hp, "r", encoding="utf-8") as f:
+        hdata = f.read()
+    if anchor in hdata:
+        hdata = hdata.replace(anchor, f"{anchor}\n\n{pango_width_hdr}", 1)
+    else:
+        hdata = hdata.replace("#pragma once", f"#pragma once\n\n#include <pango/pango.h>\n{pango_width_hdr}", 1)
+    with open(hp, "w", encoding="utf-8") as f:
+        f.write(hdata)
+
+sp_h = os.path.join(root, "gtk/svg/gtksvgpangoutilsprivate.h")
+with open(sp_h, "r", encoding="utf-8") as f:
+    sph = f.read()
+assert "#include <pango/pangocairo.h>" in sph
+sph = sph.replace("#include <pango/pangocairo.h>", f"#include <pango/pangocairo.h>\n\n{pango_compat_hdr}", 1)
+with open(sp_h, "w", encoding="utf-8") as f:
+    f.write(sph)
+
+sp_c = os.path.join(root, "gtk/svg/gtksvgpangoutils.c")
+with open(sp_c, "r", encoding="utf-8") as f:
+    spc = f.read()
+assert "  pango_cairo_layout_path_for_components (cr, layout, component);" in spc
+spc = spc.replace(
+    "  pango_cairo_layout_path_for_components (cr, layout, component);",
+    "#if PANGO_VERSION_CHECK (1, 57, 0)\n  pango_cairo_layout_path_for_components (cr, layout, component);\n#else\n  (void) component;\n  pango_cairo_layout_path (cr, layout);\n#endif",
+    1,
+)
+with open(sp_c, "w", encoding="utf-8") as f:
+    f.write(spc)
+
+css_c = os.path.join(root, "gtk/gtkcssstyle.c")
+with open(css_c, "r", encoding="utf-8") as f:
+    cssc = f.read()
+css_old = "  v = style->font->font_width;\n  pango_font_description_set_width (description, gtk_css_number_value_get (v, 1000));"
+assert css_old in cssc
+cssc = cssc.replace(css_old, f"#if PANGO_VERSION_CHECK (1, 58, 0)\n{css_old}\n#endif", 1)
+with open(css_c, "w", encoding="utf-8") as f:
+    f.write(cssc)
+
+gsk_c = os.path.join(root, "gtk/gskpango.c")
+with open(gsk_c, "r", encoding="utf-8") as f:
+    gskc = f.read()
+gsk_old1 = "  PangoRenderComponent components;"
+assert gsk_old1 in gskc
+gskc = gskc.replace(gsk_old1, "#if PANGO_VERSION_CHECK (1, 57, 0)\n  PangoRenderComponent components;\n#endif", 1)
+gsk_old2 = '''  components = pango_renderer_get_components (renderer);
+  if ((components & (has_color_glyphs ? PANGO_RENDER_COMPONENT_COLOR_GLYPH
+                                      : PANGO_RENDER_COMPONENT_PLAIN_GLYPH)) == 0)
+    return;'''
+assert gsk_old2 in gskc
+gskc = gskc.replace(gsk_old2, f"#if PANGO_VERSION_CHECK (1, 57, 0)\n{gsk_old2}\n#endif", 1)
+gsk_old3 = "  pango_renderer_set_components (PANGO_RENDERER (renderer), PANGO_RENDER_COMPONENT_ALL);"
+assert gsk_old3 in gskc
+gskc = gskc.replace(gsk_old3, f"#if PANGO_VERSION_CHECK (1, 57, 0)\n{gsk_old3}\n#endif", 1)
+with open(gsk_c, "w", encoding="utf-8") as f:
+    f.write(gskc)
+
+svg_c = os.path.join(root, "gtk/svg/gtksvgrenderer.c")
+with open(svg_c, "r", encoding="utf-8") as f:
+    svgc = f.read()
+svg_old1 = "  pango_font_description_set_width (font_desc, (unsigned int) svg_number_get (svg_element_get_current_value (self, SVG_PROPERTY_FONT_WIDTH), 1000.));"
+assert svg_old1 in svgc
+svgc = svgc.replace(svg_old1, f"#if PANGO_VERSION_CHECK (1, 58, 0)\n{svg_old1}\n#endif", 1)
+svg_old2 = "  pango_renderer_set_components (PANGO_RENDERER (crenderer), component);"
+assert svg_old2 in svgc
+svgc = svgc.replace(svg_old2, f"#if PANGO_VERSION_CHECK (1, 57, 0)\n{svg_old2}\n#else\n  (void) component;\n#endif", 1)
+with open(svg_c, "w", encoding="utf-8") as f:
+    f.write(svgc)
+PYEOF
         rm -rf "$OUT_CACHE"
         mkdir -p "$OUT_CACHE"
         docker run --rm \
@@ -93,6 +282,7 @@ if $is_debian_target; then
             -w /src \
             debian:trixie bash -c "
                 set -e
+                trap 'chown -R $(id -u):$(id -g) /src /out 2>/dev/null || true' EXIT
                 export DEBIAN_FRONTEND=noninteractive
                 apt-get update
                 apt-get install -y --no-install-recommends \
@@ -115,6 +305,15 @@ if $is_debian_target; then
                     -Dscreenshots=false -Dbuild-demos=false -Dbuild-examples=false \
                     -Dbuild-tests=false -Dbuild-testsuite=false
                 ninja -C /tmp/gtk-build -j\$(nproc)
+                if nm -D /tmp/gtk-build/gtk/libgtk-4.so.1* | grep -q wl_fixes_interface; then
+                    echo 'ERROR: libgtk-4.so.1 still references wl_fixes_interface!' >&2
+                    exit 1
+                fi
+                if ldd -r /tmp/gtk-build/gtk/libgtk-4.so.1* 2>&1 | grep -q 'undefined symbol'; then
+                    echo 'ERROR: libgtk-4.so.1 has undefined symbols against system libraries!' >&2
+                    ldd -r /tmp/gtk-build/gtk/libgtk-4.so.1* 2>&1 | grep 'undefined symbol' >&2
+                    exit 1
+                fi
                 cp -a /tmp/gtk-build/gtk/libgtk-4.so* /out/
                 chown -R $(id -u):$(id -g) /out
             "
