@@ -22,8 +22,8 @@ gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, GLib, Gdk
 
 from ui.i18n import _
-from daemon.config import ConfigManager
-from daemon.tls_cert import ensure_certificates
+from daemon.config import Config
+from daemon.tls_cert import get_or_generate_cert
 from daemon.localsend_protocol import LocalSendClient
 
 
@@ -214,8 +214,8 @@ class TextDialogWindow(Adw.Window):
 
         def worker():
             try:
-                cfg = ConfigManager()
-                cert_file, key_file = ensure_certificates()
+                cfg = Config.get()
+                cert_file, key_file = get_or_generate_cert()
                 client = LocalSendClient(cfg, cert_file, key_file)
 
                 done = threading.Event()
