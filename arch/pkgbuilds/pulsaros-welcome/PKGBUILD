@@ -17,14 +17,25 @@ install=pulsaros-welcome.install
 prepare() {
     _src="$(cd "$startdir"/../../../pulsaros-welcome && pwd)"
     cd "$_src"
+    rm -rf "$srcdir/staging"
     mkdir -p "$srcdir/staging"
-    cp -r "$_src"/* "$srcdir/staging/" 2>/dev/null || true
-    rm -rf "$srcdir/staging/DEBIAN" "$srcdir/staging/prepare-assets.sh" "$srcdir/staging/arch"
-    bash prepare-assets.sh "$srcdir/staging"
+    [ -d "$_src/etc" ] && cp -a "$_src/etc" "$srcdir/staging/"
+    [ -d "$_src/usr" ] && mkdir -p "$srcdir/staging/usr"
+    for _sub in bin lib share/applications share/icons share/pulsaros; do
+        [ -e "$_src/usr/$_sub" ] && mkdir -p "$srcdir/staging/usr/$(dirname "$_sub")" && cp -a "$_src/usr/$_sub" "$srcdir/staging/usr/$_sub"
+    done
+    if [ -x "$_src/usr/lib/pulsaros-welcome/pulsaros-welcome" ] && [ -f "$_src/usr/lib/pulsaros-welcome/RELEASE_BUILD" ]; then
+        PULSAR_WELCOME_SKIP_BUILD=1 bash prepare-assets.sh "$srcdir/staging"
+    else
+        bash prepare-assets.sh "$srcdir/staging"
+    fi
 }
 
 package() {
     if [ -d "$srcdir/staging" ]; then
-        cp -r "$srcdir/staging"/* "$pkgdir/"
+        cp -a "$srcdir/staging"/* "$pkgdir/"
     fi
+    [ -x "$pkgdir/usr/bin/pulsaros-welcome" ] || { echo "ERROR: missing usr/bin/pulsaros-welcome"; return 1; }
+    [ -x "$pkgdir/usr/bin/pulsaros-ootb" ] || { echo "ERROR: missing usr/bin/pulsaros-ootb"; return 1; }
+    [ -f "$pkgdir/usr/share/pulsaros/welcome_ootb.py" ] || { echo "ERROR: missing welcome_ootb.py"; return 1; }
 }

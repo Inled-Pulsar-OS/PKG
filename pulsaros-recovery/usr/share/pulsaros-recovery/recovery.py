@@ -1862,6 +1862,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
             icon_path = get_path("diskutility.png")
             if not try_set_from_file(icon_path):
                 img.set_from_icon_name("drive-harddisk")
+        elif icon_name == "terminal":
+            icon_path = get_path("terminal.png")
+            if not try_set_from_file(icon_path):
+                img.set_from_icon_name("utilities-terminal")
         elif icon_name in ("wifi-symbolic", "network-wireless-symbolic"):
             sf_wifi = "/usr/share/icons/PulsarSymbols/symbolic/status/wifi-symbolic.svg"
             display = Gdk.Display.get_default()
@@ -2309,7 +2313,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.add_utility_row(self.listbox, "logs", "System & Installation Logs",
                              "View or inspect installer, recovery, and setup logs.", "disk")
         self.add_utility_row(self.listbox, "root_terminal", "Root Terminal",
-                             "Open an elevated root terminal shell for advanced tasks.", "disk")
+                             "Open an elevated root terminal shell for advanced tasks.", "terminal")
                              
         bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         bottom_box.set_margin_top(12)
@@ -5651,8 +5655,43 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _safe_console_print("[TEST_MODE] Simulating systemctl reboot...")
                 self.close()
             else:
-                subprocess.Popen(["systemctl", "reboot"])
-                self.close()
+                dlg = Gtk.Window(
+                    transient_for=self,
+                    modal=True,
+                    title="Remove Installation Media",
+                    resizable=False,
+                )
+                dlg.set_default_size(440, -1)
+                dlg.add_css_class("modal-white-window")
+                box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+                box.add_css_class("apple-box")
+                box.set_margin_top(20)
+                box.set_margin_bottom(20)
+                box.set_margin_start(22)
+                box.set_margin_end(22)
+                lbl_t = Gtk.Label(label="Please remove the USB installation media", halign=Gtk.Align.START, wrap=True)
+                lbl_t.add_css_class("welcome-title")
+                lbl_d = Gtk.Label(label="Remove the USB drive from your computer, then press Enter to restart.", halign=Gtk.Align.START, wrap=True)
+                lbl_d.add_css_class("welcome-subtitle")
+                btn_ok = Gtk.Button(label="Restart Now (Enter)")
+                btn_ok.add_css_class("suggested-action")
+                btn_ok.set_halign(Gtk.Align.END)
+
+                def _do_reboot(*_):
+                    dlg.destroy()
+                    subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-reboot 2>/dev/null || systemctl --no-wall reboot || reboot"])
+                    self.close()
+
+                btn_ok.connect("clicked", _do_reboot)
+                key_ctrl = Gtk.EventControllerKey()
+                key_ctrl.connect("key-pressed", lambda _c, keyval, _kc, _st: (_do_reboot(), True)[1] if keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter) else False)
+                dlg.add_controller(key_ctrl)
+                box.append(lbl_t)
+                box.append(lbl_d)
+                box.append(btn_ok)
+                dlg.set_child(box)
+                dlg.set_default_widget(btn_ok)
+                dlg.present()
         else:
             def _async_cancel_cleanup():
                 try:

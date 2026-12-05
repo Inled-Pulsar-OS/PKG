@@ -580,6 +580,13 @@ pub(crate) fn build_ui(app: &Application) {
         "safari",
     );
     add_row(
+        "seafari",
+        "Seafari",
+        "Browse the web to get help with your computer.",
+        "/usr/share/pulsaros-recovery/safari.png",
+        "safari",
+    );
+    add_row(
         "disk",
         "Disk Utility (GParted)",
         "Repair, inspect, format, or resize disk partitions with GParted.",
@@ -2914,6 +2921,13 @@ pub(crate) fn build_ui(app: &Application) {
                 let _ = Command::new("sh")
                     .arg("-c")
                     .arg("export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; xhost +SI:localuser:root >/dev/null 2>&1 || xhost +local: >/dev/null 2>&1 || xhost + >/dev/null 2>&1 || true; (pulsaros-timemachine gui || python3 /usr/share/pulsaros-timemachine/cli.py gui || python3 /usr/share/pulsaros-timemachine/cli.py restore --help) >/tmp/timemachine-recovery.log 2>&1 &")
+                    .spawn();
+            }
+            "seafari" => {
+                log_msg("Launching Seafari browser...");
+                let _ = Command::new("sh")
+                    .arg("-c")
+                    .arg("export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; xhost +SI:localuser:root >/dev/null 2>&1 || xhost +local: >/dev/null 2>&1 || xhost + >/dev/null 2>&1 || true; MOZ_DISABLE_CONTENT_SANDBOX=1 seafari >/tmp/seafari-recovery.log 2>&1 &")
                     .spawn();
             }
             "disk" => {
