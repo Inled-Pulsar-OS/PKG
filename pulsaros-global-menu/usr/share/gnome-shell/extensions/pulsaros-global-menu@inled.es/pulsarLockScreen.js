@@ -54,6 +54,12 @@ export const LockScreen = GObject.registerClass({
 
         this._bgSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.background' });
         this._ifaceSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.interface' });
+        this._powerSettings = null;
+        try {
+            let schemaSource = Gio.SettingsSchemaSource.get_default();
+            if (schemaSource && schemaSource.lookup('org.gnome.settings-daemon.plugins.power', true))
+                this._powerSettings = new Gio.Settings({ schema_id: 'org.gnome.settings-daemon.plugins.power' });
+        } catch (e) {}
         
         this._bgChangedId1 = this._bgSettings.connect('changed::picture-uri', () => this._updateWallpapers());
         this._bgChangedId2 = this._bgSettings.connect('changed::picture-uri-dark', () => this._updateWallpapers());
@@ -108,7 +114,8 @@ export const LockScreen = GObject.registerClass({
                         } else {
                             if (this._isLocked) {
                                 this._unblankDisplay();
-                                this._resetLockscreenIdleTimers();
+                                // Wake-up may be spurious: only arm display-off, suspend needs real activity
+                                this._resetLockscreenIdleTimers(false);
                                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
                                     if (this._isLocked) {
                                         this._startBiometrics(true);
@@ -195,7 +202,36 @@ export const LockScreen = GObject.registerClass({
         }
     }
 
-    _resetLockscreenIdleTimers() {
+    _isOnBattery() {
+        try {
+            let res = Gio.DBus.system.call_sync(
+                'org.freedesktop.UPower',
+                '/org/freedesktop/UPower',
+                'org.freedesktop.DBus.Properties',
+                'Get',
+                new GLib.Variant('(ss)', ['org.freedesktop.UPower', 'OnBattery']),
+                null,
+                Gio.DBusCallFlags.NONE,
+                -1,
+                null
+            );
+            return res.deepUnpack()[0].deepUnpack() === true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    _isIdleSuspendAllowed() {
+        if (!this._powerSettings) return true;
+        try {
+            let key = this._isOnBattery() ? 'sleep-inactive-battery-type' : 'sleep-inactive-ac-type';
+            return this._powerSettings.get_string(key) === 'suspend';
+        } catch (e) {
+            return true;
+        }
+    }
+
+    _resetLockscreenIdleTimers(armSuspend = true) {
         this._stopLockscreenIdleTimers();
         if (!this._isLocked) return;
 
@@ -206,7 +242,8 @@ export const LockScreen = GObject.registerClass({
             return GLib.SOURCE_REMOVE;
         });
 
-        // Inactivity 60s: suspend machine
+        // Inactivity 60s: suspend machine (only on real activity and if the power policy says 'suspend')
+        if (!armSuspend || !this._isIdleSuspendAllowed()) return;
         this._suspendTimerId = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, LOCKSCREEN_SUSPEND_TIMEOUT_SEC, () => {
             this._suspendTimerId = 0;
             this._suspendSystem();
