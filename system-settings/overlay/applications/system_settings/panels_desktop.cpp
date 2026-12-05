@@ -147,12 +147,12 @@ Element styleSection() {
     if (iconStyle) {
         static const char* kIconStyleIds[] = {"default", "dark", "clear", "tinted"};
         static const char* kIconStyleNames[] = {"Default", "Dark", "Clear", "Tinted"};
-        auto iconStyles = ui::ChoiceGrid(4, {66, 74}, 14, [accent](Painter& p, const Rect& cell, int i, bool selected, bool hovered) {
+        auto iconStyles = ui::ChoiceGrid(4, {54, 66}, 8, [accent](Painter& p, const Rect& cell, int i, bool selected, bool hovered) {
             const auto& c = theme().colors;
-            const Rect box{cell.x + 7, cell.y + 4, 52, 52};
+            const Rect box{cell.x + 5, cell.y + 4, 44, 44};
             Color acc = accent ? gnomeAccent(accent) : c.accent;
-            if (selected) p.strokeRoundedRect(box.outset(4.0f), 14, c.accent, 2.5f);
-            else if (hovered) p.strokeRoundedRect(box.outset(4.0f), 14, c.secondaryFill, 2.0f);
+            if (selected) p.strokeRoundedRect(box.outset(3.5f), 12, c.accent, 2.5f);
+            else if (hovered) p.strokeRoundedRect(box.outset(3.5f), 12, c.secondaryFill, 2.0f);
 
             Color bgTop = Color::hex(0x1f7ae0), bgBot = Color::hex(0x0b4ea2);
             Color cloud = Color::white(0.95f), sun = Color::hex(0xffcc00);
@@ -166,11 +166,11 @@ Element styleSection() {
                 bgTop = acc.withAlpha(0.72f); bgBot = acc;
                 cloud = Color::white(0.92f); sun = Color::white(0.70f);
             }
-            p.drawShadow(box, 12, Color::black(0.18f), 4, {0, 1});
-            p.fillRoundedRect(box, 12, bgBot);
-            p.fillRoundedRect({box.x, box.y, box.width, box.height * 0.55f}, 12, bgTop);
-            p.fillCircle({box.x + 33, box.y + 20}, 7, sun);
-            p.fillRoundedRect({box.x + 12, box.y + 24, 28, 13}, 6.5f, cloud);
+            p.drawShadow(box, 10, Color::black(0.18f), 4, {0, 1});
+            p.fillRoundedRect(box, 10, bgBot);
+            p.fillRoundedRect({box.x, box.y, box.width, box.height * 0.55f}, 10, bgTop);
+            p.fillCircle({box.x + 28, box.y + 17}, 6, sun);
+            p.fillRoundedRect({box.x + 10, box.y + 20, 24, 11}, 5.5f, cloud);
             const Font f = theme().font(TextStyle::Caption).withWeight(selected ? FontWeight::Semibold : FontWeight::Regular);
             p.drawText(mayo::uiText(kIconStyleNames[i]), {cell.x, box.bottom() + 6, cell.width, 16}, f,
                        selected ? c.label : c.secondaryLabel, TextAlign::Center);
