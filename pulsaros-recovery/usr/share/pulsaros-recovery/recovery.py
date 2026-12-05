@@ -9645,6 +9645,32 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                 preserve_live_initramfs_for_recovery()
                 deploy_kernel_to_recovery()
 
+                # 3b. Remove live-boot initramfs hooks in installed Debian target so
+                # update-initramfs never fails on missing /usr/lib/live/boot.
+                if "TEST_MODE" not in os.environ:
+                    try:
+                        subprocess.run(
+                            [
+                                "chroot", "/mnt", "dpkg", "--purge", "--force-all",
+                                "live-boot", "live-boot-initramfs-tools",
+                                "live-config", "live-config-systemd",
+                            ],
+                            capture_output=True,
+                        )
+                        for _live_hook in (
+                            "/mnt/usr/share/initramfs-tools/hooks/live",
+                            "/mnt/usr/share/initramfs-tools/scripts/live",
+                            "/mnt/usr/share/initramfs-tools/scripts/live-bottom",
+                            "/mnt/usr/share/initramfs-tools/scripts/live-premount",
+                        ):
+                            if os.path.lexists(_live_hook):
+                                if os.path.isdir(_live_hook) and not os.path.islink(_live_hook):
+                                    shutil.rmtree(_live_hook, ignore_errors=True)
+                                else:
+                                    os.unlink(_live_hook)
+                    except Exception as live_clean_err:
+                        log_msg(f"Notice: live-boot hook cleanup warning: {live_clean_err}")
+
                 # 4. Update initramfs on Debian so resume and cryptsetup are included
                 deb_init_error = None
                 for _attempt in (1, 2):
