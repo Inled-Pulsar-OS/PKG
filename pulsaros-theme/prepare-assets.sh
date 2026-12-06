@@ -843,6 +843,39 @@ cd "$TEMP_BUILD/icons"
 sed -i 's/gtk-update-icon-cache/true/g' install.sh || true
 ./install.sh -t blue -d "$STAGE_DIR/usr/share/icons"
 
+# 2.0.1 Parchear cursores SVG sin width/height en cursors_scalable (evita cursores 0x0/invisibles en Wayland/Mutter)
+echo "Parcheando dimensiones explícitas en cursores SVG (cursors_scalable)..."
+python3 - "$STAGE_DIR/usr/share/icons" <<'PYEOF'
+import glob, os, re, sys
+
+icons_root = sys.argv[1]
+patched = 0
+for svg_path in glob.glob(os.path.join(icons_root, "*", "cursors_scalable", "*", "*.svg")):
+    if os.path.islink(svg_path) or os.path.islink(os.path.dirname(svg_path)):
+        continue
+    with open(svg_path, "r", encoding="utf-8") as f:
+        content = f.read()
+    m = re.search(r"<svg\b[^>]*>", content)
+    if not m:
+        continue
+    tag = m.group(0)
+    if re.search(r"\bwidth\s*=", tag) and re.search(r"\bheight\s*=", tag):
+        continue
+    vb = re.search(r'viewBox\s*=\s*"\s*[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)\s*"', tag)
+    w, h = (vb.group(1), vb.group(2)) if vb else ("32", "32")
+    attrs = ""
+    if not re.search(r"\bwidth\s*=", tag):
+        attrs += f' width="{w}"'
+    if not re.search(r"\bheight\s*=", tag):
+        attrs += f' height="{h}"'
+    new_tag = tag[:-1] + attrs + ">"
+    content = content[:m.start()] + new_tag + content[m.end():]
+    with open(svg_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    patched += 1
+print(f"Cursores SVG parcheados: {patched}")
+PYEOF
+
 # 2.1 Mapear el icono de AppInstall a la App Store y Seafari a Safari
 echo "Mapeando iconos de AppInstall y Seafari..."
 for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
