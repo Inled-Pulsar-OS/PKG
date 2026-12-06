@@ -34,6 +34,9 @@ if [ -d "$SCRIPT_DIR/overlay" ]; then
 fi
 
 echo "🔨 Compiling the PulsarUI runtime..."
+if [ -f "$WORK_DIR/forma/src/platform/sdl_platform.cpp" ] && ! grep -q "ifdef SDL_EVENT_PINCH_UPDATE" "$WORK_DIR/forma/src/platform/sdl_platform.cpp"; then
+    python3 -c 'p="'"$WORK_DIR"'/forma/src/platform/sdl_platform.cpp"; s=open(p).read(); o="        case SDL_EVENT_PINCH_UPDATE:\n            out.type = EventType::Pinch;\n            out.window = e.pinch.windowID;\n            out.scale = e.pinch.scale;\n            return true;"; s=s.replace(o,"#ifdef SDL_EVENT_PINCH_UPDATE\n"+o+"\n#endif") if o in s else s; open(p,"w").write(s)'
+fi
 cmake -S "$WORK_DIR/forma" -B "$WORK_DIR/build" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
