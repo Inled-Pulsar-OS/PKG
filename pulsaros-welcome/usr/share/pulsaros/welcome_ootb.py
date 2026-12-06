@@ -742,16 +742,18 @@ def detect_system_defaults():
     tz = None
     online_success = False
 
-    # 1. Multi-source GeoIP probes (fast 1.8s timeout per provider)
+    # 1. Multi-source GeoIP probes (2.5s timeout per provider)
     endpoints = [
         ('https://ipwho.is/', lambda d: (d.get('country_code'), d.get('country'), d.get('timezone', {}).get('id')) if d.get('success') else None),
         ('http://ip-api.com/json/', lambda d: (d.get('countryCode'), d.get('country'), d.get('timezone')) if d.get('status') == 'success' else None),
-        ('https://freeipapi.com/api/json', lambda d: (d.get('countryCode'), d.get('countryName'), (d.get('timeZones') or [None])[0]) if d.get('countryCode') else None)
+        ('https://freeipapi.com/api/json', lambda d: (d.get('countryCode'), d.get('countryName'), (d.get('timeZones') or [None])[0]) if d.get('countryCode') else None),
+        ('https://ipapi.co/json/', lambda d: (d.get('country_code'), d.get('country_name'), d.get('timezone')) if d.get('country_code') and not d.get('error') else None),
+        ('https://get.geojs.io/v1/ip/geo.json', lambda d: (d.get('country_code'), d.get('country'), d.get('timezone')) if d.get('country_code') else None),
     ]
     for url, parser in endpoints:
         try:
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (PulsarOS)'})
-            with urllib.request.urlopen(req, timeout=1.8) as resp:
+            with urllib.request.urlopen(req, timeout=2.5) as resp:
                 if resp.status == 200:
                     data = json.loads(resp.read().decode('utf-8'))
                     res = parser(data)
@@ -763,12 +765,13 @@ def detect_system_defaults():
             continue
 
     # 2. Hardware Wi-Fi regulatory domain probe (iw reg get)
+    # Ignore '00', 'ZZ' and 'US' because virtual/VM Wi-Fi drivers default to US regdom.
     if not alpha2:
         try:
             out = subprocess.check_output(['iw', 'reg', 'get'], text=True, stderr=subprocess.DEVNULL)
             for m in re.finditer(r'country\s+([A-Z]{2}):', out):
                 code = m.group(1).upper()
-                if code not in ('00', 'ZZ'):
+                if code not in ('00', 'ZZ', 'US'):
                     alpha2 = code
                     break
         except Exception:
@@ -854,9 +857,10 @@ def detect_system_defaults():
             pass
 
     if not alpha2 and system_locale and '_' in system_locale:
-        part = system_locale.split('_')[1].split('.')[0]
-        if len(part) == 2:
-            alpha2 = part.upper()
+        if system_locale not in ('en_US.UTF-8', 'en_US.utf8', 'C.UTF-8', 'C', 'POSIX'):
+            part = system_locale.split('_')[1].split('.')[0]
+            if len(part) == 2:
+                alpha2 = part.upper()
 
     # 6. Map alpha2 to Country Name in iso_3166-1.json
     if alpha2:
@@ -893,10 +897,13 @@ def detect_system_defaults():
 
     final_tz = tz if (tz and tz != 'UTC') else c_def.get('tz')
     final_layout = system_layout if (system_layout and system_layout != 'us') or alpha2 == 'US' else (c_def.get('layout') or 'us')
-    final_locale = system_locale if system_locale else (c_def.get('locale') or 'en_US.UTF-8')
+    if c_def.get('locale') and (online_success or system_locale in ('', 'C', 'C.UTF-8', 'POSIX', 'en_US.UTF-8', 'en_US.utf8')):
+        final_locale = c_def['locale']
+    else:
+        final_locale = system_locale if system_locale else (c_def.get('locale') or 'en_US.UTF-8')
 
-    # Success condition: Must have concrete country, non-UTC timezone, layout and locale
-    is_success = bool(country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
+    # Success condition: Must have reliable online GeoIP or non-UTC system timezone + concrete country
+    is_success = bool((online_success or (tz and tz != 'UTC')) and country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
 
     return {
         'success': is_success,
@@ -1060,6 +1067,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.is_customizing = not self.detection_successful
         self.build_quick_setup_page()
         self.build_country_page()
+        self.build_lang_page()
         self.build_wifi_page()
         self.build_keymap_page()
         self.build_timezone_page()
@@ -1127,6 +1135,8 @@ class OOTBWindow(Adw.ApplicationWindow):
                     self.selected_country = sel_row.country_name
                     has_country = True
             self.btn_next.set_sensitive(has_country)
+        elif current_page == "lang_select":
+            self.btn_next.set_sensitive(bool(getattr(self, "selected_language", None)))
         elif current_page == "keymap_select":
             self.btn_next.set_sensitive(bool(getattr(self, "selected_keymap", None)))
         elif current_page == "wifi_select":
@@ -1298,8 +1308,8 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def on_customize_settings_clicked(self, btn):
         self.is_customizing = True
-        self.stack.set_visible_child_name("keymap_select")
-        self.btn_back.set_visible(True)
+        self.stack.set_visible_child_name("country_select")
+        self.btn_back.set_visible(getattr(self, "detection_successful", False))
         self.update_nav_buttons()
 
     def build_country_page(self):
@@ -1350,6 +1360,77 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.stack.add_named(box, "country_select")
 
+    def build_lang_page(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+
+        icon = create_hero_icon("globe", "preferences-desktop-locale-symbolic")
+        box.append(icon)
+
+        title = Gtk.Label()
+        title.set_markup("<span font_weight='bold' size='17000'>Select System Language</span>")
+        title.add_css_class("welcome-title")
+        box.append(title)
+
+        self.lang_search = Gtk.SearchEntry()
+        self.lang_search.set_placeholder_text("Search language...")
+        self.lang_search.set_size_request(280, -1)
+        self.lang_search.set_halign(Gtk.Align.CENTER)
+        self.lang_search.connect("search-changed", self.on_lang_search_changed)
+        box.append(self.lang_search)
+
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_size_request(280, 160)
+        scrolled.add_css_class("apple-thin-list-box")
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.set_halign(Gtk.Align.CENTER)
+
+        self.lang_listbox = Gtk.ListBox()
+        self.lang_listbox.connect("row-selected", self.on_lang_row_selected)
+        self.lang_listbox.set_filter_func(self.filter_lang_row)
+        scrolled.set_child(self.lang_listbox)
+        box.append(scrolled)
+
+        self.lang_listbox.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.lang_listbox.set_activate_on_single_click(True)
+        self.lang_listbox.connect("row-activated", lambda lb, r: lb.select_row(r))
+
+        for loc in self.locale_list:
+            row = Gtk.ListBoxRow()
+            row.lang_val = loc
+            row.lang_label = f"{get_readable_locale_name(loc)} ({loc})"
+            row.set_selectable(True)
+            row.set_activatable(True)
+            lbl = Gtk.Label(label=row.lang_label)
+            lbl.set_halign(Gtk.Align.CENTER)
+            row.set_child(lbl)
+            gesture = Gtk.GestureClick.new()
+            gesture.connect("pressed", lambda g, n, x, y, r=row: (self.lang_listbox.select_row(r), self.on_lang_row_selected(self.lang_listbox, r)))
+            row.add_controller(gesture)
+            self.lang_listbox.append(row)
+
+        self.stack.add_named(box, "lang_select")
+
+    def filter_lang_row(self, row):
+        query = self.lang_search.get_text().lower().strip()
+        if not query:
+            return True
+        return query in row.lang_label.lower()
+
+    def on_lang_search_changed(self, entry):
+        self.lang_listbox.invalidate_filter()
+        if self.selected_language:
+            self.btn_next.set_sensitive(True)
+
+    def on_lang_row_selected(self, listbox, row):
+        if row is not None:
+            self.selected_language = row.lang_val
+            self.btn_next.set_sensitive(True)
+        else:
+            self.selected_language = None
+            self.btn_next.set_sensitive(False)
+
     def filter_country_row(self, row):
         query = self.country_search.get_text().lower().strip()
         if not query:
@@ -1371,6 +1452,8 @@ class OOTBWindow(Adw.ApplicationWindow):
             if c_def:
                 if c_def.get('locale'):
                     self.selected_language = c_def['locale']
+                    if hasattr(self, 'lang_listbox'):
+                        self.select_listbox_row_by_value(self.lang_listbox, "lang_val", self.selected_language)
                 if c_def.get('layout'):
                     self.selected_keymap = c_def['layout']
                     if hasattr(self, 'keymap_listbox'):
@@ -2684,27 +2767,38 @@ class OOTBWindow(Adw.ApplicationWindow):
                 self.btn_next.set_sensitive(bool(self.selected_country))
         elif current_page == "country_select":
             if getattr(self, "detection_successful", False):
+                self.is_customizing = False
                 self.stack.set_visible_child_name("quick_setup")
                 self.btn_back.set_visible(False)
                 self.btn_next.set_sensitive(True)
-        elif current_page == "keymap_select":
+        elif current_page == "lang_select":
             self.stack.set_visible_child_name("country_select")
-            if not getattr(self, "detection_successful", False):
-                self.btn_back.set_visible(False)
+            self.btn_back.set_visible(getattr(self, "detection_successful", False))
             self.btn_next.set_sensitive(bool(self.selected_country))
+        elif current_page == "keymap_select":
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("lang_select")
+            else:
+                self.stack.set_visible_child_name("country_select")
+                if not getattr(self, "detection_successful", False):
+                    self.btn_back.set_visible(False)
+            self.btn_next.set_sensitive(True)
+        elif current_page == "timezone":
+            self.stack.set_visible_child_name("keymap_select")
+            self.btn_next.set_sensitive(True)
         elif current_page == "wifi_select":
             if getattr(self, "is_customizing", False):
-                self.stack.set_visible_child_name("keymap_select")
+                self.stack.set_visible_child_name("timezone")
             else:
                 self.stack.set_visible_child_name("quick_setup")
                 self.btn_back.set_visible(False)
             self.btn_next.set_sensitive(True)
-        elif current_page == "timezone":
-            self.stack.set_visible_child_name("wifi_select")
-            self.btn_next.set_sensitive(True)
         elif current_page == "account":
             if getattr(self, "is_customizing", False):
-                self.stack.set_visible_child_name("timezone")
+                if get_active_network():
+                    self.stack.set_visible_child_name("timezone")
+                else:
+                    self.stack.set_visible_child_name("wifi_select")
             else:
                 self.stack.set_visible_child_name("quick_setup")
                 self.btn_back.set_visible(False)
@@ -2762,6 +2856,9 @@ class OOTBWindow(Adw.ApplicationWindow):
         if self.selected_country and hasattr(self, 'country_listbox'):
             self.select_listbox_row_by_value(self.country_listbox, "country_name", self.selected_country)
 
+        if self.selected_language and hasattr(self, 'lang_listbox'):
+            self.select_listbox_row_by_value(self.lang_listbox, "lang_val", self.selected_language)
+
         if self.selected_keymap and hasattr(self, 'keymap_listbox'):
             self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
 
@@ -2815,27 +2912,44 @@ class OOTBWindow(Adw.ApplicationWindow):
             if c_def:
                 if c_def.get('locale'):
                     self.selected_language = c_def['locale']
+                    if hasattr(self, 'lang_listbox'):
+                        self.select_listbox_row_by_value(self.lang_listbox, "lang_val", self.selected_language)
                 if c_def.get('layout'):
                     self.selected_keymap = c_def['layout']
+                    if hasattr(self, 'keymap_listbox'):
+                        self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
                 if c_def.get('timezone') and c_def['timezone'] != 'UTC':
                     self.selected_timezone = c_def['timezone']
-            self.update_quick_setup_summary()
-            self.stack.set_visible_child_name("quick_setup")
+                    if hasattr(self, 'tz_listbox'):
+                        self.select_listbox_row_by_value(self.tz_listbox, "tz_val", self.selected_timezone)
+            if getattr(self, "is_customizing", False):
+                self.stack.set_visible_child_name("lang_select")
+            else:
+                self.update_quick_setup_summary()
+                self.stack.set_visible_child_name("quick_setup")
+            self.update_nav_buttons()
+
+        elif current_page == "lang_select":
+            self.stack.set_visible_child_name("keymap_select")
             self.update_nav_buttons()
 
         elif current_page == "keymap_select":
-            self.stack.set_visible_child_name("wifi_select")
-            self.refresh_wifi_status()
-            self.update_nav_buttons()
-
-        elif current_page == "wifi_select":
             if getattr(self, "is_customizing", False):
                 self.stack.set_visible_child_name("timezone")
             else:
-                self.stack.set_visible_child_name("account")
+                self.stack.set_visible_child_name("wifi_select")
+                self.refresh_wifi_status()
             self.update_nav_buttons()
 
         elif current_page == "timezone":
+            if get_active_network():
+                self.stack.set_visible_child_name("account")
+            else:
+                self.stack.set_visible_child_name("wifi_select")
+                self.refresh_wifi_status()
+            self.update_nav_buttons()
+
+        elif current_page == "wifi_select":
             self.stack.set_visible_child_name("account")
             self.update_nav_buttons()
 

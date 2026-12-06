@@ -9012,8 +9012,11 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                             "Se aborta para no reportar como exitosa una instalación que no arrancaría."
                         )
 
-            # Early write /etc/default/grub with GRUB_ENABLE_CRYPTODISK=y before grub-install runs
-            configure_grub_default()
+            use_refind = (getattr(self, "selected_bootloader", "refind") == "refind" and refind_available)
+
+            # Early write /etc/default/grub only when GRUB will be used (avoid touching GRUB for rEFInd)
+            if not use_refind:
+                configure_grub_default()
 
             GLib.idle_add(self.update_progress, 0.90, "Installing bootloader...")
             mount_vfs()
@@ -9035,16 +9038,6 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                         log_msg(f"Warning: Re-mounting EFI partition failed: {me_err}")
 
             refind_installed = False
-            refind_available = any(
-                os.path.exists(p)
-                for p in (
-                    "/mnt/usr/bin/refind-install",
-                    "/mnt/usr/sbin/refind-install",
-                    "/mnt/bin/refind-install",
-                )
-            )
-
-            use_refind = (getattr(self, "selected_bootloader", "refind") == "refind" and refind_available)
 
             if is_efi and efi_part and use_refind:
                 GLib.idle_add(self.update_progress, 0.90, "Installing rEFInd bootloader...")
@@ -9580,11 +9573,20 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
 
                 preserve_live_initramfs_for_recovery()
 
-                # Omarchy optimization: If initramfs-linux.img already exists and no encryption is requested,
-                # skip the slow mkinitcpio chroot execution (saves 20-30 seconds of install time).
-                has_prebaked_initramfs = os.path.isfile("/mnt/boot/initramfs-linux.img") and os.path.getsize("/mnt/boot/initramfs-linux.img") > 1024 * 1024
-                if has_prebaked_initramfs and not self.install_encryption:
-                    log_msg("⚡ Omarchy method: Pre-baked initramfs-linux.img present — skipping mkinitcpio regeneration.")
+                # Omarchy optimization: If universal pre-baked initramfs-linux.img is present
+                # (with sd-encrypt + all storage/GPU modules) and no extra DKMS drivers were installed,
+                # skip the slow mkinitcpio chroot execution even for LUKS encrypted installs.
+                installed_extra_drivers = (
+                    os.path.exists("/mnt/etc/modprobe.d/broadcom-sta-blacklist.conf")
+                    or bool(getattr(self, "install_nvidia", False))
+                )
+                has_prebaked_initramfs = (
+                    os.path.isfile("/mnt/boot/initramfs-linux.img")
+                    and os.path.getsize("/mnt/boot/initramfs-linux.img") > 1024 * 1024
+                )
+                is_universal_initramfs = os.path.isfile("/mnt/etc/pulsaros-universal-initramfs")
+                if has_prebaked_initramfs and not installed_extra_drivers and (not self.install_encryption or is_universal_initramfs):
+                    log_msg("⚡ Omarchy method: Pre-baked universal initramfs-linux.img present — skipping mkinitcpio regeneration.")
                 else:
                     try:
                         exec_cmd(["chroot", "/mnt", "mkinitcpio", "-P"])
@@ -9596,7 +9598,8 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
 
                 if refind_installed:
                     configure_refind_menus()
-                configure_grub_menus()
+                else:
+                    configure_grub_menus()
             else:
                 # Debian path
                 # 1. Configure resume in initramfs-tools
@@ -9671,20 +9674,35 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                     except Exception as live_clean_err:
                         log_msg(f"Notice: live-boot hook cleanup warning: {live_clean_err}")
 
-                # 4. Update initramfs on Debian so resume and cryptsetup are included
-                deb_init_error = None
-                for _attempt in (1, 2):
-                    try:
-                        subprocess.run(["chroot", "/mnt", "rm", "-rf", "/var/tmp/mkinitramfs*"], capture_output=True)
-                        exec_cmd(["chroot", "/mnt", "update-initramfs", "-u", "-k", "all"])
-                        subprocess.run(["sync"])
-                        log_msg("✅ initramfs actualizado en Debian con soporte de hibernación/resume y cryptsetup.")
-                        deb_init_error = None
-                        break
-                    except Exception as deb_init_err:
-                        deb_init_error = deb_init_err
-                        log_msg(f"Warning: update-initramfs -u -k all failed (attempt {_attempt}/2): {deb_init_err}")
-                        time.sleep(1)
+                # 4. Update initramfs on Debian only when needed (encryption, extra DKMS drivers, or live hooks present)
+                installed_extra_drivers = (
+                    os.path.exists("/mnt/etc/modprobe.d/broadcom-sta-blacklist.conf")
+                    or bool(getattr(self, "install_nvidia", False))
+                )
+                has_prebaked_deb_initrd = (
+                    os.path.isfile("/mnt/etc/pulsaros-universal-initramfs")
+                    and any(
+                        p.startswith("initrd.img-") and "recovery" not in p
+                        for p in (os.listdir("/mnt/boot") if os.path.isdir("/mnt/boot") else [])
+                    )
+                )
+                if has_prebaked_deb_initrd and not self.install_encryption and not installed_extra_drivers:
+                    log_msg("⚡ Omarchy method: Pre-baked Debian initrd.img present — skipping update-initramfs.")
+                    deb_init_error = None
+                else:
+                    deb_init_error = None
+                    for _attempt in (1, 2):
+                        try:
+                            subprocess.run(["chroot", "/mnt", "rm", "-rf", "/var/tmp/mkinitramfs*"], capture_output=True)
+                            exec_cmd(["chroot", "/mnt", "update-initramfs", "-u", "-k", "all"])
+                            subprocess.run(["sync"])
+                            log_msg("✅ initramfs actualizado en Debian con soporte de hibernación/resume y cryptsetup.")
+                            deb_init_error = None
+                            break
+                        except Exception as deb_init_err:
+                            deb_init_error = deb_init_err
+                            log_msg(f"Warning: update-initramfs -u -k all failed (attempt {_attempt}/2): {deb_init_err}")
+                            time.sleep(1)
 
                 if deb_init_error is not None:
                     # Sin un initramfs válido el sistema no arranca ni con GRUB ni con
@@ -9735,7 +9753,8 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
 
                 if refind_installed:
                     configure_refind_menus()
-                configure_grub_menus()
+                else:
+                    configure_grub_menus()
 
 
 

@@ -637,11 +637,25 @@ Element pulsarFeaturesSection() {
     auto lgToggle = Toggle("", lgActive);
     lgToggle.onChange([lgUuid](bool active) {
         if (active) {
-            gx::run({"gnome-extensions", "enable", lgUuid});
-            gx::run({"gnome-extensions", "disable", "blur-my-shell@aunetx"});
+            std::string cmd =
+                "gnome-extensions disable blur-my-shell@aunetx >/dev/null 2>&1 || true; "
+                "gnome-extensions enable " + lgUuid + " >/dev/null 2>&1 || "
+                "busctl --user call org.gnome.Shell.Extensions /org/gnome/Shell/Extensions "
+                "org.gnome.Shell.Extensions EnableExtension s " + lgUuid + " >/dev/null 2>&1 || true; "
+                "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme true 2>/dev/null || true; "
+                "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.0 2>/dev/null || true; "
+                "style=$(/usr/bin/pulsaros-set-liquid-glass-style status 2>/dev/null || echo new); "
+                "/usr/bin/pulsaros-set-liquid-glass-style \"${style:-new}\" >/dev/null 2>&1 || true";
+            gx::run({"/bin/sh", "-c", cmd});
         } else {
-            gx::run({"gnome-extensions", "disable", lgUuid});
-            gx::run({"gnome-extensions", "enable", "blur-my-shell@aunetx"});
+            std::string cmd =
+                "gnome-extensions disable " + lgUuid + " >/dev/null 2>&1 || "
+                "busctl --user call org.gnome.Shell.Extensions /org/gnome/Shell/Extensions "
+                "org.gnome.Shell.Extensions DisableExtension s " + lgUuid + " >/dev/null 2>&1 || true; "
+                "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null || true; "
+                "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null || true; "
+                "gnome-extensions enable blur-my-shell@aunetx >/dev/null 2>&1 || true";
+            gx::run({"/bin/sh", "-c", cmd});
         }
     });
 
