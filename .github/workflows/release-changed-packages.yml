@@ -182,6 +182,7 @@ jobs:
                 libsdl3-dev libfreetype-dev libgl-dev libvulkan-dev glslc \
                 libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libavutil-dev \
                 libcurl4-openssl-dev libpolkit-agent-1-dev libpng-dev zlib1g-dev \
+                qt6-base-dev qt6-declarative-dev qt6-connectivity-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6opengl6-dev libpulse-dev libssl-dev \
                 nodejs npm
 
               curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --profile minimal
@@ -208,7 +209,7 @@ jobs:
             archlinux:latest bash -c "
               pacman-key --init
               pacman-key --populate archlinux
-              pacman -Syu --noconfirm base-devel git sudo jq curl wget gtk-update-icon-cache cmake meson ninja blueprint-compiler glib2-devel docbook-xsl rust webkit2gtk-4.1 sdl3 freetype2 vulkan-headers shaderc ffmpeg polkit libsecret json-glib libpng
+              pacman -Syu --noconfirm base-devel git sudo jq curl wget gtk-update-icon-cache cmake meson ninja blueprint-compiler glib2-devel docbook-xsl rust webkit2gtk-4.1 sdl3 freetype2 vulkan-headers shaderc ffmpeg polkit libsecret json-glib libpng qt6-base qt6-declarative qt6-connectivity qt6-tools libpulse openssl
 
               useradd -m builder
               echo 'builder ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers
