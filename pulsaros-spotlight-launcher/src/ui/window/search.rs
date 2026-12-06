@@ -12,7 +12,9 @@ impl SpotlightWindow {
             if let Some(id) = self.search_state.debounce_id.borrow_mut().take() {
                 id.remove();
             }
-            self.nav_apply(NavEvent::ToRoot);
+            if self.nav.borrow().dir().is_none() {
+                self.nav_apply(NavEvent::ToRoot);
+            }
             self.do_search(false);
             return;
         } else {

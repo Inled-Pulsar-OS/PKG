@@ -345,10 +345,12 @@ impl SpotlightWindow {
         let clean_path = res.url.trim_start_matches("file://");
         if Path::new(clean_path).is_dir() && (res.mime == "inode/directory" || res.mime == "folder") {
             self.nav_apply(NavEvent::OpenDir(clean_path.to_string()));
-            self.search_entry.set_text("");
             self.search_entry.set_placeholder_text(Some(&format!("Browsing: {}", clean_path)));
-            // set_text only emits 'changed' when the text differs
-            self.search_entry.emit_by_name::<()>("changed", &[]);
+            if self.search_entry.text().is_empty() {
+                self.do_search(false);
+            } else {
+                self.search_entry.set_text("");
+            }
             return false;
         }
         open_file(&res.url);
