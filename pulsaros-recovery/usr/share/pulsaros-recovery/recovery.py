@@ -8949,6 +8949,30 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
 
                 def _generate_grub_cfg():
                     os.makedirs("/mnt/boot/grub", exist_ok=True)
+                    if not is_arch:
+                        # Silence Debian 10_linux "Loading Linux ..." / "Loading initial ramdisk ..."
+                        # and disable 05_debian_theme so Debian 13's background splash never shows.
+                        ten_linux = "/mnt/etc/grub.d/10_linux"
+                        if os.path.isfile(ten_linux):
+                            try:
+                                with open(ten_linux, "r", encoding="utf-8", errors="ignore") as tf:
+                                    t_txt = tf.read()
+                                t_new = re.sub(r'^quiet_boot="0"', 'quiet_boot="1"', t_txt, flags=re.MULTILINE)
+                                t_new = t_new.replace(
+                                    'if [ x"$quiet_boot" = x0 ] || [ x"$type" != xsimple ]; then',
+                                    'if [ x"$quiet_boot" = x0 ]; then',
+                                )
+                                if t_new != t_txt:
+                                    with open(ten_linux, "w", encoding="utf-8") as tf:
+                                        tf.write(t_new)
+                            except Exception as tl_err:
+                                log_msg(f"Notice patching 10_linux: {tl_err}")
+                        deb_theme = "/mnt/etc/grub.d/05_debian_theme"
+                        if os.path.isfile(deb_theme):
+                            try:
+                                os.chmod(deb_theme, 0o644)
+                            except Exception:
+                                pass
                     if is_arch:
                         exec_cmd(["chroot", "/mnt", "grub-mkconfig", "-o", "/boot/grub/grub.cfg"])
                     elif os.path.exists("/mnt/usr/sbin/update-grub") or os.path.exists("/mnt/usr/bin/update-grub"):
@@ -9012,6 +9036,14 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                             "Se aborta para no reportar como exitosa una instalación que no arrancaría."
                         )
 
+            refind_available = any(
+                os.path.exists(p)
+                for p in (
+                    "/mnt/usr/bin/refind-install",
+                    "/mnt/usr/sbin/refind-install",
+                    "/mnt/bin/refind-install",
+                )
+            )
             use_refind = (getattr(self, "selected_bootloader", "refind") == "refind" and refind_available)
 
             # Early write /etc/default/grub only when GRUB will be used (avoid touching GRUB for rEFInd)

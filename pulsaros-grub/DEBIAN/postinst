@@ -35,6 +35,15 @@ if [ -f "/etc/default/grub" ]; then
     sed -i 's/^GRUB_GFXMODE=.*/GRUB_GFXMODE="1920x1080,1280x720,1024x768,auto"/' /etc/default/grub || true
 fi
 
+# Silence Debian 10_linux "Loading Linux..." and disable 05_debian_theme background splash
+if [ -f /etc/grub.d/10_linux ]; then
+    sed -i 's/^quiet_boot="0"/quiet_boot="1"/' /etc/grub.d/10_linux || true
+    sed -i 's/if \[ x"\$quiet_boot" = x0 \] || \[ x"\$type" != xsimple \]; then/if [ x"$quiet_boot" = x0 ]; then/g' /etc/grub.d/10_linux || true
+fi
+if [ -f /etc/grub.d/05_debian_theme ]; then
+    chmod 644 /etc/grub.d/05_debian_theme || true
+fi
+
 # Crear script de GRUB para cargar las fuentes del tema en el arranque
 # Create GRUB custom script to load theme fonts during boot
 mkdir -p /etc/grub.d

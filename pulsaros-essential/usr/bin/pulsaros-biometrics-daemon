@@ -21,6 +21,7 @@ from http.server import HTTPServer, BaseHTTPRequestHandler
 
 PORT = 39281
 VERIFIED_TOKEN_DIR = "/run/pulsaros/biometrics-verified"
+SDDM_SESSION_MARKER = "/run/pulsaros/user-session-started"
 DEFAULT_CONFIG_PATH = "/etc/pulsaros/biometrics.json"
 
 class BiometricsState:
@@ -45,8 +46,29 @@ class BiometricsState:
         # Presence detection state
         self.owner_absent_since = 0
         self.last_presence_check = 0
+        # Allow SDDM Face ID auto-start on fresh boot and on wake, NOT after user logout
+        self.sddm_auto_face_allowed = not os.path.exists(SDDM_SESSION_MARKER)
 
 state = BiometricsState()
+
+def _mark_user_session_started():
+    with state.lock:
+        state.sddm_auto_face_allowed = False
+    try:
+        os.makedirs(os.path.dirname(SDDM_SESSION_MARKER), exist_ok=True)
+        with open(SDDM_SESSION_MARKER, "w") as f:
+            f.write("1\n")
+    except Exception:
+        pass
+
+def _allow_sddm_auto_face_on_wake():
+    with state.lock:
+        state.sddm_auto_face_allowed = True
+    try:
+        if os.path.exists(SDDM_SESSION_MARKER):
+            os.remove(SDDM_SESSION_MARKER)
+    except Exception:
+        pass
 
 def is_spanish():
     lang = os.environ.get("LANG", "")
@@ -632,6 +654,15 @@ def start_verification(username, source="lockscreen", auto_face=None):
         else:
             auto_face = False
 
+    if source in ("lockscreen", "polkit"):
+        _mark_user_session_started()
+    elif source == "sddm" and auto_face:
+        with state.lock:
+            allowed = state.sddm_auto_face_allowed
+        if not allowed:
+            log(f"SDDM Face ID auto-start suppressed after logout for '{username}' (click Face ID icon to scan manually)")
+            auto_face = False
+
     # Debounce duplicate request if already verifying the exact same user and source
     with state.lock:
         if state.is_verifying and state.active_user == username and state.verify_source == source:
@@ -732,9 +763,12 @@ def sleep_monitor_loop():
                         # Wait 1.2s for camera hardware reset and driver probe
                         time.sleep(1.2)
                         
+                        _allow_sddm_auto_face_on_wake()
+                        with state.lock:
+                            on_sddm = (state.verify_source == "sddm")
                         eff_user = get_effective_system_user()
-                        log(f"Activating biometrics on wake for '{eff_user}' (paused, click to activate Face ID)")
-                        start_verification(eff_user, source="wake", auto_face=False)
+                        log(f"Activating biometrics on wake for '{eff_user}' (on_sddm={on_sddm})")
+                        start_verification(eff_user, source="wake", auto_face=on_sddm)
             proc.wait()
         except Exception as e:
             time.sleep(3)
@@ -771,6 +805,8 @@ def presence_loop():
 
             if not user:
                 continue
+
+            _mark_user_session_started()
 
             cfg = get_presence_config(user)
             if not cfg.get("enabled", False):
