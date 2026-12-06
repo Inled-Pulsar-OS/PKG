@@ -81,8 +81,8 @@ if $is_debian_target; then
     PATCH_HASH="$(cat "$SRC_DIR/gtk-jelly-${VER}.patch" "$SRC_DIR/prepare-assets.sh" | sha256sum | cut -d' ' -f1)"
     if [ -f "$OUT_CACHE/.stamp" ] && [ "$(cat "$OUT_CACHE/.stamp")" = "$PATCH_HASH" ] && [ -f "$OUT_CACHE/libgtk-4.so.1" ]; then
         echo "⚡ Reusing cached Debian Trixie libgtk-4.so.1..."
-    elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-        echo "🐳 Compiling GTK Jelly inside debian:trixie for Debian compatibility..."
+    elif [ -f /etc/debian_version ] || (command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1); then
+        echo "🐳 Compiling GTK Jelly for Debian Trixie compatibility..."
         BUILD_SRC="$CACHE_DIR/src-debian"
         prepare_patched_src "$BUILD_SRC"
         # Debian Trixie ships libwayland-client 1.23.1 without wl_fixes_interface (Wayland 1.24).
@@ -276,6 +276,44 @@ with open(svg_c, "w", encoding="utf-8") as f:
 PYEOF
         rm -rf "$OUT_CACHE"
         mkdir -p "$OUT_CACHE"
+        if [ -f /etc/debian_version ]; then
+            echo "🔨 Building GTK Jelly natively on Debian..."
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends \
+                meson ninja-build pkg-config gcc g++ python3 \
+                libglib2.0-dev libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev \
+                libgraphene-1.0-dev libepoxy-dev libwayland-dev wayland-protocols \
+                libxkbcommon-dev libx11-dev libxrandr-dev libxi-dev libxext-dev \
+                libxcursor-dev libxdamage-dev libxfixes-dev libxinerama-dev \
+                libfontconfig-dev libfreetype-dev libharfbuzz-dev libfribidi-dev \
+                libpng-dev libjpeg-dev libtiff-dev librsvg2-dev libegl-dev libdrm-dev libgbm-dev \
+                desktop-file-utils shared-mime-info gettext python3-pip git cmake
+            pip3 install --break-system-packages -q 'meson>=1.8.0'
+            rm -rf /tmp/gtk-build
+            cd "$BUILD_SRC"
+            /usr/local/bin/meson setup /tmp/gtk-build --prefix=/usr --libdir=lib/gtk-jelly --buildtype=release \
+                -Ddefault_library=shared -Dglib:default_library=static -Dglib:tests=false \
+                -Dx11-backend=true -Dwayland-backend=true \
+                -Dmedia-gstreamer=disabled -Dprint-cpdb=disabled -Dprint-cups=disabled \
+                -Dvulkan=disabled -Dcloudproviders=disabled -Dsysprof=disabled \
+                -Dtracker=disabled -Dcolord=disabled -Daccesskit=disabled \
+                -Dintrospection=disabled -Ddocumentation=false -Dman-pages=false \
+                -Dscreenshots=false -Dbuild-demos=false -Dbuild-examples=false \
+                -Dbuild-tests=false -Dbuild-testsuite=false
+            ninja -C /tmp/gtk-build -j"$(nproc)"
+            if nm -D /tmp/gtk-build/gtk/libgtk-4.so.1* | grep -q wl_fixes_interface; then
+                echo 'ERROR: libgtk-4.so.1 still references wl_fixes_interface!' >&2
+                exit 1
+            fi
+            if ldd -r /tmp/gtk-build/gtk/libgtk-4.so.1* 2>&1 | grep -q 'undefined symbol'; then
+                echo 'ERROR: libgtk-4.so.1 has undefined symbols against system libraries!' >&2
+                ldd -r /tmp/gtk-build/gtk/libgtk-4.so.1* 2>&1 | grep 'undefined symbol' >&2
+                exit 1
+            fi
+            cp -a /tmp/gtk-build/gtk/libgtk-4.so* "$OUT_CACHE/"
+            rm -rf /tmp/gtk-build
+        else
         docker run --rm \
             -v "$BUILD_SRC:/src" \
             -v "$OUT_CACHE:/out" \
@@ -317,6 +355,7 @@ PYEOF
                 cp -a /tmp/gtk-build/gtk/libgtk-4.so* /out/
                 chown -R $(id -u):$(id -g) /out
             "
+        fi
         echo "$PATCH_HASH" > "$OUT_CACHE/.stamp"
     else
         echo "⚠️ Warning: docker not available for Debian cross-build; falling back to host build."
