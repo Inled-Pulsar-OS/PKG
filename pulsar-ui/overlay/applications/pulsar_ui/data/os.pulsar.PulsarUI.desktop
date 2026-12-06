@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PulsarUI Runtime
+Comment=Language-agnostic declarative UI runtime for Pulsar OS
+Exec=pulsar-ui
+Icon=org.gnome.Settings
+Terminal=false
+NoDisplay=true
+Categories=Development;

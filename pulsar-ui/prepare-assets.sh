@@ -29,6 +29,11 @@ else
 fi
 
 if [ -d "$SCRIPT_DIR/overlay" ]; then
+    echo "🎨 Applying PulsarUI overlay..."
+    cp -rf "$SCRIPT_DIR/overlay/"* "$WORK_DIR/forma/"
+fi
+
+if [ -d "$SCRIPT_DIR/overlay" ]; then
     echo "🎨 Applying Pulsar OS customizations from overlay..."
     cp -rf "$SCRIPT_DIR/overlay/"* "$WORK_DIR/forma/"
 fi

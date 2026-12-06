@@ -29,7 +29,6 @@
 #include <optional>
 #include <string>
 #include <thread>
-#include <unordered_map>
 #include <vector>
 
 #include "../system_settings/json.hpp"
@@ -39,10 +38,6 @@ using namespace mayo;
 namespace {
 
 std::mutex g_writeMutex;
-
-// Text fields by id, so a re-render can hand keyboard focus back to the field the
-// user is typing in (a full content replacement otherwise drops it).
-std::unordered_map<std::string, std::weak_ptr<Widget>> g_textFieldsById;
 
 void sendRaw(const std::string& json) {
     std::lock_guard lock(g_writeMutex);
@@ -142,7 +137,7 @@ ButtonStyle parseButtonStyle(const std::string& name) {
     if (s == "prominent" || s == "primary") return ButtonStyle::Prominent;
     if (s == "borderless" || s == "plain") return ButtonStyle::Borderless;
     if (s == "destructive" || s == "danger") return ButtonStyle::Destructive;
-    if (s == "glass") return ButtonStyle::Glass;
+    if (s == "glass" || s == "back" || s == "forward" || s == "nav") return ButtonStyle::Glass;
     return ButtonStyle::Default;
 }
 
@@ -490,6 +485,12 @@ Element buildSidebar(const json::Value& node) {
         sidebar.onSelect([id](const std::string& value) {
             sendEvent(id, "select", "\"" + escape(value) + "\"");
         });
+    const bool useGlass = node["glass"].type() == json::Value::Type::Bool
+                              ? node["glass"].boolean()
+                              : (stringField(node, "background") == "glass" || node["background"].isNull());
+    if (useGlass) {
+        sidebar.node()->setBackgroundMaterial(Material::Sidebar);
+    }
     applyBox(*sidebar.node(), node);
     return Element(sidebar);
 }
@@ -589,13 +590,54 @@ Element build(const json::Value& node) {
 
     if (type == "button") {
         const std::string id = stringField(node, "id");
-        auto button = Button(stringField(node, "text")).style(parseButtonStyle(stringField(node, "role")));
-        if (const auto icon = parseIcon(stringField(node, "icon")); icon != Icon::None) button.icon(icon);
+        const std::string role = lower(stringField(node, "role"));
+        auto button = Button(stringField(node, "text")).style(parseButtonStyle(role));
+        auto icon = parseIcon(stringField(node, "icon"));
+        if (icon == Icon::None) {
+            if (role == "back") icon = Icon::ChevronLeft;
+            else if (role == "forward") icon = Icon::ChevronRight;
+        }
+        if (icon != Icon::None) button.icon(icon);
         if (!id.empty()) {
             button.onClick([id] { sendEvent(id, "click"); });
         }
         applyBox(*button.node(), node);
         return Element(button);
+    }
+
+    if (type == "backbutton") {
+        const std::string id = stringField(node, "id", "back");
+        auto button = Button(stringField(node, "text")).style(ButtonStyle::Glass).icon(Icon::ChevronLeft);
+        button.onClick([id] { sendEvent(id, "click"); });
+        applyBox(*button.node(), node);
+        return Element(button);
+    }
+
+    if (type == "forwardbutton") {
+        const std::string id = stringField(node, "id", "forward");
+        auto button = Button(stringField(node, "text")).style(ButtonStyle::Glass).icon(Icon::ChevronRight);
+        button.onClick([id] { sendEvent(id, "click"); });
+        applyBox(*button.node(), node);
+        return Element(button);
+    }
+
+    if (type == "navbuttons" || type == "navigationbuttons") {
+        const std::string backId = stringField(node, "backId", stringField(node, "back_id", "back"));
+        const std::string fwdId = stringField(node, "forwardId", stringField(node, "forward_id", "forward"));
+        auto backBtn = Button("").style(ButtonStyle::Glass).icon(Icon::ChevronLeft);
+        backBtn.onClick([backId] { sendEvent(backId, "click"); });
+        if (node["canGoBack"].type() == json::Value::Type::Bool && !node["canGoBack"].boolean())
+            backBtn.disabled();
+
+        auto fwdBtn = Button("").style(ButtonStyle::Glass).icon(Icon::ChevronRight);
+        fwdBtn.onClick([fwdId] { sendEvent(fwdId, "click"); });
+        if (node["canGoForward"].type() == json::Value::Type::Bool && !node["canGoForward"].boolean())
+            fwdBtn.disabled();
+
+        auto pair = HStack({Element(backBtn), Element(fwdBtn)});
+        pair.spacing(numberField(node, "spacing", 6));
+        applyBox(*pair.node(), node);
+        return Element(pair);
     }
 
     if (type == "toggle" || type == "switch") {
@@ -682,7 +724,6 @@ Element build(const json::Value& node) {
         field.text(stringField(node, "value"));
         if (node["secure"].boolean()) field.secure(true);
         if (!id.empty()) {
-            g_textFieldsById[id] = field.node();
             field.onChange([id](const std::string& text) {
                 sendEvent(id, "change", "\"" + escape(text) + "\"");
             });
@@ -797,8 +838,22 @@ Element build(const json::Value& node) {
 
     if (type == "navigationstack" || type == "navigation") {
         std::vector<Element> parts;
-        if (const auto title = stringField(node, "title"); !title.empty())
-            parts.push_back(Element(Label(title).font(TextStyle::LargeTitle).verbatim()));
+        const bool showBack = node["showBack"].boolean() || node["show_back"].boolean() || !node["backId"].isNull() || !node["back_id"].isNull();
+        const auto title = stringField(node, "title");
+        if (showBack || !title.empty()) {
+            auto navHeader = HStack({});
+            navHeader.spacing(12).fillWidth();
+            if (showBack) {
+                const std::string backId = stringField(node, "backId", stringField(node, "back_id", "back"));
+                auto backBtn = Button("").style(ButtonStyle::Glass).icon(Icon::ChevronLeft);
+                backBtn.onClick([backId] { sendEvent(backId, "click"); });
+                navHeader.add(Element(backBtn));
+            }
+            if (!title.empty()) {
+                navHeader.add(Element(Label(title).font(TextStyle::LargeTitle).verbatim()));
+            }
+            parts.push_back(Element(navHeader));
+        }
         for (auto& child : buildChildren(node)) parts.push_back(std::move(child));
         auto stack = VStack(parts);
         stack.spacing(numberField(node, "spacing", 12)).fillWidth();
@@ -948,22 +1003,8 @@ int main(int argc, char** argv) {
                 const float height = static_cast<float>(options["height"].number(0));
                 if (width > 0 && height > 0) window.setSize({width, height});
 
-                // Remember which text field owns the keyboard before the tree is replaced.
-                std::string focusedFieldId;
-                for (const auto& [id, weak] : g_textFieldsById) {
-                    if (auto field = weak.lock(); field && field->isFocused()) {
-                        focusedFieldId = id;
-                        break;
-                    }
-                }
                 if (Element toolbar = build(message["toolbar"])) window.setToolbar(toolbar);
                 if (Element body = build(message["body"])) window.setContent(body);
-                if (!focusedFieldId.empty()) {
-                    if (auto it = g_textFieldsById.find(focusedFieldId); it != g_textFieldsById.end()) {
-                        if (auto field = it->second.lock(); field && field->host())
-                            field->host()->setFocus(field.get(), true);
-                    }
-                }
                 window.show();
             });
         }
