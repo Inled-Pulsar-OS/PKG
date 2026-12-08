@@ -7865,7 +7865,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
                             os.makedirs("/mnt/recovery/images", exist_ok=True)
                             btrfs_dst = "/mnt/recovery/images/rootfs.btrfs.zst"
                             if not os.path.isfile(btrfs_dst) or os.path.getsize(btrfs_dst) == 0:
-                                shutil.copy2(found_btrfs, btrfs_dst)
+                                copied_sz = 0
+                                chunk_sz = 8 * 1024 * 1024
+                                GLib.idle_add(self.update_progress, 0.83, "Deploying recovery image: 0%")
+                                with open(found_btrfs, "rb") as fsrc, open(btrfs_dst, "wb") as fdst:
+                                    while True:
+                                        chunk = fsrc.read(chunk_sz)
+                                        if not chunk:
+                                            break
+                                        fdst.write(chunk)
+                                        copied_sz += len(chunk)
+                                        pct = int((copied_sz / total_sz) * 100)
+                                        frac = 0.83 + (copied_sz / total_sz) * 0.02
+                                        GLib.idle_add(self.update_progress, frac, f"Deploying recovery image: {pct}%")
                                 log_msg(f"Pulsar OS Btrfs recovery image deployed from {found_btrfs} -> {btrfs_dst}")
             except Exception as rec_copy_err:
                 _safe_console_print(f"Notice: Recovery squashfs setup: {rec_copy_err}")

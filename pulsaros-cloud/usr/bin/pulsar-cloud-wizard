@@ -17,6 +17,15 @@ import threading
 import time
 from pathlib import Path
 
+for _pulsarui_dir in (
+    "/usr/lib/pulsar-ui/sdk",
+    "/usr/lib/python3/dist-packages",
+    "/usr/lib/python3.14/site-packages",
+    "/usr/lib/python3.13/site-packages",
+):
+    if os.path.isdir(_pulsarui_dir) and _pulsarui_dir not in sys.path:
+        sys.path.append(_pulsarui_dir)
+
 from pulsarui import (
     App,
     Button,
