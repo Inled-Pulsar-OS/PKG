@@ -283,6 +283,14 @@ if [ "$DRY_RUN" -eq 0 ]; then
         fi
 
         gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur true 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications enable-all true 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications opacity 255 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications sigma 23 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications corner-radius 18 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_default_rounded' 2>/dev/null || true
         gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null || true
         gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null || true
         gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null || true

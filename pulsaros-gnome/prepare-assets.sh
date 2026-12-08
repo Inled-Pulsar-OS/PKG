@@ -174,12 +174,36 @@ fi
 
 # 14. Blur My Shell (Fallback / Default blur when Liquid Glass is off)
 echo "📦 Instalando Blur My Shell..."
-BMS_ZIP="$PKG_ROOT/blur-my-shell/build/blur-my-shell@aunetx.shell-extension.zip"
+BMS_SRC="$PKG_ROOT/blur-my-shell"
+BMS_ZIP="$BMS_SRC/build/blur-my-shell@aunetx.shell-extension.zip"
+BMS_DEST="$EXT_DIR/blur-my-shell@aunetx"
+rm -rf "$BMS_DEST"
+mkdir -p "$BMS_DEST"
 if [ -f "$BMS_ZIP" ]; then
-    BMS_DEST="$EXT_DIR/blur-my-shell@aunetx"
-    rm -rf "$BMS_DEST"
-    mkdir -p "$BMS_DEST"
     bsdtar -xf "$BMS_ZIP" -C "$BMS_DEST"
+elif [ -d "$BMS_SRC/src" ]; then
+    cp -r "$BMS_SRC/src/"* "$BMS_DEST/"
+    rm -rf "$BMS_DEST/styles"
+    awk '{ print }' \
+        "$BMS_SRC/src/styles/panel.css" \
+        "$BMS_SRC/src/styles/dash.css" \
+        "$BMS_SRC/src/styles/popup/base.css" \
+        "$BMS_SRC/src/styles/popup/transparent.css" \
+        "$BMS_SRC/src/styles/popup/light.css" \
+        "$BMS_SRC/src/styles/popup/dark.css" \
+        "$BMS_SRC/src/styles/popup/menu-items.css" \
+        "$BMS_SRC/src/styles/overview.css" \
+        "$BMS_SRC/src/styles/appfolders.css" \
+        "$BMS_SRC/src/styles/panel-light-text.css" > "$BMS_DEST/stylesheet.css"
+    cp -f "$BMS_SRC/metadata.json" "$BMS_DEST/metadata.json"
+    [ -f "$BMS_SRC/LICENSE" ] && cp -f "$BMS_SRC/LICENSE" "$BMS_DEST/LICENSE"
+    [ -d "$BMS_SRC/resources/icons" ] && cp -r "$BMS_SRC/resources/icons" "$BMS_DEST/"
+    [ -d "$BMS_SRC/resources/ui" ] && cp -r "$BMS_SRC/resources/ui" "$BMS_DEST/"
+    if [ -d "$BMS_SRC/schemas" ]; then
+        mkdir -p "$BMS_DEST/schemas"
+        cp -f "$BMS_SRC/schemas/"*.gschema.xml "$BMS_DEST/schemas/"
+        glib-compile-schemas "$BMS_DEST/schemas" 2>/dev/null || true
+    fi
 fi
 
 # 15. Compiz Windows Effect (Smooth Windows physics)

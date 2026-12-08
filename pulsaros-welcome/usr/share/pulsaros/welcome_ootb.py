@@ -2457,8 +2457,23 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ["/bin/sh", "-c",
                      "gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null; "
                      "gnome-extensions enable blur-my-shell@aunetx 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications enable-all true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications opacity 255 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications sigma 23 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications corner-radius 18 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_default_rounded' 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock override-background true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 2 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 30 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.64 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default_rounded' 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur false 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null; "
@@ -2473,8 +2488,23 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ["/bin/sh", "-c",
                      "gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null; "
                      "gnome-extensions enable blur-my-shell@aunetx 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications enable-all true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications opacity 255 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications sigma 23 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications corner-radius 18 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_default_rounded' 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock override-background true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 2 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 30 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.64 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default_rounded' 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur true 2>/dev/null; "
+                     "gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur false 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null; "
                      "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null; "
@@ -3540,10 +3570,33 @@ class OOTBWindow(Adw.ApplicationWindow):
                         "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'wiggle@mechtifs', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'flydrop@pulsaros.org', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']\""
                     )
                     for bms_schema, bms_key, bms_val in [
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "true"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "enable-all", "true"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "dynamic-opacity", "false"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "opacity", "255"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "sigma", "23"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "corner-radius", "18"),
+                        ("org.gnome.shell.extensions.blur-my-shell.applications", "pipeline", "'pipeline_default_rounded'"),
+                        ("org.gnome.shell.extensions.blur-my-shell.overview", "blur", "true"),
                         ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "blur", "true"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "override-background", "true"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "style-dash-to-dock", "2"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "sigma", "30"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "brightness", "0.64"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "pipeline", "'pipeline_default_rounded'"),
+                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "static-blur", "true"),
                         ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "true"),
+                        ("org.gnome.shell.extensions.blur-my-shell.panel", "blur", "false"),
                     ]:
                         batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
+                    for d2d_key, d2d_val in [
+                        ("apply-custom-theme", "false"),
+                        ("transparency-mode", "'FIXED'"),
+                        ("background-opacity", "0.15"),
+                        ("custom-theme-shrink", "true"),
+                        ("customize-alphas", "false"),
+                    ]:
+                        batched_dbus_cmds.append(f"gsettings set org.gnome.shell.extensions.dash-to-dock {shlex.quote(d2d_key)} {shlex.quote(d2d_val)}")
 
                 try:
                     os.makedirs("/etc/pulsaros", exist_ok=True)
