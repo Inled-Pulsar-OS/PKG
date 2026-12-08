@@ -145,9 +145,9 @@ Element styleSection() {
 
     gx::Key iconStyle("org.gnome.shell.extensions.pulsaros-ui-tweaks", "icon-style");
     if (iconStyle) {
-        static const char* kIconStyleIds[] = {"default", "dark", "clear", "tinted"};
-        static const char* kIconStyleNames[] = {"Default", "Dark", "Clear", "Tinted"};
-        auto iconStyles = ui::ChoiceGrid(4, {54, 66}, 8, [accent](Painter& p, const Rect& cell, int i, bool selected, bool hovered) {
+        static const char* kIconStyleIds[] = {"default", "clear", "tinted"};
+        static const char* kIconStyleNames[] = {"Default", "Clear", "Tinted"};
+        auto iconStyles = ui::ChoiceGrid(3, {54, 66}, 8, [accent](Painter& p, const Rect& cell, int i, bool selected, bool hovered) {
             const auto& c = theme().colors;
             const Rect box{cell.x + 5, cell.y + 4, 44, 44};
             Color acc = accent ? gnomeAccent(accent) : c.accent;
@@ -156,13 +156,10 @@ Element styleSection() {
 
             Color bgTop = Color::hex(0x1f7ae0), bgBot = Color::hex(0x0b4ea2);
             Color cloud = Color::white(0.95f), sun = Color::hex(0xffcc00);
-            if (i == 1) { // Dark
-                bgTop = Color::hex(0x2c2c2e); bgBot = Color::hex(0x1c1c1e);
-                cloud = Color::white(0.88f); sun = Color::hex(0xffd60a);
-            } else if (i == 2) { // Clear
+            if (i == 1) { // Clear
                 bgTop = Color::hex(0xa8aeb5); bgBot = Color::hex(0x7c828a);
                 cloud = Color::white(0.75f); sun = Color::white(0.55f);
-            } else if (i == 3) { // Tinted
+            } else if (i == 2) { // Tinted
                 bgTop = acc.withAlpha(0.72f); bgBot = acc;
                 cloud = Color::white(0.92f); sun = Color::white(0.70f);
             }
@@ -176,12 +173,10 @@ Element styleSection() {
                        selected ? c.label : c.secondaryLabel, TextAlign::Center);
         });
         iconStyles.onChoose([iconStyle](int i) {
-            if (i >= 0 && i < 4) {
+            if (i >= 0 && i < 3) {
                 iconStyle.setString(kIconStyleIds[i]);
                 if (i == 0) {
                     gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-light");
-                } else if (i == 1) {
-                    gx::Key(kInterface, "icon-theme").setString("MacTahoe-blue-dark");
                 }
             }
         });
@@ -189,7 +184,7 @@ Element styleSection() {
             if (auto grid = weak.lock()) {
                 std::string cur = k.getString();
                 int idx = 0;
-                for (int i = 0; i < 4; ++i)
+                for (int i = 0; i < 3; ++i)
                     if (cur == kIconStyleIds[i]) idx = i;
                 grid->setSelected(idx);
             }
@@ -1137,52 +1132,9 @@ Element searchPanel(Context& ctx) {
         ui::section("Sayri Voice & Interaction", sayriVoiceRows),
         ui::section("Language Model (LLM Provider)", sayriLlmRows),
         ui::section("Interface & Behavior", sayriUiRows),
-        ui::section("Spotlight", {ui::toggleRow("App Search", disableExternal, "Search results from apps in the Activities Overview", true)}),
-        ui::section("Search Results", rows, "Apps can be turned off individually."),
     };
-
-    // File search locations, when the Tracker miner is installed.
-    gx::Key locations("org.freedesktop.Tracker3.Miner.Files", "index-recursive-directories");
-    if (locations) {
-        auto list = std::make_shared<ui::DynamicSection>("Search Locations", "No folders are searched.",
-                                                         "Files in these folders appear in search results.");
-        auto rebuild = [locations, list] {
-            std::vector<Element> rs;
-            for (const auto& dir : locations.getStrv()) {
-                static const std::pair<const char*, GUserDirectory> kSpecial[] = {
-                    {"&DESKTOP", G_USER_DIRECTORY_DESKTOP}, {"&DOCUMENTS", G_USER_DIRECTORY_DOCUMENTS},
-                    {"&DOWNLOAD", G_USER_DIRECTORY_DOWNLOAD}, {"&MUSIC", G_USER_DIRECTORY_MUSIC},
-                    {"&PICTURES", G_USER_DIRECTORY_PICTURES}, {"&VIDEOS", G_USER_DIRECTORY_VIDEOS}};
-                std::string path = dir == "$HOME" ? g_get_home_dir() : dir;
-                for (const auto& [token, ud] : kSpecial) {
-                    if (dir == token) path = g_get_user_special_dir(ud) ? g_get_user_special_dir(ud) : dir;
-                }
-                auto remove = Button(Icon::Minus).style(ButtonStyle::Borderless).tooltip("Remove").onClick([locations, dir] {
-                    auto v = locations.getStrv();
-                    v.erase(std::remove(v.begin(), v.end(), dir), v.end());
-                    locations.setStrv(v);
-                });
-                rs.push_back(FormRow(HStack({ui::glyph(Icon::Folder), Label(fs::path(path).filename().string()),
-                                             Label(path).secondary().font(TextStyle::Subheadline).lineLimit(1), Spacer(), remove})
-                                         .spacing(8)
-                                         .align(Alignment::Center)));
-            }
-            list->setRows(rs);
-        };
-        rebuild();
-        locations.watch(rebuild);
-        auto add = Button(Icon::Plus).style(ButtonStyle::Borderless).tooltip("Add Folder…");
-        add.onClick([&app = ctx.app, &window = ctx.window, locations] {
-            app.openFolder([locations](std::vector<std::string> paths) {
-                if (paths.empty()) return;
-                auto v = locations.getStrv();
-                if (std::find(v.begin(), v.end(), paths[0]) == v.end()) v.push_back(paths[0]);
-                locations.setStrv(v);
-            }, &window);
-        });
-        list->setAccessory(add);
-        sections.push_back(list->element());
-    }
+    (void)disableExternal;
+    (void)rows;
     return ui::page(sections);
 }
 

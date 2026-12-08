@@ -117,14 +117,14 @@ pub(crate) fn build_ui(app: &Application) {
     let apple_pop_r = apple_pop.clone();
     pop_restart.connect_clicked(move |_| {
         apple_pop_r.popdown();
-        let _ = Command::new("sh").arg("-c").arg("systemctl reboot || reboot || sudo reboot").spawn();
+        let _ = Command::new("sh").arg("-c").arg("sync && (sudo -n systemctl --no-wall -i -f reboot || sudo -n reboot -f || systemctl --no-wall -i -f reboot || reboot -f)").spawn();
     });
     let pop_shutdown = Button::with_label("Shut Down…");
     pop_shutdown.add_css_class("flat");
     let apple_pop_s = apple_pop.clone();
     pop_shutdown.connect_clicked(move |_| {
         apple_pop_s.popdown();
-        let _ = Command::new("sh").arg("-c").arg("systemctl poweroff || poweroff || sudo poweroff").spawn();
+        let _ = Command::new("sh").arg("-c").arg("sync && (sudo -n systemctl --no-wall -i -f poweroff || sudo -n poweroff -f || systemctl --no-wall -i -f poweroff || poweroff -f)").spawn();
     });
     apple_pop_box.append(&pop_restart);
     apple_pop_box.append(&pop_shutdown);

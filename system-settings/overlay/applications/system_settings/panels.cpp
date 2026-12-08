@@ -38,7 +38,7 @@ const PanelInfo kPanels[] = {
     {"printers", "Printers & Scanners", Icon::Printer, &TC::gray, 3, "print queue cups paper default printer jobs scanners", printersPanel},
 
     // 4. Accounts, Search & System Preferences
-    {"search", "Siri & Spotlight", Icon::Magnifier, &TC::purple, 4, "search providers locations spotlight siri", searchPanel},
+    {"search", "Sayri", Icon::Magnifier, &TC::purple, 4, "sayri assistant voice model llm gateway", searchPanel},
     {"users", "Users & Groups", Icon::PersonCircle, &TC::orange, 4, "account name avatar password login groups", usersPanel},
     {"datetime", "Date & Time", Icon::Clock, &TC::blue, 4, "clock timezone ntp calendar", dateTimePanel},
     {"region", "Language & Region", Icon::Globe, &TC::blue, 4, "locale formats language region", regionPanel},

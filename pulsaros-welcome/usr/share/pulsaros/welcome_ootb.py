@@ -1091,6 +1091,33 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.stack.set_visible_child_name("quick_setup")
         else:
             self.stack.set_visible_child_name("country_select")
+            # Retry GeoIP detection briefly in background in case Wi-Fi/DHCP finished after launch
+            def _retry_geoip():
+                for delay in (2, 4):
+                    time.sleep(delay)
+                    if self.stack.get_visible_child_name() != "country_select" or getattr(self, "is_customizing", False) and self.detection_successful:
+                        return
+                    if not get_active_network():
+                        continue
+                    d = detect_system_defaults()
+                    if d.get("success"):
+                        def _apply_detected():
+                            if self.stack.get_visible_child_name() == "country_select":
+                                self.defaults = d
+                                self.detection_successful = True
+                                self.selected_country = d.get("country")
+                                self.selected_language = d.get("locale")
+                                self.selected_keymap = d.get("layout")
+                                self.selected_timezone = d.get("timezone")
+                                self.is_customizing = False
+                                self.preselect_defaults()
+                                self.update_quick_setup_summary()
+                                self.stack.set_visible_child_name("quick_setup")
+                                self.update_nav_buttons()
+                            return False
+                        GLib.idle_add(_apply_detected)
+                        return
+            threading.Thread(target=_retry_geoip, daemon=True).start()
 
         self.btn_header_back.set_visible(False)
         self.preselect_defaults()
@@ -1243,28 +1270,32 @@ class OOTBWindow(Adw.ApplicationWindow):
         card.add_css_class("summary-card")
         card.set_halign(Gtk.Align.CENTER)
 
-        def make_preset_row(label_text, value_widget):
-            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-            row.set_size_request(320, 26)
+        def make_preset_row(label_text, value_widget, target_page):
+            row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+            row.set_size_request(340, 28)
             lbl_name = Gtk.Label(label=label_text)
             lbl_name.add_css_class("summary-row-label")
             lbl_name.set_halign(Gtk.Align.START)
             lbl_name.set_hexpand(True)
             value_widget.add_css_class("summary-row-value")
             value_widget.set_halign(Gtk.Align.END)
+            edit_btn = Gtk.Button(label="Edit")
+            edit_btn.add_css_class("flat")
+            edit_btn.connect("clicked", lambda *_, p=target_page: self.on_edit_express_param(p))
             row.append(lbl_name)
             row.append(value_widget)
-            return row, lbl_name
+            row.append(edit_btn)
+            return row, lbl_name, edit_btn
 
         self.val_country = Gtk.Label(label=self.selected_country or "Spain")
         self.val_language = Gtk.Label(label=get_readable_locale_name(self.selected_language or "es_ES.UTF-8"))
         self.val_keymap = Gtk.Label(label=(self.selected_keymap or "es").upper())
         self.val_timezone = Gtk.Label(label=self.selected_timezone or "Europe/Madrid")
 
-        r1, self.lbl_card_country = make_preset_row("Country / Region:", self.val_country)
-        r2, self.lbl_card_lang = make_preset_row("Language:", self.val_language)
-        r3, self.lbl_card_keymap = make_preset_row("Keyboard:", self.val_keymap)
-        r4, self.lbl_card_tz = make_preset_row("Time Zone:", self.val_timezone)
+        r1, self.lbl_card_country, _ = make_preset_row("Country / Region:", self.val_country, "country_select")
+        r2, self.lbl_card_lang, _ = make_preset_row("Language:", self.val_language, "lang_select")
+        r3, self.lbl_card_keymap, _ = make_preset_row("Keyboard:", self.val_keymap, "keymap_select")
+        r4, self.lbl_card_tz, _ = make_preset_row("Time Zone:", self.val_timezone, "timezone")
 
         card.append(r1)
         card.append(r2)
@@ -1310,6 +1341,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.is_customizing = True
         self.stack.set_visible_child_name("country_select")
         self.btn_back.set_visible(getattr(self, "detection_successful", False))
+        self.update_nav_buttons()
+
+    def on_edit_express_param(self, target_page):
+        self.is_customizing = True
+        self.stack.set_visible_child_name(target_page)
+        self.btn_back.set_visible(True)
         self.update_nav_buttons()
 
     def build_country_page(self):

@@ -35,5 +35,6 @@ Type=Application
 Categories=Utility;
 Terminal=false
 StartupNotify=true
+StartupWMClass=es.inled.pulsaros-spotlight
 Keywords=search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;
 X-GNOME-Autostart-enabled=true

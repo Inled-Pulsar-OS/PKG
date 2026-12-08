@@ -1826,35 +1826,15 @@ export const NotchNux = GObject.registerClass({
         let cfg = this._config.blur;
         this._blurCfg = cfg;
 
-        if (!cfg.enabled) {
-            // Fully off: neutral effect + let the stylesheet's opaque surface
-            // and shadow take over again. Re-enable clipped redraws (the perf
-            // optimization we suppress only while blur is on).
-            this._blurActive = false;
-            this._blurEffect.set_enabled(false);
-            this._blurEffect.radius = 0;
-            this._surface.set_style(null);
-            this._setClippedRedrawsDisabled(false);
-            return;
-        }
-
-        let p = blurPreset(cfg.preset);
-        this._blurActive = true;
-        this._blurEffect.set_enabled(true);
-        this._blurEffect.brightness = p.brightness;
-        // Radius for whichever state we're in right now; the animations pick up
-        // from this value.
-        this._blurEffect.radius = this.isExpanded ? cfg.expandedRadius : cfg.collapsedRadius;
-
-        // Make the surface translucent so the blurred backdrop shows through,
-        // tinted per the preset. We override background/border/shadow inline
-        // (set_style replaces, not merges, so we must restate the shadow). The
-        // rounded corners + radius transitions still come from the CSS class.
-        this._surface.set_style(this._blurSurfaceStyle(p));
-
-        // Blur is live: suppress clipped redraws so re-rendering content (the
-        // spinning disc, EQ bars, clock) doesn't leave stale blur outlines.
-        this._setClippedRedrawsDisabled(true);
+        // Always keep the notch solid dark black (opaque #000000), never translucent
+        this._blurActive = false;
+        this._blurEffect.set_enabled(false);
+        this._blurEffect.radius = 0;
+        this._surface.set_style(
+            'background-color: #000000; border: 0px; border-top: 0px; box-shadow: 0px 5px 14px rgba(0, 0, 0, 0.35);'
+        );
+        this._setClippedRedrawsDisabled(false);
+        return;
     }
 
     // Inline style implementing a glass preset over .notchnux-island. Kept as

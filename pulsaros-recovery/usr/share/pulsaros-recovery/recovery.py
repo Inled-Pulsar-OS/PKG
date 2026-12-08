@@ -1958,13 +1958,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         btn_restart.add_css_class("flat")
         btn_restart.connect("clicked", lambda *_: (
             apple_pop.popdown(),
-            subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-reboot 2>/dev/null || systemctl --no-wall reboot || reboot || sudo reboot"])
+            subprocess.Popen(["sh", "-c", "sync && (sudo -n systemctl --no-wall -i -f reboot || sudo -n reboot -f || systemctl --no-wall -i -f reboot || reboot -f)"])
         ))
         btn_shutdown = Gtk.Button(label="Shut Down…")
         btn_shutdown.add_css_class("flat")
         btn_shutdown.connect("clicked", lambda *_: (
             apple_pop.popdown(),
-            subprocess.Popen(["sh", "-c", "/usr/local/bin/pulsar-quiet-poweroff 2>/dev/null || systemctl --no-wall poweroff || poweroff || sudo poweroff"])
+            subprocess.Popen(["sh", "-c", "sync && (sudo -n systemctl --no-wall -i -f poweroff || sudo -n poweroff -f || systemctl --no-wall -i -f poweroff || poweroff -f)"])
         ))
         apple_pop_box.append(btn_restart)
         apple_pop_box.append(btn_shutdown)
@@ -5681,7 +5681,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     btn_ok.set_sensitive(False)
                     btn_ok.set_label("Restarting...")
                     subprocess.Popen(
-                        ["/bin/sh", "-c", "systemctl reboot --no-wall || reboot || sudo systemctl reboot || reboot -f"],
+                        ["/bin/sh", "-c", "sync && (sudo -n systemctl --no-wall -i -f reboot || sudo -n reboot -f || systemctl --no-wall -i -f reboot || reboot -f)"],
                         start_new_session=True,
                     )
 
@@ -7722,7 +7722,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
                                 os.makedirs("/mnt/boot/recovery", exist_ok=True)
                                 os.makedirs("/mnt/boot/recovery/live", exist_ok=True)
                                 if not os.path.isfile(boot_rec_dst) or os.path.getsize(boot_rec_dst) == 0:
-                                    shutil.copy2(found_rec_squash, boot_rec_dst)
+                                    copied_sz = 0
+                                    chunk_sz = 8 * 1024 * 1024
+                                    GLib.idle_add(self.update_progress, 0.80, "Deploying recovery environment: 0%")
+                                    with open(found_rec_squash, "rb") as fsrc, open(boot_rec_dst, "wb") as fdst:
+                                        while True:
+                                            chunk = fsrc.read(chunk_sz)
+                                            if not chunk:
+                                                break
+                                            fdst.write(chunk)
+                                            copied_sz += len(chunk)
+                                            pct = int((copied_sz / rec_sz) * 100) if rec_sz > 0 else 100
+                                            frac = 0.80 + ((copied_sz / rec_sz) * 0.03 if rec_sz > 0 else 0.03)
+                                            GLib.idle_add(self.update_progress, frac, f"Deploying recovery environment: {pct}%")
                                     log_msg(f"Recovery Environment SquashFS deployed to unencrypted /boot ({boot_part}) -> {boot_rec_dst}")
                                 for b_alias in ["/mnt/boot/recovery/live/filesystem.squashfs", "/mnt/boot/recovery/filesystem.squashfs", "/mnt/boot/filesystem.squashfs"]:
                                     try:
@@ -7746,7 +7758,19 @@ class RecoveryWindow(Adw.ApplicationWindow):
                         try:
                             os.makedirs("/mnt/recovery/live", exist_ok=True)
                             if not os.path.isfile(primary_rec_dst) or os.path.getsize(primary_rec_dst) == 0:
-                                shutil.copy2(found_rec_squash, primary_rec_dst)
+                                copied_sz = 0
+                                chunk_sz = 8 * 1024 * 1024
+                                GLib.idle_add(self.update_progress, 0.80, "Deploying recovery environment: 0%")
+                                with open(found_rec_squash, "rb") as fsrc, open(primary_rec_dst, "wb") as fdst:
+                                    while True:
+                                        chunk = fsrc.read(chunk_sz)
+                                        if not chunk:
+                                            break
+                                        fdst.write(chunk)
+                                        copied_sz += len(chunk)
+                                        pct = int((copied_sz / rec_sz) * 100) if rec_sz > 0 else 100
+                                        frac = 0.80 + ((copied_sz / rec_sz) * 0.03 if rec_sz > 0 else 0.03)
+                                        GLib.idle_add(self.update_progress, frac, f"Deploying recovery environment: {pct}%")
                                 log_msg(f"Recovery Environment SquashFS deployed from {found_rec_squash} -> {primary_rec_dst}")
 
                             for alias in ["/mnt/recovery/filesystem.squashfs", "/mnt/recovery/recovery/filesystem.squashfs", "/mnt/live/filesystem.squashfs"]:
