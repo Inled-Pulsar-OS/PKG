@@ -201,7 +201,10 @@ void QuickLookView::willDismiss() {
         m_player.reset();
     }
     m_videoTexture.reset();
+    m_videoTextures[0].reset();
+    m_videoTextures[1].reset();
     m_shownFrame = {};
+    m_prevFrame = {};
     if (!m_pdfTempDir.empty()) {
         std::error_code ec;
         fs::remove_all(m_pdfTempDir, ec);
@@ -224,7 +227,10 @@ void QuickLookView::setEntry(const FileEntry& e) {
         m_player.reset();
     }
     m_videoTexture.reset();
+    m_videoTextures[0].reset();
+    m_videoTextures[1].reset();
     m_shownFrame = {};
+    m_prevFrame = {};
     m_isVideo = false;
     m_videoPaused = false;
 
@@ -393,6 +399,30 @@ Rect QuickLookView::openRect() const {
 
 Rect QuickLookView::body() const { return Rect::fromLTRB(frame().x, frame().y + kHeader, frame().right(), frame().bottom()); }
 
+// Like the QuickTime player, take the next decoded frame and upload it at the very start of the frame, before the
+// panel's glass material (and the window's) blur the scene: those passes split the render pass, and uploading the
+// video in the middle of that is what made the preview show a stale frame.
+void QuickLookView::updateVideoFrame() {
+    if (!m_isVideo || !m_player || !m_player->isOpen()) return;
+    MediaPlayer::Frame f;
+    if (!m_player->takeFrame(f)) return;
+    const int next = 1 - m_videoTexIndex;
+    if (!m_videoTextures[next]) m_videoTextures[next] = VideoTexture::create();
+    if (f.uploadTo(*m_videoTextures[next])) {
+        m_videoTexIndex = next;
+        m_videoTexture = m_videoTextures[next];
+        m_prevFrame = std::move(m_shownFrame);
+        m_shownFrame = std::move(f);
+    } else {
+        m_player->disableZeroCopy();
+    }
+}
+
+void QuickLookView::draw(Painter& p) {
+    updateVideoFrame();
+    CenteredPanel::draw(p);
+}
+
 void QuickLookView::drawPanel(Painter& p) {
     const Theme& t = theme();
     const auto& c = t.colors;
@@ -416,17 +446,7 @@ void QuickLookView::drawPanel(Painter& p) {
     p.pushClip(b);
 
     if (m_isVideo) {
-        if (m_player && m_player->isOpen()) {
-            MediaPlayer::Frame f;
-            if (m_player->takeFrame(f)) {
-                if (!m_videoTexture) m_videoTexture = VideoTexture::create();
-                if (f.uploadTo(*m_videoTexture)) {
-                    m_shownFrame = std::move(f);
-                } else {
-                    m_player->disableZeroCopy();
-                }
-            }
-        }
+        // The frame was already taken and uploaded by draw() before the panel's blur passes (see there).
         p.fillRect(b, Color::black());
         if (m_videoTexture && !m_videoTexture->isEmpty()) {
             float aspect = (m_player && m_player->aspect() > 0.1) ? static_cast<float>(m_player->aspect()) : (16.0f / 9.0f);

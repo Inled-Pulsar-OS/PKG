@@ -94,6 +94,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         self.refresh_vms()
         if self.ctl:
             GLib.idle_add(self._startup_doctor)
+            GLib.timeout_add_seconds(2, self._startup_engine_check)
 
     # ------------------------------------------------------------------ UI
     def _build_ui(self):
@@ -114,6 +115,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         header.pack_end(self.new_button)
 
         self.banner = self._build_banner()
+        self.engine_banner = self._build_engine_banner()
 
         self.stack = Gtk.Stack()
         self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
@@ -123,6 +125,7 @@ class MacVmWindow(Adw.ApplicationWindow):
 
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         content.append(self.banner)
+        content.append(self.engine_banner)
         content.append(self.stack)
 
         toolbar.add_top_bar(header)
@@ -152,6 +155,83 @@ class MacVmWindow(Adw.ApplicationWindow):
         revealer.set_child(Adw.Clamp(child=bar, maximum_size=760))
         revealer.set_reveal_child(False)
         return revealer
+
+    def _build_engine_banner(self):
+        revealer = Gtk.Revealer()
+        revealer.set_transition_type(Gtk.RevealerTransitionType.SLIDE_DOWN)
+        bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        bar.add_css_class("card")
+        bar.add_css_class("macvm-banner")
+        bar.set_margin_top(8)
+        bar.set_margin_start(12)
+        bar.set_margin_end(12)
+        bar.append(Gtk.Image.new_from_icon_name("software-update-available-symbolic"))
+        texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        texts.set_hexpand(True)
+        self.engine_title = Gtk.Label(label=t("A newer reims engine is available"), xalign=0, wrap=True)
+        self.engine_title.add_css_class("heading")
+        self.engine_detail = Gtk.Label(
+            label=t("The engine in use is out of date compared with the official reims-vgpu repository."),
+            xalign=0,
+            wrap=True,
+        )
+        self.engine_detail.add_css_class("dim-label")
+        texts.append(self.engine_title)
+        texts.append(self.engine_detail)
+        bar.append(texts)
+        self.engine_later = Gtk.Button(label=t("Later"))
+        self.engine_later.set_valign(Gtk.Align.CENTER)
+        self.engine_later.connect("clicked", lambda *_a: self.engine_banner.set_reveal_child(False))
+        bar.append(self.engine_later)
+        self.engine_button = Gtk.Button(label=t("Update engine"))
+        self.engine_button.add_css_class("suggested-action")
+        self.engine_button.set_valign(Gtk.Align.CENTER)
+        self.engine_button.connect("clicked", self.update_engine)
+        bar.append(self.engine_button)
+        revealer.set_child(Adw.Clamp(child=bar, maximum_size=760))
+        revealer.set_reveal_child(False)
+        return revealer
+
+    def _startup_engine_check(self):
+        """Compare the engine in use with the official repository, off the UI thread."""
+
+        def done(result):
+            if isinstance(result, Exception):
+                return
+            _current, _latest, outdated = result
+            if outdated:
+                self.engine_banner.set_reveal_child(True)
+
+        common.run_async(backend.engine_check, done)
+        return False
+
+    def update_engine(self, *_args):
+        missing = backend.engine_update_tools_missing()
+        if missing:
+            self.toast(t("Updating needs git, cargo and patch (missing: %s)") % ", ".join(missing))
+            return
+        self.engine_button.set_sensitive(False)
+        self.engine_later.set_sensitive(False)
+        self.engine_title.set_label(t("Updating the engine…"))
+
+        def progress(line):
+            if line.startswith("==>"):
+                GLib.idle_add(self.engine_detail.set_label, line[4:])
+
+        def done(result):
+            self.engine_button.set_sensitive(True)
+            self.engine_later.set_sensitive(True)
+            ok = not isinstance(result, Exception) and result[0] == 0
+            if ok:
+                self.engine_banner.set_reveal_child(False)
+                self.toast(t("Engine updated. New VM starts use it."))
+            else:
+                self.engine_title.set_label(t("Engine update failed; the current engine was kept"))
+                self.engine_detail.set_label(
+                    (str(result) if isinstance(result, Exception) else result[1].strip().splitlines()[-1])[:200]
+                )
+
+        common.run_async(lambda: backend.update_engine(progress), done)
 
     def _build_empty_page(self):
         page = Adw.StatusPage(

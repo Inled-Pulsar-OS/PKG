@@ -1,0 +1,92 @@
+#!/bin/bash
+# ==============================================================================
+# Pulsar OS - MacOS (reims-vgpu) engine builder
+# ==============================================================================
+# Builds reims-ctl (with Pulsar's patches) and reims-util from upstream and writes
+# them, plus engine.json with the revisions used, next to each other.
+#
+# Used in two places:
+#   * the package build (build-reims.sh) with pinned revisions, into the package;
+#   * the app's "update engine" button, with the newest upstream revisions, into the
+#     user's data directory (never needs root; needs git, cargo and patch).
+#
+# Usage: engine-update [--vgpu-rev REV|latest] [--util-rev REV|latest] [--patches DIR] --output BINDIR
+# engine.json is written to the parent of BINDIR.
+# ==============================================================================
+set -euo pipefail
+
+UPSTREAM="https://github.com/steelbrain/reims-vgpu"
+UTIL_UPSTREAM="https://github.com/steelbrain/reims-util"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PATCHES=""   # optional: only the package build patches the source (the app's QEMU adapter covers the rest)
+VGPU_REV="latest"
+UTIL_REV="latest"
+OUTPUT=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --vgpu-rev) VGPU_REV="$2"; shift 2 ;;
+        --util-rev) UTIL_REV="$2"; shift 2 ;;
+        --output) OUTPUT="$2"; shift 2 ;;
+        --patches) PATCHES="$2"; shift 2 ;;
+        *) echo "unknown option: $1" >&2; exit 2 ;;
+    esac
+done
+[ -n "$OUTPUT" ] || { echo "--output is required" >&2; exit 2; }
+for tool in git cargo patch; do
+    command -v "$tool" >/dev/null || { echo "missing tool: $tool" >&2; exit 3; }
+done
+
+head_of() { git ls-remote "$1" HEAD | cut -f1; }
+[ "$VGPU_REV" = latest ] && VGPU_REV="$(head_of "$UPSTREAM")"
+[ "$UTIL_REV" = latest ] && UTIL_REV="$(head_of "$UTIL_UPSTREAM")"
+[ -n "$VGPU_REV" ] && [ -n "$UTIL_REV" ] || { echo "cannot resolve upstream revisions" >&2; exit 4; }
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+mkdir -p "$OUTPUT"
+
+fetch_rev() {  # fetch_rev URL REV DIR: a shallow checkout of one revision
+    mkdir -p "$3"
+    git -C "$3" init -q
+    git -C "$3" remote add origin "$1"
+    git -C "$3" fetch -q --depth 1 origin "$2"
+    git -C "$3" checkout -q FETCH_HEAD
+}
+
+echo "==> Fetching reims-vgpu at $VGPU_REV"
+fetch_rev "$UPSTREAM" "$VGPU_REV" "$WORK/reims-vgpu"
+
+# reims-ctl is a workspace of its own, but its build script reads the guest kext
+# set and the graphics option ROM from the repository around it. Build from a
+# copy outside the checkout so the repository's nightly-only .cargo/config.toml
+# does not apply to a stable toolchain.
+# (all of crates/: reims-ctl depends on sibling path crates, which newer upstream revisions have more of)
+mkdir -p "$WORK/build"
+cp -r "$WORK/reims-vgpu/crates" "$WORK/build/crates"
+cp -r "$WORK/reims-vgpu/guest" "$WORK/build/guest"
+cp -r "$WORK/reims-vgpu/firmware" "$WORK/build/firmware"
+
+echo "==> Patching reims-ctl"
+for p in ${PATCHES:+"$PATCHES"/*.patch}; do
+    [ -e "$p" ] || continue
+    patch -p1 -d "$WORK/build" < "$p" || { echo "patch $(basename "$p") does not apply to $VGPU_REV" >&2; exit 5; }
+done
+
+echo "==> Building reims-ctl"
+(cd "$WORK/build/crates/reims-ctl" && cargo build --release --locked)
+
+echo "==> Fetching reims-util at $UTIL_REV"
+fetch_rev "$UTIL_UPSTREAM" "$UTIL_REV" "$WORK/reims-util"
+
+echo "==> Building reims-util"
+(cd "$WORK/reims-util" && cargo build --release --locked)
+
+echo "==> Installing into $OUTPUT"
+install -m 755 "$WORK/build/crates/reims-ctl/target/release/reims-ctl" "$OUTPUT/reims-ctl"
+install -m 755 "$WORK/reims-util/target/release/reims-util" "$OUTPUT/reims-util"
+strip --strip-all "$OUTPUT/reims-ctl" "$OUTPUT/reims-util" 2>/dev/null || true
+printf '{"reims_vgpu_rev": "%s", "reims_util_rev": "%s"}\n' "$VGPU_REV" "$UTIL_REV" > "$OUTPUT/../engine.json"
+"$OUTPUT/reims-ctl" --version
+"$OUTPUT/reims-util" --version
+echo "==> Done"

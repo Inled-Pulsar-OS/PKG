@@ -88,11 +88,14 @@ public:
     void onPointerLeave() override;
     bool onScroll(const mayo::ScrollEvent& e) override;
 
+    void draw(mayo::Painter& p) override;
+
 protected:
     void willDismiss() override;
     void drawPanel(mayo::Painter& p) override;
 
 private:
+    void updateVideoFrame();
     [[nodiscard]] mayo::Rect closeRect() const;
     [[nodiscard]] mayo::Rect openRect() const;
     [[nodiscard]] mayo::Rect body() const;
@@ -117,8 +120,12 @@ private:
     float m_videoHoverX = -1.0f;
     bool m_videoDragging = false;
     std::unique_ptr<MediaPlayer> m_player;
-    std::shared_ptr<mayo::VideoTexture> m_videoTexture;
+    // Two textures, alternated per new frame: a frame is never uploaded over the texture that is on screen.
+    std::shared_ptr<mayo::VideoTexture> m_videoTextures[2];
+    int m_videoTexIndex = 0;
+    std::shared_ptr<mayo::VideoTexture> m_videoTexture;  // the one to draw (points into m_videoTextures)
     MediaPlayer::Frame m_shownFrame;
+    MediaPlayer::Frame m_prevFrame;  // the frame before: its decoder surface may still be in flight on the GPU
 };
 
 }  // namespace finder

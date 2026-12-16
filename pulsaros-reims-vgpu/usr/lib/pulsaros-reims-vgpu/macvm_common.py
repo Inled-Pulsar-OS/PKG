@@ -34,6 +34,14 @@ def _detect_language():
 _LANGUAGE = _detect_language()
 
 _ES = {
+    'A newer reims engine is available': 'Hay un motor reims más nuevo disponible',
+    'The engine in use is out of date compared with the official reims-vgpu repository.': 'El motor que se usa está obsoleto respecto al repositorio oficial de reims-vgpu.',
+    'Update engine': 'Actualizar motor',
+    'Updating the engine…': 'Actualizando el motor…',
+    'Engine updated. New VM starts use it.': 'Motor actualizado. Las próximas veces que arranques una VM lo usará.',
+    'Engine update failed; the current engine was kept': 'Falló la actualización; se mantiene el motor actual',
+    'Updating needs git, cargo and patch (missing: %s)': 'Actualizar necesita git, cargo y patch (faltan: %s)',
+    'Later': 'Más tarde',
     "MacOS": "MacOS",
     "Settings": "Ajustes",
     "New VM": "Nueva VM",
@@ -193,6 +201,14 @@ _ES = {
 }
 
 _FR = {
+    'A newer reims engine is available': 'Un moteur reims plus récent est disponible',
+    'The engine in use is out of date compared with the official reims-vgpu repository.': 'Le moteur utilisé est obsolète par rapport au dépôt officiel reims-vgpu.',
+    'Update engine': 'Mettre à jour le moteur',
+    'Updating the engine…': 'Mise à jour du moteur…',
+    'Engine updated. New VM starts use it.': "Moteur mis à jour. Les prochains démarrages de VM l'utiliseront.",
+    'Engine update failed; the current engine was kept': 'Échec de la mise à jour ; le moteur actuel est conservé',
+    'Updating needs git, cargo and patch (missing: %s)': 'La mise à jour nécessite git, cargo et patch (manquant : %s)',
+    'Later': 'Plus tard',
     "MacOS": "MacOS",
     "Settings": "Paramètres",
     "New VM": "Nouvelle VM",
@@ -354,6 +370,14 @@ _FR = {
 }
 
 _IT = {
+    'A newer reims engine is available': 'È disponibile un motore reims più recente',
+    'The engine in use is out of date compared with the official reims-vgpu repository.': 'Il motore in uso è obsoleto rispetto al repository ufficiale di reims-vgpu.',
+    'Update engine': 'Aggiorna il motore',
+    'Updating the engine…': 'Aggiornamento del motore…',
+    'Engine updated. New VM starts use it.': 'Motore aggiornato. Gli avvii successivi delle VM lo useranno.',
+    'Engine update failed; the current engine was kept': 'Aggiornamento non riuscito; il motore attuale è stato mantenuto',
+    'Updating needs git, cargo and patch (missing: %s)': "L'aggiornamento richiede git, cargo e patch (mancano: %s)",
+    'Later': 'Più tardi',
     "MacOS": "MacOS",
     "Settings": "Impostazioni",
     "New VM": "Nuova VM",

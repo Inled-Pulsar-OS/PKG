@@ -21,7 +21,11 @@ except ImportError:  # pragma: no cover - older interpreters
 
 # reims-ctl and reims-util ship inside this package; the app runs those copies and
 # never downloads or builds anything from third parties at run time.
-BUNDLE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin")
+PACKAGE_DIR = os.path.dirname(os.path.abspath(__file__))
+BUNDLE_DIR = os.path.join(PACKAGE_DIR, "bin")
+ENGINE_UPDATER = os.path.join(PACKAGE_DIR, "engine-update")
+QEMU_WRAPPER = os.path.join(PACKAGE_DIR, "qemu-wrapper")
+VGPU_UPSTREAM = "https://github.com/steelbrain/reims-vgpu"
 
 CARGO_BIN = os.path.expanduser("~/.cargo/bin")
 EXTRA_BIN_DIRS = (CARGO_BIN, os.path.expanduser("~/.local/bin"), "/usr/local/bin")
@@ -62,9 +66,24 @@ def find_binary(name):
     return None
 
 
+def user_engine_dir():
+    """Where an engine updated from the app lives (it wins over the packaged one)."""
+    return os.path.join(_data_home(), "pulsar-macvm", "engine")
+
+
+def engine_bin_dir():
+    """The directory reims-ctl/reims-util are run from: the user's updated engine, else the package's."""
+    user_bin = os.path.join(user_engine_dir(), "bin")
+    for name in ("reims-ctl", "reims-util"):
+        path = os.path.join(user_bin, name)
+        if not (os.path.isfile(path) and os.access(path, os.X_OK)):
+            return BUNDLE_DIR
+    return user_bin
+
+
 def bundled(name):
     """The executable of `name` shipped with this package, if it is there."""
-    candidate = os.path.join(BUNDLE_DIR, name)
+    candidate = os.path.join(engine_bin_dir(), name)
     if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
         return candidate
     return None
@@ -124,10 +143,12 @@ def child_env():
     util = util_path()
     if util:
         env["REIMS_CTL_UTIL"] = util
-    env["PATH"] = BUNDLE_DIR + os.pathsep + env.get("PATH", "")
+    env["PATH"] = engine_bin_dir() + os.pathsep + env.get("PATH", "")
     qemu = qemu_path()
     if qemu and not accelerated_qemu():
-        env["REIMS_CTL_QEMU"] = qemu
+        # Through the adapter, which spells reims-ctl's QEMU arguments the way the installed QEMU wants them.
+        env["PULSAR_REAL_QEMU"] = qemu
+        env["REIMS_CTL_QEMU"] = QEMU_WRAPPER if os.access(QEMU_WRAPPER, os.X_OK) else qemu
     return env
 
 
@@ -157,8 +178,11 @@ def host_defaults():
     }
 
 
-def run(args, timeout=180):
+def run(args, timeout=180, extra_env=None):
     """Run a command, stdin closed (so nothing can prompt), stdout+stderr merged."""
+    env = child_env()
+    if extra_env:
+        env.update(extra_env)
     return subprocess.run(
         args,
         stdin=subprocess.DEVNULL,
@@ -167,7 +191,7 @@ def run(args, timeout=180):
         text=True,
         errors="replace",
         timeout=timeout,
-        env=child_env(),
+        env=env,
     )
 
 
@@ -282,19 +306,23 @@ def read_vm_config(directory):
     }
 
 
-def stdout_of(name, *args, timeout=120):
+def stdout_of(name, *args, timeout=120, extra_env=None):
     """Run `reims-ctl ARGS...` and return its output; raises on failure."""
     ctl = ctl_path()
     if not ctl:
         raise RuntimeError("reims-ctl not found")
-    result = run([ctl, name, *args], timeout=timeout)
+    result = run([ctl, name, *args], timeout=timeout, extra_env=extra_env)
     if result.returncode != 0:
         raise RuntimeError(result.stdout.strip() or "reims-ctl %s failed" % name)
     return result.stdout
 
 
 def start_vm(name):
-    return stdout_of("start", name, timeout=300)
+    # A VM set to "borderless" fills the screen; the QEMU adapter adds that to the display when the
+    # reims-ctl in use does not (newer upstream revisions leave it out).
+    config = read_vm_config(os.path.join(_data_home(), "reims-ctl", "vms", name))
+    extra = {"PULSAR_QEMU_FULLSCREEN": "1"} if config.get("borderless") else None
+    return stdout_of("start", name, timeout=300, extra_env=extra)
 
 
 def stop_vm(name, force=False):
@@ -385,3 +413,88 @@ def set_command(
         "--audio=%s" % ("true" if audio else "false"),
         "--network=%s" % ("true" if network else "false"),
     ]
+
+
+# --------------------------------------------------------------------------- engine updates
+def engine_revision():
+    """The reims-vgpu revision of the engine in use (None when unknown)."""
+    path = os.path.join(os.path.dirname(engine_bin_dir()), "engine.json")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle).get("reims_vgpu_rev")
+    except (OSError, ValueError):
+        return None
+
+
+def latest_upstream_revision(timeout=15):
+    """HEAD of the official reims-vgpu repository, or None when it cannot be reached."""
+    git = shutil.which("git")
+    if not git:
+        return None
+    try:
+        result = subprocess.run(
+            [git, "ls-remote", VGPU_UPSTREAM, "HEAD"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=timeout,
+            env=dict(os.environ, GIT_TERMINAL_PROMPT="0"),
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    line = result.stdout.strip().split("\n")[0] if result.returncode == 0 else ""
+    revision = line.split("\t")[0].strip()
+    return revision if len(revision) == 40 else None
+
+
+def engine_check():
+    """(in use, newest upstream, outdated). `outdated` is False when either is unknown."""
+    current = engine_revision()
+    latest = latest_upstream_revision()
+    return current, latest, bool(current and latest and current != latest)
+
+
+def engine_update_tools_missing():
+    """Names of the tools the in-app update needs (git, cargo, patch) that are not installed."""
+    path = os.pathsep.join([CARGO_BIN, os.environ.get("PATH", "")])
+    return [tool for tool in ("git", "cargo", "patch") if not shutil.which(tool, path=path)]
+
+
+def update_engine(on_line):
+    """Build the newest upstream engine into the user's data directory. Returns (status, output).
+
+    It is built beside the current one and swapped in only when everything succeeded, so a failed update
+    (a patch that no longer applies, no network) leaves the working engine untouched.
+    """
+    final = user_engine_dir()
+    staging = final + ".new"
+    shutil.rmtree(staging, ignore_errors=True)
+    os.makedirs(os.path.join(staging, "bin"), exist_ok=True)
+    env_path = os.pathsep.join([CARGO_BIN, os.environ.get("PATH", "")])
+    process = subprocess.Popen(
+        [ENGINE_UPDATER, "--output", os.path.join(staging, "bin")],
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        errors="replace",
+        bufsize=1,
+        env=dict(os.environ, PATH=env_path),
+    )
+    lines = []
+    for raw in process.stdout:
+        line = raw.rstrip("\n")
+        lines.append(line)
+        on_line(line)
+    process.stdout.close()
+    status = process.wait()
+    if status == 0:
+        shutil.rmtree(final + ".old", ignore_errors=True)
+        if os.path.isdir(final):
+            os.rename(final, final + ".old")
+        os.rename(staging, final)
+        shutil.rmtree(final + ".old", ignore_errors=True)
+    else:
+        shutil.rmtree(staging, ignore_errors=True)
+    return status, "\n".join(lines)

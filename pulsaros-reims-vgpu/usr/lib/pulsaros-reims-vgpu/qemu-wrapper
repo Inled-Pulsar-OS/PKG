@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""
+Pulsar OS - MacOS: QEMU argument adapter for reims-ctl.
+
+reims-ctl (any upstream revision) builds a QEMU command line for the QEMU reims-vgpu ships. The distro QEMU
+differs in a few details, and this wrapper (set as REIMS_CTL_QEMU by the app) rewrites the arguments for the
+QEMU actually installed, so a newer reims-ctl works without patching its source:
+
+  * pcie-root-port `speed=`/`width=`  ->  `x-speed=`/`x-width=` on QEMU releases that name them that way;
+  * virtio-sound-pci `input-streams=` ->  `x-input-streams=`, or the input device is left out when absent;
+  * `-display gtk[,full-screen=on]`   ->  with `zoom-to-fit=on` (and `full-screen=on` when the app sets
+    PULSAR_QEMU_FULLSCREEN for a borderless VM), so the guest picture fills the window/screen
+    (macOS with no driver for the virtual GPU keeps the size it boots with).
+
+Set PULSAR_QEMU_WRAPPER_DRYRUN=1 to print the resulting command instead of running it.
+"""
+import os
+import shutil
+import subprocess
+import sys
+
+_HELP = {}
+
+
+def real_qemu():
+    path = os.environ.get("PULSAR_REAL_QEMU")
+    if path and os.access(path, os.X_OK):
+        return path
+    me = os.path.realpath(__file__)
+    for directory in os.environ.get("PATH", "").split(os.pathsep):
+        candidate = os.path.join(directory, "qemu-system-x86_64")
+        if os.access(candidate, os.X_OK) and os.path.realpath(candidate) != me:
+            return candidate
+    sys.exit("qemu-wrapper: qemu-system-x86_64 not found")
+
+
+def device_help(qemu, device):
+    if device not in _HELP:
+        try:
+            _HELP[device] = subprocess.run(
+                [qemu, "-device", device + ",help"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                text=True, timeout=20,
+            ).stdout
+        except (OSError, subprocess.SubprocessError):
+            _HELP[device] = ""
+    return _HELP[device]
+
+
+def has_prop(text, name):
+    return any(line.strip().startswith(name + "=") for line in text.splitlines())
+
+
+def adapt_device(qemu, spec):
+    """The adapted `-device` value, or None to leave the device out."""
+    kind = spec.split(",", 1)[0]
+    if kind == "pcie-root-port":
+        text = device_help(qemu, kind)
+        if text and has_prop(text, "x-speed") and not has_prop(text, "speed"):
+            spec = spec.replace(",speed=", ",x-speed=").replace(",width=", ",x-width=")
+        elif text and not has_prop(text, "speed") and not has_prop(text, "x-speed"):
+            spec = ",".join(p for p in spec.split(",") if not p.startswith(("speed=", "width=")))
+    elif kind == "virtio-sound-pci" and "input-streams=" in spec:
+        text = device_help(qemu, kind)
+        if text:
+            if has_prop(text, "x-input-streams") and not has_prop(text, "input-streams"):
+                spec = spec.replace("input-streams=", "x-input-streams=")
+            elif not has_prop(text, "input-streams") and not has_prop(text, "x-input-streams"):
+                return None
+    return spec
+
+
+def adapt(qemu, argv):
+    out = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        nxt = argv[i + 1] if i + 1 < len(argv) else None
+        if arg == "-device" and nxt is not None and not nxt.endswith(",help"):
+            spec = adapt_device(qemu, nxt)
+            if spec is not None:
+                out += ["-device", spec]
+            i += 2
+            continue
+        if arg == "-display" and nxt is not None and (nxt == "gtk" or nxt.startswith("gtk,")):
+            if "zoom-to-fit=" not in nxt:
+                nxt += ",zoom-to-fit=on"
+            if os.environ.get("PULSAR_QEMU_FULLSCREEN") and "full-screen=" not in nxt:
+                nxt += ",full-screen=on"
+            out += ["-display", nxt]
+            i += 2
+            continue
+        out.append(arg)
+        i += 1
+    return out
+
+
+def main():
+    qemu = real_qemu()
+    argv = adapt(qemu, sys.argv[1:])
+    if os.environ.get("PULSAR_QEMU_WRAPPER_DRYRUN"):
+        print(" ".join([qemu] + argv))
+        return
+    os.execv(qemu, [qemu] + argv)
+
+
+if __name__ == "__main__":
+    main()

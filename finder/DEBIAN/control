@@ -1,5 +1,5 @@
 Package: finder
-Version: 0.1.8
+Version: 0.1.9
 Section: utils
 Priority: optional
 Architecture: amd64
@@ -9,7 +9,7 @@ Recommends: libvulkan1, ffmpeg, poppler-utils
 Suggests: pulsaros-flydrop
 Provides: mayo-finder
 Conflicts: mayo-finder
-Replaces: mayo-finder
+Replaces: mayo-finder, nautilus
 Description: Finder file manager for Pulsar OS
  macOS Finder-style file manager with Icons, List and Columns views,
  spacebar Quick Look preview and thumbnail generation for images,

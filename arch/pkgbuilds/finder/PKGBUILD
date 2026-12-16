@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=finder
 pkgver=0.1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Finder file manager and native file chooser portal for Pulsar OS"
 arch=('x86_64')
 url="https://github.com/skjsbsnq/Forma"
@@ -27,4 +27,39 @@ package() {
     if [ -d "$srcdir/staging" ]; then
         cp -r "$srcdir/staging"/* "$pkgdir/"
     fi
+
+    # org.freedesktop.FileManager1 ("Show in folder" from Kdenlive, file-roller, browsers...) must be served by
+    # Finder, but a Nautilus package may own the same D-Bus service file (a pacman file conflict). So the file is
+    # not shipped in place: a hook installs it after every transaction that touches either package, which also
+    # takes the interface over from a Nautilus that is installed (or later installed/updated) on the system.
+    install -Dm644 "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service" \
+        "$pkgdir/usr/share/pulsar-finder-portal/org.freedesktop.FileManager1.service"
+    rm -f "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service"
+    install -Dm755 /dev/stdin "$pkgdir/usr/lib/pulsar-finder-portal/install-filemanager1-service" << 'EOF_SCRIPT'
+#!/bin/sh
+# Make Finder the owner of org.freedesktop.FileManager1 (see the finder PKGBUILD).
+SRC=/usr/share/pulsar-finder-portal/org.freedesktop.FileManager1.service
+DST=/usr/share/dbus-1/services/org.freedesktop.FileManager1.service
+if [ -x /usr/lib/pulsar-finder-portal/pulsar-filemanager1 ] && [ -f "$SRC" ]; then
+    cmp -s "$SRC" "$DST" || install -Dm644 "$SRC" "$DST"
+elif [ -f "$DST" ] && grep -q pulsar-filemanager1 "$DST"; then
+    rm -f "$DST"   # Finder was removed: do not leave a service that points to nothing
+fi
+exit 0
+EOF_SCRIPT
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/libalpm/hooks/pulsar-finder-filemanager1.hook" << 'EOF_HOOK'
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Path
+Target = usr/share/dbus-1/services/org.freedesktop.FileManager1.service
+Target = usr/share/pulsar-finder-portal/org.freedesktop.FileManager1.service
+Target = usr/lib/pulsar-finder-portal/pulsar-filemanager1
+
+[Action]
+Description = Finder: serving org.freedesktop.FileManager1 ...
+When = PostTransaction
+Exec = /usr/lib/pulsar-finder-portal/install-filemanager1-service
+EOF_HOOK
 }

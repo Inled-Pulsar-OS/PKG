@@ -12,6 +12,8 @@ chmod 0644 "$STAGE_DIR/usr/lib/pulsaros-reims-vgpu/macvm_common.py" 2>/dev/null 
 chmod 0644 "$STAGE_DIR/usr/lib/pulsaros-reims-vgpu/reims_backend.py" 2>/dev/null || true
 chmod 0644 "$STAGE_DIR/usr/share/applications/es.pulsaros.MacVM.desktop" 2>/dev/null || true
 chmod 0755 "$STAGE_DIR/usr/lib/pulsaros-reims-vgpu/bin/"* 2>/dev/null || true
+chmod 0755 "$STAGE_DIR/usr/lib/pulsaros-reims-vgpu/engine-update" 2>/dev/null || true
+chmod 0755 "$STAGE_DIR/usr/lib/pulsaros-reims-vgpu/qemu-wrapper" 2>/dev/null || true
 chmod 0644 "$STAGE_DIR/usr/share/icons/hicolor/"*x*/apps/*.png 2>/dev/null || true
 
 # Clean pycache
