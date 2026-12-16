@@ -69,10 +69,22 @@ if [ -f "$FORMA_DIR/applications/finder/portal/mimeapps.list" ]; then
         "$STAGE_DIR/usr/share/applications/mimeapps.list"
 fi
 
+# gnome-session's gnome-mimeapps.list (desktop-specific, higher priority than mimeapps.list) points archives to
+# Nautilus; /etc/xdg is read first, so this keeps archives in File Roller and folders in Finder.
+if [ -f "$FORMA_DIR/applications/finder/portal/gnome-mimeapps.list" ]; then
+    install -Dm644 "$FORMA_DIR/applications/finder/portal/gnome-mimeapps.list" \
+        "$STAGE_DIR/etc/xdg/gnome-mimeapps.list"
+fi
+
 # XDG Desktop Portal backend
 if [ -f "$FORMA_DIR/applications/finder/portal/pulsar-finder-portal" ]; then
     install -Dm755 "$FORMA_DIR/applications/finder/portal/pulsar-finder-portal" \
         "$STAGE_DIR/usr/lib/pulsar-finder-portal/pulsar-finder-portal"
+    # org.freedesktop.FileManager1 ("Show in folder" from Kdenlive, file-roller, browsers...) handled by Finder
+    install -Dm755 "$FORMA_DIR/applications/finder/portal/pulsar-filemanager1" \
+        "$STAGE_DIR/usr/lib/pulsar-finder-portal/pulsar-filemanager1"
+    install -Dm644 "$FORMA_DIR/applications/finder/portal/org.freedesktop.FileManager1.service" \
+        "$STAGE_DIR/usr/share/dbus-1/services/org.freedesktop.FileManager1.service"
     install -Dm644 "$FORMA_DIR/applications/finder/portal/org.freedesktop.impl.portal.desktop.finder.service" \
         "$STAGE_DIR/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.finder.service"
     install -Dm644 "$FORMA_DIR/applications/finder/portal/finder.portal" \

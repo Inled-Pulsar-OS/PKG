@@ -2325,7 +2325,7 @@ int main(int argc, char** argv) {
                             .withIcon(Icon::Magnifier).withShortcut("Space"));
         items.push_back(MenuItem(tr("Get Info"), showInfo).withIcon(Icon::Info).withShortcut("Ctrl+I"));
         items.push_back(MenuItem(tr("Properties"), showInfo).withIcon(Icon::Gear).withShortcut("Ctrl+I"));
-        items.push_back(MenuItem(tr("Rename"), renameSelected).withIcon(Icon::Pencil).withShortcut("Enter").disabled(!single || trashed));
+        items.push_back(MenuItem(tr("Rename"), renameSelected).withIcon(Icon::Pencil).withShortcut("F2").disabled(!single || trashed));
         items.push_back(MenuItem(tr("Duplicate"), duplicate).withIcon(Icon::DocOnDoc).withShortcut("Ctrl+D").disabled(!isRealFolder() || trashed));
         items.push_back(MenuItem::separator());
         items.push_back(MenuItem(tr("Copy"), [&, paths] { copyPaths(paths, false); }).withShortcut("Ctrl+C"));

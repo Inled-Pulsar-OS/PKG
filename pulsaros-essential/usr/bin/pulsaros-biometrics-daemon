@@ -733,6 +733,22 @@ def activate_face_scan(username=None):
         return True
     return False
 
+def _any_session_locked():
+    """True if logind reports a user session with LockedHint=yes (screen locked)."""
+    try:
+        out = subprocess.run(["loginctl", "list-sessions", "--no-legend"], capture_output=True, text=True, timeout=3).stdout
+        for line in out.splitlines():
+            parts = line.split()
+            if not parts:
+                continue
+            r = subprocess.run(["loginctl", "show-session", parts[0], "-p", "LockedHint", "--value"],
+                               capture_output=True, text=True, timeout=3)
+            if r.stdout.strip() == "yes":
+                return True
+    except Exception:
+        return True  # unknown: behave as before and start
+    return False
+
 def sleep_monitor_loop():
     log("Sleep/Wake monitor loop started.")
     while True:
@@ -768,7 +784,13 @@ def sleep_monitor_loop():
                             on_sddm = (state.verify_source == "sddm")
                         eff_user = get_effective_system_user()
                         log(f"Activating biometrics on wake for '{eff_user}' (on_sddm={on_sddm})")
-                        start_verification(eff_user, source="wake", auto_face=on_sddm)
+                        # The lock screen (shell) also sends /verify/start on wake. Use the same
+                        # source with auto_face=True so the two requests dedupe instead of the
+                        # daemon's later "wake" request restarting verification with Face ID paused.
+                        if on_sddm or _any_session_locked():
+                            start_verification(eff_user, source=("sddm" if on_sddm else "lockscreen"), auto_face=True)
+                        else:
+                            log("Wake with no locked session: not starting biometrics")
             proc.wait()
         except Exception as e:
             time.sleep(3)

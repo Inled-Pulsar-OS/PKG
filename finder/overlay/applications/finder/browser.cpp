@@ -570,9 +570,16 @@ bool FileView::onKeyDown(const KeyEvent& e) {
         case Key::End:
             if (!items.empty()) next = items.back()->path;
             break;
-        case Key::Enter:
-            if (b.renameSelection) b.renameSelection();
+        case Key::Enter: {
+            // Enter opens the selection (like double-click / Nautilus); F2 renames.
+            if (b.open) {
+                std::vector<FileEntry> toOpen;
+                for (const auto& path : b.selection)
+                    if (const auto* sel = entry(path)) toOpen.push_back(*sel);  // copies: open() may reload the listing
+                for (const auto& sel : toOpen) b.open(sel);
+            }
             return true;
+        }
         case Key::Space:
             if (b.quickLook) b.quickLook();
             return true;

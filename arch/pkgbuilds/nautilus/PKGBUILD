@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=nautilus
 pkgver=48.7
-pkgrel=2
+pkgrel=3
 epoch=1
 pkgdesc="GNOME Files (Finder) with Pulsar OS macOS customization"
 url="https://inled.es"
@@ -63,4 +63,7 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" meson install -C build
+  # org.freedesktop.FileManager1 belongs to Finder (finder package): if Nautilus owned it, every
+  # "Show in folder" request (Kdenlive, file-roller, ...) would start Nautilus.
+  rm -f "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service"
 }

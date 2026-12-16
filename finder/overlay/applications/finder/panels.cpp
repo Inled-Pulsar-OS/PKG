@@ -452,12 +452,10 @@ void QuickLookView::drawPanel(Painter& p) {
         const float hudR = 25.0f;
         Rect hudRect{b.center().x - hudW * 0.5f, b.bottom() - 56.0f, hudW, hudH};
         p.drawShadow(hudRect, hudR, Color::black(0.45f), 24.0f, {0, 8});
-        MaterialStyle ms = t.material(Material::Popover);
-        ms.tint = Color::rgb8(28, 28, 32, 0.70f);
-        ms.saturation = 1.4f;
-        ms.highlight = Color::white(0.20f);
-        ms.border = Color::white(0.12f);
-        p.drawMaterial(hudRect, hudR, ms);
+        // Flat translucent fill instead of a Material: a Material blurs the framebuffer behind it, and doing
+        // that over a video that changes every frame makes the preview flicker. The cheap fill is stable.
+        p.fillRoundedRect(hudRect, hudR, Color::white(0.14f));
+        p.fillRoundedRect(hudRect.inset(1.0f), hudR - 1.0f, Color::rgb8(28, 28, 32, 0.78f));
 
         double pos = m_player ? m_player->position() : 0;
         double dur = m_player ? m_player->duration() : 0;
