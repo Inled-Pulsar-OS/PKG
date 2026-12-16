@@ -21,6 +21,7 @@ struct AppChoice {
     std::string name;
     std::string icon;
     bool current = false;  ///< the application items of this kind currently open with
+    bool recommended = true;  ///< false: a generic application that can open any file ("Other Applications")
 };
 
 /// Applications that can open the item, the current default first.
@@ -75,6 +76,11 @@ private:
     FileEntry m_entry;
     std::vector<AppChoice> m_choices;
     std::vector<std::shared_ptr<mayo::ImageData>> m_icons;
+    struct Row {
+        int choice = -1;     ///< index into m_choices, or -1 for a section heading
+        std::string title;   ///< the heading's text
+    };
+    std::vector<Row> m_rows;  ///< what the list shows: "Recommended", its apps, "Other Applications", theirs
     std::function<std::string(const std::string& id, bool remember)> m_onOpen;
     std::function<void()> m_onDone;
     bool m_remember = false;

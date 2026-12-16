@@ -116,6 +116,7 @@ private:
     std::string m_pdfTempDir;
 
     bool m_isVideo = false;
+    bool m_loaded = false;  // the current entry's player/pages exist (cleared by willDismiss)
     bool m_videoPaused = false;
     float m_videoHoverX = -1.0f;
     bool m_videoDragging = false;

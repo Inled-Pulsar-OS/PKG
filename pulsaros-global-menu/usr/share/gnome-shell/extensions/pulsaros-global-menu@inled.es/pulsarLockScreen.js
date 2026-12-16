@@ -50,6 +50,9 @@ export const LockScreen = GObject.registerClass({
         this._fpPulseTimerId = 0;
         this._matchedTimeoutId = 0;
         this._hasFace = false;
+        this._lastUnlockMs = 0;      // monotonic ms of the last unlock (guards automatic re-locks)
+        this._wakeBioTimerId = 0;    // delayed biometrics re-arm after resume
+        this._bioGen = 0;            // bumps on every unlock: stale async results are ignored
         this._hasFp = false;
 
         this._bgSettings = new Gio.Settings({ schema_id: 'org.gnome.desktop.background' });
@@ -81,12 +84,14 @@ export const LockScreen = GObject.registerClass({
             let type = event.type();
             if (type === Clutter.EventType.KEY_PRESS || 
                 type === Clutter.EventType.BUTTON_PRESS) {
+                this._onWakeActivity();
                 this._unblankDisplay();
                 this._resetLockscreenIdleTimers();
             } else if (type === Clutter.EventType.MOTION) {
                 let now = GLib.get_monotonic_time();
                 if (now - lastMotionTime > 500000) { // 500ms throttle
                     lastMotionTime = now;
+                    this._onWakeActivity();
                     if (this._isDisplayBlanked) {
                         this._unblankDisplay();
                     }
@@ -109,6 +114,7 @@ export const LockScreen = GObject.registerClass({
                     try {
                         let [aboutToSleep] = params.recursiveUnpack();
                         if (aboutToSleep) {
+                            this._cancelWakeBiometrics();
                             this._stopBiometrics();
                             this._stopLockscreenIdleTimers();
                         } else {
@@ -116,7 +122,9 @@ export const LockScreen = GObject.registerClass({
                                 this._unblankDisplay();
                                 // Wake-up may be spurious: only arm display-off, suspend needs real activity
                                 this._resetLockscreenIdleTimers(false);
-                                GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
+                                this._cancelWakeBiometrics();
+                                this._wakeBioTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
+                                    this._wakeBioTimerId = 0;
                                     if (this._isLocked) {
                                         this._startBiometrics(true);
                                     }
@@ -133,6 +141,30 @@ export const LockScreen = GObject.registerClass({
         
         this._cachedWallpaperUrl = this._getWallpaperUrl();
         this._onSizeChanged();
+    }
+
+    _cancelWakeBiometrics() {
+        if (this._wakeBioTimerId) {
+            GLib.source_remove(this._wakeBioTimerId);
+            this._wakeBioTimerId = 0;
+        }
+    }
+
+    _nowMs() {
+        return Math.floor(GLib.get_monotonic_time() / 1000);
+    }
+
+    // Automatic lock requests (resume, logind Lock signal, shield idle activation).
+    // A real wake-up always finds the overlay still locked, so any such request that
+    // arrives right after the user unlocked is a late/duplicate event: ignore it.
+    lockAuto(reason) {
+        let sinceUnlock = this._nowMs() - this._lastUnlockMs;
+        if (!this._isLocked && this._lastUnlockMs && sinceUnlock < 5000) {
+            console.log(`[LockScreen] ignored automatic lock (${reason}) ${sinceUnlock}ms after unlock`);
+            return;
+        }
+        console.log(`[LockScreen] automatic lock requested: ${reason}`);
+        this.lock();
     }
 
     _setPowerSaveMode(mode) {
@@ -165,6 +197,26 @@ export const LockScreen = GObject.registerClass({
         if (!this._isLocked || this._isDisplayBlanked) return;
         this._isDisplayBlanked = true;
         this._setPowerSaveMode(3);
+    }
+
+    // First activity after the lock screen sat idle (display off, or just left alone): start scanning the
+    // face right away instead of waiting for a click on the Face ID icon. Real suspend/resume is handled
+    // by PrepareForSleep above; a display that only went to sleep never goes through it.
+    _onWakeActivity() {
+        if (!this._isLocked) return;
+        let now = GLib.get_monotonic_time() / 1000;
+        let idleMs = now - (this._lastLockActivityMs || 0);
+        this._lastLockActivityMs = now;
+        let wasIdle = this._isDisplayBlanked || idleMs > 5000;
+        if (!wasIdle) return;
+        if (this._faceState === 'matched' || this._faceState === 'scanning') return;
+        if (this._wakeBioTimerId) return;  // a resume re-arm is already pending
+        this._wakeBioTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+            this._wakeBioTimerId = 0;
+            if (this._isLocked && this._faceState !== 'matched' && this._faceState !== 'scanning')
+                this._startBiometrics(true);
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     _unblankDisplay() {
@@ -1081,6 +1133,8 @@ export const LockScreen = GObject.registerClass({
     }
     
     lock() {
+        if (!this._isLocked)
+            console.log(`[LockScreen] lock() from: ${new Error().stack}`);
         if (this._isLocked) {
             // Already locked: ensure top of uiGroup stack and refocus the entry.
             try {
@@ -1163,6 +1217,9 @@ export const LockScreen = GObject.registerClass({
     unlock() {
         if (!this._isLocked) return;
         this._isLocked = false;
+        this._lastUnlockMs = this._nowMs();
+        this._bioGen++;
+        this._cancelWakeBiometrics();
         this.visible = false;
         this.opacity = 0;
         this.reactive = false;
@@ -1564,13 +1621,31 @@ export const LockScreen = GObject.registerClass({
             this._bioStatusLabel.text = isSpanish ? 'Pulsa para activar Face ID o usa la huella' : 'Click to activate Face ID or use fingerprint';
         }
         
-        try {
-            let proc = Gio.Subprocess.new(
-                ['curl', '-s', '-X', 'POST', `http://127.0.0.1:39281/verify/start?user=${encodeURIComponent(username)}&source=lockscreen&face=${autoScanFace ? 1 : 0}`],
-                Gio.SubprocessFlags.NONE
-            );
-            proc.wait_async(null, null);
-        } catch (e) {}
+        // The biometrics daemon can still be re-initialising right after resume: retry
+        // while the same lock session is active instead of silently giving up.
+        let gen = this._bioGen;
+        let attempt = 0;
+        const sendStart = () => {
+            try {
+                let proc = Gio.Subprocess.new(
+                    ['curl', '-s', '-f', '--max-time', '3', '-X', 'POST', `http://127.0.0.1:39281/verify/start?user=${encodeURIComponent(username)}&source=lockscreen&face=${autoScanFace ? 1 : 0}`],
+                    Gio.SubprocessFlags.NONE
+                );
+                proc.wait_async(null, (p, res) => {
+                    try {
+                        p.wait_finish(res);
+                        if (!p.get_successful() && ++attempt < 10 && this._isLocked && gen === this._bioGen) {
+                            GLib.timeout_add(GLib.PRIORITY_DEFAULT, 600, () => {
+                                if (this._isLocked && gen === this._bioGen)
+                                    sendStart();
+                                return GLib.SOURCE_REMOVE;
+                            });
+                        }
+                    } catch (e) {}
+                });
+            } catch (e) {}
+        };
+        sendStart();
 
         let glanceStep = 0;
         let glanceOffsets = [

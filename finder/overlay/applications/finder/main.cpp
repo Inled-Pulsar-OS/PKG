@@ -1418,23 +1418,6 @@ int main(int argc, char** argv) {
             true)
             ->show(*page->host());
     };
-    auto showNoDefaultAppAlert = [&](const std::string& path) {
-        if (!page->host()) return;
-        const std::string name = displayName(path);
-        const std::string type = mimeTypeFor(path);
-        const std::string label = mimeTypeLabel(type);
-        std::make_shared<AlertView>(
-            tr("No application available for ") + "“" + name + "”.",
-            tr("There is no default application for this file type. You can choose one using Open With."),
-            std::vector<AlertButton>{{tr("Cancel"), {}},
-                                     {tr("Open With…"),
-                                      [&, path] {
-                                          if (auto entry = statEntry(path)) showOpenWith(*entry);
-                                      },
-                                      ButtonStyle::Prominent}},
-            true)
-            ->show(*page->host());
-    };
     openPath = [&](const std::string& path) {
         // Demo runs must not start programs, but the two failure modes before a launch (no execute bit, no
         // default application) are exactly what the screenshots should show, so they are checked here too.
@@ -1445,7 +1428,7 @@ int main(int argc, char** argv) {
                 return;
             }
             if (defaultApplicationId(path).empty()) {
-                showNoDefaultAppAlert(path);
+                if (auto entry = statEntry(path)) showOpenWith(*entry);
                 return;
             }
             return;
@@ -1471,20 +1454,26 @@ int main(int argc, char** argv) {
                 true)
                 ->show(*page->host());
         } else if (result.noDefaultApp) {
-            std::make_shared<AlertView>(
-                tr("No application available for ") + "“" + name + "”.",
-                tr("There is no default application for this file type. You can choose one using Open With."),
-                std::vector<AlertButton>{{tr("Cancel"), {}},
-                                         {tr("Open With…"),
-                                          [&, path] {
-                                              if (auto entry = statEntry(path)) showOpenWith(*entry);
-                                          },
-                                          ButtonStyle::Prominent}},
-                true)
-                ->show(*page->host());
+            // No application is associated: go straight to the chooser (no scary intermediate alert).
+            if (auto entry = statEntry(path)) showOpenWith(*entry);
         } else {
             showAlert(tr("Cannot open") + " “" + name + "”。", result.error);
         }
+    };
+
+    auto selectAfterOp = [&](const std::vector<std::string>& paths) {
+        reload();
+        std::vector<std::string> visible;
+        for (const auto& path : paths) {
+            if (parentPath(path) == browser->path) visible.push_back(path);
+        }
+        // A cancelled task or navigation during work must not erase the current folder's selection.
+        if (!visible.empty()) {
+            browser->selection = std::set<std::string>(visible.begin(), visible.end());
+            browser->lead = browser->anchor = visible.front();
+            revealLater(visible.front());
+        }
+        browser->notifySelection();
     };
 
     browser->open = [&](const FileEntry& e) {
@@ -1496,6 +1485,12 @@ int main(int argc, char** argv) {
             if (pickerMode && !saveMode) {
                 std::cout << e.path << std::endl;
                 std::exit(0);
+            }
+            // An archive's default action is to extract it (Finder does it itself, no archive manager window),
+            // and the result is selected; "Open With" still offers File Roller & co.
+            if ((!demo || std::getenv("MAYO_DEMO_EXTRACT")) && !pickerMode && canExtractArchives({e.path})) {
+                ops.extract({e.path}, {}, selectAfterOp);
+                return;
             }
             openPath(e.path);  // itself a no-op for real launches in demo mode
         }
@@ -1516,20 +1511,6 @@ int main(int argc, char** argv) {
         if (paths.size() == 1) navigateTo(parentPath(paths.front()), paths.front(), true);
     };
 
-    auto selectAfterOp = [&](const std::vector<std::string>& paths) {
-        reload();
-        std::vector<std::string> visible;
-        for (const auto& path : paths) {
-            if (parentPath(path) == browser->path) visible.push_back(path);
-        }
-        // A cancelled task or navigation during work must not erase the current folder's selection.
-        if (!visible.empty()) {
-            browser->selection = std::set<std::string>(visible.begin(), visible.end());
-            browser->lead = browser->anchor = visible.front();
-            revealLater(visible.front());
-        }
-        browser->notifySelection();
-    };
 
     auto moveToTrashSelected = [&] {
         auto paths = browser->selectedPaths();

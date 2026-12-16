@@ -195,6 +195,7 @@ QuickLookView::QuickLookView(std::shared_ptr<Browser> browser)
     : CenteredPanel(Material::Popover), m_browser(std::move(browser)) {}
 
 void QuickLookView::willDismiss() {
+    m_loaded = false;  // reopening the same file must set the player up again (it is torn down below)
     if (m_player) {
         m_player->pause();
         m_player->close();
@@ -218,9 +219,10 @@ QuickLookView::~QuickLookView() {
 }
 
 void QuickLookView::setEntry(const FileEntry& e) {
-    const bool same = e.path == m_entry.path && e.modified == m_entry.modified;
+    const bool same = m_loaded && e.path == m_entry.path && e.modified == m_entry.modified;
     m_entry = e;
     if (same) return;
+    m_loaded = true;
 
     if (m_player) {
         m_player->close();

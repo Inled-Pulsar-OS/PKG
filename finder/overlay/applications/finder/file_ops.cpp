@@ -4,6 +4,7 @@
 #include <poll.h>
 #include <sys/eventfd.h>
 #include <sys/inotify.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -11,6 +12,8 @@
 #include <chrono>
 #include <cstring>
 #include <filesystem>
+#include <sstream>
+#include <set>
 
 namespace fs = std::filesystem;
 using namespace mayo;
@@ -349,6 +352,90 @@ void FileOps::compress(std::vector<std::string> sources, std::string destination
         std::move(done));
 }
 
+namespace {
+
+/// Runs argv (searched in PATH) with stdout captured into `out` (stderr discarded); true when it exited 0.
+bool runCapture(const std::vector<std::string>& argv, std::string* out) {
+    int fds[2];
+    if (::pipe(fds) != 0) return false;
+    const pid_t pid = ::fork();
+    if (pid < 0) {
+        ::close(fds[0]);
+        ::close(fds[1]);
+        return false;
+    }
+    if (pid == 0) {
+        ::dup2(fds[1], STDOUT_FILENO);
+        ::close(fds[0]);
+        ::close(fds[1]);
+        if (FILE* devnull = std::fopen("/dev/null", "w")) ::dup2(fileno(devnull), STDERR_FILENO);
+        std::vector<char*> args;
+        for (const auto& a : argv) args.push_back(const_cast<char*>(a.c_str()));
+        args.push_back(nullptr);
+        ::execvp(args[0], args.data());
+        ::_exit(127);
+    }
+    ::close(fds[1]);
+    char buf[4096];
+    ssize_t n;
+    std::string text;
+    while ((n = ::read(fds[0], buf, sizeof buf)) > 0) text.append(buf, static_cast<size_t>(n));
+    ::close(fds[0]);
+    int status = 0;
+    ::waitpid(pid, &status, 0);
+    if (out) *out = std::move(text);
+    return WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
+/// "photos.tar.gz" -> "photos", "a.zip" -> "a".
+std::string archiveStem(const std::string& filename) {
+    std::string name = filename;
+    auto lower = [](std::string v) {
+        for (auto& c : v) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        return v;
+    };
+    for (const char* ext : {".tar.gz", ".tar.bz2", ".tar.xz", ".tar.zst", ".tar.lz", ".tar.lzma", ".tgz", ".tbz2", ".txz"}) {
+        const std::string e = ext;
+        if (name.size() > e.size() && lower(name.substr(name.size() - e.size())) == e) return name.substr(0, name.size() - e.size());
+    }
+    const auto stem = fs::path(name).stem().string();
+    return stem.empty() ? name : stem;
+}
+
+/// Extracts one archive the way the macOS Archive Utility does: a single top-level item goes right into `dest`,
+/// anything else into a new folder named after the archive (so a zip never spills its files over the folder).
+/// Returns the path of what was created, or "" on failure.
+std::string extractOne(const std::string& archive, const std::string& dest) {
+    std::string listing;
+    std::set<std::string> top;
+    if (runCapture({"bsdtar", "-tf", archive}, &listing)) {
+        std::istringstream lines(listing);
+        std::string line;
+        while (std::getline(lines, line)) {
+            while (!line.empty() && (line.front() == '.' || line.front() == '/') && line.size() > 1 && (line[1] == '/' || line == "./")) line.erase(0, 2);
+            const auto slash = line.find('/');
+            const std::string first = slash == std::string::npos ? line : line.substr(0, slash);
+            if (!first.empty() && first != ".") top.insert(first);
+        }
+    } else {
+        return {};
+    }
+    std::error_code ec;
+    if (top.size() == 1 && !fs::exists(fs::path(dest) / *top.begin(), ec)) {
+        if (!runCapture({"bsdtar", "-xf", archive, "-C", dest}, nullptr)) return {};
+        return (fs::path(dest) / *top.begin()).string();
+    }
+    const std::string folder = (fs::path(dest) / uniqueName(dest, archiveStem(fs::path(archive).filename().string()))).string();
+    if (!fs::create_directory(folder, ec)) return {};
+    if (!runCapture({"bsdtar", "-xf", archive, "-C", folder}, nullptr)) {
+        fs::remove_all(folder, ec);
+        return {};
+    }
+    return folder;
+}
+
+}  // namespace
+
 void FileOps::extract(std::vector<std::string> archives, std::string destinationFolder, Done done) {
     if (archives.empty()) return;
     run(
@@ -369,13 +456,12 @@ void FileOps::extract(std::vector<std::string> archives, std::string destination
                 if (control.onProgress) control.onProgress(control.progress);
 
                 std::string dest = destinationFolder.empty() ? fs::path(a).parent_path().string() : destinationFolder;
-                std::string cmd = "bsdtar -xf \"" + a + "\" -C \"" + dest + "\" >/dev/null 2>&1";
-                int rc = std::system(cmd.c_str());
-                if (rc == 0) {
+                const std::string created = extractOne(a, dest);
+                if (!created.empty()) {
                     std::error_code ec;
                     control.progress.bytes += fs::file_size(a, ec);
                     if (control.onProgress) control.onProgress(control.progress);
-                    result.paths.push_back(dest);
+                    result.paths.push_back(created);
                 } else {
                     result.errors.push_back(tr("Failed to extract: ") + fs::path(a).filename().string());
                 }

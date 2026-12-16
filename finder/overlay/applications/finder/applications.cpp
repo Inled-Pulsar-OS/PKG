@@ -975,7 +975,9 @@ std::string defaultApplicationProblem(const std::string& path, const std::string
     const std::string type = mimeTypeFor(path);
     if (type == "inode/directory") return mayo::i18n::tr("Cannot set application as default for folders.");
     const auto choices = applicationsFor(path);
-    if (std::find(choices.begin(), choices.end(), appId) == choices.end())
+    const auto others = otherApplicationsFor(path);
+    if (std::find(choices.begin(), choices.end(), appId) == choices.end() &&
+        std::find(others.begin(), others.end(), appId) == others.end())
         return "“" + app->name + "” " + mayo::i18n::tr("cannot handle this file type.");
     if (defaultApplicationId(path) == appId) return {};  // already the default
     // User config defaults take precedence over distributor desktop defaults.
@@ -1059,6 +1061,23 @@ std::vector<std::string> applicationsFor(const std::string& path) {
         push(id);
         ++added;
     }
+    return out;
+}
+
+std::vector<std::string> otherApplicationsFor(const std::string& path) {
+    if (mimeTypeFor(path) == "inode/directory") return {};
+    const auto recommended = applicationsFor(path);
+    std::vector<std::pair<std::string, std::string>> rest;
+    for (const auto& app : applications()) {
+        if (std::find(recommended.begin(), recommended.end(), app.id) != recommended.end()) continue;
+        const Keys d = loadDesktopFile(app.path);
+        bool takesFile = false;
+        (void)splitExec(get(d, "Exec"), {"x"}, &takesFile);
+        if (takesFile) rest.emplace_back(app.id, app.name);
+    }
+    std::sort(rest.begin(), rest.end(), [](const auto& a, const auto& b) { return compareNames(a.second, b.second) < 0; });
+    std::vector<std::string> out;
+    for (const auto& [id, name] : rest) out.push_back(id);
     return out;
 }
 

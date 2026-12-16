@@ -37,6 +37,9 @@ std::string defaultApplicationId(const std::string& path);
 /// Applications worth offering for `path`: the default first, then everything else that opens this kind of
 /// file. Folder are passed right through to their default only.
 std::vector<std::string> applicationsFor(const std::string& path);
+/// Every other installed application that takes a file (browsers, editors, ...) and is not in
+/// applicationsFor(path): the "Other Applications" of the chooser, sorted by name.
+std::vector<std::string> otherApplicationsFor(const std::string& path);
 /// Why `appId` can't be made the default for `path` (not installed, opens neither this type nor this kind of
 /// file), or "".
 std::string defaultApplicationProblem(const std::string& path, const std::string& appId);

@@ -369,8 +369,18 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 					// 1. Neutralize the native shield's own visuals and modal
 					//    grab: it must never paint a black lightbox nor push a
 					//    second modal grab on top of the custom overlay.
+					//    Keep the idle active watch so user activity during
+					//    the pre-lock idle fade still cancels _lockTimeoutId.
 					shield._becomeModal = function () {};
-					shield._activateFade = function () {};
+					shield._activateFade = function () {
+						try {
+							if (shield._becameActiveId === 0 && shield.idleMonitor && shield._onUserBecameActive) {
+								shield._becameActiveId = shield.idleMonitor.add_user_active_watch(
+									shield._onUserBecameActive.bind(shield)
+								);
+							}
+						} catch (e) {}
+					};
 
 					// 2. Report the overlay's locked state as the shield's
 					//    active state so GetActive() and every consumer agree.
@@ -392,7 +402,24 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 					// signals the D-Bus ScreenSaver interface depends on
 					// (active-changed -> ActiveChanged, lock-screen-shown ->
 					// LockAsync resolves, wake-up-screen -> WakeUpScreen).
+					const clearPendingShieldState = () => {
+						try {
+							if (shield._becameActiveId) {
+								shield.idleMonitor?.remove_watch(shield._becameActiveId);
+								shield._becameActiveId = 0;
+							}
+						} catch (e) {}
+						try {
+							if (shield._lockTimeoutId) {
+								GLib.source_remove(shield._lockTimeoutId);
+								shield._lockTimeoutId = 0;
+							}
+						} catch (e) {}
+						try { shield._activationTime = 0; } catch (e) {}
+					};
+
 					const emitShieldSignals = locked => {
+						clearPendingShieldState();
 						try { shield._setLocked(locked); } catch (e) {}
 						if (locked) {
 							try { shield._setActive(true); } catch (e) {}
@@ -424,9 +451,10 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 						return true;
 					};
 					shield.activate = () => {
-						try { overlay.lock(); } catch (e) {}
+						try { overlay.lockAuto('shield.activate'); } catch (e) {}
 					};
 					shield.deactivate = () => {
+						clearPendingShieldState();
 						try { overlay.unlock(); } catch (e) {}
 						return true;
 					};
@@ -445,7 +473,7 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 				Gio.DBusSignalFlags.NONE,
 				() => {
 					if (this._lockScreenOverlay) {
-						this._lockScreenOverlay.lock();
+						this._lockScreenOverlay.lockAuto('login1 Session.Lock');
 					}
 				}
 			);
@@ -476,7 +504,7 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 							? parameters.deepUnpack()
 							: parameters;
 						if (args && args[0] === false && this._lockScreenOverlay)
-							this._lockScreenOverlay.lock();
+							this._lockScreenOverlay.lockAuto('resume');
 					} catch (e) {}
 				}
 			);

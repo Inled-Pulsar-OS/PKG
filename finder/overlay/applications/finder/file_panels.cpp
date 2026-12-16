@@ -217,15 +217,10 @@ std::vector<AppChoice> applicationChoices(const FileEntry& entry) {
         if (id.empty()) continue;
         out.push_back({id, applicationDisplayName(id), applicationIcon(id), id == defaultApplicationId(entry.path)});
     }
-    if (out.empty()) {
-        // Nothing declared support for the type: the file manager's own choice is content (text, image
-        // thumbnails), which is exactly what "preview" is for.
-        for (const auto& app : installedApplications()) {
-            if (app.id.rfind("io.github.egely1337.Mayonnaise.", 0) == 0) {
-                out.push_back({app.id, app.name, app.icon, false});
-                break;
-            }
-        }
+    // Then, like GNOME's chooser, everything else that can open a file (browsers, editors, ...).
+    for (const auto& id : otherApplicationsFor(entry.path)) {
+        if (id.empty()) continue;
+        out.push_back({id, applicationDisplayName(id), applicationIcon(id), false, false});
     }
     return out;
 }
@@ -268,12 +263,31 @@ OpenWithPanel::OpenWithPanel(FileEntry entry, std::function<void()> onDone)
         m_icons.push_back(iconForThemeNameImpl(choice.icon));
         if (choice.current && m_selected.empty()) m_selected = choice.id;
     }
-    if (m_selected.empty() && !m_choices.empty()) m_selected = m_choices.front().id;
+    // Only a recommended application is preselected; with none, the user picks one (OK stays disabled).
+    if (m_selected.empty()) {
+        for (const auto& choice : m_choices) {
+            if (choice.recommended) {
+                m_selected = choice.id;
+                break;
+            }
+        }
+    }
+    const bool anyRecommended = std::any_of(m_choices.begin(), m_choices.end(), [](const AppChoice& c) { return c.recommended; });
+    const bool anyOther = std::any_of(m_choices.begin(), m_choices.end(), [](const AppChoice& c) { return !c.recommended; });
+    for (int pass = 0; pass < 2; ++pass) {
+        const bool recommended = pass == 0;
+        if (!(recommended ? anyRecommended : anyOther)) continue;
+        if (anyRecommended && anyOther) m_rows.push_back({-1, recommended ? tr("Recommended Applications") : tr("Other Applications")});
+        else if (!recommended) m_rows.push_back({-1, tr("Applications")});
+        for (size_t i = 0; i < m_choices.size(); ++i) {
+            if (m_choices[i].recommended == recommended) m_rows.push_back({static_cast<int>(i), {}});
+        }
+    }
 }
 
 bool OpenWithPanel::canRemember() const { return !m_entry.path.empty() && !m_entry.isDir && !isInTrash(m_entry.path); }
 
-int OpenWithPanel::visibleRows() const { return std::max(1, static_cast<int>(m_choices.size())); }
+int OpenWithPanel::visibleRows() const { return std::max(1, static_cast<int>(m_rows.size())); }
 
 float OpenWithPanel::listHeight() const { return std::min(kMaxListHeight, static_cast<float>(visibleRows()) * kRowHeight); }
 
@@ -302,10 +316,11 @@ Rect OpenWithPanel::rowRect(int index) const {
 }
 
 int OpenWithPanel::rowAt(Point p) const {
-    for (int i = 0; i < static_cast<int>(m_choices.size()); ++i) {
+    for (int i = 0; i < static_cast<int>(m_rows.size()); ++i) {
+        if (m_rows[static_cast<size_t>(i)].choice < 0) continue;
         const Rect row = rowRect(i);
         if (row.y < frame().y + kPad + kHeaderHeight || row.bottom() > frame().y + kPad + kHeaderHeight + listHeight()) continue;
-        if (row.contains(p)) return i;
+        if (row.contains(p)) return m_rows[static_cast<size_t>(i)].choice;
     }
     return -1;
 }
@@ -348,22 +363,29 @@ void OpenWithPanel::drawPanel(Painter& p) {
         p.drawText(tr("No application found to open this item."), {list.x, list.y + 2, list.width, 20}, t.font(TextStyle::Body), c.secondaryLabel);
     }
     const Font f = t.font(TextStyle::Body);
-    for (int i = 0; i < static_cast<int>(m_choices.size()); ++i) {
-        const Rect row = rowRect(i);
-        const bool hi = i == m_hover;
-        if (hi) p.fillRoundedRect(row.inset(0, 2), t.metrics.smallRadius + 1, c.accent);
-        const Color text = hi ? c.onAccent : c.label;
+    for (int ri = 0; ri < static_cast<int>(m_rows.size()); ++ri) {
+        const Row& rowInfo = m_rows[static_cast<size_t>(ri)];
+        const Rect row = rowRect(ri);
+        if (rowInfo.choice < 0) {
+            p.drawText(rowInfo.title, {row.x + 6, row.y + 6, row.width - 12, row.height - 6}, t.font(TextStyle::Caption).withWeight(FontWeight::Semibold),
+                       c.secondaryLabel);
+            continue;
+        }
+        const size_t i = static_cast<size_t>(rowInfo.choice);
+        const bool sel = m_choices[i].id == m_selected;
+        const bool hov = rowInfo.choice == m_hover;
+        if (sel) p.fillRoundedRect(row.inset(0, 2), t.metrics.smallRadius + 1, c.accent);
+        else if (hov) p.fillRoundedRect(row.inset(0, 2), t.metrics.smallRadius + 1, c.hover);
+        const Color text = sel ? c.onAccent : c.label;
         const Rect icon{row.x + 6, row.center().y - kIconSize * 0.5f, kIconSize, kIconSize};
-        drawApplicationIcon(p, icon, m_choices[static_cast<size_t>(i)].id, m_icons[static_cast<size_t>(i)]);
-        p.drawText(m_choices[static_cast<size_t>(i)].name, {icon.right() + 8, row.y, row.right() - icon.right() - 30, row.height}, f,
-                   text);
-        if (m_choices[static_cast<size_t>(i)].current) p.drawIcon(Icon::Checkmark, {row.right() - 20, row.center().y - 6, 12, 12},
-                                                                  hi ? c.onAccent : c.tertiaryLabel, 1.4f);
+        drawApplicationIcon(p, icon, m_choices[i].id, m_icons[i]);
+        p.drawText(m_choices[i].name, {icon.right() + 8, row.y, row.right() - icon.right() - 30, row.height}, f, text);
+        if (m_choices[i].current) p.drawIcon(Icon::Checkmark, {row.right() - 20, row.center().y - 6, 12, 12}, sel ? c.onAccent : c.tertiaryLabel, 1.4f);
     }
     p.popClip();
     // Arrow hints for the rows beyond the visible ones.
-    if (m_choices.size() > static_cast<size_t>(kMaxListHeight / kRowHeight)) {
-        const bool more = listHeight() > 0 && m_top + listHeight() / kRowHeight < static_cast<float>(m_choices.size());
+    if (m_rows.size() > static_cast<size_t>(kMaxListHeight / kRowHeight)) {
+        const bool more = listHeight() > 0 && m_top + listHeight() / kRowHeight < static_cast<float>(m_rows.size());
         if (m_top > 0.5f) p.drawIcon(Icon::ChevronUp, {list.center().x - 6, list.y - 2, 12, 12}, c.tertiaryLabel, 1.2f);
         if (more) p.drawIcon(Icon::ChevronDown, {list.center().x - 6, list.bottom() - 10, 12, 12}, c.tertiaryLabel, 1.2f);
     }
@@ -385,7 +407,7 @@ void OpenWithPanel::drawPanel(Painter& p) {
     p.fillRoundedRect(cancel, t.metrics.controlRadius, m_hoverCancel ? c.controlHover : c.control, c.controlBorder, 0.5f);
     p.drawText(tr("Cancel"), cancel, buttonFont, c.label, TextAlign::Center);
     const Rect ok = okRect();
-    if (m_choices.empty()) {
+    if (m_selected.empty()) {
         p.fillRoundedRect(ok, t.metrics.controlRadius, c.fill);
         p.drawText(tr("Open"), ok, buttonFont, c.tertiaryLabel, TextAlign::Center);
     } else {
@@ -399,7 +421,7 @@ bool OpenWithPanel::onPointerDown(const PointerEvent& e) {
         close();
         return true;
     }
-    if (!m_choices.empty() && okRect().contains(e.position)) {
+    if (!m_selected.empty() && okRect().contains(e.position)) {
         int index = 0;
         for (size_t i = 0; i < m_choices.size(); ++i) {
             if (m_choices[i].id == m_selected) index = static_cast<int>(i);
@@ -415,10 +437,11 @@ bool OpenWithPanel::onPointerDown(const PointerEvent& e) {
     }
     const int row = rowAt(e.position);
     if (row < 0) return false;
-    // One click opens, like the Finder's "Open With": tick "always" first if the choice should stick.
+    // A click only selects, so "Always open with this application" can still be ticked; a double click opens.
     m_selected = m_choices[static_cast<size_t>(row)].id;
     m_hover = row;
     invalidate();
+    if (e.clickCount >= 2) open(row);
     return true;
 }
 
@@ -426,7 +449,7 @@ void OpenWithPanel::onPointerMove(const PointerEvent& e) {
     const int row = rowAt(e.position);
     const bool remember = canRemember() && Rect{frame().x + kPad, rememberBox().y - 8,
                                                 frame().width - 2 * kPad, 32}.contains(e.position);
-    const bool ok = !m_choices.empty() && okRect().contains(e.position);
+    const bool ok = !m_selected.empty() && okRect().contains(e.position);
     const bool cancel = cancelRect().contains(e.position);
     if (row != m_hover || remember != m_hoverRemember || ok != m_hoverOk || cancel != m_hoverCancel) {
         m_hover = row;
@@ -437,9 +460,7 @@ void OpenWithPanel::onPointerMove(const PointerEvent& e) {
     }
 }
 
-void OpenWithPanel::onPointerUp(const PointerEvent& e) {
-    if (m_hover >= 0 && rowAt(e.position) == m_hover) open(m_hover);
-}
+void OpenWithPanel::onPointerUp(const PointerEvent& /*e*/) {}
 
 void OpenWithPanel::onPointerLeave() {
     if (m_hover == -1 && !m_hoverRemember && !m_hoverOk && !m_hoverCancel) return;
@@ -449,7 +470,7 @@ void OpenWithPanel::onPointerLeave() {
 }
 
 bool OpenWithPanel::onScroll(const ScrollEvent& e) {
-    const float maxTop = std::max(0.0f, static_cast<float>(m_choices.size()) * kRowHeight - listHeight());
+    const float maxTop = std::max(0.0f, static_cast<float>(m_rows.size()) * kRowHeight - listHeight());
     const float next = std::clamp(m_top - e.delta.y * (kWheelRow / 60.0f), 0.0f, maxTop);
     if (next != m_top) {
         m_top = next;
@@ -490,11 +511,32 @@ bool OpenWithPanel::onKeyDown(const KeyEvent& e) {
         return true;
     }
     if (e.key == Key::Enter) {
-        int index = 0;
         for (size_t i = 0; i < m_choices.size(); ++i) {
-            if (m_choices[i].id == m_selected) index = static_cast<int>(i);
+            if (m_choices[i].id == m_selected) {
+                open(static_cast<int>(i));
+                break;
+            }
         }
-        open(index);
+        return true;
+    }
+    if (e.key == Key::Up || e.key == Key::Down) {
+        // Move the selection through the application rows (the headings are skipped).
+        int at = -1;
+        for (int ri = 0; ri < static_cast<int>(m_rows.size()); ++ri) {
+            const int choice = m_rows[static_cast<size_t>(ri)].choice;
+            if (choice >= 0 && m_choices[static_cast<size_t>(choice)].id == m_selected) at = ri;
+        }
+        const int step = e.key == Key::Down ? 1 : -1;
+        for (int ri = at + step; ri >= 0 && ri < static_cast<int>(m_rows.size()); ri += step) {
+            const int choice = m_rows[static_cast<size_t>(ri)].choice;
+            if (choice < 0) continue;
+            m_selected = m_choices[static_cast<size_t>(choice)].id;
+            const float top = static_cast<float>(ri) * kRowHeight;
+            if (top < m_top) m_top = top;
+            if (top + kRowHeight > m_top + listHeight()) m_top = top + kRowHeight - listHeight();
+            invalidate();
+            break;
+        }
         return true;
     }
     return false;
