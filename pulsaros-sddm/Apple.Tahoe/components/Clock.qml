@@ -56,6 +56,7 @@ Item {
         spacing: 0
 
         Label {
+            id: dateLabel
             text: Qt.formatDateTime(clockRoot.currentTime, "dddd, MMMM d")
             color: "#E8EEF6"
             opacity: clockRoot.glass ? 1.0 : 0.88
@@ -68,17 +69,14 @@ Item {
             Layout.bottomMargin: -10
             font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "SF Pro Display")
 
-            layer.enabled: !clockRoot.glass
-            layer.effect: DropShadow {
-                horizontalOffset: 0
-                verticalOffset: 1.5
-                radius: 10
-                samples: 16
-                color: "#55000000"
-            }
+            layer.enabled: true
+            layer.effect: clockRoot.glass ? dateGlass : dateShadow
+            Component { id: dateShadow; DropShadow { horizontalOffset: 0; verticalOffset: 1.5; radius: 10; samples: 16; color: "#55000000" } }
+            Component { id: dateGlass; GlassTextEffect { label: dateLabel; src: clockRoot.glassSource; backdrop: clockRoot.glassBackdrop } }
         }
 
         Label {
+            id: timeLabel
             text: Qt.formatDateTime(clockRoot.currentTime, "H:mm")
             color: "#ffffff"
             opacity: clockRoot.glass ? 1.0 : 0.86
@@ -90,22 +88,11 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "SF Pro Display")
 
-            layer.enabled: !clockRoot.glass
-            layer.effect: DropShadow {
-                horizontalOffset: 0
-                verticalOffset: 3
-                radius: 20
-                samples: 24
-                color: "#60000000"
-            }
+            layer.enabled: true
+            layer.effect: clockRoot.glass ? timeGlass : timeShadow
+            Component { id: timeShadow; DropShadow { horizontalOffset: 0; verticalOffset: 3; radius: 20; samples: 24; color: "#60000000" } }
+            Component { id: timeGlass; GlassTextEffect { label: timeLabel; src: clockRoot.glassSource; backdrop: clockRoot.glassBackdrop } }
         }
     }
 
-    GlassText {
-        anchors.fill: parent
-        visible: clockRoot.glass && clockRoot.glassSource !== null
-        target: clockLayout
-        source: clockRoot.glassSource
-        backdrop: clockRoot.glassBackdrop
-    }
 }

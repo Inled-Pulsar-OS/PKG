@@ -14,10 +14,10 @@ layout(std140, binding = 0) uniform buf {
     float frost;     // 0..1 amount of white mixed into the fill
 } ubuf;
 
-layout(binding = 1) uniform sampler2D mask;
-layout(binding = 2) uniform sampler2D src;
+layout(binding = 1) uniform sampler2D source;   // the label itself (layer texture)
+layout(binding = 2) uniform sampler2D src;      // blurred backdrop
 
-float maskAt(vec2 px) { return texture(mask, px / ubuf.size).a; }
+float maskAt(vec2 px) { return texture(source, px / ubuf.size).a; }
 
 vec3 backdrop(vec2 px) {
     return texture(src, clamp((ubuf.srcOrigin + px) / ubuf.srcSize, vec2(0.001), vec2(0.999))).rgb;
@@ -54,13 +54,13 @@ void main() {
 
     vec3 col = blurredBackdrop(px - n * edge * 9.0, ubuf.blur);   // refraction pulls content in at the rim
     float lum = dot(col, vec3(0.299, 0.587, 0.114));
-    col = mix(vec3(lum), col, 1.1) * 1.18;
+    col = mix(vec3(lum), col, 1.0) * 1.25;
     col = mix(col, vec3(1.0), ubuf.frost);
 
     vec2 light = normalize(vec2(-0.5, -0.85));
     float facing = dot(-n, light);                  // rim facing the light is brighter
     col += vec3(edge * (0.10 + 0.55 * max(facing, 0.0)));
-    col -= vec3(edge * 0.12 * max(-facing, 0.0));   // a hint of shade on the far side
+    col -= vec3(edge * 0.22 * max(-facing, 0.0));   // shade on the far side keeps the letters readable
 
-    fragColor = vec4(clamp(col, 0.0, 1.0), 1.0) * a * ubuf.qt_Opacity;
+    fragColor = vec4(clamp(col, 0.0, 1.0), 1.0) * (a * ubuf.qt_Opacity);
 }
