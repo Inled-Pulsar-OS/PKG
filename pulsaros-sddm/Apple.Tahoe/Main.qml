@@ -34,7 +34,7 @@ Rectangle {
         height: 1
     }
     ShaderEffectSource {
-        id: glassSource
+        id: glassTexture
         sourceItem: wallpaperContainer
         live: true
         hideSource: false
@@ -312,6 +312,9 @@ Rectangle {
         Clock {
             anchors.centerIn: parent
             scale: 1.15
+            glass: rootWindow.liquidGlass
+            glassSource: glassTexture
+            glassBackdrop: wallpaperContainer
         }
     }
 
@@ -346,6 +349,9 @@ Rectangle {
             Clock {
                 id: clock
                 anchors.centerIn: parent
+                glass: rootWindow.liquidGlass
+                glassSource: glassTexture
+                glassBackdrop: wallpaperContainer
             }
         }
 
@@ -644,7 +650,7 @@ Rectangle {
                         LiquidGlass {
                             anchors.fill: parent
                             visible: rootWindow.liquidGlass
-                            source: glassSource
+                            source: glassTexture
                             backdrop: wallpaperContainer
                             tint: password.activeFocus ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.07)
                         }
@@ -779,18 +785,6 @@ Rectangle {
                     event.accepted = true
                 }
             }
-        }
-
-        // Liquid Glass capsule behind the session / power buttons.
-        LiquidGlass {
-            visible: rootWindow.liquidGlass
-            anchors.verticalCenter: topBar.verticalCenter
-            anchors.horizontalCenter: topBar.horizontalCenter
-            width: topBar.width + 28
-            height: topBar.height + 14
-            source: glassSource
-            backdrop: wallpaperContainer
-            z: 999
         }
 
         // Top Bar (Session & Power Actions)

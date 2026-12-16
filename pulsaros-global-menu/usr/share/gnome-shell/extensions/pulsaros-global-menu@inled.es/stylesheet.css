@@ -141,19 +141,19 @@
 }
 
 .pulsaros-lockscreen-power-button {
-    background-color: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: transparent;
+    border: none;
     border-radius: 20px;
     padding: 8px;
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    box-shadow: none;
     transition: all 150ms ease;
 }
 
 .pulsaros-lockscreen-power-button:hover {
-    background-color: rgba(255, 255, 255, 0.3);
-    border-color: rgba(255, 255, 255, 0.5);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
 }
 
 .pulsaros-lockscreen-power-button StIcon {
