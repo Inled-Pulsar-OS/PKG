@@ -22,6 +22,27 @@ Rectangle {
     property bool startAnimationNames: false
     property bool isAuthenticating: false
 
+    // Liquid Glass: the desktop session drops /var/lib/pulsar-sddm/liquid-glass.png (see pulsar-sync-wallpaper)
+    // while the Liquid Glass extension is enabled; the greeter then draws its controls as glass lenses.
+    readonly property bool liquidGlass: glassFlag.status === Image.Ready
+    Image {
+        id: glassFlag
+        source: "file:///var/lib/pulsar-sddm/liquid-glass.png"
+        visible: false
+        cache: false
+        width: 1
+        height: 1
+    }
+    ShaderEffectSource {
+        id: glassSource
+        sourceItem: wallpaperContainer
+        live: true
+        hideSource: false
+        visible: false
+        width: 1
+        height: 1
+    }
+
     // Smooth fade-to-black for login / suspend / reboot / shutdown. The overlay
     // lives at the end of this file so it paints above the whole greeter.
 
@@ -616,21 +637,34 @@ Rectangle {
 
                     onAccepted: submitLogin()
 
-                    background: Rectangle {
+                    background: Item {
                         implicitWidth: parent.width
                         implicitHeight: parent.height
-                        color: password.activeFocus ? Qt.rgba(0.92, 0.92, 0.92, 0.24) : Qt.rgba(0.92, 0.92, 0.92, 0.16)
-                        radius: 17
-                        border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.48) : Qt.rgba(1, 1, 1, 0.28)
-                        border.width: 1
 
-                        layer.enabled: true
-                        layer.effect: DropShadow {
-                            horizontalOffset: 0
-                            verticalOffset: 2
-                            radius: 18
-                            samples: 16
-                            color: "#33000000"
+                        LiquidGlass {
+                            anchors.fill: parent
+                            visible: rootWindow.liquidGlass
+                            source: glassSource
+                            backdrop: wallpaperContainer
+                            tint: password.activeFocus ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.07)
+                        }
+
+                        Rectangle {
+                            anchors.fill: parent
+                            visible: !rootWindow.liquidGlass
+                            color: password.activeFocus ? Qt.rgba(0.92, 0.92, 0.92, 0.24) : Qt.rgba(0.92, 0.92, 0.92, 0.16)
+                            radius: 17
+                            border.color: password.activeFocus ? Qt.rgba(1, 1, 1, 0.48) : Qt.rgba(1, 1, 1, 0.28)
+                            border.width: 1
+
+                            layer.enabled: true
+                            layer.effect: DropShadow {
+                                horizontalOffset: 0
+                                verticalOffset: 2
+                                radius: 18
+                                samples: 16
+                                color: "#33000000"
+                            }
                         }
                     }
 
@@ -745,6 +779,18 @@ Rectangle {
                     event.accepted = true
                 }
             }
+        }
+
+        // Liquid Glass capsule behind the session / power buttons.
+        LiquidGlass {
+            visible: rootWindow.liquidGlass
+            anchors.verticalCenter: topBar.verticalCenter
+            anchors.horizontalCenter: topBar.horizontalCenter
+            width: topBar.width + 28
+            height: topBar.height + 14
+            source: glassSource
+            backdrop: wallpaperContainer
+            z: 999
         }
 
         // Top Bar (Session & Power Actions)

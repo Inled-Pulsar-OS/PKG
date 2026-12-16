@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar SDDM Liquid Glass Sync
+Comment=Mirror the Liquid Glass toggle for the login screen
+Exec=/usr/bin/pulsar-sync-wallpaper --glass-watch
+OnlyShowIn=GNOME;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

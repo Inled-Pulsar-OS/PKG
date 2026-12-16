@@ -6,7 +6,12 @@
 # Español: Sincroniza el fondo de escritorio/vídeo con SDDM y Bloqueo de pantalla.
 # ==============================================================================
 
-exec > /tmp/pulsar-sync-wallpaper.log 2>&1
+if [ "$1" = "--glass-watch" ]; then
+    GLASS_WATCH=1
+    exec > /tmp/pulsar-sync-glass.log 2>&1
+else
+    exec > /tmp/pulsar-sync-wallpaper.log 2>&1
+fi
 
 echo "=== PULSAR WALLPAPER SYNC DAEMON LOG ==="
 date
@@ -14,7 +19,7 @@ echo "User: $USER (UID: $UID)"
 echo "DISPLAY: $DISPLAY"
 echo "XDG_RUNTIME_DIR: $XDG_RUNTIME_DIR"
 
-LOCK_FILE="/tmp/pulsar-sync-wallpaper.lock"
+LOCK_FILE="/tmp/pulsar-sync-wallpaper${GLASS_WATCH:+-glass}.lock"
 exec 9>"$LOCK_FILE"
 if ! flock -n 9; then
     echo "Sync daemon already running. Exiting."
@@ -155,9 +160,42 @@ sync_wallpaper() {
     echo "SDDM & Lockscreen updated successfully."
 }
 
+# Liquid Glass flag for the SDDM greeter: the theme draws glass controls only while the user's desktop has
+# the Liquid Glass extension enabled. The greeter runs as another user and cannot read dconf, so the state is
+# mirrored as a file in the shared sync directory (a 1x1 PNG, because the greeter tests it with an Image).
+GLASS_UUID="liquid-glass@thinkingcoding1231.gmail.com"
+GLASS_FLAG="/var/lib/pulsar-sddm/liquid-glass.png"
+GLASS_PNG_B64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+sync_glass() {
+    local enabled
+    enabled=$(gsettings get org.gnome.shell enabled-extensions 2>/dev/null)
+    mkdir -p /var/lib/pulsar-sddm 2>/dev/null || true
+    if [[ "$enabled" == *"$GLASS_UUID"* ]]; then
+        if [ ! -f "$GLASS_FLAG" ]; then
+            echo "$GLASS_PNG_B64" | base64 -d > "$GLASS_FLAG" 2>/dev/null || true
+            chmod 666 "$GLASS_FLAG" 2>/dev/null || true
+        fi
+        echo "Liquid Glass active: SDDM glass on."
+    else
+        rm -f "$GLASS_FLAG" 2>/dev/null || true
+        echo "Liquid Glass inactive: SDDM glass off."
+    fi
+}
+
+# Glass-only mode: keep the greeter's Liquid Glass flag in step with the extension toggle (started at login).
+if [ -n "$GLASS_WATCH" ]; then
+    sync_glass
+    gsettings monitor org.gnome.shell enabled-extensions 2>/dev/null | while read -r _; do
+        sleep 0.5
+        sync_glass
+    done
+    exit 0
+fi
+
 # Initial sync on startup
 echo "Running initial sync..."
 sync_wallpaper
+sync_glass
 
 if [ "$1" = "--once" ]; then
     exit 0
