@@ -7,10 +7,12 @@ ShaderEffect {
     property Item label: null          // the Label this effect is attached to
     property variant src: null         // shared ShaderEffectSource of the backdrop
     property Item backdrop: null
-    property real blur: 2.5
+    // Every length is relative to the label's own height, so the lettering looks the same at any size / DPI.
+    readonly property real unit: Math.max(height, 1) / 130.0
+    property real blur: 2.5 * unit
     property real frost: 0.20
     property real refract: 1.0
-    property real bevel: 5.0
+    property real bevel: Math.max(1.2, 5.0 * unit)
     property vector2d size: Qt.vector2d(width, height)
     property vector2d srcSize: backdrop ? Qt.vector2d(backdrop.width, backdrop.height) : Qt.vector2d(1, 1)
     property vector2d srcOrigin: Qt.vector2d(0, 0)

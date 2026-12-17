@@ -72,7 +72,7 @@ Item {
             layer.enabled: true
             layer.effect: clockRoot.glass ? dateGlass : dateShadow
             Component { id: dateShadow; DropShadow { horizontalOffset: 0; verticalOffset: 1.5; radius: 10; samples: 16; color: "#55000000" } }
-            Component { id: dateGlass; GlassTextEffect { label: dateLabel; bevel: 2.2; frost: 0.30; src: clockRoot.glassSource; backdrop: clockRoot.glassBackdrop } }
+            Component { id: dateGlass; GlassTextEffect { label: dateLabel; frost: 0.30; src: clockRoot.glassSource; backdrop: clockRoot.glassBackdrop } }
         }
 
         Label {

@@ -63,8 +63,8 @@ void main() {
 
     // Refraction: look through the glass to where the rim bends the light from.
     float edgeAmt = 1.0 - hC;                                  // 1 at the rim, 0 on the flat top
-    vec2 refr = -hGrad * ubuf.refract * 26.0;
-    vec2 ca = N.xy * (0.6 + 2.4 * edgeAmt);                    // chromatic aberration in px
+    vec2 refr = -hGrad * ubuf.refract * ubuf.bevel * 5.0;
+    vec2 ca = N.xy * ubuf.bevel * (0.12 + 0.48 * edgeAmt);                    // chromatic aberration in px
     vec2 base = px + refr;
     vec3 col = vec3(softBackdrop(base + ca, ubuf.blur).r,
                     softBackdrop(base, ubuf.blur).g,
