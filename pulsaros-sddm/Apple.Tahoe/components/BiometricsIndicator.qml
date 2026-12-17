@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import Qt5Compat.GraphicalEffects
 
 Item {
     id: bioRoot
@@ -152,6 +153,7 @@ Item {
                 property real eyeXOffset: 0.0
                 property real eyeYOffset: 0.0
                 property real winkScale: 1.0
+                transform: Translate { id: faceShift }
 
                 // Scan spinning arc animation
                 NumberAnimation {
@@ -185,6 +187,7 @@ Item {
                 // Idle / Paused subtle breathing animation
                 SequentialAnimation {
                     id: pausedBreatheAnim
+                    onRunningChanged: if (!running) helloFaceContainer.opacity = 1.0
                     running: bioRoot.faceState === "paused"
                     loops: Animation.Infinite
                     NumberAnimation { target: helloFaceContainer; property: "opacity"; from: 0.70; to: 1.0; duration: 1100; easing.type: Easing.InOutQuad }
@@ -215,9 +218,9 @@ Item {
                     id: faceShakeAnim
                     running: bioRoot.faceState === "failed"
                     loops: 3
-                    NumberAnimation { target: helloFaceContainer; property: "x"; from: 0; to: -6; duration: 40 }
-                    NumberAnimation { target: helloFaceContainer; property: "x"; to: 6; duration: 40 }
-                    NumberAnimation { target: helloFaceContainer; property: "x"; to: 0; duration: 40 }
+                    NumberAnimation { target: faceShift; property: "x"; from: 0; to: -6; duration: 40 }
+                    NumberAnimation { target: faceShift; property: "x"; to: 6; duration: 40 }
+                    NumberAnimation { target: faceShift; property: "x"; to: 0; duration: 40 }
                 }
 
                 Canvas {
@@ -333,10 +336,12 @@ Item {
                 width: 44
                 height: 44
                 visible: bioRoot.hasFingerprint
+                transform: Translate { id: fpShift }
 
                 // Pulsing breathing animation while waiting
                 SequentialAnimation {
                     id: fpPulseAnim
+                    onRunningChanged: if (!running) fpContainer.opacity = 1.0
                     running: bioRoot.fpState === "waiting" || bioRoot.fpState === "idle"
                     loops: Animation.Infinite
                     NumberAnimation { target: fpContainer; property: "opacity"; from: 0.45; to: 1.0; duration: 900; easing.type: Easing.InOutQuad }
@@ -348,9 +353,9 @@ Item {
                     id: fpShakeAnim
                     running: bioRoot.fpState === "failed"
                     loops: 3
-                    NumberAnimation { target: fpContainer; property: "x"; from: 0; to: -6; duration: 40 }
-                    NumberAnimation { target: fpContainer; property: "x"; to: 6; duration: 40 }
-                    NumberAnimation { target: fpContainer; property: "x"; to: 0; duration: 40 }
+                    NumberAnimation { target: fpShift; property: "x"; from: 0; to: -6; duration: 40 }
+                    NumberAnimation { target: fpShift; property: "x"; to: 6; duration: 40 }
+                    NumberAnimation { target: fpShift; property: "x"; to: 0; duration: 40 }
                 }
 
                 // GNOME Adwaita fingerprint icon
@@ -404,24 +409,12 @@ Item {
         }
 
         // ── 3. STATUS BADGE ──────────────────────────────────────────
-        Rectangle {
+        Item {
             id: statusBadge
             anchors.horizontalCenter: parent.horizontalCenter
             height: 20
             width: statusLabel.implicitWidth + 18
-            radius: 10
             visible: statusLabel.text !== ""
-            color: (bioRoot.faceState === "matched" || bioRoot.fpState === "matched") ? Qt.rgba(48/255, 209/255, 88/255, 0.35) :
-                   (bioRoot.faceState === "failed" || bioRoot.fpState === "failed") ? Qt.rgba(255/255, 69/255, 58/255, 0.35) :
-                   Qt.rgba(0, 0, 0, 0.38)
-            border.color: (bioRoot.faceState === "matched" || bioRoot.fpState === "matched") ? "#30d158" :
-                          (bioRoot.faceState === "failed" || bioRoot.fpState === "failed") ? "#ff453a" :
-                          Qt.rgba(1, 1, 1, 0.22)
-            border.width: 1
-
-            Behavior on color {
-                ColorAnimation { duration: 200 }
-            }
 
             MouseArea {
                 anchors.fill: parent
@@ -472,6 +465,14 @@ Item {
                 color: (bioRoot.faceState === "matched" || bioRoot.fpState === "matched") ? "#4cd964" :
                        (bioRoot.faceState === "failed" || bioRoot.fpState === "failed") ? "#ff6b6b" :
                        Qt.rgba(1, 1, 1, 0.9)
+                layer.enabled: true
+                layer.effect: DropShadow {
+                    horizontalOffset: 0
+                    verticalOffset: 1
+                    radius: 6
+                    samples: 13
+                    color: "#99000000"
+                }
             }
         }
     }

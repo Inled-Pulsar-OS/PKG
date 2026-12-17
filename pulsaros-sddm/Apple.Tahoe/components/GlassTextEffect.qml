@@ -7,8 +7,10 @@ ShaderEffect {
     property Item label: null          // the Label this effect is attached to
     property variant src: null         // shared ShaderEffectSource of the backdrop
     property Item backdrop: null
-    property real blur: 14
-    property real frost: 0.5
+    property real blur: 2.5
+    property real frost: 0.20
+    property real refract: 1.0
+    property real bevel: 5.0
     property vector2d size: Qt.vector2d(width, height)
     property vector2d srcSize: backdrop ? Qt.vector2d(backdrop.width, backdrop.height) : Qt.vector2d(1, 1)
     property vector2d srcOrigin: Qt.vector2d(0, 0)

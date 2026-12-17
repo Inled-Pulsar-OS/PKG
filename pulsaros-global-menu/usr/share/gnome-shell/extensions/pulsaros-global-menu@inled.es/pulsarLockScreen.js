@@ -123,7 +123,7 @@ export const LockScreen = GObject.registerClass({
                                 // Wake-up may be spurious: only arm display-off, suspend needs real activity
                                 this._resetLockscreenIdleTimers(false);
                                 this._cancelWakeBiometrics();
-                                this._wakeBioTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1200, () => {
+                                this._wakeBioTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 400, () => {
                                     this._wakeBioTimerId = 0;
                                     if (this._isLocked) {
                                         this._startBiometrics(true);
@@ -197,6 +197,12 @@ export const LockScreen = GObject.registerClass({
         if (!this._isLocked || this._isDisplayBlanked) return;
         this._isDisplayBlanked = true;
         this._setPowerSaveMode(3);
+        // Pre-warm the Face ID daemon (loads its models; no camera is opened) so the scan that starts on the
+        // first input after the screen comes back is not waiting for it.
+        try {
+            Gio.Subprocess.new(['busctl', '--system', '--timeout=5', 'call', 'com.gundulabs.Gaze', '/',
+                'org.freedesktop.DBus.Peer', 'Ping'], Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE);
+        } catch (e) {}
     }
 
     // First activity after the lock screen sat idle (display off, or just left alone): start scanning the
@@ -211,7 +217,7 @@ export const LockScreen = GObject.registerClass({
         if (!wasIdle) return;
         if (this._faceState === 'matched' || this._faceState === 'scanning') return;
         if (this._wakeBioTimerId) return;  // a resume re-arm is already pending
-        this._wakeBioTimerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 500, () => {
+        this._wakeBioTimerId = GLib.idle_add(GLib.PRIORITY_HIGH, () => {
             this._wakeBioTimerId = 0;
             if (this._isLocked && this._faceState !== 'matched' && this._faceState !== 'scanning')
                 this._startBiometrics(true);
@@ -1616,6 +1622,9 @@ export const LockScreen = GObject.registerClass({
         }
         let username = this._selectedUsername || GLib.get_user_name();
         this._faceState = autoScanFace ? 'scanning' : 'paused';
+        this._seenFace = null;
+        this._seenFp = null;
+        this._fpShaking = false;
         let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (!autoScanFace && this._bioStatusLabel) {
             this._bioStatusLabel.text = isSpanish ? 'Pulsa para activar Face ID o usa la huella' : 'Click to activate Face ID or use fingerprint';
@@ -1758,7 +1767,8 @@ export const LockScreen = GObject.registerClass({
                 this._onBiometricsMatched('face');
                 return;
             } else if (data.face_state === 'failed') {
-                this._onBiometricsDenied('face');
+                // The poll repeats while the daemon keeps reporting 'failed': react once per failure only.
+                if (this._seenFace !== 'failed') this._onBiometricsDenied('face');
             } else if (data.face_state === 'paused') {
                 if (this._faceState !== 'paused') {
                     this._faceState = 'paused';
@@ -1775,12 +1785,16 @@ export const LockScreen = GObject.registerClass({
                 this._onBiometricsMatched('fingerprint');
                 return;
             } else if (data.fingerprint_state === 'failed') {
-                this._onBiometricsDenied('fingerprint');
+                if (this._seenFp !== 'failed') this._onBiometricsDenied('fingerprint');
+            } else if (this._fpShaking) {
+                // let the failure shake finish before the waiting pulse takes over again
             } else {
                 this._startFpPulse();
                 this._fpActor.style_class = 'pulsaros-lockscreen-fp-icon';
             }
         }
+        this._seenFace = data.face_state;
+        this._seenFp = data.fingerprint_state;
 
         let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (data.face_state === 'paused') {
@@ -1872,11 +1886,18 @@ export const LockScreen = GObject.registerClass({
                 return GLib.SOURCE_REMOVE;
             });
         } else {
+            if (this._fpPulseTimerId) {
+                GLib.source_remove(this._fpPulseTimerId);
+                this._fpPulseTimerId = 0;
+            }
+            this._fpActor.opacity = 255;
+            this._fpShaking = true;
             this._fpActor.style_class = 'pulsaros-lockscreen-fp-failed';
             this._bioStatusLabel.text = isSpanish ? 'Huella no reconocida' : 'Fingerprint not recognized';
             this._bioStatusBadge.style_class = 'pulsaros-lockscreen-bio-badge-failed';
             this._shakeActor(this._fpActor);
             GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1400, () => {
+                this._fpShaking = false;
                 if (this._isLocked && this._fpActor) {
                     this._fpActor.style_class = 'pulsaros-lockscreen-fp-icon';
                 }
@@ -1887,20 +1908,25 @@ export const LockScreen = GObject.registerClass({
 
     _shakeActor(actor) {
         if (!actor) return;
+        // A shake already running on this actor is replaced, never stacked, and always ends at rest (0).
+        if (actor._shakeTimer) {
+            GLib.source_remove(actor._shakeTimer);
+            actor._shakeTimer = 0;
+        }
         let step = 0;
         let offsets = [-6, 6, -4, 4, -2, 2, 0];
-        let origX = actor.translation_x;
-        let timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 45, () => {
+        actor._shakeTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 45, () => {
             if (step >= offsets.length) {
-                actor.translation_x = origX;
+                actor.translation_x = 0;
+                actor._shakeTimer = 0;
                 return GLib.SOURCE_REMOVE;
             }
-            actor.translation_x = origX + offsets[step];
+            actor.translation_x = offsets[step];
             step++;
             return GLib.SOURCE_CONTINUE;
         });
     }
-    
+
     destroy() {
         this._stopLockscreenIdleTimers();
         this._unblankDisplay();
