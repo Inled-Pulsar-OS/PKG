@@ -213,7 +213,8 @@ export const LockScreen = GObject.registerClass({
         let now = GLib.get_monotonic_time() / 1000;
         let idleMs = now - (this._lastLockActivityMs || 0);
         this._lastLockActivityMs = now;
-        let wasIdle = this._isDisplayBlanked || idleMs > 5000;
+        // Only the first input after the display went off: a manual lock keeps Face ID paused until clicked.
+        let wasIdle = this._isDisplayBlanked;
         if (!wasIdle) return;
         if (this._faceState === 'matched' || this._faceState === 'scanning') return;
         if (this._wakeBioTimerId) return;  // a resume re-arm is already pending
