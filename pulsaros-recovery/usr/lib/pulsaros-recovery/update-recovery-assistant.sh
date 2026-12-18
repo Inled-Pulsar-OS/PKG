@@ -17,6 +17,8 @@
 set -uo pipefail
 
 ASYNC_BIN="/usr/bin/pulsar-recovery-assistant"
+# The snapshots screen of the assistant drives this tool: it has to be inside the recovery image too.
+SNAP_BIN="/usr/bin/pulsaros-snapshot"
 MOUNT_BASE="/mnt/pulsaros-recovery-sync"
 LOG_FILE="/var/log/pulsaros-recovery-sync.log"
 MOUNTED_BASE=""
@@ -153,7 +155,8 @@ sync_device() {
     # no hace falta reconstruir nada.
     if unsquashfs -no-progress -f -d "$_tmpdir/one" "$primary" "usr/bin/pulsar-recovery-assistant" >/dev/null 2>&1; then
         if [ -f "$_tmpdir/one/usr/bin/pulsar-recovery-assistant" ] && \
-           cmp -s "$_tmpdir/one/usr/bin/pulsar-recovery-assistant" "$ASYNC_BIN"; then
+           cmp -s "$_tmpdir/one/usr/bin/pulsar-recovery-assistant" "$ASYNC_BIN" && \
+           { [ ! -f "$SNAP_BIN" ] || { unsquashfs -no-progress -f -d "$_tmpdir/one" "$primary" "usr/bin/pulsaros-snapshot" >/dev/null 2>&1 && cmp -s "$_tmpdir/one/usr/bin/pulsaros-snapshot" "$SNAP_BIN"; }; }; then
             log "    el Recovery Assistant de la partición ya está al día; se omite la reconstrucción."
             rm -rf "$_tmpdir"
             direct_copies "$mnt"
@@ -171,6 +174,11 @@ sync_device() {
     mkdir -p "$_tmpdir/full/usr/bin"
     cp -f "$ASYNC_BIN" "$_tmpdir/full/usr/bin/pulsar-recovery-assistant"
     chmod 755 "$_tmpdir/full/usr/bin/pulsar-recovery-assistant"
+    if [ -f "$SNAP_BIN" ]; then
+        cp -f "$SNAP_BIN" "$_tmpdir/full/usr/bin/pulsaros-snapshot"
+        chmod 755 "$_tmpdir/full/usr/bin/pulsaros-snapshot"
+        [ -f /etc/pulsaros/snapshots.conf ] && { mkdir -p "$_tmpdir/full/etc/pulsaros"; cp -f /etc/pulsaros/snapshots.conf "$_tmpdir/full/etc/pulsaros/snapshots.conf"; }
+    fi
 
     _nproc="$(nproc 2>/dev/null || echo 2)"
     _nproc=$(( _nproc > 4 ? 4 : _nproc ))
