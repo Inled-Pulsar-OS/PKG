@@ -9,9 +9,9 @@ import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Workspace from 'resource:///org/gnome/shell/ui/workspace.js';
 import * as WorkspaceThumbnail from 'resource:///org/gnome/shell/ui/workspaceThumbnail.js';
 import { UnlockDialog } from 'resource:///org/gnome/shell/ui/unlockDialog.js';
-import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
-const BAR_HEIGHT = 150;
+const BAR_HEIGHT = 172;
 const THUMB_HEIGHT = 96;
 const THUMB_PAD_TOP = 27;
 
@@ -310,6 +310,68 @@ export default class MissionControlOverviewExtension extends Extension {
         }
     }
 
+    // The (+) button: a blank desktop card drops into the bar after the last thumbnail, then we go to it.
+    _addWorkspaceAnimated() {
+        if (this._addingWorkspace)
+            return;
+        this._addingWorkspace = true;
+        const go = () => {
+            this._addingWorkspace = false;
+            try {
+                // GNOME keeps one empty workspace at the end (dynamic workspaces): go to it. Without one (static
+                // workspaces, or the last one has windows) make a new one.
+                const time = global.get_current_time();
+                const wsMgr = global.workspace_manager;
+                let target = wsMgr.get_workspace_by_index(wsMgr.n_workspaces - 1);
+                if (target.list_windows().some(w => !w.is_on_all_workspaces()))
+                    target = wsMgr.append_new_workspace(false, time);
+                target?.activate(time);
+                Main.overview.hide();
+            } catch (err) {
+                console.error('[MissionControl] Error going to the empty workspace:', err);
+            }
+        };
+        let card = null;
+        try {
+            const box = Main.overview._overview?._controls?._thumbnailsBox;
+            const thumbs = (box?._thumbnails ?? []).filter(t => t.visible);
+            const last = thumbs[thumbs.length - 1];
+            const m = Main.layoutManager.primaryMonitor;
+            let w = 170, h = 96, x = m.x + (m.width - w) / 2, y = m.y + 27;
+            if (last) {
+                [w, h] = last.get_transformed_size();
+                const [lx, ly] = last.get_transformed_position();
+                if (!Number.isNaN(lx)) {
+                    x = lx + w + 14;
+                    y = ly;
+                }
+            }
+            card = new St.Widget({
+                style_class: 'mission-control-new-space',
+                x, y: y - h - 30, width: Math.round(w), height: Math.round(h),
+                opacity: 0, reactive: false,
+            });
+            const label = new St.Label({text: _('Escritorio %d').format(global.workspace_manager.n_workspaces), style_class: 'mission-control-workspace-name'});
+            card.add_child(label);
+            label.set_position(0, Math.round(h + 4));
+            this._addWorkspaceBtn.get_parent().add_child(card);
+            card.ease({
+                y, opacity: 255, duration: 260, mode: Clutter.AnimationMode.EASE_OUT_BACK,
+                onComplete: () => {
+                    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
+                        card.destroy();
+                        go();
+                        return GLib.SOURCE_REMOVE;
+                    });
+                },
+            });
+        } catch (e) {
+            console.error('[MissionControl] add animation failed:', e);
+            try { card?.destroy(); } catch (e2) {}
+            go();
+        }
+    }
+
     _setupAddWorkspaceButton(monitor) {
         if (this._addWorkspaceBtn) {
             try { this._addWorkspaceBtn.destroy(); } catch (e) {}
@@ -341,24 +403,8 @@ export default class MissionControlOverviewExtension extends Extension {
             });
             this._addWorkspaceBtn.set_child(icon);
 
-            this._addWorkspaceBtn.connect('clicked', () => {
-                try {
-                    // GNOME keeps one empty workspace at the end (dynamic workspaces): go to it. Without one
-                    // (static workspaces, or the last one has windows) make a new one.
-                    const time = global.get_current_time();
-                    const wsMgr = global.workspace_manager;
-                    let target = wsMgr.get_workspace_by_index(wsMgr.n_workspaces - 1);
-                    const busy = target.list_windows().some(w => !w.is_on_all_workspaces());
-                    if (busy)
-                        target = wsMgr.append_new_workspace(false, time);
-                    target?.activate(time);
-                    Main.overview.hide();
-                } catch (err) {
-                    console.error('[MissionControl] Error going to the empty workspace:', err);
-                }
-            });
+            this._addWorkspaceBtn.connect('clicked', () => this._addWorkspaceAnimated());
 
-            // Insert into overview controls so it is within the overview modal grab and clickable
             // The overview's controls only allocate the children they know (GNOME's layout manager), so an extra
             // child there never got a size and was never drawn: the button lives in the overview group, on top,
             // positioned by hand like the bar.
@@ -915,7 +961,25 @@ export default class MissionControlOverviewExtension extends Extension {
             reactive: true,
         });
         nameBin.set_child(nameLabel);
+        nameBin.x_expand = false;
+        nameBin.y_expand = false;
         thumbnail.add_child(nameBin);
+
+        // Under the thumbnail, centred on it. The thumbnail is a plain widget (children keep the position they
+        // are given), so place the name by hand whenever either size changes, and let it draw outside.
+        const placeName = () => {
+            try {
+                const [tw, th] = thumbnail.get_size();
+                const [nw, nh] = nameBin.get_size();
+                if (tw <= 1)
+                    return;
+                nameBin.set_position(Math.round((tw - nw) / 2), Math.round(th + 4));
+            } catch (e) {}
+        };
+        thumbnail.set_clip_to_allocation(false);
+        thumbnail.connect('notify::allocation', placeName);
+        nameBin.connect('notify::allocation', placeName);
+        placeName();
 
         const refreshName = () => {
             try { nameLabel.text = getWsName(); } catch (e) {}
