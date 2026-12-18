@@ -24,6 +24,8 @@ class FadeToBlack {
 		this._keepBlack = false;
 		this._safetyId = 0;
 		this._actionId = 0;
+		this._hidden = [];
+		this._addedId = 0;
 		this._sleepId = Gio.DBus.system.signal_subscribe(
 			'org.freedesktop.login1',
 			'org.freedesktop.login1.Manager',
@@ -108,6 +110,53 @@ class FadeToBlack {
 		}
 	}
 
+	// Once the action is under way the black rectangle must be the ONLY thing on screen: anything the shell
+	// (or another extension) shows or adds while it tears itself down, a lock screen, the desktop under a
+	// re-created panel, a dock, would break the effect for the seconds the system takes to go down. So hide
+	// everything else and keep the overlay on top of whatever gets added.
+	_blackout() {
+		if (this._hidden.length || !this._actor)
+			return;
+		const hide = actor => {
+			// The lock screen reacts to being hidden (it could read it as an unlock): it stays, under the overlay.
+			if (!actor || actor === this._actor || !actor.visible || actor.get_name?.() === 'pulsaros-lockscreen')
+				return;
+			this._hidden.push(actor);
+			actor.hide();
+		};
+		try {
+			for (const child of global.stage.get_children()) {
+				if (child === Main.uiGroup)
+					continue;
+				hide(child);
+			}
+			for (const child of Main.uiGroup.get_children())
+				hide(child);
+			this._addedId = Main.uiGroup.connect('child-added', (_g, child) => {
+				try {
+					if (child !== this._actor && child.get_name?.() !== 'pulsaros-lockscreen') {
+						this._hidden.push(child);
+						child.hide();
+					}
+					Main.uiGroup.set_child_above_sibling(this._actor, null);
+				} catch (e) {}
+			});
+		} catch (e) {
+			console.error('[GlobalMenu] Blackout failed:', e);
+		}
+	}
+
+	_unblackout() {
+		if (this._addedId) {
+			try { Main.uiGroup.disconnect(this._addedId); } catch (e) {}
+			this._addedId = 0;
+		}
+		for (const actor of this._hidden) {
+			try { actor.show(); } catch (e) {}
+		}
+		this._hidden = [];
+	}
+
 	_finish() {
 		this._running = false;
 		this._clearTimers();
@@ -127,6 +176,7 @@ class FadeToBlack {
 			if (this._executed || !this._running)
 				return;
 			this._executed = true;
+			this._blackout();
 			if (this._actionId) {
 				GLib.source_remove(this._actionId);
 				this._actionId = 0;
@@ -196,6 +246,7 @@ class FadeToBlack {
 			return;
 		}
 		this._finish();
+		this._unblackout();
 		this._actor.remove_all_transitions();
 		this._positionActor();
 		this._actor.ease({
