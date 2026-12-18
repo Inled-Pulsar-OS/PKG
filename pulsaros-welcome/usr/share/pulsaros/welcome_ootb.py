@@ -905,8 +905,23 @@ def detect_system_defaults():
     # Success condition: Must have reliable online GeoIP or non-UTC system timezone + concrete country
     is_success = bool((online_success or (tz and tz != 'UTC')) and country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
 
+    # Offline / VM fallback: never skip Express Setup. Use sensible presets (editable by the user)
+    # and let the UI refine them in the background once GeoIP becomes reachable.
+    is_fallback = False
+    if not is_success:
+        is_fallback = True
+        fb_code = alpha2 if alpha2 in country_defaults else 'US'
+        fb = country_defaults[fb_code]
+        alpha2 = fb_code
+        country = country or fb['name']
+        final_tz = final_tz if (final_tz and final_tz != 'UTC') else fb['tz']
+        final_layout = final_layout or fb['layout']
+        final_locale = final_locale or fb['locale']
+        is_success = True
+
     return {
         'success': is_success,
+        'fallback': is_fallback,
         'country': country,
         'country_code': alpha2,
         'timezone': final_tz,
@@ -1089,6 +1104,8 @@ class OOTBWindow(Adw.ApplicationWindow):
         if self.detection_successful:
             self.update_quick_setup_summary()
             self.stack.set_visible_child_name("quick_setup")
+            if self.defaults.get('fallback'):
+                self._start_express_refinement()
         else:
             self.stack.set_visible_child_name("country_select")
             # Retry GeoIP detection briefly in background in case Wi-Fi/DHCP finished after launch
@@ -1125,6 +1142,35 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Connect stack changes to dynamically update button sensitivity & states
         self.stack.connect("notify::visible-child-name", lambda *args: self.update_nav_buttons())
         self.update_nav_buttons()
+
+    def _start_express_refinement(self):
+        """Offline fallback was used: keep retrying GeoIP and refresh the Express card
+        until the user touches it or detection succeeds (up to ~2 minutes)."""
+        def _worker():
+            for _ in range(24):
+                time.sleep(5)
+                if getattr(self, "is_customizing", False) or getattr(self, "_express_touched", False):
+                    return
+                if self.stack.get_visible_child_name() != "quick_setup":
+                    return
+                if not get_active_network():
+                    continue
+                d = detect_system_defaults()
+                if d.get("success") and not d.get("fallback"):
+                    def _apply():
+                        if getattr(self, "is_customizing", False) or getattr(self, "_express_touched", False):
+                            return False
+                        self.defaults = d
+                        self.selected_country = d.get("country")
+                        self.selected_language = d.get("locale")
+                        self.selected_keymap = d.get("layout")
+                        self.selected_timezone = d.get("timezone")
+                        self.preselect_defaults()
+                        self.update_quick_setup_summary()
+                        return False
+                    GLib.idle_add(_apply)
+                    return
+        threading.Thread(target=_worker, daemon=True).start()
 
     def set_next_button_arrow(self):
         if not hasattr(self, "btn_next") or self.btn_next is None:
@@ -1344,6 +1390,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.update_nav_buttons()
 
     def on_edit_express_param(self, target_page):
+        self._express_touched = True
         self.is_customizing = True
         self.stack.set_visible_child_name(target_page)
         self.btn_back.set_visible(True)

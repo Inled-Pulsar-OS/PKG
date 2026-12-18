@@ -134,6 +134,14 @@ EXTRA_PACKAGES_ITEMS = [
         "debian_pkgs": ["pulsaros-update"],
     },
     {
+        "id": "pulsaros-recovery",
+        "name": "Pulsar OS Recovery & Post-install Options",
+        "desc": "Recovery tools and optional post-install settings (not pinned to the dock).",
+        "required": True,
+        "arch_pkgs": ["pulsaros-recovery"],
+        "debian_pkgs": ["pulsaros-recovery"],
+    },
+    {
         "id": "pulsaros-hblock",
         "name": "hblock (ad & tracker blocking)",
         "desc": "Blocks ads and trackers system-wide via a curated hosts file.",
@@ -7662,17 +7670,32 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     except Exception:
                         pass
 
-                # Hide installer launcher from application menu on target system
+                # Keep the recovery app installed and visible in the launcher, but not in the dock.
                 target_rec_desktop = "/mnt/usr/share/applications/pulsaros-recovery.desktop"
                 if os.path.exists(target_rec_desktop):
                     try:
                         with open(target_rec_desktop, "r") as rf:
                             lines = [l for l in rf.read().splitlines() if not l.startswith("NoDisplay=")]
-                        lines.append("NoDisplay=true")
                         with open(target_rec_desktop, "w") as wf:
                             wf.write("\n".join(lines) + "\n")
                     except Exception:
                         pass
+                for fav_file in ("/mnt/etc/dconf/db/local.d/00-pulsaros-theme",
+                                 "/mnt/usr/share/glib-2.0/schemas/90_pulsaros.gschema.override"):
+                    try:
+                        if os.path.isfile(fav_file):
+                            with open(fav_file, "r") as ff:
+                                content = ff.read()
+                            content = content.replace("'pulsaros-recovery.desktop', ", "")
+                            with open(fav_file, "w") as ff:
+                                ff.write(content)
+                    except Exception:
+                        pass
+                try:
+                    subprocess.run(["chroot", "/mnt", "dconf", "update"], capture_output=True, timeout=60)
+                    subprocess.run(["chroot", "/mnt", "glib-compile-schemas", "/usr/share/glib-2.0/schemas"], capture_output=True, timeout=60)
+                except Exception:
+                    pass
 
                 # Remove any leftover minimal build marker
                 minimal_marker = "/mnt/etc/pulsaros-minimal-build"

@@ -150,6 +150,11 @@ export default class PulsarIdleGuardExtension extends Extension {
         if (!active || this._isLocked()) {
             this._history = [];
             this._lastActive = 0;
+            // Time spent locked (or with the guard off) is not "static screen" time:
+            // restart the static clock, otherwise the first tick after unlocking sees a
+            // huge idle value and suspends the machine the moment the user logs back in.
+            this._lastMotionAt = GLib.get_monotonic_time() / 1e6;
+            this._suspendTriggered = false;
             this._releaseInhibitor();
             return;
         }

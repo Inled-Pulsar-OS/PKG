@@ -24,10 +24,7 @@ rm -f /etc/sudoers.d/pulsar-ootb-live /etc/sudoers.d/live /etc/sudoers.d/jaime /
 rm -f /home/*/Desktop/pulsaros-recovery.desktop /home/*/*/pulsaros-recovery.desktop /etc/skel/Desktop/pulsaros-recovery.desktop 2>/dev/null || true
 rm -f /etc/xdg/autostart/pulsaros-recovery-desktop-setup.desktop 2>/dev/null || true
 
-# Hide installer icon from application grid on installed system
-if [ -f /usr/share/applications/pulsaros-recovery.desktop ]; then
-    sed -i '/^NoDisplay=/d' /usr/share/applications/pulsaros-recovery.desktop 2>/dev/null || true
-    echo "NoDisplay=true" >> /usr/share/applications/pulsaros-recovery.desktop 2>/dev/null || true
-fi
+# Keep pulsaros-recovery installed and visible in the launcher (it is only removed from the dock).
+sed -i '/^NoDisplay=/d' /usr/share/applications/pulsaros-recovery.desktop 2>/dev/null || true
 
 exit 0
