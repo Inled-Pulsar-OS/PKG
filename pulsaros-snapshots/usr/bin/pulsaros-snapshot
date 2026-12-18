@@ -337,6 +337,7 @@ refind_conf() {
             kb=$(find_boot "$id") || continue
             set -- $kb
             echo "menuentry \"$(describe "$id")\" {"
+            echo "    graphics on"
             echo "    icon /EFI/refind/os_pulsaros.png"
             [ -n "$partuuid" ] && echo "    volume $partuuid"
             echo "    loader /$SNAPDIR/$id/boot/$1"
