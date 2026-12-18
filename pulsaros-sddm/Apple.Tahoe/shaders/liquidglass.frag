@@ -31,9 +31,11 @@ vec3 sampleSrc(vec2 px) {
 vec3 blurred(vec2 px, float radius) {
     vec3 sum = vec3(0.0);
     float total = 0.0;
-    const int N = 20;
+    const int N = 32;
+    // Rotating the pattern per pixel turns the sampling pattern into fine grain the eye does not read.
+    float rot = 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
     for (int i = 0; i < N; ++i) {
-        float a = float(i) * 2.399963;            // golden angle
+        float a = float(i) * 2.399963 + rot;      // golden angle
         float r = sqrt((float(i) + 0.5) / float(N)) * radius;
         sum += sampleSrc(px + vec2(cos(a), sin(a)) * r);
         total += 1.0;

@@ -22,15 +22,48 @@ layout(binding = 2) uniform sampler2D src;      // backdrop
 
 float alphaAt(vec2 px) { return texture(source, px / ubuf.size).a; }
 
-// Height of the glyph: softened coverage run through a circular bevel profile.
-float height(vec2 px) {
-    float r = ubuf.bevel;
-    float s = alphaAt(px) * 2.0;
-    s += alphaAt(px + vec2(r, 0.0)) + alphaAt(px - vec2(r, 0.0)) + alphaAt(px + vec2(0.0, r)) + alphaAt(px - vec2(0.0, r));
-    s += (alphaAt(px + vec2(r, r)) + alphaAt(px - vec2(r, r)) + alphaAt(px + vec2(r, -r)) + alphaAt(px - vec2(r, -r))) * 0.7;
-    s += (alphaAt(px + vec2(2.0 * r, 0.0)) + alphaAt(px - vec2(2.0 * r, 0.0)) + alphaAt(px + vec2(0.0, 2.0 * r)) + alphaAt(px - vec2(0.0, 2.0 * r))) * 0.5;
-    float h = clamp(s / 9.8, 0.0, 1.0);
-    return sqrt(max(1.0 - (1.0 - h) * (1.0 - h), 0.0));
+// Smoothed coverage and its gradient from ONE set of taps (Gaussian and derivative of Gaussian over four rings).
+// A handful of fixed taps makes a stepped height field whose steps show up as facets in the normal; many taps
+// with smooth weights give a continuous surface, so the highlights flow instead of showing the sampling pattern.
+const float TAU = 6.2831853;
+void smoothCoverage(vec2 px, out float h, out vec2 grad) {
+    float sigma = max(ubuf.bevel * 0.85, 0.75);
+    float sumA = 0.0, sumW = 0.0;
+    vec2 sumG = vec2(0.0);
+    // centre
+    float a0 = alphaAt(px);
+    sumA += a0; sumW += 1.0;
+    float rr[4] = float[4](0.55, 1.15, 1.85, 2.7);
+    int   nn[4] = int[4](8, 12, 16, 20);
+    for (int k = 0; k < 4; ++k) {
+        float r = rr[k] * sigma;
+        float w = exp(-0.5 * rr[k] * rr[k]);
+        // each ring is rotated a little so no two rings share directions
+        float rot = float(k) * 0.37;
+        for (int i = 0; i < nn[k]; ++i) {
+            float ang = rot + TAU * float(i) / float(nn[k]);
+            vec2 d = vec2(cos(ang), sin(ang));
+            float a = alphaAt(px + d * r);
+            // ring weight is per-area: spread over its taps
+            float wk = w * rr[k] / float(nn[k]) * 8.0;
+            sumA += a * wk;
+            sumW += wk;
+            sumG += d * (a * wk * rr[k]);
+        }
+    }
+    h = sumA / sumW;
+    grad = sumG / (sumW * sigma);
+}
+
+// The bevel profile (a circular arc) over the smoothed coverage; returns height and the slope of that surface.
+void bevelSurface(vec2 px, out float hgt, out vec2 slope) {
+    float h; vec2 g;
+    smoothCoverage(px, h, g);
+    h = clamp(h * 1.08, 0.0, 1.0);
+    float q = 1.0 - h;
+    hgt = sqrt(max(1.0 - q * q, 0.0));
+    float dH = q / max(hgt, 0.18);                            // d(height)/d(coverage), bounded at the very rim
+    slope = g * dH * 1.15;
 }
 
 vec3 backdrop(vec2 px) {
@@ -38,12 +71,13 @@ vec3 backdrop(vec2 px) {
 }
 
 vec3 softBackdrop(vec2 px, float radius) {
-    vec3 sum = backdrop(px) * 2.0;
-    for (int i = 0; i < 6; ++i) {
-        float a = float(i) * 1.0471976;
-        sum += backdrop(px + vec2(cos(a), sin(a)) * radius);
+    vec3 sum = backdrop(px) * 3.0;
+    for (int i = 0; i < 12; ++i) {
+        float a = float(i) * 0.5235988 + 0.3;
+        float r = radius * (0.55 + 0.45 * float(i % 3) * 0.5);
+        sum += backdrop(px + vec2(cos(a), sin(a)) * r);
     }
-    return sum / 8.0;
+    return sum / 15.0;
 }
 
 void main() {
@@ -54,11 +88,9 @@ void main() {
         return;
     }
 
-    float e = max(ubuf.bevel * 0.5, 1.0);
-    float hC = height(px);
-    vec2 hGrad = vec2(height(px + vec2(e, 0.0)) - height(px - vec2(e, 0.0)),
-                      height(px + vec2(0.0, e)) - height(px - vec2(0.0, e))) / (2.0 * e);
-    hGrad *= ubuf.bevel;                                       // ~ slope per bevel width
+    float hC; vec2 hGrad;
+    bevelSurface(px, hC, hGrad);
+    hGrad *= ubuf.bevel * 0.5;                                 // ~ slope per bevel width
     vec3 N = normalize(vec3(-hGrad * 2.2, 1.0));
 
     // Refraction: look through the glass to where the rim bends the light from.
