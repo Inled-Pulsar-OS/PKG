@@ -356,19 +356,64 @@ export default class MissionControlOverviewExtension extends Extension {
             label.set_position(0, Math.round(h + 4));
             this._addWorkspaceBtn.get_parent().add_child(card);
             card.ease({
-                y, opacity: 255, duration: 260, mode: Clutter.AnimationMode.EASE_OUT_BACK,
+                y, opacity: 255, duration: 240, mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
                 onComplete: () => {
-                    GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
-                        card.destroy();
-                        go();
-                        return GLib.SOURCE_REMOVE;
-                    });
+                    // Gone in the same frame the switch starts: GNOME shows the new space's own thumbnail in
+                    // this very spot, so a lingering card would look like it repeating.
+                    card.destroy();
+                    go();
                 },
             });
         } catch (e) {
             console.error('[MissionControl] add animation failed:', e);
             try { card?.destroy(); } catch (e2) {}
             go();
+        }
+    }
+
+    // (+) makes no sense on an empty workspace (you are already on the one it would go to).
+    _addBtnWanted() {
+        try {
+            const ws = global.workspace_manager.get_active_workspace();
+            return ws.list_windows().some(w => !w.is_on_all_workspaces() && w.get_window_type() === Meta.WindowType.NORMAL);
+        } catch (e) {
+            return true;
+        }
+    }
+
+    _syncAddBtn() {
+        const btn = this._addWorkspaceBtn;
+        if (!btn)
+            return;
+        const want = Main.overview.visible && this._addBtnWanted();
+        if (want === !!this._addBtnShown)
+            return;
+        this._addBtnShown = want;
+        btn.remove_all_transitions();
+        btn.reactive = want;
+        if (want) {
+            btn.visible = true;
+            btn.ease({opacity: 255, duration: 180, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        } else {
+            btn.ease({
+                opacity: 0, duration: 150, mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+                onComplete: () => { if (this._addWorkspaceBtn && !this._addBtnShown) this._addWorkspaceBtn.visible = false; },
+            });
+        }
+    }
+
+    _startAddBtnWatch() {
+        this._stopAddBtnWatch();
+        this._addBtnTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 250, () => {
+            this._syncAddBtn();
+            return GLib.SOURCE_CONTINUE;
+        });
+    }
+
+    _stopAddBtnWatch() {
+        if (this._addBtnTimer) {
+            GLib.source_remove(this._addBtnTimer);
+            this._addBtnTimer = 0;
         }
     }
 
@@ -409,7 +454,9 @@ export default class MissionControlOverviewExtension extends Extension {
             // child there never got a size and was never drawn: the button lives in the overview group, on top,
             // positioned by hand like the bar.
             Main.layoutManager.overviewGroup.add_child(this._addWorkspaceBtn);
-            this._addWorkspaceBtn.visible = Main.overview.visible;
+            this._addWorkspaceBtn.visible = false;
+            this._addWorkspaceBtn.opacity = 0;
+            this._addBtnShown = false;
         } catch (e) {
             console.error('[MissionControl] Error creating add workspace button:', e);
         }
@@ -613,13 +660,10 @@ export default class MissionControlOverviewExtension extends Extension {
         }
 
         if (this._addWorkspaceBtn) {
-            this._addWorkspaceBtn.visible = true;
+            this._addBtnShown = false;
             this._addWorkspaceBtn.opacity = 0;
-            this._addWorkspaceBtn.ease({
-                opacity: 255,
-                duration: 200,
-                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-            });
+            this._syncAddBtn();
+            this._startAddBtnWatch();
         }
 
         this._hideSearch();
@@ -652,6 +696,8 @@ export default class MissionControlOverviewExtension extends Extension {
             this._topSpacesGlass.visible = false;
         }
 
+        this._stopAddBtnWatch();
+        this._addBtnShown = false;
         if (this._addWorkspaceBtn) {
             this._addWorkspaceBtn.ease({
                 opacity: 0,
@@ -969,16 +1015,25 @@ export default class MissionControlOverviewExtension extends Extension {
         // are given), so place the name by hand whenever either size changes, and let it draw outside.
         const placeName = () => {
             try {
-                const [tw, th] = thumbnail.get_size();
-                const [nw, nh] = nameBin.get_size();
-                if (tw <= 1)
+                const tw = thumbnail.width, th = thumbnail.height;
+                const [nw] = nameBin.get_size();
+                // The thumbnail is laid out at the workspace's size first and scaled down afterwards; only a
+                // settled size (a thumbnail is a few hundred px wide at most) is worth placing against.
+                if (tw <= 1 || tw > 600)
                     return;
                 nameBin.set_position(Math.round((tw - nw) / 2), Math.round(th + 4));
             } catch (e) {}
         };
         thumbnail.set_clip_to_allocation(false);
-        thumbnail.connect('notify::allocation', placeName);
+        for (const sig of ['notify::allocation', 'notify::width', 'notify::height', 'notify::mapped'])
+            thumbnail.connect(sig, placeName);
         nameBin.connect('notify::allocation', placeName);
+        for (const ms of [0, 120, 400, 900]) {
+            GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
+                placeName();
+                return GLib.SOURCE_REMOVE;
+            });
+        }
         placeName();
 
         const refreshName = () => {
@@ -1118,6 +1173,7 @@ export default class MissionControlOverviewExtension extends Extension {
 
 
     disable() {
+        this._stopAddBtnWatch();
         if (this._syncTimerId) {
             GLib.source_remove(this._syncTimerId);
             this._syncTimerId = 0;
