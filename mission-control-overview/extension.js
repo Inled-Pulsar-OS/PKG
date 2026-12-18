@@ -91,7 +91,23 @@ export default class MissionControlOverviewExtension extends Extension {
         };
         this._wsSwitchedId = global.workspace_manager.connect('active-workspace-changed', () => deferRefresh());
         this._wsAddedId = global.workspace_manager.connect('workspace-added', () => deferRefresh());
-        this._wsRemovedId = global.workspace_manager.connect('workspace-removed', () => deferRefresh());
+        this._wsRemovedId = global.workspace_manager.connect('workspace-removed', (_mgr, index) => {
+            // Workspace names are stored by position: when one goes, drop its name so the ones after it move up
+            // and a new workspace in its place does not inherit it.
+            try {
+                const wm = new Gio.Settings({ schema_id: 'org.gnome.desktop.wm.preferences' });
+                const names = [...wm.get_strv('workspace-names')];
+                if (index >= 0 && index < names.length) {
+                    names.splice(index, 1);
+                    while (names.length && !names[names.length - 1])
+                        names.pop();
+                    wm.set_strv('workspace-names', names);
+                }
+            } catch (e) {
+                console.error('[MissionControl] Could not update workspace names:', e);
+            }
+            deferRefresh();
+        });
     }
 
     _setupOverviewWallpaper() {
@@ -1022,6 +1038,14 @@ export default class MissionControlOverviewExtension extends Extension {
                 if (tw <= 1 || tw > 600)
                     return;
                 nameBin.set_position(Math.round((tw - nw) / 2), Math.round(th + 4));
+                // The wallpaper picture is drawn at the monitor's height, a few px taller than the thumbnail
+                // (which follows the work area); with the thumbnail's own clip off for the name, cut the picture
+                // to the thumbnail so it sits exactly inside the highlight.
+                const c = thumbnail._contents;
+                if (c && c.width > 1 && c.height > 1) {
+                    const k = c.get_transformed_size()[0] / c.width || 1;   // the contents are scaled down inside
+                    c.set_clip(0, 0, tw / k, th / k);
+                }
             } catch (e) {}
         };
         thumbnail.set_clip_to_allocation(false);

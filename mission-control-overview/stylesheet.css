@@ -100,7 +100,7 @@
 /* macOS Desktop thumbnail styling: a thin light edge, no boxes or glows around it */
 .workspace-thumbnails .workspace-thumbnail,
 .thumbnails-box .workspace-thumbnail {
-    border-radius: 9px !important;
+    border-radius: 5px !important;
     border: 1px solid rgba(255, 255, 255, 0.28) !important;
     background-color: transparent !important;
     box-shadow: none !important;
@@ -116,7 +116,7 @@
 /* Active workspace indicator (marked top tab) */
 .workspace-thumbnail-indicator {
     border: 2px solid #0a84ff !important;
-    border-radius: 10px !important;
+    border-radius: 7px !important;
     background-color: transparent !important;
     box-shadow: none !important;
 }
