@@ -1,0 +1,9 @@
+[Unit]
+Description=Pulsar OS: apply the system snapshot retention policy
+ConditionPathExists=/usr/bin/pulsaros-snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pulsaros-snapshot prune
+Nice=10
+IOSchedulingClass=idle

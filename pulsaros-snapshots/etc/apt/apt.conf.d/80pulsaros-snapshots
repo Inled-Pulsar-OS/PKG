@@ -1,0 +1,2 @@
+// Pulsar OS: system snapshot before every package transaction (btrfs only).
+DPkg::Pre-Invoke { "[ -x /usr/bin/pulsaros-snapshot ] && /usr/bin/pulsaros-snapshot auto apt || true"; };

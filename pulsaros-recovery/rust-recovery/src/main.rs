@@ -5,6 +5,7 @@ mod manifest;
 mod models;
 mod network;
 mod restore;
+mod snapshots;
 mod system;
 mod theme;
 mod ui;

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Pulsar OS: boot entries for the system snapshots (see pulsaros-snapshot).
+exec /usr/bin/pulsaros-snapshot grub-entries

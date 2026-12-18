@@ -1,0 +1,9 @@
+#!/bin/bash
+# Enables the daily clean-up timer. Never touches the boot entries from here:
+# they are written the first time a snapshot is taken on the installed system.
+set -e
+if command -v systemctl >/dev/null 2>&1 && [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+    systemctl enable pulsaros-snapshots-prune.timer >/dev/null 2>&1 || true
+fi
+exit 0

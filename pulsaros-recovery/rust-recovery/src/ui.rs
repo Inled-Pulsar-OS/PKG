@@ -629,6 +629,14 @@ pub(crate) fn build_ui(app: &Application) {
         "file-text",
     );
 
+    add_row(
+        "snapshots",
+        "System Snapshots",
+        "Go back to how your system was before an update: restore a snapshot or start it.",
+        "",
+        "restart",
+    );
+
     let scrolled_util = ScrolledWindow::builder()
         .hscrollbar_policy(gtk4::PolicyType::Never)
         .vscrollbar_policy(gtk4::PolicyType::Automatic)
@@ -3008,6 +3016,22 @@ pub(crate) fn build_ui(app: &Application) {
                 };
 
                 show_logs_dialog(&window, chosen_part.as_deref());
+            }
+            "snapshots" => {
+                log_msg("Opening system snapshots...");
+                let enc = find_encrypted_targets();
+                if let Some(first_enc) = enc.into_iter().find(|e| !e.is_unlocked) {
+                    prompt_unlock(first_enc, UnlockCaller::Logs);
+                    return;
+                }
+                let unlocked_enc = find_encrypted_targets().into_iter().find(|e| e.is_unlocked);
+                let targets = find_btrfs_targets();
+                let chosen_part = if let Some(unlocked) = unlocked_enc {
+                    Some(format!("/dev/mapper/{}", unlocked.mapper_name))
+                } else {
+                    targets.first().map(|t| t.part_path.clone())
+                };
+                crate::snapshots::show_snapshots_dialog(&window, chosen_part.as_deref());
             }
             "internet_info" => {
                 stack.set_visible_child_name("internet_info");

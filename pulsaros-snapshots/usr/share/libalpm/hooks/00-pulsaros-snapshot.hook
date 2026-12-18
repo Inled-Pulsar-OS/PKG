@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Pulsar OS: system snapshot before the update...
+When = PreTransaction
+Exec = /usr/bin/pulsaros-snapshot auto pacman

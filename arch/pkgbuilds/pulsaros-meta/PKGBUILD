@@ -1,12 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-meta
-pkgver=1.0.18
-pkgrel=2
+pkgver=1.0.19
+pkgrel=1
 pkgdesc="Metapackage that pulls in every Pulsar OS package (delivers newly added packages to existing installations)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
 depends=(
+    pulsaros-snapshots
   appinstall
   calculator
   finder

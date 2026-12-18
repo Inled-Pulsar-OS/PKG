@@ -1,0 +1,18 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsaros-snapshots
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Automatic btrfs system snapshots before updates, bootable from rEFInd/GRUB and Recovery"
+arch=(any)
+url="https://inled.es"
+license=(custom)
+depends=(btrfs-progs util-linux systemd)
+backup=(etc/pulsaros/snapshots.conf)
+options=(!strip)
+install=pulsaros-snapshots.install
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-snapshots && pwd)"
+    cd "$_src"
+    cp -r etc usr "$pkgdir/"
+}

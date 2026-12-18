@@ -1,0 +1,11 @@
+Package: pulsaros-snapshots
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Jaime <info@inled.es>
+Depends: btrfs-progs, util-linux, systemd
+Description: Automatic system snapshots before updates for Pulsar OS (btrfs).
+ Takes a snapshot of the system before every package update, keeps only a few
+ of them, and offers them in the rEFInd and GRUB menus and in Recovery so a bad
+ update can be started or rolled back with one click. /home is never included.

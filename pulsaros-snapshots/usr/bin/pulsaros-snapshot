@@ -1,0 +1,394 @@
+#!/bin/bash
+# pulsaros-snapshot - system snapshots for Pulsar OS (btrfs only).
+#
+#   pulsaros-snapshot [--device DEV] [--rootsub SUBVOL] <command>
+#
+#   create [reason] [--pin]   take a snapshot now
+#   auto <reason>             what the update hooks call: honours ENABLED,
+#                             MIN_INTERVAL_HOURS and MIN_FREE_GB, never fails
+#   list [--plain|--json]     list snapshots
+#   prune                     apply the retention policy
+#   delete <id>               delete one snapshot
+#   pin <id> | unpin <id>     exempt / re-include a snapshot in pruning
+#   promote <id> [--reboot]   make a snapshot the system (the current one is kept)
+#   boot <id>                 (Recovery) start a snapshot right now via kexec,
+#                             without restoring it; normally use the boot menu
+#   sync-boot                 refresh the rEFInd / GRUB entries
+#   status                    short summary
+#   enable | disable          turn the automatic snapshots on / off
+#
+# --device / --rootsub are for the Recovery system, where the installed system
+# is not the running one.
+set -u
+
+CONF=${PULSAR_SNAP_CONF:-/etc/pulsaros/snapshots.conf}
+ENABLED=yes; KEEP_LAST=2; MAX_AGE_DAYS=14; MIN_INTERVAL_HOURS=6; MIN_FREE_GB=8
+# shellcheck disable=SC1090
+[ -r "$CONF" ] && . "$CONF"
+
+SNAPDIR=@snapshots
+RUNDIR=/run/pulsaros-snapshots
+TOP=$RUNDIR/top
+LOCK=/run/pulsaros-snapshots.lock
+DEVICE=""
+ROOTSUB=""
+
+msg() { echo "pulsaros-snapshot: $*" >&2; }
+die() { msg "$*"; exit 1; }
+
+# ---- arguments ----------------------------------------------------------
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --device)  DEVICE=${2:?}; shift 2 ;;
+        --rootsub) ROOTSUB=${2:?}; shift 2 ;;
+        *) break ;;
+    esac
+done
+CMD=${1:-status}; [ $# -gt 0 ] && shift
+
+[ "$(id -u)" = 0 ] || die "needs root"
+
+# ---- never from a build chroot ---------------------------------------------
+# During an ISO build /proc and /dev are bind-mounted from the BUILD HOST: acting
+# here would snapshot or rewrite the boot entries of the host (the incident that
+# already corrupted a developer's rEFInd menu). Same test as pulsaros-refind.
+is_chroot() {
+    command -v systemd-detect-virt >/dev/null 2>&1 && systemd-detect-virt --chroot >/dev/null 2>&1 && return 0
+    if [ -r /proc/1/root ] && [ -r /proc/self/root ]; then
+        local h s
+        h=$(stat -c %d:%i /proc/1/root/. 2>/dev/null || true)
+        s=$(stat -c %d:%i /. 2>/dev/null || true)
+        [ -n "$h" ] && [ -n "$s" ] && [ "$h" != "$s" ] && return 0
+    fi
+    return 1
+}
+if [ -z "$DEVICE" ] && is_chroot; then
+    case "$CMD" in
+        auto|sync-boot|prune|grub-entries) exit 0 ;;
+        *) die "refusing to run inside a chroot" ;;
+    esac
+fi
+
+# ---- locating the filesystem ---------------------------------------------
+if [ -z "$DEVICE" ]; then
+    src=$(findmnt -no SOURCE / 2>/dev/null)
+    fstype=$(findmnt -no FSTYPE / 2>/dev/null)
+    DEVICE=${src%%\[*}
+    if [ "$fstype" != btrfs ]; then
+        case "$CMD" in
+            auto|sync-boot|prune) exit 0 ;;   # silently nothing to do on other filesystems
+            *) die "the root filesystem is $fstype: snapshots need btrfs" ;;
+        esac
+    fi
+    RUNNING_SUB=$(findmnt -no FSROOT / | sed 's|^/||')
+    [ -n "$ROOTSUB" ] || ROOTSUB=$RUNNING_SUB
+else
+    RUNNING_SUB=""
+    [ -n "$ROOTSUB" ] || ROOTSUB=@
+fi
+[ -b "$DEVICE" ] || die "no block device for the root filesystem ($DEVICE)"
+
+mkdir -p "$RUNDIR"
+if [ -z "${PULSAR_SNAP_LOCKED:-}" ]; then
+    exec 9>"$LOCK"
+    flock -w 120 9 || die "another pulsaros-snapshot is running"
+    export PULSAR_SNAP_LOCKED=1     # grub-mkconfig calls us back (grub-entries) while we hold the lock
+fi
+
+mount_top() {
+    mountpoint -q "$TOP" && return 0
+    mkdir -p "$TOP"
+    mount -o subvolid=5 "$DEVICE" "$TOP" || die "cannot mount the btrfs top level of $DEVICE"
+}
+umount_top() { mountpoint -q "$TOP" && umount "$TOP" 2>/dev/null; }
+trap umount_top EXIT
+
+ensure_dir() {
+    mount_top
+    [ -e "$TOP/$SNAPDIR" ] || btrfs subvolume create "$TOP/$SNAPDIR" >/dev/null || die "cannot create $SNAPDIR"
+}
+
+# ---- helpers -------------------------------------------------------------
+ids() {  # newest first
+    mount_top
+    [ -d "$TOP/$SNAPDIR" ] || return 0
+    find "$TOP/$SNAPDIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null \
+        | grep -E '^[0-9]{8}-[0-9]{6}$' | sort -r
+}
+meta() {  # meta <id> <key> [default]
+    local f="$TOP/$SNAPDIR/$1.meta" v
+    v=$(sed -n "s/^$2=//p" "$f" 2>/dev/null | head -1)
+    echo "${v:-${3:-}}"
+}
+setmeta() {  # setmeta <id> <key> <value>
+    local f="$TOP/$SNAPDIR/$1.meta"
+    touch "$f"
+    if grep -q "^$2=" "$f"; then sed -i "s|^$2=.*|$2=$3|" "$f"; else echo "$2=$3" >> "$f"; fi
+}
+epoch_of() { date -d "${1:0:4}-${1:4:2}-${1:6:2} ${1:9:2}:${1:11:2}:${1:13:2}" +%s; }
+free_gb() { df -BG --output=avail "$TOP" 2>/dev/null | tail -1 | tr -dc 0-9; }
+valid_id() { [[ "$1" =~ ^[0-9]{8}-[0-9]{6}$ ]] && [ -d "$TOP/$SNAPDIR/$1" ]; }
+current_id() { case "$RUNNING_SUB" in "$SNAPDIR"/*) echo "${RUNNING_SUB#"$SNAPDIR"/}" ;; esac; }
+clean_reason() { printf '%s' "${1:-manual}" | tr -c 'A-Za-z0-9 ._-' '_' | cut -c1-60; }
+
+delete_snap() {
+    local id=$1
+    valid_id "$id" || die "no such snapshot: $id"
+    [ "$id" = "$(current_id)" ] && die "$id is the system you are running: it cannot be deleted"
+    btrfs subvolume delete "$TOP/$SNAPDIR/$id" >/dev/null 2>&1 || die "cannot delete $id"
+    rm -f "$TOP/$SNAPDIR/$id.meta"
+    msg "deleted $id"
+}
+
+# ---- commands ------------------------------------------------------------
+do_create() {
+    local reason=manual pin=0 a
+    for a in "$@"; do case "$a" in --pin) pin=1 ;; *) reason=$(clean_reason "$a") ;; esac; done
+    ensure_dir
+    [ -d "$TOP/$ROOTSUB" ] || die "no root subvolume $ROOTSUB"
+    local id; id=$(date +%Y%m%d-%H%M%S)
+    btrfs subvolume snapshot "$TOP/$ROOTSUB" "$TOP/$SNAPDIR/$id" >/dev/null || die "snapshot failed"
+    {
+        echo "date=$(date -Is)"
+        echo "reason=$reason"
+        echo "pinned=$pin"
+        echo "source=$ROOTSUB"
+    } > "$TOP/$SNAPDIR/$id.meta"
+    msg "created $id ($reason)"
+    echo "$id"
+}
+
+do_prune() {
+    mount_top
+    [ -d "$TOP/$SNAPDIR" ] || return 0
+    local now rank=0 id age removed=0; now=$(date +%s)
+    for id in $(ids); do
+        [ "$(meta "$id" pinned 0)" = 1 ] && continue
+        rank=$((rank + 1))
+        age=$(( (now - $(epoch_of "$id")) / 86400 ))
+        if [ "$rank" -gt "$KEEP_LAST" ] || { [ "$rank" -gt 1 ] && [ "$age" -gt "$MAX_AGE_DAYS" ]; }; then
+            [ "$id" = "$(current_id)" ] && continue
+            delete_snap "$id" && removed=$((removed + 1))
+        fi
+    done
+    # not enough room: oldest first, but always leave the newest one
+    local free; free=$(free_gb)
+    while [ -n "$free" ] && [ "$free" -lt "$MIN_FREE_GB" ]; do
+        local victim=""
+        for id in $(ids | tac); do
+            [ "$(meta "$id" pinned 0)" = 1 ] && continue
+            [ "$id" = "$(current_id)" ] && continue
+            victim=$id; break
+        done
+        [ -n "$victim" ] && [ "$(ids | wc -l)" -gt 1 ] || break
+        delete_snap "$victim"; removed=$((removed + 1))
+        sync; free=$(free_gb)
+    done
+    [ "$removed" -gt 0 ] && do_syncboot
+    return 0
+}
+
+do_auto() {
+    [ "$ENABLED" = yes ] || exit 0
+    ensure_dir
+    local last; last=$(ids | head -1)
+    if [ -n "$last" ]; then
+        local age_h=$(( ( $(date +%s) - $(epoch_of "$last") ) / 3600 ))
+        [ "$age_h" -lt "$MIN_INTERVAL_HOURS" ] && { msg "last snapshot is only ${age_h}h old: reusing $last"; exit 0; }
+    fi
+    do_prune
+    local free; free=$(free_gb)
+    if [ -n "$free" ] && [ "$free" -lt "$MIN_FREE_GB" ]; then
+        msg "only ${free} GB free (< $MIN_FREE_GB): no snapshot this time"
+        exit 0
+    fi
+    do_create "${1:-update}" >/dev/null || { msg "snapshot failed; the update goes on without it"; exit 0; }
+    do_prune
+    do_syncboot
+    exit 0
+}
+
+do_list() {
+    local fmt=${1:-pretty} id first=1
+    mount_top
+    [ "$fmt" = --json ] && printf '['
+    for id in $(ids); do
+        local date reason pin cur=0
+        date=$(meta "$id" date); reason=$(meta "$id" reason manual); pin=$(meta "$id" pinned 0)
+        [ "$id" = "$(current_id)" ] && cur=1
+        case "$fmt" in
+            --json)
+                [ $first = 1 ] || printf ','
+                printf '{"id":"%s","date":"%s","reason":"%s","pinned":%s,"booted":%s}' \
+                    "$id" "$date" "$reason" "$([ "$pin" = 1 ] && echo true || echo false)" "$([ $cur = 1 ] && echo true || echo false)" ;;
+            --plain) printf '%s\t%s\t%s\t%s\t%s\n' "$id" "$date" "$reason" "$pin" "$cur" ;;
+            *) printf '%-16s %-26s %-22s%s%s\n' "$id" "$date" "$reason" "$([ "$pin" = 1 ] && echo '  [pinned]')" "$([ $cur = 1 ] && echo '  [running]')" ;;
+        esac
+        first=0
+    done
+    [ "$fmt" = --json ] && printf ']\n'
+    return 0
+}
+
+do_promote() {
+    local id=${1:-} reboot=0
+    [ "${2:-}" = --reboot ] && reboot=1
+    mount_top
+    valid_id "$id" || die "no such snapshot: ${id:-<none>}"
+    local def; def=$(btrfs subvolume get-default "$TOP" | awk '{print $2}')
+    [ "$def" = 5 ] || die "the btrfs default subvolume is $def, not the top level: refusing to rearrange subvolumes"
+    [ -d "$TOP/$ROOTSUB" ] || die "no root subvolume $ROOTSUB"
+    local safe; safe=$(date +%Y%m%d-%H%M%S)
+    # keep the state we are leaving, as a snapshot like any other
+    ensure_dir
+    mv "$TOP/$ROOTSUB" "$TOP/$SNAPDIR/$safe" || die "cannot set the current system aside"
+    if ! btrfs subvolume snapshot "$TOP/$SNAPDIR/$id" "$TOP/$ROOTSUB" >/dev/null; then
+        mv "$TOP/$SNAPDIR/$safe" "$TOP/$ROOTSUB"     # put everything back
+        die "restore failed; nothing was changed"
+    fi
+    printf 'date=%s\nreason=before-restore-of-%s\npinned=0\nsource=%s\n' "$(date -Is)" "$id" "$ROOTSUB" > "$TOP/$SNAPDIR/$safe.meta"
+    msg "snapshot $id is now the system; the previous one is kept as $safe"
+    msg "restart to start from it"
+    [ -z "$RUNNING_SUB" ] || do_syncboot
+    [ $reboot = 1 ] && { sync; systemctl reboot 2>/dev/null || reboot; }
+    return 0
+}
+
+# ---- boot entries --------------------------------------------------------
+# kernel + initramfs found inside a snapshot (Arch and Debian naming)
+find_boot() {  # find_boot <id> -> "kernel initrd"
+    local b="$TOP/$SNAPDIR/$1/boot" k i v
+    if [ -e "$b/vmlinuz-linux" ] && [ -e "$b/initramfs-linux.img" ]; then
+        echo "vmlinuz-linux initramfs-linux.img"; return 0
+    fi
+    k=$(ls -1 "$b"/vmlinuz-* 2>/dev/null | sort -V | tail -1)
+    [ -n "$k" ] || return 1
+    v=${k##*/vmlinuz-}
+    for i in "initrd.img-$v" "initramfs-$v.img"; do
+        [ -e "$b/$i" ] && { echo "vmlinuz-$v $i"; return 0; }
+    done
+    return 1
+}
+base_cmdline() {
+    local c
+    if [ -r /proc/cmdline ] && [ -z "${PULSAR_SNAP_CMDLINE:-}" ]; then c=$(cat /proc/cmdline); else c=${PULSAR_SNAP_CMDLINE:-quiet splash}; fi
+    # root, subvolume, resume and initrd are decided per snapshot
+    printf '%s' "$c" | tr ' ' '\n' | grep -Ev '^(root=|rootflags=|resume=|resume_offset=|initrd=|BOOT_IMAGE=|ro$|rw$|noresume$)' | tr '\n' ' '
+}
+do_boot() {
+    local id=${1:-}
+    mount_top
+    valid_id "$id" || die "no such snapshot: ${id:-<none>}"
+    command -v kexec >/dev/null 2>&1 || die "kexec is not available here: pick the snapshot in the boot menu instead"
+    local kb; kb=$(find_boot "$id") || die "no kernel inside $id"
+    set -- $kb
+    local uuid cmd; uuid=$(blkid -s UUID -o value "$DEVICE"); cmd=$(base_cmdline)
+    local tmp=/run/pulsaros-snapshots/kexec; mkdir -p "$tmp"
+    cp "$TOP/$SNAPDIR/$id/boot/$1" "$tmp/kernel" && cp "$TOP/$SNAPDIR/$id/boot/$2" "$tmp/initrd" || die "cannot read the snapshot's kernel"
+    kexec -l "$tmp/kernel" --initrd="$tmp/initrd" --command-line="root=UUID=$uuid rootflags=subvol=$SNAPDIR/$id rw ${cmd% } noresume" || die "kexec could not load the kernel"
+    umount_top
+    sync
+    msg "starting snapshot $id"
+    systemctl kexec 2>/dev/null || kexec -e
+}
+
+describe() {  # human text for a menu entry
+    local id=$1 d r
+    d=$(meta "$id" date); r=$(meta "$id" reason manual)
+    echo "Snapshot ${d:0:16} (${r})" | tr "'\"" '  '
+}
+
+grub_entries() {
+    mount_top
+    local uuid; uuid=$(blkid -s UUID -o value "$DEVICE")
+    local cmd; cmd=$(base_cmdline)
+    local n=0 id kb
+    for id in $(ids); do find_boot "$id" >/dev/null && n=$((n + 1)); done
+    [ "$n" -gt 0 ] || return 0
+    echo "submenu 'Pulsar OS: system snapshots' --class pulsar \$menuentry_id_option 'pulsaros-snapshots' {"
+    for id in $(ids); do
+        kb=$(find_boot "$id") || continue
+        set -- $kb
+        cat <<ENTRY
+	menuentry '$(describe "$id")' --class pulsar --class gnu-linux --class os \$menuentry_id_option 'pulsaros-snapshot-$id' {
+		insmod part_gpt
+		insmod btrfs
+		search --no-floppy --fs-uuid --set=root $uuid
+		linux	/$SNAPDIR/$id/boot/$1 root=UUID=$uuid rootflags=subvol=$SNAPDIR/$id rw ${cmd% } noresume
+		initrd	/$SNAPDIR/$id/boot/$2
+	}
+ENTRY
+    done
+    echo "}"
+}
+
+refind_conf() {
+    mount_top
+    local esp=/boot/efi conf partuuid cmd id kb out
+    conf=$esp/EFI/refind/refind.conf
+    [ -f "$conf" ] || return 0
+    out=$esp/EFI/refind/pulsaros-snapshots.conf
+    partuuid=$(lsblk -no PARTUUID "$DEVICE" 2>/dev/null | head -1)
+    local uuid; uuid=$(blkid -s UUID -o value "$DEVICE")
+    cmd=$(base_cmdline)
+    {
+        echo "# Generated by pulsaros-snapshot: do not edit."
+        for id in $(ids); do
+            kb=$(find_boot "$id") || continue
+            set -- $kb
+            echo "menuentry \"$(describe "$id")\" {"
+            echo "    icon /EFI/refind/os_pulsaros.png"
+            [ -n "$partuuid" ] && echo "    volume $partuuid"
+            echo "    loader /$SNAPDIR/$id/boot/$1"
+            echo "    initrd /$SNAPDIR/$id/boot/$2"
+            echo "    options \"root=UUID=$uuid rootflags=subvol=$SNAPDIR/$id rw ${cmd% } noresume\""
+            echo "}"
+        done
+    } > "$out.new" && mv "$out.new" "$out"
+    grep -q 'pulsaros-snapshots.conf' "$conf" || {
+        cp -n "$conf" "$conf.pulsaros-bak" 2>/dev/null
+        printf '\n# Pulsar OS system snapshots\ninclude pulsaros-snapshots.conf\n' >> "$conf"
+    }
+}
+
+do_syncboot() {
+    [ -z "$RUNNING_SUB" ] && return 0       # Recovery: the installed system does it at its next boot
+    refind_conf || msg "rEFInd entries could not be refreshed"
+    umount_top   # os-prober gets lost on a filesystem mounted twice; 45_pulsaros_snapshots mounts it again itself
+    if [ -x /etc/grub.d/45_pulsaros_snapshots ] && [ -f /boot/grub/grub.cfg ]; then
+        if command -v grub-mkconfig >/dev/null 2>&1; then grub-mkconfig -o /boot/grub/grub.cfg >/dev/null 2>&1 || msg "grub.cfg could not be refreshed"
+        elif command -v update-grub >/dev/null 2>&1; then update-grub >/dev/null 2>&1 || msg "grub.cfg could not be refreshed"; fi
+    fi
+    return 0
+}
+
+do_status() {
+    mount_top
+    echo "automatic snapshots: $ENABLED   (keep $KEEP_LAST, max $MAX_AGE_DAYS days, min $MIN_FREE_GB GB free)"
+    echo "free space: $(free_gb) GB"
+    echo "snapshots: $(ids | wc -l)"
+    do_list
+}
+
+set_enabled() {
+    sed -i "s/^ENABLED=.*/ENABLED=$1/" "$CONF" 2>/dev/null || echo "ENABLED=$1" >> "$CONF"
+    msg "automatic snapshots: $1"
+}
+
+case "$CMD" in
+    create)    do_create "$@" ;;
+    auto)      do_auto "$@" ;;
+    list)      do_list "${1:-pretty}" ;;
+    prune)     do_prune ;;
+    delete)    delete_snap "${1:-}"; do_syncboot ;;
+    pin)       mount_top; valid_id "${1:-}" || die "no such snapshot"; setmeta "$1" pinned 1 ;;
+    unpin)     mount_top; valid_id "${1:-}" || die "no such snapshot"; setmeta "$1" pinned 0 ;;
+    promote)   do_promote "$@" ;;
+    boot)      do_boot "$@" ;;
+    sync-boot) do_syncboot ;;
+    grub-entries) grub_entries ;;
+    status)    do_status ;;
+    enable)    set_enabled yes ;;
+    disable)   set_enabled no ;;
+    *)         sed -n '2,19p' "$0" | sed 's/^# \?//'; exit 2 ;;
+esac
