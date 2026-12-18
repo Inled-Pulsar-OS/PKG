@@ -2199,7 +2199,7 @@ diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-
  #include "gtkwindowgroup.h"
  #include "gtkpopovermenubarprivate.h"
  #include "gtkcssboxesimplprivate.h"
-@@ -1816,6 +1826,113 @@
+@@ -1816,6 +1826,155 @@
    return TRUE;
  }
  
@@ -2215,6 +2215,46 @@ diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-
 +  GtkWidget *target;
 +  gboolean   engaged;
 +} PulsarElasticDrag;
++
++/* Content is not a control: a canvas, a picture, a text view or a list is
++ * what the user draws, selects or scrolls ON, and stretching it under the
++ * pointer makes precise work impossible (highlighting in an image editor made
++ * the whole canvas wobble). Those, anything big, and anything marked with the
++ * "no-jelly" CSS class keep the plain drag. */
++static gboolean
++pulsar_elastic_is_content (GtkWindow *window,
++                           GtkWidget *w)
++{
++  static const char *const content_types[] = {
++    "GtkDrawingArea", "GtkGLArea", "GtkTextView", "GtkPicture", "GtkViewport",
++    "GtkListView", "GtkGridView", "GtkColumnView", "GtkListBox", "GtkFlowBox",
++    "GtkVideo", "GtkMediaControls", "GtkWebKitWebView", "WebKitWebView", NULL
++  };
++  GType type = G_OBJECT_TYPE (w);
++  int i;
++  int ww, wh, area_w, area_h;
++
++  if (gtk_widget_has_css_class (w, "no-jelly"))
++    return TRUE;
++
++  for (i = 0; content_types[i] != NULL; i++)
++    {
++      GType t = g_type_from_name (content_types[i]);
++
++      if (t != 0 && g_type_is_a (type, t))
++        return TRUE;
++    }
++
++  ww = gtk_widget_get_width (w);
++  wh = gtk_widget_get_height (w);
++  area_w = gtk_widget_get_width (GTK_WIDGET (window));
++  area_h = gtk_widget_get_height (GTK_WIDGET (window));
++  if (area_w > 0 && area_h > 0 &&
++      (double) ww * wh > 0.08 * (double) area_w * area_h)
++    return TRUE;
++
++  return FALSE;
++}
 +
 +static GtkWidget *
 +pulsar_elastic_target_at (GtkWindow *window,
@@ -2239,6 +2279,8 @@ diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-
 +  for (GtkWidget *w = picked; w != NULL && w != GTK_WIDGET (window);
 +       w = gtk_widget_get_parent (w))
 +    {
++      if (pulsar_elastic_is_content (window, w))
++        return NULL;
 +      if (GTK_IS_RANGE (w) || GTK_IS_SCROLLBAR (w) || GTK_IS_SWITCH (w) ||
 +          GTK_IS_ENTRY (w) || GTK_IS_TEXT (w) || GTK_IS_PANED (w) ||
 +          GTK_IS_SCROLLED_WINDOW (w))
@@ -2313,7 +2355,7 @@ diff -ruN '--exclude=build' '--exclude=subprojects' '--exclude=*.orig' pristine-
  static void
  gtk_window_init (GtkWindow *window)
  {
-@@ -1830,6 +1947,25 @@
+@@ -1830,6 +1989,25 @@
  
    gtk_widget_set_overflow (widget, GTK_OVERFLOW_HIDDEN);
  
