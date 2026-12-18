@@ -169,13 +169,7 @@ export default class MissionControlOverviewExtension extends Extension {
             try { this._topSpacesBar.destroy(); } catch (e) {}
             this._topSpacesBar = null;
         }
-        if (this._topSpacesGlass) {
-            try {
-                this._topSpacesGlass.cleanup?.();
-                this._topSpacesGlass.destroy();
-            } catch (e) {}
-            this._topSpacesGlass = null;
-        }
+        this._detachBarGlass();
         if (this._addWorkspaceBtn) {
             try { this._addWorkspaceBtn.destroy(); } catch (e) {}
             this._addWorkspaceBtn = null;
@@ -219,10 +213,100 @@ export default class MissionControlOverviewExtension extends Extension {
 
             this._topSpacesBar.visible = Main.overview.visible;
 
+            this._attachBarGlass(monitor);
+
             // Apple Mission Control Add Workspace (+) Button
             this._setupAddWorkspaceButton(monitor);
         } catch (e) {
             console.error('[MissionControl] Error creating top spaces bar:', e);
+        }
+    }
+
+    // The shell's own Liquid Glass (the Liquid Glass extension's BackdropGlass) behind the spaces bar, when that
+    // extension is on; the Shell.BlurEffect on the bar stays as the fallback.
+    async _attachBarGlass(monitor) {
+        const token = this._glassToken = (this._glassToken ?? 0) + 1;
+        if (!this._isLiquidGlass())
+            return;
+        try {
+            const ext = Main.extensionManager.lookup('liquid-glass@thinkingcoding1231.gmail.com');
+            const settings = ext.stateObj?.getSettings?.();
+            if (!settings)
+                return;
+            const base = `file://${ext.path}/dist`;
+            const {BackdropGlass} = await import(`${base}/rendering/backdropGlass.js`);
+            const {placeScreenGlass, GLASS_SHADOW_MAX_RADIUS} = await import(`${base}/actors/glassBounds.js`);
+            if (token !== this._glassToken || !this._topSpacesBar)
+                return;
+            const glass = new BackdropGlass({
+                extensionPath: ext.path, settings, logger: console, owner: 'mission-control',
+            });
+            glass.set_pivot_point(0, 0);
+            glass.set_no_layout?.(true);
+            const PAD = 20;
+            glass.setPadding(PAD);
+            glass.setTintColor(1, 1, 1);
+            glass.setTintStrength(0.14);
+            glass.setIsDock(false);
+            glass.setBlurRadius(14);
+            glass.setBrightness(1.05);
+            glass.setContrast(0.95);
+            glass.setSaturation(1.0);
+            Main.layoutManager.overviewGroup.insert_child_below(glass, this._topSpacesBar);
+            // The glass is the surface: drop the bar's own fill and blur.
+            this._topSpacesBar.add_style_class_name('mc-glass');
+            this._topSpacesBar.remove_effect_by_name('mission-control-blur');
+            this._blurEffects = this._blurEffects.filter(b => b.actor !== this._topSpacesBar);
+            this._glassKey = '';
+            const sync = () => {
+                const bar = this._topSpacesBar;
+                if (!bar || !glass.get_parent())
+                    return;
+                const m = Main.layoutManager.primaryMonitor;
+                const w = Math.round(bar.width), h = Math.round(bar.height);
+                if (!Main.overview.visible || !bar.visible || w <= 1 || h <= 1) {
+                    glass.hide();
+                    return;
+                }
+                const lx = Math.round(bar.x - m.x), ly = Math.round(bar.y - m.y);
+                const key = `${m.x},${m.y},${m.width},${m.height},${lx},${ly},${w},${h}`;
+                if (key !== this._glassKey) {
+                    this._glassKey = key;
+                    placeScreenGlass(glass, m.x, m.y, m.width, m.height, {x: lx - PAD, y: ly - PAD, w: w + PAD * 2, h: h + PAD * 2});
+                    glass.setShadowMaxRadius(GLASS_SHADOW_MAX_RADIUS);
+                    glass.setResolution(m.width, m.height);
+                    glass.setGlassGeometry(lx - PAD, ly - PAD, w + PAD * 2, h + PAD * 2);
+                    glass.setCornerRadius(16);
+                    glass.syncSources();
+                }
+                glass.opacity = bar.get_paint_opacity();
+                if (!glass.visible)
+                    glass.show();
+            };
+            glass.setLiveGeometryHook(sync);
+            this._topSpacesGlass = glass;
+            // Frame by frame: the bar fades in with the overview and the glass has to follow it.
+            this._glassFrameId = global.stage.connect('before-update', () => {
+                try { sync(); } catch (e) {}
+            });
+            sync();
+        } catch (e) {
+            console.error('[MissionControl] Liquid Glass for the spaces bar not available:', e);
+        }
+    }
+
+    _detachBarGlass() {
+        this._glassToken = (this._glassToken ?? 0) + 1;
+        if (this._glassFrameId) {
+            global.stage.disconnect(this._glassFrameId);
+            this._glassFrameId = 0;
+        }
+        if (this._topSpacesGlass) {
+            try {
+                this._topSpacesGlass.cleanup?.();
+                this._topSpacesGlass.destroy();
+            } catch (e) {}
+            this._topSpacesGlass = null;
         }
     }
 
@@ -235,8 +319,8 @@ export default class MissionControlOverviewExtension extends Extension {
         try {
             const btnSize = 36;
             const barMargin = 10;
-            const btnY = barMargin + Math.round((BAR_HEIGHT - barMargin - btnSize) / 2);
-            const btnX = monitor.width - barMargin - 56;
+            const btnY = monitor.y + barMargin + Math.round((BAR_HEIGHT - barMargin - btnSize) / 2);
+            const btnX = monitor.x + monitor.width - barMargin - 56;
 
             this._addWorkspaceBtn = new St.Button({
                 name: 'mission-control-add-workspace-btn',
@@ -259,26 +343,26 @@ export default class MissionControlOverviewExtension extends Extension {
 
             this._addWorkspaceBtn.connect('clicked', () => {
                 try {
+                    // GNOME keeps one empty workspace at the end (dynamic workspaces): go to it. Without one
+                    // (static workspaces, or the last one has windows) make a new one.
                     const time = global.get_current_time();
                     const wsMgr = global.workspace_manager;
-                    const newWs = wsMgr.append_new_workspace(false, time);
-                    if (newWs) {
-                        newWs.activate(time);
-                    }
-                    // Meta emits workspace-added; ThumbnailsBox rebuilds itself.
-                    this._updateTopBarGeometry();
+                    let target = wsMgr.get_workspace_by_index(wsMgr.n_workspaces - 1);
+                    const busy = target.list_windows().some(w => !w.is_on_all_workspaces());
+                    if (busy)
+                        target = wsMgr.append_new_workspace(false, time);
+                    target?.activate(time);
+                    Main.overview.hide();
                 } catch (err) {
-                    console.error('[MissionControl] Error adding workspace:', err);
+                    console.error('[MissionControl] Error going to the empty workspace:', err);
                 }
             });
 
             // Insert into overview controls so it is within the overview modal grab and clickable
-            const controls = Main.overview._overview?._controls;
-            if (controls) {
-                controls.add_child(this._addWorkspaceBtn);
-            } else {
-                Main.layoutManager.overviewGroup.add_child(this._addWorkspaceBtn);
-            }
+            // The overview's controls only allocate the children they know (GNOME's layout manager), so an extra
+            // child there never got a size and was never drawn: the button lives in the overview group, on top,
+            // positioned by hand like the bar.
+            Main.layoutManager.overviewGroup.add_child(this._addWorkspaceBtn);
             this._addWorkspaceBtn.visible = Main.overview.visible;
         } catch (e) {
             console.error('[MissionControl] Error creating add workspace button:', e);
@@ -360,12 +444,8 @@ export default class MissionControlOverviewExtension extends Extension {
         if (this._addWorkspaceBtn) {
             const btnSize = 36;
             const barMargin = 10;
-            const controls = Main.overview._overview?._controls;
-            const isChildOfControls = this._addWorkspaceBtn.get_parent() === controls;
-            const btnX = isChildOfControls ? monitor.width - barMargin - 56 : monitor.x + monitor.width - barMargin - 56;
-            const btnY = isChildOfControls
-                ? barMargin + Math.round((BAR_HEIGHT - barMargin - btnSize) / 2)
-                : monitor.y + barMargin + Math.round((BAR_HEIGHT - barMargin - btnSize) / 2);
+            const btnX = monitor.x + monitor.width - barMargin - 56;
+            const btnY = monitor.y + barMargin + Math.round((BAR_HEIGHT - barMargin - btnSize) / 2);
             this._addWorkspaceBtn.set_position(btnX, btnY);
             this._addWorkspaceBtn.set_size(btnSize, btnSize);
         }
@@ -1049,13 +1129,7 @@ export default class MissionControlOverviewExtension extends Extension {
             try { this._topSpacesBar.destroy(); } catch (e) {}
             this._topSpacesBar = null;
         }
-        if (this._topSpacesGlass) {
-            try {
-                this._topSpacesGlass.cleanup?.();
-                this._topSpacesGlass.destroy();
-            } catch (e) {}
-            this._topSpacesGlass = null;
-        }
+        this._detachBarGlass();
         if (this._addWorkspaceBtn) {
             try { this._addWorkspaceBtn.destroy(); } catch (e) {}
             this._addWorkspaceBtn = null;

@@ -44,7 +44,7 @@
     box-shadow: none !important;
 }
 
-/* 3. Spaces Bar (Edge-to-edge frosted glass top bar) */
+/* 3. Spaces Bar: with Liquid Glass on, the glass behind it is the surface (class set by the extension) */
 .mission-control-spaces-bar {
     background-color: rgba(22, 28, 42, 0.45) !important;
     background-gradient-direction: none !important;
@@ -53,34 +53,30 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40) !important;
 }
 
-.mission-control-spaces-bar.liquid-glass-mode {
-    background-color: rgba(22, 28, 42, 0.45) !important;
+.mission-control-spaces-bar.mc-glass {
+    background-color: transparent !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.40) !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
-/* macOS Mission Control Add Workspace (+) Button */
+/* macOS Mission Control Add Workspace (+) Button: a plain glass disc */
 .mission-control-add-workspace-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 19px;
-    background-color: rgba(255, 255, 255, 0.20);
-    border: 1px solid rgba(255, 255, 255, 0.40);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.30);
     transition-duration: 150ms;
 }
 
 .mission-control-add-workspace-btn:hover {
-    background-color: rgba(255, 255, 255, 0.38);
-    border-color: rgba(255, 255, 255, 0.70);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    background-color: rgba(255, 255, 255, 0.30);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .mission-control-add-workspace-btn:active {
-    background-color: rgba(255, 255, 255, 0.55);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30);
+    background-color: rgba(255, 255, 255, 0.42);
 }
 
 .mission-control-add-workspace-btn .mission-control-add-icon {
@@ -101,45 +97,44 @@
     margin: 0px !important;
 }
 
-/* macOS Desktop thumbnail styling */
+/* macOS Desktop thumbnail styling: a thin light edge, no boxes or glows around it */
 .workspace-thumbnails .workspace-thumbnail,
 .thumbnails-box .workspace-thumbnail {
     border-radius: 9px !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-    background-color: rgba(18, 22, 32, 0.20) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.40) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
     transition-duration: 150ms;
 }
 
 .workspace-thumbnails .workspace-thumbnail:hover,
 .thumbnails-box .workspace-thumbnail:hover {
-    border-color: rgba(255, 255, 255, 0.75) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55) !important;
+    border: 2px solid rgba(255, 255, 255, 0.85) !important;
+    box-shadow: none !important;
 }
 
 /* Active workspace indicator (marked top tab) */
 .workspace-thumbnail-indicator {
-    border: 2.5px solid #0a84ff !important;
-    border-radius: 11px !important;
-    background-color: rgba(10, 132, 255, 0.22) !important;
-    box-shadow: 0 0 16px rgba(10, 132, 255, 0.75), inset 0 0 8px rgba(10, 132, 255, 0.35) !important;
+    border: 2px solid #0a84ff !important;
+    border-radius: 10px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 
 /* Thumbnail close button on hover */
+/* Thumbnail close button on hover: a small dark disc */
 .mission-control-thumbnail-close-btn {
     width: 20px;
     height: 20px;
     border-radius: 10px;
-    background-color: rgba(255, 59, 48, 0.90);
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    background-color: rgba(30, 30, 34, 0.70);
+    border: 1px solid rgba(255, 255, 255, 0.40);
     color: #ffffff;
     transition-duration: 120ms;
 }
 
 .mission-control-thumbnail-close-btn:hover {
-    background-color: rgba(255, 69, 58, 1.0);
-    box-shadow: 0 3px 8px rgba(255, 59, 48, 0.7);
+    background-color: rgba(255, 69, 58, 0.95);
 }
 
 .mission-control-thumbnail-close-btn StIcon {
@@ -148,22 +143,20 @@
 }
 
 /* Workspace names under/in thumbnails */
+/* Workspace names: plain text on the wallpaper, no pill */
 .mission-control-workspace-name {
     font-size: 11px;
     font-weight: 600;
     color: #ffffff;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
     padding: 2px 6px;
     margin-bottom: 4px;
-    border-radius: 6px;
-    background-color: rgba(0, 0, 0, 0.50);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    transition-duration: 120ms;
+    background-color: transparent;
+    border: none;
 }
 
 .mission-control-workspace-name:hover {
-    background-color: rgba(0, 0, 0, 0.75);
-    border-color: rgba(255, 255, 255, 0.40);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
 }
 
 .mission-control-workspace-name-entry {
