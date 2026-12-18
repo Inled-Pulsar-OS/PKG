@@ -1,3 +1,21 @@
+/* ── Compact bar (see extension.js) ─────────────────────────────────── */
+#panel.pulsar-compact-pad-0 .panel-button { -natural-hpadding: 0px; -minimum-hpadding: 0px; }
+#panel.pulsar-compact-pad-1 .panel-button { -natural-hpadding: 1px; -minimum-hpadding: 1px; }
+#panel.pulsar-compact-pad-2 .panel-button { -natural-hpadding: 2px; -minimum-hpadding: 2px; }
+#panel.pulsar-compact-pad-3 .panel-button { -natural-hpadding: 3px; -minimum-hpadding: 3px; }
+#panel.pulsar-compact-pad-4 .panel-button { -natural-hpadding: 4px; -minimum-hpadding: 4px; }
+#panel.pulsar-compact-pad-5 .panel-button { -natural-hpadding: 5px; -minimum-hpadding: 5px; }
+#panel.pulsar-compact-pad-6 .panel-button { -natural-hpadding: 6px; -minimum-hpadding: 6px; }
+#panel.pulsar-compact-pad-7 .panel-button { -natural-hpadding: 7px; -minimum-hpadding: 7px; }
+#panel.pulsar-compact-pad-8 .panel-button { -natural-hpadding: 8px; -minimum-hpadding: 8px; }
+#panel.pulsar-compact-pad-9 .panel-button { -natural-hpadding: 9px; -minimum-hpadding: 9px; }
+#panel.pulsar-compact-pad-10 .panel-button { -natural-hpadding: 10px; -minimum-hpadding: 10px; }
+#panel.pulsar-compact-pad-11 .panel-button { -natural-hpadding: 11px; -minimum-hpadding: 11px; }
+#panel.pulsar-compact-pad-12 .panel-button { -natural-hpadding: 12px; -minimum-hpadding: 12px; }
+#panel.pulsar-compact-bar .panel-status-indicators-box,
+#panel.pulsar-compact-bar .panel-status-menu-box { spacing: 3px; }
+#panel.pulsar-compact-bar .panel-button { padding-top: 0; padding-bottom: 0; }
+
 /* Pulsar OS - Tahoe menu bar status items.
  *
  * Scoped to the three buttons added by this extension and to their popups.
@@ -12,8 +30,8 @@
 #panel .panel-button.pulsar-bar-button {
     border: 2px solid transparent !important;
     border-radius: 999px !important;
-    -natural-hpadding: 12px;
-    -minimum-hpadding: 9px;
+    -natural-hpadding: 5px;
+    -minimum-hpadding: 4px;
     margin: 0 1px;
     padding: 0;
     background-color: transparent !important;
