@@ -26,6 +26,9 @@ class FadeToBlack {
 		this._actionId = 0;
 		this._hidden = [];
 		this._addedId = 0;
+		this._stageAddedId = 0;
+		this._blackedOut = false;
+		this._guards = [];
 		this._sleepId = Gio.DBus.system.signal_subscribe(
 			'org.freedesktop.login1',
 			'org.freedesktop.login1.Manager',
@@ -115,30 +118,51 @@ class FadeToBlack {
 	// re-created panel, a dock, would break the effect for the seconds the system takes to go down. So hide
 	// everything else and keep the overlay on top of whatever gets added.
 	_blackout() {
-		if (this._hidden.length || !this._actor)
+		if (this._blackedOut || !this._actor)
 			return;
+		this._blackedOut = true;
+		this._hidden = [];
+		this._guards = [];
 		const hide = actor => {
 			// The lock screen reacts to being hidden (it could read it as an unlock): it stays, under the overlay.
-			if (!actor || actor === this._actor || !actor.visible || actor.get_name?.() === 'pulsaros-lockscreen')
+			if (!actor || actor === this._actor || actor.get_name?.() === 'pulsaros-lockscreen')
 				return;
-			this._hidden.push(actor);
+			if (actor.visible)
+				this._hidden.push(actor);
 			actor.hide();
+			// While the shell tears itself down it re-shows things (the wallpaper group, panels...): keep them off.
+			try {
+				const id = actor.connect('notify::visible', () => {
+					if (this._blackedOut && actor.visible)
+						actor.hide();
+				});
+				this._guards.push([actor, id]);
+			} catch (e) {}
 		};
 		try {
-			for (const child of global.stage.get_children()) {
-				if (child === Main.uiGroup)
-					continue;
-				hide(child);
+			// The overlay goes to the stage itself, above uiGroup, so it outlives the shell's own UI being torn down.
+			const stage = global.stage;
+			const parent = this._actor.get_parent();
+			if (parent !== stage) {
+				parent?.remove_child(this._actor);
+				stage.add_child(this._actor);
 			}
+			stage.set_child_above_sibling(this._actor, null);
+			for (const child of stage.get_children())
+				if (child !== Main.uiGroup)
+					hide(child);
 			for (const child of Main.uiGroup.get_children())
 				hide(child);
 			this._addedId = Main.uiGroup.connect('child-added', (_g, child) => {
 				try {
-					if (child !== this._actor && child.get_name?.() !== 'pulsaros-lockscreen') {
-						this._hidden.push(child);
-						child.hide();
-					}
-					Main.uiGroup.set_child_above_sibling(this._actor, null);
+					hide(child);
+					stage.set_child_above_sibling(this._actor, null);
+				} catch (e) {}
+			});
+			this._stageAddedId = stage.connect('child-added', (_s, child) => {
+				try {
+					hide(child);
+					stage.set_child_above_sibling(this._actor, null);
 				} catch (e) {}
 			});
 		} catch (e) {
@@ -147,10 +171,19 @@ class FadeToBlack {
 	}
 
 	_unblackout() {
+		this._blackedOut = false;
 		if (this._addedId) {
 			try { Main.uiGroup.disconnect(this._addedId); } catch (e) {}
 			this._addedId = 0;
 		}
+		if (this._stageAddedId) {
+			try { global.stage.disconnect(this._stageAddedId); } catch (e) {}
+			this._stageAddedId = 0;
+		}
+		for (const [actor, id] of this._guards ?? []) {
+			try { actor.disconnect(id); } catch (e) {}
+		}
+		this._guards = [];
 		for (const actor of this._hidden) {
 			try { actor.show(); } catch (e) {}
 		}
@@ -211,8 +244,12 @@ class FadeToBlack {
 			this._positionActor();
 			actor.opacity = 0;
 			actor.show();
-			if (actor.get_parent() === Main.uiGroup)
-				Main.uiGroup.set_child_above_sibling(actor, null);
+			if (actor.get_parent() !== Main.uiGroup) {
+				// (a previous blackout moved it to the stage)
+				actor.get_parent()?.remove_child(actor);
+				Main.uiGroup.add_child(actor);
+			}
+			Main.uiGroup.set_child_above_sibling(actor, null);
 
 			actor.ease({
 				opacity: 255,
@@ -270,7 +307,7 @@ class FadeToBlack {
 			return;
 		if (this._actor) {
 			this._actor.remove_all_transitions();
-			Main.uiGroup.remove_child(this._actor);
+			this._actor.get_parent()?.remove_child(this._actor);
 			this._actor.destroy();
 			this._actor = null;
 		}
