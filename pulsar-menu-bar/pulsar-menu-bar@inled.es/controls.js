@@ -279,7 +279,22 @@ export function buildPopup(ctx, id) {
         } catch (e) {
             pan = null;
         }
-        lent = Boolean(pan?.takeControl?.(id, holder));
+        const kind = pan?.takeControl?.(id, holder);
+        lent = Boolean(kind);
+        /* The control is the glass: the popup's frame shrinks to its exact shape
+         * (see .pulsar-hosted-menu) instead of framing it. */
+        for (const k of ['slider', 'toggle', 'circle', 'media'])
+            ctx.menu.box.remove_style_class_name(`pulsar-hosted-${k}`);
+        if (lent)
+            ctx.menu.box.add_style_class_name(`pulsar-hosted-menu pulsar-hosted-${kind}`);
+        else
+            ctx.menu.box.remove_style_class_name('pulsar-hosted-menu');
+        /* Inline: no theme rule can put the frame's padding back. */
+        ctx.menu._pulsarGlassExpand = lent ? 0 : undefined;
+        ctx.menu._pulsarGlassRadius = lent ? ({slider: 32.5, toggle: 36, circle: 35}[kind] ?? 30) : undefined;
+        ctx.menu.box.set_style(lent ? 'padding: 0; margin: 0; width: auto; min-width: 0;' : null);
+        ctx.menu.actor.set_style(lent ? 'min-width: 0; width: auto;' : null);
+        item.set_style(lent ? 'padding: 0; margin: 0; min-height: 0; spacing: 0;' : null);
         item.visible = lent;
         fallback.actor.visible = !lent;
         if (!lent)

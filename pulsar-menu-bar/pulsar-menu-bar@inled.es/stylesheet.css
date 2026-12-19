@@ -39,6 +39,7 @@
 }
 
 #panel .panel-button.pulsar-bar-button:hover,
+#panel .panel-button.pulsar-bar-button.pulsar-hover,
 #panel .panel-button.pulsar-bar-button:focus {
     background-color: transparent !important;
     background-image: none !important;
@@ -326,3 +327,24 @@
     box-shadow: none !important;
     border-color: transparent !important;
 }
+
+/* A pinned Control Center control: the popup has no frame of its own, its glass
+   is the control's (same shape, no padding, no tint). */
+.pulsar-status-menu-content.pulsar-hosted-menu {
+    width: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+    background-gradient-direction: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.pulsar-hosted-menu.pulsar-hosted-slider { border-radius: 32.5px !important; }
+.pulsar-hosted-menu.pulsar-hosted-toggle { border-radius: 36px !important; }
+.pulsar-hosted-menu.pulsar-hosted-circle { border-radius: 35px !important; }
+.pulsar-hosted-menu .pulsar-hosted-item {
+    padding: 0 !important; margin: 0 !important; min-height: 0 !important; spacing: 0 !important;
+    background-color: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+.pulsar-hosted-menu .pulsar-hosted-item .popup-menu-ornament { width: 0 !important; margin: 0 !important; }
+.pulsar-hosted-menu .pulsar-hosted-control { padding: 0 !important; margin: 0 !important; }
