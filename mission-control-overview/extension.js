@@ -1044,7 +1044,10 @@ export default class MissionControlOverviewExtension extends Extension {
                 const c = thumbnail._contents;
                 if (c && c.width > 1 && c.height > 1) {
                     const k = c.get_transformed_size()[0] / c.width || 1;   // the contents are scaled down inside
-                    c.set_clip(0, 0, tw / k, th / k);
+                    // The contents are the whole desktop, shifted so the primary monitor lands at the
+                    // thumbnail's origin: clip from there, not from (0, 0), or a monitor to the left
+                    // of the primary leaves only a slice of it visible.
+                    c.set_clip(-c.x, -c.y, tw / k, th / k);
                 }
             } catch (e) {}
         };

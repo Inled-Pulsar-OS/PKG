@@ -311,3 +311,18 @@
     border: none !important;
     box-shadow: none !important;
 }
+
+/* ── Date button: one pill, not two ──────────────────────────────────────
+ * The theme paints the hover/open state on the inner .clock pill. Anything
+ * painted on the whole button around it was the second, darker pill. */
+#panel .panel-button.clock-display,
+#panel .panel-button.clock-display:hover,
+#panel .panel-button.clock-display:focus,
+#panel .panel-button.clock-display:active,
+#panel .panel-button.clock-display:checked,
+#panel .panel-button.clock-display:overview {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+}
