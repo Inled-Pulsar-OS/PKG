@@ -1466,6 +1466,7 @@ class MenuBarIcons {
         this._hideStockQuickSettings();
 
         this._watchPinned();
+        this._watchHover();
 
         this._syncPhone();
         this._syncWifi(true);
@@ -1477,6 +1478,7 @@ class MenuBarIcons {
         this._alive = false;
 
         this._unwatchPinned();
+        this._unwatchHover();
 
         for (const [object, id] of this._ids) {
             try {
@@ -1734,6 +1736,67 @@ class MenuBarIcons {
         } catch (e) {
             console.warn(`pulsar-bar: reposition error: ${e}`);
         }
+    }
+
+    /* ---------- Hover pill ----------
+     * One watcher for all of the bar's buttons, fed by the stage's own pointer
+     * motion: the pill is on the button under the pointer and nowhere else. It
+     * does not depend on enter/leave events, which the panel loses when it
+     * re-orders its buttons (the pill then stayed on, or never came on). */
+    _watchHover() {
+        this._hovered = null;
+        this._hoverId = global.stage.connect('captured-event', (_s, event) => {
+            const type = event.type();
+            if (type === Clutter.EventType.MOTION || type === Clutter.EventType.ENTER ||
+                type === Clutter.EventType.BUTTON_PRESS)
+                this._updateHover(event.get_coords());
+            else if (type === Clutter.EventType.LEAVE)
+                this._setHover(null);
+            return Clutter.EVENT_PROPAGATE;
+        });
+    }
+
+    _unwatchHover() {
+        if (this._hoverId) {
+            try {
+                global.stage.disconnect(this._hoverId);
+            } catch (e) {}
+            this._hoverId = 0;
+        }
+        this._setHover(null);
+    }
+
+    _updateHover([px, py]) {
+        if (!this._alive)
+            return;
+        // Below the bar nothing can be hovered: leave early (this runs on every motion).
+        if (py > Main.panel.height + 2) {
+            if (this._hovered)
+                this._setHover(null);
+            return;
+        }
+        let hit = null;
+        for (const b of this._buttons) {
+            if (!b.mapped || !b.visible)
+                continue;
+            const [x, y] = b.get_transformed_position();
+            const [w, h] = b.get_transformed_size();
+            if (px >= x && px < x + w && py >= y && py < y + h) {
+                hit = b;
+                break;
+            }
+        }
+        this._setHover(hit);
+    }
+
+    _setHover(button) {
+        if (this._hovered === button)
+            return;
+        try {
+            this._hovered?.remove_style_class_name('pulsar-hover');
+        } catch (e) {}
+        this._hovered = button;
+        button?.add_style_class_name('pulsar-hover');
     }
 
     /* ---------- Control Center controls pinned to the bar ---------- */

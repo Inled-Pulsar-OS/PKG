@@ -252,6 +252,32 @@ export const CONTROL_IDS = Object.keys(CONTROLS);
 
 const CC_UUID = 'macos-control-centre-lg@pulsar.local';
 
+/* The input/output button at the end of the sound and microphone sliders opens a
+ * detail view that lives inside the Control Center's panel. From a pinned popup
+ * there is no such panel on screen, so the button hands over to it: the popup
+ * closes and the Control Center opens, already on that view (the control's own
+ * handler has set the view up by the time this one runs). */
+function wireTrail(holder, menu) {
+    const walk = actor => {
+        if (actor.has_style_class_name?.('mac-airplay') && !actor._pulsarTrail) {
+            actor._pulsarTrail = true;
+            actor.connect('clicked', () => {
+                menu.close();
+                const qs = Main.panel.statusArea.quickSettings;
+                GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
+                    try {
+                        qs?.menu?.open();
+                    } catch (e) {}
+                    return GLib.SOURCE_REMOVE;
+                });
+            });
+        }
+        for (const c of actor.get_children?.() ?? [])
+            walk(c);
+    };
+    walk(holder);
+}
+
 /* The popup of a pinned control is the Control Center's own control, lent for
  * as long as the popup is open: same look, same behaviour, nothing rebuilt. The
  * Control Center is looked up when the popup opens (it may load after the bar);
@@ -281,6 +307,8 @@ export function buildPopup(ctx, id) {
         }
         const kind = pan?.takeControl?.(id, holder);
         lent = Boolean(kind);
+        if (lent)
+            wireTrail(holder, ctx.menu);
         /* The control is the glass: the popup's frame shrinks to its exact shape
          * (see .pulsar-hosted-menu) instead of framing it. */
         for (const k of ['slider', 'toggle', 'circle', 'media'])
