@@ -14,6 +14,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
 import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
@@ -248,3 +249,63 @@ export const CONTROLS = {
 };
 
 export const CONTROL_IDS = Object.keys(CONTROLS);
+
+const CC_UUID = 'macos-control-centre-lg@pulsar.local';
+
+/* The popup of a pinned control is the Control Center's own control, lent for
+ * as long as the popup is open: same look, same behaviour, nothing rebuilt. The
+ * Control Center is looked up when the popup opens (it may load after the bar);
+ * if it is not there, the simple popup of CONTROLS is shown instead. That simple
+ * popup also keeps the bar icon in step with the control's state. */
+export function buildPopup(ctx, id) {
+    const def = CONTROLS[id];
+
+    const fallback = new PopupMenu.PopupMenuSection();
+    ctx.menu.addMenuItem(fallback);
+    const part = def.build({menu: fallback, refreshIcon: ctx.refreshIcon});
+
+    const holder = new St.Bin({style_class: 'pulsar-hosted-control'});
+    const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+    item.add_style_class_name('pulsar-hosted-item');
+    item.add_child(holder);
+    item.visible = false;
+    ctx.menu.addMenuItem(item);
+
+    let pan = null;
+    let lent = false;
+    const give = () => {
+        try {
+            pan = Main.extensionManager.lookup(CC_UUID)?.stateObj?._pan ?? null;
+        } catch (e) {
+            pan = null;
+        }
+        lent = Boolean(pan?.takeControl?.(id, holder));
+        item.visible = lent;
+        fallback.actor.visible = !lent;
+        if (!lent)
+            part?.sync?.();
+    };
+    const back = () => {
+        if (!lent)
+            return;
+        lent = false;
+        try {
+            holder.set_child(null);
+        } catch (e) {}
+        try {
+            pan.returnControl(id);
+        } catch (e) {}
+    };
+    const openId = ctx.menu.connect('open-state-changed', (_m, open) => (open ? give() : back()));
+
+    return {
+        sync: () => part?.sync?.(),
+        dispose: () => {
+            back();
+            try {
+                ctx.menu.disconnect(openId);
+            } catch (e) {}
+            part?.dispose?.();
+        },
+    };
+}

@@ -1793,7 +1793,7 @@ class MenuBarIcons {
                 } catch (e) {}
             },
         };
-        const part = def.build(ctx);
+        const part = Controls.buildPopup(ctx, id);
         button.menu.connect('open-state-changed', (_m, open) => {
             if (open)
                 part?.sync?.();
