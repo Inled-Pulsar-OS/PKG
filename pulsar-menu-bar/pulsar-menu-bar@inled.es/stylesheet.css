@@ -39,7 +39,6 @@
 }
 
 #panel .panel-button.pulsar-bar-button:hover,
-#panel .panel-button.pulsar-bar-button.pulsar-hover,
 #panel .panel-button.pulsar-bar-button:focus {
     background-color: transparent !important;
     background-image: none !important;

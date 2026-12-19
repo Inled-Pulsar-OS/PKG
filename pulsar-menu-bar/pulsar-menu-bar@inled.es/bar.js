@@ -1229,16 +1229,6 @@ function createBarButton(accessibleName, dontCreateMenu, menuAlignment = 0.5) {
     const button = new PanelMenu.Button(menuAlignment, accessibleName,
         Boolean(dontCreateMenu));
     button.add_style_class_name('pulsar-bar-button');
-    // The hover pill follows the pointer by itself, not through the theme's
-    // pseudo-class alone (a button added after the bar was built missed it).
-    button.reactive = true;
-    button.track_hover = true;
-    button.connect('notify::hover', () => {
-        if (button.hover)
-            button.add_style_class_name('pulsar-hover');
-        else
-            button.remove_style_class_name('pulsar-hover');
-    });
 
     try {
         button.set_pivot_point(0.5, 0.5);
