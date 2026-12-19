@@ -319,6 +319,7 @@ export function buildPopup(ctx, id) {
             ctx.menu.box.remove_style_class_name('pulsar-hosted-menu');
         /* Inline: no theme rule can put the frame's padding back. */
         ctx.menu._pulsarGlassExpand = lent ? 0 : undefined;
+        ctx.menu._pulsarNoMorph = lent;
         ctx.menu._pulsarGlassRadius = lent ? ({slider: 32.5, toggle: 36, circle: 35}[kind] ?? 30) : undefined;
         ctx.menu.box.set_style(lent ? 'padding: 0; margin: 0; width: auto; min-width: 0;' : null);
         ctx.menu.actor.set_style(lent ? 'min-width: 0; width: auto;' : null);
@@ -339,11 +340,34 @@ export function buildPopup(ctx, id) {
             pan.returnControl(id);
         } catch (e) {}
     };
-    const openId = ctx.menu.connect('open-state-changed', (_m, open) => (open ? give() : back()));
+    /* The control goes back to the Control Center only after the popup has
+     * finished closing: taken out at once, the popup was empty while its glass
+     * was still folding into the button, and the glass stayed there as a bubble. */
+    let backTimer = 0;
+    const cancelBack = () => {
+        if (backTimer) {
+            GLib.source_remove(backTimer);
+            backTimer = 0;
+        }
+    };
+    const openId = ctx.menu.connect('open-state-changed', (_m, open) => {
+        cancelBack();
+        if (open) {
+            if (!lent)
+                give();
+            return;
+        }
+        backTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 600, () => {
+            backTimer = 0;
+            back();
+            return GLib.SOURCE_REMOVE;
+        });
+    });
 
     return {
         sync: () => part?.sync?.(),
         dispose: () => {
+            cancelBack();
             back();
             try {
                 ctx.menu.disconnect(openId);
