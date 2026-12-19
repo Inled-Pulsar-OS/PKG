@@ -75,7 +75,7 @@ function audioControl(kind) {
         icon() {
             const s = mixerStream(kind);
             if (input)
-                return s?.is_muted ? 'microphone-sensitivity-muted-symbolic' : 'microphone-sensitivity-high-symbolic';
+                return (s?.is_muted || (s && s.volume <= 0)) ? 'microphone-disabled-symbolic' : 'microphone-sensitivity-high-symbolic';
             const v = s && !s.is_muted ? s.volume / Volume.getMixerControl().get_vol_max_norm() : 0;
             return v <= 0 ? 'audio-volume-muted-symbolic'
                 : v < 0.34 ? 'audio-volume-low-symbolic'
@@ -264,12 +264,15 @@ const CC_UUID = 'macos-control-centre-lg@pulsar.local';
  * there is no such panel on screen, so the button hands over to it: the popup
  * closes and the Control Center opens, already on that view (the control's own
  * handler has set the view up by the time this one runs). */
-function wireTrail(holder, menu) {
+function wireTrail(holder, menu, release) {
     const walk = actor => {
         if (actor.has_style_class_name?.('mac-airplay') && !actor._pulsarTrail) {
             actor._pulsarTrail = true;
             actor.connect('clicked', () => {
                 menu.close();
+                // The control goes back to its panel NOW: the detail view is in that
+                // panel, and the delayed return would reset it after it opened.
+                release();
                 const qs = Main.panel.statusArea.quickSettings;
                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
                     try {
@@ -315,7 +318,10 @@ export function buildPopup(ctx, id) {
         const kind = pan?.takeControl?.(id, holder);
         lent = Boolean(kind);
         if (lent)
-            wireTrail(holder, ctx.menu);
+            wireTrail(holder, ctx.menu, () => {
+                cancelBack();
+                back();
+            });
         /* The control is the glass: the popup's frame shrinks to its exact shape
          * (see .pulsar-hosted-menu) instead of framing it. */
         for (const k of ['slider', 'toggle', 'circle', 'media'])
