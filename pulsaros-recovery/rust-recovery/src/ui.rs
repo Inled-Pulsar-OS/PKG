@@ -633,7 +633,7 @@ pub(crate) fn build_ui(app: &Application) {
         "snapshots",
         "System Snapshots",
         "Go back to how your system was before an update: restore a snapshot or start it.",
-        "",
+        "/usr/share/pulsaros-recovery/timemachine.png",
         "restart",
     );
 

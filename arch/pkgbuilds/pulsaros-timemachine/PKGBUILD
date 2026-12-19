@@ -1,12 +1,12 @@
 # Maintainer: Pulsar OS Team <info@inled.es>
 pkgname=pulsaros-timemachine
-pkgver=1.0.0
+pkgver=2.0.0
 pkgrel=1
-pkgdesc="Pulsar OS Time Machine - Btrfs + Restic Continuous Backup & Restore"
+pkgdesc="Pulsar OS Time Machine - system snapshots (view, create, restore, delete)"
 arch=('any')
 url="https://github.com/pulsar-os"
 license=('GPL3')
-depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'btrfs-progs' 'restic' 'rclone' 'cifs-utils' 'smbclient' 'udisks2')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'pulsaros-snapshots')
 source=()
 
 package() {

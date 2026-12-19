@@ -328,6 +328,8 @@ refind_conf() {
     conf=$esp/EFI/refind/refind.conf
     [ -f "$conf" ] || return 0
     out=$esp/EFI/refind/pulsaros-snapshots.conf
+    # The Time Machine icon the entries use (falls back to nothing if missing).
+    [ -r /usr/share/pulsaros-snapshots/timemachine.png ] && cp -f /usr/share/pulsaros-snapshots/timemachine.png "$esp/EFI/refind/os_timemachine.png" 2>/dev/null
     partuuid=$(lsblk -no PARTUUID "$DEVICE" 2>/dev/null | head -1)
     local uuid; uuid=$(blkid -s UUID -o value "$DEVICE")
     cmd=$(base_cmdline)
@@ -338,7 +340,7 @@ refind_conf() {
             set -- $kb
             echo "menuentry \"$(describe "$id")\" {"
             echo "    graphics on"
-            echo "    icon /EFI/refind/os_pulsaros.png"
+            echo "    icon /EFI/refind/os_timemachine.png"
             [ -n "$partuuid" ] && echo "    volume $partuuid"
             echo "    loader /$SNAPDIR/$id/boot/$1"
             echo "    initrd /$SNAPDIR/$id/boot/$2"

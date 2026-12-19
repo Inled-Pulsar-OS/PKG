@@ -115,6 +115,10 @@ pub(crate) fn show_snapshots_dialog(parent: &impl IsA<gtk4::Window>, part_path: 
                 row.set_margin_top(10);
                 row.set_margin_bottom(10);
 
+                let tm_icon = gtk4::Image::from_file("/usr/share/pulsaros-recovery/timemachine.png");
+                tm_icon.set_pixel_size(40);
+                row.append(&tm_icon);
+
                 let texts = GtkBox::new(Orientation::Vertical, 2);
                 texts.set_hexpand(true);
                 let l1 = Label::new(Some(&pretty_date(&s.date)));
