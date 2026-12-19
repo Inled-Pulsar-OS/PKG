@@ -51,6 +51,13 @@ function sliderRow(iconName, onChange) {
     slider.x_expand = true;
     slider.set_width(190);
     slider.connect('notify::value', () => onChange(slider.value));
+    if (iconName.startsWith('audio-volume'))
+        slider.connect('drag-end', () => {
+            try {
+                global.display.get_sound_player().play_from_theme(
+                    'audio-volume-change', 'Volume changed', null);
+            } catch (e) {}
+        });
     item.add_child(icon);
     item.add_child(slider);
     return {item, icon, slider};
