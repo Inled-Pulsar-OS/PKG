@@ -20,6 +20,7 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 # PULSAR_TM_SNAP lets a test run swap pkexec for another way of becoming root.
 SNAP = os.environ.get('PULSAR_TM_SNAP', 'pkexec /usr/bin/pulsaros-snapshot').split()
 APP_ID = 'org.pulsaros.TimeMachine'
+MIGRATED = '/var/lib/pulsaros-timemachine/migrated-v2'
 
 REASONS = {
     'pacman': 'Antes de actualizar el sistema',
@@ -105,6 +106,33 @@ class Window(Adw.ApplicationWindow):
         self.rows = []
 
         self.refresh()
+        GLib.idle_add(self.maybe_notice)
+
+    def maybe_notice(self):
+        """Said once, to whoever had the old (restic) Time Machine: it is not the
+        same program any more. The package leaves a marker when it upgrades."""
+        seen = os.path.expanduser('~/.config/pulsaros-timemachine/seen-v2')
+        if not os.path.exists(MIGRATED) or os.path.exists(seen):
+            return False
+        d = Adw.MessageDialog(
+            transient_for=self, heading='Time Machine ha cambiado',
+            body='Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. '
+                 'Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. '
+                 'Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\n'
+                 'Se ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco '
+                 'externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic.')
+        d.add_response('ok', 'Entendido')
+        d.set_default_response('ok')
+
+        def done(*_):
+            try:
+                os.makedirs(os.path.dirname(seen), exist_ok=True)
+                open(seen, 'w').close()
+            except OSError:
+                pass
+        d.connect('response', done)
+        d.present()
+        return False
 
     # ---- data -----------------------------------------------------------
     def refresh(self):

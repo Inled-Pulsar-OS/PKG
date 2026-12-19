@@ -1,0 +1,18 @@
+# Time Machine 2.0 replaced the restic backups with the system snapshots: the
+# old timer and service are removed, and a marker tells the app to say so once.
+_retire_old() {
+    if [ -d /run/systemd/system ]; then
+        systemctl disable --now pulsaros-timemachine.timer >/dev/null 2>&1 || true
+        systemctl stop pulsaros-timemachine.service >/dev/null 2>&1 || true
+    fi
+    rm -f /etc/systemd/system/pulsaros-timemachine.timer /etc/systemd/system/pulsaros-timemachine.service
+    rm -f /etc/systemd/system/timers.target.wants/pulsaros-timemachine.timer
+    [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1
+    mkdir -p /var/lib/pulsaros-timemachine
+    : > /var/lib/pulsaros-timemachine/migrated-v2
+    return 0
+}
+post_upgrade() {
+    # Only coming from 1.x (the restic version).
+    case "$2" in 1.*) _retire_old ;; esac
+}

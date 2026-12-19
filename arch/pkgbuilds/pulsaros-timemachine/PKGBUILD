@@ -1,6 +1,6 @@
 # Maintainer: Pulsar OS Team <info@inled.es>
 pkgname=pulsaros-timemachine
-pkgver=2.0.0
+pkgver=2.0.1
 pkgrel=1
 pkgdesc="Pulsar OS Time Machine - system snapshots (view, create, restore, delete)"
 arch=('any')
@@ -8,6 +8,7 @@ url="https://github.com/pulsar-os"
 license=('GPL3')
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'pulsaros-snapshots')
 source=()
+install=pulsaros-timemachine.install
 
 package() {
     _src="$(cd "$startdir"/../../../pulsaros-timemachine && pwd)"
