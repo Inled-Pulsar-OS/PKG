@@ -15,8 +15,8 @@ import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
  * a value set there is honoured, but this works with that extension off: the
  * bar must not depend on it. 0 = leave it to the theme. */
 const TWEAKS_SCHEMA = 'org.gnome.shell.extensions.pulsaros-ui-tweaks';
-const DEFAULT_BAR_HEIGHT = 28;
-const DEFAULT_BUTTON_PADDING = 9;
+const DEFAULT_BAR_HEIGHT = 30;
+const DEFAULT_BUTTON_PADDING = 8;
 
 function readTweak(key, fallback) {
     try {

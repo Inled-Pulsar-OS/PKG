@@ -30,8 +30,6 @@
 #panel .panel-button.pulsar-bar-button {
     border: 2px solid transparent !important;
     border-radius: 999px !important;
-    -natural-hpadding: 5px;
-    -minimum-hpadding: 4px;
     margin: 0 1px;
     padding: 0;
     background-color: transparent !important;

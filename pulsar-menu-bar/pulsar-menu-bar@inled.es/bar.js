@@ -2465,14 +2465,19 @@ class MenuBarIcons {
             return;
 
         const pct = Math.max(0, Math.min(100, s.percentage));
-        if (this._batteryLabel)
+        /* The percentage is only shown while running on the battery: plugged in
+         * (charging, full, pending charge) the icon alone says enough. */
+        const onAc = s.state !== 2 && s.state !== 3;
+        if (this._batteryLabel) {
             this._batteryLabel.text = `${pct}%`;
-
-        let iconName = s.iconName;
-        if (!iconName || iconName === 'battery-missing-symbolic') {
-            const level = pct >= 88 ? 100 : pct >= 63 ? 75 : pct >= 38 ? 50 : pct >= 13 ? 25 : 0;
-            iconName = `battery-level-${level}-symbolic`;
+            this._batteryLabel.visible = !onAc;
         }
+
+        /* The icon follows the charge level. It always comes from our own
+         * level set: the theme's name (battery-full-charging…) stays "full"
+         * on some setups whatever the charge is. */
+        const level = pct >= 88 ? 100 : pct >= 63 ? 75 : pct >= 38 ? 50 : pct >= 13 ? 25 : 0;
+        const iconName = `battery-level-${level}-symbolic`;
         if (this._batteryIcon)
             this._batteryIcon.icon_name = iconName;
 
