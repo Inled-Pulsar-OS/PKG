@@ -841,6 +841,7 @@ class BatteryService {
         this._hasBattery = false;
         this._percentage = 100;
         this._state = 0;
+        this._onBattery = true;
         this._iconName = 'battery-full-symbolic';
         this._optimizerActive = false;
         this._batterySaverActive = false;
@@ -862,6 +863,12 @@ class BatteryService {
 
     get state() {
         return this._state;
+    }
+
+    /* UPower's own verdict on the mains: a battery held at its charge limit
+     * reports "discharging" while the charger is plugged in. */
+    get onBattery() {
+        return this._onBattery;
     }
 
     get isCharging() {
@@ -911,6 +918,17 @@ class BatteryService {
                 }
                 this._checkBatterySaver();
                 this._changed();
+            });
+        this._bus.call(
+            UPOWER, UPOWER_PATH, 'org.freedesktop.DBus.Properties', 'Get',
+            new GLib.Variant('(ss)', [UPOWER, 'OnBattery']),
+            null, Gio.DBusCallFlags.NONE, -1, null, (bus, result) => {
+                if (this._destroyed)
+                    return;
+                try {
+                    this._onBattery = Boolean(bus.call_finish(result).deepUnpack()[0].deepUnpack());
+                    this._changed();
+                } catch (e) {}
             });
     }
 
@@ -1985,6 +2003,17 @@ class MenuBarIcons {
         });
         button.menu.addMenuItem(this._wifiToggle);
 
+        /* Detection: looks for networks while it is on. */
+        this._wifiScanToggle = new PopupMenu.PopupSwitchMenuItem(
+            T('Look for networks', 'Cerca reti', 'Buscar redes'), true);
+        this._wifiScanToggle.connect('toggled', (_item, state) => {
+            if (state)
+                this._wifiService?.startScanning();
+            else
+                this._wifiService?.stopScanning();
+        });
+        button.menu.addMenuItem(this._wifiScanToggle);
+
         this._wifiSection = new PopupMenu.PopupMenuSection();
         button.menu.addMenuItem(this._wifiSection);
         button.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
@@ -2001,6 +2030,7 @@ class MenuBarIcons {
         this._ids.push([button.menu,
             button.menu.connect('open-state-changed', (_menu, open) => {
                 if (open) {
+                    this._wifiScanToggle?.setToggleState(true);
                     this._wifiService?.startScanning();
                     this._syncWifi(true);
                 } else {
@@ -2176,6 +2206,17 @@ class MenuBarIcons {
         });
         button.menu.addMenuItem(this._btToggle);
 
+        /* Detection: looks for devices while it is on. */
+        this._btScanToggle = new PopupMenu.PopupSwitchMenuItem(
+            T('Look for devices', 'Cerca dispositivi', 'Buscar dispositivos'), true);
+        this._btScanToggle.connect('toggled', (_item, state) => {
+            if (state)
+                this._btService?.startDiscovery();
+            else
+                this._btService?.stopDiscovery();
+        });
+        button.menu.addMenuItem(this._btScanToggle);
+
         this._btSection = new PopupMenu.PopupMenuSection();
         button.menu.addMenuItem(this._btSection);
         button.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
@@ -2192,6 +2233,7 @@ class MenuBarIcons {
         this._ids.push([button.menu,
             button.menu.connect('open-state-changed', (_menu, open) => {
                 if (open) {
+                    this._btScanToggle?.setToggleState(true);
                     this._btService?.startDiscovery();
                     this._btService?.refresh();
                     this._syncBluetooth(true);
@@ -2467,7 +2509,7 @@ class MenuBarIcons {
         const pct = Math.max(0, Math.min(100, s.percentage));
         /* The percentage is only shown while running on the battery: plugged in
          * (charging, full, pending charge) the icon alone says enough. */
-        const onAc = s.state !== 2 && s.state !== 3;
+        const onAc = !s.onBattery;
         if (this._batteryLabel) {
             this._batteryLabel.text = `${pct}%`;
             this._batteryLabel.visible = !onAc;
