@@ -23,6 +23,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import * as Controls from './controls.js';
+
 const NM_PATH = '/org/freedesktop/NetworkManager';
 const BLUEZ = 'org.bluez';
 const ADAPTER_IFACE = 'org.bluez.Adapter1';
@@ -1401,6 +1403,8 @@ class MenuBarIcons {
 
         this._ccButton = null;
         this._island = null;
+        this._pinned = new Map();
+        this._pinSettings = null;
     }
 
     enable() {
@@ -1461,6 +1465,8 @@ class MenuBarIcons {
         this._watchQuickSettings();
         this._hideStockQuickSettings();
 
+        this._watchPinned();
+
         this._syncPhone();
         this._syncWifi(true);
         this._syncBluetooth(true);
@@ -1469,6 +1475,8 @@ class MenuBarIcons {
 
     disable() {
         this._alive = false;
+
+        this._unwatchPinned();
 
         for (const [object, id] of this._ids) {
             try {
@@ -1704,9 +1712,108 @@ class MenuBarIcons {
                     }
                 }
             }
+
+            // 6. Pinned Control Center controls, in list order, before the rest
+            if (this._pinned?.size) {
+                children = box.get_children();
+                const anchorChild = (this._phoneButton?.visible ? phoneDirectChild : null) ||
+                    wifiDirectChild || btDirectChild || battDirectChild || ccDirectChild;
+                const order = [...this._pinned.keys()];
+                for (const id of order.reverse()) {
+                    const dc = getDirectChild(this._pinned.get(id).button, box);
+                    if (!dc || !anchorChild)
+                        continue;
+                    children = box.get_children();
+                    const ai = children.indexOf(anchorChild);
+                    const ci = children.indexOf(dc);
+                    const target = ci < ai ? ai - 1 : ai;
+                    if (ci >= 0 && ci !== target && target >= 0)
+                        box.set_child_at_index(dc, target);
+                }
+            }
         } catch (e) {
             console.warn(`pulsar-bar: reposition error: ${e}`);
         }
+    }
+
+    /* ---------- Control Center controls pinned to the bar ---------- */
+
+    _watchPinned() {
+        this._pinSettings = Controls.openSettings();
+        if (!this._pinSettings)
+            return;
+        this._pinId = this._pinSettings.connect(`changed::${Controls.KEY}`, () => this._syncPinned());
+        this._syncPinned();
+    }
+
+    _unwatchPinned() {
+        try {
+            if (this._pinSettings && this._pinId)
+                this._pinSettings.disconnect(this._pinId);
+        } catch (e) {}
+        this._pinId = 0;
+        this._pinSettings = null;
+        for (const id of [...(this._pinned?.keys() ?? [])])
+            this._unpin(id);
+    }
+
+    _syncPinned() {
+        if (!this._alive || !this._pinSettings)
+            return;
+        const want = this._pinSettings.get_strv(Controls.KEY).filter(id => Controls.CONTROLS[id]);
+        for (const id of [...this._pinned.keys()]) {
+            if (!want.includes(id))
+                this._unpin(id);
+        }
+        for (const id of want) {
+            if (!this._pinned.has(id))
+                this._pin(id);
+        }
+        /* Keep the bar's order the same as the list's. */
+        const ordered = new Map();
+        for (const id of want) {
+            if (this._pinned.has(id))
+                ordered.set(id, this._pinned.get(id));
+        }
+        this._pinned = ordered;
+        later(30, () => this._repositionButtons());
+    }
+
+    _pin(id) {
+        const def = Controls.CONTROLS[id];
+        const button = createBarButton(def.title, false, 1.0);
+        const icon = createStatusIcon(def.icon());
+        button.add_child(icon);
+        styleStatusMenu(button.menu, `pulsar-control-${id}-menu`);
+        const ctx = {
+            menu: button.menu,
+            refreshIcon: () => {
+                try {
+                    icon.icon_name = def.icon();
+                } catch (e) {}
+            },
+        };
+        const part = def.build(ctx);
+        button.menu.connect('open-state-changed', (_m, open) => {
+            if (open)
+                part?.sync?.();
+        });
+        this._add(button, `pulsar-ctl-${id}`, 0);
+        this._pinned.set(id, {button, part});
+    }
+
+    _unpin(id) {
+        const p = this._pinned.get(id);
+        this._pinned.delete(id);
+        if (!p)
+            return;
+        try {
+            p.part?.dispose?.();
+        } catch (e) {}
+        this._buttons = this._buttons.filter(b => b !== p.button);
+        try {
+            p.button.destroy();
+        } catch (e) {}
     }
 
     _watchQuickSettings() {

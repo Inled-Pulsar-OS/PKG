@@ -1,0 +1,250 @@
+/* Control Center controls as independent top-bar icons.
+ *
+ * The ids are the Control Center's own (sound, display, mic, dark, night,
+ * focus); which ones are in the bar is the `bar-controls` list of the
+ * liquidglass-widgets settings, the same place the widget placement lives. A
+ * control is an icon plus a popup that holds the very same control the panel
+ * has, so pinning one needs no change to the control itself.
+ *
+ * Each entry of CONTROLS says how to build the popup (`build(ctx)` fills the
+ * menu and returns {sync(), dispose()}) and which icon to show now
+ * (`icon()`); `sync()` is called when the state may have changed. */
+import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
+import St from 'gi://St';
+import Clutter from 'gi://Clutter';
+
+import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
+import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
+
+export const SCHEMA = 'org.gnome.shell.extensions.liquidglass-widgets';
+export const KEY = 'bar-controls';
+
+export function openSettings() {
+    try {
+        const src = Gio.SettingsSchemaSource.get_default();
+        const schema = src?.lookup(SCHEMA, true);
+        if (schema?.has_key(KEY))
+            return new Gio.Settings({settings_schema: schema});
+    } catch (e) {
+        console.warn(`[pulsar-bar] controls: no settings: ${e}`);
+    }
+    return null;
+}
+
+function gsettings(schema) {
+    try {
+        const src = Gio.SettingsSchemaSource.get_default();
+        return src?.lookup(schema, true) ? new Gio.Settings({schema_id: schema}) : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+/* A slider row inside a popup, with the icon at its left. */
+function sliderRow(iconName, onChange) {
+    const item = new PopupMenu.PopupBaseMenuItem({activate: false});
+    const icon = new St.Icon({icon_name: iconName, style_class: 'popup-menu-icon'});
+    const slider = new Slider.Slider(0);
+    slider.x_expand = true;
+    slider.set_width(190);
+    slider.connect('notify::value', () => onChange(slider.value));
+    item.add_child(icon);
+    item.add_child(slider);
+    return {item, icon, slider};
+}
+
+function mixerStream(kind) {
+    const mixer = Volume.getMixerControl();
+    return kind === 'input' ? mixer.get_default_source() : mixer.get_default_sink();
+}
+
+function audioControl(kind) {
+    const input = kind === 'input';
+    return {
+        title: input ? 'Micrófono' : 'Sonido',
+        icon() {
+            const s = mixerStream(kind);
+            if (input)
+                return s?.is_muted ? 'microphone-sensitivity-muted-symbolic' : 'microphone-sensitivity-high-symbolic';
+            const v = s && !s.is_muted ? s.volume / Volume.getMixerControl().get_vol_max_norm() : 0;
+            return v <= 0 ? 'audio-volume-muted-symbolic'
+                : v < 0.34 ? 'audio-volume-low-symbolic'
+                    : v < 0.67 ? 'audio-volume-medium-symbolic' : 'audio-volume-high-symbolic';
+        },
+        build(ctx) {
+            const mixer = Volume.getMixerControl();
+            let syncing = false;
+            const row = sliderRow(input ? 'microphone-sensitivity-high-symbolic' : 'audio-volume-high-symbolic', v => {
+                if (syncing)
+                    return;
+                const s = mixerStream(kind);
+                if (!s)
+                    return;
+                s.volume = v * mixer.get_vol_max_norm();
+                s.push_volume();
+                if (s.is_muted && v > 0)
+                    s.change_is_muted(false);
+                ctx.refreshIcon();
+            });
+            ctx.menu.addMenuItem(row.item);
+            const mute = new PopupMenu.PopupSwitchMenuItem(input ? 'Silenciar' : 'Silenciar', false);
+            mute.connect('toggled', (_i, state) => {
+                if (syncing)
+                    return;
+                mixerStream(kind)?.change_is_muted(state);
+                ctx.refreshIcon();
+            });
+            ctx.menu.addMenuItem(mute);
+            const sync = () => {
+                const s = mixerStream(kind);
+                if (!s)
+                    return;
+                syncing = true;
+                row.slider.value = Math.min(1, s.volume / mixer.get_vol_max_norm());
+                mute.setToggleState(!!s.is_muted);
+                syncing = false;
+            };
+            const ids = [
+                mixer.connect(input ? 'default-source-changed' : 'default-sink-changed', () => {
+                    sync();
+                    ctx.refreshIcon();
+                }),
+                mixer.connect('stream-changed', () => {
+                    sync();
+                    ctx.refreshIcon();
+                }),
+            ];
+            sync();
+            return {sync, dispose: () => ids.forEach(i => mixer.disconnect(i))};
+        },
+    };
+}
+
+function displayControl() {
+    const BUS = 'org.gnome.SettingsDaemon.Power';
+    const PATH = '/org/gnome/SettingsDaemon/Power';
+    const IFACE = 'org.gnome.SettingsDaemon.Power.Screen';
+    return {
+        title: 'Pantalla',
+        icon: () => 'display-brightness-symbolic',
+        build(ctx) {
+            let proxy = null;
+            let syncing = false;
+            const row = sliderRow('display-brightness-symbolic', v => {
+                if (syncing || !proxy)
+                    return;
+                proxy.call('org.freedesktop.DBus.Properties.Set',
+                    new GLib.Variant('(ssv)', [IFACE, 'Brightness', new GLib.Variant('i', Math.round(v * 100))]),
+                    Gio.DBusCallFlags.NONE, -1, null, null);
+            });
+            ctx.menu.addMenuItem(row.item);
+            const sync = () => {
+                const v = proxy?.get_cached_property('Brightness')?.unpack();
+                if (typeof v !== 'number' || v < 0)
+                    return;
+                syncing = true;
+                row.slider.value = v / 100;
+                syncing = false;
+            };
+            let sigId = 0;
+            Gio.DBusProxy.new_for_bus(Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, null,
+                BUS, PATH, IFACE, null, (_o, res) => {
+                    try {
+                        proxy = Gio.DBusProxy.new_for_bus_finish(res);
+                        sigId = proxy.connect('g-properties-changed', sync);
+                        sync();
+                    } catch (e) {
+                        console.warn(`[pulsar-bar] brightness: ${e}`);
+                    }
+                });
+            return {
+                sync,
+                dispose: () => {
+                    try {
+                        if (proxy && sigId)
+                            proxy.disconnect(sigId);
+                    } catch (e) {}
+                    proxy = null;
+                },
+            };
+        },
+    };
+}
+
+/* A switch bound to one boolean-ish setting. */
+function switchControl({title, icon, schema, key, invert = false, derive = null, write = null}) {
+    return {
+        title,
+        icon: () => icon(),
+        build(ctx) {
+            const gs = gsettings(schema);
+            const item = new PopupMenu.PopupSwitchMenuItem(title, false);
+            let syncing = false;
+            const read = () => {
+                if (!gs)
+                    return false;
+                const v = derive ? derive(gs) : gs.get_boolean(key);
+                return invert ? !v : v;
+            };
+            item.connect('toggled', (_i, state) => {
+                if (syncing || !gs)
+                    return;
+                if (write)
+                    write(gs, state);
+                else
+                    gs.set_boolean(key, invert ? !state : state);
+                ctx.refreshIcon();
+            });
+            ctx.menu.addMenuItem(item);
+            const sync = () => {
+                syncing = true;
+                item.setToggleState(read());
+                syncing = false;
+            };
+            const id = gs?.connect(`changed::${key}`, () => {
+                sync();
+                ctx.refreshIcon();
+            });
+            sync();
+            return {sync, dispose: () => { if (gs && id) gs.disconnect(id); }};
+        },
+        state() {
+            const gs = gsettings(schema);
+            if (!gs)
+                return false;
+            const v = derive ? derive(gs) : gs.get_boolean(key);
+            return invert ? !v : v;
+        },
+    };
+}
+
+export const CONTROLS = {
+    sound: audioControl('output'),
+    mic: audioControl('input'),
+    display: displayControl(),
+    dark: switchControl({
+        title: 'Modo oscuro',
+        schema: 'org.gnome.desktop.interface',
+        key: 'color-scheme',
+        derive: gs => gs.get_string('color-scheme') === 'prefer-dark',
+        write: (gs, on) => gs.set_string('color-scheme', on ? 'prefer-dark' : 'default'),
+        icon: () => 'weather-clear-night-symbolic',
+    }),
+    night: switchControl({
+        title: 'Modo nocturno',
+        schema: 'org.gnome.settings-daemon.plugins.color',
+        key: 'night-light-enabled',
+        icon: () => 'night-light-symbolic',
+    }),
+    focus: switchControl({
+        title: 'Concentración',
+        schema: 'org.gnome.desktop.notifications',
+        key: 'show-banners',
+        invert: true,
+        icon: () => 'notifications-disabled-symbolic',
+    }),
+};
+
+export const CONTROL_IDS = Object.keys(CONTROLS);
