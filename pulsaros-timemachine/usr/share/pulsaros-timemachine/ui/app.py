@@ -7,6 +7,7 @@ a snapshot is instant and only costs the space of what changed afterwards."""
 import datetime
 import json
 import os
+import re
 import shutil
 import subprocess
 import threading
@@ -23,11 +24,37 @@ APP_ID = 'org.pulsaros.TimeMachine'
 MIGRATED = '/var/lib/pulsaros-timemachine/migrated-v2'
 
 REASONS = {
-    'pacman': 'Antes de actualizar el sistema',
-    'apt': 'Antes de actualizar el sistema',
-    'manual': 'Creado a mano',
-    'promote': 'Estado anterior a una restauración',
+    'pacman': 'Before a system update',
+    'apt': 'Before a system update',
+    'manual': 'Created by hand',
+    'promote': 'Before a restore',
 }
+
+
+ES = {'Create snapshot now': 'Crear snapshot ahora', 'Back to how the system was before an update. Your files in /home are never touched.': 'Vuelve a cómo estaba el sistema antes de una actualización. Tus archivos de /home no se tocan nunca.', 'Space': 'Espacio', 'System disk': 'Disco del sistema', 'Automatic snapshots before updates': 'Snapshots automáticos antes de actualizar', 'Limits': 'Límites', 'Snapshots': 'Snapshots', '{free} free of {total}': '{free} libres de {total}', 'Could not read the snapshots': 'No se pudieron leer los snapshots', 'No permission': 'Sin permisos', 'No snapshots yet': 'Aún no hay snapshots', 'One is created automatically before the next update.': 'Se crea uno automáticamente antes de la próxima actualización.', 'In use': 'En uso', 'Keep (never deleted automatically)': 'Conservar (no se borra solo)', 'Restore': 'Restaurar', 'Delete': 'Eliminar', 'Before a system update': 'Antes de actualizar el sistema', 'Created by hand': 'Creado a mano', 'Before a restore': 'Estado anterior a una restauración', 'Snapshot': 'Snapshot', 'Snapshot created': 'Snapshot creado', 'Snapshot deleted': 'Snapshot eliminado', 'Restarting…': 'Reiniciando…', 'Could not: {err}': 'No se pudo: {err}', 'error': 'error', 'Cancel': 'Cancelar', 'Delete this snapshot?': '¿Eliminar este snapshot?', 'The snapshot of {date} is deleted and the space it used is freed. This cannot be undone.': 'Se borra el snapshot del {date} y se libera el espacio que ocupaba. No se puede deshacer.', 'Restore this snapshot?': '¿Restaurar este snapshot?', 'The system goes back to how it was on {date} and the computer restarts. The current state is kept as a snapshot, and your files in /home do not change.': 'El sistema volverá a cómo estaba el {date} y se reiniciará el equipo. El estado actual se guarda como snapshot, y tus archivos de /home no cambian.', 'Restore and restart': 'Restaurar y reiniciar', 'Time Machine has changed': 'Time Machine ha cambiado', 'It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it.\n\nThe previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or cloud have not been touched: you can still open them with restic.': 'Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\nSe ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic.', 'Got it': 'Entendido', 'Keeps the last {keep}, at most {days} days old, and leaves at least {gb} GB free': 'Se conservan los últimos {keep}, de como mucho {days} días, y se dejan libres al menos {gb} GB'}
+
+
+def _lang():
+    for name in GLib.get_language_names():
+        if name.startswith('es'):
+            return 'es'
+        if name.startswith('en') or name == 'C':
+            return 'en'
+    return 'en'
+
+
+LANG = _lang()
+
+
+def _(text):
+    """English is the language of the code (and the fallback); Spanish is the table above."""
+    return ES.get(text, text) if LANG == 'es' else text
+
+
+NOTICE = ("It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, "
+          "which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it."
+          "\n\nThe previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or "
+          "cloud have not been touched: you can still open them with restic.")
 
 
 def run(args, timeout=600):
@@ -59,7 +86,7 @@ class Window(Adw.ApplicationWindow):
         self.toasts = Adw.ToastOverlay()
         view = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        self.create_btn = Gtk.Button(label='Crear snapshot ahora')
+        self.create_btn = Gtk.Button(label=_('Create snapshot now'))
         self.create_btn.add_css_class('suggested-action')
         self.create_btn.connect('clicked', lambda *_: self.create())
         header.pack_start(self.create_btn)
@@ -78,9 +105,7 @@ class Window(Adw.ApplicationWindow):
         title = Gtk.Label(label='Time Machine')
         title.add_css_class('title-1')
         hero_box.append(title)
-        sub = Gtk.Label(
-            label='Vuelve a cómo estaba el sistema antes de una actualización. '
-                  'Tus archivos de /home no se tocan nunca.')
+        sub = Gtk.Label(label=_('Back to how the system was before an update. Your files in /home are never touched.'))
         sub.set_wrap(True)
         sub.set_justify(Gtk.Justification.CENTER)
         sub.add_css_class('dim-label')
@@ -88,15 +113,15 @@ class Window(Adw.ApplicationWindow):
         hero.add(hero_box)
         page.add(hero)
 
-        disk = Adw.PreferencesGroup(title='Espacio')
-        self.disk_row = Adw.ActionRow(title='Disco del sistema')
+        disk = Adw.PreferencesGroup(title=_('Space'))
+        self.disk_row = Adw.ActionRow(title=_('System disk'))
         self.disk_bar = Gtk.LevelBar(min_value=0, max_value=1, valign=Gtk.Align.CENTER, width_request=200)
         self.disk_row.add_suffix(self.disk_bar)
         disk.add(self.disk_row)
-        self.auto_row = Adw.SwitchRow(title='Snapshots automáticos antes de actualizar')
+        self.auto_row = Adw.SwitchRow(title=_('Automatic snapshots before updates'))
         self.auto_handler = self.auto_row.connect('notify::active', self.on_auto)
         disk.add(self.auto_row)
-        self.policy_row = Adw.ActionRow(title='Límites')
+        self.policy_row = Adw.ActionRow(title=_('Limits'))
         self.policy_row.add_css_class('property')
         disk.add(self.policy_row)
         page.add(disk)
@@ -115,13 +140,9 @@ class Window(Adw.ApplicationWindow):
         if not os.path.exists(MIGRATED) or os.path.exists(seen):
             return False
         d = Adw.MessageDialog(
-            transient_for=self, heading='Time Machine ha cambiado',
-            body='Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. '
-                 'Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. '
-                 'Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\n'
-                 'Se ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco '
-                 'externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic.')
-        d.add_response('ok', 'Entendido')
+            transient_for=self, heading=_('Time Machine has changed'),
+            body=_(NOTICE))
+        d.add_response('ok', _('Got it'))
         d.set_default_response('ok')
 
         def done(*_):
@@ -148,7 +169,7 @@ class Window(Adw.ApplicationWindow):
     def _show(self, snaps, err, status):
         self.set_busy(False)
         du = shutil.disk_usage('/')
-        self.disk_row.set_subtitle(f'{gb(du.free)} libres de {gb(du.total)}')
+        self.disk_row.set_subtitle(_('{free} free of {total}').format(free=gb(du.free), total=gb(du.total)))
         self.disk_bar.set_value(1 - du.free / du.total)
         for line in status.splitlines():
             if line.startswith('automatic snapshots:'):
@@ -156,26 +177,23 @@ class Window(Adw.ApplicationWindow):
                 self.auto_row.handler_block(self.auto_handler)
                 self.auto_row.set_active(on)
                 self.auto_row.handler_unblock(self.auto_handler)
-                if '(' in line:
-                    p = line[line.index('(') + 1:line.rindex(')')]
-                    self.policy_row.set_subtitle(
-                        p.replace('keep', 'Se conservan los últimos')
-                         .replace('max', 'como mucho')
-                         .replace('days', 'días')
-                         .replace('min', 'y se dejan libres al menos')
-                         .replace('GB free', 'GB'))
+                m = re.search(r'keep (\d+), max (\d+) days, min (\d+) GB', line)
+                if m:
+                    self.policy_row.set_subtitle(_(
+                        'Keeps the last {keep}, at most {days} days old, and leaves at least {gb} GB free'
+                    ).format(keep=m.group(1), days=m.group(2), gb=m.group(3)))
         for r in self.rows:
             self.group.remove(r)
         self.rows = []
         if snaps is None:
-            row = Adw.ActionRow(title='No se pudieron leer los snapshots', subtitle=err or 'Sin permisos')
+            row = Adw.ActionRow(title=_('Could not read the snapshots'), subtitle=err or _('No permission'))
             self.group.add(row)
             self.rows.append(row)
             return
         if not snaps:
             row = Adw.ActionRow(
-                title='Aún no hay snapshots',
-                subtitle='Se crea uno automáticamente antes de la próxima actualización.')
+                title=_('No snapshots yet'),
+                subtitle=_('One is created automatically before the next update.'))
             self.group.add(row)
             self.rows.append(row)
             return
@@ -183,26 +201,26 @@ class Window(Adw.ApplicationWindow):
             self.rows.append(self.make_row(s))
 
     def make_row(self, s):
-        row = Adw.ActionRow(title=when(s['date']), subtitle=REASONS.get(s['reason'], s['reason'] or 'Snapshot'))
+        row = Adw.ActionRow(title=when(s['date']), subtitle=_(REASONS.get(s['reason'], s['reason'] or 'Snapshot')))
         img = Gtk.Image.new_from_icon_name('pulsaros-timemachine')
         img.set_pixel_size(40)
         row.add_prefix(img)
         if s.get('booted'):
-            tag = Gtk.Label(label='En uso')
+            tag = Gtk.Label(label=_('In use'))
             tag.add_css_class('accent')
             row.add_suffix(tag)
         pin = Gtk.ToggleButton(icon_name='view-pin-symbolic', valign=Gtk.Align.CENTER, active=bool(s['pinned']))
         pin.add_css_class('flat')
-        pin.set_tooltip_text('Conservar (no se borra solo)')
+        pin.set_tooltip_text(_('Keep (never deleted automatically)'))
         pin.connect('toggled', lambda b, i=s['id']: self.action(['pin' if b.get_active() else 'unpin', i]))
         row.add_suffix(pin)
-        restore = Gtk.Button(label='Restaurar', valign=Gtk.Align.CENTER, sensitive=not s.get('booted'))
+        restore = Gtk.Button(label=_('Restore'), valign=Gtk.Align.CENTER, sensitive=not s.get('booted'))
         restore.connect('clicked', lambda *_: self.confirm_restore(s))
         row.add_suffix(restore)
         delete = Gtk.Button(icon_name='user-trash-symbolic', valign=Gtk.Align.CENTER, sensitive=not s.get('booted'))
         delete.add_css_class('flat')
         delete.add_css_class('destructive-action')
-        delete.set_tooltip_text('Eliminar')
+        delete.set_tooltip_text(_('Delete'))
         delete.connect('clicked', lambda *_: self.confirm_delete(s))
         row.add_suffix(delete)
         self.group.add(row)
@@ -230,20 +248,20 @@ class Window(Adw.ApplicationWindow):
                 if done:
                     done()
             else:
-                self.toast(f'No se pudo: {err or "error"}')
+                self.toast(_('Could not: {err}').format(err=err or _('error')))
             self.refresh()
 
         threading.Thread(target=work, daemon=True).start()
 
     def create(self):
-        self.action(['create', 'manual'], ok_text='Snapshot creado')
+        self.action(['create', 'manual'], ok_text=_('Snapshot created'))
 
     def on_auto(self, row, _p):
         self.action(['enable' if row.get_active() else 'disable'])
 
     def ask(self, heading, body, label, destructive, cb):
         d = Adw.MessageDialog(transient_for=self, heading=heading, body=body)
-        d.add_response('cancel', 'Cancelar')
+        d.add_response('cancel', _('Cancel'))
         d.add_response('ok', label)
         d.set_response_appearance(
             'ok', Adw.ResponseAppearance.DESTRUCTIVE if destructive else Adw.ResponseAppearance.SUGGESTED)
@@ -251,16 +269,15 @@ class Window(Adw.ApplicationWindow):
         d.present()
 
     def confirm_delete(self, s):
-        self.ask('¿Eliminar este snapshot?',
-                 f'Se borra el snapshot del {when(s["date"])} y se libera el espacio que ocupaba. No se puede deshacer.',
-                 'Eliminar', True, lambda: self.action(['delete', s['id']], ok_text='Snapshot eliminado'))
+        self.ask(_('Delete this snapshot?'),
+                 _('The snapshot of {date} is deleted and the space it used is freed. This cannot be undone.').format(date=when(s['date'])),
+                 _('Delete'), True, lambda: self.action(['delete', s['id']], ok_text=_('Snapshot deleted')))
 
     def confirm_restore(self, s):
-        self.ask('¿Restaurar este snapshot?',
-                 f'El sistema volverá a cómo estaba el {when(s["date"])} y se reiniciará el equipo. '
-                 'El estado actual se guarda como snapshot, y tus archivos de /home no cambian.',
-                 'Restaurar y reiniciar', False,
-                 lambda: self.action(['promote', s['id'], '--reboot'], ok_text='Reiniciando…'))
+        self.ask(_('Restore this snapshot?'),
+                 _('The system goes back to how it was on {date} and the computer restarts. The current state is kept as a snapshot, and your files in /home do not change.').format(date=when(s['date'])),
+                 _('Restore and restart'), False,
+                 lambda: self.action(['promote', s['id'], '--reboot'], ok_text=_('Restarting…')))
 
 
 class App(Adw.Application):

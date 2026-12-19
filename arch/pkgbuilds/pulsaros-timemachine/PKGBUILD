@@ -1,6 +1,6 @@
 # Maintainer: Pulsar OS Team <info@inled.es>
 pkgname=pulsaros-timemachine
-pkgver=2.0.1
+pkgver=2.0.2
 pkgrel=1
 pkgdesc="Pulsar OS Time Machine - system snapshots (view, create, restore, delete)"
 arch=('any')
