@@ -119,9 +119,8 @@ The following packages are marked as **deprecated** or have been completely **de
 
 ## Derivatives
 
-"Derivatives" lists which upstream, third-party or in-house project every
-program derives from or is built around. Themes and extensions that Inled
-maintains in its own repositories are noted as such.
+PulsarOS couldn't get this far if it weren't for all the projects it uses:  
+(If you do not appear on the list, we forgot to reference your project or if you have any problems, write to us on Discord, Telegram or email)
 
 ### Forks & upstream derivatives
 
@@ -190,4 +189,4 @@ of their upstream, as required by it. Notable examples:
 When in doubt, read the `LICENSE` / `DEBIAN/copyright` files shipped inside each
 package folder.  
 
-> This README has been written by a human, translated with Google Translator, but some parts are written by AI.
+> This README has been written by a human at the start, then translated with Google Translator, and then updated by AI.

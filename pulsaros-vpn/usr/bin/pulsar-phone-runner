@@ -9,6 +9,73 @@ if [ -z "$NAME" ]; then
     NAME="${PKG:-Teléfono}"
 fi
 
+notify() {
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -u normal -i phone "Pulsar Phone" "$1"
+    fi
+    printf '%b\n' "$1" >&2
+}
+
+# --- Individual Android apps: need adb + scrcpy (virtual display per app) ---
+# Pulsar Phone's native stream mirrors the whole screen only, so single apps
+# are opened with `scrcpy --new-display --start-app`, which requires USB or
+# wireless debugging enabled on the phone.
+if [ -n "$PKG" ]; then
+    if ! command -v adb >/dev/null 2>&1 || ! command -v scrcpy >/dev/null 2>&1; then
+        notify "Abrir apps individuales del teléfono requiere adb y scrcpy.\nInstálalos (paquetes adb y scrcpy) y activa la depuración USB o inalámbrica en el móvil."
+        exit 1
+    fi
+
+    # Phone IP known to the bridge (used to pick/connect the right adb device)
+    KNOWN_IP=""
+    for f in "/tmp/pulsar_phone_status.json" "$HOME/.config/pulsaros/phone_status.json"; do
+        if [ -f "$f" ]; then
+            KNOWN_IP="$(python3 -c "
+import json,sys
+try:
+    p=json.load(open(sys.argv[1])).get('phones',[])
+    print(p[0].get('ip','') if p else '')
+except Exception:
+    pass
+" "$f")"
+            [ -n "$KNOWN_IP" ] && break
+        fi
+    done
+    if [ -z "$KNOWN_IP" ]; then
+        for f in "$HOME/.config/pulsaros/last_phone_ip.txt" "/tmp/pulsar_phone_ip"; do
+            [ -f "$f" ] && KNOWN_IP="$(tr -d '[:space:]' < "$f")" && break
+        done
+    fi
+
+    pick_serial() {
+        local devs
+        devs="$(adb devices 2>/dev/null | awk 'NR>1 && $2=="device"{print $1}')"
+        if [ -n "$KNOWN_IP" ] && echo "$devs" | grep -q "^${KNOWN_IP}:"; then
+            echo "$devs" | grep "^${KNOWN_IP}:" | head -n1
+        else
+            echo "$devs" | head -n1
+        fi
+    }
+
+    SERIAL="$(pick_serial)"
+    if [ -z "$SERIAL" ] && [ -n "$KNOWN_IP" ]; then
+        # Phone with wireless adb already paired/enabled on the default port
+        timeout 5 adb connect "${KNOWN_IP}:5555" >/dev/null 2>&1
+        SERIAL="$(pick_serial)"
+    fi
+    if [ -z "$SERIAL" ]; then
+        notify "Para abrir apps individuales del teléfono se necesita adb/scrcpy.\nConecta el móvil por USB o activa la Depuración inalámbrica (Opciones de desarrollador) y vuelve a intentarlo."
+        exit 1
+    fi
+
+    DISPLAY_SIZE="${PULSAR_PHONE_DISPLAY:-1080x1920/320}"
+    exec scrcpy -s "$SERIAL" \
+        --new-display="$DISPLAY_SIZE" \
+        --start-app="$PKG" \
+        --window-title="${NAME}" \
+        --no-vd-system-decorations
+fi
+
 STATUS_FILES=("/tmp/pulsar_phone_status.json" "$HOME/.config/pulsaros/phone_status.json")
 FOUND_JSON=""
 
