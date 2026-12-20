@@ -1,6 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export class ShelfHelper {
     constructor() {
@@ -275,7 +276,7 @@ export class ShelfHelper {
             '/org/freedesktop/portal/desktop',
             'org.freedesktop.portal.FileChooser',
             'SaveFile',
-            new GLib.Variant('(ssa{sv})', ['', 'Save a copy', options]),
+            new GLib.Variant('(ssa{sv})', ['', _('Save a copy'), options]),
             new GLib.VariantType('(o)'),
             Gio.DBusCallFlags.NONE,
             -1,
@@ -443,7 +444,7 @@ export class ShelfHelper {
             '/org/freedesktop/portal/desktop',
             'org.freedesktop.portal.FileChooser',
             'OpenFile',
-            new GLib.Variant('(ssa{sv})', ['', 'Add to shelf', options]),
+            new GLib.Variant('(ssa{sv})', ['', _('Add to shelf'), options]),
             new GLib.VariantType('(o)'),
             Gio.DBusCallFlags.NONE,
             -1,

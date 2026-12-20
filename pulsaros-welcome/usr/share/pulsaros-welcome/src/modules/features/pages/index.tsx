@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import fallbackFeatures from "@/assets/site.json";
 import fallbackContributors from "@/assets/contributors.json";
 import type { FeatureItem, Contributor } from "../types";
+import { t } from "@/modules/i18n";
 
 interface FeaturesPageProps {
   onBack: () => void;
@@ -255,7 +256,7 @@ function ContributorsView({ contributors }: ContributorsViewProps) {
                 </span>
                 {person.role && (
                   <span className="text-[12px] text-text-secondary truncate">
-                    {person.role}
+                    {t(person.role)}
                   </span>
                 )}
               </div>
@@ -413,12 +414,12 @@ export function FeaturesPage({ onBack, onFinish }: FeaturesPageProps) {
   const isVideo = isContributorsSlide ? false : isVideoFile(mediaUrl);
 
   const displayTitle = isContributorsSlide
-    ? "The people behind Pulsar OS"
-    : current.title;
+    ? t("The people behind Pulsar OS")
+    : t(current.title);
 
   const displayDescription = isContributorsSlide
-    ? "When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!"
-    : current.description;
+    ? t("When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!")
+    : t(current.description);
 
   return (
     <div className="screen-backdrop flex h-screen w-screen flex-col items-center justify-center p-4 sm:p-8">
@@ -429,7 +430,7 @@ export function FeaturesPage({ onBack, onFinish }: FeaturesPageProps) {
             <button
               key={`dot-${i}`}
               type="button"
-              aria-label={`Slide ${i + 1}`}
+              aria-label={t("Slide {n}", { n: i + 1 })}
               onClick={() => setIndex(i)}
               className={`slide-dot cursor-pointer ${i === index ? "active" : ""}`}
             />
@@ -451,7 +452,7 @@ export function FeaturesPage({ onBack, onFinish }: FeaturesPageProps) {
           {/* Left Chevron */}
           <button
             type="button"
-            aria-label="Previous slide"
+            aria-label={t("Previous slide")}
             onClick={prev}
             className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur shadow-lg transition-all hover:bg-black/75 hover:scale-105 active:scale-95"
           >
@@ -472,7 +473,7 @@ export function FeaturesPage({ onBack, onFinish }: FeaturesPageProps) {
           {/* Right Chevron */}
           <button
             type="button"
-            aria-label="Next slide"
+            aria-label={t("Next slide")}
             onClick={next}
             className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white backdrop-blur shadow-lg transition-all hover:bg-black/75 hover:scale-105 active:scale-95"
           >
@@ -483,13 +484,13 @@ export function FeaturesPage({ onBack, onFinish }: FeaturesPageProps) {
         {/* Footer with action buttons */}
         <footer className="flex shrink-0 items-center justify-between border-t border-separator px-6 py-3.5 sm:px-8">
           <button type="button" className="btn-secondary" onClick={prev}>
-            {index === 0 ? "Back" : "Previous"}
+            {index === 0 ? t("Back") : t("Previous")}
           </button>
           <span className="text-xs font-medium text-text-tertiary">
             {index + 1} / {total}
           </span>
           <button type="button" className="btn-primary" onClick={next}>
-            {isLast ? "Get Started" : "Continue"}
+            {isLast ? t("Get Started") : t("Continue")}
           </button>
         </footer>
       </div>

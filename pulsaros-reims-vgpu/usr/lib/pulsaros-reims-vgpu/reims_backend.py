@@ -9,10 +9,14 @@ boots and configures those VMs; this module is the thin layer that talks to it s
 the GTK interface never has to build shell strings itself.
 """
 
+import gettext
 import json
 import os
 import shutil
 import subprocess
+
+_t = gettext.translation("pulsaros-reims-vgpu", fallback=True)
+_ = _t.gettext
 
 try:  # Python 3.11+
     import tomllib
@@ -233,11 +237,11 @@ def list_vms():
         return []
     result = run([ctl, "list", "--json"], timeout=60)
     if result.returncode != 0:
-        raise RuntimeError(result.stdout.strip() or "reims-ctl list failed")
+        raise RuntimeError(result.stdout.strip() or _("reims-ctl list failed"))
     try:
         data = json.loads(result.stdout or "[]")
     except ValueError as error:
-        raise RuntimeError("unexpected output from reims-ctl list: %s" % error)
+        raise RuntimeError(_("unexpected output from reims-ctl list: %s") % error)
     out = []
     for entry in data:
         if not isinstance(entry, dict) or not entry.get("name"):
@@ -310,10 +314,10 @@ def stdout_of(name, *args, timeout=120, extra_env=None):
     """Run `reims-ctl ARGS...` and return its output; raises on failure."""
     ctl = ctl_path()
     if not ctl:
-        raise RuntimeError("reims-ctl not found")
+        raise RuntimeError(_("reims-ctl not found"))
     result = run([ctl, name, *args], timeout=timeout, extra_env=extra_env)
     if result.returncode != 0:
-        raise RuntimeError(result.stdout.strip() or "reims-ctl %s failed" % name)
+        raise RuntimeError(result.stdout.strip() or _("reims-ctl %s failed") % name)
     return result.stdout
 
 
@@ -359,7 +363,7 @@ def create_command(
 ):
     ctl = ctl_path()
     if not ctl:
-        raise RuntimeError("reims-ctl not found")
+        raise RuntimeError(_("reims-ctl not found"))
     args = [
         ctl,
         "create",
@@ -398,7 +402,7 @@ def set_command(
 ):
     ctl = ctl_path()
     if not ctl:
-        raise RuntimeError("reims-ctl not found")
+        raise RuntimeError(_("reims-ctl not found"))
     return [
         ctl,
         "set",

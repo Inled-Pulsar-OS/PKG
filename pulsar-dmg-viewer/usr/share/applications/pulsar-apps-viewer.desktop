@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Aplicaciones
+Name=Applications
 GenericName=macOS Applications Viewer
-Comment=Visualizador de aplicaciones instaladas en Pulsar OS
+Comment=View the applications installed on Pulsar OS
 Exec=pulsar-apps-viewer
 TryExec=pulsar-apps-viewer
 Terminal=false

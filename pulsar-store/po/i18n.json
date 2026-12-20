@@ -1,0 +1,5 @@
+{
+  "domain": "pulsar-store",
+  "sources": [ {"kind": "python", "files": ["usr/share/pulsar-store/*.py", "usr/share/pulsar-store/backends/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

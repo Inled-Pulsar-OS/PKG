@@ -10,6 +10,7 @@ import Pango from 'gi://Pango';
 import Cairo from 'gi://cairo';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {fadeToBlack} from './fadeTransition.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const LOCKSCREEN_BLANK_TIMEOUT_SEC = 30;   // Inactivity timeout before turning off display
 const LOCKSCREEN_SUSPEND_TIMEOUT_SEC = 60; // Total inactivity timeout before suspending PC
@@ -789,7 +790,7 @@ export const LockScreen = GObject.registerClass({
             this._passwordEntry.set_reactive(true);
             this._passwordEntry.set_text('');
             this._passwordEntry.style_class = 'pulsaros-lockscreen-entry';
-            this._passwordEntry.set_hint_text('Enter Password');
+            this._passwordEntry.set_hint_text(_('Enter Password'));
             let clutterText = this._passwordEntry.clutter_text || this._passwordEntry.clutterText || this._passwordEntry;
             if (clutterText && clutterText.grab_key_focus) clutterText.grab_key_focus();
         }
@@ -957,7 +958,7 @@ export const LockScreen = GObject.registerClass({
             this._passwordEntry = new St.Entry({
                 style_class: 'pulsaros-lockscreen-entry',
                 x_align: Clutter.ActorAlign.CENTER,
-                hint_text: 'Enter Password',
+                hint_text: _('Enter Password'),
                 can_focus: true,
                 reactive: true
             });
@@ -999,7 +1000,7 @@ export const LockScreen = GObject.registerClass({
                 });
                 clutterText.connect('text-changed', () => {
                     this._passwordEntry.style_class = 'pulsaros-lockscreen-entry';
-                    this._passwordEntry.set_hint_text('Enter Password');
+                    this._passwordEntry.set_hint_text(_('Enter Password'));
                 });
                 clutterText.connect('key-press-event', (actor, event) => {
                     let symbol = event.get_key_symbol();
@@ -1175,7 +1176,7 @@ export const LockScreen = GObject.registerClass({
         if (this._passwordEntry) {
             this._passwordEntry.set_text('');
             this._passwordEntry.style_class = 'pulsaros-lockscreen-entry';
-            this._passwordEntry.set_hint_text('Enter Password');
+            this._passwordEntry.set_hint_text(_('Enter Password'));
         }
         this._authenticating = false;
         
@@ -1402,7 +1403,7 @@ export const LockScreen = GObject.registerClass({
         if (this._passwordEntry) {
             this._passwordEntry.set_reactive(true);
             this._passwordEntry.set_text('');
-            this._passwordEntry.set_hint_text('Incorrect Password');
+            this._passwordEntry.set_hint_text(_('Incorrect Password'));
             this._passwordEntry.style_class = 'pulsaros-lockscreen-entry-failed';
             this._focusPasswordEntry();
             
@@ -1586,10 +1587,9 @@ export const LockScreen = GObject.registerClass({
 
     _activateFaceScan() {
         if (!this._isLocked) return;
-        let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         this._faceState = 'scanning';
         if (this._bioStatusLabel) {
-            this._bioStatusLabel.text = isSpanish ? 'Buscando rostro...' : 'Looking for face...';
+            this._bioStatusLabel.text = _('Looking for face...');
         }
         if (this._faceArea) {
             this._faceArea.queue_repaint();
@@ -1626,9 +1626,8 @@ export const LockScreen = GObject.registerClass({
         this._seenFace = null;
         this._seenFp = null;
         this._fpShaking = false;
-        let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (!autoScanFace && this._bioStatusLabel) {
-            this._bioStatusLabel.text = isSpanish ? 'Pulsa para activar Face ID o usa la huella' : 'Click to activate Face ID or use fingerprint';
+            this._bioStatusLabel.text = _('Click to activate Face ID or use fingerprint');
         }
         
         // The biometrics daemon can still be re-initialising right after resume: retry
@@ -1797,21 +1796,20 @@ export const LockScreen = GObject.registerClass({
         this._seenFace = data.face_state;
         this._seenFp = data.fingerprint_state;
 
-        let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (data.face_state === 'paused') {
             if (hasFp) {
-                this._bioStatusLabel.text = isSpanish ? 'Pulsa para activar Face ID o usa la huella' : 'Click to activate Face ID or use fingerprint';
+                this._bioStatusLabel.text = _('Click to activate Face ID or use fingerprint');
             } else {
-                this._bioStatusLabel.text = isSpanish ? 'Pulsa para activar Face ID' : 'Click to activate Face ID';
+                this._bioStatusLabel.text = _('Click to activate Face ID');
             }
         } else if (data.status_message) {
             this._bioStatusLabel.text = data.status_message;
         } else if (hasFace && hasFp) {
-            this._bioStatusLabel.text = isSpanish ? 'Esperando rostro o huella...' : 'Waiting for face or fingerprint...';
+            this._bioStatusLabel.text = _('Waiting for face or fingerprint...');
         } else if (hasFace) {
-            this._bioStatusLabel.text = isSpanish ? 'Buscando rostro...' : 'Looking for face...';
+            this._bioStatusLabel.text = _('Looking for face...');
         } else if (hasFp) {
-            this._bioStatusLabel.text = isSpanish ? 'Esperando huella...' : 'Waiting for fingerprint...';
+            this._bioStatusLabel.text = _('Waiting for fingerprint...');
         }
     }
 
@@ -1838,7 +1836,6 @@ export const LockScreen = GObject.registerClass({
 
     _onBiometricsMatched(type) {
         if (this._matchedTimeoutId) return;
-        let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (type === 'face') {
             this._faceFailCount = 0;
             this._faceState = 'matched';
@@ -1849,11 +1846,11 @@ export const LockScreen = GObject.registerClass({
                 if (this._faceArea) this._faceArea.queue_repaint();
                 return GLib.SOURCE_REMOVE;
             });
-            this._bioStatusLabel.text = isSpanish ? '¡Rostro verificado!' : 'Face verified!';
+            this._bioStatusLabel.text = _('Face verified!');
             this._bioStatusBadge.style_class = 'pulsaros-lockscreen-bio-badge-matched';
         } else {
             this._fpActor.style_class = 'pulsaros-lockscreen-fp-matched';
-            this._bioStatusLabel.text = isSpanish ? '¡Huella verificada!' : 'Fingerprint verified!';
+            this._bioStatusLabel.text = _('Fingerprint verified!');
             this._bioStatusBadge.style_class = 'pulsaros-lockscreen-bio-badge-matched';
         }
         this._matchedTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 380, () => {
@@ -1864,7 +1861,6 @@ export const LockScreen = GObject.registerClass({
     }
 
     _onBiometricsDenied(type) {
-        let isSpanish = (GLib.getenv('LANG') || '').startsWith('es');
         if (type === 'face') {
             this._faceFailCount = (this._faceFailCount || 0) + 1;
             this._faceState = 'failed';
@@ -1877,7 +1873,7 @@ export const LockScreen = GObject.registerClass({
                     Gio.Subprocess.new(['curl', '-s', 'http://127.0.0.1:39281/show_camera'], Gio.SubprocessFlags.NONE);
                 } catch (e) {}
             }
-            this._bioStatusLabel.text = isSpanish ? 'Rostro no reconocido' : 'Face not recognized';
+            this._bioStatusLabel.text = _('Face not recognized');
             this._bioStatusBadge.style_class = 'pulsaros-lockscreen-bio-badge-failed';
             GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1400, () => {
                 if (this._isLocked && this._faceState === 'failed') {
@@ -1894,7 +1890,7 @@ export const LockScreen = GObject.registerClass({
             this._fpActor.opacity = 255;
             this._fpShaking = true;
             this._fpActor.style_class = 'pulsaros-lockscreen-fp-failed';
-            this._bioStatusLabel.text = isSpanish ? 'Huella no reconocida' : 'Fingerprint not recognized';
+            this._bioStatusLabel.text = _('Fingerprint not recognized');
             this._bioStatusBadge.style_class = 'pulsaros-lockscreen-bio-badge-failed';
             this._shakeActor(this._fpActor);
             GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1400, () => {

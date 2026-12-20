@@ -1,4 +1,5 @@
 //! Ctrl+K action panel and the "more" popover.
+use crate::i18n::tr;
 use super::*;
 
 pub(super) struct Panel {
@@ -23,7 +24,7 @@ impl Panel {
             let filter_wrap = gtk4::Box::new(gtk4::Orientation::Horizontal, 0);
             filter_wrap.add_css_class("action-filter-wrap");
             let panel_entry = gtk4::Entry::builder()
-                .placeholder_text("Search for actions\u{2026}")
+                .placeholder_text(tr("Search for actions\u{2026}"))
                 .hexpand(true)
                 .has_frame(false)
                 .build();
@@ -44,26 +45,26 @@ impl Panel {
 
 /// Title of the primary action for the panel and the selected-row hint.
 pub(crate) fn primary_title(r: &RowData) -> String {
-    for (prefix, title) in [("dmenu:", "Select"), ("snippet:", "Paste Snippet"), ("window:", "Switch to Window"), ("script:", "Run Script")] {
+    for (prefix, title) in [("dmenu:", tr("Select")), ("snippet:", tr("Paste Snippet")), ("window:", tr("Switch to Window")), ("script:", tr("Run Script"))] {
         if r.row.id.starts_with(prefix) {
-            return title.into();
+            return title;
         }
     }
     match r.row.kind {
-        RowKind::App => "Open Application".into(),
-        RowKind::Command => "Run".into(),
-        RowKind::Clipboard => "Paste".into(),
-        RowKind::Calc => "Copy Answer".into(),
+        RowKind::App => tr("Open Application"),
+        RowKind::Command => tr("Run"),
+        RowKind::Clipboard => tr("Paste"),
+        RowKind::Calc => tr("Copy Answer"),
         RowKind::File => match &r.payload {
-            Some(p) if p.mime == "inode/directory" || p.mime == "folder" => "Open Folder".into(),
-            Some(p) if p.url.starts_with("http") => "Open in Browser".into(),
-            _ => "Open".into(),
+            Some(p) if p.mime == "inode/directory" || p.mime == "folder" => tr("Open Folder"),
+            Some(p) if p.url.starts_with("http") => tr("Open in Browser"),
+            _ => tr("Open"),
         },
         RowKind::Fallback => {
             if r.row.id.starts_with("history:") {
-                "Search Again".into()
+                tr("Search Again")
             } else {
-                r.row.actions.first().map(|a| a.title.clone()).unwrap_or_else(|| "Open".into())
+                r.row.actions.first().map(|a| a.title.clone()).unwrap_or_else(|| tr("Open"))
             }
         }
     }
@@ -157,8 +158,8 @@ impl SpotlightWindow {
                     "ui:quicklink_create" => s.quicklink_form(),
                     "ui:quicklink_manage" => s.quicklink_manage(),
                     "ui:snippet_create" => s.snippet_form(),
-                    "ui:snippets" => s.push_view(View::Snippets, "Search snippets\u{2026}"),
-                    "ui:windows" => s.push_view(View::Windows, "Filter open windows\u{2026}"),
+                    "ui:snippets" => s.push_view(View::Snippets, &tr("Search snippets\u{2026}")),
+                    "ui:windows" => s.push_view(View::Windows, &tr("Filter open windows\u{2026}")),
                     "ui:emoji" => s.open_emoji_panel(),
                     "cmd:settings" => {
                         let _ = std::process::Command::new("gnome-control-center").spawn();

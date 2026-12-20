@@ -30,6 +30,11 @@ except (ValueError, ImportError):
 
 from gi.repository import Gtk, Gdk, GLib, Gio
 
+# Translations (gettext): /usr/share/locale/<lang>/LC_MESSAGES/pulsaros-welcome.mo, English when missing.
+import gettext
+_t = gettext.translation("pulsaros-welcome", fallback=True)
+_ = _t.gettext
+
 
 def is_live_system():
     """Detects if we are running in the Live ISO environment."""
@@ -132,7 +137,7 @@ class WelcomeApp(Gtk.Window):
         # PULSAROS_ENABLE_WIFI_SLIDE=1 to re-enable it.
         self.wifi_slide = os.environ.get("PULSAROS_ENABLE_WIFI_SLIDE") == "1"
 
-        self.set_title("Pulsar OS Welcome")
+        self.set_title(_("Pulsar OS Welcome"))
         self.set_decorated(False)
         self.maximize()
 

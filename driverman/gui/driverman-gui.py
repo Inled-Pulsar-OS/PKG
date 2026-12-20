@@ -16,12 +16,18 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk, Gdk, GLib, Pango
 
+import gettext
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import threading
+
+_t = gettext.translation("driverman", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 
@@ -96,9 +102,9 @@ TERMINALS = ["x-terminal-emulator", "kitty", "alacritty", "foot",
              "gnome-terminal", "konsole", "xfce4-terminal", "xterm"]
 
 BUCKET_LABELS = {
-    "nouveau":     "Nouveau — 100% free, no blobs",
-    "open":        "Open kernel module (nvidia-open)",
-    "proprietary": "Proprietary (closed-source)",
+    "nouveau":     _("Nouveau — 100% free, no blobs"),
+    "open":        _("Open kernel module (nvidia-open)"),
+    "proprietary": _("Proprietary (closed-source)"),
 }
 BUCKET_ORDER = ["nouveau", "open", "proprietary"]
 
@@ -122,12 +128,12 @@ def run_driverman_json(args):
     """Run driverman with the given args + --json, return parsed dict or raise."""
     if not DRIVERMAN_BIN:
         raise FileNotFoundError(
-            "driverman binary not found (build it first: cmake --build build/)")
+            _("driverman binary not found (build it first: cmake --build build/)"))
     proc = subprocess.run([DRIVERMAN_BIN] + args + ["--json"],
                            capture_output=True, text=True, timeout=20)
     out = proc.stdout.strip()
     if not out:
-        raise RuntimeError(proc.stderr.strip() or "driverman produced no output")
+        raise RuntimeError(proc.stderr.strip() or _("driverman produced no output"))
     return json.loads(out)
 
 
@@ -137,7 +143,7 @@ def bucket_drivers(gpu):
     is_nvidia = gpu.get("vendorName") == "NVIDIA"
 
     if not is_nvidia:
-        return {"open": {"label": "Recommended packages", "items": drivers}}
+        return {"open": {"label": _("Recommended packages"), "items": drivers}}
 
     buckets = {"nouveau": [], "open": [], "proprietary": []}
     has_open_kernel = any(d["type"] == "open-kernel" for d in drivers)
@@ -199,7 +205,7 @@ class DriverPanel(Gtk.Box):
         self.gpu = None
 
         self.gpu_label = Gtk.Label(xalign=0)
-        self.gpu_label.set_markup("<span size='large'><b>No GPU detected yet</b></span>")
+        self.gpu_label.set_markup("<span size='large'><b>" + GLib.markup_escape_text(_("No GPU detected yet")) + "</b></span>")
         self.gpu_label.set_line_wrap(True)
         self.pack_start(self.gpu_label, False, False, 0)
 
@@ -211,7 +217,7 @@ class DriverPanel(Gtk.Box):
         self.pack_start(self.warn_box, False, False, 0)
 
         combo_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        combo_row.pack_start(Gtk.Label(label="Driver:"), False, False, 0)
+        combo_row.pack_start(Gtk.Label(label=_("Driver:")), False, False, 0)
         self.combo = Gtk.ComboBoxText()
         self.combo.connect("changed", self.on_combo_changed)
         combo_row.pack_start(self.combo, True, True, 0)
@@ -219,13 +225,15 @@ class DriverPanel(Gtk.Box):
 
         self.store = Gtk.ListStore(str, str, str, str, str)
         self.tree = Gtk.TreeView(model=self.store)
-        for i, title in enumerate(["Package", "Type", "AUR", "Status", "Description"]):
+        for i, (key, title) in enumerate([
+                ("package", _("Package")), ("type", _("Type")), ("aur", _("AUR")),
+                ("status", _("Status")), ("description", _("Description"))]):
             renderer = Gtk.CellRendererText()
-            if title == "Description":
+            if key == "description":
                 renderer.set_property("ellipsize", Pango.EllipsizeMode.END)
             col = Gtk.TreeViewColumn(title, renderer, text=i)
             col.set_resizable(True)
-            if title == "Description":
+            if key == "description":
                 col.set_expand(True)
             self.tree.append_column(col)
         scroll = Gtk.ScrolledWindow()
@@ -236,7 +244,7 @@ class DriverPanel(Gtk.Box):
 
         if allow_install:
             btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-            self.install_btn = Gtk.Button(label="Install")
+            self.install_btn = Gtk.Button(label=_("Install"))
             self.install_btn.get_style_context().add_class("suggested-action")
             self.install_btn.connect("clicked", self.on_install_clicked)
             btn_row.pack_start(self.install_btn, False, False, 0)
@@ -258,11 +266,12 @@ class DriverPanel(Gtk.Box):
         self.gpu = gpu
         vm = gpu.get("_vmName", "")
         self.gpu_label.set_markup(f"<span size='large'><b>{GLib.markup_escape_text(gpu['name'])}</b></span>")
-        sub = f"Vendor: {gpu.get('vendorName','?')}"
+        sub = _("Vendor: {vendor}").format(vendor=gpu.get("vendorName", "?"))
         if gpu.get("pciAddr"):
-            sub += f"   PCI: {gpu['pciAddr']}   IDs: {gpu.get('vendorId','')}:{gpu.get('deviceId','')}"
+            sub += "   " + _("PCI: {address}   IDs: {ids}").format(
+                address=gpu["pciAddr"], ids=f"{gpu.get('vendorId', '')}:{gpu.get('deviceId', '')}")
         if vm:
-            sub += f"   [inside {vm}]"
+            sub += "   " + _("[inside {vm}]").format(vm=vm)
         self.sub_label.set_text(sub)
 
         self.refresh_warnings()
@@ -276,7 +285,7 @@ class DriverPanel(Gtk.Box):
         for i, key in enumerate(self.buckets):
             label = self.buckets[key]["label"]
             if key == rec:
-                label += "  (Recommended)"
+                label = _("{label}  (Recommended)").format(label=label)
             self.combo.append(key, label)
             if key == rec:
                 active_index = i
@@ -295,15 +304,17 @@ class DriverPanel(Gtk.Box):
 
         problems = []  # list of (label_text, [package, ...])
         for orphan in self.gpu.get("orphanedDrivers", []):
-            problems.append((f"Unrelated driver installed: {orphan['package']} — {orphan['reason']}",
+            problems.append((_("Unrelated driver installed: {package} — {reason}").format(
+                                  package=orphan["package"], reason=orphan["reason"]),
                               [orphan["package"]]))
         for d in self.gpu.get("drivers", []):
             if d.get("incompatible"):
-                problems.append((f"Incompatible driver installed: {d['package']} — {d['description']}",
+                problems.append((_("Incompatible driver installed: {package} — {description}").format(
+                                      package=d["package"], description=d["description"]),
                                   [d["package"]]))
             if d.get("versionMismatch"):
-                problems.append((f"Kernel/headers version mismatch: {d['package']} does not match "
-                                  "the running kernel — DKMS build will fail.", []))
+                problems.append((_("Kernel/headers version mismatch: {package} does not match "
+                                   "the running kernel — DKMS build will fail.").format(package=d["package"]), []))
 
         if not problems:
             return
@@ -315,7 +326,7 @@ class DriverPanel(Gtk.Box):
             lbl.get_style_context().add_class("warn-label")
             row.pack_start(lbl, True, True, 0)
             if pkgs and self.allow_install:
-                btn = Gtk.Button(label="Remove")
+                btn = Gtk.Button(label=_("Remove"))
                 btn.connect("clicked", lambda _b, p=pkgs: self.on_remove_packages(p))
                 row.pack_start(btn, False, False, 0)
             self.warn_box.pack_start(row, False, False, 0)
@@ -325,7 +336,7 @@ class DriverPanel(Gtk.Box):
         dialog = Gtk.MessageDialog(
             transient_for=self.get_toplevel(), modal=True,
             message_type=Gtk.MessageType.QUESTION, buttons=Gtk.ButtonsType.YES_NO,
-            text="Remove these package(s)?")
+            text=_("Remove these packages?"))
         dialog.format_secondary_text(pm_manual_remove(pkgs))
         resp = dialog.run()
         dialog.destroy()
@@ -343,7 +354,7 @@ class DriverPanel(Gtk.Box):
             for line in proc.stdout:
                 self.log(line.rstrip())
             proc.wait()
-            self.log(f"[{pm_name()} exited with code {proc.returncode}]")
+            self.log(_("[{manager} exited with code {code}]").format(manager=pm_name(), code=proc.returncode))
             failed = proc.returncode != 0
         except Exception as e:
             self.log(f"[error] {e}")
@@ -362,7 +373,7 @@ class DriverPanel(Gtk.Box):
         self.store.clear()
         items = self.current_items()
         for d in items:
-            status = "installed" if d["installed"] else "not installed"
+            status = _("installed") if d["installed"] else _("not installed")
             aur = "AUR" if d["fromAUR"] else ""
             pkg = d["package"] + (" *" if d["recommended"] else "")
             self.store.append([pkg, d["type"], aur, status, d["description"]])
@@ -372,10 +383,11 @@ class DriverPanel(Gtk.Box):
                 self.status_label.set_text("")
                 self.install_btn.set_sensitive(False)
             elif not missing:
-                self.status_label.set_text("All packages already installed.")
+                self.status_label.set_text(_("All packages already installed."))
                 self.install_btn.set_sensitive(False)
             else:
-                self.status_label.set_text(f"{len(missing)} package(s) to install.")
+                self.status_label.set_text(
+                    ngettext("{n} package to install.", "{n} packages to install.", len(missing)).format(n=len(missing)))
                 self.install_btn.set_sensitive(True)
 
     def log(self, text):
@@ -388,9 +400,9 @@ class DriverPanel(Gtk.Box):
     def open_terminal_with(self, cmd):
         term = which_first(TERMINALS)
         if not term:
-            self.log("[error] No terminal emulator found to run the command interactively.")
+            self.log(_("[error] No terminal emulator found to run the command interactively."))
             return
-        self.log(f"Opening {os.path.basename(term)} to run: {cmd}")
+        self.log(_("Opening {terminal} to run: {command}").format(terminal=os.path.basename(term), command=cmd))
         try:
             if os.path.basename(term) in ("gnome-terminal", "xfce4-terminal"):
                 subprocess.Popen([term, "--", "bash", "-c", cmd])
@@ -406,9 +418,9 @@ class DriverPanel(Gtk.Box):
             transient_for=self.get_toplevel(), modal=True,
             message_type=Gtk.MessageType.WARNING,
             buttons=Gtk.ButtonsType.YES_NO,
-            text="Operation failed — likely a package conflict.")
+            text=_("Operation failed — likely a package conflict."))
         dialog.format_secondary_text(
-            "You can take control of a terminal to resolve it manually.\n\n"
+            _("You can take control of a terminal to resolve it manually.") + "\n\n"
             + cmd)
         resp = dialog.run()
         dialog.destroy()
@@ -424,16 +436,16 @@ class DriverPanel(Gtk.Box):
         repo_pkgs = [d["package"] for d in missing if not d["fromAUR"]]
         aur_pkgs = [d["package"] for d in missing if d["fromAUR"]]
 
-        lines = ["The following packages will be installed:\n"]
+        lines = [_("The following packages will be installed:") + "\n"]
         if repo_pkgs:
             lines.append(f"{pm_name()}:  " + " ".join(repo_pkgs))
         if aur_pkgs:
-            lines.append("AUR:     " + " ".join(aur_pkgs) +
-                          "\n(opens a terminal — needs your password + build confirmation)")
+            lines.append("AUR:     " + " ".join(aur_pkgs) + "\n" +
+                          _("(opens a terminal — needs your password + build confirmation)"))
         dialog = Gtk.MessageDialog(
             transient_for=self.get_toplevel(), modal=True,
             message_type=Gtk.MessageType.QUESTION, buttons=Gtk.ButtonsType.YES_NO,
-            text="Install driver packages?")
+            text=_("Install driver packages?"))
         dialog.format_secondary_text("\n".join(lines))
         resp = dialog.run()
         dialog.destroy()
@@ -454,7 +466,7 @@ class DriverPanel(Gtk.Box):
                 for line in proc.stdout:
                     self.log(line.rstrip())
                 proc.wait()
-                self.log(f"[{pm_name()} exited with code {proc.returncode}]")
+                self.log(_("[{manager} exited with code {code}]").format(manager=pm_name(), code=proc.returncode))
                 if proc.returncode != 0:
                     failed = True
             except Exception as e:
@@ -463,16 +475,16 @@ class DriverPanel(Gtk.Box):
 
         if aur_pkgs:
             if not is_arch():
-                self.log("[error] AUR packages are only supported on Arch Linux.")
+                self.log(_("[error] AUR packages are only supported on Arch Linux."))
                 failed = True
             else:
                 helper = which_first(AUR_HELPERS)
                 if not helper:
-                    self.log("[error] No AUR helper found (paru/yay/trizen). "
-                              "Install one first, e.g.: git clone https://aur.archlinux.org/paru.git")
+                    self.log(_("[error] No AUR helper found (paru/yay/trizen). "
+                               "Install one first, e.g.: git clone https://aur.archlinux.org/paru.git"))
                     failed = True
                 else:
-                    cmd = f"{helper} -S --needed {' '.join(aur_pkgs)}; echo; read -p 'Done — press Enter to close.'"
+                    cmd = f"{helper} -S --needed {' '.join(aur_pkgs)}; echo; read -p {shlex.quote(_('Done — press Enter to close.'))}"
                     self.open_terminal_with(cmd)
 
         if failed:
@@ -487,7 +499,7 @@ class DriverPanel(Gtk.Box):
                 if data["gpus"]:
                     self.set_gpu(data["gpus"][0])
             except Exception as e:
-                self.log(f"[error refreshing status] {e}")
+                self.log(_("[error refreshing status] {error}").format(error=e))
         else:
             self.install_btn.set_sensitive(True)
 
@@ -504,7 +516,7 @@ class CombinedDriverPanel(Gtk.Box):
         self.set_border_width(12)
 
         self.gpu_label = Gtk.Label(xalign=0)
-        self.gpu_label.set_markup("<span size='large'><b>Type a GPU name and hit Check</b></span>")
+        self.gpu_label.set_markup("<span size='large'><b>" + GLib.markup_escape_text(_("Type a GPU name and hit Check")) + "</b></span>")
         self.gpu_label.set_line_wrap(True)
         self.pack_start(self.gpu_label, False, False, 0)
 
@@ -514,13 +526,15 @@ class CombinedDriverPanel(Gtk.Box):
 
         self.store = Gtk.ListStore(str, str, str, str, str, str)
         self.tree = Gtk.TreeView(model=self.store)
-        for i, title in enumerate(["Driver choice", "Package", "Type", "AUR", "Status", "Description"]):
+        for i, (key, title) in enumerate([
+                ("choice", _("Driver choice")), ("package", _("Package")), ("type", _("Type")),
+                ("aur", _("AUR")), ("status", _("Status")), ("description", _("Description"))]):
             renderer = Gtk.CellRendererText()
-            if title == "Description":
+            if key == "description":
                 renderer.set_property("ellipsize", Pango.EllipsizeMode.END)
             col = Gtk.TreeViewColumn(title, renderer, text=i)
             col.set_resizable(True)
-            if title == "Description":
+            if key == "description":
                 col.set_expand(True)
             self.tree.append_column(col)
         scroll = Gtk.ScrolledWindow()
@@ -531,7 +545,7 @@ class CombinedDriverPanel(Gtk.Box):
 
     def set_gpu(self, gpu):
         self.gpu_label.set_markup(f"<span size='large'><b>{GLib.markup_escape_text(gpu['name'])}</b></span>")
-        self.sub_label.set_text(f"Vendor: {gpu.get('vendorName','?')}")
+        self.sub_label.set_text(_("Vendor: {vendor}").format(vendor=gpu.get("vendorName", "?")))
 
         buckets = bucket_drivers(gpu)
         rec = recommended_bucket(buckets)
@@ -544,13 +558,12 @@ class CombinedDriverPanel(Gtk.Box):
             b = buckets[key]
             for d in b["items"]:
                 if d["recommended"]:
-                    tag = "  (recommended)"
+                    label = _("{label}  (recommended)").format(label=b["label"])
                 elif "NOT compatible" in d["description"]:
-                    tag = "  (not compatible)"
+                    label = _("{label}  (not compatible)").format(label=b["label"])
                 else:
-                    tag = ""
-                label = b["label"] + tag
-                status = "installed" if d["installed"] else "not installed"
+                    label = b["label"]
+                status = _("installed") if d["installed"] else _("not installed")
                 aur = "AUR" if d["fromAUR"] else ""
                 pkg = d["package"] + (" *" if d["recommended"] else "")
                 self.store.append([label, pkg, d["type"], aur, status, d["description"]])
@@ -567,18 +580,18 @@ class MainWindow(Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.add(box)
 
-        header = Gtk.HeaderBar(title="driverman", subtitle="GPU driver manager")
+        header = Gtk.HeaderBar(title="driverman", subtitle=_("GPU driver manager"))
         header.set_show_close_button(True)
         refresh_btn = Gtk.Button.new_from_icon_name("view-refresh-symbolic", Gtk.IconSize.BUTTON)
-        refresh_btn.set_tooltip_text("Re-detect GPU")
+        refresh_btn.set_tooltip_text(_("Re-detect GPU"))
         refresh_btn.connect("clicked", lambda _b: self.load_gpu())
         header.pack_start(refresh_btn)
-        sim_btn = Gtk.Button(label="Simulate…")
+        sim_btn = Gtk.Button(label=_("Simulate…"))
         sim_btn.connect("clicked", self.on_simulate)
         header.pack_end(sim_btn)
-        clean_btn = Gtk.Button(label="Clean All…")
+        clean_btn = Gtk.Button(label=_("Clean All…"))
         clean_btn.get_style_context().add_class("destructive-action")
-        clean_btn.set_tooltip_text("Remove every known GPU driver package (any vendor) for a fresh start")
+        clean_btn.set_tooltip_text(_("Remove every known GPU driver package (any vendor) for a fresh start"))
         clean_btn.connect("clicked", self.on_clean)
         header.pack_end(clean_btn)
         self.set_titlebar(header)
@@ -592,10 +605,10 @@ class MainWindow(Gtk.Window):
         try:
             data = run_driverman_json(["--list"])
         except Exception as e:
-            self.panel.gpu_label.set_markup(f"<span foreground='#ff6b6b'><b>Error: {GLib.markup_escape_text(str(e))}</b></span>")
+            self.panel.gpu_label.set_markup("<span foreground='#ff6b6b'><b>" + GLib.markup_escape_text(_("Error: {error}").format(error=e)) + "</b></span>")
             return
         if not data.get("gpus"):
-            self.panel.gpu_label.set_markup("<span foreground='#ff6b6b'><b>No GPU detected</b></span>")
+            self.panel.gpu_label.set_markup("<span foreground='#ff6b6b'><b>" + GLib.markup_escape_text(_("No GPU detected")) + "</b></span>")
             return
         gpu = data["gpus"][0]
         gpu["_vmName"] = data.get("vmName", "")
@@ -624,8 +637,8 @@ class MainWindow(Gtk.Window):
         if not pkgs:
             dialog = Gtk.MessageDialog(
                 transient_for=self, modal=True, message_type=Gtk.MessageType.INFO,
-                buttons=Gtk.ButtonsType.OK, text="Nothing to clean")
-            dialog.format_secondary_text("No known GPU driver packages installed.")
+                buttons=Gtk.ButtonsType.OK, text=_("Nothing to clean"))
+            dialog.format_secondary_text(_("No known GPU driver packages installed."))
             dialog.run()
             dialog.destroy()
             return
@@ -633,7 +646,7 @@ class MainWindow(Gtk.Window):
         dialog = Gtk.MessageDialog(
             transient_for=self, modal=True, message_type=Gtk.MessageType.WARNING,
             buttons=Gtk.ButtonsType.YES_NO,
-            text="Remove ALL GPU driver packages (any vendor)?")
+            text=_("Remove ALL GPU driver packages (any vendor)?"))
         dialog.format_secondary_text("\n".join(pkgs))
         resp = dialog.run()
         dialog.destroy()
@@ -651,7 +664,7 @@ class MainWindow(Gtk.Window):
             for line in proc.stdout:
                 self.panel.log(line.rstrip())
             proc.wait()
-            self.panel.log(f"[driverman exited with code {proc.returncode}]")
+            self.panel.log(_("[driverman exited with code {code}]").format(code=proc.returncode))
             failed = proc.returncode != 0
         except Exception as e:
             self.panel.log(f"[error] {e}")
@@ -664,7 +677,7 @@ class MainWindow(Gtk.Window):
 
 class SimulateWindow(Gtk.Window):
     def __init__(self, parent):
-        super().__init__(title="Simulate — driverman")
+        super().__init__(title=_("Simulate — driverman"))
         self.set_default_size(920, 600)
         self.set_transient_for(parent)
 
@@ -675,7 +688,7 @@ class SimulateWindow(Gtk.Window):
         left = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         left.set_border_width(10)
         left.set_size_request(240, -1)
-        left.pack_start(Gtk.Label(label="Common GPUs", xalign=0), False, False, 0)
+        left.pack_start(Gtk.Label(label=_("Common GPUs"), xalign=0), False, False, 0)
 
         self.gpu_list = Gtk.ListBox()
         self.gpu_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
@@ -702,10 +715,10 @@ class SimulateWindow(Gtk.Window):
 
         search_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.entry = Gtk.SearchEntry()
-        self.entry.set_placeholder_text("Type a GPU model, e.g. \"Gigabyte GTX 1050 Ti OC 4G\"")
+        self.entry.set_placeholder_text(_("Type a GPU model, e.g. “Gigabyte GTX 1050 Ti OC 4G”"))
         self.entry.connect("activate", self.on_check)
         search_row.pack_start(self.entry, True, True, 0)
-        check_btn = Gtk.Button(label="Check")
+        check_btn = Gtk.Button(label=_("Check"))
         check_btn.get_style_context().add_class("suggested-action")
         check_btn.connect("clicked", self.on_check)
         search_row.pack_start(check_btn, False, False, 0)
@@ -731,7 +744,7 @@ class SimulateWindow(Gtk.Window):
         try:
             data = run_driverman_json(["--simulate", name])
         except Exception as e:
-            self.panel.gpu_label.set_markup(f"<span foreground='#ff6b6b'><b>Error: {GLib.markup_escape_text(str(e))}</b></span>")
+            self.panel.gpu_label.set_markup("<span foreground='#ff6b6b'><b>" + GLib.markup_escape_text(_("Error: {error}").format(error=e)) + "</b></span>")
             return
         if not data.get("gpus"):
             return

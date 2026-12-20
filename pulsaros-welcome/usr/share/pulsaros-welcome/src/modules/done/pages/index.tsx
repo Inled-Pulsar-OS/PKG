@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { loadAndAnimate, getLang } from "@/modules/hello/utils";
 import { writeSentinel, closeWindow } from "@/modules/core/api";
+import { t } from "@/modules/i18n";
 
 export function DonePage() {
   const svgRef = useRef<HTMLDivElement>(null);
@@ -11,12 +12,12 @@ export function DonePage() {
 
     writeSentinel();
 
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       closeWindow();
     }, 6000);
 
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
     };
   }, []);
 
@@ -34,7 +35,7 @@ export function DonePage() {
         }}
         className="mb-20 cursor-pointer rounded-full bg-white px-10 py-3 text-[15px] font-medium text-black shadow-md transition-all hover:bg-white/90 active:scale-95 select-none"
       >
-        Get Started
+        {t("Get Started")}
       </button>
     </div>
   );

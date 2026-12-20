@@ -3,6 +3,7 @@ import { Check, LockKeyhole } from "lucide-react";
 import type { WifiNetwork } from "../types";
 import { isSecured } from "../utils";
 import { SignalBars } from "./signal-bar";
+import { t } from "@/modules/i18n";
 
 interface WifiNetworkListProps {
   network: WifiNetwork;
@@ -34,7 +35,7 @@ export function WifiNetworkList({
       </span>
       {network.in_use && (
         <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
-          Connected
+          {t("Connected")}
         </span>
       )}
       {isSecured(network.security) && (

@@ -1,0 +1,10 @@
+{
+  "domain": "pulsaros-vpn",
+  "sources": [
+    {"kind": "python", "files": [
+      "usr/lib/pulsaros-vpn/*.py",
+      "usr/bin/pulsar-phone-viewer"
+    ]}
+  ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

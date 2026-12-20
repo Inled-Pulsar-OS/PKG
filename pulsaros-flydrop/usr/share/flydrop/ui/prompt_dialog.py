@@ -44,8 +44,8 @@ class PromptWindow(Gtk.Window):
 
         # Title
         title_label = Gtk.Label()
-        prompt_title = f"{sender_name} {_('wants_to_send')}"
-        title_label.set_markup(f"<span size='large' weight='bold'>{prompt_title}</span>")
+        prompt_title = _("{sender} wants to send you").format(sender=sender_name)
+        title_label.set_markup(f"<span size='large' weight='bold'>{GLib.markup_escape_text(prompt_title)}</span>")
         title_label.set_ellipsize(3)
         card.append(title_label)
 
@@ -60,12 +60,12 @@ class PromptWindow(Gtk.Window):
         btn_box.set_halign(Gtk.Align.CENTER)
         btn_box.set_margin_top(8)
 
-        decline_btn = Gtk.Button(label=_("decline"))
+        decline_btn = Gtk.Button(label=_("Decline"))
         decline_btn.add_css_class("prompt-decline-btn")
         decline_btn.connect("clicked", self.on_decline)
         btn_box.append(decline_btn)
 
-        accept_btn = Gtk.Button(label=_("accept"))
+        accept_btn = Gtk.Button(label=_("Accept"))
         accept_btn.add_css_class("prompt-accept-btn")
         accept_btn.connect("clicked", self.on_accept)
         btn_box.append(accept_btn)

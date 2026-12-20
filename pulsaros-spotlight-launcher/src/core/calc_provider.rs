@@ -1,4 +1,5 @@
 //! Calculator and calculator history as `Provider`s.
+use crate::i18n::tr;
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -30,7 +31,7 @@ impl Provider for CalculatorProvider {
             Calculator::calculate(&query.text).map(|c| calc_row(&c, &format!("calc:{}", c.answer))).into_iter().collect();
         let ql = query.text.to_lowercase();
         if ql.len() >= 3 && "calculator history".contains(&ql) {
-            rows.push(Row::simple(RowKind::Command, "calc:history", "Calculator History", "Calculator", ICON));
+            rows.push(Row::simple(RowKind::Command, "calc:history", &tr("Calculator History"), &tr("Calculator"), ICON));
         }
         rows
     }

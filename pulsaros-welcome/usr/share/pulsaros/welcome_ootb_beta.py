@@ -15,6 +15,10 @@ for p in ["/home/jaime/Documentos/pulsar/PKG/pulsar-ui/sdk", "/usr/share/pulsar-
     if os.path.exists(p) and p not in sys.path:
         sys.path.insert(0, p)
 
+import gettext
+_t = gettext.translation("pulsaros-welcome", fallback=True)
+_ = _t.gettext
+
 try:
     from pulsarui import (
         App, VStack, HStack, ZStack, Label, Button, TextField,
@@ -203,31 +207,31 @@ class SetupState:
 
 
 state = SetupState()
-app = App("Asistente de Configuración", width=780, height=560)
+app = App(_("Setup Assistant"), width=780, height=560)
 
 
 def view_welcome():
     return VStack([
         Spacer(height=12),
-        Label("Asistente de configuración", font="title", alignment="center"),
-        Label("Te damos la bienvenida a Pulsar OS", font="subheadline", alignment="center", color="secondary"),
+        Label(_("Setup Assistant"), font="title", alignment="center"),
+        Label(_("Welcome to Pulsar OS"), font="subheadline", alignment="center", color="secondary"),
         Spacer(height=20),
         Card([
             VStack([
-                Label("Configuración recomendada para tu equipo", font="headline"),
-                Label("Hemos detectado automáticamente tu ubicación y configurado el idioma óptimo.",
+                Label(_("Recommended settings for your computer"), font="headline"),
+                Label(_("We automatically detected your location and set the best language for you."),
                       font="caption", color="secondary", wrap=True),
                 Divider(),
                 HStack([
-                    Label("Región:", width=110, color="secondary"),
+                    Label(_("Region:"), width=110, color="secondary"),
                     Label(state.country, font="body", weight="semibold"),
                 ]),
                 HStack([
-                    Label("Idioma:", width=110, color="secondary"),
+                    Label(_("Language:"), width=110, color="secondary"),
                     Label(state.language, font="body", weight="semibold"),
                 ]),
                 HStack([
-                    Label("Teclado:", width=110, color="secondary"),
+                    Label(_("Keyboard:"), width=110, color="secondary"),
                     Label(f"{state.language} ({state.layout.upper()})", font="body", weight="semibold"),
                 ]),
             ], spacing=10, padding=(16, 20))
@@ -235,23 +239,23 @@ def view_welcome():
         Spacer(),
         HStack([
             Spacer(),
-            Button("Continuar", id="next", role="prominent", width=140),
+            Button(_("Continue"), id="next", role="prominent", width=140),
         ], padding=(12, 0))
     ], spacing=8, padding=(28, 36))
 
 
 def view_network():
-    status_text = "Estás conectado a Internet vía Ethernet/Wi-Fi." if state.is_connected else "Buscando redes disponibles..."
+    status_text = _("You are connected to the Internet via Ethernet/Wi-Fi.") if state.is_connected else _("Searching for available networks...")
     return VStack([
         Spacer(height=12),
-        Label("Conexión de red", font="title", alignment="center"),
-        Label("Pulsar OS utiliza Internet para sincronizar la hora y mantener tu sistema protegido.",
+        Label(_("Network Connection"), font="title", alignment="center"),
+        Label(_("Pulsar OS uses the Internet to sync the time and keep your system protected."),
               font="subheadline", alignment="center", color="secondary", wrap=True),
         Spacer(height=24),
         Card([
             VStack([
                 HStack([
-                    Label("Estado de la red:", width=140, color="secondary"),
+                    Label(_("Network status:"), width=140, color="secondary"),
                     Label("Conectado", font="body", weight="bold", color="green" if state.is_connected else "orange"),
                 ]),
                 Label(status_text, font="caption", color="secondary"),
@@ -259,9 +263,9 @@ def view_network():
         ], corner_radius=12),
         Spacer(),
         HStack([
-            Button("Atrás", id="back", role="default", width=100),
+            Button(_("Back"), id="back", role="default", width=100),
             Spacer(),
-            Button("Continuar", id="next", role="prominent", width=140),
+            Button(_("Continue"), id="next", role="prominent", width=140),
         ], padding=(12, 0))
     ], spacing=8, padding=(28, 36))
 
@@ -269,8 +273,8 @@ def view_network():
 def view_account():
     return VStack([
         Spacer(height=12),
-        Label("Crear una cuenta de ordenador", font="title", alignment="center"),
-        Label("Esta cuenta te permitirá iniciar sesión y administrar tu equipo.",
+        Label(_("Create a Computer Account"), font="title", alignment="center"),
+        Label(_("This account lets you sign in and manage your computer."),
               font="subheadline", alignment="center", color="secondary"),
         Spacer(height=20),
         Card([
@@ -293,9 +297,9 @@ def view_account():
         ], corner_radius=12),
         Spacer(),
         HStack([
-            Button("Atrás", id="back", role="default", width=100),
+            Button(_("Back"), id="back", role="default", width=100),
             Spacer(),
-            Button("Continuar", id="next", role="prominent", width=140),
+            Button(_("Continue"), id="next", role="prominent", width=140),
         ], padding=(12, 0))
     ], spacing=8, padding=(28, 36))
 
@@ -303,8 +307,8 @@ def view_account():
 def view_appearance():
     return VStack([
         Spacer(height=12),
-        Label("Aspecto", font="title", alignment="center"),
-        Label("Selecciona cómo quieres que se vea la interfaz de Pulsar OS.",
+        Label(_("Appearance"), font="title", alignment="center"),
+        Label(_("Choose how you want the Pulsar OS interface to look."),
               font="subheadline", alignment="center", color="secondary"),
         Spacer(height=24),
         HStack([
@@ -324,9 +328,9 @@ def view_appearance():
         ], alignment="center"),
         Spacer(),
         HStack([
-            Button("Atrás", id="back", role="default", width=100),
+            Button(_("Back"), id="back", role="default", width=100),
             Spacer(),
-            Button("Continuar", id="next", role="prominent", width=140),
+            Button(_("Continue"), id="next", role="prominent", width=140),
         ], padding=(12, 0))
     ], spacing=8, padding=(28, 36))
 
@@ -334,23 +338,23 @@ def view_appearance():
 def view_done():
     return VStack([
         Spacer(height=24),
-        Label("¡Todo listo!", font="largeTitle", alignment="center"),
-        Label("Tu ordenador está listo para usarse. Disfruta de la experiencia Pulsar OS.",
+        Label(_("All Set!"), font="largeTitle", alignment="center"),
+        Label(_("Your computer is ready to use. Enjoy the Pulsar OS experience."),
               font="subheadline", alignment="center", color="secondary", wrap=True),
         Spacer(height=32),
         Card([
             VStack([
-                Label("Resumen de configuración", font="headline"),
+                Label(_("Setup Summary"), font="headline"),
                 Divider(),
-                Label(f"• Idioma y región: {state.language} ({state.country})", font="body"),
-                Label(f"• Teclado configurado: {state.layout.upper()}", font="body"),
-                Label("• Protección y privacidad activas", font="body"),
+                Label(_("• Language and region: {language} ({country})").format(language=state.language, country=state.country), font="body"),
+                Label(_("• Keyboard layout: {layout}").format(layout=state.layout.upper()), font="body"),
+                Label(_("• Protection and privacy are on"), font="body"),
             ], spacing=10, padding=(18, 22))
         ], corner_radius=12),
         Spacer(),
         HStack([
             Spacer(),
-            Button("Empezar a usar Pulsar OS", id="finish", role="prominent", width=220),
+            Button(_("Start Using Pulsar OS"), id="finish", role="prominent", width=220),
             Spacer(),
         ], padding=(16, 0))
     ], spacing=10, padding=(28, 36))

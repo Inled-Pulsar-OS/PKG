@@ -1,6 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import UPower from 'gi://UPowerGlib';
 import Gvc from 'gi://Gvc';
 import NM from 'gi://NM';
@@ -1263,7 +1264,7 @@ export class SystemHelper {
                         else if (kind === 13) { typeStr = 'Tablet'; iconStr = 'input-tablet-symbolic'; }
 
                         addDevice({
-                            name: device.model || 'Wireless Device',
+                            name: device.model || _('Wireless Device'),
                             type: typeStr,
                             percentage: Number.isFinite(device.percentage) ? Math.round(device.percentage) : null,
                             icon: iconStr
@@ -1343,7 +1344,7 @@ export class SystemHelper {
             let battery = ifaces['org.bluez.Battery1'];
             let icon = this._bluezIcon(dev.Icon, dev.UUIDs || []);
             list.push({
-                name: dev.Alias || dev.Name || 'Bluetooth Device',
+                name: dev.Alias || dev.Name || _('Bluetooth Device'),
                 type: this._bluezType(dev.Icon, dev.UUIDs || []),
                 percentage: battery && Number.isFinite(battery.Percentage) ? Math.round(battery.Percentage) : null,
                 icon,
@@ -1521,7 +1522,7 @@ export class SystemHelper {
                         let dev = ifaces['org.bluez.Device1'];
                         if (!dev) continue;
                         list.push({
-                            name: dev.Alias || dev.Name || dev.Address || 'Unknown device',
+                            name: dev.Alias || dev.Name || dev.Address || _('Unknown device'),
                             address: dev.Address || path,
                             dbusPath: path,
                             paired: dev.Paired === true,
@@ -1585,10 +1586,10 @@ export class SystemHelper {
                     continue;
                 }
 
-                let name = mount.get_name() || 'External Volume';
+                let name = mount.get_name() || _('External Volume');
                 let freeBytes = 0;
                 let totalBytes = 0;
-                let freeStr = 'Unknown Space';
+                let freeStr = _('Unknown Space');
 
                 try {
                     let file = Gio.File.new_for_path(path);
@@ -1599,7 +1600,7 @@ export class SystemHelper {
                         
                         let freeGB = (freeBytes / (1024 * 1024 * 1024)).toFixed(1);
                         let totalGB = (totalBytes / (1024 * 1024 * 1024)).toFixed(0);
-                        freeStr = `${freeGB} GB free of ${totalGB} GB`;
+                        freeStr = _("%s GB free of %s GB").format(freeGB, totalGB);
                     }
                 } catch (err) {
                     // Ignore info query errors

@@ -1,6 +1,7 @@
 import Soup from 'gi://Soup';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 export class WeatherHelper {
     constructor() {
@@ -11,9 +12,9 @@ export class WeatherHelper {
         this.weatherData = {
             temp: '--',
             tempValue: null,
-            condition: 'Loading weather...',
+            condition: _('Loading weather...'),
             icon: 'weather-few-clouds-symbolic',
-            city: 'Locating...',
+            city: _('Locating...'),
             wind: '-- km/h',
             humidity: '--%',
             high: '--°',
@@ -45,8 +46,8 @@ export class WeatherHelper {
     requestDeviceLocation() {
         this._settings.locationQuery = '';
         this._saveSettings();
-        this.weatherData.condition = 'Locating weather...';
-        this.weatherData.city = 'Locating...';
+        this.weatherData.condition = _('Locating weather...');
+        this.weatherData.city = _('Locating...');
         this.weatherData.manualLocation = '';
         this._notify();
 
@@ -70,7 +71,7 @@ export class WeatherHelper {
 
         this._settings.locationQuery = query;
         this._saveSettings();
-        this.weatherData.condition = 'Finding location...';
+        this.weatherData.condition = _('Finding location...');
         this.weatherData.city = query;
         this.weatherData.manualLocation = query;
         this._notify();
@@ -79,7 +80,7 @@ export class WeatherHelper {
             if (!loc) {
                 this.weatherData = {
                     ...this.weatherData,
-                    condition: 'Location not found',
+                    condition: _('Location not found'),
                     city: query,
                     loaded: false
                 };
@@ -258,8 +259,8 @@ export class WeatherHelper {
     _setLocationUnavailable() {
         this.weatherData = {
             ...this.weatherData,
-            condition: 'Location unavailable',
-            city: 'Enable location',
+            condition: _('Location unavailable'),
+            city: _('Enable location'),
             loaded: false
         };
         this._notify();
@@ -363,7 +364,7 @@ export class WeatherHelper {
                     console.error('NotchNux: Weather forecast request failed.', e);
                     this.weatherData = {
                         ...this.weatherData,
-                        condition: 'Weather offline',
+                        condition: _('Weather offline'),
                         loaded: false
                     };
                 }
@@ -407,26 +408,26 @@ export class WeatherHelper {
     _getWeatherCondition(code) {
         // WMO Weather interpretation codes (https://open-meteo.com/en/docs)
         if (code === 0) {
-            return { text: 'Clear Sky', icon: 'weather-clear-symbolic' };
+            return { text: _('Clear Sky'), icon: 'weather-clear-symbolic' };
         } else if (code >= 1 && code <= 3) {
-            return { text: 'Partly Cloudy', icon: 'weather-few-clouds-symbolic' };
+            return { text: _('Partly Cloudy'), icon: 'weather-few-clouds-symbolic' };
         } else if (code === 45 || code === 48) {
-            return { text: 'Foggy', icon: 'weather-fog-symbolic' };
+            return { text: _('Foggy'), icon: 'weather-fog-symbolic' };
         } else if (code >= 51 && code <= 55) {
-            return { text: 'Light Drizzle', icon: 'weather-showers-scattered-symbolic' };
+            return { text: _('Light Drizzle'), icon: 'weather-showers-scattered-symbolic' };
         } else if (code >= 61 && code <= 65) {
-            return { text: 'Rainy', icon: 'weather-showers-symbolic' };
+            return { text: _('Rainy'), icon: 'weather-showers-symbolic' };
         } else if (code >= 71 && code <= 75) {
-            return { text: 'Snowy', icon: 'weather-snow-symbolic' };
+            return { text: _('Snowy'), icon: 'weather-snow-symbolic' };
         } else if (code === 77) {
-            return { text: 'Snow Grains', icon: 'weather-snow-symbolic' };
+            return { text: _('Snow Grains'), icon: 'weather-snow-symbolic' };
         } else if (code >= 80 && code <= 82) {
-            return { text: 'Rain Showers', icon: 'weather-showers-symbolic' };
+            return { text: _('Rain Showers'), icon: 'weather-showers-symbolic' };
         } else if (code === 85 || code === 86) {
-            return { text: 'Snow Showers', icon: 'weather-snow-symbolic' };
+            return { text: _('Snow Showers'), icon: 'weather-snow-symbolic' };
         } else if (code >= 95 && code <= 99) {
-            return { text: 'Thunderstorm', icon: 'weather-storm-symbolic' };
+            return { text: _('Thunderstorm'), icon: 'weather-storm-symbolic' };
         }
-        return { text: 'Cloudy', icon: 'weather-overcast-symbolic' };
+        return { text: _('Cloudy'), icon: 'weather-overcast-symbolic' };
     }
 }

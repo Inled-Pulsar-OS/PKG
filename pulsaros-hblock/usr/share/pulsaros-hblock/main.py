@@ -8,13 +8,9 @@ try:
 except Exception:
     pass
 
-_LANG = (os.environ.get("LANG") or "").split(".")[0].split(":")[0] or "es"
-_LOCALE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locale")
-try:
-    _t = gettext.translation("pulsaros-hblock", localedir=_LOCALE_DIR, languages=[_LANG] if _LANG.startswith("es") else [_LANG, "en"], fallback=True)
-    _ = _t.gettext
-except Exception:
-    _ = lambda x: x
+_t = gettext.translation("pulsaros-hblock", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
 
 import gi
 gi.require_version("Gtk", "4.0")
@@ -49,7 +45,7 @@ class Win(Adw.ApplicationWindow):
         self.btn_box.set_halign(Gtk.Align.CENTER)
         self.btn_box.set_valign(Gtk.Align.CENTER)
         self.btn_text = Gtk.Label()
-        self.btn_text.set_text(_("NO ESTÁS PROTEGIDO"))
+        self.btn_text.set_text(_("NOT PROTECTED"))
         self.btn_text.set_halign(Gtk.Align.CENTER)
         self.btn_spinner = Gtk.Spinner()
         self.btn_spinner.set_size_request(28, 28)
@@ -81,8 +77,10 @@ class Win(Adw.ApplicationWindow):
         s = get_status()
         on = s.get("enabled", False)
         blocked = s.get("blocked") or 0
-        self.count.set_text(f"{blocked:,} {_('Dominios bloqueados')}" if blocked else "—")
-        self.btn_text.set_text(_("PROTEGIDO") if on else _("NO ESTÁS PROTEGIDO"))
+        self.count.set_text(
+            ngettext("{count} blocked domain", "{count} blocked domains", blocked).format(count=f"{blocked:,}")
+            if blocked else "—")
+        self.btn_text.set_text(_("PROTECTED") if on else _("NOT PROTECTED"))
         self.btn.remove_css_class("red"); self.btn.remove_css_class("green"); self.btn.remove_css_class("activando")
         self.btn.add_css_class("green" if on else "red")
         return True

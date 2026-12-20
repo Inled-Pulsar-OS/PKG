@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Core Store Manager for Pulsar Store."""
 
+import gettext
 import os
 import json
 import time
@@ -18,6 +19,8 @@ from backends import (
     SayriPluginBackend,
 )
 
+_t = gettext.translation("pulsar-store", fallback=True)
+_ = _t.gettext
 
 CATALOG_URLS = [
     "https://store-os.inled.es/schema/index.json",
@@ -379,8 +382,8 @@ class StoreCore:
         if f.get("deb") or url.endswith(".deb"):
             editions.append({
                 "key": "debian",
-                "label": "Debian Edition",
-                "desc": "Native .deb package (Pulsar OS Debian, Ubuntu)",
+                "label": _("Debian Edition"),
+                "desc": _("Native .deb package (Pulsar OS Debian, Ubuntu)"),
                 "url": f.get("deb") or (url if url.endswith(".deb") else ""),
             })
 
@@ -390,8 +393,8 @@ class StoreCore:
                 arch_url = url
             editions.append({
                 "key": "arch",
-                "label": "Arch Edition",
-                "desc": "Native .pkg.tar.zst package (Pulsar OS Arch, Manjaro)",
+                "label": _("Arch Edition"),
+                "desc": _("Native .pkg.tar.zst package (Pulsar OS Arch, Manjaro)"),
                 "url": arch_url or "",
             })
 
@@ -400,7 +403,7 @@ class StoreCore:
             editions.append({
                 "key": "flatpak",
                 "label": "Flatpak",
-                "desc": "Universal sandboxed container",
+                "desc": _("Universal sandboxed container"),
                 "url": flatpak_url or "",
             })
         return editions
@@ -437,7 +440,7 @@ class StoreCore:
             if chosen == "arch":
                 url = editions.get("arch", {}).get("url")
                 if not url:
-                    self.last_error = "This package does not provide an Arch Linux edition."
+                    self.last_error = _("This package does not provide an Arch Linux edition.")
                     return False
                 ok = self.system.install_from_url(url)
                 self.last_error = self.system.last_error
@@ -449,7 +452,7 @@ class StoreCore:
             elif chosen == "debian":
                 url = editions.get("debian", {}).get("url")
                 if not url:
-                    self.last_error = "This package does not provide a Debian edition."
+                    self.last_error = _("This package does not provide a Debian edition.")
                     return False
                 ok = self.system.install_from_url(url)
                 self.last_error = self.system.last_error
@@ -466,7 +469,7 @@ class StoreCore:
                     if ok:
                         self._record_install(iid, "flatpak", None, self.flatpak.get_installed_version(iid, item=item))
                     return ok
-                self.last_error = "The selected Flatpak edition requires the Flatpak CLI, which is not installed."
+                self.last_error = _("The selected Flatpak edition requires the Flatpak CLI, which is not installed.")
                 self.log("[Store] Flatpak edition selected but 'flatpak' is not available.")
                 return False
             return False
@@ -505,7 +508,7 @@ class StoreCore:
                     native = self._find_installed_native(item)
                     pkg_name = native[0] if native else None
                 if not pkg_name:
-                    self.last_error = "Could not determine the native package name to remove."
+                    self.last_error = _("Could not determine the native package name to remove.")
                     return False
                 ok = self.system.uninstall(pkg_name)
                 if ok:

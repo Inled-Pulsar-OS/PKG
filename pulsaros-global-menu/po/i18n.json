@@ -1,0 +1,4 @@
+{
+  "domain": "pulsaros-global-menu",
+  "sources": [ {"kind": "js", "files": ["usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/*.js"]} ]
+}

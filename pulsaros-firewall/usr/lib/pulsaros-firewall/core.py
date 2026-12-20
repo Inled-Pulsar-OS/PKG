@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """
 Pulsar OS Firewall - Core Logic and UFW Backend Wrapper
-English fallback default with Spanish translations.
+Strings are translated with gettext (English is the source language).
 """
 
+import gettext
 import glob
 import json
-import locale
 import logging
 import os
 import re
@@ -22,88 +22,11 @@ CONFIG_DIR = os.path.expanduser("~/.config/pulsaros-firewall")
 DECISIONS_FILE = os.path.join(CONFIG_DIR, "decisions.json")
 PREFERENCES_FILE = os.path.join(CONFIG_DIR, "preferences.json")
 
-# Internationalization - English is the default fallback
-CURRENT_LANG = (os.environ.get("LANG", "") or locale.getdefaultlocale()[0] or "").lower()
-IS_SPANISH = CURRENT_LANG.startswith("es")
-
-TRANSLATIONS_ES = {
-    "Pulsar Firewall": "Cortafuegos de Pulsar",
-    "Status": "Estado",
-    "Firewall is Active": "El cortafuegos está activo",
-    "Firewall is Disabled": "El cortafuegos está desactivado",
-    "Incoming traffic blocked, outgoing allowed": "Tráfico entrante bloqueado, saliente permitido",
-    "All network traffic is permitted": "Todo el tráfico de red está permitido",
-    "Notify when an app listens on a closed port": "Avisar cuando una app escuche en un puerto cerrado",
-    "Shows an interactive prompt to allow or block the application": "Muestra un diálogo interactivo para permitir o bloquear la aplicación",
-    "Reset Defaults": "Restablecer valores",
-    "Apply recommended Pulsar OS security defaults": "Aplicar valores de seguridad recomendados de Pulsar OS",
-    "Pulsar & System Services": "Servicios de Pulsar y del Sistema",
-    "Quick toggle for official Pulsar OS features and desktop integration": "Interruptores rápidos para funciones de Pulsar OS e integración del escritorio",
-    "Sayri AI Assistant (API)": "Asistente Sayri AI (API)",
-    "OpenAI-compatible local server on port 8765": "Servidor local compatible con OpenAI en puerto 8765",
-    "Pulsar Phone & Bridge": "Pulsar Phone y Bridge",
-    "Phone pairing and streaming on port 8989": "Vinculación y streaming con el teléfono en puerto 8989",
-    "Pulsar Broadway Remote Apps": "Pulsar Broadway Apps Remotas",
-    "GTK HTML5 application streaming on port 8085": "Streaming de aplicaciones GTK HTML5 en puerto 8085",
-    "Network Discovery (mDNS)": "Descubrimiento en red (mDNS)",
-    "Local network auto-discovery on port 5353 (UDP)": "Descubrimiento automático en red local en puerto 5353 (UDP)",
-    "Remote Access (SSH)": "Acceso Remoto (SSH)",
-    "Secure shell terminal access on port 22": "Acceso por terminal seguro en puerto 22",
-    "File Sharing (Samba)": "Compartir Archivos (Samba)",
-    "Windows file and printer sharing on port 445": "Compartir archivos e impresoras tipo Windows en puerto 445",
-    "Active Applications": "Aplicaciones Activas en Red",
-    "Applications currently listening on network ports on this computer": "Aplicaciones que actualmente escuchan en puertos de red en este equipo",
-    "No external listening applications detected": "No se detectaron aplicaciones externas escuchando",
-    "Allowed": "Permitido",
-    "Blocked": "Bloqueado",
-    "Allow": "Permitir",
-    "Deny": "Denegar",
-    "Reject": "Rechazar",
-    "Rules": "Reglas del Cortafuegos",
-    "Custom open ports and inbound firewall rules": "Puertos abiertos y reglas de entrada personalizadas",
-    "No custom rules configured": "No hay reglas personalizadas configuradas",
-    "Add Rule": "Añadir Regla",
-    "Rule Details": "Detalles de la Regla",
-    "Port (1-65535)": "Puerto (1-65535)",
-    "Protocol": "Protocolo",
-    "TCP": "TCP",
-    "UDP": "UDP",
-    "TCP/UDP (Any)": "TCP/UDP (Cualquiera)",
-    "Action": "Acción",
-    "ALLOW": "PERMITIR (ALLOW)",
-    "DENY": "DENEGAR (DENY)",
-    "REJECT": "RECHAZAR (REJECT)",
-    "Description / App Name": "Descripción / Nombre de la app",
-    "Delete": "Eliminar",
-    "Delete Rule": "Eliminar Regla",
-    "Close": "Cerrar",
-    "Cancel": "Cancelar",
-    "Save": "Guardar",
-    "Refresh status": "Actualizar estado",
-    "Allow incoming connections?": "¿Permitir conexiones entrantes?",
-    "is attempting to accept incoming connections on port": "está intentando recibir conexiones de red en el puerto",
-    "If you block this port, devices on your network will not be able to connect to this app.": "Si bloqueas este puerto, otros dispositivos en tu red no podrán conectarse a esta aplicación.",
-    "Allow Always": "Permitir siempre",
-    "Only This Session": "Solo esta sesión",
-    "Block": "Bloquear",
-    "Executable": "Ejecutable",
-    "Process ID": "PID",
-    "Technical Details": "Detalles técnicos",
-    "Application": "Aplicación",
-    "Port": "Puerto",
-    "Port %s (%s)": "Puerto %s (%s)",
-    "Action: %s • Source: %s": "Acción: %s • Origen: %s",
-    "Network Service": "Servicio de Red",
-    "OpenSSH Server": "Servidor OpenSSH",
-    "mDNS Network Discovery": "Descubrimiento de Red mDNS",
-    "FlyDrop File Transfer": "Transferencia FlyDrop",
-}
-
-
-def _(text: str) -> str:
-    if IS_SPANISH:
-        return TRANSLATIONS_ES.get(text, text)
-    return text
+# Internationalization: gettext, English msgids (catalogues in /usr/share/locale/<lang>/LC_MESSAGES/pulsar-firewall.mo)
+_t = gettext.translation("pulsar-firewall", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
+pgettext = _t.pgettext
 
 
 def ensure_config_dir():

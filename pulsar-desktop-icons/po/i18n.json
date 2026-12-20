@@ -1,0 +1,4 @@
+{
+  "domain": "pulsar-desktop-icons",
+  "sources": [ {"kind": "js", "files": ["pulsar-desktop-icons@inled.es/*.js"]} ]
+}

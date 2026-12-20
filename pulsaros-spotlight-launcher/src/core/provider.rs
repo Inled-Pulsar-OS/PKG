@@ -28,7 +28,7 @@ impl Query {
 /// Slow work run on the search worker; returns rows for the section `title`.
 pub struct Job {
     pub kind: JobKind,
-    pub title: &'static str,
+    pub title: String,
     pub run: Box<dyn FnOnce(&mut WorkerCtx) -> Vec<Row> + Send>,
 }
 

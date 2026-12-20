@@ -1,4 +1,5 @@
 //! Argument pills shown beside the search entry for script commands and snippets.
+use crate::i18n::{fill, tr};
 use super::*;
 use crate::core::script_commands::ArgType;
 use crate::core::snippets::{self, Env};
@@ -29,7 +30,7 @@ impl SpotlightWindow {
                 .arguments
                 .iter()
                 .map(|a| {
-                    let ph = if a.placeholder.is_empty() { "Argument".to_string() } else { a.placeholder.clone() };
+                    let ph = if a.placeholder.is_empty() { tr("Argument") } else { a.placeholder.clone() };
                     let def = if a.kind == ArgType::Dropdown { a.data.first().map(|d| d.value.clone()).unwrap_or_default() } else { String::new() };
                     (ph, !a.optional, a.kind == ArgType::Password, def)
                 })
@@ -79,7 +80,7 @@ impl SpotlightWindow {
             e.add_css_class("arg-pill");
             e.set_width_chars(10);
             e.set_valign(gtk4::Align::Center);
-            e.set_placeholder_text(Some(&if required { name.clone() } else { format!("{name} (optional)") }));
+            e.set_placeholder_text(Some(&if required { name.clone() } else { fill(tr("{name} (optional)"), &[("name", &name)]) }));
             e.set_text(&default);
             if password {
                 e.set_visibility(false);

@@ -1,0 +1,8 @@
+{
+  "domain": "tubeos-installer",
+  "sources": [
+    {"kind": "python", "files": ["usr/share/tubeos-installer/server.py"]},
+    {"kind": "js", "files": ["usr/share/tubeos-installer/static/app.js"]},
+    {"kind": "shell", "files": ["usr/bin/tubeos-banner"]}
+  ]
+}

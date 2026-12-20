@@ -1,5 +1,6 @@
 //! Builders for the fixed widgets of the main window: search header, bar buttons,
 //! category tabs and the toast pill. Each returns the widgets; wiring stays in `new`.
+use crate::i18n::tr;
 use super::*;
 
 /// The header row: mode glyph, search entry, argument box and the `...` disc.
@@ -33,7 +34,7 @@ impl SearchHeader {
         view_toggle.add_css_class("disc-button");
         view_toggle.set_valign(gtk4::Align::Center);
         view_toggle.set_focusable(false);
-        view_toggle.set_tooltip_text(Some("Toggle Grid / List View"));
+        view_toggle.set_tooltip_text(Some(&tr("Toggle Grid / List View")));
         view_toggle.set_visible(false);
 
         let more_button = gtk4::Button::new();
@@ -44,7 +45,7 @@ impl SearchHeader {
         more_button.add_css_class("disc-button");
         more_button.set_valign(gtk4::Align::Center);
         more_button.set_focusable(false);
-        more_button.set_tooltip_text(Some("Actions (Ctrl+K)"));
+        more_button.set_tooltip_text(Some(&tr("Actions (Ctrl+K)")));
 
         search_container.append(&mode_icon);
         search_container.append(&search_entry);
@@ -76,7 +77,7 @@ pub(super) fn build_mode_buttons() -> (gtk4::Box, gtk4::Revealer) {
         b.add_css_class("mode-button");
         b.set_focusable(false);
         b.set_valign(gtk4::Align::Center);
-        b.set_tooltip_text(Some(tip));
+        b.set_tooltip_text(Some(&tr(tip)));
         mode_buttons.append(&b);
     }
     (mode_buttons, buttons_revealer)
@@ -122,7 +123,7 @@ pub(super) fn build_toast() -> (gtk4::Box, gtk4::Label, gtk4::Button) {
     let footer_status = gtk4::Label::builder().xalign(0.0).build();
     footer_status.set_ellipsize(gtk4::pango::EllipsizeMode::End);
     footer_status.set_max_width_chars(48);
-    let toast_undo = gtk4::Button::with_label("Undo");
+    let toast_undo = gtk4::Button::with_label(&tr("Undo"));
     toast_undo.add_css_class("toast-undo");
     toast_undo.set_visible(false);
     toast_undo.set_focusable(false);

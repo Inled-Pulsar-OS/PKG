@@ -16,7 +16,7 @@ impl Provider for Fake {
         self.ids.iter().map(|id| row(id, &format!("{}:{}", self.name, q.text))).collect()
     }
     fn background(&self, _q: &Query) -> Option<Job> {
-        self.job.then(|| Job { kind: JobKind::Files, title: "T", run: Box::new(|_| vec![row("late", "late")]) })
+        self.job.then(|| Job { kind: JobKind::Files, title: "T".to_string(), run: Box::new(|_| vec![row("late", "late")]) })
     }
 }
 
@@ -46,7 +46,7 @@ fn registry_collects_only_providers_with_a_job() {
     let jobs = registry().background(&Query::new("q"));
     assert_eq!(jobs.len(), 1);
     let job = jobs.into_iter().next().unwrap();
-    assert_eq!((job.kind, job.title), (JobKind::Files, "T"));
+    assert_eq!((job.kind, job.title.as_str()), (JobKind::Files, "T"));
     let rows = (job.run)(&mut WorkerCtx::default());
     assert_eq!(rows[0].id, "late");
 }

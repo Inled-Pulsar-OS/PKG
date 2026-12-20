@@ -1,5 +1,6 @@
 //! Civil-calendar helpers, date phrases, work days and Unix time. Std only.
 
+use crate::i18n::{fill, ntr, tr};
 use super::{CalcResult, Ctx};
 
 pub const MONTHS: [&str; 12] = [
@@ -243,7 +244,19 @@ fn add_workdays(start: i64, n: i64) -> i64 {
 
 fn plural(n: f64, unit: &str) -> String {
     let t = super::fmt_num(n);
-    if (n - 1.0).abs() < 1e-9 { format!("{t} {unit}") } else { format!("{t} {unit}s") }
+    let k = if n.fract().abs() < 1e-9 { n.abs() as u64 } else { 2 };
+    let text = match unit {
+        "day" => ntr("{n} day", "{n} days", k),
+        "week" => ntr("{n} week", "{n} weeks", k),
+        "month" => ntr("{n} month", "{n} months", k),
+        "year" => ntr("{n} year", "{n} years", k),
+        "hour" => ntr("{n} hour", "{n} hours", k),
+        "minute" => ntr("{n} minute", "{n} minutes", k),
+        "second" => ntr("{n} second", "{n} seconds", k),
+        "work day" => ntr("{n} work day", "{n} work days", k),
+        _ => return if (n - 1.0).abs() < 1e-9 { format!("{t} {unit}") } else { format!("{t} {unit}s") },
+    };
+    fill(text, &[("n", &t)])
 }
 
 fn unit_kind(u: &str) -> Option<&'static str> {
@@ -281,8 +294,8 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
             "yesterday" => today - 1,
             _ => today,
         };
-        let ca = if q == "now" || q == "date" { fmt_clock(local) } else { "Date".into() };
-        return res(q, fmt_date(d), "Date", ca);
+        let ca = if q == "now" || q == "date" { fmt_clock(local) } else { tr("Date") };
+        return res(q, fmt_date(d), &tr("Date"), ca);
     }
 
     // "<n> <unit> from now / ago / from <date>" and "in <n> <unit>"
@@ -307,20 +320,20 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
             };
             let n = n * sign;
             let from_label = match (c.get(4), suffix) {
-                (Some(d), _) => format!("From {}", d.as_str()),
-                (None, Some("ago")) => "Before today".to_string(),
-                _ => "From today".to_string(),
+                (Some(d), _) => fill(tr("From {date}"), &[("date", d.as_str())]),
+                (None, Some("ago")) => tr("Before today"),
+                _ => tr("From today"),
             };
             return match kind {
                 "second" | "minute" | "hour" => {
                     let unit = match kind { "second" => 1.0, "minute" => 60.0, _ => 3600.0 };
                     let start = if c.get(4).is_some() { base_days * 86400 } else { local };
                     let t = start + (n * unit) as i64;
-                    res(q, format!("{} {}", fmt_date(t.div_euclid(86400)), fmt_clock(t)), "Date and time", from_label)
+                    res(q, format!("{} {}", fmt_date(t.div_euclid(86400)), fmt_clock(t)), &tr("Date and time"), from_label)
                 }
                 "workday" => {
                     let d = add_workdays(base_days, n as i64);
-                    res(q, fmt_date(d), "Work days", from_label)
+                    res(q, fmt_date(d), &tr("Work days"), from_label)
                 }
                 _ => {
                     let d = match kind {
@@ -329,7 +342,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
                         "month" => add_months(base_days, n as i64),
                         _ => add_months(base_days, (n * 12.0) as i64),
                     };
-                    res(q, fmt_date(d), "Date", from_label)
+                    res(q, fmt_date(d), &tr("Date"), from_label)
                 }
             };
         }
@@ -341,7 +354,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
         if let (Some(kind), Some(target)) = (unit_kind(&c[1]), parse_date(&c[3], today)) {
             let raw = target - today;
             let diff = if &c[2] == "since" || &c[2] == "from" { -raw } else { raw };
-            let cq = if diff >= 0 && (&c[2] == "since" || &c[2] == "from") { "Since" } else { "Until" };
+            let cq = if diff >= 0 && (&c[2] == "since" || &c[2] == "from") { tr("Since") } else { tr("Until") };
             let (val, label) = match kind {
                 "day" => (diff as f64, "day"),
                 "week" => (diff as f64 / 7.0, "week"),
@@ -353,7 +366,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
                 _ => (workdays_between(today, today + diff) as f64, "work day"),
             };
             let val = if kind == "day" || kind == "workday" { val } else { (val * 100.0).round() / 100.0 };
-            return res(q, plural(val, label), cq, fmt_date(target));
+            return res(q, plural(val, label), &cq, fmt_date(target));
         }
     }
 
@@ -368,7 +381,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
                 _ => (diff as f64, "day"),
             };
             let val = if label == "week" { (val * 100.0).round() / 100.0 } else { val };
-            return res(q, plural(val, label), "Between", format!("{} and {}", fmt_date(a), fmt_date(b)));
+            return res(q, plural(val, label), &tr("Between"), fill(tr("{start} and {end}"), &[("start", &fmt_date(a)), ("end", &fmt_date(b))]));
         }
     }
 
@@ -386,7 +399,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
                 "workday" => add_workdays(base, n),
                 _ => return None,
             };
-            return res(q, fmt_date(d), "Date", fmt_date(base));
+            return res(q, fmt_date(d), &tr("Date"), fmt_date(base));
         }
     }
 
@@ -394,7 +407,7 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
     if q.starts_with("next ") || q.starts_with("last ") || q.starts_with("this ") {
         if let Some(d) = parse_date(q, today) {
             let diff = d - today;
-            return res(q, fmt_date(d), "Date", if diff >= 0 { format!("In {}", plural(diff as f64, "day")) } else { format!("{} ago", plural(-diff as f64, "day")) });
+            return res(q, fmt_date(d), &tr("Date"), if diff >= 0 { fill(tr("In {duration}"), &[("duration", &plural(diff as f64, "day"))]) } else { fill(tr("{duration} ago"), &[("duration", &plural(-diff as f64, "day"))]) });
         }
     }
     unix(ctx, q, local, today)
@@ -415,14 +428,14 @@ fn unix(ctx: &Ctx, q: &str, local: i64, today: i64) -> Option<CalcResult> {
         res(
             q,
             fmt_utc(ts),
-            "Unix time",
-            format!("Local {y}-{m:02}-{d:02} {}", fmt_hms(l)),
+            &tr("Unix time"),
+            fill(tr("Local {datetime}"), &[("datetime", &format!("{y}-{m:02}-{d:02} {}", fmt_hms(l)))]),
         )
     };
     let a = re!(r"^(?:unix|unix time|timestamp|epoch)(?: (now|-?\d+))?$");
     if let Some(c) = a.captures(q) {
         return match c.get(1).map(|m| m.as_str()) {
-            None | Some("now") => res(q, ctx.now.to_string(), "Unix time", fmt_utc(ctx.now)),
+            None | Some("now") => res(q, ctx.now.to_string(), &tr("Unix time"), fmt_utc(ctx.now)),
             Some(n) => to_date(norm_ts(n.parse().ok()?)),
         };
     }
@@ -438,13 +451,13 @@ fn unix(ctx: &Ctx, q: &str, local: i64, today: i64) -> Option<CalcResult> {
     if let Some(m) = d.captures(q) {
         let s = &m[1];
         if s == "now" || s == "time" {
-            return res(q, ctx.now.to_string(), "Now", fmt_utc(ctx.now));
+            return res(q, ctx.now.to_string(), &tr("Now"), fmt_utc(ctx.now));
         }
         let days = parse_date(s, today)?;
         let off = ctx.local_minutes(days * 86400) as i64 * 60;
         let ts = days * 86400 - off;
         let _ = local;
-        return res(q, ts.to_string(), &fmt_date(days), "Local midnight".into());
+        return res(q, ts.to_string(), &fmt_date(days), tr("Local midnight"));
     }
     None
 }

@@ -1,0 +1,614 @@
+# Machine translation: review welcome
+# Translations for pulsaros-update (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-update package.
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-update\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: 2026-12-20 12:00+0100\n"
+"Last-Translator: Pulsar OS translators\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: etc/xdg/autostart/pulsaros-update.desktop:4
+msgid "First-boot migration and configuration helper for Pulsar OS"
+msgstr "Asistente de migración y configuración del primer arranque de Pulsar OS"
+
+#: usr/share/applications/pulsaros-update.desktop:4
+msgid "System Update & Migration Assistant"
+msgstr "Asistente de actualización y migración del sistema"
+
+#: usr/share/applications/pulsaros-update.desktop:5
+msgid "Update recovery assistant, language, Sayri AI, and hibernation"
+msgstr "Actualiza el asistente de recuperación, el idioma, Sayri AI y la hibernación"
+
+#: usr/share/applications/pulsaros-update.desktop:10
+msgid "update;upgrade;recovery;sayri;hibernate;language;pulsaros;"
+msgstr "actualizar;actualización;recuperación;sayri;hibernar;hibernación;idioma;pulsaros;"
+
+#: usr/share/pulsaros-update/main.py:34
+msgid "Not installed"
+msgstr "No instalado"
+
+#: usr/share/pulsaros-update/main.py:36
+msgid "Unknown"
+msgstr "Desconocida"
+
+#: usr/share/pulsaros-update/main.py:175
+msgid "Pulsar OS Update Assistant"
+msgstr "Asistente de actualización de Pulsar OS"
+
+#: usr/share/pulsaros-update/main.py:244
+msgid "Check for updates and rescan system"
+msgstr "Buscar actualizaciones y analizar el sistema de nuevo"
+
+#: usr/share/pulsaros-update/main.py:248 usr/share/pulsaros-update/main.py:340
+msgid "Update All Components"
+msgstr "Actualizar todos los componentes"
+
+#: usr/share/pulsaros-update/main.py:255
+msgid "Details"
+msgstr "Detalles"
+
+#: usr/share/pulsaros-update/main.py:259
+msgid "Navigation"
+msgstr "Navegación"
+
+#: usr/share/pulsaros-update/main.py:290
+msgid "Pulsar OS Update"
+msgstr "Actualización de Pulsar OS"
+
+#: usr/share/pulsaros-update/main.py:303
+msgid "Overview"
+msgstr "Resumen"
+
+#: usr/share/pulsaros-update/main.py:304
+msgid "Language and Apps"
+msgstr "Idioma y apps"
+
+#: usr/share/pulsaros-update/main.py:305
+msgid "Recovery Assistant"
+msgstr "Asistente de recuperación"
+
+#: usr/share/pulsaros-update/main.py:307
+msgid "Hibernation"
+msgstr "Hibernación"
+
+#: usr/share/pulsaros-update/main.py:308
+msgid "System Extras"
+msgstr "Extras del sistema"
+
+#: usr/share/pulsaros-update/main.py:309
+msgid "Activity Log"
+msgstr "Registro de actividad"
+
+#: usr/share/pulsaros-update/main.py:380
+msgid "Pulsar OS System Status"
+msgstr "Estado del sistema Pulsar OS"
+
+#: usr/share/pulsaros-update/main.py:383
+msgid "Migration and configuration assistant to align existing installations with the latest Pulsar OS standards."
+msgstr "Asistente de migración y configuración para poner las instalaciones existentes al día con los últimos estándares de Pulsar OS."
+
+#: usr/share/pulsaros-update/main.py:393
+msgid "System Components"
+msgstr "Componentes del sistema"
+
+#: usr/share/pulsaros-update/main.py:397
+msgid "0. Official System Packages (Inled Repo)"
+msgstr "0. Paquetes oficiales del sistema (repositorio de Inled)"
+
+#: usr/share/pulsaros-update/main.py:397 usr/share/pulsaros-update/main.py:408
+#: usr/share/pulsaros-update/main.py:419 usr/share/pulsaros-update/main.py:430
+#: usr/share/pulsaros-update/main.py:441 usr/share/pulsaros-update/main.py:562
+#: usr/share/pulsaros-update/main.py:603 usr/share/pulsaros-update/main.py:607
+#: usr/share/pulsaros-update/main.py:611 usr/share/pulsaros-update/main.py:648
+#: usr/share/pulsaros-update/main.py:652 usr/share/pulsaros-update/main.py:656
+#: usr/share/pulsaros-update/main.py:660
+msgid "Checking..."
+msgstr "Comprobando..."
+
+#: usr/share/pulsaros-update/main.py:401 usr/share/pulsaros-update/main.py:412
+#: usr/share/pulsaros-update/main.py:434
+msgid "Update"
+msgstr "Actualizar"
+
+#: usr/share/pulsaros-update/main.py:403
+msgid "Updating all Pulsar OS core packages..."
+msgstr "Actualizando todos los paquetes principales de Pulsar OS..."
+
+#: usr/share/pulsaros-update/main.py:408
+msgid "1. Native Recovery Assistant (Rust)"
+msgstr "1. Asistente de recuperación nativo (Rust)"
+
+#: usr/share/pulsaros-update/main.py:414
+msgid "Updating Native Recovery Assistant..."
+msgstr "Actualizando el asistente de recuperación nativo..."
+
+#: usr/share/pulsaros-update/main.py:419
+msgid "2. UI Language and App Naming"
+msgstr "2. Idioma de la interfaz y nombres de las apps"
+
+#: usr/share/pulsaros-update/main.py:423
+msgid "Configure"
+msgstr "Configurar"
+
+#: usr/share/pulsaros-update/main.py:430
+msgid "3. Sayri AI Voice Assistant"
+msgstr "3. Asistente de voz Sayri AI"
+
+#: usr/share/pulsaros-update/main.py:436 usr/share/pulsaros-update/main.py:619
+msgid "Updating Sayri AI Assistant..."
+msgstr "Actualizando el asistente Sayri AI..."
+
+#: usr/share/pulsaros-update/main.py:441
+msgid "4. Hibernation and Swapfile Subsystem"
+msgstr "4. Hibernación y archivo de intercambio"
+
+#: usr/share/pulsaros-update/main.py:445
+msgid "Repair"
+msgstr "Reparar"
+
+#: usr/share/pulsaros-update/main.py:447 usr/share/pulsaros-update/main.py:668
+msgid "Configuring Hibernation Subsystem..."
+msgstr "Configurando el subsistema de hibernación..."
+
+#: usr/share/pulsaros-update/main.py:452
+msgid "5. System Enhancements and Optimizations"
+msgstr "5. Mejoras y optimizaciones del sistema"
+
+#: usr/share/pulsaros-update/main.py:452
+msgid "Apple Sounds, Spotlight, Keybindings and Schemas"
+msgstr "Sonidos de Apple, Spotlight, atajos de teclado y esquemas"
+
+#: usr/share/pulsaros-update/main.py:454
+msgid "Ready"
+msgstr "Listo"
+
+#: usr/share/pulsaros-update/main.py:457
+msgid "Apply"
+msgstr "Aplicar"
+
+#: usr/share/pulsaros-update/main.py:459 usr/share/pulsaros-update/main.py:721
+msgid "Applying system enhancements..."
+msgstr "Aplicando las mejoras del sistema..."
+
+#: usr/share/pulsaros-update/main.py:465
+msgid "Do not open this assistant automatically on login"
+msgstr "No abrir este asistente automáticamente al iniciar sesión"
+
+#: usr/share/pulsaros-update/main.py:492
+msgid "System Language Selection"
+msgstr "Selección del idioma del sistema"
+
+#: usr/share/pulsaros-update/main.py:493
+msgid "Select the primary language for the graphical interface, system locales, and OCR engine."
+msgstr "Elige el idioma principal de la interfaz gráfica, de la configuración regional del sistema y del motor OCR."
+
+#: usr/share/pulsaros-update/main.py:501
+msgid "Primary Language"
+msgstr "Idioma principal"
+
+#: usr/share/pulsaros-update/main.py:506
+msgid "Application Naming Convention"
+msgstr "Nombres de las aplicaciones"
+
+#: usr/share/pulsaros-update/main.py:507
+msgid "Choose between macOS standard clean names or fully translated application titles."
+msgstr "Elige entre los nombres cortos estándar de macOS o los títulos de las aplicaciones totalmente traducidos."
+
+#: usr/share/pulsaros-update/main.py:512
+msgid "Application Titles Style"
+msgstr "Estilo de los títulos de las aplicaciones"
+
+#: usr/share/pulsaros-update/main.py:514
+msgid "macOS Standard Style (Finder, Terminal, Settings)"
+msgstr "Estilo estándar de macOS (Finder, Terminal, Ajustes)"
+
+#: usr/share/pulsaros-update/main.py:515
+msgid "Localized Names (Files, Terminal, Settings)"
+msgstr "Nombres traducidos (Archivos, Terminal, Ajustes)"
+
+#: usr/share/pulsaros-update/main.py:522
+msgid "Update XDG user folders"
+msgstr "Actualizar las carpetas de usuario XDG"
+
+#: usr/share/pulsaros-update/main.py:523
+msgid "Renames standard user directories (Downloads, Documents, Desktop) to match chosen language."
+msgstr "Cambia el nombre de las carpetas estándar del usuario (Descargas, Documentos, Escritorio) según el idioma elegido."
+
+#: usr/share/pulsaros-update/main.py:529
+msgid "Apply Language and UI Settings"
+msgstr "Aplicar idioma y ajustes de la interfaz"
+
+#: usr/share/pulsaros-update/main.py:557
+msgid "Native Recovery Assistant (Rust)"
+msgstr "Asistente de recuperación nativo (Rust)"
+
+#: usr/share/pulsaros-update/main.py:558
+msgid "The native pulsar-recovery-assistant delivers the macOS-style recovery and reinstallation workflow from the recovery partition."
+msgstr "El asistente nativo pulsar-recovery-assistant ofrece desde la partición de recuperación el flujo de recuperación y reinstalación al estilo macOS."
+
+#: usr/share/pulsaros-update/main.py:562
+msgid "Root System Location (/usr/bin/pulsar-recovery-assistant)"
+msgstr "Ubicación en el sistema raíz (/usr/bin/pulsar-recovery-assistant)"
+
+#: usr/share/pulsaros-update/main.py:566
+msgid "Recovery Partition and SquashFS Environment"
+msgstr "Partición de recuperación y entorno SquashFS"
+
+#: usr/share/pulsaros-update/main.py:566
+msgid "Scanning..."
+msgstr "Analizando..."
+
+#: usr/share/pulsaros-update/main.py:570
+msgid "Update and Sync Recovery Partition"
+msgstr "Actualizar y sincronizar la partición de recuperación"
+
+#: usr/share/pulsaros-update/main.py:574
+msgid "Updating and Syncing Recovery Partition..."
+msgstr "Actualizando y sincronizando la partición de recuperación..."
+
+#: usr/share/pulsaros-update/main.py:598
+msgid "Sayri AI Voice Assistant"
+msgstr "Asistente de voz Sayri AI"
+
+#: usr/share/pulsaros-update/main.py:599
+msgid "Sayri is the integrated voice and AI assistant for Pulsar OS with Whisper speech-to-text and Piper text-to-speech."
+msgstr "Sayri es el asistente de voz y de IA integrado en Pulsar OS, con reconocimiento de voz Whisper y síntesis de voz Piper."
+
+#: usr/share/pulsaros-update/main.py:603
+msgid "Installed Version"
+msgstr "Versión instalada"
+
+#: usr/share/pulsaros-update/main.py:607
+msgid "Latest Repository Version"
+msgstr "Última versión del repositorio"
+
+#: usr/share/pulsaros-update/main.py:611
+msgid "Speech Engines (Whisper / Piper)"
+msgstr "Motores de voz (Whisper / Piper)"
+
+#: usr/share/pulsaros-update/main.py:615
+msgid "Update / Install Sayri AI"
+msgstr "Actualizar / instalar Sayri AI"
+
+#: usr/share/pulsaros-update/main.py:643
+msgid "Hibernation Subsystem Diagnostics"
+msgstr "Diagnóstico del subsistema de hibernación"
+
+#: usr/share/pulsaros-update/main.py:644
+msgid "Hibernation requires an active swapfile with sufficient capacity, calculated resume offset, and systemd sleep services."
+msgstr "La hibernación necesita un archivo de intercambio activo con capacidad suficiente, el desplazamiento de reanudación calculado y los servicios de suspensión de systemd."
+
+#: usr/share/pulsaros-update/main.py:648
+msgid "Swapfile and Memory Capacity"
+msgstr "Archivo de intercambio y capacidad de memoria"
+
+#: usr/share/pulsaros-update/main.py:652
+msgid "Resume Offset (resume_offset)"
+msgstr "Desplazamiento de reanudación (resume_offset)"
+
+#: usr/share/pulsaros-update/main.py:656
+msgid "Systemd Hibernation Services"
+msgstr "Servicios de hibernación de systemd"
+
+#: usr/share/pulsaros-update/main.py:660
+msgid "Kernel Initramfs Resume Hook"
+msgstr "Hook de reanudación del initramfs del kernel"
+
+#: usr/share/pulsaros-update/main.py:664
+msgid "Configure and Repair Hibernation"
+msgstr "Configurar y reparar la hibernación"
+
+#: usr/share/pulsaros-update/main.py:692
+msgid "System Enhancements and Visual Polish"
+msgstr "Mejoras del sistema y acabado visual"
+
+#: usr/share/pulsaros-update/main.py:693
+msgid "Additional features and settings to complete the Pulsar OS user experience."
+msgstr "Funciones y ajustes adicionales para completar la experiencia de Pulsar OS."
+
+#: usr/share/pulsaros-update/main.py:697
+msgid "Enables macOS-inspired interface sound effects"
+msgstr "Activa los efectos de sonido de la interfaz inspirados en macOS"
+
+#: usr/share/pulsaros-update/main.py:697
+msgid "Pear / Apple Sound Theme"
+msgstr "Tema de sonido Pear / Apple"
+
+#: usr/share/pulsaros-update/main.py:701
+msgid "Plays the classic startup chime on boot"
+msgstr "Reproduce el clásico sonido de inicio al arrancar"
+
+#: usr/share/pulsaros-update/main.py:701
+msgid "Startup Bootsound Chime"
+msgstr "Sonido de arranque"
+
+#: usr/share/pulsaros-update/main.py:705
+msgid "Configures Super+Space shortcut and dock integration"
+msgstr "Configura el atajo Super+Espacio y la integración con el Dock"
+
+#: usr/share/pulsaros-update/main.py:705
+msgid "Universal Spotlight Search"
+msgstr "Búsqueda universal con Spotlight"
+
+#: usr/share/pulsaros-update/main.py:709
+msgid "Enables Cmd+C, Cmd+V, Cmd+Q and macOS navigation in Wayland"
+msgstr "Activa Cmd+C, Cmd+V, Cmd+Q y la navegación de macOS en Wayland"
+
+#: usr/share/pulsaros-update/main.py:709
+msgid "macOS Keyboard Shortcuts Remap"
+msgstr "Reasignación de atajos de teclado de macOS"
+
+#: usr/share/pulsaros-update/main.py:713
+msgid "Ensures all system schemas and application metadata are up to date"
+msgstr "Garantiza que todos los esquemas del sistema y los metadatos de las aplicaciones estén al día"
+
+#: usr/share/pulsaros-update/main.py:713
+msgid "Recompile GSettings Schemas"
+msgstr "Recompilar los esquemas de GSettings"
+
+#: usr/share/pulsaros-update/main.py:717
+msgid "Apply All Enhancements"
+msgstr "Aplicar todas las mejoras"
+
+#: usr/share/pulsaros-update/main.py:739
+msgid "Operations and Diagnostics Log"
+msgstr "Registro de operaciones y diagnóstico"
+
+#: usr/share/pulsaros-update/main.py:744
+msgid "Clear Log"
+msgstr "Borrar registro"
+
+#: usr/share/pulsaros-update/main.py:783
+#, python-brace-format
+msgid "{count} Update"
+msgid_plural "{count} Updates"
+msgstr[0] "{count} actualización"
+msgstr[1] "{count} actualizaciones"
+
+#: usr/share/pulsaros-update/main.py:785
+#, python-brace-format
+msgid "Updates available in repository: {packages}"
+msgstr "Actualizaciones disponibles en el repositorio: {packages}"
+
+#: usr/share/pulsaros-update/main.py:787 usr/share/pulsaros-update/main.py:800
+msgid "Up to Date"
+msgstr "Al día"
+
+#: usr/share/pulsaros-update/main.py:789
+msgid "All official Pulsar OS core packages are up to date"
+msgstr "Todos los paquetes oficiales principales de Pulsar OS están al día"
+
+#: usr/share/pulsaros-update/main.py:794
+msgid "Partition Outdated"
+msgstr "Partición desactualizada"
+
+#: usr/share/pulsaros-update/main.py:796
+#, python-brace-format
+msgid "Recovery partition build is outdated: {info}"
+msgstr "La versión de la partición de recuperación está desactualizada: {info}"
+
+#: usr/share/pulsaros-update/main.py:797
+msgid "Root system has latest binary, but recovery partition squashfs requires update."
+msgstr "El sistema raíz tiene el binario más reciente, pero el squashfs de la partición de recuperación necesita actualizarse."
+
+#: usr/share/pulsaros-update/main.py:798
+#, python-brace-format
+msgid "Outdated recovery squashfs detected on {devices}"
+msgstr "Se ha detectado un squashfs de recuperación desactualizado en {devices}"
+
+#: usr/share/pulsaros-update/main.py:802
+msgid "Native assistant installed and synchronized with recovery partition"
+msgstr "Asistente nativo instalado y sincronizado con la partición de recuperación"
+
+#: usr/share/pulsaros-update/main.py:803
+msgid "Installed in /usr/bin/pulsar-recovery-assistant"
+msgstr "Instalado en /usr/bin/pulsar-recovery-assistant"
+
+#: usr/share/pulsaros-update/main.py:804
+#, python-brace-format
+msgid "Synchronized recovery partition: {devices}"
+msgstr "Partición de recuperación sincronizada: {devices}"
+
+#: usr/share/pulsaros-update/main.py:806
+msgid "Pending"
+msgstr "Pendiente"
+
+#: usr/share/pulsaros-update/main.py:808
+msgid "Native assistant missing in /usr/bin"
+msgstr "Falta el asistente nativo en /usr/bin"
+
+#: usr/share/pulsaros-update/main.py:809
+msgid "Not found in /usr/bin"
+msgstr "No se encuentra en /usr/bin"
+
+#: usr/share/pulsaros-update/main.py:810
+msgid "Recovery partition pending synchronization"
+msgstr "Partición de recuperación pendiente de sincronizar"
+
+#: usr/share/pulsaros-update/main.py:816
+#, python-brace-format
+msgid "Active locale: {locale} | App naming: {mode}"
+msgstr "Configuración regional activa: {locale} | Nombres de las apps: {mode}"
+
+#: usr/share/pulsaros-update/main.py:828
+msgid "Sayri AI is up to date"
+msgstr "Sayri AI está al día"
+
+#: usr/share/pulsaros-update/main.py:830
+msgid "Update Available"
+msgstr "Actualización disponible"
+
+#: usr/share/pulsaros-update/main.py:832
+#, python-brace-format
+msgid "Installed: v{installed} | Repository: v{latest}"
+msgstr "Instalada: v{installed} | Repositorio: v{latest}"
+
+#: usr/share/pulsaros-update/main.py:834
+msgid "Not Installed"
+msgstr "No instalado"
+
+#: usr/share/pulsaros-update/main.py:836
+msgid "Sayri AI voice assistant is not installed"
+msgstr "El asistente de voz Sayri AI no está instalado"
+
+#: usr/share/pulsaros-update/main.py:840
+msgid "Voice models ready"
+msgstr "Modelos de voz listos"
+
+#: usr/share/pulsaros-update/main.py:840
+msgid "Whisper / Piper models pending"
+msgstr "Modelos Whisper / Piper pendientes"
+
+#: usr/share/pulsaros-update/main.py:844
+msgid "Active"
+msgstr "Activa"
+
+#: usr/share/pulsaros-update/main.py:846
+#, python-brace-format
+msgid "Swap active ({size} MB), offset: {offset}"
+msgstr "Intercambio activo ({size} MB), desplazamiento: {offset}"
+
+#: usr/share/pulsaros-update/main.py:848
+msgid "Needs Setup"
+msgstr "Requiere configuración"
+
+#: usr/share/pulsaros-update/main.py:850
+msgid "Swapfile or resume parameters pending configuration"
+msgstr "Archivo de intercambio o parámetros de reanudación pendientes de configurar"
+
+#: usr/share/pulsaros-update/main.py:852
+#, python-brace-format
+msgid "Swap: {swap} MB (RAM: {ram} MB)"
+msgstr "Intercambio: {swap} MB (RAM: {ram} MB)"
+
+#: usr/share/pulsaros-update/main.py:853
+msgid "Offset not configured"
+msgstr "Desplazamiento sin configurar"
+
+#: usr/share/pulsaros-update/main.py:853
+#, python-brace-format
+msgid "Offset: {offset}"
+msgstr "Desplazamiento: {offset}"
+
+#: usr/share/pulsaros-update/main.py:854
+msgid "Services pending enablement"
+msgstr "Servicios pendientes de activar"
+
+#: usr/share/pulsaros-update/main.py:854
+msgid "Systemd services enabled"
+msgstr "Servicios de systemd activados"
+
+#: usr/share/pulsaros-update/main.py:855
+msgid "Hook pending in initramfs"
+msgstr "Hook pendiente en el initramfs"
+
+#: usr/share/pulsaros-update/main.py:855
+msgid "Initramfs resume hook configured"
+msgstr "Hook de reanudación del initramfs configurado"
+
+#: usr/share/pulsaros-update/main.py:859
+msgid "A task is already running. Please wait."
+msgstr "Ya hay una tarea en curso. Espera un momento."
+
+#: usr/share/pulsaros-update/main.py:863
+#, python-brace-format
+msgid "Starting: {task}"
+msgstr "Iniciando: {task}"
+
+#: usr/share/pulsaros-update/main.py:877
+#, python-brace-format
+msgid "Task finished with warnings: {task}"
+msgstr "Tarea terminada con advertencias: {task}"
+
+#: usr/share/pulsaros-update/main.py:880
+#, python-brace-format
+msgid "Completed: {task}"
+msgstr "Completado: {task}"
+
+#: usr/share/pulsaros-update/main.py:883
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Error: {error}"
+
+#: usr/share/pulsaros-update/main.py:899
+#, python-brace-format
+msgid "Configuring system language to {language}..."
+msgstr "Configurando el idioma del sistema a {language}..."
+
+#: usr/share/pulsaros-update/main.py:909
+msgid "Full Pulsar OS System Update..."
+msgstr "Actualización completa del sistema Pulsar OS..."
+
+#: usr/share/pulsaros-update/updater_core.py:31
+msgid "English (United States)"
+msgstr "Inglés (Estados Unidos)"
+
+#: usr/share/pulsaros-update/updater_core.py:32
+msgid "English (United Kingdom)"
+msgstr "Inglés (Reino Unido)"
+
+#: usr/share/pulsaros-update/updater_core.py:33
+msgid "Spanish (Spain)"
+msgstr "Español (España)"
+
+#: usr/share/pulsaros-update/updater_core.py:34
+msgid "Spanish (Mexico)"
+msgstr "Español (México)"
+
+#: usr/share/pulsaros-update/updater_core.py:35
+msgid "French (France)"
+msgstr "Francés (Francia)"
+
+#: usr/share/pulsaros-update/updater_core.py:36
+msgid "German (Germany)"
+msgstr "Alemán (Alemania)"
+
+#: usr/share/pulsaros-update/updater_core.py:37
+msgid "Italian (Italy)"
+msgstr "Italiano (Italia)"
+
+#: usr/share/pulsaros-update/updater_core.py:38
+msgid "Portuguese (Portugal)"
+msgstr "Portugués (Portugal)"
+
+#: usr/share/pulsaros-update/updater_core.py:39
+msgid "Portuguese (Brazil)"
+msgstr "Portugués (Brasil)"
+
+#: usr/share/pulsaros-update/updater_core.py:40
+msgid "Catalan (Spain)"
+msgstr "Catalán (España)"
+
+#: usr/share/pulsaros-update/updater_core.py:41
+msgid "Galego (Spain)"
+msgstr "Gallego (España)"
+
+#: usr/share/pulsaros-update/updater_core.py:42
+msgid "Basque (Spain)"
+msgstr "Euskera (España)"
+
+#: usr/share/pulsaros-update/updater_core.py:43
+msgid "Japanese (Japan)"
+msgstr "Japonés (Japón)"
+
+#: usr/share/pulsaros-update/updater_core.py:44
+msgid "Chinese Simplified (China)"
+msgstr "Chino simplificado (China)"
+
+#: usr/share/pulsaros-update/updater_core.py:45
+msgid "Russian (Russia)"
+msgstr "Ruso (Rusia)"
+
+#: usr/share/pulsaros-update/updater_core.py:187
+#, python-brace-format
+msgid "Partition build ({part} KB) differs from root build ({root} KB)"
+
+msgstr "La versión de la partición ({part} KB) difiere de la del sistema raíz ({root} KB)"

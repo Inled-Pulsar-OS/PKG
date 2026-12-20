@@ -1,0 +1,1274 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+# Shortcut-menu labels of shortcuts/apps/*.json used by at least three apps (shortcutMenu.js translates them when shown).
+# Regenerate by hand if the mapping files change; app-specific labels stay in English.
+
+#. shortcuts/apps/*.json
+msgid "Add Bookmark"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Archive"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Audio"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Back"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Bold"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Bookmark Current Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Bookmarks"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Bulleted List"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Call"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Clear Browsing Data"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Active Editor Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Active Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Current Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Current Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Project"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Close Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Code"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Colors"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Command Palette"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Compact View"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Configure Shortcuts"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Copy"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Copy to Clipboard"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Create New Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Cut"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Cycle Audio Tracks"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Decrease Font Size"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Delete"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Delete Line"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Delete Message"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Delete Permanently"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Deselect"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Deselect All"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Developer Tools"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Document Properties"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Duplicate"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Duplicate Layer"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Duplicate Line"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Duplicate Selection"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Edit"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Edit Last Message"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Eraser Tool"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Exit / Quit"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Exit LibreOffice"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Export"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "File Properties"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find / Search"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find Action"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find Next"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find Next Match"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find Previous"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find Previous Match"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find and Replace"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find in Buffer"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find in Current File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find in Files (Global Search)"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Find in Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Focus Address Bar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Focus Search"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Focus Search Bar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Force Reload"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Force Reload (Bypass Cache)"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Format"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Format Bold"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Format Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Format Italic"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Forward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Fullscreen"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go Back"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go Forward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go Home"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go to Definition"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go to File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Go to Line"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Help"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Help Contents"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Help Handbook"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Hide All Tool Windows / Maximize Editor"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "History"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Home"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Icon View"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Image"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Import"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Increase Font Size"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Indent"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Inline Code"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Insert"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Insert Emoji"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Insert Link"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Inspect Element"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Invert Selection"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Italic"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Layer"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Leave Fullscreen"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Library"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "List View"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Manage Styles"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Mark as Junk"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Message"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Minimize"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Minimize Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Move Line Down"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Move Line Up"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Move Tab Left"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Move Tab Right"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Move to Trash"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Navigate"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Navigate Back"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Navigate Forward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Incognito Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Note"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Private Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Project"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "New Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Channel"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Editor Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Image"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Search Match"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Next Track"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Normal Size"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Developer Tools"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Downloads"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Folder"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open History"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Image"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Keyboard Shortcuts"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Keyboard Shortcuts Cheat Sheet"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Location"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Main Menu"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Menu"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open New Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open New Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Preferences"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Project"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Recent Files"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Recent Locations"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Settings"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Settings (Preferences)"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open Settings / Preferences"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Open in New Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Optimize Imports"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Options / Preferences"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Pan Down"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Pan Left"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Pan Right"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Pan Up"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Paste"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Paste Special"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Paste Unformatted Text"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Paste as Plain Text"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Paste from Clipboard"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Play / Pause"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Playback"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Preferences"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Presentation Mode"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Channel"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Editor Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Image"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Search Match"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Previous Track"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Print"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Print Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Print Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Print Preview"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Properties"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Quit"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Quote"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Redo"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reformat Code"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Refresh"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reload"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reload / Refresh"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reload Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reload Page (Skip Cache)"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Rename"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Rename File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Rename Symbol"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reopen Closed Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Replace"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Replace in Buffer"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Replace in Current File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Replace in Files"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reply to All"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reply to Sender"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reset"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reset Font Size"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Reset Zoom"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Restore Closed Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Rotate Clockwise"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Run"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save All"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save All Files"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save As"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Document"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Document As"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save File"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save File As"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Page"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Page As"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Project"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Save Project As"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll Down"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll Page Down"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll Page Up"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll Up"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll to Bottom"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Scroll to Top"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Search"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Search / Find"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Search Backward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Search Everywhere"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Search Forward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Seek Forward"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Select"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Select All"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Select Items Matching"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Select Last Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Select None"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Selection"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Settings"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Show Help"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Show Hidden Files"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Show Keyboard Shortcuts"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Show Preferences"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Show Shortcuts"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Split Editor Right"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Step Into"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Step Over"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Stop"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Stop Loading"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Strikethrough"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Subscript"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Subtitles"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Superscript"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Last Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Next Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Previous Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 1"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 10"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 2"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 3"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 4"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 5"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 6"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 7"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 8"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Switch to Tab 9"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 1"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 2"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 3"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 4"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 5"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 6"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 7"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tab 8"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tabs"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Take Screenshot"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Take Snapshot"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Terminal"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Text Tool"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Block Comment"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Bookmarks Bar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Caret Browsing"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Command Palette"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Comment"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Developer Tools"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Full Screen"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Fullscreen"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Grid"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Inspector"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Integrated Terminal"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Left Panel"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Line Comment"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Menubar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Microphone Mute"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Mute"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Navigator"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Project Tool Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Rulers"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Sidebar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Statusbar"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Subtitles"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Toggle Terminal Tool Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Tools"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Torrent"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Underline"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Undo"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Undo Close Tab"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Video"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "View"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "View Page Source"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Volume Down"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Volume Up"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Window"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Zoom 100%"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Zoom In"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Zoom Out"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Zoom to 100%"
+msgstr ""
+
+#. shortcuts/apps/*.json
+msgid "Zoom to Selection"
+msgstr ""

@@ -6,6 +6,7 @@ import Gio from 'gi://Gio';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
+import {gettext as _, ngettext} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const FLYDROP_BUS = 'es.pulsaros.FlyDrop';
 const FLYDROP_PATH = '/es/pulsaros/FlyDrop';
@@ -103,7 +104,7 @@ class DynamicDropIsland extends St.Widget {
         this._pill.add_child(icon);
 
         const hint = new St.Label({
-            text: 'Soltar aquí para retener',
+            text: _('Drop here to hold'),
             style_class: 'flydrop-island-title',
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -128,7 +129,7 @@ class DynamicDropIsland extends St.Widget {
             const first = this._stagedItems[0].split('/').pop();
             summary = count === 1 ? first : `${first} (+${count - 1})`;
         } else {
-            summary = `Texto (${this._stagedItems[0].length} chars)`;
+            summary = ngettext('Text ({count} character)', 'Text ({count} characters)', this._stagedItems[0].length).replace('{count}', this._stagedItems[0].length);
         }
 
         const chip = new St.Label({
@@ -240,7 +241,7 @@ class DynamicDropIsland extends St.Widget {
             this.reveal();
         } else {
             // Staged fallback
-            this._stagedItems = ['Elemento guardado'];
+            this._stagedItems = [_('Saved item')];
             this._stagedType = 'text';
             this._showShelfUI();
             this.reveal();

@@ -228,6 +228,34 @@ if [ -d "$MCO_SRC" ]; then
 fi
 
 # ------------------------------------------------------------------------------
+# TRADUCCIONES (gettext): compila los po/*.po de las extensiones empaquetadas aquí
+# a usr/share/locale/<lang>/LC_MESSAGES/<dominio>.mo (el shell las busca ahí).
+# Las extensiones con su propio paquete (global-menu, notchnux, circle-to-search...)
+# lo hacen en su propio build; aquí solo las que se copian desde otras carpetas.
+# ------------------------------------------------------------------------------
+echo "🌐 Compilando traducciones de las extensiones..."
+I18N_TOOL="$PKG_ROOT/i18n/pulsar-i18n"
+if [ -f "$I18N_TOOL" ] && command -v python3 >/dev/null 2>&1 && command -v msgfmt >/dev/null 2>&1; then
+    for I18N_PKG in pulsaros-gnome pulsar-menu-bar pulsar-desktop-icons Pulsar-Notification-Center \
+                    mission-control-overview pulsaros-ui-tweaks Pulsar-Liquid-Glass Pulsar-Dock; do
+        if [ -f "$PKG_ROOT/$I18N_PKG/po/i18n.json" ]; then
+            python3 "$I18N_TOOL" build "$I18N_PKG" "$STAGE_DIR" || echo "⚠️ No se pudieron compilar las traducciones de $I18N_PKG"
+        fi
+    done
+else
+    echo "⚠️ Falta python3/msgfmt (gettext) o i18n/pulsar-i18n: las extensiones quedan solo en inglés"
+fi
+# Las carpetas po/ (fuentes de traducción) no viajan en el paquete
+for I18N_COPY in "Pulsar-Liquid-Glass:liquid-glass@thinkingcoding1231.gmail.com" \
+                 "pulsaros-ui-tweaks:pulsaros-ui-tweaks@inled.es" \
+                 "mission-control-overview:mission-control-overview@pulsar.local"; do
+    if [ -f "$PKG_ROOT/${I18N_COPY%%:*}/po/i18n.json" ]; then
+        rm -rf "$EXT_DIR/${I18N_COPY#*:}/po"
+    fi
+done
+rm -rf "$STAGE_DIR/po" 2>/dev/null || true
+
+# ------------------------------------------------------------------------------
 # PURGAR EXTENSIONES OBSOLETAS Y DESCONTINUADAS DEL DESTINO
 # ------------------------------------------------------------------------------
 echo "🧹 Purgando extensiones obsoletas de la imagen..."

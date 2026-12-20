@@ -23,7 +23,7 @@ import Pango from 'gi://Pango';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const ITEM_WIDTH = 88;
 const ITEM_HEIGHT = 96;
@@ -444,8 +444,8 @@ export default class PulsarDesktopIconsExtension extends Extension {
             this._menuManager = new PopupMenu.PopupMenuManager(this._container);
         this._menuManager.addMenu(menu);
 
-        menu.addAction('Abrir', () => this._launch(item));
-        menu.addAction('Mostrar en Archivos', () => {
+        menu.addAction(_('Open'), () => this._launch(item));
+        menu.addAction(_('Show in Files'), () => {
             try {
                 Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(this._desktopDir).get_uri(), null);
             } catch (e) {}
@@ -453,7 +453,7 @@ export default class PulsarDesktopIconsExtension extends Extension {
 
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        menu.addAction('Mover a la papelera', () => this._trash(item));
+        menu.addAction(_('Move to Trash'), () => this._trash(item));
 
         // Close menu if clicking anywhere outside or pressing Escape
         let stageHandlerId = global.stage.connect('captured-event', (_stage, stageEv) => {

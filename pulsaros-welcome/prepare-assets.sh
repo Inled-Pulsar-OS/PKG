@@ -48,6 +48,20 @@ purge_source() {
 }
 
 # ------------------------------------------------------------------------------
+# 0b. Traducciones de las interfaces web: po/<lang>.po -> i18n/<lang>.json
+#     (React/Tauri lo recoge de public/i18n al compilar con vite; la interfaz
+#     WebKit de respaldo lo lee de ui/i18n). Los .mo de gettext los genera el
+#     hook pulsar-i18n del PKGBUILD / constructor deb.
+# ------------------------------------------------------------------------------
+build_web_catalogues() {
+    command -v msgfmt >/dev/null 2>&1 || { echo "⚠ msgfmt no encontrado (paquete gettext): interfaz web solo en inglés"; return 0; }
+    python3 "$PKG_ROOT/po/po2json.py" "$PKG_ROOT/po" "$SRC_DIR/public/i18n"
+    if [ -d "$STAGE_DIR/usr/share/pulsaros-welcome/ui" ]; then
+        python3 "$PKG_ROOT/po/po2json.py" "$PKG_ROOT/po" "$STAGE_DIR/usr/share/pulsaros-welcome/ui/i18n"
+    fi
+}
+
+# ------------------------------------------------------------------------------
 # 1. Frontend: Siempre compilar con vite (build de producción)
 # ------------------------------------------------------------------------------
 build_frontend() {
@@ -114,6 +128,8 @@ purge_stage() {
     done
     rm -rf "$STAGE_DIR/usr/share/pulsaros-welcome/src-tauri/target" 2>/dev/null || true
 }
+
+build_web_catalogues
 
 if [ "${PULSAR_WELCOME_SKIP_BUILD:-0}" = "1" ]; then
     echo "⏭️ PULSAR_WELCOME_SKIP_BUILD=1 — sin compilación (solo staging/purga)"

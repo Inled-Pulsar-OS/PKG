@@ -1,0 +1,5 @@
+{
+  "domain": "driverman",
+  "sources": [ {"kind": "python", "files": ["gui/driverman-gui.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

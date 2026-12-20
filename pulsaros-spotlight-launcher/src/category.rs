@@ -1,5 +1,6 @@
 //! Search categories (the mode tabs). One place for ids, labels and per-category behavior.
 
+use crate::i18n::tr;
 use std::path::PathBuf;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -63,21 +64,21 @@ impl Category {
     }
 
     /// Short tab label.
-    pub fn label(self) -> &'static str {
+    pub fn label(self) -> String {
         match self {
-            Category::All => "All",
-            Category::Applications => "Apps",
-            Category::Files => "Files",
-            Category::Documents => "Docs",
-            Category::Images => "Images",
-            Category::Audio => "Music",
-            Category::Video => "Videos",
-            Category::Clipboard => "Clip",
-            Category::Actions => "Actions",
-            Category::Windows => "Windows",
-            Category::Snippets => "Snippets",
-            Category::Calc => "Calc",
-            Category::Web => "Web",
+            Category::All => tr("All"),
+            Category::Applications => tr("Apps"),
+            Category::Files => tr("Files"),
+            Category::Documents => tr("Docs"),
+            Category::Images => tr("Images"),
+            Category::Audio => tr("Music"),
+            Category::Video => tr("Videos"),
+            Category::Clipboard => tr("Clip"),
+            Category::Actions => tr("Actions"),
+            Category::Windows => tr("Windows"),
+            Category::Snippets => tr("Snippets"),
+            Category::Calc => tr("Calc"),
+            Category::Web => tr("Web"),
         }
     }
 
@@ -91,33 +92,33 @@ impl Category {
         }
     }
 
-    pub fn placeholder(self) -> &'static str {
+    pub fn placeholder(self) -> String {
         match self {
-            Category::All => "Spotlight Search...",
-            Category::Applications => "Search Applications...",
-            Category::Files => "Search Files...",
-            Category::Documents => "Search Documents...",
-            Category::Images => "Search Images...",
-            Category::Audio => "Search Music...",
-            Category::Video => "Search Videos...",
-            Category::Clipboard => "Search Clipboard...",
-            Category::Actions => "Search Commands & Settings...",
-            Category::Windows => "Filter Open Windows...",
-            Category::Snippets => "Search Snippets...",
-            Category::Calc => "Calculate (e.g. 24*15, $50 in EUR)...",
-            Category::Web => "Search the Web...",
+            Category::All => tr("Spotlight Search..."),
+            Category::Applications => tr("Search Applications..."),
+            Category::Files => tr("Search Files..."),
+            Category::Documents => tr("Search Documents..."),
+            Category::Images => tr("Search Images..."),
+            Category::Audio => tr("Search Music..."),
+            Category::Video => tr("Search Videos..."),
+            Category::Clipboard => tr("Search Clipboard..."),
+            Category::Actions => tr("Search Commands & Settings..."),
+            Category::Windows => tr("Filter Open Windows..."),
+            Category::Snippets => tr("Search Snippets..."),
+            Category::Calc => tr("Calculate (e.g. 24*15, $50 in EUR)..."),
+            Category::Web => tr("Search the Web..."),
         }
     }
 
     /// Title of the file-search results section.
-    pub fn section_title(self) -> &'static str {
+    pub fn section_title(self) -> String {
         match self {
-            Category::Documents => "Documents",
-            Category::Images => "Images",
-            Category::Audio => "Music",
-            Category::Video => "Videos",
-            Category::All => "Results",
-            _ => "Files",
+            Category::Documents => tr("Documents"),
+            Category::Images => tr("Images"),
+            Category::Audio => tr("Music"),
+            Category::Video => tr("Videos"),
+            Category::All => tr("Results"),
+            _ => tr("Files"),
         }
     }
 

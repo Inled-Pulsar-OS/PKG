@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 Pulsar OS Firewall - GTK4 / Libadwaita Management Interface
-Modern, intuitive firewall control panel with English fallback and Spanish translation.
+Modern, intuitive firewall control panel (gettext translations).
 """
 
 import logging
@@ -325,8 +325,9 @@ class FirewallMainWindow(Adw.ApplicationWindow):
         for sock in sockets:
             row = Adw.SwitchRow()
             row.set_title(sock["app_name"])
-            port_label = _("Port")
-            row.set_subtitle(f"{port_label}: {sock['port']}/{sock['proto'].upper()} • {sock['local_addr']}")
+            # TRANSLATORS: subtitle of a listening application. {port} is a number, {proto} is TCP or UDP, {address} is a network address.
+            row.set_subtitle(_("Port: {port}/{proto} • {address}").format(
+                port=sock['port'], proto=sock['proto'].upper(), address=sock['local_addr']))
             row.set_icon_name(sock.get("icon") or "application-x-executable")
 
             # Switch state
@@ -360,10 +361,10 @@ class FirewallMainWindow(Adw.ApplicationWindow):
             row = Adw.ActionRow()
             comment_str = f" • {r['comment']}" if r.get("comment") else ""
             proto_str = r['proto'].upper() if r.get('proto') else 'ANY'
-            port_fmt = _("Port %s (%s)") % (r['port'], proto_str)
+            port_fmt = _("Port {port} ({proto})").format(port=r['port'], proto=proto_str)
             row.set_title(f"{port_fmt}{comment_str}")
 
-            action_fmt = _("Action: %s • Source: %s") % (r['action'], r['from_ip'])
+            action_fmt = _("Action: {action} • Source: {source}").format(action=r['action'], source=r['from_ip'])
             row.set_subtitle(action_fmt)
             row.set_icon_name("network-wired-symbolic")
 

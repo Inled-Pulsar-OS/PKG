@@ -1,4 +1,5 @@
 //! Raycast-compatible script commands: header parsing, discovery, running, and `Command` rows.
+use crate::i18n::{fill, tr};
 use super::commands::Command;
 use serde::Deserialize;
 use std::io::Read;
@@ -174,7 +175,7 @@ pub fn to_command(s: &Script) -> Command {
     Command {
         id: format!("script:{}", s.rel),
         title: s.header.title.clone(),
-        breadcrumb: s.header.package_name.clone().unwrap_or_else(|| "Script Commands".into()),
+        breadcrumb: s.header.package_name.clone().unwrap_or_else(|| tr("Script Commands")),
         keywords: vec!["script".into()],
         icon: s.header.icon.clone().unwrap_or_else(|| "utilities-terminal".into()),
         argv: vec![s.path.to_string_lossy().into_owned()],
@@ -268,11 +269,11 @@ fn last_line(s: &str) -> String {
 /// Map raw process output to a per-mode result.
 pub fn interpret(mode: Mode, raw: &RawOutput) -> Outcome {
     if raw.timed_out {
-        return Outcome::Failed("timed out".into());
+        return Outcome::Failed(tr("timed out"));
     }
     if raw.code != Some(0) {
         let msg = [last_line(&raw.stderr), last_line(&raw.stdout)].into_iter().find(|m| !m.is_empty());
-        return Outcome::Failed(msg.unwrap_or_else(|| format!("exit code {}", raw.code.map_or("?".into(), |c| c.to_string()))));
+        return Outcome::Failed(msg.unwrap_or_else(|| fill(tr("exit code {code}"), &[("code", &raw.code.map_or("?".into(), |c| c.to_string()))])));
     }
     match mode {
         Mode::Silent => Outcome::Silent,
@@ -287,7 +288,7 @@ pub fn run_with(script: &Script, args: &[String], runner: &dyn Runner, timeout: 
     let declared = &script.header.arguments;
     let missing = declared.iter().enumerate().any(|(i, a)| !a.optional && args.get(i).is_none_or(|v| v.is_empty()));
     if missing {
-        return Outcome::Failed("missing required argument".into());
+        return Outcome::Failed(tr("missing required argument"));
     }
     let mut argv = vec![script.path.to_string_lossy().into_owned()];
     argv.extend(args.iter().take(declared.len()).cloned());

@@ -72,12 +72,11 @@ class FirewallPromptWindow(Adw.Window):
         escaped_binary = GLib.markup_escape_text(self.binary)
 
         # Message explanation
-        desc_text = (
-            f"<b>{escaped_app_name}</b> "
-            f"{_('is attempting to accept incoming connections on port')} "
-            f"<b>{self.port} ({self.proto.upper()})</b>.\n\n"
-            f"{_('If you block this port, devices on your network will not be able to connect to this app.')}"
-        )
+        # TRANSLATORS: Pango markup, keep the <b> tags. {app} is the application name, {port} the port number, {proto} is TCP or UDP.
+        desc_text = _(
+            "<b>{app}</b> is attempting to accept incoming connections on port <b>{port} ({proto})</b>."
+        ).format(app=escaped_app_name, port=self.port, proto=self.proto.upper())
+        desc_text += "\n\n" + _("If you block this port, devices on your network will not be able to connect to this app.")
         desc_lbl = Gtk.Label()
         desc_lbl.set_markup(desc_text)
         desc_lbl.set_wrap(True)

@@ -3,6 +3,13 @@
 # Tube OS Interactive Banner & IP / QR Detector
 # ==============================================================================
 
+# Translations: gettext catalogue "tubeos-installer" (English text when gettext is not installed)
+TEXTDOMAIN=tubeos-installer
+export TEXTDOMAIN
+_() {
+    if command -v gettext >/dev/null 2>&1; then gettext "$1"; else printf '%s' "$1"; fi
+}
+
 # Wait for IP address
 IP=""
 for i in {1..10}; do
@@ -19,13 +26,13 @@ URL="http://${IP}"
 
 echo ""
 echo -e "\033[1;36m  =======================================================\033[0m"
-echo -e "\033[1;37m                 Welcome to Tube OS \033[0m"
+echo -e "\033[1;37m                 $(_ "Welcome to Tube OS") \033[0m"
 echo -e "\033[1;36m  =======================================================\033[0m"
 echo ""
-echo -e "  \033[1;32mWeb Access URL:\033[0m \033[1;37m${URL}\033[0m"
+echo -e "  \033[1;32m$(_ "Web Access URL:")\033[0m \033[1;37m${URL}\033[0m"
 echo -e "  \033[1;33mDockerMigrate:\033[0m  \033[1;37mhttp://${IP}:8070\033[0m"
 echo ""
-echo -e "  \033[1;35mScan this QR code with your mobile camera:\033[0m"
+echo -e "  \033[1;35m$(_ "Scan this QR code with your mobile camera:")\033[0m"
 echo ""
 
 # Render QR code
@@ -44,7 +51,7 @@ elif command -v tubeos-cli >/dev/null 2>&1; then
 fi
 
 echo ""
-echo -e "  \033[90mManagement Commands:\033[0m"
-echo -e "    \033[37mtubeos-cli --help\033[0m       - Tube OS CLI tools"
-echo -e "    \033[37mjournalctl -u tubeos-installer -f\033[0m - Installer logs"
+echo -e "  \033[90m$(_ "Management Commands:")\033[0m"
+echo -e "    \033[37mtubeos-cli --help\033[0m       - $(_ "Tube OS CLI tools")"
+echo -e "    \033[37mjournalctl -u tubeos-installer -f\033[0m - $(_ "Installer logs")"
 echo ""

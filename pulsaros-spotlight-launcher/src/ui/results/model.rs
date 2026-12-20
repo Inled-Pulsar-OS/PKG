@@ -1,3 +1,4 @@
+use crate::i18n::tr;
 use crate::core::root_search::{Row, RowKind};
 use crate::apps::DesktopApp;
 
@@ -41,17 +42,17 @@ pub enum Item {
     Row(RowData),
 }
 
-pub fn kind_label(r: &RowData) -> &'static str {
+pub fn kind_label(r: &RowData) -> String {
     match r.row.kind {
-        RowKind::App => "Application",
-        RowKind::Command => "Command",
-        RowKind::Clipboard => "Clipboard",
-        RowKind::Calc => "Calculator",
-        RowKind::Fallback => "",
+        RowKind::App => tr("Application"),
+        RowKind::Command => tr("Command"),
+        RowKind::Clipboard => tr("Clipboard"),
+        RowKind::Calc => tr("Calculator"),
+        RowKind::Fallback => String::new(),
         RowKind::File => match &r.payload {
-            Some(p) if p.url.starts_with("http") => "Web",
-            Some(p) if p.mime == "inode/directory" || p.mime == "folder" => "Folder",
-            _ => "File",
+            Some(p) if p.url.starts_with("http") => tr("Web"),
+            Some(p) if p.mime == "inode/directory" || p.mime == "folder" => tr("Folder"),
+            _ => tr("File"),
         },
     }
 }

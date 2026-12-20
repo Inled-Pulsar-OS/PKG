@@ -12,6 +12,8 @@ Features:
 """
 
 import base64
+import gettext
+import html
 import http.server
 import json
 import logging
@@ -33,6 +35,9 @@ from typing import Optional, Dict, Any, List
 
 from tailscale_manager import TailscaleManager
 from app_launcher import AppLauncher
+
+_t = gettext.translation("pulsaros-vpn", fallback=True)
+_ = _t.gettext
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
 logger = logging.getLogger("PulsarBridge")
@@ -79,17 +84,18 @@ def ask_remote_desktop_consent(requester_hostname: str, requester_ip: str) -> bo
         if "WAYLAND_DISPLAY" not in env and os.path.exists(f"/run/user/{os.getuid()}/wayland-0"):
             env["WAYLAND_DISPLAY"] = "wayland-0"
 
-        msg = (
-            f"El equipo <b>{requester_hostname}</b> ({requester_ip}) de tu red privada "
-            f"solicita ver tu pantalla, escuchar el audio y controlar tu ratón y teclado.\n\n"
-            f"¿Deseas permitir el acceso remoto?"
-        )
+        # TRANSLATORS: shown in a confirmation dialog (Pango markup: keep <b>…</b>)
+        msg = _(
+            "The computer <b>{hostname}</b> ({ip}) on your private network "
+            "wants to see your screen, listen to the audio and control your mouse and keyboard.\n\n"
+            "Do you want to allow remote access?"
+        ).format(hostname=html.escape(requester_hostname), ip=html.escape(requester_ip))
         cmd = [
             "zenity", "--question",
-            "--title=Pulsar OS • Acceso Remoto",
+            "--title=" + _("Pulsar OS • Remote Access"),
             f"--text={msg}",
-            "--ok-label=Permitir Acceso",
-            "--cancel-label=Rechazar",
+            "--ok-label=" + _("Allow Access"),
+            "--cancel-label=" + _("Deny"),
             "--timeout=30",
             "--width=420"
         ]
@@ -113,7 +119,7 @@ def get_connected_monitors() -> List[Dict[str, Any]]:
             "org.gnome.Mutter.DisplayConfig",
             None
         )
-        _, monitors, logical, _ = disp_proxy.call_sync("GetCurrentState", None, 0, 2000, None).unpack()
+        _serial, monitors, logical, _props = disp_proxy.call_sync("GetCurrentState", None, 0, 2000, None).unpack()
 
         primary_connectors = set()
         for lm in logical:
@@ -125,7 +131,7 @@ def get_connected_monitors() -> List[Dict[str, Any]]:
             spec = m[0]
             connector = spec[0]
             props = m[2] if len(m) > 2 else {}
-            name = props.get("display-name") or f"Pantalla {connector}"
+            name = props.get("display-name") or _("Display {connector}").format(connector=connector)
             is_builtin = props.get("is-builtin", False)
             is_primary = connector in primary_connectors
             monitors_list.append({
@@ -136,7 +142,7 @@ def get_connected_monitors() -> List[Dict[str, Any]]:
             })
     except Exception as e:
         logger.warning(f"Error querying monitors from Mutter: {e}")
-        monitors_list = [{"connector": "eDP-1", "name": "Pantalla principal", "isPrimary": True, "isBuiltin": True}]
+        monitors_list = [{"connector": "eDP-1", "name": _("Main display"), "isPrimary": True, "isBuiltin": True}]
     return monitors_list
 
 
@@ -1101,7 +1107,7 @@ class SleepInhibitorManager:
                         "systemd-inhibit",
                         "--what=idle:sleep:handle-lid-switch",
                         "--who=Pulsar VPN",
-                        "--why=Acceso remoto activo y retransmisión",
+                        "--why=" + _("Remote access and streaming are active"),
                         "sleep", "infinity"
                     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                     os.makedirs(os.path.dirname(self.config_file), exist_ok=True)
@@ -1942,7 +1948,7 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
                 logger.warning(f"Remote desktop access denied to {req_host} ({req_ip})")
                 self.send_json(403, {
                     "allowed": False,
-                    "reason": "Acceso rechazado por el usuario del equipo remoto"
+                    "reason": _("Access was denied by the user of the remote computer")
                 })
 
         elif path == "/api/remote-desktop/input":
@@ -2043,7 +2049,7 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
 
         try:
             fsize = os.path.getsize(target_path)
-            mime, _ = mimetypes.guess_type(target_path)
+            mime, _enc = mimetypes.guess_type(target_path)
             if not mime:
                 mime = "application/octet-stream"
 
@@ -2324,7 +2330,7 @@ img.onerror = () => {{
                 try:
                     stat = entry.stat()
                     is_dir = entry.is_dir()
-                    mime, _ = mimetypes.guess_type(entry.path) if not is_dir else (None, None)
+                    mime, _enc = mimetypes.guess_type(entry.path) if not is_dir else (None, None)
                     results.append({
                         "name": entry.name,
                         "path": entry.path,

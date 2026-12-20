@@ -4,6 +4,7 @@
   "description": "A dynamic pill-shaped Notch and dashboard panel for media, system monitoring, weather, files shelf, wallpaper rotation, and connected devices.",
   "version": 4,
   "version-name": "1.3.0",
+  "gettext-domain": "notchnux",
   "url": "https://github.com/Adityasah2004/NotchNux",
   "shell-version": [
     "45",

@@ -4,11 +4,14 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
-import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+
+// N_ only marks the text for translation; it is translated where it is shown.
+const N_ = s => s;
 
 const COLOR_KEYS = {
-    'highlight-fill-color': 'Fill color',
-    'highlight-border-color': 'Border color',
+    'highlight-fill-color': N_('Fill color'),
+    'highlight-border-color': N_('Border color'),
 };
 
 const DEFAULTS = {
@@ -28,7 +31,7 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         window.set_default_size(720, 640);
 
         const stylePage = new Adw.PreferencesPage({
-            title: 'Highlighting',
+            title: _('Highlighting'),
             icon_name: 'preferences-desktop-theme-symbolic',
         });
         window.add(stylePage);
@@ -41,34 +44,34 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         }
 
         const styleGroup = new Adw.PreferencesGroup({
-            title: 'Appearance',
-            description: 'Controls for OCR highlight styling in the screenshot UI.',
+            title: _('Appearance'),
+            description: _('Controls for OCR highlight styling in the screenshot UI.'),
         });
         stylePage.add(styleGroup);
 
         for (const [key, title] of Object.entries(COLOR_KEYS))
-            styleGroup.add(this._createColorRow(settings, key, title));
+            styleGroup.add(this._createColorRow(settings, key, _(title)));
 
         styleGroup.add(this._createSpinRow(settings, {
             key: 'highlight-padding',
-            title: 'Box padding',
-            subtitle: 'Extra room around each detected text box.',
+            title: _('Box padding'),
+            subtitle: _('Extra room around each detected text box.'),
             min: 0,
             max: 16,
             step: 1,
         }));
         styleGroup.add(this._createSpinRow(settings, {
             key: 'highlight-radius',
-            title: 'Corner radius',
-            subtitle: 'Roundedness of the highlight shape.',
+            title: _('Corner radius'),
+            subtitle: _('Roundedness of the highlight shape.'),
             min: 0,
             max: 24,
             step: 1,
         }));
         styleGroup.add(this._createSpinRow(settings, {
             key: 'highlight-border-width',
-            title: 'Border width',
-            subtitle: 'Outline thickness of each highlight box.',
+            title: _('Border width'),
+            subtitle: _('Outline thickness of each highlight box.'),
             min: 0.5,
             max: 4,
             step: 0.25,
@@ -77,8 +80,8 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         }));
         styleGroup.add(this._createSpinRow(settings, {
             key: 'highlight-shadow-opacity',
-            title: 'Shadow opacity',
-            subtitle: 'Depth under the highlight boxes.',
+            title: _('Shadow opacity'),
+            subtitle: _('Depth under the highlight boxes.'),
             min: 0,
             max: 0.5,
             step: 0.01,
@@ -87,36 +90,36 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         }));
 
         const ocrPage = new Adw.PreferencesPage({
-            title: 'OCR',
+            title: _('OCR'),
             icon_name: 'accessories-text-editor-symbolic',
         });
         window.add(ocrPage);
 
         const ocrGroup = new Adw.PreferencesGroup({
-            title: 'Recognition',
-            description: 'Controls for the single selected-area OCR pass.',
+            title: _('Recognition'),
+            description: _('Controls for the single selected-area OCR pass.'),
         });
         ocrPage.add(ocrGroup);
 
         const enabledRow = new Adw.SwitchRow({
-            title: 'Enable OCR highlighting',
-            subtitle: 'Run OCR on the active screenshot selection and draw text highlights.',
+            title: _('Enable OCR highlighting'),
+            subtitle: _('Run OCR on the active screenshot selection and draw text highlights.'),
         });
         settings.bind('ocr-enabled', enabledRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         ocrGroup.add(enabledRow);
 
         ocrGroup.add(this._createSpinRow(settings, {
             key: 'selection-confidence',
-            title: 'OCR confidence',
-            subtitle: 'Lower values catch more text but increase false positives.',
+            title: _('OCR confidence'),
+            subtitle: _('Lower values catch more text but increase false positives.'),
             min: 0,
             max: 95,
             step: 1,
         }));
         ocrGroup.add(this._createSpinRow(settings, {
             key: 'selection-max-edge',
-            title: 'OCR max edge',
-            subtitle: 'Higher values improve selected-area accuracy but cost more CPU.',
+            title: _('OCR max edge'),
+            subtitle: _('Higher values improve selected-area accuracy but cost more CPU.'),
             min: 1000,
             max: 4000,
             step: 100,
@@ -124,27 +127,27 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         ocrGroup.add(this._createLanguageRow(settings, tesseractLanguages));
 
         const closeAfterCopyRow = new Adw.SwitchRow({
-            title: 'Close after copying',
-            subtitle: 'Close the screenshot tool automatically once OCR text is copied.',
+            title: _('Close after copying'),
+            subtitle: _('Close the screenshot tool automatically once OCR text is copied.'),
         });
         settings.bind('close-after-copy', closeAfterCopyRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         ocrGroup.add(closeAfterCopyRow);
 
         const searchPage = new Adw.PreferencesPage({
-            title: 'Search',
+            title: _('Search'),
             icon_name: 'system-search-symbolic',
         });
         window.add(searchPage);
 
         const searchGroup = new Adw.PreferencesGroup({
-            title: 'Search Settings',
-            description: 'Configure how search results are handled.',
+            title: _('Search Settings'),
+            description: _('Configure how search results are handled.'),
         });
         searchPage.add(searchGroup);
 
         const searchEngineRow = new Adw.ComboRow({
-            title: 'Search Engine',
-            subtitle: 'Preferred engine for looking up OCR text.',
+            title: _('Search Engine'),
+            subtitle: _('Preferred engine for looking up OCR text.'),
             model: new Gtk.StringList({
                 strings: ['Google', 'Bing', 'DuckDuckGo', 'Kagi'],
             }),
@@ -161,55 +164,55 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         searchGroup.add(searchEngineRow);
 
         const actionsGroup = new Adw.PreferencesGroup({
-            title: 'Screenshot Actions',
-            description: 'Choose which extra buttons appear in the screenshot UI.',
+            title: _('Screenshot Actions'),
+            description: _('Choose which extra buttons appear in the screenshot UI.'),
         });
         searchPage.add(actionsGroup);
 
         const lensButtonRow = new Adw.SwitchRow({
-            title: 'Show Google Lens button',
-            subtitle: 'Display the Google Lens upload button beside the screenshot controls.',
+            title: _('Show Google Lens button'),
+            subtitle: _('Display the Google Lens upload button beside the screenshot controls.'),
         });
         settings.bind('show-google-lens-button', lensButtonRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         actionsGroup.add(lensButtonRow);
 
         const qrButtonRow = new Adw.SwitchRow({
-            title: 'Show QR code button',
-            subtitle: 'Display the QR scanning button in the screenshot controls.',
+            title: _('Show QR code button'),
+            subtitle: _('Display the QR scanning button in the screenshot controls.'),
         });
         settings.bind('show-qr-button', qrButtonRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         actionsGroup.add(qrButtonRow);
 
         const shakePage = new Adw.PreferencesPage({
-            title: 'Shake',
+            title: _('Shake'),
             icon_name: 'input-mouse-symbolic',
         });
         window.add(shakePage);
 
         const shakeGroup = new Adw.PreferencesGroup({
-            title: 'Shake to search',
-            description: 'Move the mouse rapidly from side to side to open the search overlay.',
+            title: _('Shake to search'),
+            description: _('Move the mouse rapidly from side to side to open the search overlay.'),
         });
         shakePage.add(shakeGroup);
 
         const shakeEnabledRow = new Adw.SwitchRow({
-            title: 'Enable shake detection',
-            subtitle: 'Open the overlay when the pointer is shaken quickly.',
+            title: _('Enable shake detection'),
+            subtitle: _('Open the overlay when the pointer is shaken quickly.'),
         });
         settings.bind('shake-enabled', shakeEnabledRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         shakeGroup.add(shakeEnabledRow);
 
         const disableWithMouseRow = new Adw.SwitchRow({
-            title: 'Disable with external mouse',
-            subtitle: 'Only allow shaking with a touchpad to prevent accidental triggers with physical mice.',
+            title: _('Disable with external mouse'),
+            subtitle: _('Only allow shaking with a touchpad to prevent accidental triggers with physical mice.'),
         });
         settings.bind('disable-shake-with-mouse', disableWithMouseRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         shakeGroup.add(disableWithMouseRow);
 
         shakeGroup.add(this._createSpinRow(settings, {
             key: 'shake-sensitivity',
-            title: 'Sensitivity',
-            subtitle: 'Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard.',
+            title: _('Sensitivity'),
+            subtitle: _('Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard.'),
             min: 1,
             max: 10,
             step: 1,
@@ -241,20 +244,24 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         if (missing.length === 0)
             return null;
 
-        const missingFeatures = [];
-        if (missing.some(item => item.program === 'tesseract'))
-            missingFeatures.push('OCR highlighting');
-        if (missing.some(item => item.program === 'zbarimg'))
-            missingFeatures.push('QR scanning');
+        const missingOcr = missing.some(item => item.program === 'tesseract');
+        const missingQr = missing.some(item => item.program === 'zbarimg');
+        let missingText = '';
+        if (missingOcr && missingQr)
+            missingText = _('Install to enable OCR highlighting and QR scanning.');
+        else if (missingOcr)
+            missingText = _('Install to enable OCR highlighting.');
+        else if (missingQr)
+            missingText = _('Install to enable QR scanning.');
 
         const tooltipLines = [
-            'Runtime Dependencies',
-            ...dependencies.map(item => `${item.program}: ${item.available ? 'Available' : 'Missing'}`),
+            _('Runtime Dependencies'),
+            ...dependencies.map(item => `${item.program}: ${item.available ? _('Available') : _('Missing')}`),
         ];
 
         const row = new Adw.ActionRow({
-            title: `Optional tool missing: ${missing.map(item => item.program).join(', ')}`,
-            subtitle: `Install to enable ${missingFeatures.join(' and ')}.`,
+            title: _('Optional tool missing: %s').format(missing.map(item => item.program).join(', ')),
+            subtitle: missingText,
             tooltip_text: tooltipLines.join('\n'),
         });
         row.add_prefix(new Gtk.Image({
@@ -274,8 +281,8 @@ export default class ShotzyPreferences extends ExtensionPreferences {
     _createLanguageRow(settings, installedLanguages) {
         if (installedLanguages.length === 0) {
             const row = new Adw.ActionRow({
-                title: 'OCR languages',
-                subtitle: `No Tesseract language data found in ${TESSDATA_DIR}.`,
+                title: _('OCR languages'),
+                subtitle: _('No Tesseract language data found in %s.').format(TESSDATA_DIR),
             });
             row.add_prefix(new Gtk.Image({
                 icon_name: 'dialog-warning-symbolic',
@@ -285,7 +292,7 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         }
 
         const row = new Adw.ExpanderRow({
-            title: 'OCR languages',
+            title: _('OCR languages'),
         });
 
         const switches = new Map();
@@ -327,7 +334,7 @@ export default class ShotzyPreferences extends ExtensionPreferences {
     _createColorRow(settings, key, title) {
         const row = new Adw.ActionRow({
             title,
-            subtitle: 'Alpha is supported. Changes apply immediately.',
+            subtitle: _('Alpha is supported. Changes apply immediately.'),
         });
 
         const button = new Gtk.ColorButton({
@@ -341,7 +348,7 @@ export default class ShotzyPreferences extends ExtensionPreferences {
 
         const reset = new Gtk.Button({
             icon_name: 'edit-undo-symbolic',
-            tooltip_text: 'Reset to default',
+            tooltip_text: _('Reset to default'),
             valign: Gtk.Align.CENTER,
         });
         reset.connect('clicked', () => {

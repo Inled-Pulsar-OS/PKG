@@ -6,7 +6,7 @@ import Gio from 'gi://Gio';
 
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, gettext as _, ngettext} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const FLYDROP_BUS = 'es.pulsaros.FlyDrop';
 const FLYDROP_PATH = '/es/pulsaros/FlyDrop';
@@ -54,12 +54,12 @@ class FlyDropIndicator extends PanelMenu.Button {
 
     _buildMenu() {
         // 1. Header Info (Device Name & Status)
-        this._headerItem = new PopupMenu.PopupMenuItem('FlyDrop: Activo', {
+        this._headerItem = new PopupMenu.PopupMenuItem(_('FlyDrop: Active'), {
             reactive: false,
         });
         this.menu.addMenuItem(this._headerItem);
 
-        this._deviceInfoItem = new PopupMenu.PopupMenuItem('Visible como: Pulsar', {
+        this._deviceInfoItem = new PopupMenu.PopupMenuItem(_('Visible as: {name}').replace('{name}', 'Pulsar'), {
             reactive: false,
         });
         this.menu.addMenuItem(this._deviceInfoItem);
@@ -68,7 +68,7 @@ class FlyDropIndicator extends PanelMenu.Button {
 
         // 2. Direct Downloads / Auto Accept Switch
         this._autoAcceptSwitch = new PopupMenu.PopupSwitchMenuItem(
-            'Aceptar descargas directas',
+            _('Accept direct downloads'),
             false
         );
         this._autoAcceptSwitch.connect('toggled', (item, state) => {
@@ -79,21 +79,21 @@ class FlyDropIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         // 3. Action: Change Name / Settings
-        const settingsItem = new PopupMenu.PopupMenuItem('Cambiar nombre del equipo...');
+        const settingsItem = new PopupMenu.PopupMenuItem(_('Change device name...'));
         settingsItem.connect('activate', () => {
             this._callDBusMethod('OpenSettingsDialog');
         });
         this.menu.addMenuItem(settingsItem);
 
         // 3b. Action: Send files (send target selector with a file picker)
-        const sendFilesItem = new PopupMenu.PopupMenuItem('Enviar ficheros...');
+        const sendFilesItem = new PopupMenu.PopupMenuItem(_('Send files...'));
         sendFilesItem.connect('activate', () => {
             this._openSendDialog();
         });
         this.menu.addMenuItem(sendFilesItem);
 
         // 4. Action: Open Downloads Folder
-        const downloadsItem = new PopupMenu.PopupMenuItem('Abrir carpeta de descargas');
+        const downloadsItem = new PopupMenu.PopupMenuItem(_('Open Downloads folder'));
         downloadsItem.connect('activate', () => {
             this._callDBusMethod('OpenDownloadsFolder');
         });
@@ -102,7 +102,7 @@ class FlyDropIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         // 5. Discovered devices summary
-        this._devicesSummaryItem = new PopupMenu.PopupMenuItem('Buscando dispositivos...', {
+        this._devicesSummaryItem = new PopupMenu.PopupMenuItem(_('Searching for devices...'), {
             reactive: false,
         });
         this.menu.addMenuItem(this._devicesSummaryItem);
@@ -163,7 +163,7 @@ class FlyDropIndicator extends PanelMenu.Button {
                     const cfg = JSON.parse(configJson);
 
                     if (cfg.alias) {
-                        this._deviceInfoItem.label.text = `Visible como: ${cfg.alias}`;
+                        this._deviceInfoItem.label.text = _('Visible as: {name}').replace('{name}', cfg.alias);
                     }
                     if (cfg.auto_accept !== undefined) {
                         this._autoAcceptSwitch.setToggleState(Boolean(cfg.auto_accept));
@@ -192,11 +192,11 @@ class FlyDropIndicator extends PanelMenu.Button {
                     const count = devices.length;
 
                     if (count === 0) {
-                        this._devicesSummaryItem.label.text = 'Sin dispositivos cercanos';
+                        this._devicesSummaryItem.label.text = _('No nearby devices');
                     } else if (count === 1) {
-                        this._devicesSummaryItem.label.text = `1 dispositivo: ${devices[0].alias}`;
+                        this._devicesSummaryItem.label.text = _('1 device: {name}').replace('{name}', devices[0].alias);
                     } else {
-                        this._devicesSummaryItem.label.text = `${count} dispositivos detectados`;
+                        this._devicesSummaryItem.label.text = ngettext('{count} device detected', '{count} devices detected', count).replace('{count}', count);
                     }
                 } catch (e) {}
             }

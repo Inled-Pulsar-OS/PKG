@@ -1,6 +1,7 @@
 //! File search, web links and browser history as `Provider`s.
 //! Rows are built without GTK; `search::run_job` adds the open payload on the main thread.
 use crate::category::Category;
+use crate::i18n::{fill, tr};
 use crate::core::provider::{Job, Provider, Query};
 use crate::core::root_search::{Row, RowKind};
 use crate::core::worker::JobKind;
@@ -61,7 +62,7 @@ impl Provider for WebProvider {
         if !query.is_empty() {
             let q = &query.text;
             let url = format!("https://www.google.com/search?q={}", urlencoding::encode(q));
-            return vec![link(&url, &format!("Search '{q}' on the Web"), &format!("Open Google search for '{q}'"))];
+            return vec![link(&url, &fill(tr("Search '{query}' on the Web"), &[("query", q)]), &fill(tr("Open Google search for '{query}'"), &[("query", q)]))];
         }
         [("https://www.google.com", "Google"), ("https://github.com", "GitHub"), ("https://youtube.com", "YouTube"), ("https://wikipedia.org", "Wikipedia")]
             .into_iter()
@@ -94,7 +95,7 @@ impl Provider for HistoryProvider {
         let (raw, limit) = (query.raw.clone(), if web { 6 } else { 3 });
         Some(Job {
             kind: JobKind::History,
-            title: if web { "Web" } else { "Results" },
+            title: if web { tr("Web") } else { tr("Results") },
             run: Box::new(move |ctx| query_browser_history(ctx, &raw, limit).into_iter().map(|r| r.row).collect()),
         })
     }

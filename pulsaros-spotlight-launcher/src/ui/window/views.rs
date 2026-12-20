@@ -1,5 +1,6 @@
 //! Pushed views (snippets, windows, emoji, script output), the row dispatch and the state the extras share.
 //! The logic lives in `crate::core`; the feature files next to this one build the widgets.
+use crate::i18n::tr;
 use super::*;
 use super::args::ArgSet;
 use super::emoji::EMOJI_COLS;
@@ -236,7 +237,7 @@ impl SpotlightWindow {
 
     pub(super) fn pop_view(self: &Rc<Self>) {
         self.leave_view();
-        self.search_entry.set_placeholder_text(Some(self.mode_name()));
+        self.search_entry.set_placeholder_text(Some(&self.mode_name()));
         self.search_entry.set_text("");
         self.search_entry.grab_focus();
         self.do_search(false);
@@ -251,10 +252,10 @@ impl SpotlightWindow {
             View::Emoji => self.fill_emoji(query),
             View::Snippets => {
                 let mut rows: Vec<RowData> = self.x.snippets.borrow().search(query).into_iter().map(snippet_row).collect();
-                let mut c = Row::simple(RowKind::Command, "ui:snippet_create", "Create Snippet", "Snippets", "list-add-symbolic");
-                c.actions = vec![ActionDesc { id: "run".into(), title: "Create Snippet".into(), argv: None }];
+                let mut c = Row::simple(RowKind::Command, "ui:snippet_create", &tr("Create Snippet"), &tr("Snippets"), "list-add-symbolic");
+                c.actions = vec![ActionDesc { id: "run".into(), title: tr("Create Snippet"), argv: None }];
                 rows.push(RowData { row: c, payload: None, calc: None });
-                *self.current.borrow_mut() = only(rows, "Snippets");
+                *self.current.borrow_mut() = only(rows, &tr("Snippets"));
                 self.render(keep);
             }
             View::Windows => {
@@ -262,7 +263,7 @@ impl SpotlightWindow {
                     .into_iter()
                     .map(|row| RowData { row, payload: None, calc: None })
                     .collect();
-                *self.current.borrow_mut() = only(rows, "Windows");
+                *self.current.borrow_mut() = only(rows, &tr("Windows"));
                 self.render(keep);
             }
         }
@@ -277,7 +278,7 @@ impl SpotlightWindow {
         let clip = if uses_clip { self.clip_text() } else { String::new() };
         if let Some(r) = self.x.quicklinks.borrow().resolve_with_clipboard(q, &clip) {
             let mut row = Row::simple(RowKind::Fallback, "quicklink:open", &r.title, &r.url, "web-browser-symbolic");
-            row.actions = vec![ActionDesc { id: "open_url".into(), title: "Open Link".into(), argv: Some(quicklinks::open_argv(&r.url)) }];
+            row.actions = vec![ActionDesc { id: "open_url".into(), title: tr("Open Link"), argv: Some(quicklinks::open_argv(&r.url)) }];
             top.push(RowData { row, payload: None, calc: None });
         }
         top.extend(
@@ -291,10 +292,10 @@ impl SpotlightWindow {
         if top.is_empty() && wins.is_empty() {
             return;
         }
-        let pos = match secs.iter().position(|(t, _)| t == "Results") {
+        let pos = match secs.iter().position(|(t, _)| *t == tr("Results")) {
             Some(p) => p,
             None => {
-                secs.insert(0, ("Results".to_string(), Vec::new()));
+                secs.insert(0, (tr("Results"), Vec::new()));
                 0
             }
         };
@@ -309,15 +310,15 @@ impl SpotlightWindow {
         let id = rd.row.id.as_str();
         if id.starts_with("snippet:") {
             return Some(vec![
-                ua("snippet_paste", "Paste Snippet", shortcuts::label(Act::Run(0)), false),
-                ua("snippet_copy", "Copy Snippet", shortcuts::label(Act::Run(1)), false),
-                ua("snippet_delete", "Delete Snippet", Vec::new(), true),
+                ua("snippet_paste", &tr("Paste Snippet"), shortcuts::label(Act::Run(0)), false),
+                ua("snippet_copy", &tr("Copy Snippet"), shortcuts::label(Act::Run(1)), false),
+                ua("snippet_delete", &tr("Delete Snippet"), Vec::new(), true),
             ]);
         }
         if id.starts_with("window:") {
             return Some(vec![
-                ua("window_activate", "Switch to Window", shortcuts::label(Act::Run(0)), false),
-                ua("window_close", "Close Window", shortcuts::label(Act::Run(1)), true),
+                ua("window_activate", &tr("Switch to Window"), shortcuts::label(Act::Run(0)), false),
+                ua("window_close", &tr("Close Window"), shortcuts::label(Act::Run(1)), true),
             ]);
         }
         None
@@ -337,9 +338,9 @@ impl SpotlightWindow {
         let primary = matches!(action, "open" | "run" | "open_url");
         if id.starts_with("ui:") && primary {
             match id {
-                "ui:snippets" => self.push_view(View::Snippets, "Search snippets\u{2026}"),
-                "ui:emoji" => self.push_view(View::Emoji, "Search emoji\u{2026}"),
-                "ui:windows" => self.push_view(View::Windows, "Switch window\u{2026}"),
+                "ui:snippets" => self.push_view(View::Snippets, &tr("Search snippets\u{2026}")),
+                "ui:emoji" => self.push_view(View::Emoji, &tr("Search emoji\u{2026}")),
+                "ui:windows" => self.push_view(View::Windows, &tr("Switch window\u{2026}")),
                 "ui:snippet_create" => self.snippet_form(),
                 "ui:quicklink_create" => self.quicklink_form(),
                 "ui:quicklink_manage" => self.quicklink_manage(),
@@ -379,7 +380,7 @@ impl SpotlightWindow {
                         },
                         move |_| s.refresh_extras(),
                     );
-                    self.toast("Closing window", None);
+                    self.toast(&tr("Closing window"), None);
                 }
                 _ => return false,
             }

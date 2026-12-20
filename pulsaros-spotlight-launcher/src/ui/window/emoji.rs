@@ -1,4 +1,5 @@
 //! Emoji picker: grid, selection, paste and copy.
+use crate::i18n::{fill, tr};
 use super::views::{ua, View};
 use super::*;
 use crate::core::emoji;
@@ -107,11 +108,11 @@ impl SpotlightWindow {
         let Some(idx) = self.emoji_selected() else { return };
         let Some(e) = self.x.emoji_list.borrow().get(idx).copied() else { return };
         let mut acts = vec![
-            ua(&format!("emoji_paste:{}", e.ch), &format!("Paste {}", e.ch), shortcuts::label(Act::Run(0)), false),
-            ua(&format!("emoji_copy:{}", e.ch), &format!("Copy {}", e.ch), Vec::new(), false),
+            ua(&format!("emoji_paste:{}", e.ch), &fill(tr("Paste {emoji}"), &[("emoji", &e.ch)]), shortcuts::label(Act::Run(0)), false),
+            ua(&format!("emoji_copy:{}", e.ch), &fill(tr("Copy {emoji}"), &[("emoji", &e.ch)]), Vec::new(), false),
         ];
         for v in &e.variants {
-            acts.push(ua(&format!("emoji_paste:{v}"), &format!("Paste {v}  skin tone"), Vec::new(), false));
+            acts.push(ua(&format!("emoji_paste:{v}"), &fill(tr("Paste {emoji}  skin tone"), &[("emoji", v)]), Vec::new(), false));
         }
         *self.panel.all.borrow_mut() = acts;
         let row = Row::simple(RowKind::Command, &format!("emoji:{}", e.ch), &e.name, "", "face-smile-symbolic");

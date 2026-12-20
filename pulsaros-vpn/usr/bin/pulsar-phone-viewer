@@ -8,12 +8,12 @@ Includes:
 - Auto-reconnect & friendly waiting screen
 - Auto-orientation (dynamically adjusts window to landscape/portrait)
 - Phone -> PC audio playback via raw PCM + Web Audio API
-- English fallback & Spanish translation
+- Translated with gettext (domain pulsaros-vpn)
 """
 
 import argparse
+import gettext
 import json
-import locale
 import os
 import sys
 import urllib.request
@@ -24,29 +24,8 @@ gi.require_version('Adw', '1')
 gi.require_version('WebKit', '6.0')
 from gi.repository import Gtk, Adw, WebKit, Gio, GLib
 
-# Locale detection (fallback to English)
-CURRENT_LANG = (os.environ.get("LANG", "") or locale.getdefaultlocale()[0] or "").lower()
-IS_SPANISH = CURRENT_LANG.startswith("es")
-
-TRANSLATIONS_ES = {
-    "Pulsar Phone": "Pulsar Phone",
-    "Back": "Atrás",
-    "Home": "Inicio",
-    "Recent apps": "Aplicaciones recientes",
-    "Reload screen connection": "Recargar conexión de pantalla",
-    "Waiting for phone connection...": "Esperando conexión con el teléfono...",
-    "Open Pulsar Phone on your device and tap 'Stream to PC'": "Abre Pulsar Phone en tu móvil y pulsa en 'Transmitir al PC'",
-    "Phone screen offline": "Pantalla del teléfono desconectada",
-    "Click reload to try again": "Pulsa recargar para volver a intentar",
-    "Screen Connected": "Pantalla Conectada",
-    "Enable phone audio": "Activar sonido del móvil",
-}
-
-
-def _(text: str) -> str:
-    if IS_SPANISH:
-        return TRANSLATIONS_ES.get(text, text)
-    return text
+_t = gettext.translation("pulsaros-vpn", fallback=True)
+_ = _t.gettext
 
 
 class PhoneViewerWindow(Adw.ApplicationWindow):
@@ -111,35 +90,35 @@ class PhoneViewerWindow(Adw.ApplicationWindow):
         btn_back = Gtk.Button(icon_name="go-previous-symbolic")
         btn_back.set_tooltip_text(_("Back"))
         btn_back.add_css_class("flat")
-        btn_back.connect("clicked", lambda _: self.send_key("back"))
+        btn_back.connect("clicked", lambda _btn: self.send_key("back"))
         nav_bar.append(btn_back)
 
         # Home button
         btn_home = Gtk.Button(icon_name="user-home-symbolic")
         btn_home.set_tooltip_text(_("Home"))
         btn_home.add_css_class("flat")
-        btn_home.connect("clicked", lambda _: self.send_key("home"))
+        btn_home.connect("clicked", lambda _btn: self.send_key("home"))
         nav_bar.append(btn_home)
 
         # Recents button
         btn_recents = Gtk.Button(icon_name="view-list-symbolic")
         btn_recents.set_tooltip_text(_("Recent apps"))
         btn_recents.add_css_class("flat")
-        btn_recents.connect("clicked", lambda _: self.send_key("recents"))
+        btn_recents.connect("clicked", lambda _btn: self.send_key("recents"))
         nav_bar.append(btn_recents)
 
         # Reload button
         btn_reload = Gtk.Button(icon_name="view-refresh-symbolic")
         btn_reload.set_tooltip_text(_("Reload screen connection"))
         btn_reload.add_css_class("flat")
-        btn_reload.connect("clicked", lambda _: self.reload_stream())
+        btn_reload.connect("clicked", lambda _btn: self.reload_stream())
         nav_bar.append(btn_reload)
 
         # Explicit audio activation (some WebKit builds require a user gesture)
         btn_audio = Gtk.Button(icon_name="audio-volume-high-symbolic")
         btn_audio.set_tooltip_text(_("Enable phone audio"))
         btn_audio.add_css_class("flat")
-        btn_audio.connect("clicked", lambda _: self.enable_audio())
+        btn_audio.connect("clicked", lambda _btn: self.enable_audio())
         nav_bar.append(btn_audio)
 
         main_box.append(nav_bar)
@@ -205,7 +184,7 @@ class PhoneViewerWindow(Adw.ApplicationWindow):
 
     def load_stream_page(self):
         touch_url = self._get_control_endpoint("touch")
-        waiting_title = _("Waiting for phone connection...")
+        waiting_title = _("Waiting for phone connection…")
         waiting_desc = _("Open Pulsar Phone on your device and tap 'Stream to PC'")
         base_origin = self.stream_url.split("/stream/")[0] if "/stream/" in self.stream_url else "http://127.0.0.1"
 

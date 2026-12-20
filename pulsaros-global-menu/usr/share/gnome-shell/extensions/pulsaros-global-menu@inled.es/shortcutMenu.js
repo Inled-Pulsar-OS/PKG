@@ -7,6 +7,11 @@ import GLib from 'gi://GLib';
 import {MenuBarButton} from './menuBarButton.js';
 import {addBarButton} from './panelBar.js';
 import {sendShortcut} from './keySynth.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+// Labels in the mapping files are English; they are translated when shown.
+// Unknown labels (user mappings, app-specific ones) come back unchanged.
+const tr = item => item.args ? _(item.label).format(...item.args) : _(item.label);
 
 // When an item activates the shell still holds the input grab, and the
 // target window may not have keyboard focus back yet, so synthesizing
@@ -32,7 +37,7 @@ export class ShortcutMenu {
 		if (!mapping)
 			return;
 		mapping.menus.forEach((menu, index) => {
-			const btn = new MenuBarButton(menu.label);
+			const btn = new MenuBarButton(_(menu.label));
 			btn.setItems(this._toSpecs(menu.items));
 			addBarButton(`${this._uuid}-shortcut-${index}`, btn, 1 + index);
 			this._buttons.push(btn);
@@ -65,12 +70,12 @@ export class ShortcutMenu {
 			if (item.separator)
 				return {separator: true};
 			if (item.items)
-				return {label: item.label, children: this._toSpecs(item.items)};
+				return {label: tr(item), children: this._toSpecs(item.items)};
 			if (item.shortcut)
-				return {label: item.label, onActivate: () => this._fireShortcut(item.shortcut)};
+				return {label: tr(item), onActivate: () => this._fireShortcut(item.shortcut)};
 			// Placeholder: the mapping records the item but no usable
 			// accelerator for it, so show it greyed out rather than lie
-			return {label: item.label, enabled: false};
+			return {label: tr(item), enabled: false};
 		});
 	}
 

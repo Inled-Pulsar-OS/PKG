@@ -6,6 +6,7 @@ import {
   launchAppearanceSettings,
 } from "@/modules/core/api";
 import { SETTINGS_CARDS, type SettingsCard } from "../constants";
+import { t } from "@/modules/i18n";
 
 interface SettingsPageProps {
   onContinue: () => void;
@@ -41,10 +42,10 @@ export function SettingsPage({ onContinue, onBack }: SettingsPageProps) {
       <div className="screen-enter glass flex h-[88vh] max-h-[740px] w-full max-w-[860px] flex-col overflow-hidden">
         <header className="flex shrink-0 flex-col items-center px-8 pt-12 pb-2 select-none">
           <h1 className="text-center text-[26px] font-semibold leading-tight text-text-primary sm:text-[30px]">
-            Settings you might like
+            {t("Settings you might like")}
           </h1>
           <p className="mt-2.5 max-w-130 text-center text-[14px] leading-relaxed text-text-secondary sm:text-[15px]">
-            Quick access to the most useful settings in Pulsar OS.
+            {t("Quick access to the most useful settings in Pulsar OS.")}
           </p>
         </header>
 
@@ -63,10 +64,10 @@ export function SettingsPage({ onContinue, onBack }: SettingsPageProps) {
                   </div>
                   <div>
                     <div className="text-[15px] font-semibold text-text-primary">
-                      {card.title}
+                      {t(card.title)}
                     </div>
                     <p className="mt-1 text-[12px] leading-snug text-text-secondary">
-                      {card.description}
+                      {t(card.description)}
                     </p>
                   </div>
                 </button>
@@ -77,10 +78,10 @@ export function SettingsPage({ onContinue, onBack }: SettingsPageProps) {
 
         <footer className="flex shrink-0 items-center justify-between border-t border-separator px-6 py-3.5 sm:px-8 sm:py-4">
           <button className="btn-secondary" onClick={onBack}>
-            Back
+            {t("Back")}
           </button>
           <button className="btn-primary" onClick={onContinue}>
-            Continue
+            {t("Continue")}
           </button>
         </footer>
       </div>

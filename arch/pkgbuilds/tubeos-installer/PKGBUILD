@@ -1,12 +1,13 @@
 # Maintainer: Pulsar OS Team <team@pulsaros.io>
 pkgname=tubeos-installer
 pkgver=0.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="Tube OS Web Installer - headless installation via browser"
 arch=('any')
 url="https://github.com/Inled-Pulsar-OS"
 license=('Apache-2.0')
 depends=('python' 'python-fastapi' 'uvicorn' 'python-qrcode' 'parted' 'rsync')
+makedepends=('gettext' 'python')
 source=()
 sha256sums=()
 
@@ -18,4 +19,6 @@ package() {
   if [ -d "$_src/etc" ]; then
     cp -r "$_src/etc" "$pkgdir/"
   fi
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build tubeos-installer "$pkgdir"
 }

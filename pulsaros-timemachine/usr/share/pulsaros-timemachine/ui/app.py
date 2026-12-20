@@ -5,6 +5,7 @@ snapshots that `pulsaros-snapshot` takes (btrfs). Nothing is copied anywhere:
 a snapshot is instant and only costs the space of what changed afterwards."""
 
 import datetime
+import gettext
 import json
 import os
 import re
@@ -23,35 +24,25 @@ SNAP = os.environ.get('PULSAR_TM_SNAP', 'pkexec /usr/bin/pulsaros-snapshot').spl
 APP_ID = 'org.pulsaros.TimeMachine'
 MIGRATED = '/var/lib/pulsaros-timemachine/migrated-v2'
 
+
+_t = gettext.translation('pulsaros-timemachine', fallback=True)
+_ = _t.gettext
+
+
+def N_(text):
+    """Marks a string for translation without translating it yet (it is translated when shown)."""
+    return text
+
+
 REASONS = {
-    'pacman': 'Before a system update',
-    'apt': 'Before a system update',
-    'manual': 'Created by hand',
-    'promote': 'Before a restore',
+    'pacman': N_('Before a system update'),
+    'apt': N_('Before a system update'),
+    'manual': N_('Created by hand'),
+    'promote': N_('Before a restore'),
 }
 
 
-ES = {'Create snapshot now': 'Crear snapshot ahora', 'Back to how the system was before an update. Your files in /home are never touched.': 'Vuelve a cómo estaba el sistema antes de una actualización. Tus archivos de /home no se tocan nunca.', 'Space': 'Espacio', 'System disk': 'Disco del sistema', 'Automatic snapshots before updates': 'Snapshots automáticos antes de actualizar', 'Limits': 'Límites', 'Snapshots': 'Snapshots', '{free} free of {total}': '{free} libres de {total}', 'Could not read the snapshots': 'No se pudieron leer los snapshots', 'No permission': 'Sin permisos', 'No snapshots yet': 'Aún no hay snapshots', 'One is created automatically before the next update.': 'Se crea uno automáticamente antes de la próxima actualización.', 'In use': 'En uso', 'Keep (never deleted automatically)': 'Conservar (no se borra solo)', 'Restore': 'Restaurar', 'Delete': 'Eliminar', 'Before a system update': 'Antes de actualizar el sistema', 'Created by hand': 'Creado a mano', 'Before a restore': 'Estado anterior a una restauración', 'Snapshot': 'Snapshot', 'Snapshot created': 'Snapshot creado', 'Snapshot deleted': 'Snapshot eliminado', 'Restarting…': 'Reiniciando…', 'Could not: {err}': 'No se pudo: {err}', 'error': 'error', 'Cancel': 'Cancelar', 'Delete this snapshot?': '¿Eliminar este snapshot?', 'The snapshot of {date} is deleted and the space it used is freed. This cannot be undone.': 'Se borra el snapshot del {date} y se libera el espacio que ocupaba. No se puede deshacer.', 'Restore this snapshot?': '¿Restaurar este snapshot?', 'The system goes back to how it was on {date} and the computer restarts. The current state is kept as a snapshot, and your files in /home do not change.': 'El sistema volverá a cómo estaba el {date} y se reiniciará el equipo. El estado actual se guarda como snapshot, y tus archivos de /home no cambian.', 'Restore and restart': 'Restaurar y reiniciar', 'Time Machine has changed': 'Time Machine ha cambiado', 'It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it.\n\nThe previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or cloud have not been touched: you can still open them with restic.': 'Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\nSe ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic.', 'Got it': 'Entendido', 'Keeps the last {keep}, at most {days} days old, and leaves at least {gb} GB free': 'Se conservan los últimos {keep}, de como mucho {days} días, y se dejan libres al menos {gb} GB'}
-
-
-def _lang():
-    for name in GLib.get_language_names():
-        if name.startswith('es'):
-            return 'es'
-        if name.startswith('en') or name == 'C':
-            return 'en'
-    return 'en'
-
-
-LANG = _lang()
-
-
-def _(text):
-    """English is the language of the code (and the fallback); Spanish is the table above."""
-    return ES.get(text, text) if LANG == 'es' else text
-
-
-NOTICE = ("It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, "
+NOTICE = N_("It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, "
           "which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it."
           "\n\nThe previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or "
           "cloud have not been touched: you can still open them with restic.")
@@ -126,7 +117,7 @@ class Window(Adw.ApplicationWindow):
         disk.add(self.policy_row)
         page.add(disk)
 
-        self.group = Adw.PreferencesGroup(title='Snapshots')
+        self.group = Adw.PreferencesGroup(title=_('Snapshots'))
         page.add(self.group)
         self.rows = []
 
@@ -163,7 +154,7 @@ class Window(Adw.ApplicationWindow):
     def _load(self):
         ok, out, err = run(['list', '--json'])
         snaps = json.loads(out) if ok and out.strip() else None
-        ok2, status, _ = run(['status'])
+        ok2, status, _err = run(['status'])
         GLib.idle_add(self._show, snaps, err, status if ok2 else '')
 
     def _show(self, snaps, err, status):
@@ -201,7 +192,7 @@ class Window(Adw.ApplicationWindow):
             self.rows.append(self.make_row(s))
 
     def make_row(self, s):
-        row = Adw.ActionRow(title=when(s['date']), subtitle=_(REASONS.get(s['reason'], s['reason'] or 'Snapshot')))
+        row = Adw.ActionRow(title=when(s['date']), subtitle=_(REASONS.get(s['reason'], s['reason'] or N_('Snapshot'))))
         img = Gtk.Image.new_from_icon_name('pulsaros-timemachine')
         img.set_pixel_size(40)
         row.add_prefix(img)

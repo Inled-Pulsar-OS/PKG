@@ -2,7 +2,7 @@ import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import {ShortcutStore} from './shortcutStore.js';
 import {ApplicationsPage} from './prefsPages/applicationsPage.js';
@@ -12,30 +12,30 @@ export default class GlobalMenuPreferences extends ExtensionPreferences {
 	fillPreferencesWindow(window) {
 		const settings = this.getSettings();
 
-		const page = new Adw.PreferencesPage({title: 'General', icon_name: 'preferences-system-symbolic'});
-		const group = new Adw.PreferencesGroup({title: 'Menus'});
+		const page = new Adw.PreferencesPage({title: _('General'), icon_name: 'preferences-system-symbolic'});
+		const group = new Adw.PreferencesGroup({title: _('Menus')});
 		page.add(group);
 
 		const fallbackRow = new Adw.SwitchRow({
-			title: 'Fallback menu',
-			subtitle: 'Show a generic app name, File, Edit, Go and Window menu for apps that have none of their own',
+			title: _('Fallback menu'),
+			subtitle: _('Show a generic app name, File, Edit, Go and Window menu for apps that have none of their own'),
 		});
 		settings.bind('enable-fallback-menu', fallbackRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 		group.add(fallbackRow);
 
 		const shortcutRow = new Adw.SwitchRow({
-			title: 'Shortcut menus',
-			subtitle: 'For supported apps without a menu of their own, show curated menus that send the app\'s real keyboard shortcuts',
+			title: _('Shortcut menus'),
+			subtitle: _('For supported apps without a menu of their own, show curated menus that send the app\'s real keyboard shortcuts'),
 		});
 		settings.bind('shortcut-menus-enabled', shortcutRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 		group.add(shortcutRow);
 
-		const devGroup = new Adw.PreferencesGroup({title: 'Development'});
+		const devGroup = new Adw.PreferencesGroup({title: _('Development')});
 		page.add(devGroup);
 
 		const debugRow = new Adw.SwitchRow({
-			title: 'Debug shortcut menus',
-			subtitle: 'Log shortcut-menu resolution and key synthesis to the journal',
+			title: _('Debug shortcut menus'),
+			subtitle: _('Log shortcut-menu resolution and key synthesis to the journal'),
 		});
 		settings.bind('debug-shortcut-menus', debugRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 		devGroup.add(debugRow);

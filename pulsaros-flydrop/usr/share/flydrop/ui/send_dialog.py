@@ -24,7 +24,7 @@ import dbus
 import dbus.mainloop.glib
 dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 
-from ui.i18n import _
+from ui.i18n import _, ngettext
 
 
 def get_clipboard_text_fallback():
@@ -57,7 +57,7 @@ class SendDialogWindow(Adw.Window):
         # Default to MODE_FILES when opened manually without specific text:
         self.current_mode = self.MODE_CLIPBOARD if (self.text_content and not self.files_list) else self.MODE_FILES
 
-        self.set_title(_("send"))
+        self.set_title(_("Send..."))
         self.set_default_size(480, 560)
         self.set_resizable(False)
 
@@ -74,10 +74,10 @@ class SendDialogWindow(Adw.Window):
         # Header Title
         header_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         title = Gtk.Label()
-        title.set_markup(f"<span size='large' weight='bold'>{_('send')}</span>")
+        title.set_markup(f"<span size='large' weight='bold'>{GLib.markup_escape_text(_('Send...'))}</span>")
         header_box.append(title)
 
-        self.subtitle = Gtk.Label(label=_("nearby_devices_subtitle"))
+        self.subtitle = Gtk.Label(label=_("LocalSend & FlyDrop devices detected on Wi-Fi"))
         self.subtitle.add_css_class("dim-label")
         header_box.append(self.subtitle)
         main_box.append(header_box)
@@ -87,11 +87,11 @@ class SendDialogWindow(Adw.Window):
         mode_box.set_halign(Gtk.Align.CENTER)
         mode_box.add_css_class("linked")
 
-        self.btn_mode_clipboard = Gtk.ToggleButton(label=_("clipboard"))
+        self.btn_mode_clipboard = Gtk.ToggleButton(label=_("Clipboard"))
         self.btn_mode_clipboard.connect("toggled", self.on_mode_toggled, self.MODE_CLIPBOARD)
         mode_box.append(self.btn_mode_clipboard)
 
-        self.btn_mode_files = Gtk.ToggleButton(label=_("file_plural").capitalize())
+        self.btn_mode_files = Gtk.ToggleButton(label=_("Files"))
         self.btn_mode_files.connect("toggled", self.on_mode_toggled, self.MODE_FILES)
         mode_box.append(self.btn_mode_files)
 
@@ -104,7 +104,7 @@ class SendDialogWindow(Adw.Window):
         # Page 1: Clipboard Card
         clip_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self.clip_card = Adw.PreferencesGroup()
-        self.clip_card.set_title(_("clipboard_content"))
+        self.clip_card.set_title(_("Clipboard Content"))
 
         self.clip_preview_row = Adw.ActionRow()
         self.clip_preview_row.set_subtitle_lines(3)
@@ -112,7 +112,7 @@ class SendDialogWindow(Adw.Window):
 
         clip_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         clip_actions.set_halign(Gtk.Align.END)
-        btn_refresh_clip = Gtk.Button(label=_("refresh"))
+        btn_refresh_clip = Gtk.Button(label=_("Refresh"))
         btn_refresh_clip.add_css_class("flat")
         btn_refresh_clip.connect("clicked", lambda b: self.refresh_clipboard())
         clip_actions.append(btn_refresh_clip)
@@ -124,14 +124,14 @@ class SendDialogWindow(Adw.Window):
         # Page 2: Files Card
         files_page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         self.files_card = Adw.PreferencesGroup()
-        self.files_card.set_title(_("file_plural").capitalize())
+        self.files_card.set_title(_("Files"))
 
         self.files_summary_row = Adw.ActionRow()
         self.files_card.add(self.files_summary_row)
 
         files_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         files_actions.set_halign(Gtk.Align.END)
-        self.pick_btn = Gtk.Button(label=_("pick_files"))
+        self.pick_btn = Gtk.Button(label=_("Choose files..."))
         self.pick_btn.add_css_class("suggested-action")
         self.pick_btn.add_css_class("pill")
         self.pick_btn.connect("clicked", self.on_pick_files_clicked)
@@ -145,7 +145,7 @@ class SendDialogWindow(Adw.Window):
 
         # Discovered Devices Header
         dev_header = Gtk.Label()
-        dev_header.set_markup(f"<b>{_('nearby_devices')}</b>")
+        dev_header.set_markup(f"<b>{GLib.markup_escape_text(_('Nearby Devices'))}</b>")
         dev_header.set_halign(Gtk.Align.START)
         main_box.append(dev_header)
 
@@ -164,7 +164,7 @@ class SendDialogWindow(Adw.Window):
         bottom_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         bottom_box.set_halign(Gtk.Align.CENTER)
 
-        self.scan_btn = Gtk.Button(label=_("scanning"))
+        self.scan_btn = Gtk.Button(label=_("Scanning local network..."))
         self.scan_btn.add_css_class("pill")
         self.scan_btn.connect("clicked", self.on_rescan_clicked)
         bottom_box.append(self.scan_btn)
@@ -232,21 +232,21 @@ class SendDialogWindow(Adw.Window):
             if len(preview) > 100:
                 preview = preview[:97] + "..."
             self.clip_preview_row.set_title(GLib.markup_escape_text(preview))
-            self.clip_preview_row.set_subtitle(f"{len(self.text_content)} {_('characters')}")
+            self.clip_preview_row.set_subtitle(ngettext("{count} character", "{count} characters", len(self.text_content)).format(count=len(self.text_content)))
         else:
-            self.clip_preview_row.set_title(_("empty_clipboard"))
-            self.clip_preview_row.set_subtitle(_("empty_clipboard_hint"))
+            self.clip_preview_row.set_title(_("Clipboard is empty"))
+            self.clip_preview_row.set_subtitle(_("Copy any text on your computer to send it"))
 
         # Update Files Card
         if self.files_list:
             cnt = len(self.files_list)
             first = os.path.basename(self.files_list[0])
-            summary = f"{first}" if cnt == 1 else f"{first} (+{cnt-1} {_('file_plural')})"
+            summary = first if cnt == 1 else ngettext("{name} (+{count} more file)", "{name} (+{count} more files)", cnt - 1).format(name=first, count=cnt - 1)
             self.files_summary_row.set_title(summary)
-            self.files_summary_row.set_subtitle(f"{cnt} {_('files_prepared')}")
+            self.files_summary_row.set_subtitle(ngettext("{count} file selected", "{count} files selected", cnt).format(count=cnt))
         else:
-            self.files_summary_row.set_title(_("no_files_selected"))
-            self.files_summary_row.set_subtitle(_("no_files_hint"))
+            self.files_summary_row.set_title(_("No files selected"))
+            self.files_summary_row.set_subtitle(_("Click 'Choose files' to select from your system"))
 
     def _trigger_scan(self):
         try:
@@ -277,15 +277,15 @@ class SendDialogWindow(Adw.Window):
 
         if not self.devices_data:
             empty_row = Adw.ActionRow()
-            empty_row.set_title(_("no_devices"))
-            empty_row.set_subtitle(_("scanning"))
+            empty_row.set_title(_("No devices found nearby"))
+            empty_row.set_subtitle(_("Scanning local network..."))
             empty_row.set_sensitive(False)
             self.list_box.append(empty_row)
             return
 
         for dev in self.devices_data:
             row = Adw.ActionRow()
-            row.set_title(dev.get("alias", "Dispositivo"))
+            row.set_title(dev.get("alias", _("Device")))
             row.set_subtitle(f"{dev.get('ip')} • {dev.get('deviceModel', 'LocalSend')}")
 
             dtype = dev.get("deviceType", "desktop")
@@ -303,7 +303,7 @@ class SendDialogWindow(Adw.Window):
 
     def on_pick_files_clicked(self, btn):
         dialog = Gtk.FileDialog()
-        dialog.set_title(_("add_files"))
+        dialog.set_title(_("Add files"))
         try:
             dialog.open_multiple(self, None, self._on_files_picked)
         except Exception as e:
@@ -339,8 +339,8 @@ class SendDialogWindow(Adw.Window):
         # Determine what to send according to active mode
         if self.current_mode == self.MODE_CLIPBOARD:
             if not self.text_content:
-                dialog = Adw.MessageDialog.new(self, _("empty_clipboard"), _("empty_clipboard_alert"))
-                dialog.add_response("ok", _("understood"))
+                dialog = Adw.MessageDialog.new(self, _("Clipboard is empty"), _("Copy text to clipboard or switch to the Files tab."))
+                dialog.add_response("ok", _("Understood"))
                 dialog.present()
                 return
             try:

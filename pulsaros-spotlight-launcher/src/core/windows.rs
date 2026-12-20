@@ -1,4 +1,5 @@
 //! Window switcher logic: ranking and row conversion for windows reported by the Shell extension.
+use crate::i18n::{fill, tr};
 use super::frecency::Frecency;
 use super::ranker::{self, Item};
 use super::root_search::{ActionDesc, Row, RowKind};
@@ -56,7 +57,7 @@ pub fn rank<'a>(query: &str, windows: &'a [WindowEntry], frecency: &Frecency, no
 pub fn to_row(w: &WindowEntry) -> Row {
     let class = if w.wm_class.is_empty() { &w.app_id } else { &w.wm_class };
     let sub = match w.workspace.parse::<i32>() {
-        Ok(n) if n >= 0 => format!("{class} - Workspace {}", n + 1),
+        Ok(n) if n >= 0 => fill(tr("{app} - Workspace {number}"), &[("app", class), ("number", &(n + 1).to_string())]),
         _ => class.to_string(),
     };
     let icon = if w.app_id.is_empty() {
@@ -66,10 +67,10 @@ pub fn to_row(w: &WindowEntry) -> Row {
     };
     let title = if w.title.is_empty() { class.clone() } else { w.title.clone() };
     let mut r = Row::simple(RowKind::App, &w.row_id(), &title, &sub, &icon);
-    r.breadcrumb = "Windows".into();
+    r.breadcrumb = tr("Windows");
     r.actions = vec![
-        ActionDesc { id: "window_activate".into(), title: "Switch to Window".into(), argv: None },
-        ActionDesc { id: "window_close".into(), title: "Close Window".into(), argv: None },
+        ActionDesc { id: "window_activate".into(), title: tr("Switch to Window"), argv: None },
+        ActionDesc { id: "window_close".into(), title: tr("Close Window"), argv: None },
     ];
     r
 }

@@ -1,0 +1,4 @@
+{
+  "domain": "pulsaros-airpods",
+  "sources": [ {"kind": "js", "files": ["gnome-shell-extension/*.js"]} ]
+}

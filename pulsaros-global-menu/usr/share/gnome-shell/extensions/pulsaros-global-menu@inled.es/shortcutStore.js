@@ -13,6 +13,10 @@ import GLib from 'gi://GLib';
 
 import {parseAccelerator} from './keySynth.js';
 
+// Marks a string for translation; shortcutMenu.js translates it when it is shown
+// (this module also loads in the preferences process, which has no shell gettext).
+const N_ = s => s;
+
 function readJson(file, warnings) {
 	try {
 		const [ok, bytes] = file.load_contents(null);
@@ -180,57 +184,57 @@ export function makeMacAppMapping(win, focusApp) {
 		identifiers: [appName.toLowerCase()],
 		menus: [
 			{
-				label: 'File',
+				label: N_('File'),
 				items: [
-					{label: 'New', shortcut: '<Ctrl>N'},
-					{label: 'Open…', shortcut: '<Ctrl>O'},
+					{label: N_('New'), shortcut: '<Ctrl>N'},
+					{label: N_('Open…'), shortcut: '<Ctrl>O'},
 					{separator: true},
-					{label: 'Close Window', shortcut: '<Ctrl>W'},
-					{label: 'Save', shortcut: '<Ctrl>S'},
-					{label: 'Save As…', shortcut: '<Ctrl><Shift>S'},
+					{label: N_('Close Window'), shortcut: '<Ctrl>W'},
+					{label: N_('Save'), shortcut: '<Ctrl>S'},
+					{label: N_('Save As…'), shortcut: '<Ctrl><Shift>S'},
 					{separator: true},
-					{label: 'Print…', shortcut: '<Ctrl>P'}
+					{label: N_('Print…'), shortcut: '<Ctrl>P'}
 				]
 			},
 			{
-				label: 'Edit',
+				label: N_('Edit'),
 				items: [
-					{label: 'Undo', shortcut: '<Ctrl>Z'},
-					{label: 'Redo', shortcut: '<Ctrl><Shift>Z'},
+					{label: N_('Undo'), shortcut: '<Ctrl>Z'},
+					{label: N_('Redo'), shortcut: '<Ctrl><Shift>Z'},
 					{separator: true},
-					{label: 'Cut', shortcut: '<Ctrl>X'},
-					{label: 'Copy', shortcut: '<Ctrl>C'},
-					{label: 'Paste', shortcut: '<Ctrl>V'},
-					{label: 'Select All', shortcut: '<Ctrl>A'},
+					{label: N_('Cut'), shortcut: '<Ctrl>X'},
+					{label: N_('Copy'), shortcut: '<Ctrl>C'},
+					{label: N_('Paste'), shortcut: '<Ctrl>V'},
+					{label: N_('Select All'), shortcut: '<Ctrl>A'},
 					{separator: true},
-					{label: 'Find…', shortcut: '<Ctrl>F'},
-					{label: 'Find Next', shortcut: '<Ctrl>G'},
-					{label: 'Find Previous', shortcut: '<Ctrl><Shift>G'}
+					{label: N_('Find…'), shortcut: '<Ctrl>F'},
+					{label: N_('Find Next'), shortcut: '<Ctrl>G'},
+					{label: N_('Find Previous'), shortcut: '<Ctrl><Shift>G'}
 				]
 			},
 			{
-				label: 'View',
+				label: N_('View'),
 				items: [
-					{label: 'Enter Full Screen', shortcut: '<Ctrl><Super>F'},
+					{label: N_('Enter Full Screen'), shortcut: '<Ctrl><Super>F'},
 					{separator: true},
-					{label: 'Zoom In', shortcut: '<Ctrl>plus'},
-					{label: 'Zoom Out', shortcut: '<Ctrl>minus'},
-					{label: 'Actual Size', shortcut: '<Ctrl>0'}
+					{label: N_('Zoom In'), shortcut: '<Ctrl>plus'},
+					{label: N_('Zoom Out'), shortcut: '<Ctrl>minus'},
+					{label: N_('Actual Size'), shortcut: '<Ctrl>0'}
 				]
 			},
 			{
-				label: 'Window',
+				label: N_('Window'),
 				items: [
-					{label: 'Minimize', shortcut: '<Ctrl>M'},
-					{label: 'Zoom', shortcut: '<Ctrl><Alt>Return'},
+					{label: N_('Minimize'), shortcut: '<Ctrl>M'},
+					{label: N_('Zoom'), shortcut: '<Ctrl><Alt>Return'},
 					{separator: true},
-					{label: 'Bring All to Front', shortcut: '<Super>Tab'}
+					{label: N_('Bring All to Front'), shortcut: '<Super>Tab'}
 				]
 			},
 			{
-				label: 'Help',
+				label: N_('Help'),
 				items: [
-					{label: `${appName} Help`, shortcut: 'F1'}
+					{label: N_('%s Help'), args: [appName], shortcut: 'F1'}
 				]
 			}
 		]

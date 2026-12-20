@@ -1,0 +1,12 @@
+{
+  "domain": "pulsar-dmg-viewer",
+  "sources": [
+    {"kind": "python", "files": [
+      "usr/bin/pulsar-dmg-viewer",
+      "usr/bin/pulsar-apps-viewer",
+      "usr/bin/pulsar-runtime-downloader",
+      "usr/share/nautilus-python/extensions/*.py"
+    ]}
+  ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

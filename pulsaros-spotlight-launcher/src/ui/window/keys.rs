@@ -1,4 +1,5 @@
 //! Keyboard and pointer handling, including bar-mode keys.
+use crate::i18n::{fill, tr};
 use super::*;
 
 impl SpotlightWindow {
@@ -90,7 +91,7 @@ impl SpotlightWindow {
             self.nav_apply(NavEvent::ParentDir);
             let after = self.nav.borrow().dir().map(str::to_string);
             if let Some(parent) = after.filter(|p| Some(p) != before.as_ref()) {
-                self.search_entry.set_placeholder_text(Some(&format!("Browsing: {}", parent)));
+                self.search_entry.set_placeholder_text(Some(&fill(tr("Browsing: {path}"), &[("path", &parent)])));
                 self.do_search(false);
                 return glib::Propagation::Stop;
             }

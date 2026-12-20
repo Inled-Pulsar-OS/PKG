@@ -8,6 +8,12 @@
 (function () {
   "use strict";
 
+  // Translated UI strings injected by viewer.py (English text is the key).
+  var I18N = {};
+  function t(s) {
+    return Object.prototype.hasOwnProperty.call(I18N, s) ? I18N[s] : s;
+  }
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -229,7 +235,7 @@
         var meta = [];
         if (note.date) meta.push(escapeHtml(note.date));
         if (note.channel) meta.push(escapeHtml(note.channel));
-        if (note.important) meta.push("destacado");
+        if (note.important) meta.push(t("Important"));
         var metaHtml = meta.length
           ? '<p class="note-meta">' + meta.join(" · ") + "</p>"
           : "";
@@ -273,7 +279,7 @@
       }
       var roleHtml = "";
       if (c.role) {
-        roleHtml = '<div class="contributor-role" title="' + escapeHtml(c.role) + '">' + escapeHtml(c.role) + '</div>';
+        roleHtml = '<div class="contributor-role" title="' + escapeHtml(t(c.role)) + '">' + escapeHtml(t(c.role)) + '</div>';
       }
       return (
         '<div class="contributor-card">' +
@@ -291,8 +297,8 @@
       '<section class="contributors-section">' +
         '<hr class="note-sep">' +
         '<div class="contributors-header">' +
-          '<h2>The people behind Pulsar OS</h2>' +
-          '<p class="contributors-desc">When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!</p>' +
+          '<h2>' + escapeHtml(t("The people behind Pulsar OS")) + '</h2>' +
+          '<p class="contributors-desc">' + escapeHtml(t("When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!")) + '</p>' +
         '</div>' +
         '<div class="contributors-grid">' + cards + '</div>' +
       '</section>'
@@ -303,11 +309,17 @@
     var payloadEl = document.getElementById("payload");
     var content = document.getElementById("content");
     if (!payloadEl || !content) return;
+    var i18nEl = document.getElementById("i18n-payload");
+    if (i18nEl) {
+      try {
+        I18N = JSON.parse(i18nEl.textContent) || {};
+      } catch (err) {}
+    }
     var payload;
     try {
       payload = JSON.parse(payloadEl.textContent);
     } catch (err) {
-      content.innerHTML = "<p>Could not read the release notes.</p>";
+      content.innerHTML = "<p>" + escapeHtml(t("Could not read the release notes.")) + "</p>";
       return;
     }
     var contribEl = document.getElementById("contributors-payload");

@@ -16,7 +16,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 
-import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import { ExtensionPreferences, gettext as _, ngettext } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
 import { ConfigStore, TAB_DEFS, FEATURE_DEFS, WALLPAPER_DEFAULTS, ENHANCE_AUTO, ENHANCE_RANGE, normalizeHex, BLUR_PRESETS, BLUR_RADIUS_RANGE, BLUR_DEFAULTS } from './src/helpers/config.js';
 
@@ -28,7 +28,7 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         const config = new ConfigStore();
 
         const page = new Adw.PreferencesPage({
-            title: 'NotchNux',
+            title: _('NotchNux'),
             icon_name: 'preferences-system-symbolic',
         });
         window.add(page);
@@ -49,13 +49,13 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // ---- Appearance: accent colour ----
     _addAppearanceGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Appearance',
-            description: 'Accent colour applied across the dashboard. Changes take effect instantly.',
+            title: _('Appearance'),
+            description: _('Accent colour applied across the dashboard. Changes take effect instantly.'),
         });
         page.add(group);
 
         // Preset swatches. Clicking one commits it and syncs the picker/entry.
-        const swatchRow = new Adw.ActionRow({ title: 'Presets' });
+        const swatchRow = new Adw.ActionRow({ title: _('Presets') });
         const swatchBox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
             spacing: 6,
@@ -118,8 +118,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Native colour picker row.
         const pickerRow = new Adw.ActionRow({
-            title: 'Custom colour',
-            subtitle: 'Pick any colour with the system dialog',
+            title: _('Custom colour'),
+            subtitle: _('Pick any colour with the system dialog'),
         });
         {
             const rgba = new Gdk.RGBA();
@@ -138,8 +138,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Manual hex entry row.
         const hexRow = new Adw.ActionRow({
-            title: 'Hex value',
-            subtitle: 'e.g. #7aa2ff',
+            title: _('Hex value'),
+            subtitle: _('e.g. #7aa2ff'),
         });
         const commitHex = () => {
             const norm = normalizeHex(hexEntry.get_text());
@@ -166,16 +166,16 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // config.setBlur(); the shell watches the file and re-applies live.
     _addBlurGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Glass & Blur',
-            description: 'Frost the backdrop behind the notch. Apple/Samsung-style glass presets, with separate blur strength for the collapsed pill and the open dashboard.',
+            title: _('Glass & Blur'),
+            description: _('Frost the backdrop behind the notch. Apple/Samsung-style glass presets, with separate blur strength for the collapsed pill and the open dashboard.'),
         });
         page.add(group);
 
         // Master enable. When off, the rows below are dimmed but still visible so
         // the user can see what they'll get.
         const enableRow = new Adw.SwitchRow({
-            title: 'Enable blur',
-            subtitle: 'Composite a live gaussian blur of the wallpaper/windows behind the panel.',
+            title: _('Enable blur'),
+            subtitle: _('Composite a live gaussian blur of the wallpaper/windows behind the panel.'),
             active: config.blur.enabled,
         });
         group.add(enableRow);
@@ -185,10 +185,10 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         const presetIds = BLUR_PRESETS.map(p => p.id);
         const presetModel = new Gtk.StringList();
         for (const p of BLUR_PRESETS)
-            presetModel.append(p.label);
+            presetModel.append(_(p.label));
         const presetRow = new Adw.ComboRow({
-            title: 'Glass style',
-            subtitle: BLUR_PRESETS[Math.max(0, presetIds.indexOf(config.blur.preset))].description,
+            title: _('Glass style'),
+            subtitle: _(BLUR_PRESETS[Math.max(0, presetIds.indexOf(config.blur.preset))].description),
             model: presetModel,
             selected: Math.max(0, presetIds.indexOf(config.blur.preset)),
         });
@@ -200,7 +200,7 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
             if (syncing) return;
             const p = BLUR_PRESETS[presetRow.get_selected()];
             if (!p) return;
-            presetRow.set_subtitle(p.description);
+            presetRow.set_subtitle(_(p.description));
             // A preset is a full look: commit its id *and* its recommended
             // strengths in one write, then move the sliders to match.
             config.setBlur({
@@ -217,8 +217,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // Per-state radius sliders. SpinRow over the shared range; step of 2 so
         // the value moves in visible increments.
         const collapsedRow = new Adw.SpinRow({
-            title: 'Collapsed blur',
-            subtitle: 'Blur strength while the notch is a pill.',
+            title: _('Collapsed blur'),
+            subtitle: _('Blur strength while the notch is a pill.'),
             adjustment: new Gtk.Adjustment({
                 lower: BLUR_RADIUS_RANGE.min,
                 upper: BLUR_RADIUS_RANGE.max,
@@ -234,8 +234,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         });
 
         const expandedRow = new Adw.SpinRow({
-            title: 'Expanded blur',
-            subtitle: 'Blur strength while the dashboard is open.',
+            title: _('Expanded blur'),
+            subtitle: _('Blur strength while the dashboard is open.'),
             adjustment: new Gtk.Adjustment({
                 lower: BLUR_RADIUS_RANGE.min,
                 upper: BLUR_RADIUS_RANGE.max,
@@ -256,11 +256,11 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // off. Wrapped in the same guard so the slider/combo moves don't each
         // re-write config on top of the batched reset.
         const resetRow = new Adw.ActionRow({
-            title: 'Reset glass & blur',
-            subtitle: 'Restore the default style and blur strengths.',
+            title: _('Reset glass & blur'),
+            subtitle: _('Restore the default style and blur strengths.'),
         });
         const resetBtn = new Gtk.Button({
-            label: 'Reset to defaults',
+            label: _('Reset to defaults'),
             valign: Gtk.Align.CENTER,
         });
         resetBtn.add_css_class('flat');
@@ -276,7 +276,7 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
             syncing = true;
             const idx = Math.max(0, presetIds.indexOf(BLUR_DEFAULTS.preset));
             presetRow.set_selected(idx);
-            presetRow.set_subtitle(BLUR_PRESETS[idx].description);
+            presetRow.set_subtitle(_(BLUR_PRESETS[idx].description));
             collapsedRow.set_value(BLUR_DEFAULTS.collapsedRadius);
             expandedRow.set_value(BLUR_DEFAULTS.expandedRadius);
             syncing = false;
@@ -305,8 +305,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // the visual switcher; this group is where the behaviour is configured.
     _addWallpaperGroup(page, config, window) {
         const group = new Adw.PreferencesGroup({
-            title: 'Wallpaper',
-            description: 'Rotate the desktop wallpaper through a folder of images. Only still images are supported — GNOME on Wayland can’t render video or live wallpapers behind the desktop.',
+            title: _('Wallpaper'),
+            description: _('Rotate the desktop wallpaper through a folder of images. Only still images are supported — GNOME on Wayland can’t render video or live wallpapers behind the desktop.'),
         });
         page.add(group);
 
@@ -316,17 +316,17 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Folder chooser. Shows the current folder as the subtitle.
         const folderRow = new Adw.ActionRow({
-            title: 'Folder',
-            subtitle: wp.folder || 'No folder selected',
+            title: _('Folder'),
+            subtitle: wp.folder || _('No folder selected'),
         });
         const folderBtn = new Gtk.Button({
             icon_name: 'folder-open-symbolic',
             valign: Gtk.Align.CENTER,
-            tooltip_text: 'Choose wallpaper folder',
+            tooltip_text: _('Choose wallpaper folder'),
         });
         folderBtn.add_css_class('flat');
         folderBtn.connect('clicked', () => {
-            const dialog = new Gtk.FileDialog({ title: 'Choose wallpaper folder' });
+            const dialog = new Gtk.FileDialog({ title: _('Choose wallpaper folder') });
             if (wp.folder) {
                 try {
                     dialog.set_initial_folder(Gio.File.new_for_path(wp.folder));
@@ -351,8 +351,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Master on/off for the timer.
         const rotateRow = new Adw.SwitchRow({
-            title: 'Rotate automatically',
-            subtitle: 'Switch to the next wallpaper on a timer',
+            title: _('Rotate automatically'),
+            subtitle: _('Switch to the next wallpaper on a timer'),
             active: wp.rotationEnabled,
         });
         rotateRow.connect('notify::active', () => patch({ rotationEnabled: rotateRow.get_active() }));
@@ -362,9 +362,9 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // We store seconds; the UI picks the friendliest unit for the stored
         // value so re-opening prefs shows "5 minutes", not "300 seconds".
         const UNITS = [
-            { label: 'seconds', factor: 1 },
-            { label: 'minutes', factor: 60 },
-            { label: 'hours', factor: 3600 },
+            { label: _('seconds'), factor: 1 },
+            { label: _('minutes'), factor: 60 },
+            { label: _('hours'), factor: 3600 },
         ];
         // Choose the largest unit that divides the stored seconds cleanly.
         let unitIdx = 1;
@@ -372,8 +372,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
             if (wp.intervalSec % UNITS[i].factor === 0) { unitIdx = i; break; }
         }
         const intervalRow = new Adw.ActionRow({
-            title: 'Interval',
-            subtitle: 'How long each wallpaper stays before switching',
+            title: _('Interval'),
+            subtitle: _('How long each wallpaper stays before switching'),
         });
         const intervalBox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
@@ -404,9 +404,9 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Order: sequential vs random.
         const orderRow = new Adw.ComboRow({
-            title: 'Order',
-            subtitle: 'Play the folder in order, or shuffle',
-            model: Gtk.StringList.new(['Sequential', 'Random']),
+            title: _('Order'),
+            subtitle: _('Play the folder in order, or shuffle'),
+            model: Gtk.StringList.new([_('Sequential'), _('Random')]),
             selected: wp.order === 'random' ? 1 : 0,
         });
         orderRow.connect('notify::selected', () => {
@@ -418,8 +418,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // orientation is honoured, and only portrait images are turned; the
         // originals are never modified (a rotated copy is cached and used).
         const landscapeRow = new Adw.SwitchRow({
-            title: 'Rotate portrait to landscape',
-            subtitle: 'Turn portrait images 90° so they fit a landscape display',
+            title: _('Rotate portrait to landscape'),
+            subtitle: _('Turn portrait images 90° so they fit a landscape display'),
             active: wp.autoLandscape,
         });
         landscapeRow.connect('notify::active', () => patch({ autoLandscape: landscapeRow.get_active() }));
@@ -430,8 +430,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // switch is the master on/off; inside, Auto uses tuned defaults while
         // Manual reveals sliders for sharpness, contrast and saturation.
         const enhanceRow = new Adw.ExpanderRow({
-            title: 'Enhance for crispness',
-            subtitle: 'Sharpen and boost contrast so wallpapers render crisper and more detailed',
+            title: _('Enhance for crispness'),
+            subtitle: _('Sharpen and boost contrast so wallpapers render crisper and more detailed'),
             show_enable_switch: true,
             enable_expansion: wp.enhance,
         });
@@ -441,9 +441,9 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         // Auto vs Manual. In Auto the sliders are hidden and the tuned defaults
         // apply; switching to Manual reveals and enables them.
         const modeRow = new Adw.ComboRow({
-            title: 'Enhancement',
-            subtitle: 'Auto uses tuned defaults; Manual lets you dial it in',
-            model: Gtk.StringList.new(['Auto', 'Manual']),
+            title: _('Enhancement'),
+            subtitle: _('Auto uses tuned defaults; Manual lets you dial it in'),
+            model: Gtk.StringList.new([_('Auto'), _('Manual')]),
             selected: wp.enhanceMode === 'manual' ? 1 : 0,
         });
         enhanceRow.add_row(modeRow);
@@ -485,13 +485,13 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         };
 
         const sharpenRow = makeSlider(
-            'Sharpness', 'Edge detail added back (unsharp mask)',
+            _('Sharpness'), _('Edge detail added back (unsharp mask)'),
             'enhanceSharpen', ENHANCE_RANGE.sharpen, wp.enhanceSharpen);
         const contrastRow = makeSlider(
-            'Contrast', 'Push darks down and lights up',
+            _('Contrast'), _('Push darks down and lights up'),
             'enhanceContrast', ENHANCE_RANGE.contrast, wp.enhanceContrast);
         const saturationRow = makeSlider(
-            'Saturation', 'Deepen colours',
+            _('Saturation'), _('Deepen colours'),
             'enhanceSaturation', ENHANCE_RANGE.saturation, wp.enhanceSaturation);
 
         // Show the sliders only in Manual mode.
@@ -509,16 +509,16 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
 
         // Auto-pause toggles.
         const batteryRow = new Adw.SwitchRow({
-            title: 'Pause on battery',
-            subtitle: 'Stop rotating while running on battery power',
+            title: _('Pause on battery'),
+            subtitle: _('Stop rotating while running on battery power'),
             active: wp.pauseOnBattery,
         });
         batteryRow.connect('notify::active', () => patch({ pauseOnBattery: batteryRow.get_active() }));
         group.add(batteryRow);
 
         const fsRow = new Adw.SwitchRow({
-            title: 'Pause in fullscreen',
-            subtitle: 'Stop rotating while an app is fullscreen (games, video)',
+            title: _('Pause in fullscreen'),
+            subtitle: _('Stop rotating while an app is fullscreen (games, video)'),
             active: wp.pauseOnFullscreen,
         });
         fsRow.connect('notify::active', () => patch({ pauseOnFullscreen: fsRow.get_active() }));
@@ -528,8 +528,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // ---- Tabs: enable toggles + drag reorder ----
     _addTabsGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Tabs',
-            description: 'Toggle a tab off to hide it from the carousel. Drag to reorder.',
+            title: _('Tabs'),
+            description: _('Toggle a tab off to hide it from the carousel. Drag to reorder.'),
         });
         page.add(group);
 
@@ -560,7 +560,7 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
                 continue;
 
             const row = new Adw.ActionRow({
-                title: def.label,
+                title: _(def.label),
             });
             row._tabId = id;
 
@@ -630,15 +630,15 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // ---- Features: per-feature switches ----
     _addFeaturesGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Features',
-            description: 'Turn individual features on or off.',
+            title: _('Features'),
+            description: _('Turn individual features on or off.'),
         });
         page.add(group);
 
         for (const f of FEATURE_DEFS) {
             const row = new Adw.SwitchRow({
-                title: f.label,
-                subtitle: f.description,
+                title: _(f.label),
+                subtitle: _(f.description),
                 active: config.isFeatureEnabled(f.id),
             });
             row.connect('notify::active', () => {
@@ -656,8 +656,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // per-id enable map straight back. The shell watches the file and re-renders.
     _addTrayMirrorGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Mirrored indicators',
-            description: 'Choose which top-bar and Quick Settings indicators appear in the Tray tab. Requires "Mirror top-bar indicators" to be on.',
+            title: _('Mirrored indicators'),
+            description: _('Choose which top-bar and Quick Settings indicators appear in the Tray tab. Requires "Mirror top-bar indicators" to be on.'),
         });
         page.add(group);
 
@@ -667,8 +667,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
             // tab at least once (it publishes what it saw). Tell the user how to
             // populate it rather than showing an empty group.
             const empty = new Adw.ActionRow({
-                title: 'No indicators discovered yet',
-                subtitle: 'Open the notch, switch to the Tray tab once, then reopen these settings. Indicators you have will be listed here.',
+                title: _('No indicators discovered yet'),
+                subtitle: _('Open the notch, switch to the Tray tab once, then reopen these settings. Indicators you have will be listed here.'),
             });
             group.add(empty);
             return;
@@ -695,22 +695,22 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // ---- Display & Monitor selection ----
     _addDisplayGroup(page, config) {
         const group = new Adw.PreferencesGroup({
-            title: 'Display Placement',
-            description: 'Choose which monitor shows the notch.',
+            title: _('Display Placement'),
+            description: _('Choose which monitor shows the notch.'),
         });
         page.add(group);
 
         const monitorRow = new Adw.ComboRow({
-            title: 'Display monitor',
-            subtitle: 'Choose where the notch should appear',
+            title: _('Display monitor'),
+            subtitle: _('Choose where the notch should appear'),
         });
 
         const model = new Gtk.StringList();
-        model.append('Primary Display');
-        model.append('All Displays');
-        model.append('Display 1');
-        model.append('Display 2');
-        model.append('Display 3');
+        model.append(_('Primary Display'));
+        model.append(_('All Displays'));
+        model.append(_('Display %d').format(1));
+        model.append(_('Display %d').format(2));
+        model.append(_('Display %d').format(3));
         monitorRow.set_model(model);
 
         let cur = config.displayMonitor;
@@ -738,8 +738,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         const FLYDROP_IFACE = 'es.pulsaros.FlyDrop';
 
         const group = new Adw.PreferencesGroup({
-            title: 'FlyDrop & File Sharing',
-            description: 'Send and receive files wirelessly with LocalSend and FlyDrop devices on your local network.',
+            title: _('FlyDrop & File Sharing'),
+            description: _('Send and receive files wirelessly with LocalSend and FlyDrop devices on your local network.'),
         });
         page.add(group);
 
@@ -765,8 +765,10 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         } catch (e) {}
 
         const statusRow = new Adw.ActionRow({
-            title: 'FlyDrop Service',
-            subtitle: serviceUp ? `Running · ${devices.length} nearby device(s) found` : 'Not running',
+            title: _('FlyDrop Service'),
+            subtitle: serviceUp
+                ? ngettext('Running · %d nearby device found', 'Running · %d nearby devices found', devices.length).format(devices.length)
+                : _('Not running'),
         });
         statusRow.add_prefix(new Gtk.Image({
             icon_name: serviceUp ? 'emblem-ok-symbolic' : 'network-wireless-acquiring-symbolic',
@@ -778,7 +780,7 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
             for (const d of devices) {
                 const row = new Adw.ActionRow({
                     title: d.alias || d.ip,
-                    subtitle: `${d.deviceModel || d.deviceType || 'Device'} · ${d.ip}`,
+                    subtitle: `${d.deviceModel || d.deviceType || _('Device')} · ${d.ip}`,
                 });
                 const iconName = d.deviceType === 'mobile' || d.deviceType === 'phone' ? 'phone-symbolic' : 'computer-symbolic';
                 row.add_prefix(new Gtk.Image({ icon_name: iconName, valign: Gtk.Align.CENTER }));
@@ -788,8 +790,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         }
 
         const settingsRow = new Adw.ActionRow({
-            title: 'FlyDrop Settings',
-            subtitle: 'Configure device name, auto-accept and download folder',
+            title: _('FlyDrop Settings'),
+            subtitle: _('Configure device name, auto-accept and download folder'),
             activatable: true,
         });
         settingsRow.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic', valign: Gtk.Align.CENTER }));
@@ -809,8 +811,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
     // ---- System shortcuts ----
     _addSystemGroup(page) {
         const group = new Adw.PreferencesGroup({
-            title: 'System',
-            description: 'Open the matching GNOME settings panels.',
+            title: _('System'),
+            description: _('Open the matching GNOME settings panels.'),
         });
         page.add(group);
 
@@ -823,8 +825,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         };
 
         const accountsRow = new Adw.ActionRow({
-            title: 'Online Accounts',
-            subtitle: 'Add a Google account for calendar sync',
+            title: _('Online Accounts'),
+            subtitle: _('Add a Google account for calendar sync'),
             activatable: true,
         });
         accountsRow.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic', valign: Gtk.Align.CENTER }));
@@ -832,8 +834,8 @@ export default class NotchNuxPreferences extends ExtensionPreferences {
         group.add(accountsRow);
 
         const locationRow = new Adw.ActionRow({
-            title: 'Location Privacy',
-            subtitle: 'Allow location access for live weather',
+            title: _('Location Privacy'),
+            subtitle: _('Allow location access for live weather'),
             activatable: true,
         });
         locationRow.add_suffix(new Gtk.Image({ icon_name: 'go-next-symbolic', valign: Gtk.Align.CENTER }));

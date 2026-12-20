@@ -7,6 +7,7 @@
 //! `{cursor}`s render empty. Arguments are collected (first occurrence wins) in `Rendered::arguments`;
 //! values come from `Env::args`, then the default, then empty. Date specifiers: `%Y %y %m %d %e %H %I
 //! %M %S %p %j %a %A %b %B %F %T %z %%`; unknown specifiers are kept literally.
+use crate::i18n::{fill, tr};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -57,12 +58,12 @@ impl Snippets {
 
     fn check(&self, name: &str, keyword: &str, text: &str) -> Result<(), String> {
         if name.is_empty() || text.is_empty() {
-            return Err("name and text are required".into());
+            return Err(tr("Name and text are required"));
         }
         let dup = !keyword.is_empty()
             && self.items.iter().any(|s| s.keyword.eq_ignore_ascii_case(keyword));
         if dup {
-            return Err(format!("keyword \"{keyword}\" is already used"));
+            return Err(fill(tr("Keyword \"{keyword}\" is already used"), &[("keyword", keyword)]));
         }
         Ok(())
     }

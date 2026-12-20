@@ -1,3 +1,4 @@
+use crate::i18n::{fill, tr};
 use adw::prelude::AnimationExt as _;
 use crate::calculator::{CalcHistory, CalcResult, Calculator};
 use crate::category::Category;
@@ -158,7 +159,7 @@ fn app_entry(a: &crate::apps::DesktopApp) -> AppEntry {
 fn clean_uninstall_message(message: &str, app_name: &str) -> String {
     let mut clean = message.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" ");
     if clean.to_lowercase().contains("dependencias") || clean.to_lowercase().contains("dependencies") {
-        clean = format!("Cannot remove {}: required by other system packages", app_name);
+        clean = fill(tr("Cannot remove {app}: required by other system packages"), &[("app", app_name)]);
     } else if let Some(err_part) = clean.split("error:").nth(1) {
         clean = err_part.trim().to_string();
     }
@@ -565,7 +566,7 @@ impl SpotlightWindow {
 
     fn save_settings(self: &Rc<Self>) {
         if let Err(e) = self.settings.borrow().save(&self.store) {
-            self.toast(&format!("Could not save settings: {e}"), None);
+            self.toast(&fill(tr("Could not save settings: {error}"), &[("error", &e.to_string())]), None);
         }
     }
 
@@ -718,7 +719,7 @@ impl SpotlightWindow {
         Category::ALL.iter().position(|c| *c == cur).unwrap_or(0)
     }
 
-    fn mode_name(&self) -> &'static str {
+    fn mode_name(&self) -> String {
         self.category.get().label()
     }
 
@@ -727,7 +728,7 @@ impl SpotlightWindow {
         self.nav_apply(NavEvent::Typed(false));
         self.category.set(cat);
         set_mode_icon(&self.mode_icon, cat.glyph());
-        self.search_entry.set_placeholder_text(Some(cat.placeholder()));
+        self.search_entry.set_placeholder_text(Some(&cat.placeholder()));
         let is_apps = cat == Category::Applications;
         self.view_toggle.set_visible(is_apps);
         if !is_apps && self.result_view.is_grid_mode() {
@@ -760,10 +761,10 @@ impl SpotlightWindow {
         self.nav_apply(NavEvent::ToRoot);
         match cat {
             Category::Windows => {
-                self.push_view(View::Windows, "Filter open windows\u{2026}");
+                self.push_view(View::Windows, &tr("Filter open windows\u{2026}"));
             }
             Category::Snippets => {
-                self.push_view(View::Snippets, "Search snippets\u{2026}");
+                self.push_view(View::Snippets, &tr("Search snippets\u{2026}"));
             }
             _ => {
                 self.do_search(false);
@@ -790,7 +791,7 @@ impl SpotlightWindow {
             self.pop_view();
         } else if self.in_calc_history() {
             self.nav_apply(NavEvent::Back);
-            self.search_entry.set_placeholder_text(Some(self.mode_name()));
+            self.search_entry.set_placeholder_text(Some(&self.mode_name()));
             self.search_entry.set_text("");
             self.do_search(false);
         } else if self.in_recent() {
@@ -799,7 +800,7 @@ impl SpotlightWindow {
         } else if self.nav.borrow().dir().is_some() {
             self.nav_apply(NavEvent::Back);
             self.search_entry.set_text("");
-            self.search_entry.set_placeholder_text(Some(self.mode_name()));
+            self.search_entry.set_placeholder_text(Some(&self.mode_name()));
             self.do_search(false);
         } else if !self.search_entry.text().is_empty() {
             self.search_entry.set_text("");
@@ -828,7 +829,7 @@ fn browse_directory_plain(path_str: &str, filter: &str) -> Vec<RowData> {
     if p != home && p.parent().is_some() {
         results.push(result_row(
             format!("file://{}", p.parent().unwrap().display()),
-            ".. (Parent directory)".to_string(),
+            tr(".. (Parent directory)"),
             "inode/directory".to_string(),
             p.parent().unwrap().display().to_string(),
             None,

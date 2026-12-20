@@ -2,6 +2,7 @@
   "name": "FlyDrop & Dynamic Shelf",
   "description": "Native AirDrop & LocalSend integration with Dynamic Drop Shelf for Pulsar OS",
   "uuid": "flydrop@pulsaros.org",
+  "gettext-domain": "flydrop",
   "shell-version": [
     "45",
     "46",

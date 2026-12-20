@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-reims-vgpu",
+  "sources": [ {"kind": "python", "files": ["usr/lib/pulsaros-reims-vgpu/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

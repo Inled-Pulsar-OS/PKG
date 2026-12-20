@@ -1,6 +1,7 @@
 {
   "uuid": "airpods@pulsaros.org",
   "name": "AirPods",
+  "gettext-domain": "pulsaros-airpods",
   "description": "Shows connected AirPods in the top bar with battery and ear state, like macOS.",
   "shell-version": [
     "48",

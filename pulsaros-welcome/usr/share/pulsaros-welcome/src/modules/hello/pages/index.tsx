@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { loadAndAnimate, getLang } from "@/modules/hello/utils";
+import { t } from "@/modules/i18n";
 
 interface HelloPageProps {
   onContinue: () => void;
@@ -24,7 +25,7 @@ export function HelloPage({ onContinue }: HelloPageProps) {
         onClick={onContinue}
         className="mb-20 cursor-pointer rounded-full bg-white px-10 py-3 text-[15px] font-medium text-black shadow-md transition-all hover:bg-white/90 active:scale-95"
       >
-        Continue
+        {t("Continue")}
       </button>
     </div>
   );

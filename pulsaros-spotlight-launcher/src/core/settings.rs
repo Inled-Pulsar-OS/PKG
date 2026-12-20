@@ -1,4 +1,5 @@
 //! User settings: aliases, favorites, disabled ids, search history, web fallbacks.
+use crate::i18n::{fill, tr};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -84,7 +85,7 @@ impl Settings {
             return Ok(());
         }
         if let Some((owner, _)) = self.data.aliases.iter().find(|(k, v)| **v == a && k.as_str() != id) {
-            return Err(format!("Alias \"{a}\" is already used by {owner}"));
+            return Err(fill(tr("Alias \"{alias}\" is already used by {owner}"), &[("alias", &a), ("owner", owner)]));
         }
         self.data.aliases.insert(id.to_string(), a);
         Ok(())

@@ -5,6 +5,8 @@ mod clipboard;
 mod config;
 mod control_service;
 mod core;
+#[allow(dead_code)]
+mod i18n;
 mod search;
 mod search_providers;
 mod ui;

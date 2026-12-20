@@ -8,6 +8,7 @@
 #          Language and App Names, Sayri AI, Hibernation Subsystem, and System Extras.
 # ==============================================================================
 
+import gettext
 import os
 import sys
 import subprocess
@@ -19,24 +20,35 @@ import hashlib
 import time
 from typing import Callable, Optional, Dict, Any, List, Tuple
 
-# Supported system languages
+_ = gettext.translation("pulsaros-update", fallback=True).gettext
+
+# Supported system languages. N_ only marks the names for extraction; main.py translates them for display.
+def N_(text):
+    return text
+
+
 POPULAR_LANGUAGES = [
-    {"code": "en_US", "name": "English (United States)", "tess": "eng", "keymap": "us"},
-    {"code": "en_GB", "name": "English (United Kingdom)", "tess": "eng", "keymap": "gb"},
-    {"code": "es_ES", "name": "Spanish (Spain)", "tess": "spa", "keymap": "es"},
-    {"code": "es_MX", "name": "Spanish (Mexico)", "tess": "spa", "keymap": "latam"},
-    {"code": "fr_FR", "name": "French (France)", "tess": "fra", "keymap": "fr"},
-    {"code": "de_DE", "name": "German (Germany)", "tess": "deu", "keymap": "de"},
-    {"code": "it_IT", "name": "Italian (Italy)", "tess": "ita", "keymap": "it"},
-    {"code": "pt_PT", "name": "Portuguese (Portugal)", "tess": "por", "keymap": "pt"},
-    {"code": "pt_BR", "name": "Portuguese (Brazil)", "tess": "por", "keymap": "br"},
-    {"code": "ca_ES", "name": "Catalan (Spain)", "tess": "cat", "keymap": "es"},
-    {"code": "gl_ES", "name": "Galego (Spain)", "tess": "glg", "keymap": "es"},
-    {"code": "eu_ES", "name": "Basque (Spain)", "tess": "eus", "keymap": "es"},
-    {"code": "ja_JP", "name": "Japanese (Japan)", "tess": "jpn", "keymap": "jp"},
-    {"code": "zh_CN", "name": "Chinese Simplified (China)", "tess": "chi_sim", "keymap": "cn"},
-    {"code": "ru_RU", "name": "Russian (Russia)", "tess": "rus", "keymap": "ru"},
+    {"code": "en_US", "name": N_("English (United States)"), "tess": "eng", "keymap": "us"},
+    {"code": "en_GB", "name": N_("English (United Kingdom)"), "tess": "eng", "keymap": "gb"},
+    {"code": "es_ES", "name": N_("Spanish (Spain)"), "tess": "spa", "keymap": "es"},
+    {"code": "es_MX", "name": N_("Spanish (Mexico)"), "tess": "spa", "keymap": "latam"},
+    {"code": "fr_FR", "name": N_("French (France)"), "tess": "fra", "keymap": "fr"},
+    {"code": "de_DE", "name": N_("German (Germany)"), "tess": "deu", "keymap": "de"},
+    {"code": "it_IT", "name": N_("Italian (Italy)"), "tess": "ita", "keymap": "it"},
+    {"code": "pt_PT", "name": N_("Portuguese (Portugal)"), "tess": "por", "keymap": "pt"},
+    {"code": "pt_BR", "name": N_("Portuguese (Brazil)"), "tess": "por", "keymap": "br"},
+    {"code": "ca_ES", "name": N_("Catalan (Spain)"), "tess": "cat", "keymap": "es"},
+    {"code": "gl_ES", "name": N_("Galego (Spain)"), "tess": "glg", "keymap": "es"},
+    {"code": "eu_ES", "name": N_("Basque (Spain)"), "tess": "eus", "keymap": "es"},
+    {"code": "ja_JP", "name": N_("Japanese (Japan)"), "tess": "jpn", "keymap": "jp"},
+    {"code": "zh_CN", "name": N_("Chinese Simplified (China)"), "tess": "chi_sim", "keymap": "cn"},
+    {"code": "ru_RU", "name": N_("Russian (Russia)"), "tess": "rus", "keymap": "ru"},
 ]
+
+
+def _partition_differs_text(part_kb, root_kb):
+    # Module-level on purpose: methods of UpdateCore use `_` as a throwaway variable name.
+    return _("Partition build ({part} KB) differs from root build ({root} KB)").format(part=part_kb, root=root_kb)
 
 
 class UpdateCore:
@@ -177,7 +189,7 @@ class UpdateCore:
                             part_size = os.path.getsize(extracted_bin)
                             if root_size != part_size:
                                 status["partition_is_outdated"] = True
-                                status["partition_version_info"] = f"Partition build ({part_size // 1024} KB) differs from root build ({root_size // 1024} KB)"
+                                status["partition_version_info"] = _partition_differs_text(part_size // 1024, root_size // 1024)
                         else:
                             status["partition_is_outdated"] = True
                             status["partition_version_info"] = "pulsar-recovery-assistant missing in recovery squashfs"

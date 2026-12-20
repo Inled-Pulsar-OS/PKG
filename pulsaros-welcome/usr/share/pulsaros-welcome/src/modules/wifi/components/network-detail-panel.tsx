@@ -2,6 +2,7 @@ import { Eye, EyeOff, ShieldCheck } from "lucide-react";
 import type { WifiNetwork, ConnectForm } from "../types";
 import { isSecured } from "../utils";
 import { SignalBars } from "./signal-bar";
+import { t } from "@/modules/i18n";
 
 interface WifiDetailPanelProps {
   network: WifiNetwork | undefined;
@@ -32,7 +33,7 @@ export function WifiDetailPanel({
         </div>
         {network.in_use && (
           <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 shrink-0">
-            Connected
+            {t("Connected")}
           </span>
         )}
       </div>
@@ -47,7 +48,7 @@ export function WifiDetailPanel({
       {/* Rate */}
       {network.rate && (
         <p className="mt-0.5 pl-6.5 text-xs text-text-secondary">
-          Up to {network.rate}
+          {t("Up to {rate}", { rate: network.rate })}
         </p>
       )}
 
@@ -61,7 +62,7 @@ export function WifiDetailPanel({
               onChange={(e) =>
                 setForm((f) => ({ ...f, password: e.target.value }))
               }
-              placeholder="Password"
+              placeholder={t("Password")}
               className="w-full rounded-lg border border-border bg-white/5 px-3 py-2 pr-9 text-sm text-text-primary placeholder-text-secondary/60 outline-none focus:border-accent focus:ring-1 focus:ring-accent/30"
             />
             <button
@@ -90,15 +91,15 @@ export function WifiDetailPanel({
         {form.connecting ? (
           <span className="flex items-center justify-center gap-2">
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-            Joining...
+            {t("Joining...")}
           </span>
         ) : form.success || network.in_use ? (
           <span className="flex items-center justify-center gap-2 text-emerald-300">
             <ShieldCheck size={16} />
-            Connected
+            {t("Connected")}
           </span>
         ) : (
-          "Join"
+          t("Join")
         )}
       </button>
 

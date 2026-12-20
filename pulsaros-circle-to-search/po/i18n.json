@@ -1,0 +1,5 @@
+{
+  "domain": "pulsar-circle-to-search",
+  "sources": [ {"kind": "js", "files": ["usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/*.js"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

@@ -52,6 +52,13 @@ except Exception:
 
 from gi.repository import Gtk, Gdk, GLib, Adw, Gio, Pango
 
+# Translations (gettext): /usr/share/locale/<lang>/LC_MESSAGES/pulsaros-welcome.mo, English when missing.
+import gettext
+_t = gettext.translation("pulsaros-welcome", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
+pgettext = _t.pgettext
+
 # ── Animated Fingerprint Widget (Native GTK4 Animated Symbolic Fingerprint) ──
 class NativeAnimatedFingerprint(Gtk.Box):
     def __init__(self, size=130):
@@ -952,7 +959,7 @@ def create_hero_icon(name, fallback="preferences-desktop-locale-symbolic"):
 class OOTBWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
-        self.set_title("Pulsar OS Setup Assistant")
+        self.set_title(_("Pulsar OS Setup Assistant"))
         self.set_resizable(False)
 
         if "TEST_MODE" not in os.environ:
@@ -1300,11 +1307,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         self.quick_setup_title = Gtk.Label()
-        self.quick_setup_title.set_markup("<span font_weight='bold' size='17000'>Express Setup</span>")
+        self.quick_setup_title.set_markup(f"<span font_weight='bold' size='17000'>{_('Express Setup')}</span>")
         self.quick_setup_title.add_css_class("welcome-title")
         box.append(self.quick_setup_title)
 
-        self.quick_setup_subtitle = Gtk.Label(label="Pulsar OS has configured these settings based on your location:")
+        self.quick_setup_subtitle = Gtk.Label(label=_("Pulsar OS has configured these settings based on your location:"))
         self.quick_setup_subtitle.add_css_class("welcome-subtitle")
         self.quick_setup_subtitle.set_max_width_chars(42)
         self.quick_setup_subtitle.set_wrap(True)
@@ -1325,7 +1332,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             lbl_name.set_hexpand(True)
             value_widget.add_css_class("summary-row-value")
             value_widget.set_halign(Gtk.Align.END)
-            edit_btn = Gtk.Button(label="Edit")
+            edit_btn = Gtk.Button(label=_("Edit"))
             edit_btn.add_css_class("flat")
             edit_btn.connect("clicked", lambda *_, p=target_page: self.on_edit_express_param(p))
             row.append(lbl_name)
@@ -1338,10 +1345,10 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.val_keymap = Gtk.Label(label=(self.selected_keymap or "es").upper())
         self.val_timezone = Gtk.Label(label=self.selected_timezone or "Europe/Madrid")
 
-        r1, self.lbl_card_country, _ = make_preset_row("Country / Region:", self.val_country, "country_select")
-        r2, self.lbl_card_lang, _ = make_preset_row("Language:", self.val_language, "lang_select")
-        r3, self.lbl_card_keymap, _ = make_preset_row("Keyboard:", self.val_keymap, "keymap_select")
-        r4, self.lbl_card_tz, _ = make_preset_row("Time Zone:", self.val_timezone, "timezone")
+        r1, self.lbl_card_country, _unused = make_preset_row(_("Country / Region:"), self.val_country, "country_select")
+        r2, self.lbl_card_lang, _unused = make_preset_row(_("Language:"), self.val_language, "lang_select")
+        r3, self.lbl_card_keymap, _unused = make_preset_row(_("Keyboard:"), self.val_keymap, "keymap_select")
+        r4, self.lbl_card_tz, _unused = make_preset_row(_("Time Zone:"), self.val_timezone, "timezone")
 
         card.append(r1)
         card.append(r2)
@@ -1350,7 +1357,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(card)
 
         # Secondary Button: Customize Settings
-        self.btn_customize = Gtk.Button(label="Customize Settings")
+        self.btn_customize = Gtk.Button(label=_("Customize Settings"))
         self.btn_customize.add_css_class("customize-settings-btn")
         self.btn_customize.set_halign(Gtk.Align.CENTER)
         self.btn_customize.set_margin_top(8)
@@ -1361,19 +1368,19 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def update_quick_setup_summary(self):
         if hasattr(self, 'quick_setup_title'):
-            self.quick_setup_title.set_markup("<span font_weight='bold' size='17000'>Express Setup</span>")
+            self.quick_setup_title.set_markup(f"<span font_weight='bold' size='17000'>{_('Express Setup')}</span>")
         if hasattr(self, 'quick_setup_subtitle'):
-            self.quick_setup_subtitle.set_text("Pulsar OS has configured these settings based on your location:")
+            self.quick_setup_subtitle.set_text(_("Pulsar OS has configured these settings based on your location:"))
         if hasattr(self, 'btn_customize'):
-            self.btn_customize.set_label("Customize Settings")
+            self.btn_customize.set_label(_("Customize Settings"))
         if hasattr(self, 'lbl_card_country'):
-            self.lbl_card_country.set_text("Country / Region:")
+            self.lbl_card_country.set_text(_("Country / Region:"))
         if hasattr(self, 'lbl_card_lang'):
-            self.lbl_card_lang.set_text("Language:")
+            self.lbl_card_lang.set_text(_("Language:"))
         if hasattr(self, 'lbl_card_keymap'):
-            self.lbl_card_keymap.set_text("Keyboard:")
+            self.lbl_card_keymap.set_text(_("Keyboard:"))
         if hasattr(self, 'lbl_card_tz'):
-            self.lbl_card_tz.set_text("Time Zone:")
+            self.lbl_card_tz.set_text(_("Time Zone:"))
         if hasattr(self, 'val_country'):
             self.val_country.set_text(self.selected_country or "")
         if hasattr(self, 'val_language'):
@@ -1405,12 +1412,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='17000'>Select Your Country or Region</span>")
+        title.set_markup(f"<span font_weight='bold' size='17000'>{_('Select Your Country or Region')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
         self.country_search = Gtk.SearchEntry()
-        self.country_search.set_placeholder_text("Search...")
+        self.country_search.set_placeholder_text(_("Search..."))
         self.country_search.set_size_request(280, -1)
         self.country_search.set_halign(Gtk.Align.CENTER)
         self.country_search.connect("search-changed", self.on_country_search_changed)
@@ -1453,12 +1460,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='17000'>Select System Language</span>")
+        title.set_markup(f"<span font_weight='bold' size='17000'>{_('Select System Language')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
         self.lang_search = Gtk.SearchEntry()
-        self.lang_search.set_placeholder_text("Search language...")
+        self.lang_search.set_placeholder_text(_("Search language..."))
         self.lang_search.set_size_request(280, -1)
         self.lang_search.set_halign(Gtk.Align.CENTER)
         self.lang_search.connect("search-changed", self.on_lang_search_changed)
@@ -1561,11 +1568,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Wi-Fi Connection</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Wi-Fi Connection')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="Connect to the internet to download language packages and system components.")
+        desc = Gtk.Label(label=_("Connect to the internet to download language packages and system components."))
         desc.add_css_class("welcome-subtitle")
         desc.set_max_width_chars(45)
         desc.set_wrap(True)
@@ -1573,7 +1580,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(desc)
 
         # Status Badge
-        self.wifi_status_badge = Gtk.Label(label="Checking network status...")
+        self.wifi_status_badge = Gtk.Label(label=_("Checking network status..."))
         self.wifi_status_badge.add_css_class("wifi-badge")
         self.wifi_status_badge.set_halign(Gtk.Align.CENTER)
         box.append(self.wifi_status_badge)
@@ -1586,7 +1593,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.open_wifi_btn = Gtk.Button()
         btn_content = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         btn_icon = Gtk.Image.new_from_icon_name("network-wireless-symbolic")
-        btn_lbl = Gtk.Label(label="Open Wi-Fi Settings")
+        btn_lbl = Gtk.Label(label=_("Open Wi-Fi Settings"))
         btn_content.append(btn_icon)
         btn_content.append(btn_lbl)
         self.open_wifi_btn.set_child(btn_content)
@@ -1597,14 +1604,14 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Refresh / Check button
         self.wifi_refresh_btn = Gtk.Button()
         self.wifi_refresh_btn.set_icon_name("view-refresh-symbolic")
-        self.wifi_refresh_btn.set_tooltip_text("Check connection status")
+        self.wifi_refresh_btn.set_tooltip_text(_("Check connection status"))
         self.wifi_refresh_btn.add_css_class("back-arrow-btn")
         self.wifi_refresh_btn.connect("clicked", lambda b: self.refresh_wifi_status())
         settings_btn_box.append(self.wifi_refresh_btn)
 
         box.append(settings_btn_box)
 
-        hint = Gtk.Label(label="Configure your network in GNOME Settings and click Continue.")
+        hint = Gtk.Label(label=_("Configure your network in GNOME Settings and click Continue."))
         hint.add_css_class("input-subtext")
         hint.set_halign(Gtk.Align.CENTER)
         hint.set_margin_top(4)
@@ -1633,13 +1640,13 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def _update_wifi_status_ui(self, active):
         if active:
-            conn_type = "Wi-Fi" if active["type"] == "wifi" else "Ethernet"
+            conn_type = "Wi-Fi" if active["type"] == "wifi" else _("Ethernet")
             name = active["name"]
-            self.wifi_status_badge.set_label(f"✓ Connected to {name} ({conn_type})")
+            self.wifi_status_badge.set_label(_("✓ Connected to {name} ({connection_type})").format(name=name, connection_type=conn_type))
             self.wifi_status_badge.remove_css_class("error")
             self.wifi_status_badge.add_css_class("connected")
         else:
-            self.wifi_status_badge.set_label("Not connected — You can connect via Settings or skip")
+            self.wifi_status_badge.set_label(_("Not connected — You can connect via Settings or skip"))
             self.wifi_status_badge.remove_css_class("connected")
             self.wifi_status_badge.remove_css_class("error")
         self.btn_next.set_sensitive(True)
@@ -1655,12 +1662,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='17000'>Keyboard Layout</span>")
+        title.set_markup(f"<span font_weight='bold' size='17000'>{_('Keyboard Layout')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
         self.keymap_search = Gtk.SearchEntry()
-        self.keymap_search.set_placeholder_text("Search keyboard...")
+        self.keymap_search.set_placeholder_text(_("Search keyboard..."))
         self.keymap_search.set_size_request(280, -1)
         self.keymap_search.set_halign(Gtk.Align.CENTER)
         self.keymap_search.connect("search-changed", self.on_keymap_search_changed)
@@ -1725,12 +1732,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='17000'>Time Zone</span>")
+        title.set_markup(f"<span font_weight='bold' size='17000'>{_('Time Zone')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
         self.tz_search = Gtk.SearchEntry()
-        self.tz_search.set_placeholder_text("Search timezone...")
+        self.tz_search.set_placeholder_text(_("Search timezone..."))
         self.tz_search.set_size_request(280, -1)
         self.tz_search.set_halign(Gtk.Align.CENTER)
         self.tz_search.connect("search-changed", self.on_tz_search_changed)
@@ -1797,11 +1804,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Create a Pulsar Account</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Create a Pulsar Account')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="The password you create here will be used to log in to this computer.")
+        desc = Gtk.Label(label=_("The password you create here will be used to log in to this computer."))
         desc.add_css_class("welcome-subtitle")
         box.append(desc)
 
@@ -1862,19 +1869,19 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.fullname_entry = Gtk.Entry()
         self.fullname_entry.connect("changed", self.on_fullname_changed)
-        form_box.append(self.create_input_field("Full name", self.fullname_entry))
+        form_box.append(self.create_input_field(_("Full name"), self.fullname_entry))
 
         self.username_entry = Gtk.Entry()
         self.username_entry.connect("changed", lambda e: self.validate_passwords(None))
-        form_box.append(self.create_input_field("Account name", self.username_entry, "This will be the name of your home folder."))
+        form_box.append(self.create_input_field(_("Account name"), self.username_entry, _("This will be the name of your home folder.")))
 
         self.password_entry = Gtk.PasswordEntry()
         self.password_entry.connect("changed", self.validate_passwords)
-        form_box.append(self.create_input_field("Password", self.password_entry))
+        form_box.append(self.create_input_field(_("Password"), self.password_entry))
 
         self.confirm_entry = Gtk.PasswordEntry()
         self.confirm_entry.connect("changed", self.validate_passwords)
-        form_box.append(self.create_input_field("Verify", self.confirm_entry))
+        form_box.append(self.create_input_field(_("Verify"), self.confirm_entry))
 
         # Real-time password validation warning label
         self.error_label = Gtk.Label(label="")
@@ -1884,7 +1891,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         form_box.append(self.error_label)
 
         self.hint_entry = Gtk.Entry()
-        form_box.append(self.create_input_field("Hint", self.hint_entry))
+        form_box.append(self.create_input_field(_("Hint"), self.hint_entry))
 
         self.stack.add_named(box, "account")
 
@@ -1904,11 +1911,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         if not p1 or not p2:
             self.error_label.set_label("")
         elif not passwords_match:
-            self.error_label.set_markup("<span color='#ff3b30'>Passwords do not match</span>")
+            self.error_label.set_markup("<span color='#ff3b30'>" + _("Passwords do not match") + "</span>")
         elif not password_valid_len:
-            self.error_label.set_markup("<span color='#ff3b30'>Password must be at least 4 characters</span>")
+            self.error_label.set_markup("<span color='#ff3b30'>" + _("Password must be at least 4 characters") + "</span>")
         else:
-            self.error_label.set_markup("<span color='#34c759'>Passwords match</span>")
+            self.error_label.set_markup("<span color='#34c759'>" + _("Passwords match") + "</span>")
 
         is_valid = bool(has_all_fields and passwords_match and password_valid_len)
         self.btn_next.set_sensitive(is_valid)
@@ -1925,12 +1932,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn.add_css_class("selected")
         self.selected_avatar_path = btn.avatar_path
         self.validate_passwords(None)
-
-    def is_spanish(self):
-        return False
-
-    def tr(self, en_text, es_text):
-        return en_text
 
     # ==========================================================================
     # Touch ID / Fingerprint Page
@@ -1950,14 +1951,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(self.ootb_fp_widget)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{self.tr('Touch ID', 'Huella dactilar')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Touch ID')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        subtitle = Gtk.Label(label=self.tr(
-            "Use your fingerprint to unlock your device and authorize system tasks quickly and securely.",
-            "Usa tu huella dactilar para desbloquear tu equipo y autorizar tareas del sistema de forma rápida y segura."
-        ))
+        subtitle = Gtk.Label(label=_("Use your fingerprint to unlock your device and authorize system tasks quickly and securely."))
         subtitle.set_wrap(True)
         subtitle.set_justify(Gtk.Justification.CENTER)
         subtitle.add_css_class("welcome-subtitle")
@@ -1977,10 +1975,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.touch_progress_bar.set_visible(False)
         self.touch_status_card.append(self.touch_progress_bar)
 
-        self.touch_instruction_label = Gtk.Label(label=self.tr(
-            "Place your finger on the sensor when you start setup.",
-            "Coloca tu dedo en el sensor cuando inicies la configuración."
-        ))
+        self.touch_instruction_label = Gtk.Label(label=_("Place your finger on the sensor when you start setup."))
         self.touch_instruction_label.set_wrap(True)
         self.touch_instruction_label.set_justify(Gtk.Justification.CENTER)
         self.touch_instruction_label.add_css_class("welcome-subtitle")
@@ -1996,12 +1991,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn_start_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_start_row.set_halign(Gtk.Align.CENTER)
 
-        self.btn_start_touch_id = Gtk.Button(label=self.tr("Set Up Touch ID", "Configurar huella dactilar"))
+        self.btn_start_touch_id = Gtk.Button(label=_("Set Up Touch ID"))
         self.btn_start_touch_id.add_css_class("pulsar-continue-btn")
         self.btn_start_touch_id.connect("clicked", self.on_start_touch_id_clicked)
         btn_start_row.append(self.btn_start_touch_id)
 
-        self.btn_skip_touch_id = Gtk.Button(label=self.tr("Set Up Later", "Configurar más tarde"))
+        self.btn_skip_touch_id = Gtk.Button(label=_("Set Up Later"))
         self.btn_skip_touch_id.add_css_class("secondary-action")
         self.btn_skip_touch_id.connect("clicked", self.on_skip_touch_id_clicked)
         btn_start_row.append(self.btn_skip_touch_id)
@@ -2016,7 +2011,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.touch_status_card.set_visible(True)
         self.touch_progress_bar.set_visible(True)
         self.touch_progress_bar.set_fraction(0.08)
-        self.touch_instruction_label.set_markup(f"<b>{self.tr('Place your finger on the sensor...', 'Coloca tu dedo en el sensor...')}</b>")
+        self.touch_instruction_label.set_markup(f"<b>{_('Place your finger on the sensor...')}</b>")
 
         username = getattr(self, "saved_username", None) or self.username_entry.get_text().strip() or GLib.get_user_name()
         # Asegurar que el usuario existe
@@ -2036,7 +2031,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 for step in range(1, 6):
                     time.sleep(0.4)
                     frac = step / 5.0
-                    GLib.idle_add(self.update_touch_id_progress, frac, self.tr("Lift your finger and place it again...", "Levanta el dedo y vuelve a colocarlo..."))
+                    GLib.idle_add(self.update_touch_id_progress, frac, _("Lift your finger and place it again..."))
                 GLib.idle_add(self.on_touch_id_success)
                 return
 
@@ -2056,11 +2051,11 @@ class OOTBWindow(Adw.ApplicationWindow):
                     if not line_s:
                         continue
                     if "Enrolling" in line_s:
-                        GLib.idle_add(self.update_touch_id_progress, 0.1, self.tr("Place your finger on the sensor...", "Coloca tu dedo en el sensor..."))
+                        GLib.idle_add(self.update_touch_id_progress, 0.1, _("Place your finger on the sensor..."))
                     elif "enroll-stage-passed" in line_s:
                         stages += 1
                         frac = min(0.95, stages / float(max_stages))
-                        msg = f"{self.tr('Lift and place your finger again', 'Levanta el dedo y vuelve a colocarlo')} ({stages}/{max_stages})"
+                        msg = f"{_('Lift and place your finger again')} ({stages}/{max_stages})"
                         GLib.idle_add(self.update_touch_id_progress, frac, msg)
                         ridge_n = min(8, max(1, int(round((stages / float(max_stages)) * 8.0))))
                         if hasattr(self, "ootb_fp_widget"):
@@ -2072,7 +2067,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                                 except Exception:
                                     pass
                     elif "enroll-retry-scan" in line_s:
-                        GLib.idle_add(self.update_touch_id_progress, None, self.tr("Reposition your finger firmly...", "Vuelve a colocar el dedo firmemente..."))
+                        GLib.idle_add(self.update_touch_id_progress, None, _("Reposition your finger firmly..."))
                         if hasattr(self, "ootb_fp_widget"):
                             if hasattr(self.ootb_fp_widget, "set_retry"):
                                 GLib.idle_add(self.ootb_fp_widget.set_retry)
@@ -2082,7 +2077,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                                 except Exception:
                                     pass
                     elif "enroll-swipe-too-short" in line_s:
-                        GLib.idle_add(self.update_touch_id_progress, None, self.tr("Keep your finger longer on the sensor...", "Mantén el dedo más tiempo..."))
+                        GLib.idle_add(self.update_touch_id_progress, None, _("Keep your finger longer on the sensor..."))
                         if hasattr(self, "ootb_fp_widget"):
                             if hasattr(self.ootb_fp_widget, "set_retry"):
                                 GLib.idle_add(self.ootb_fp_widget.set_retry)
@@ -2092,7 +2087,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                                 except Exception:
                                     pass
                     elif "enroll-finger-not-centered" in line_s:
-                        GLib.idle_add(self.update_touch_id_progress, None, self.tr("Center your finger on the sensor...", "Centra tu dedo en el sensor..."))
+                        GLib.idle_add(self.update_touch_id_progress, None, _("Center your finger on the sensor..."))
                         if hasattr(self, "ootb_fp_widget"):
                             if hasattr(self.ootb_fp_widget, "set_retry"):
                                 GLib.idle_add(self.ootb_fp_widget.set_retry)
@@ -2103,7 +2098,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                                     pass
                     elif "enroll-completed" in line_s:
                         completed = True
-                        GLib.idle_add(self.update_touch_id_progress, 1.0, self.tr("Touch ID configured successfully!", "¡Touch ID configurado con éxito!"))
+                        GLib.idle_add(self.update_touch_id_progress, 1.0, _("Touch ID configured successfully!"))
                         if hasattr(self, "ootb_fp_widget"):
                             if hasattr(self.ootb_fp_widget, "set_completed"):
                                 GLib.idle_add(self.ootb_fp_widget.set_completed)
@@ -2131,9 +2126,9 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_touch_id_success(self):
         self.touch_id_enrolled = True
         self.touch_progress_bar.set_fraction(1.0)
-        self.touch_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {self.tr('Touch ID configured successfully', 'Touch ID configurado con éxito')}</b></span>")
+        self.touch_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Touch ID configured successfully')}</b></span>")
         self.btn_start_touch_id.set_visible(False)
-        self.btn_skip_touch_id.set_label(self.tr("Continue", "Continuar"))
+        self.btn_skip_touch_id.set_label(_("Continue"))
         self.btn_skip_touch_id.remove_css_class("secondary-action")
         self.btn_skip_touch_id.add_css_class("pulsar-continue-btn")
         if hasattr(self, "ootb_fp_widget"):
@@ -2148,7 +2143,7 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_touch_id_failed(self):
         self.btn_start_touch_id.set_sensitive(True)
         self.touch_progress_bar.set_visible(False)
-        self.touch_instruction_label.set_markup(f"<span color='#ff3b30'>{self.tr('Could not complete fingerprint registration. You can retry or set up later.', 'No se pudo completar el registro de huella dactilar. Puedes reintentar o configurar más tarde.')}</span>")
+        self.touch_instruction_label.set_markup(f"<span color='#ff3b30'>{_('Could not complete fingerprint registration. You can retry or set up later.')}</span>")
 
     def on_skip_touch_id_clicked(self, btn):
         if hasattr(self, "touch_enroll_proc") and self.touch_enroll_proc and self.touch_enroll_proc.poll() is None:
@@ -2185,14 +2180,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(face_icon)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{self.tr('Face ID', 'Reconocimiento facial')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Face ID')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        subtitle = Gtk.Label(label=self.tr(
-            "Log in and unlock your Pulsar OS instantly just by looking at the screen.",
-            "Inicia sesión y desbloquea tu Pulsar OS al instante con solo mirar a la pantalla."
-        ))
+        subtitle = Gtk.Label(label=_("Log in and unlock your Pulsar OS instantly just by looking at the screen."))
         subtitle.set_wrap(True)
         subtitle.set_justify(Gtk.Justification.CENTER)
         subtitle.add_css_class("welcome-subtitle")
@@ -2212,10 +2204,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.face_status_card.set_visible(False)
         self.face_status_card.append(self.face_progress_bar)
 
-        self.face_instruction_label = Gtk.Label(label=self.tr(
-            "Center your face in front of the screen with good lighting.",
-            "Centra tu rostro frente a la pantalla con iluminación adecuada."
-        ))
+        self.face_instruction_label = Gtk.Label(label=_("Center your face in front of the screen with good lighting."))
         self.face_instruction_label.set_wrap(True)
         self.face_instruction_label.set_justify(Gtk.Justification.CENTER)
         self.face_instruction_label.add_css_class("welcome-subtitle")
@@ -2231,12 +2220,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_row.set_halign(Gtk.Align.CENTER)
 
-        self.btn_start_face_id = Gtk.Button(label=self.tr("Set Up Face ID", "Configurar reconocimiento facial"))
+        self.btn_start_face_id = Gtk.Button(label=_("Set Up Face ID"))
         self.btn_start_face_id.add_css_class("pulsar-continue-btn")
         self.btn_start_face_id.connect("clicked", self.on_start_face_id_clicked)
         btn_row.append(self.btn_start_face_id)
 
-        self.btn_skip_face_id = Gtk.Button(label=self.tr("Set Up Later", "Configurar más tarde"))
+        self.btn_skip_face_id = Gtk.Button(label=_("Set Up Later"))
         self.btn_skip_face_id.add_css_class("secondary-action")
         self.btn_skip_face_id.connect("clicked", self.on_skip_face_id_clicked)
         btn_row.append(self.btn_skip_face_id)
@@ -2252,7 +2241,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.face_status_card.set_visible(True)
         self.face_progress_bar.set_visible(True)
         self.face_progress_bar.set_fraction(0.2)
-        self.face_instruction_label.set_markup(f"<b>{self.tr('Looking at camera. Keep your face centered...', 'Mirando a la cámara. Mantén el rostro centrado...')}</b>")
+        self.face_instruction_label.set_markup(f"<b>{_('Looking at camera. Keep your face centered...')}</b>")
 
         username = getattr(self, "saved_username", None) or self.username_entry.get_text().strip() or GLib.get_user_name()
 
@@ -2261,7 +2250,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 for step in range(1, 5):
                     time.sleep(0.4)
                     frac = step / 4.0
-                    GLib.idle_add(self.update_face_id_progress, frac, self.tr("Analyzing facial features...", "Analizando rasgos faciales..."))
+                    GLib.idle_add(self.update_face_id_progress, frac, _("Analyzing facial features..."))
                 GLib.idle_add(self.on_face_id_success)
                 return
 
@@ -2284,16 +2273,16 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_face_id_success(self):
         self.face_id_enrolled = True
         self.face_progress_bar.set_fraction(1.0)
-        self.face_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {self.tr('Face ID configured successfully', 'Face ID configurado con éxito')}</b></span>")
+        self.face_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Face ID configured successfully')}</b></span>")
         self.btn_start_face_id.set_visible(False)
-        self.btn_skip_face_id.set_label(self.tr("Continue", "Continuar"))
+        self.btn_skip_face_id.set_label(_("Continue"))
         self.btn_skip_face_id.remove_css_class("secondary-action")
         self.btn_skip_face_id.add_css_class("pulsar-continue-btn")
 
     def on_face_id_failed(self):
         self.btn_start_face_id.set_sensitive(True)
         self.face_progress_bar.set_visible(False)
-        self.face_instruction_label.set_markup(f"<span color='#ff3b30'>{self.tr('Could not detect face clearly. Try with better lighting.', 'No se pudo detectar el rostro con claridad. Intenta con más iluminación.')}</span>")
+        self.face_instruction_label.set_markup(f"<span color='#ff3b30'>{_('Could not detect face clearly. Try with better lighting.')}</span>")
 
     def on_skip_face_id_clicked(self, btn):
         self._go_to_presence_or_theme()
@@ -2313,14 +2302,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(radar_icon)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{self.tr('Presence Detection', 'Detección de presencia')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Presence Detection')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        subtitle = Gtk.Label(label=self.tr(
-            "Protect your privacy by automatically locking your computer when you walk away from the screen.",
-            "Protege tu privacidad bloqueando el equipo automáticamente cuando te alejes de la pantalla."
-        ))
+        subtitle = Gtk.Label(label=_("Protect your privacy by automatically locking your computer when you walk away from the screen."))
         subtitle.set_wrap(True)
         subtitle.set_justify(Gtk.Justification.CENTER)
         subtitle.add_css_class("welcome-subtitle")
@@ -2332,22 +2318,19 @@ class OOTBWindow(Adw.ApplicationWindow):
         pref_group.set_size_request(420, -1)
 
         self.ootb_presence_switch = Adw.SwitchRow()
-        self.ootb_presence_switch.set_title(self.tr("Auto-lock on absence", "Bloqueo automático al alejarse"))
-        self.ootb_presence_switch.set_subtitle(self.tr(
-            "Lock screen when not in front of the computer",
-            "Bloquear la pantalla cuando te alejes del equipo"
-        ))
+        self.ootb_presence_switch.set_title(_("Auto-lock on absence"))
+        self.ootb_presence_switch.set_subtitle(_("Lock screen when not in front of the computer"))
         self.ootb_presence_switch.set_active(False)
         pref_group.add(self.ootb_presence_switch)
 
         self.ootb_presence_timeout = Adw.ComboRow()
-        self.ootb_presence_timeout.set_title(self.tr("Lock timeout", "Tiempo de espera"))
-        self.ootb_presence_timeout.set_subtitle(self.tr("Time of absence before locking", "Tiempo de ausencia antes de bloquear"))
+        self.ootb_presence_timeout.set_title(_("Lock timeout"))
+        self.ootb_presence_timeout.set_subtitle(_("Time of absence before locking"))
         model = Gtk.StringList.new([
-            self.tr("15 seconds (High security)", "15 segundos (Máxima seguridad)"),
-            self.tr("30 seconds (Recommended)", "30 segundos (Recomendado)"),
-            self.tr("1 minute", "1 minuto"),
-            self.tr("2 minutes", "2 minutos")
+            _("15 seconds (High security)"),
+            _("30 seconds (Recommended)"),
+            _("1 minute"),
+            _("2 minutes")
         ])
         self.ootb_presence_timeout.set_model(model)
         self.ootb_presence_timeout.set_selected(1) # 30s
@@ -2356,7 +2339,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(pref_group)
 
         privacy_lbl = Gtk.Label()
-        privacy_lbl.set_markup(f"<span size='small' color='#86868b'>{self.tr('Processing is 100% on-device and private. You can change this later in Settings.', 'El procesamiento es 100% local y privado. Puedes cambiarlo más adelante en Ajustes.')}</span>")
+        privacy_lbl.set_markup(f"<span size='small' color='#86868b'>{_('Processing is 100% on-device and private. You can change this later in Settings.')}</span>")
         privacy_lbl.set_wrap(True)
         privacy_lbl.set_justify(Gtk.Justification.CENTER)
         privacy_lbl.set_max_width_chars(52)
@@ -2366,7 +2349,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_box.set_halign(Gtk.Align.CENTER)
 
-        btn_continue = Gtk.Button(label=self.tr("Continue", "Continuar"))
+        btn_continue = Gtk.Button(label=_("Continue"))
         btn_continue.add_css_class("pulsar-continue-btn")
         btn_continue.connect("clicked", self.on_presence_continue_clicked)
         btn_box.append(btn_continue)
@@ -2394,11 +2377,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='16000'>Choose Your Look</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Choose Your Look')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label="Select an appearance style for Pulsar OS.")
+        desc = Gtk.Label(label=_("Select an appearance style for Pulsar OS."))
         desc.add_css_class("welcome-subtitle")
         box.append(desc)
 
@@ -2419,11 +2402,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         dark_preview.add_css_class("theme-preview-dark")
         dark_vbox.append(dark_preview)
         
-        dark_lbl = Gtk.Label(label="Dark")
+        dark_lbl = Gtk.Label(label=_("Dark"))
         dark_lbl.add_css_class("theme-card-title")
         dark_vbox.append(dark_lbl)
 
-        dark_badge = Gtk.Label(label="(Recommended)")
+        dark_badge = Gtk.Label(label=_("(Recommended)"))
         dark_badge.add_css_class("theme-card-badge")
         dark_vbox.append(dark_badge)
         
@@ -2442,11 +2425,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         glass_preview.add_css_class("theme-preview-glass")
         glass_vbox.append(glass_preview)
         
-        glass_lbl = Gtk.Label(label="Liquid Glass")
+        glass_lbl = Gtk.Label(label=_("Liquid Glass"))
         glass_lbl.add_css_class("theme-card-title")
         glass_vbox.append(glass_lbl)
 
-        glass_badge = Gtk.Label(label="(Dark + Glass)")
+        glass_badge = Gtk.Label(label=_("(Dark + Glass)"))
         glass_badge.add_css_class("theme-card-badge")
         glass_vbox.append(glass_badge)
         
@@ -2465,7 +2448,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         light_preview.add_css_class("theme-preview-light")
         light_vbox.append(light_preview)
         
-        light_lbl = Gtk.Label(label="Light")
+        light_lbl = Gtk.Label(label=_("Light"))
         light_lbl.add_css_class("theme-card-title")
         light_vbox.append(light_lbl)
 
@@ -2616,12 +2599,12 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.progress_box.append(self.progress_icon)
 
         # Title
-        self.progress_title = Gtk.Label(label="Configuring your system...")
+        self.progress_title = Gtk.Label(label=_("Configuring your system..."))
         self.progress_title.add_css_class("welcome-title")
         self.progress_box.append(self.progress_title)
 
         # Subtitle
-        self.progress_subtitle = Gtk.Label(label="Please wait while Pulsar OS sets up your user account and system files.")
+        self.progress_subtitle = Gtk.Label(label=_("Please wait while Pulsar OS sets up your user account and system files."))
         self.progress_subtitle.add_css_class("welcome-subtitle")
         self.progress_box.append(self.progress_subtitle)
 
@@ -2637,7 +2620,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         info_row.set_halign(Gtk.Align.CENTER)
         info_row.set_size_request(420, -1)
 
-        self.progress_label = Gtk.Label(label="Starting configuration...")
+        self.progress_label = Gtk.Label(label=_("Starting configuration..."))
         self.progress_label.add_css_class("progress-text")
         self.progress_label.set_hexpand(True)
         self.progress_label.set_halign(Gtk.Align.START)
@@ -2647,7 +2630,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.btn_log = Gtk.Button()
         self.btn_log.set_icon_name("utilities-terminal-symbolic")
-        self.btn_log.set_tooltip_text("Show Configuration Log")
+        self.btn_log.set_tooltip_text(_("Show Configuration Log"))
         self.btn_log.add_css_class("flat")
         self.btn_log.connect("clicked", self.on_toggle_live_log_clicked)
         info_row.append(self.btn_log)
@@ -2684,7 +2667,7 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_toggle_live_log_clicked(self, btn):
         visible = self.log_panel.get_visible()
         self.log_panel.set_visible(not visible)
-        self.btn_log.set_tooltip_text("Hide Configuration Log" if not visible else "Show Configuration Log")
+        self.btn_log.set_tooltip_text(_("Hide Configuration Log") if not visible else _("Show Configuration Log"))
         if not visible and hasattr(self, 'log_buffer') and hasattr(self, 'log_text_view'):
             mark = self.log_buffer.create_mark(None, self.log_buffer.get_end_iter(), False)
             self.log_text_view.scroll_to_mark(mark, 0.0, True, 0.0, 1.0)
@@ -2719,16 +2702,16 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(image)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{self.tr('All Set', 'Todo listo')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('All Set')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
-        desc = Gtk.Label(label=self.tr("Your computer is ready to use.", "Tu equipo está listo para usarse."))
+        desc = Gtk.Label(label=_("Your computer is ready to use."))
         desc.add_css_class("welcome-subtitle")
         box.append(desc)
 
         # Primary action: Restart Now button
-        self.btn_restart_now = Gtk.Button(label=self.tr("Restart Now", "Reiniciar ahora"))
+        self.btn_restart_now = Gtk.Button(label=_("Restart Now"))
         self.btn_restart_now.add_css_class("suggested-action")
         self.btn_restart_now.add_css_class("pulsar-continue-btn")
         self.btn_restart_now.set_halign(Gtk.Align.CENTER)
@@ -2745,16 +2728,13 @@ class OOTBWindow(Adw.ApplicationWindow):
         sec_box.set_halign(Gtk.Align.CENTER)
         sec_box.set_margin_top(6)
 
-        copy_btn = Gtk.Button(label=self.tr("Copy Setup Log", "Copiar registro"))
+        copy_btn = Gtk.Button(label=_("Copy Setup Log"))
         copy_btn.add_css_class("secondary-action")
         copy_btn.connect("clicked", self.on_copy_log_clicked)
         sec_box.append(copy_btn)
 
-        self.btn_optimize_drivers = Gtk.Button(label=self.tr("Optimize Drivers", "Optimizar drivers"))
-        self.btn_optimize_drivers.set_tooltip_text(self.tr(
-            "Remove unused GPU drivers and CPU microcode to free disk space",
-            "Elimina drivers de GPU y microcódigo de CPU no usados en este equipo"
-        ))
+        self.btn_optimize_drivers = Gtk.Button(label=_("Optimize Drivers"))
+        self.btn_optimize_drivers.set_tooltip_text(_("Remove unused GPU drivers and CPU microcode to free disk space"))
         self.btn_optimize_drivers.add_css_class("secondary-action")
         self.btn_optimize_drivers.connect("clicked", self.on_optimize_drivers_clicked)
         sec_box.append(self.btn_optimize_drivers)
@@ -2765,7 +2745,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def on_optimize_drivers_clicked(self, btn):
         btn.set_sensitive(False)
-        btn.set_label(self.tr("Optimizing...", "Optimizando..."))
+        btn.set_label(_("Optimizing..."))
 
         def _worker():
             try:
@@ -2814,9 +2794,9 @@ class OOTBWindow(Adw.ApplicationWindow):
                     else:
                         subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "amd-ucode"], capture_output=True, timeout=30)
 
-                GLib.idle_add(lambda: btn.set_label(self.tr("✓ Drivers optimized", "✓ Drivers optimizados")))
+                GLib.idle_add(lambda: btn.set_label(_("✓ Drivers optimized")))
             except Exception:
-                GLib.idle_add(lambda: btn.set_label(self.tr("Optimize Drivers", "Optimizar drivers")))
+                GLib.idle_add(lambda: btn.set_label(_("Optimize Drivers")))
                 GLib.idle_add(lambda: btn.set_sensitive(True))
 
         threading.Thread(target=_worker, daemon=True).start()
@@ -2849,11 +2829,11 @@ class OOTBWindow(Adw.ApplicationWindow):
                 subprocess.run(["wl-copy"], input=content.encode("utf-8"), capture_output=True)
             except Exception:
                 pass
-            btn.set_label("Copied!")
-            GLib.timeout_add(2500, lambda: btn.set_label("Copy Setup Log"))
+            btn.set_label(_("Copied!"))
+            GLib.timeout_add(2500, lambda: btn.set_label(_("Copy Setup Log")))
         else:
-            btn.set_label("No logs found")
-            GLib.timeout_add(2500, lambda: btn.set_label("Copy Setup Log"))
+            btn.set_label(_("No logs found"))
+            GLib.timeout_add(2500, lambda: btn.set_label(_("Copy Setup Log")))
 
     def load_log_to_view(self):
         log_path = "/var/log/pulsaros/ootb.log"
@@ -2865,9 +2845,9 @@ class OOTBWindow(Adw.ApplicationWindow):
                 with open(log_path, "r") as f:
                     content = f.read()
             except Exception as e:
-                content = f"Error reading log: {e}"
+                content = _("Error reading log: {error}").format(error=e)
         else:
-            content = "Log file not found."
+            content = _("Log file not found.")
         
         self.log_buffer.set_text(content)
 
@@ -2950,11 +2930,11 @@ class OOTBWindow(Adw.ApplicationWindow):
     def show_error(self, message):
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading="Setup Error",
+            heading=_("Setup Error"),
             body=message
         )
-        dialog.add_response("ok", "OK")
-        dialog.add_response("view_log", "View Log")
+        dialog.add_response("ok", _("OK"))
+        dialog.add_response("view_log", _("View Log"))
         dialog.set_default_response("ok")
 
         def on_response(d, response_id):
@@ -3074,13 +3054,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             confirm = self.confirm_entry.get_text().strip()
 
             if not fullname or not username or not password:
-                self.show_error("All fields are required.")
+                self.show_error(_("All fields are required."))
                 return
             if password != confirm:
-                self.show_error("Passwords do not match.")
+                self.show_error(_("Passwords do not match."))
                 return
             if not re.match(r"^[a-z0-9_-]{3,16}$", username):
-                self.show_error("Account name must be 3-16 characters and alphanumeric.")
+                self.show_error(_("Account name must be 3-16 characters and alphanumeric."))
                 return
 
             # Crear usuario si no existe (para permitir enrolar huella correctamente)
@@ -3133,7 +3113,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             if hasattr(self, 'progress_bar') and self.progress_bar:
                 self.progress_bar.set_fraction(0.0)
             if hasattr(self, 'progress_label') and self.progress_label:
-                self.progress_label.set_text("Starting configuration...")
+                self.progress_label.set_text(_("Starting configuration..."))
 
             # Start configuration in a background thread
             threading.Thread(
@@ -3766,7 +3746,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         if hasattr(self, 'progress_bar') and self.progress_bar:
             self.progress_bar.set_fraction(1.0)
         if hasattr(self, 'progress_label') and self.progress_label:
-            self.progress_label.set_text("Configuration complete!")
+            self.progress_label.set_text(_("Configuration complete!"))
         self.load_log_to_view()
         self.stack.set_visible_child_name("finished")
         self.btn_next.set_visible(False)
@@ -3778,7 +3758,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         if hasattr(self, 'progress_spinner') and self.progress_spinner:
             self.progress_spinner.stop()
         if hasattr(self, 'progress_label') and self.progress_label:
-            self.progress_label.set_text(f"Error: {error_message}")
+            self.progress_label.set_text(_("Error: {error}").format(error=error_message))
         self.show_error(error_message)
         self.stack.set_visible_child_name("account")
         self.set_next_button_arrow()
@@ -3888,11 +3868,11 @@ class OOTBWindow(Adw.ApplicationWindow):
         except Exception as e:
             with open("/tmp/pulsar-ootb.log", "a") as log:
                 log.write(f"Exception during final cleanup: {e}\n")
-            self.show_error(f"Error during cleanup:\n{e}")
+            self.show_error(_("Error during cleanup:\n{error}").format(error=e))
         except Exception as e:
             with open("/tmp/pulsar-ootb.log", "a") as log:
                 log.write(f"Exception during final cleanup: {e}\n")
-            self.show_error(f"Error during cleanup:\n{e}")
+            self.show_error(_("Error during cleanup:\n{error}").format(error=e))
 
 
 class OOTBApp(Adw.Application):
@@ -3920,10 +3900,10 @@ class OOTBApp(Adw.Application):
             
             dialog = Adw.MessageDialog(
                 transient_for=win,
-                heading="Initialization Error",
-                body=f"Failed to start Pulsar OS Setup Assistant:\n\n{e}\n\nThis setup cannot continue."
+                heading=_("Initialization Error"),
+                body=_("Failed to start Pulsar OS Setup Assistant:\n\n{error}\n\nThis setup cannot continue.").format(error=e)
             )
-            dialog.add_response("exit", "Exit")
+            dialog.add_response("exit", _("Exit"))
             dialog.set_default_response("exit")
             
             def on_response(d, response_id):

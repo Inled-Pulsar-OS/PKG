@@ -1,4 +1,5 @@
 //! Script commands: run one off the UI thread and show its outcome.
+use crate::i18n::{fill, tr};
 use super::views::{spawn_poll, View};
 use super::*;
 use crate::core::script_commands::{self, Outcome, SystemRunner};
@@ -8,7 +9,7 @@ impl SpotlightWindow {
 
     pub(super) fn run_script(self: &Rc<Self>, id: &str) {
         let Some(script) = self.x.scripts.borrow().iter().find(|s| format!("script:{}", s.rel) == id).cloned() else {
-            self.toast("Script not found", None);
+            self.toast(&tr("Script not found"), None);
             return;
         };
         let mut values = Vec::new();
@@ -36,7 +37,7 @@ impl SpotlightWindow {
         match outcome {
             Outcome::Silent => self.window.set_visible(false),
             Outcome::Compact(l) | Outcome::Inline(l) => {
-                let msg = if l.is_empty() { format!("{title}: done") } else { l };
+                let msg = if l.is_empty() { fill(tr("{title}: done"), &[("title", title)]) } else { l };
                 self.toast(&msg, None);
             }
             Outcome::FullOutput(text) => {
@@ -47,7 +48,7 @@ impl SpotlightWindow {
                 self.push_view(View::Output, title);
             }
             Outcome::Failed(m) => {
-                let msg = format!("{title} failed: {m}");
+                let msg = fill(tr("{title} failed: {error}"), &[("title", title), ("error", &m)]);
                 if shown {
                     self.toast(&msg, None);
                 } else {

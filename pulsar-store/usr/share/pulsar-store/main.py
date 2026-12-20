@@ -5,6 +5,7 @@ Pulsar Store - Modern App & Ecosystem Center for Pulsar OS.
 Native Libadwaita / GTK4 Interface.
 """
 
+import gettext
 import os
 import subprocess
 import sys
@@ -25,10 +26,14 @@ if SCRIPT_DIR not in sys.path:
 
 from store_core import StoreCore
 
+_t = gettext.translation("pulsar-store", fallback=True)
+_ = _t.gettext
+pgettext = _t.pgettext
+
 
 class PulsarStoreWindow(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="Store")
+        super().__init__(application=app, title=_("Store"))
         self.set_default_size(1040, 700)
         self.set_size_request(800, 520)
 
@@ -125,13 +130,13 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         # Back Button
         self.btn_back = Gtk.Button(icon_name="go-previous-symbolic")
-        self.btn_back.set_tooltip_text("Back")
+        self.btn_back.set_tooltip_text(_("Back"))
         self.btn_back.set_visible(False)
         self.btn_back.connect("clicked", self.on_back_clicked)
         self.header_bar.pack_start(self.btn_back)
 
         # Search Entry in Header
-        self.search_entry = Gtk.SearchEntry(placeholder_text="Search apps, extensions, Sayri AI...")
+        self.search_entry = Gtk.SearchEntry(placeholder_text=_("Search apps, extensions, Sayri AI…"))
         self.search_entry.set_hexpand(True)
         self.search_entry.set_max_width_chars(32)
         self.search_entry.add_css_class("store-search")
@@ -140,7 +145,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         # Refresh Button
         self.btn_refresh = Gtk.Button(icon_name="view-refresh-symbolic")
-        self.btn_refresh.set_tooltip_text("Refresh Store")
+        self.btn_refresh.set_tooltip_text(_("Refresh Store"))
         self.btn_refresh.connect("clicked", self.on_refresh_clicked)
         self.header_bar.pack_end(self.btn_refresh)
 
@@ -149,7 +154,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         self.toolbar_view.set_content(self.split_view)
 
         # Sidebar Navigation (Compact)
-        sidebar_page = Adw.NavigationPage(title="Categories")
+        sidebar_page = Adw.NavigationPage(title=_("Categories"))
         sidebar_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         sidebar_box.set_margin_top(8)
         sidebar_box.set_margin_bottom(8)
@@ -165,12 +170,13 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         sidebar_box.append(self.sidebar_list)
 
         self.categories_data = [
-            ("discover", "Discover", "starred-symbolic"),
-            ("apps", "Applications", "application-x-executable-symbolic"),
-            ("extensions", "Extensions", "application-x-addon-symbolic"),
-            ("sayri", "Sayri AI", "emblem-system-symbolic"),
-            ("installed", "Installed", "emblem-default-symbolic"),
-            ("updates", "Updates", "software-update-available-symbolic"),
+            ("discover", _("Discover"), "starred-symbolic"),
+            ("apps", _("Applications"), "application-x-executable-symbolic"),
+            ("extensions", _("Extensions"), "application-x-addon-symbolic"),
+            ("sayri", _("Sayri AI"), "emblem-system-symbolic"),
+            # TRANSLATORS: sidebar category listing everything that is installed
+            ("installed", pgettext("sidebar", "Installed"), "emblem-default-symbolic"),
+            ("updates", _("Updates"), "software-update-available-symbolic"),
         ]
 
         for cat_id, title, icon_name in self.categories_data:
@@ -200,7 +206,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         self.split_view.set_sidebar(sidebar_page)
 
         # Content View
-        content_page = Adw.NavigationPage(title="Store Content")
+        content_page = Adw.NavigationPage(title=_("Store Content"))
         self.content_stack = Gtk.Stack()
         self.content_stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         content_page.set_child(self.content_stack)
@@ -252,6 +258,29 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             self._process_pending_install()
         GLib.idle_add(_ready)
 
+    @staticmethod
+    def _progress_label(action: str, name: Optional[str] = None) -> str:
+        """Present-progressive text for an action ("Installing…"), with or without the item name."""
+        if name is None:
+            return {
+                "install": _("Installing…"),
+                "uninstall": _("Removing…"),
+                "update": _("Updating…"),
+            }.get(action, _("Working…"))
+        return {
+            "install": _("Installing {name}…"),
+            "uninstall": _("Removing {name}…"),
+            "update": _("Updating {name}…"),
+        }.get(action, _("Working on {name}…")).format(name=name)
+
+    @staticmethod
+    def _failure_label(action: str, name: str) -> str:
+        return {
+            "install": _("Could not install {name}."),
+            "uninstall": _("Could not remove {name}."),
+            "update": _("Could not update {name}."),
+        }.get(action, _("The operation on {name} failed.")).format(name=name)
+
     def show_toast(self, message: str):
         toast = Adw.Toast.new(message)
         toast.set_timeout(3)
@@ -259,20 +288,20 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
     def show_success_dialog(self, item: Dict[str, Any], action: str):
         """Displays an overlay popup with green checkmark when action completes."""
-        item_name = item.get("name", item.get("id", "Package"))
+        item_name = item.get("name", item.get("id", _("Package")))
         action_map = {
-            "install": ("Installed", "has been installed successfully"),
-            "uninstall": ("Removed", "has been removed from your system"),
-            "update": ("Updated", "has been updated to the latest version")
+            "install": (_("Installed: {name}"), _("{name} has been installed successfully.")),
+            "uninstall": (_("Removed: {name}"), _("{name} has been removed from your system.")),
+            "update": (_("Updated: {name}"), _("{name} has been updated to the latest version.")),
         }
-        act_title, act_desc = action_map.get(action, ("Completed", f"{action} completed"))
+        act_title, act_desc = action_map.get(action, (_("Completed: {name}"), _("{name}: the operation has completed.")))
 
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading=f"{act_title}: {item_name}",
-            body=f"{item_name} {act_desc}."
+            heading=act_title.format(name=item_name),
+            body=act_desc.format(name=item_name)
         )
-        dialog.add_response("ok", "Done")
+        dialog.add_response("ok", _("Done"))
         dialog.set_default_response("ok")
 
         # Green checkmark badge
@@ -299,7 +328,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         if self.active_operations:
             return
         self.btn_refresh.set_sensitive(False)
-        self.show_toast("Refreshing store catalog...")
+        self.show_toast(_("Refreshing store catalog…"))
 
         def _do():
             self.core.refresh_catalog(force=True)
@@ -310,7 +339,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
     def _after_refresh(self):
         self.btn_refresh.set_sensitive(True)
         self.render_current_view()
-        self.show_toast("Catalog updated from repository.")
+        self.show_toast(_("Catalog updated from repository."))
 
     def on_search_changed(self, entry):
         query = entry.get_text()
@@ -382,11 +411,11 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         items = self.core.get_items_by_category(self.current_category)
 
         cat_titles = {
-            "discover": "Discover & Highlights",
-            "apps": "Applications",
-            "extensions": "GNOME Shell Extensions",
-            "sayri": "Sayri AI Ecosystem",
-            "installed": "Installed Components"
+            "discover": _("Discover & Highlights"),
+            "apps": _("Applications"),
+            "extensions": _("GNOME Shell Extensions"),
+            "sayri": _("Sayri AI Ecosystem"),
+            "installed": _("Installed Components")
         }
         title_text = cat_titles.get(self.current_category, self.current_category.capitalize())
 
@@ -398,8 +427,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         if not items:
             status = Adw.StatusPage()
             status.set_icon_name("emblem-default-symbolic")
-            status.set_title("No packages available")
-            status.set_description("No items found in this section from the official repository.")
+            status.set_title(_("No packages available"))
+            status.set_description(_("No items found in this section from the official repository."))
             self.browser_box.append(status)
             return
 
@@ -438,7 +467,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         vbox.set_valign(Gtk.Align.CENTER)
         card.append(vbox)
 
-        title_lbl = Gtk.Label(label=ann.get("title", "Publish your App"))
+        title_lbl = Gtk.Label(label=ann.get("title", _("Publish your App")))
         title_lbl.add_css_class("heading")
         title_lbl.set_halign(Gtk.Align.START)
         vbox.append(title_lbl)
@@ -450,7 +479,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         desc_lbl.set_wrap(True)
         vbox.append(desc_lbl)
 
-        btn = Gtk.Button(label=ann.get("action_label", "Publish"))
+        btn = Gtk.Button(label=ann.get("action_label", _("Publish")))
         btn.add_css_class("suggested-action")
         btn.add_css_class("pill-action")
         btn.set_valign(Gtk.Align.CENTER)
@@ -463,7 +492,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
     def render_search_results(self, query: str):
         self.clear_container(self.browser_box)
 
-        header_lbl = Gtk.Label(label=f"Results for '{query}'")
+        header_lbl = Gtk.Label(label=_("Results for “{query}”").format(query=query))
         header_lbl.add_css_class("store-section-title")
         header_lbl.set_halign(Gtk.Align.START)
         self.browser_box.append(header_lbl)
@@ -472,8 +501,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         if not results:
             status = Adw.StatusPage()
             status.set_icon_name("system-search-symbolic")
-            status.set_title("No results found")
-            status.set_description(f"No packages found matching '{query}'.")
+            status.set_title(_("No results found"))
+            status.set_description(_("No packages found matching “{query}”.").format(query=query))
             self.browser_box.append(status)
             return
 
@@ -516,7 +545,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         vbox.set_valign(Gtk.Align.CENTER)
         hbox.append(vbox)
 
-        name_lbl = Gtk.Label(label=item.get("name", "Unnamed"))
+        name_lbl = Gtk.Label(label=item.get("name", _("Unnamed")))
         name_lbl.add_css_class("store-rank-name")
         name_lbl.set_halign(Gtk.Align.START)
         name_lbl.set_ellipsize(3)
@@ -540,11 +569,12 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             action_btn.add_css_class("pill-action")
             action_btn.set_valign(Gtk.Align.CENTER)
             if is_inst:
-                action_btn.set_label("Installed")
+                action_btn.set_label(_("Installed"))
                 action_btn.add_css_class("store-installed")
                 action_btn.set_sensitive(False)
             else:
-                action_btn.set_label("GET")
+                # TRANSLATORS: button that downloads and installs an app, like "Get" in an app store
+                action_btn.set_label(_("GET"))
                 action_btn.add_css_class("store-get")
                 action_btn.connect("clicked", lambda b, it=item: self.perform_action(it, "install"))
             hbox.append(action_btn)
@@ -574,7 +604,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         card_box.append(vbox)
 
         # Level 1: App Title
-        title_lbl = Gtk.Label(label=item.get("name", "Unnamed"))
+        title_lbl = Gtk.Label(label=item.get("name", _("Unnamed")))
         title_lbl.add_css_class("heading")
         title_lbl.set_halign(Gtk.Align.START)
         title_lbl.set_ellipsize(3)
@@ -621,11 +651,12 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             action_btn.set_valign(Gtk.Align.CENTER)
 
             if is_inst:
-                action_btn.set_label("Installed")
+                action_btn.set_label(_("Installed"))
                 action_btn.add_css_class("flat")
                 action_btn.set_sensitive(False)
             else:
-                action_btn.set_label("GET")
+                # TRANSLATORS: button that downloads and installs an app, like "Get" in an app store
+                action_btn.set_label(_("GET"))
                 action_btn.add_css_class("suggested-action")
                 action_btn.connect("clicked", lambda b, it=item: self.perform_action(it, "install"))
 
@@ -655,7 +686,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         meta_box.set_valign(Gtk.Align.CENTER)
         top_box.append(meta_box)
 
-        name_lbl = Gtk.Label(label=item.get("name", "Unnamed"))
+        name_lbl = Gtk.Label(label=item.get("name", _("Unnamed")))
         name_lbl.add_css_class("detail-title")
         name_lbl.set_halign(Gtk.Align.START)
         name_lbl.set_wrap(True)
@@ -680,28 +711,29 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             spinner = Gtk.Spinner(spinning=True)
             spinner.set_size_request(24, 24)
             spin_box.append(spinner)
-            op_lbl = Gtk.Label(label=f"{self.active_operations[item_id].capitalize()}ing...")
+            op_lbl = Gtk.Label(label=self._progress_label(self.active_operations[item_id]))
             op_lbl.add_css_class("dim-label")
             spin_box.append(op_lbl)
             act_box.append(spin_box)
         else:
             is_inst = self.core.is_installed(item)
             if not is_inst:
-                btn_install = Gtk.Button(label="GET")
+                # TRANSLATORS: button that downloads and installs an app, like "Get" in an app store
+                btn_install = Gtk.Button(label=_("GET"))
                 btn_install.add_css_class("store-get")
                 btn_install.add_css_class("pill-action")
                 btn_install.set_halign(Gtk.Align.END)
                 btn_install.connect("clicked", lambda b: self.perform_action(item, "install"))
                 act_box.append(btn_install)
             else:
-                btn_uninstall = Gtk.Button(label="Uninstall")
+                btn_uninstall = Gtk.Button(label=_("Uninstall"))
                 btn_uninstall.add_css_class("destructive-action")
                 btn_uninstall.add_css_class("pill-action")
                 btn_uninstall.set_halign(Gtk.Align.END)
                 btn_uninstall.connect("clicked", lambda b: self.perform_action(item, "uninstall"))
                 act_box.append(btn_uninstall)
 
-                btn_update = Gtk.Button(label="Reinstall")
+                btn_update = Gtk.Button(label=_("Reinstall"))
                 btn_update.add_css_class("pill-action")
                 btn_update.add_css_class("store-installed")
                 btn_update.set_halign(Gtk.Align.END)
@@ -717,7 +749,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
                 self._selected_edition[item_id] = best_key
 
             editions_group = Adw.PreferencesGroup()
-            editions_group.set_title("Editions")
+            editions_group.set_title(_("Editions"))
             self.detail_box.append(editions_group)
 
             edition_rows: List[Gtk.CheckButton] = []
@@ -733,9 +765,9 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
                     ver_str = f"v{item.get('version', '1.0')}"
                 parts = [ver_str, ed.get("desc", "")]
                 if ed["key"] == installed_edition:
-                    parts.append("Installed")
+                    parts.append(_("Installed"))
                 elif not installed_edition and ed["key"] == best_key:
-                    parts.append("Recommended for your system")
+                    parts.append(_("Recommended for your system"))
                 row = Adw.ActionRow(title=ed["label"], subtitle=" • ".join(p for p in parts if p))
 
                 if ed["key"] == "flatpak":
@@ -763,13 +795,13 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
                     spinner.set_size_request(20, 20)
                     suffix_box.append(spinner)
                 elif ed["key"] == installed_edition:
-                    inst_btn = Gtk.Button(label="Installed")
+                    inst_btn = Gtk.Button(label=_("Installed"))
                     inst_btn.add_css_class("store-installed")
                     inst_btn.add_css_class("pill-action")
                     inst_btn.set_sensitive(False)
                     suffix_box.append(inst_btn)
                 else:
-                    inst_btn = Gtk.Button(label="Install")
+                    inst_btn = Gtk.Button(label=_("Install"))
                     inst_btn.add_css_class("suggested-action")
                     inst_btn.add_css_class("pill-action")
                     inst_btn.connect("clicked", lambda _b, it=item, key=ed["key"]: self._install_edition_by_key(item_id, key, edition_key_to_widget, it))
@@ -799,14 +831,14 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             col.append(l)
             infobar.append(col)
 
-        _info_col(f"v{self.core.get_installed_version(item) or item.get('version', '1.0')}", "Version")
-        _info_col(str(item.get("type", "-")).replace("_", " ").upper(), "Format")
-        _info_col(str(item.get("author", "Community")), "Developer")
+        _info_col(f"v{self.core.get_installed_version(item) or item.get('version', '1.0')}", _("Version"))
+        _info_col(str(item.get("type", "-")).replace("_", " ").upper(), _("Format"))
+        _info_col(str(item.get("author", _("Community"))), _("Developer"))
         if sec.get("score"):
-            _info_col(f"{sec.get('score')}/100", "Security")
+            _info_col(f"{sec.get('score')}/100", _("Security"))
 
         # Overview Section (plain text, MAS style, no card box)
-        desc_title = Gtk.Label(label="About")
+        desc_title = Gtk.Label(label=_("About"))
         desc_title.add_css_class("detail-section-title")
         desc_title.set_halign(Gtk.Align.START)
         self.detail_box.append(desc_title)
@@ -823,17 +855,17 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         sec = item.get("security_report")
         if sec:
             sec_group = Adw.PreferencesGroup()
-            sec_group.set_title("Security Audit")
+            sec_group.set_title(_("Security Audit"))
             self.detail_box.append(sec_group)
 
-            score_row = Adw.ActionRow(title="Audit Score")
+            score_row = Adw.ActionRow(title=_("Audit Score"))
             score_lbl = Gtk.Label(label=f"{sec.get('score', 90)}/100 ({sec.get('status', 'PASSED')})")
             score_lbl.add_css_class("score-badge")
             score_row.add_suffix(score_lbl)
             sec_group.add(score_row)
 
             if sec.get("audited_by"):
-                aud_row = Adw.ActionRow(title="Audited By")
+                aud_row = Adw.ActionRow(title=_("Audited By"))
                 aud_lbl = Gtk.Label(label=sec.get("audited_by"))
                 aud_lbl.add_css_class("dim-label")
                 aud_row.add_suffix(aud_lbl)
@@ -853,7 +885,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         # Package Files & Destination Group
         files_group = Adw.PreferencesGroup()
-        files_group.set_title("Package Files &amp; Destination")
+        # TRANSLATORS: group title, Pango markup: keep "&amp;" for an ampersand
+        files_group.set_title(_("Package Files &amp; Destination"))
         self.detail_box.append(files_group)
 
         pkg_files = self.get_package_files(item)
@@ -870,7 +903,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         if raw_content or readme_url:
             doc_group = Adw.PreferencesGroup()
-            doc_group.set_title("Documentation & Preview")
+            doc_group.set_title(_("Documentation & Preview"))
             self.detail_box.append(doc_group)
 
             doc_row = Adw.ActionRow()
@@ -892,7 +925,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             if raw_content:
                 text_buffer.set_text(raw_content)
             elif readme_url:
-                text_buffer.set_text("Loading README documentation from repository...")
+                text_buffer.set_text(_("Loading README documentation from repository…"))
                 def _fetch_readme(url=readme_url, buf=text_buffer):
                     try:
                         req = urllib.request.Request(url, headers={"User-Agent": "PulsarStore/1.0"})
@@ -901,7 +934,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
                                 content = resp.read().decode("utf-8")
                                 GLib.idle_add(buf.set_text, content)
                     except Exception as e:
-                        GLib.idle_add(buf.set_text, f"Could not load README from {url}: {e}")
+                        GLib.idle_add(buf.set_text, _("Could not load README from {url}: {error}").format(url=url, error=e))
                 threading.Thread(target=_fetch_readme, daemon=True).start()
 
             doc_scroll.set_child(text_view)
@@ -910,14 +943,14 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         # Package Details Group
         info_group = Adw.PreferencesGroup()
-        info_group.set_title("Package Details")
+        info_group.set_title(_("Package Details"))
         self.detail_box.append(info_group)
 
         info_data = [
-            ("Package ID", item.get("id", "-")),
-            ("Format", item.get("type", "-").replace("_", " ").upper()),
-            ("Version", str(item.get("version", "1.0"))),
-            ("Developer", item.get("author", "Community")),
+            (_("Package ID"), item.get("id", "-")),
+            (_("Format"), item.get("type", "-").replace("_", " ").upper()),
+            (_("Version"), str(item.get("version", "1.0"))),
+            (_("Developer"), item.get("author", _("Community"))),
         ]
 
         for title, value in info_data:
@@ -939,7 +972,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         """English: Installs a specific edition of the given item.
         Español: Instala una edición concreta del ítem."""
         if item_id in self.active_operations:
-            self.show_toast("Installation already in progress.")
+            self.show_toast(_("Installation already in progress."))
             return
         self._select_edition(item_id, key, edition_key_to_widget)
         self.perform_action(item, "install")
@@ -949,44 +982,44 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         item_type = item.get("type", "")
         if item_type == "sayri_skill":
             return [
-                {"path": f"~/.local/share/sayri/skills/{item_id}/SKILL.md", "desc": "Skill system prompt, persona & tool definitions", "icon": "text-x-generic-symbolic"},
-                {"path": f"~/.local/share/sayri/skills/{item_id}/metadata.json", "desc": "Security audit parameters & manifest", "icon": "document-properties-symbolic"},
+                {"path": f"~/.local/share/sayri/skills/{item_id}/SKILL.md", "desc": _("Skill system prompt, persona & tool definitions"), "icon": "text-x-generic-symbolic"},
+                {"path": f"~/.local/share/sayri/skills/{item_id}/metadata.json", "desc": _("Security audit parameters & manifest"), "icon": "document-properties-symbolic"},
             ]
         elif item_type == "sayri_plugin":
             return [
-                {"path": f"~/.local/share/sayri/plugins/{item_id}/manifest.json", "desc": "Plugin sandbox manifest & OTP pairing configuration", "icon": "document-properties-symbolic"},
-                {"path": f"~/.local/share/sayri/plugins/{item_id}/gateway.py", "desc": "Bridge service executable script", "icon": "system-run-symbolic"},
-                {"path": f"~/.local/share/sayri/plugins/{item_id}/README.md", "desc": "Setup guide and token instructions", "icon": "text-x-generic-symbolic"},
+                {"path": f"~/.local/share/sayri/plugins/{item_id}/manifest.json", "desc": _("Plugin sandbox manifest & OTP pairing configuration"), "icon": "document-properties-symbolic"},
+                {"path": f"~/.local/share/sayri/plugins/{item_id}/gateway.py", "desc": _("Bridge service executable script"), "icon": "system-run-symbolic"},
+                {"path": f"~/.local/share/sayri/plugins/{item_id}/README.md", "desc": _("Setup guide and token instructions"), "icon": "text-x-generic-symbolic"},
             ]
         elif item_type == "gnome_extension":
             uuid = item.get("metadata", {}).get("uuid", item_id)
             return [
-                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/metadata.json", "desc": "GNOME Shell UUID metadata definition", "icon": "document-properties-symbolic"},
-                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/extension.js", "desc": "GNOME JavaScript (GJS) extension code", "icon": "application-x-executable-symbolic"},
-                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/stylesheet.css", "desc": "Extension visual stylesheet", "icon": "image-x-generic-symbolic"},
-                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/schemas/", "desc": "GSettings configuration schemas", "icon": "folder-symbolic"},
+                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/metadata.json", "desc": _("GNOME Shell UUID metadata definition"), "icon": "document-properties-symbolic"},
+                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/extension.js", "desc": _("GNOME JavaScript (GJS) extension code"), "icon": "application-x-executable-symbolic"},
+                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/stylesheet.css", "desc": _("Extension visual stylesheet"), "icon": "image-x-generic-symbolic"},
+                {"path": f"~/.local/share/gnome-shell/extensions/{uuid}/schemas/", "desc": _("GSettings configuration schemas"), "icon": "folder-symbolic"},
             ]
         elif item_type == "flatpak":
             return [
-                {"path": f"/var/lib/flatpak/app/{item_id}/", "desc": "Sandboxed OSTree runtime &amp; application binaries", "icon": "package-x-generic-symbolic"},
-                {"path": f"/var/lib/flatpak/exports/share/applications/{item_id}.desktop", "desc": "Desktop launch entry", "icon": "preferences-desktop-display-symbolic"},
-                {"path": f"/var/lib/flatpak/exports/share/icons/hicolor/128x128/apps/{item_id}.png", "desc": "High-resolution desktop icon", "icon": "image-x-generic-symbolic"},
+                {"path": f"/var/lib/flatpak/app/{item_id}/", "desc": _("Sandboxed OSTree runtime &amp; application binaries"), "icon": "package-x-generic-symbolic"},
+                {"path": f"/var/lib/flatpak/exports/share/applications/{item_id}.desktop", "desc": _("Desktop launch entry"), "icon": "preferences-desktop-display-symbolic"},
+                {"path": f"/var/lib/flatpak/exports/share/icons/hicolor/128x128/apps/{item_id}.png", "desc": _("High-resolution desktop icon"), "icon": "image-x-generic-symbolic"},
             ]
         else:
             return [
-                {"path": f"/usr/bin/{item_id}", "desc": "Application executable binary", "icon": "system-run-symbolic"},
-                {"path": f"/usr/share/applications/{item_id}.desktop", "desc": "Desktop integration entry", "icon": "preferences-desktop-display-symbolic"},
+                {"path": f"/usr/bin/{item_id}", "desc": _("Application executable binary"), "icon": "system-run-symbolic"},
+                {"path": f"/usr/share/applications/{item_id}.desktop", "desc": _("Desktop integration entry"), "icon": "preferences-desktop-display-symbolic"},
             ]
 
     def render_updates_view(self):
         header_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        lbl = Gtk.Label(label="Updates")
+        lbl = Gtk.Label(label=_("Updates"))
         lbl.add_css_class("title-2")
         lbl.set_halign(Gtk.Align.START)
         lbl.set_hexpand(True)
         header_box.append(lbl)
 
-        btn_update_all = Gtk.Button(label="Update All")
+        btn_update_all = Gtk.Button(label=_("Update All"))
         btn_update_all.add_css_class("suggested-action")
         btn_update_all.add_css_class("pill-action")
         btn_update_all.set_sensitive(False if self.active_operations else True)
@@ -1000,8 +1033,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             btn_update_all.set_sensitive(False)
             status = Adw.StatusPage()
             status.set_icon_name("emblem-ok-symbolic")
-            status.set_title("Up to Date")
-            status.set_description("All packages, extensions, and AI plugins are up to date.")
+            status.set_title(_("Up to Date"))
+            status.set_description(_("All packages, extensions, and AI plugins are up to date."))
             self.browser_box.append(status)
             return
 
@@ -1011,7 +1044,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         for update_info in updates:
             item = update_info["item"]
             row = Adw.ActionRow(
-                title=item.get("name", "Unknown"),
+                title=item.get("name", _("Unknown")),
                 subtitle=f"v{update_info['current_version']} -> v{update_info['available_version']}"
             )
             icon_widget = self.get_item_icon_widget(item, size=24)
@@ -1022,13 +1055,13 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
                 spinner = Gtk.Spinner(spinning=True)
                 spinner.set_size_request(20, 20)
                 spin_box.append(spinner)
-                op_lbl = Gtk.Label(label="Updating…")
+                op_lbl = Gtk.Label(label=_("Updating…"))
                 op_lbl.add_css_class("dim-label")
                 spin_box.append(op_lbl)
                 spin_box.set_valign(Gtk.Align.CENTER)
                 row.add_suffix(spin_box)
             else:
-                btn = Gtk.Button(label="Update")
+                btn = Gtk.Button(label=_("Update"))
                 btn.add_css_class("suggested-action")
                 btn.add_css_class("pill-action")
                 btn.set_valign(Gtk.Align.CENTER)
@@ -1040,7 +1073,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
     def perform_action(self, item: Dict[str, Any], action: str):
         item_id = item.get("id", "")
         if item_id in self.active_operations:
-            self.show_toast("Operation already in progress for this item.")
+            self.show_toast(_("Operation already in progress for this item."))
             return
 
         # Install always shows the package page with a live progress bar and errors
@@ -1050,7 +1083,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         self.active_operations[item_id] = action
         item_name = item.get("name", item_id)
-        self.show_toast(f"{action.capitalize()}ing {item_name}...")
+        self.show_toast(self._progress_label(action, item_name))
 
         # Re-render immediately to show spinner
         if self.current_item and self.current_item.get("id") == item_id:
@@ -1075,10 +1108,10 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         item_name = item.get("name", item_id)
 
         if success:
-            self.show_toast(f"{item_name} completed.")
+            self.show_toast(_("{name} completed.").format(name=item_name))
             self.show_success_dialog(item, action)
         else:
-            self.show_toast(f"Failed to {action} {item_name}.")
+            self.show_toast(self._failure_label(action, item_name))
 
         if self.current_item and self.current_item.get("id") == item_id:
             self.open_details(item)
@@ -1092,7 +1125,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         if not updates:
             return
 
-        self.show_toast("Updating all components...")
+        self.show_toast(_("Updating all components…"))
 
         def _worker():
             for update_info in updates:
@@ -1107,7 +1140,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         threading.Thread(target=_worker, daemon=True).start()
 
     def _after_update_all(self):
-        self.show_toast("All updates applied.")
+        self.show_toast(_("All updates applied."))
         self.render_current_view()
 
     def install_package_by_id(self, package_id: str):
@@ -1120,8 +1153,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             self.run_install_with_progress(item)
         else:
             self.show_error_dialog(
-                f"Package '{package_id}' not found",
-                "The requested package is not present in the Pulsar Store catalog.",
+                _("Package “{id}” not found").format(id=package_id),
+                _("The requested package is not present in the Pulsar Store catalog."),
             )
 
     def queue_install(self, package_id: str):
@@ -1132,7 +1165,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         if getattr(self, "_catalog_ready", False):
             self._process_pending_install()
         else:
-            self.show_toast("Loading store catalog…")
+            self.show_toast(_("Loading store catalog…"))
             threading.Thread(target=self._wait_catalog_then_install, daemon=True).start()
 
     def _wait_catalog_then_install(self):
@@ -1153,7 +1186,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         item_id = item.get("id", "")
         item_name = item.get("name", item_id)
         if item_id in self.active_operations:
-            self.show_toast("Installation already in progress.")
+            self.show_toast(_("Installation already in progress."))
             return
         self.active_operations[item_id] = "install"
 
@@ -1166,8 +1199,8 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         # Open the dedicated package page for context
         self.open_details(item)
 
-        dialog = Adw.MessageDialog(transient_for=self, heading=f"Installing {item_name}")
-        dialog.add_response("close", "Close")
+        dialog = Adw.MessageDialog(transient_for=self, heading=_("Installing {name}").format(name=item_name))
+        dialog.add_response("close", _("Close"))
         dialog.set_close_response("close")
         dialog.set_default_response("close")
         dialog.set_modal(True)
@@ -1188,7 +1221,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         pbar.set_pulse_step(0.12)
         content.append(pbar)
 
-        status_lbl = Gtk.Label(label="Connecting to Pulsar Store…")
+        status_lbl = Gtk.Label(label=_("Connecting to Pulsar Store…"))
         status_lbl.set_halign(Gtk.Align.START)
         status_lbl.set_wrap(True)
         content.append(status_lbl)
@@ -1209,7 +1242,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
         err_view.set_monospace(True)
         sw.set_child(err_view)
 
-        btn_copy = Gtk.Button(label="Copy Error")
+        btn_copy = Gtk.Button(label=_("Copy Error"))
         btn_copy.set_halign(Gtk.Align.END)
         btn_copy.set_visible(False)
         err_box.append(btn_copy)
@@ -1229,7 +1262,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             buf = err_view.get_buffer()
             text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
             self._copy_text(text)
-            btn_copy.set_label("Copied!")
+            btn_copy.set_label(_("Copied!"))
 
         btn_copy.connect("clicked", _copy)
 
@@ -1246,7 +1279,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         def _worker():
             try:
-                GLib.idle_add(lambda st=status_lbl: st.set_label("Downloading & configuring package files…"))
+                GLib.idle_add(lambda st=status_lbl: st.set_label(_("Downloading & configuring package files…")))
                 success = self.core.install(item, edition=chosen)
                 GLib.idle_add(lambda: self._progress_install_done(ctx, success, None))
             except Exception as exc:
@@ -1265,7 +1298,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         if success:
             pbar.set_fraction(1.0)
-            status_lbl.set_label("Done.")
+            status_lbl.set_label(_("Done."))
             dialog.close()
             self.open_details(item)
             GLib.idle_add(self.render_current_view)
@@ -1274,16 +1307,16 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
 
         err_text = (
             str(exc) if exc is not None else (
-                f"Pulsar Store could not install '{item_name}'."
+                _("Pulsar Store could not install “{name}”.").format(name=item_name)
                 if getattr(self.core, "last_error", None) else
-                f"Pulsar Store could not install '{item_name}'. "
-                "Check that Flatpak, the package manager and dependencies are available."
+                _("Pulsar Store could not install “{name}”. "
+                  "Check that Flatpak, the package manager and dependencies are available.").format(name=item_name)
             )
         )
         if exc is None and getattr(self.core, "last_error", None):
             err_text += "\n\n" + self.core.last_error
         pbar.set_fraction(1.0)
-        status_lbl.set_markup("<span foreground='#ef4444'>Installation failed.</span>")
+        status_lbl.set_markup("<span foreground='#ef4444'>%s</span>" % GLib.markup_escape_text(_("Installation failed.")))
         ctx["err_box"].set_visible(True)
         ctx["btn_copy"].set_visible(True)
         ctx["err_view"].get_buffer().set_text(err_text)
@@ -1295,7 +1328,7 @@ class PulsarStoreWindow(Adw.ApplicationWindow):
             heading=title,
             body=message,
         )
-        dialog.add_response("ok", "OK")
+        dialog.add_response("ok", _("OK"))
         dialog.set_default_response("ok")
         dialog.present()
 

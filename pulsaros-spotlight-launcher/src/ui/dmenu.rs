@@ -1,5 +1,6 @@
 //! dmenu mode window: reads items from stdin, fuzzy filters, prints the pick (exit 0) or cancels (exit 1).
 //! Runs as a separate non-unique application so it never talks to the normal launcher instance.
+use crate::i18n::tr;
 use crate::core::dmenu::{self, Args, Outcome};
 use crate::core::root_search::{Row, RowKind};
 use crate::core::shortcuts::{self, Act, Mods};
@@ -84,7 +85,7 @@ fn build(app: &gtk4::Application, args: &Args, rx: mpsc::Receiver<Vec<String>>, 
     }
     let entry = gtk4::Entry::builder().hexpand(true).has_frame(false).valign(gtk4::Align::Center).build();
     entry.add_css_class("search-input");
-    entry.set_placeholder_text(Some(args.placeholder.as_deref().unwrap_or("Select")));
+    entry.set_placeholder_text(Some(args.placeholder.as_deref().unwrap_or(&tr("Select"))));
     header.append(&entry);
     main.append(&header);
 

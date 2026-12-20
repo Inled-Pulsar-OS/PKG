@@ -25,6 +25,83 @@ const wizardData = {
 };
 
 let progressInterval = null;
+// ─── Translations ───────────────────────────────────────────────────────────
+// The server (GET /api/i18n) sends the gettext catalogue for the browser's language as {English text: translation}.
+// Without a catalogue, or for a missing string, the English text is shown. Keep {placeholders} in translations.
+let I18N = {};
+
+function _(text) {
+  return I18N[text] || text;
+}
+
+function N_(text) {
+  return text; // marks a string for extraction; it is translated when shown
+}
+
+function format(text, values) {
+  return text.replace(/\{(\w+)\}/g, (match, key) => (key in values ? values[key] : match));
+}
+
+async function loadTranslations() {
+  try {
+    const res = await fetch('/api/i18n?lang=' + encodeURIComponent((navigator.languages || [navigator.language || 'en']).join(',')));
+    if (res.ok) I18N = await res.json();
+  } catch (err) {
+    console.error('Translations not available:', err);
+  }
+  translateStaticText(document.body);
+  document.title = _(document.title);
+}
+
+// Texts written in index.html. The list is only here so they are extracted for translation:
+// translateStaticText() looks every text node of the page up in the catalogue.
+const STATIC_TEXT = [
+  N_('Installer'), N_('Network'), N_('Destination Disk'), N_('Edition'), N_('Configuration'), N_('Summary'),
+  N_('Network Connection'), N_('Verify network and package mirror connectivity.'), N_('Checking network connectivity...'),
+  N_('Available Wi-Fi Networks'), N_('Password'), N_('Join'),
+  N_('Select target storage drive and partitioning scheme.'), N_('Scanning storage drives...'), N_('Partitioning Method'),
+  N_('Erase Disk & Clean Install'), N_('Create GPT layout with automated ESP and Root partitions.'),
+  N_('Manual / Existing Partition'), N_('Install onto a specific partition while preserving other operating systems.'),
+  N_('Target Partition'), N_('Filesystem'), N_('Btrfs (ZSTD Compression)'), N_('Ext4 (Standard)'),
+  N_('Select Interface & Edition'), N_('Choose your living room TV interface and CasaOS home server configuration profile.'),
+  N_('Loading editions...'), N_('User & System Configuration'),
+  N_('Configure administrative user account, device name, and locale settings.'),
+  N_('Device Name (Hostname)'), N_('Username'), N_('System Language & Region'), N_('Timezone'), N_('Keyboard Layout'),
+  N_('Installation Summary'), N_('Review the configuration before writing to disk.'), N_('Installing Tube OS'),
+  N_('Initializing environment...'), N_('Executing tasks'), N_('Installation Complete'),
+  // TRANSLATORS: HTML, keep the <strong> tags and write "&amp;" for an ampersand
+  N_('Tube OS has been installed. Upon restarting, your system boots into KDE Plasma Bigscreen on TV and serves the welcome wizard &amp; CasaOS at <strong>http://tubeos.local</strong>.'),
+  N_('Restart Device'), N_('Welcome to Tube OS'),
+  N_('Your home server, CasaOS app ecosystem, and Plasma Bigscreen TV interface are ready.'),
+  N_('Restore Containers & Data with DockerMigrate'), N_('Re-import your Docker containers, databases, and compose projects.'),
+  N_('Ready on :8070'),
+  // TRANSLATORS: HTML, keep the <strong> tags
+  N_('Did you migrate from another machine or create a backup before installing? <strong>DockerMigrate</strong> is running and ready to import your container archives, volume snapshots, and stacks into this Tube OS system.'),
+  N_('Open DockerMigrate (Port 8070)'), N_('View Migration Instructions'), N_('Ready to explore your dashboard?'),
+  N_('Launch CasaOS to manage applications, explore the App Store, configure network storage, and monitor system resources.'),
+  N_('Open CasaOS Dashboard'), N_('Back'), N_('Continue'),
+];
+
+function translateStaticText(root) {
+  root.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.innerHTML.trim().replace(/\s+/g, ' ');
+    if (I18N[key]) el.innerHTML = I18N[key];
+    el.removeAttribute('data-i18n-html');
+  });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    if (['SCRIPT', 'STYLE'].includes(node.parentNode.nodeName)) continue;
+    const text = node.nodeValue.trim().replace(/\s+/g, ' ');
+    if (text && I18N[text]) node.nodeValue = node.nodeValue.replace(node.nodeValue.trim(), I18N[text]);
+  }
+  root.querySelectorAll('[placeholder]').forEach(el => {
+    const text = el.getAttribute('placeholder');
+    if (I18N[text]) el.setAttribute('placeholder', I18N[text]);
+  });
+}
+
 let localizationData = { timezones: [], locales: [], keymaps: [] };
 
 // Clean vector icons
@@ -43,6 +120,7 @@ function getVectorIcon(name) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  await loadTranslations();
   const info = await fetchSystemInfo();
   if (info && info.mode === 'ootb') {
     initOotbMode(info);
@@ -83,7 +161,7 @@ async function openDockerMigrate() {
 
 function initOotbMode(info) {
   isOotbMode = true;
-  document.getElementById('base-badge').innerText = 'Welcome Wizard';
+  document.getElementById('base-badge').innerText = _('Welcome Wizard');
   
   // Hide standard installer stepper and show welcome section
   const sidebarNav = document.getElementById('sidebar-nav-links');
@@ -91,7 +169,7 @@ function initOotbMode(info) {
     sidebarNav.innerHTML = `
       <div class="nav-item active">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-        <span>Welcome</span>
+        <span>${_('Welcome')}</span>
       </div>
       <div class="nav-item" onclick="openDockerMigrate()">
         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
@@ -122,8 +200,8 @@ async function completeOotbAndLaunchCasaOS() {
     document.body.innerHTML = `
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;color:#fff;font-family:sans-serif;text-align:center;">
         <div style="width:48px;height:48px;border:3px solid rgba(155,89,221,0.3);border-top-color:#9b59dd;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:16px;"></div>
-        <h2 style="font-size:20px;margin-bottom:6px;">Launching Tube OS / CasaOS Dashboard...</h2>
-        <p style="color:#a1a1aa;font-size:13px;" id="launch-subtext">Starting services and opening dashboard...</p>
+        <h2 style="font-size:20px;margin-bottom:6px;">${_('Launching Tube OS / CasaOS Dashboard...')}</h2>
+        <p style="color:#a1a1aa;font-size:13px;" id="launch-subtext">${_('Starting services and opening dashboard...')}</p>
       </div>
       <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
     `;
@@ -137,7 +215,7 @@ async function completeOotbAndLaunchCasaOS() {
           clearInterval(checkInterval);
           window.location.href = targetUrl;
         }
-      } catch (_) {
+      } catch (_err) {
         if (attempts >= 8) {
           clearInterval(checkInterval);
           window.location.href = targetUrl;
@@ -238,10 +316,10 @@ function updateStepView() {
 
   if (currentStep === 'confirm') {
     populateSummary();
-    btnCont.innerText = 'Install Tube OS';
+    btnCont.innerText = _('Install Tube OS');
     btnCont.className = 'mac-btn mac-btn-danger';
   } else {
-    btnCont.innerText = 'Continue';
+    btnCont.innerText = _('Continue');
     btnCont.className = 'mac-btn mac-btn-primary';
   }
 }
@@ -256,11 +334,11 @@ async function fetchSystemInfo() {
     
     const baseBadge = document.getElementById('base-badge');
     if (baseBadge) {
-      baseBadge.innerText = `${data.distro.toUpperCase()} Base`;
+      baseBadge.innerText = format(_('{distro} Base'), { distro: data.distro.toUpperCase() });
     }
     const footerUrl = document.getElementById('footer-ip-url');
     if (footerUrl) {
-      footerUrl.innerText = `Web UI: ${data.url || 'http://tubeos.local'}`;
+      footerUrl.innerText = format(_('Web UI: {url}'), { url: data.url || 'http://tubeos.local' });
     }
     return data;
   } catch (err) {
@@ -282,17 +360,17 @@ async function checkNetwork() {
     if (st.online && st.repo_reachable) {
       ticIcon.className = 'status-tic-icon';
       ticIcon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-      infoText.innerHTML = `<strong>Connected to Internet</strong><br>Repositories are accessible. Ready for installation.<br><span style="color: var(--text-tertiary); font-size: 11.5px;">Host Address: ${st.ip} (tubeos.local)</span>`;
+      infoText.innerHTML = `<strong>${_('Connected to Internet')}</strong><br>${_('Repositories are accessible. Ready for installation.')}<br><span style="color: var(--text-tertiary); font-size: 11.5px;">${format(_('Host Address: {ip} (tubeos.local)'), { ip: st.ip })}</span>`;
       if (steps[currentStepIndex] === 'network') btnCont.disabled = false;
     } else if (st.online) {
       ticIcon.className = 'status-tic-icon';
       ticIcon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-      infoText.innerHTML = `<strong>Network Connected</strong><br>Verifying repository mirrors...`;
+      infoText.innerHTML = `<strong>${_('Network Connected')}</strong><br>${_('Verifying repository mirrors...')}`;
       if (steps[currentStepIndex] === 'network') btnCont.disabled = false;
     } else {
       ticIcon.className = 'status-tic-icon error';
       ticIcon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
-      infoText.innerHTML = `<strong>No Internet Connection</strong><br>An active internet connection is required to install components. Connect to Wi-Fi below or plug in an Ethernet cable.`;
+      infoText.innerHTML = `<strong>${_('No Internet Connection')}</strong><br>${_('An active internet connection is required to install components. Connect to Wi-Fi below or plug in an Ethernet cable.')}`;
       if (steps[currentStepIndex] === 'network') btnCont.disabled = true;
       renderWifiList(data.wifi || []);
     }
@@ -308,7 +386,7 @@ function renderWifiList(networks) {
   list.innerHTML = '';
 
   if (networks.length === 0) {
-    list.innerHTML = '<div style="color: var(--text-secondary); font-size: 12px; padding: 6px 0;">No Wi-Fi networks found. Connect an Ethernet cable.</div>';
+    list.innerHTML = '<div style="color: var(--text-secondary); font-size: 12px; padding: 6px 0;">' + _('No Wi-Fi networks found. Connect an Ethernet cable.') + '</div>';
     return;
   }
 
@@ -356,7 +434,7 @@ async function loadDisks() {
     grid.innerHTML = '';
 
     if (!data.disks || data.disks.length === 0) {
-      grid.innerHTML = '<div style="color: #ef4444; font-size: 13px;">No installable storage drives found.</div>';
+      grid.innerHTML = '<div style="color: #ef4444; font-size: 13px;">' + _('No installable storage drives found.') + '</div>';
       return;
     }
 
@@ -404,7 +482,7 @@ function selectDisk(disk) {
   } else {
     const opt = document.createElement('option');
     opt.value = '';
-    opt.innerText = 'No partitions found on this drive';
+    opt.innerText = _('No partitions found on this drive');
     select.appendChild(opt);
     wizardData.target_partition = null;
   }
@@ -448,8 +526,8 @@ async function loadEditions() {
         <div class="card-top">
           ${getVectorIcon(ed.icon)}
         </div>
-        <div class="card-title">${ed.title}</div>
-        <div class="card-detail">${ed.desc}</div>
+        <div class="card-title">${_(ed.title)}</div>
+        <div class="card-detail">${_(ed.desc)}</div>
       `;
       card.onclick = () => {
         document.querySelectorAll('#editions-grid .selection-card').forEach(el => el.classList.remove('selected'));
@@ -465,7 +543,7 @@ async function loadEditions() {
 
 function selectEdition(ed) {
   wizardData.edition = ed.id;
-  wizardData.editionTitle = ed.title;
+  wizardData.editionTitle = _(ed.title);
 }
 
 // ─── Localization & Timezones ──────────────────────────────────────────────
@@ -497,7 +575,7 @@ async function loadLocalization() {
       const regions = {};
       (data.timezones || []).forEach(tz => {
         const parts = tz.split('/');
-        const region = parts.length > 1 ? parts[0] : 'Global / UTC';
+        const region = parts.length > 1 ? parts[0] : _('Global / UTC');
         if (!regions[region]) regions[region] = [];
         regions[region].push(tz);
       });
@@ -564,31 +642,31 @@ function populateSummary() {
   const summary = document.getElementById('install-summary');
   summary.innerHTML = `
     <div class="summary-item">
-      <span class="summary-key">Target Drive</span>
-      <span class="summary-val">${wizardData.diskName} (${wizardData.mode === 'clean' ? 'Erase & Clean GPT' : 'Partition ' + wizardData.target_partition})</span>
+      <span class="summary-key">${_('Target Drive')}</span>
+      <span class="summary-val">${wizardData.diskName} (${wizardData.mode === 'clean' ? _('Erase & Clean GPT') : format(_('Partition {name}'), { name: wizardData.target_partition })})</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Filesystem</span>
+      <span class="summary-key">${_('Filesystem')}</span>
       <span class="summary-val">${wizardData.fs_type.toUpperCase()}</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Edition</span>
+      <span class="summary-key">${_('Edition')}</span>
       <span class="summary-val">${wizardData.editionTitle}</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Hostname</span>
+      <span class="summary-key">${_('Hostname')}</span>
       <span class="summary-val">${wizardData.hostname} (tubeos.local)</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Admin User</span>
+      <span class="summary-key">${_('Admin User')}</span>
       <span class="summary-val">${wizardData.username}</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Language & Region</span>
+      <span class="summary-key">${_('Language & Region')}</span>
       <span class="summary-val">${localeLabel}</span>
     </div>
     <div class="summary-item">
-      <span class="summary-key">Timezone & Layout</span>
+      <span class="summary-key">${_('Timezone & Layout')}</span>
       <span class="summary-val">${wizardData.timezone} (${wizardData.keymap})</span>
     </div>
   `;
@@ -610,7 +688,7 @@ async function startInstallation() {
     } else {
       document.body.classList.remove('installing');
       const err = await res.json();
-      alert('Installation failed to start: ' + (err.error || 'Unknown error'));
+      alert(format(_('Installation failed to start: {error}'), { error: _(err.error || N_('Unknown error')) }));
     }
   } catch (err) {
     document.body.classList.remove('installing');
@@ -626,7 +704,7 @@ async function pollProgress() {
     const pct = Math.round((data.progress || 0) * 100);
     document.getElementById('progress-fill').style.width = `${pct}%`;
     document.getElementById('progress-pct').innerText = `${pct}%`;
-    document.getElementById('progress-step-lbl').innerText = data.step || 'Processing...';
+    document.getElementById('progress-step-lbl').innerText = data.step ? format(_(data.step), data.step_args || {}) : _('Processing...');
 
     const term = document.getElementById('terminal-body');
     if (data.logs && data.logs.length > 0) {
@@ -641,7 +719,7 @@ async function pollProgress() {
     } else if (data.status === 'error') {
       clearInterval(progressInterval);
       document.body.classList.remove('installing');
-      document.getElementById('progress-step-lbl').innerHTML = `<span style="color: #ef4444;">Error: ${data.error}</span>`;
+      document.getElementById('progress-step-lbl').innerHTML = `<span style="color: #ef4444;">${format(_('Error: {error}'), { error: data.error })}</span>`;
     }
   } catch (err) {
     console.error('Progress poll error:', err);
@@ -658,12 +736,12 @@ async function rebootSystem() {
     panel.innerHTML = `
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%;padding:48px 32px;text-align:center;">
         <div style="width:48px;height:48px;border:3px solid rgba(139,92,246,0.2);border-top-color:#8b5cf6;border-radius:50%;animation:spin 1s cubic-bezier(0.4,0,0.2,1) infinite;margin-bottom:20px;"></div>
-        <h2 style="font-size:22px;font-weight:600;margin-bottom:8px;color:#fff;letter-spacing:-0.3px;">Restarting Tube OS...</h2>
+        <h2 style="font-size:22px;font-weight:600;margin-bottom:8px;color:#fff;letter-spacing:-0.3px;">${_('Restarting Tube OS...')}</h2>
         <p style="color:var(--text-secondary);font-size:13.5px;max-width:440px;line-height:1.5;margin-bottom:22px;" id="reboot-status">
-          Your system is restarting. Waiting for the system and CasaOS services to come online...
+          ${_('Your system is restarting. Waiting for the system and CasaOS services to come online...')}
         </p>
         <div id="manual-redirect-box" style="display:none;">
-          <a href="${targetUrl}" class="mac-btn mac-btn-primary" style="text-decoration:none;padding:9px 24px;">Open Dashboard</a>
+          <a href="${targetUrl}" class="mac-btn mac-btn-primary" style="text-decoration:none;padding:9px 24px;">${_('Open Dashboard')}</a>
         </div>
       </div>
       <style>
@@ -698,12 +776,12 @@ async function rebootSystem() {
       if (res.status > 0) {
         clearInterval(pollTimer);
         const st = document.getElementById('reboot-status');
-        if (st) st.innerText = 'Tube OS is online! Loading CasaOS...';
+        if (st) st.innerText = _('Tube OS is online! Loading CasaOS...');
         setTimeout(() => {
           window.location.href = targetUrl;
         }, 1200);
       }
-    } catch (_) {
+    } catch (_err) {
       try {
         const rootRes = await fetch(`http://${host}/`, {
           method: 'HEAD',
@@ -712,7 +790,7 @@ async function rebootSystem() {
         if (rootRes.status > 0) {
           clearInterval(pollTimer);
           const st = document.getElementById('reboot-status');
-          if (st) st.innerText = 'Tube OS is online! Loading CasaOS...';
+          if (st) st.innerText = _('Tube OS is online! Loading CasaOS...');
           setTimeout(() => {
             window.location.href = targetUrl;
           }, 1200);

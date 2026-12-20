@@ -8,6 +8,7 @@ import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const DEFAULT_STYLE = {
     fill: [0.10, 0.11, 0.13, 0.34],
@@ -289,7 +290,7 @@ export class ScreenshotOCRController {
                 `,
             });
             this._copyButton = new St.Button({
-                label: '📋 Copiar',
+                label: `📋 ${_('Copy')}`,
                 can_focus: true,
                 y_align: Clutter.ActorAlign.CENTER,
                 style: `
@@ -303,15 +304,15 @@ export class ScreenshotOCRController {
             });
             this._copyButton.connect('clicked', () => {
                 this._copyActiveBoxText();
-                this._copyButton.label = '✓ Copiado';
+                this._copyButton.label = `✓ ${_('Copied')}`;
                 GLib.timeout_add(GLib.PRIORITY_DEFAULT, 800, () => {
-                    if (this._copyButton) this._copyButton.label = '📋 Copiar';
+                    if (this._copyButton) this._copyButton.label = `📋 ${_('Copy')}`;
                     return GLib.SOURCE_REMOVE;
                 });
             });
 
             this._searchButton = new St.Button({
-                label: '🔍 Buscar',
+                label: `🔍 ${_('Search')}`,
                 can_focus: true,
                 y_align: Clutter.ActorAlign.CENTER,
                 style: `
@@ -668,7 +669,7 @@ export class ScreenshotOCRController {
     copySelectionText() {
         if (!this._activeBoxText) {
             if (this._showMessage)
-                this._showMessage('No text detected in selection');
+                this._showMessage(_('No text detected in selection'));
             return false;
         }
 
@@ -676,7 +677,7 @@ export class ScreenshotOCRController {
         clipboard.set_text(St.ClipboardType.CLIPBOARD, this._activeBoxText);
         clipboard.set_text(St.ClipboardType.PRIMARY, this._activeBoxText);
         if (this._showMessage)
-            this._showMessage('Text copied to clipboard');
+            this._showMessage(_('Text copied to clipboard'));
         return true;
     }
 
@@ -700,9 +701,9 @@ export class ScreenshotOCRController {
         clipboard.set_text(St.ClipboardType.PRIMARY, this._activeBoxText);
         this._hideCopyMenu();
         if (this._showMessage)
-            this._showMessage('copied OCR text');
+            this._showMessage(_('Copied OCR text'));
         else
-            Main.notify('Shotzy OCR', 'Copied OCR text');
+            Main.notify('Shotzy OCR', _('Copied OCR text'));
 
         if (this._ocrConfig.closeAfterCopy)
             Main.screenshotUI?.close();

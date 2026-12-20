@@ -15,6 +15,7 @@ Usage:
 """
 
 import argparse
+import gettext
 import html
 import json
 import os
@@ -24,6 +25,30 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import common  # noqa: E402
+
+# English text is the msgid; catalogue: /usr/share/locale/<lang>/LC_MESSAGES/pulsaros-whatsnew.mo
+_t = gettext.translation("pulsaros-whatsnew", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
+pgettext = _t.pgettext
+
+
+def web_strings():
+    """Texts used by render.js (it looks them up by their English text)."""
+    return {
+        "Important": _("Important"),
+        "The people behind Pulsar OS": _("The people behind Pulsar OS"),
+        "When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!": _(
+            "When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!"
+        ),
+        "Could not read the release notes.": _("Could not read the release notes."),
+        # Roles shown on the contributor cards (contributors.json)
+        "Main Developer and Founder": _("Main Developer and Founder"),
+        "App Dev": _("App Dev"),
+        "Desktop Dev": _("Desktop Dev"),
+        "Expert UI Dev": _("Expert UI Dev"),
+        "New collaborator, UI improvement": _("New collaborator, UI improvement"),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -124,11 +149,14 @@ def build_html(notes, assets_dir, dark=False):
         contributors_raw = "[]"
     contributors_raw = contributors_raw.replace("<", "\\u003c")
 
+    i18n_raw = json.dumps(web_strings(), ensure_ascii=False).replace("<", "\\u003c")
+
     return (
         template.replace("/*__CSS__*/", css)
         .replace("/*__JS__*/", js)
         .replace("__PAYLOAD__", payload)
         .replace("__CONTRIBUTORS_PAYLOAD__", contributors_raw)
+        .replace("__I18N_PAYLOAD__", i18n_raw)
     )
 
 
@@ -159,7 +187,7 @@ class Viewer:
         from gi.repository import Gtk
 
         window = self.adw.ApplicationWindow(application=app)
-        window.set_title("What's New in Pulsar OS")
+        window.set_title(_("What's New in Pulsar OS"))
         window.set_default_size(760, 720)
 
         toolbar = self.adw.ToolbarView()
@@ -168,7 +196,7 @@ class Viewer:
 
         header.set_title_widget(
             self.adw.WindowTitle(
-                title="What's New in Pulsar OS", subtitle=self._subtitle()
+                title=_("What's New in Pulsar OS"), subtitle=self._subtitle()
             )
         )
 
@@ -182,7 +210,7 @@ class Viewer:
                 if n["id"] in current_ids:
                     dropdown.set_selected(idx)
                     break
-            dropdown.set_tooltip_text("Version history")
+            dropdown.set_tooltip_text(_("Version history"))
             dropdown.connect("notify::selected", self._on_selected)
             header.pack_end(dropdown)
             self._dropdown = dropdown
@@ -211,13 +239,13 @@ class Viewer:
         bottom.set_margin_start(12)
         bottom.set_margin_end(12)
         if not webkit_ok:
-            note = Gtk.Label(label="Simplified view")
+            note = Gtk.Label(label=_("Simplified view"))
             note.add_css_class("dim-label")
             bottom.append(note)
         spacer = Gtk.Box()
         spacer.set_hexpand(True)
         bottom.append(spacer)
-        close_btn = Gtk.Button(label="Got it")
+        close_btn = Gtk.Button(label=_("Got it"))
         close_btn.add_css_class("suggested-action")
         close_btn.connect("clicked", lambda *_: window.close())
         bottom.append(close_btn)
@@ -230,7 +258,7 @@ class Viewer:
         if len(self.notes) == 1:
             n = self.notes[0]
             return " · ".join(x for x in (n["date"], n["channel"] or None) if x)
-        return "Accumulated changes"
+        return _("Accumulated changes")
 
     def _label_for(self, note):
         label = note["id"]
@@ -247,13 +275,13 @@ class Viewer:
         from gi.repository import Gtk, Gio
 
         menu = Gio.Menu()
-        menu.append("Disable automatic notifications", "app.disable_autoshow")
-        menu.append("About", "app.about")
+        menu.append(_("Disable automatic notifications"), "app.disable_autoshow")
+        menu.append(_("About"), "app.about")
 
         button = Gtk.MenuButton()
         button.set_icon_name("open-menu-symbolic")
         button.set_menu_model(menu)
-        button.set_tooltip_text("Menu")
+        button.set_tooltip_text(_("Menu"))
 
         disable = Gio.SimpleAction.new("disable_autoshow", None)
         disable.connect("activate", self._on_disable)
@@ -279,10 +307,10 @@ class Viewer:
             pass
 
         about = self.adw.AboutDialog(
-            application_name="What's New in Pulsar OS",
+            application_name=_("What's New in Pulsar OS"),
             application_icon="pulsaros-whatsnew",
             version="1.0",
-            comments="Pulsar OS changelog & community.",
+            comments=_("Pulsar OS changelog & community."),
             website="https://inled.es",
         )
         if devs:
@@ -382,12 +410,12 @@ class Viewer:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Pulsar OS What's New viewer")
-    parser.add_argument("--ids", help="Comma-separated note ids to show")
-    parser.add_argument("--all", action="store_true", help="Show the whole history")
-    parser.add_argument("--list", action="store_true", help="List installed note ids")
-    parser.add_argument("--autostart", action="store_true", help="Launched from session autostart")
-    parser.add_argument("--force", "-f", action="store_true", help="Force launch")
+    parser = argparse.ArgumentParser(description=_("Pulsar OS What's New viewer"))
+    parser.add_argument("--ids", help=_("Comma-separated note ids to show"))
+    parser.add_argument("--all", action="store_true", help=_("Show the whole history"))
+    parser.add_argument("--list", action="store_true", help=_("List installed note ids"))
+    parser.add_argument("--autostart", action="store_true", help=_("Launched from session autostart"))
+    parser.add_argument("--force", "-f", action="store_true", help=_("Force launch"))
     args = parser.parse_args()
 
     # If launched by session autostart, suppress in live / pre-setup environments unless forced
@@ -416,7 +444,7 @@ def main():
         selected = notes[:1]
 
     if not selected:
-        print("pulsaros-whatsnew: no release notes available.", file=sys.stderr)
+        print("pulsaros-whatsnew: " + _("no release notes available."), file=sys.stderr)
         return 0
 
     return Viewer(selected, common.ASSETS_DIR).run()

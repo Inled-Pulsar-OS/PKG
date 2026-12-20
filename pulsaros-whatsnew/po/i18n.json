@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-whatsnew",
+  "sources": [ {"kind": "python", "files": ["usr/lib/pulsaros-whatsnew/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop", "etc/xdg/autostart/*.desktop"]
+}

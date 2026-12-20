@@ -20,19 +20,23 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
+// Marks a string for translation; the text is translated where it is shown
+// (this module loads in both the shell and the preferences process).
+const N_ = s => s;
+
 // The canonical set of dashboard tabs and their default order. The settings
 // UI reconciles the stored order/enabled maps against this list so tabs added
 // in a future version appear (enabled, at the end) without a migration step,
 // and stale ids in an old config file are ignored.
 export const TAB_DEFS = [
-    { id: 'media',         label: 'Music',    icon: 'audio-x-generic-symbolic' },
-    { id: 'system',        label: 'Control',     icon: 'emblem-system-symbolic' },
-    { id: 'weather',       label: 'Weather',  icon: 'weather-few-clouds-symbolic' },
-    { id: 'studio',        label: 'Studio',   icon: 'camera-web-symbolic' },
-    { id: 'calendar',      label: 'Calendar', icon: 'x-office-calendar-symbolic' },
-    { id: 'notifications', label: 'Alerts',   icon: 'preferences-system-notifications-symbolic' },
-    { id: 'shelf',         label: 'Shelf',    icon: 'view-list-symbolic' },
-    { id: 'wallpaper',     label: 'Wallpaper', icon: 'preferences-desktop-wallpaper-symbolic' }
+    { id: 'media',         label: N_('Music'),    icon: 'audio-x-generic-symbolic' },
+    { id: 'system',        label: N_('Control'),     icon: 'emblem-system-symbolic' },
+    { id: 'weather',       label: N_('Weather'),  icon: 'weather-few-clouds-symbolic' },
+    { id: 'studio',        label: N_('Studio'),   icon: 'camera-web-symbolic' },
+    { id: 'calendar',      label: N_('Calendar'), icon: 'x-office-calendar-symbolic' },
+    { id: 'notifications', label: N_('Alerts'),   icon: 'preferences-system-notifications-symbolic' },
+    { id: 'shelf',         label: N_('Shelf'),    icon: 'view-list-symbolic' },
+    { id: 'wallpaper',     label: N_('Wallpaper'), icon: 'preferences-desktop-wallpaper-symbolic' }
 ];
 
 // Auto-enhancement strengths — the tuned defaults used when the user leaves
@@ -97,32 +101,32 @@ export const WALLPAPER_DEFAULTS = {
 export const BLUR_PRESETS = [
     {
         id: 'liquid',
-        label: 'Liquid Glass',
-        description: 'Apple-style vivid frosted glass — light tint, bright rim, colour lift.',
+        label: N_('Liquid Glass'),
+        description: N_('Apple-style vivid frosted glass — light tint, bright rim, colour lift.'),
         tint: '250,250,252', alpha: 0.28, rimTop: 0.55, rim: 0.16,
         brightness: 1.06,
         collapsedRadius: 18, expandedRadius: 36,
     },
     {
         id: 'frosted',
-        label: 'Frosted',
-        description: 'Neutral Samsung-style frosted panel — balanced tint and rim.',
+        label: N_('Frosted'),
+        description: N_('Neutral Samsung-style frosted panel — balanced tint and rim.'),
         tint: '18,18,22', alpha: 0.55, rimTop: 0.20, rim: 0.10,
         brightness: 0.94,
         collapsedRadius: 22, expandedRadius: 44,
     },
     {
         id: 'clear',
-        label: 'Clear',
-        description: 'Barely-there glass — mostly the blurred backdrop, faint rim.',
+        label: N_('Clear'),
+        description: N_('Barely-there glass — mostly the blurred backdrop, faint rim.'),
         tint: '13,13,16', alpha: 0.18, rimTop: 0.14, rim: 0.06,
         brightness: 1.0,
         collapsedRadius: 12, expandedRadius: 24,
     },
     {
         id: 'acrylic',
-        label: 'Acrylic',
-        description: 'Windows-style acrylic — darker tint with a soft rim over the blur.',
+        label: N_('Acrylic'),
+        description: N_('Windows-style acrylic — darker tint with a soft rim over the blur.'),
         tint: '10,10,14', alpha: 0.66, rimTop: 0.16, rim: 0.08,
         brightness: 0.9,
         collapsedRadius: 28, expandedRadius: 52,
@@ -151,23 +155,23 @@ export function blurPreset(id) {
 // Feature toggles exposed in settings. `id` is the stored key; `default`
 // is used when the config file has no opinion yet.
 export const FEATURE_DEFS = [
-    { id: 'showDateOnPill',    label: 'Show date on notch',   description: 'Show the weekday and date beside the clock on the collapsed pill.', default: true },
-    { id: 'showBattery',       label: 'Battery on pill',      description: 'Show the battery indicator on the collapsed pill.',        default: true },
-    { id: 'showPrivacy',       label: 'Privacy indicators',   description: 'Show mic/camera in-use dots on the collapsed pill.',        default: true },
-    { id: 'pillMarquee',       label: 'Scrolling track title', description: 'Scroll long track titles across the pill while playing.',  default: true },
-    { id: 'weatherAutoRefresh', label: 'Auto-refresh weather', description: 'Periodically refresh weather in the background.',           default: true },
-    { id: 'calendarSync',      label: 'Calendar sync',        description: 'Pull events from GNOME Online Accounts into the Calendar tab.', default: true },
-    { id: 'notifPeek',         label: 'Notification peek',    description: 'Expand the pill into a banner when a notification arrives.',   default: true },
-    { id: 'showPowerButton',   label: 'Power button',         description: 'Show a power menu (suspend, log out, restart, power off) in the dashboard header.', default: true },
-    { id: 'stageOnDrag',       label: 'Drop staging shelf',   description: 'Allow dragging files to the notch to stage them or send via FlyDrop.', default: true },
-    { id: 'stageOnClipboard',  label: 'Stage on copy',        description: 'Auto-stage copied text, files or images into Shelf and preview on notch pill.', default: true },
-    { id: 'singleClipboardItem', label: 'Single item in shelf', description: 'Replace previous items when copying something new to keep Shelf clean.', default: true },
-    { id: 'autoHideWithPanel', label: 'Hide notch with top bar in spaces mode', description: 'Hide notch when top bar is retracted on maximized windows, revealing on top edge hover.', default: true },
-    { id: 'hideShellDateMenu', label: 'Hide top bar date/clock', description: 'Hide the standard GNOME date and clock from the top bar.', default: false },
-    { id: 'hidePanel',         label: 'Hide top panel',       description: 'Hide the GNOME top bar and rely on the notch instead.',        default: false },
-    { id: 'reclaimSpace',      label: 'Reclaim panel space',  description: 'Let maximized windows use the top strip the panel occupied (only applies when the panel is hidden).', default: false },
-    { id: 'mirrorTray',        label: 'Mirror top-bar indicators', description: 'Show the top bar’s extension and status icons inside the Tray tab, so you can reach them with the panel hidden.', default: true },
-    { id: 'topScroll',         label: 'Scroll top edge to switch workspaces', description: 'Restore top-edge scroll-to-switch-workspace when the panel is hidden — scroll anywhere along the top of the screen to move between workspaces.', default: false }
+    { id: 'showDateOnPill',    label: N_('Show date on notch'),   description: N_('Show the weekday and date beside the clock on the collapsed pill.'), default: true },
+    { id: 'showBattery',       label: N_('Battery on pill'),      description: N_('Show the battery indicator on the collapsed pill.'),        default: true },
+    { id: 'showPrivacy',       label: N_('Privacy indicators'),   description: N_('Show mic/camera in-use dots on the collapsed pill.'),        default: true },
+    { id: 'pillMarquee',       label: N_('Scrolling track title'), description: N_('Scroll long track titles across the pill while playing.'),  default: true },
+    { id: 'weatherAutoRefresh', label: N_('Auto-refresh weather'), description: N_('Periodically refresh weather in the background.'),           default: true },
+    { id: 'calendarSync',      label: N_('Calendar sync'),        description: N_('Pull events from GNOME Online Accounts into the Calendar tab.'), default: true },
+    { id: 'notifPeek',         label: N_('Notification peek'),    description: N_('Expand the pill into a banner when a notification arrives.'),   default: true },
+    { id: 'showPowerButton',   label: N_('Power button'),         description: N_('Show a power menu (suspend, log out, restart, power off) in the dashboard header.'), default: true },
+    { id: 'stageOnDrag',       label: N_('Drop staging shelf'),   description: N_('Allow dragging files to the notch to stage them or send via FlyDrop.'), default: true },
+    { id: 'stageOnClipboard',  label: N_('Stage on copy'),        description: N_('Auto-stage copied text, files or images into Shelf and preview on notch pill.'), default: true },
+    { id: 'singleClipboardItem', label: N_('Single item in shelf'), description: N_('Replace previous items when copying something new to keep Shelf clean.'), default: true },
+    { id: 'autoHideWithPanel', label: N_('Hide notch with top bar in spaces mode'), description: N_('Hide notch when top bar is retracted on maximized windows, revealing on top edge hover.'), default: true },
+    { id: 'hideShellDateMenu', label: N_('Hide top bar date/clock'), description: N_('Hide the standard GNOME date and clock from the top bar.'), default: false },
+    { id: 'hidePanel',         label: N_('Hide top panel'),       description: N_('Hide the GNOME top bar and rely on the notch instead.'),        default: false },
+    { id: 'reclaimSpace',      label: N_('Reclaim panel space'),  description: N_('Let maximized windows use the top strip the panel occupied (only applies when the panel is hidden).'), default: false },
+    { id: 'mirrorTray',        label: N_('Mirror top-bar indicators'), description: N_('Show the top bar’s extension and status icons inside the Tray tab, so you can reach them with the panel hidden.'), default: true },
+    { id: 'topScroll',         label: N_('Scroll top edge to switch workspaces'), description: N_('Restore top-edge scroll-to-switch-workspace when the panel is hidden — scroll anywhere along the top of the screen to move between workspaces.'), default: false }
 ];
 
 const DEFAULT_ACCENT = '#7aa2ff';

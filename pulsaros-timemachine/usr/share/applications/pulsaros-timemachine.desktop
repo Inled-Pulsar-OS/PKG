@@ -1,15 +1,12 @@
 [Desktop Entry]
 Name=Time Machine
-Name[es]=Time Machine
 GenericName=System Snapshots
-GenericName[es]=Snapshots del sistema
 Comment=See, create, restore and delete system snapshots
-Comment[es]=Ver, crear, restaurar y eliminar snapshots del sistema
 Exec=pulsaros-timemachine
 Icon=pulsaros-timemachine
 Terminal=false
 Type=Application
 Categories=GNOME;GTK;System;Archiving;Utility;Settings;
-Keywords=backup;restore;timemachine;btrfs;snapshot;copia;seguridad;restaurar;
+Keywords=backup;restore;timemachine;btrfs;snapshot;
 StartupNotify=true
 StartupWMClass=org.pulsaros.TimeMachine

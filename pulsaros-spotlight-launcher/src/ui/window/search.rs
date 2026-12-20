@@ -1,4 +1,5 @@
 //! Search flow: query changes, result rendering, and calculator history.
+use crate::i18n::tr;
 use super::*;
 
 impl SpotlightWindow {
@@ -125,7 +126,7 @@ impl SpotlightWindow {
         let browsing_dir = self.nav.borrow().dir().map(str::to_string);
         if let Some(dir_path) = browsing_dir.as_ref() {
             let rows = browse_directory_plain(dir_path, query.trim());
-            *self.current.borrow_mut() = vec![("Files".to_string(), rows)];
+            *self.current.borrow_mut() = vec![(tr("Files"), rows)];
             self.render(keep);
             return;
         }
@@ -133,7 +134,7 @@ impl SpotlightWindow {
         let is_empty = query.trim().is_empty();
         if self.in_calc_history() {
             let rows = CalcHistoryProvider::new(self.search_state.calc_history.clone()).instant(&Query::new(&query));
-            *self.current.borrow_mut() = vec![("Calculator History".to_string(), self.attach_all(rows, &None))];
+            *self.current.borrow_mut() = vec![(tr("Calculator History"), self.attach_all(rows, &None))];
             self.render(keep);
             return;
         }
@@ -166,7 +167,7 @@ impl SpotlightWindow {
                     self.add_extra_rows(&query, &mut secs);
                 }
                 if calc.is_some() {
-                    secs.retain(|(t, _)| t != "Search the web");
+                    secs.retain(|(t, _)| *t != tr("Search the web"));
                 }
                 if category != Category::All {
                     let provider: Box<dyn Provider> = if category == Category::Actions {
@@ -181,20 +182,20 @@ impl SpotlightWindow {
                     for (_, rows) in secs.iter_mut() {
                         rows.retain(|r| ids.contains(&r.row.id));
                     }
-                    secs.retain(|(t, rows)| !rows.is_empty() && t != "Favorites" && t != "Suggestions");
+                    secs.retain(|(t, rows)| !rows.is_empty() && *t != tr("Favorites") && *t != tr("Suggestions"));
                 }
                 secs
             }
             Category::Clipboard => {
                 let rows = self.clipboard_provider(usize::MAX).instant(&Query::new(&query));
-                vec![("Clipboard".to_string(), self.attach_all(rows, &None))]
+                vec![(tr("Clipboard"), self.attach_all(rows, &None))]
             }
             Category::Calc => {
                 let calc_query = if is_empty { "1+1" } else { &query };
                 let mut rows = CalculatorProvider.instant(&Query::new(calc_query));
                 rows.retain(|r| r.kind == RowKind::Calc);
                 rows.extend(CalcHistoryProvider::new(self.search_state.calc_history.clone()).instant(&Query::new(&query)));
-                vec![("Calculator".to_string(), self.attach_all(rows, &Calculator::calculate(calc_query)))]
+                vec![(tr("Calculator"), self.attach_all(rows, &Calculator::calculate(calc_query)))]
             }
             _ => Vec::new(),
         };
@@ -207,17 +208,17 @@ impl SpotlightWindow {
         let mut sections = sections;
         let web = registry.instant(&q);
         if !web.is_empty() {
-            sections.push(("Web".to_string(), web.into_iter().map(file_data).collect()));
+            sections.push((tr("Web"), web.into_iter().map(file_data).collect()));
         }
         *self.current.borrow_mut() = sections;
         self.render(keep);
 
         for job in registry.background(&q) {
             self.loading_begin();
-            let (s, title) = (self.clone(), job.title);
+            let (s, title) = (self.clone(), job.title.clone());
             run_job(job, move |rows| {
                 s.loading_end();
-                s.append_rows(seq, title, rows);
+                s.append_rows(seq, &title, rows);
             });
         }
     }
@@ -262,14 +263,14 @@ impl SpotlightWindow {
             return;
         }
         self.nav_apply(NavEvent::ShowRecent);
-        *self.current.borrow_mut() = vec![("Recent searches".to_string(), rows)];
+        *self.current.borrow_mut() = vec![(tr("Recent searches"), rows)];
         self.render(false);
     }
 
     pub(super) fn enter_calc_history(self: &Rc<Self>) {
         self.close_panel();
         self.nav_apply(NavEvent::ShowCalcHistory);
-        self.search_entry.set_placeholder_text(Some("Search calculator history\u{2026}"));
+        self.search_entry.set_placeholder_text(Some(&tr("Search calculator history\u{2026}")));
         self.search_entry.set_text("");
         self.do_search(false);
     }

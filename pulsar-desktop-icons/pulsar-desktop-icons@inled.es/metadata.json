@@ -2,6 +2,7 @@
   "name": "Pulsar Desktop Icons",
   "description": "Native desktop icons widget integrated directly onto the wallpaper layer for Pulsar OS.",
   "uuid": "pulsar-desktop-icons@inled.es",
+  "gettext-domain": "pulsar-desktop-icons",
   "shell-version": [
     "46",
     "47",

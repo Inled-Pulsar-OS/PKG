@@ -1,12 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-store
 pkgver=1.0.15
-pkgrel=5
+pkgrel=6
 pkgdesc="Unified App Store and Ecosystem Center for Pulsar OS"
 arch=(any)
 url="https://inled.es"
 license=(GPL3)
 depends=(python python-gobject gtk4 libadwaita flatpak polkit xdg-utils)
+makedepends=(gettext python)
 optdepends=(
     'gnome-shell: GNOME Shell extensions management'
     'sayri: Sayri AI ecosystem integration'
@@ -42,4 +43,6 @@ package() {
     find "$pkgdir/usr/share/pulsar-store" -type f -exec chmod 644 {} +
     find "$pkgdir/usr/share/pulsar-store/backends" -type f -exec chmod 644 {} +
     chmod 755 "$pkgdir/usr/share/pulsar-store/main.py"
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsar-store "$pkgdir"
 }

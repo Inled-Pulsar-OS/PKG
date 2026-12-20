@@ -1,13 +1,13 @@
 """
 FlyDrop Nautilus Extension
-Adds right-click context menu "Share with FlyDrop" / "Compartir con FlyDrop"
+Adds right-click context menu "Share with FlyDrop"
 with real-time submenu of discovered devices.
 """
 
 import os
 import json
 import urllib.parse
-import locale
+import gettext
 import gi
 
 gi.require_version("Nautilus", "4.0")
@@ -17,14 +17,7 @@ from gi.repository import Nautilus, GObject, Gio
 
 import dbus
 
-def is_spanish():
-    try:
-        lang = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or locale.getdefaultlocale()[0] or "en"
-        return lang.lower().startswith("es")
-    except Exception:
-        return False
-
-IS_ES = is_spanish()
+_ = gettext.translation("flydrop", fallback=True).gettext
 
 
 class FlyDropMenuProvider(GObject.GObject, Nautilus.MenuProvider):
@@ -47,8 +40,8 @@ class FlyDropMenuProvider(GObject.GObject, Nautilus.MenuProvider):
         if not file_paths:
             return []
 
-        main_label = "Compartir con FlyDrop" if IS_ES else "Share with FlyDrop"
-        main_tip = "Enviar archivos a través de FlyDrop / LocalSend" if IS_ES else "Send files via FlyDrop / LocalSend"
+        main_label = _("Share with FlyDrop")
+        main_tip = _("Send files via FlyDrop / LocalSend")
 
         # Main Context Menu Item
         main_item = Nautilus.MenuItem(
@@ -75,13 +68,13 @@ class FlyDropMenuProvider(GObject.GObject, Nautilus.MenuProvider):
 
         if devices:
             for dev in devices:
-                alias = dev.get("alias", "Dispositivo" if IS_ES else "Device")
+                alias = dev.get("alias", _("Device"))
                 model = dev.get("deviceModel", "")
                 label_text = f"{alias} ({model})" if model else alias
                 dtype = dev.get("deviceType", "desktop")
                 icon_name = "phone-symbolic" if dtype == "mobile" else "computer-symbolic"
 
-                send_to_tip = f"Enviar a {alias}" if IS_ES else f"Send to {alias}"
+                send_to_tip = _("Send to {device}").format(device=alias)
 
                 dev_item = Nautilus.MenuItem(
                     name=f"FlyDropMenuProvider::Device_{dev.get('fingerprint', dev.get('ip'))}",
@@ -93,8 +86,8 @@ class FlyDropMenuProvider(GObject.GObject, Nautilus.MenuProvider):
                 submenu.append_item(dev_item)
 
         # "Buscar más dispositivos..." action item
-        more_label = "Buscar dispositivos..." if IS_ES else "Search devices..."
-        more_tip = "Abrir selector de dispositivos FlyDrop" if IS_ES else "Open FlyDrop device selector"
+        more_label = _("Search devices...")
+        more_tip = _("Open FlyDrop device selector")
 
         more_item = Nautilus.MenuItem(
             name="FlyDropMenuProvider::MoreDevices",

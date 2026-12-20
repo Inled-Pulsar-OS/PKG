@@ -7,6 +7,7 @@
 import os
 import sys
 import glob
+import gettext
 import plistlib
 import subprocess
 import shutil
@@ -18,6 +19,9 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, Gio, GLib, Gdk, GObject, Pango
+
+_t = gettext.translation("pulsar-dmg-viewer", fallback=True)
+_ = _t.gettext
 
 
 def parse_ds_store(ds_path):
@@ -339,7 +343,7 @@ class DmgViewerWindow(Adw.ApplicationWindow):
         header = Adw.HeaderBar()
         header.set_title_widget(Gtk.Label(label=self.dmg_name.replace(".dmg", ""), css_classes=["title"]))
 
-        eject_btn = Gtk.Button(icon_name="media-eject-symbolic", tooltip_text="Expulsar imagen")
+        eject_btn = Gtk.Button(icon_name="media-eject-symbolic", tooltip_text=_("Eject disk image"))
         eject_btn.connect("clicked", self._on_eject)
         header.pack_end(eject_btn)
         toolbar_view.add_top_bar(header)
@@ -460,7 +464,7 @@ class DmgViewerWindow(Adw.ApplicationWindow):
         apps_icon_box.append(apps_img)
         apps_card.append(apps_icon_box)
 
-        apps_label = Gtk.Label(label="Aplicaciones", css_classes=["dmg-title"])
+        apps_label = Gtk.Label(label=_("Applications"), css_classes=["dmg-title"])
         apps_label.set_justify(Gtk.Justification.CENTER)
         apps_label.set_max_width_chars(15)
         apps_label.set_ellipsize(Pango.EllipsizeMode.END)
@@ -503,7 +507,7 @@ class DmgViewerWindow(Adw.ApplicationWindow):
             arrow_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER)
             arrow_icon = Gtk.Image.new_from_icon_name("go-next-symbolic")
             arrow_icon.set_pixel_size(24)
-            arrow_label = Gtk.Label(label="Arrastrar a Aplicaciones", css_classes=["arrow-label"])
+            arrow_label = Gtk.Label(label=_("Drag to Applications"), css_classes=["arrow-label"])
             arrow_box.append(arrow_icon)
             arrow_box.append(arrow_label)
             arrow_x = int((app_pos[0] + apps_pos[0]) / 2 - 60)
@@ -528,7 +532,8 @@ class DmgViewerWindow(Adw.ApplicationWindow):
         shutil.copytree(app_info["path"], dest, symlinks=True)
 
         subprocess.run(["notify-send", "-a", "Pulsar OS", "-i", app_info["icon"] or "pulsar-logo",
-                        "Aplicación instalada", f"“{app_info['name']}” se ha instalado en Aplicaciones."])
+                        _("Application installed"),
+                        _("“{name}” has been installed in Applications.").format(name=app_info["name"])])
 
         # Close window upon successful installation
         self.close()
@@ -549,9 +554,9 @@ class DmgViewerApp(Adw.Application):
             win = DmgViewerWindow(self, self.dmg_file)
             win.present()
         else:
-            dialog = Gtk.FileDialog(title="Abrir imagen de disco (.dmg)")
+            dialog = Gtk.FileDialog(title=_("Open disk image (.dmg)"))
             dmg_filter = Gtk.FileFilter()
-            dmg_filter.set_name("Imágenes de disco macOS (*.dmg)")
+            dmg_filter.set_name(_("macOS disk images (*.dmg)"))
             dmg_filter.add_pattern("*.dmg")
             filters = Gio.ListStore.new(Gtk.FileFilter)
             filters.append(dmg_filter)

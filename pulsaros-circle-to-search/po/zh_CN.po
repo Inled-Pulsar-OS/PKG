@@ -1,0 +1,322 @@
+# Translations for pulsar-circle-to-search (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-circle-to-search package.
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-circle-to-search\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: 2026-12-20 12:00+0100\n"
+"Last-Translator: Pulsar OS translators\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/applications/pulsar-circle-to-search.desktop:3
+msgid "Circle to Search"
+msgstr "即圈即搜"
+
+#: usr/share/applications/pulsar-circle-to-search.desktop:13
+msgid "Visual & Text Search Assistant"
+msgstr "视觉与文本搜索助手"
+
+#: usr/share/applications/pulsar-circle-to-search.desktop:23
+msgid "Search screen content with Sayri AI, Google Lens, and OCR text extraction"
+msgstr "使用 Sayri AI、Google Lens 和 OCR 文本提取搜索屏幕内容"
+
+#: usr/share/applications/pulsar-circle-to-search.desktop:37
+msgid "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:538
+msgid "Ask Sayri"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:572
+msgid "Search with Google"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:593
+msgid "Copy Text"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:749
+msgid "Opening Sayri with selection..."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:809
+msgid "Uploading screenshot..."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:812
+#, javascript-format
+msgid "Upload failed: %s"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:817
+msgid "Failed to prepare screenshot for upload."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:828
+msgid "Switch to selection mode to scan QR."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:884
+msgid "Content copied to clipboard."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:887
+msgid "No QR code found in selection."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:892
+msgid "Failed to prepare selection for scanning."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:293
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:309
+msgid "Copy"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:307
+msgid "Copied"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:315
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:137
+msgid "Search"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:672
+msgid "No text detected in selection"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:680
+msgid "Text copied to clipboard"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:704
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:706
+msgid "Copied OCR text"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:13
+msgid "Fill color"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:14
+msgid "Border color"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:34
+msgid "Highlighting"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:47
+msgid "Appearance"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:48
+msgid "Controls for OCR highlight styling in the screenshot UI."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:57
+msgid "Box padding"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:58
+msgid "Extra room around each detected text box."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:65
+msgid "Corner radius"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:66
+msgid "Roundedness of the highlight shape."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:73
+msgid "Border width"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:74
+msgid "Outline thickness of each highlight box."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:83
+msgid "Shadow opacity"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:84
+msgid "Depth under the highlight boxes."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:93
+msgid "OCR"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:99
+msgid "Recognition"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:100
+msgid "Controls for the single selected-area OCR pass."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:105
+msgid "Enable OCR highlighting"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:106
+msgid "Run OCR on the active screenshot selection and draw text highlights."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:113
+msgid "OCR confidence"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:114
+msgid "Lower values catch more text but increase false positives."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:121
+msgid "OCR max edge"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:122
+msgid "Higher values improve selected-area accuracy but cost more CPU."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:130
+msgid "Close after copying"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:131
+msgid "Close the screenshot tool automatically once OCR text is copied."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:143
+msgid "Search Settings"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:144
+msgid "Configure how search results are handled."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:149
+msgid "Search Engine"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:150
+msgid "Preferred engine for looking up OCR text."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:167
+msgid "Screenshot Actions"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:168
+msgid "Choose which extra buttons appear in the screenshot UI."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:173
+msgid "Show Google Lens button"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:174
+msgid "Display the Google Lens upload button beside the screenshot controls."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:180
+msgid "Show QR code button"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:181
+msgid "Display the QR scanning button in the screenshot controls."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:187
+msgid "Shake"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:193
+msgid "Shake to search"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:194
+msgid "Move the mouse rapidly from side to side to open the search overlay."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:199
+msgid "Enable shake detection"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:200
+msgid "Open the overlay when the pointer is shaken quickly."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:206
+msgid "Disable with external mouse"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:207
+msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:214
+msgid "Sensitivity"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
+msgid "Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:251
+msgid "Install to enable OCR highlighting and QR scanning."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:253
+msgid "Install to enable OCR highlighting."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:255
+msgid "Install to enable QR scanning."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:258
+msgid "Runtime Dependencies"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+msgid "Available"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+msgid "Missing"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:263
+#, javascript-format
+msgid "Optional tool missing: %s"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:295
+msgid "OCR languages"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:285
+#, javascript-format
+msgid "No Tesseract language data found in %s."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:337
+msgid "Alpha is supported. Changes apply immediately."
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:351
+msgid "Reset to default"
+msgstr ""

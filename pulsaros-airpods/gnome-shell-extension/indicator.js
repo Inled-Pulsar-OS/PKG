@@ -8,9 +8,9 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {bannersEnabled, closeMenuAnimated, openMenuAnimated} from './compat.js';
-import {loadTranslator} from './i18n.js';
 import {BatteryAlerts, ConnectNotice} from './alerts.js';
 import {runControl} from './ctl.js';
 import {availableModes, parseStatus} from './model.js';
@@ -24,9 +24,6 @@ const LID_CLOSED = 1;
 const BRAND = 'AirPods'; // product name, never translated
 const CTL = 'librepods-ctl'; // looked up on PATH; installed by pulsaros-librepods
 const PENDING_REFRESH_MS = 4100; // just after the optimistic hold expires (optimistic.js)
-
-// Set once per indicator, before any string is built (see _init).
-let _ = text => text;
 
 // A row: icon, name, level bar, "80%" and a state line ("Charging", "In ear").
 function makeRow(iconFile, title) {
@@ -85,7 +82,6 @@ class AirPodsIndicator extends PanelMenu.Button {
     // statusPath is a parameter so a test or a nested shell can point at a hand-written file.
     _init(extensionPath, statusPath = defaultStatusPath()) {
         super._init(0.0, BRAND, false);
-        _ = loadTranslator(extensionPath);
         this._extensionPath = extensionPath;
         this._wasConnected = false;
         this._lastLid = -1;

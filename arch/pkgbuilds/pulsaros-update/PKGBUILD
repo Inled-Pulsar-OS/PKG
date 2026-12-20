@@ -1,13 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-update
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 
 pkgdesc="Pulsar OS Update & Migration Assistant (Helper for recovery, localization, Sayri AI, and hibernation)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
 depends=(python python-gobject gtk4 libadwaita polkit xdg-user-dirs)
+makedepends=(gettext python)
 optdepends=(
   'pulsaros-recovery: Native recovery and installer assistant'
   'sayri: Siri-like AI voice assistant'
@@ -38,4 +39,6 @@ package() {
         mkdir -p "$pkgdir/usr/share/icons"
         cp -rf "$_src/usr/share/icons/." "$pkgdir/usr/share/icons/"
     fi
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-update "$pkgdir"
 }

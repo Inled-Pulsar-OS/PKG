@@ -1,12 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-dmg-viewer
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Native DMG viewer, Applications visualizer and macOS runtime manager for Pulsar OS"
 arch=('any')
 url="https://inled.es"
 license=('GPL-3.0-or-later')
 depends=('p7zip' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'python-pillow')
+makedepends=('gettext' 'python')
 optdepends=('cutefish-reef: Cutefish OS macOS compatibility layer (downloadable on-demand)')
 options=('!strip')
 install=pulsar-dmg-viewer.install
@@ -20,4 +21,6 @@ package() {
 
     # Ensure executable permissions on binaries and scripts
     find "${pkgdir}/usr/bin" -type f -exec chmod 755 {} \;
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsar-dmg-viewer "$pkgdir"
 }

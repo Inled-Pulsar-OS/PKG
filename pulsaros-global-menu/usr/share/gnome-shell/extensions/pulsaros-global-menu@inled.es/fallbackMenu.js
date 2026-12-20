@@ -15,6 +15,29 @@ import {MenuBarButton} from './menuBarButton.js';
 import {addBarButton} from './panelBar.js';
 import {WindowActions} from './windowActions.js';
 import {sendShortcut} from './keySynth.js';
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+// Marks a string for translation without translating it: the menu tables below
+// are built when the module loads, before the extension can look up its catalogue.
+const N_ = s => s;
+
+// Window action names double as action ids (windowActions.js, daemon over D-Bus),
+// so only their display text is translated. Listed here so they get extracted.
+const WINDOW_ACTION_LABELS = [
+	N_('Minimize'), N_('Maximize'), N_('Unmaximize'), N_('Move'), N_('Resize'), N_('Close'),
+	N_('Always on Top'), N_('Always on Visible Workspace'),
+	N_('Move to Workspace Left'), N_('Move to Workspace Right'),
+	N_('Move to Workspace Up'), N_('Move to Workspace Down'),
+	N_('Move to Monitor Up'), N_('Move to Monitor Down'),
+	N_('Move to Monitor Left'), N_('Move to Monitor Right'),
+];
+
+function actionLabel(action) {
+	// State-carrying labels arrive with their tick still attached
+	const ticked = action.endsWith(' ✓');
+	const base = ticked ? action.slice(0, -2) : action;
+	return _(base) + (ticked ? ' ✓' : '');
+}
 
 // The daemon briefly reports no menus while windows are switching, so wait
 // this long before concluding an app really has none.
@@ -180,20 +203,20 @@ function windowMenuSpecs() {
 	const windowActions = new WindowActions();
 	const actions = windowActions.getActions();
 	const specs = actions.length === 0
-		? [{label: 'No Window', enabled: false}]
+		? [{label: _('No Window'), enabled: false}]
 		: actions.map(action => ({
-			label: action,
+			label: actionLabel(action),
 			onActivate: () => windowActions.doAction(action),
 		}));
 	specs.push(
 		{separator: true},
-		{label: 'Snap Window Left', onActivate: () => executeFallbackAction('snap-left')},
-		{label: 'Snap Window Right', onActivate: () => executeFallbackAction('snap-right')},
+		{label: _('Snap Window Left'), onActivate: () => executeFallbackAction('snap-left')},
+		{label: _('Snap Window Right'), onActivate: () => executeFallbackAction('snap-right')},
 		{separator: true},
-		{label: 'Switch Between Windows', onActivate: () => executeFallbackAction('switch-windows')},
-		{label: 'Cycle Through Windows', onActivate: () => executeFallbackAction('cycle-windows')},
-		{label: 'Switch Windows of Same App', onActivate: () => executeFallbackAction('cycle-app-windows')},
-		{label: 'Window Menu', onActivate: () => executeFallbackAction('window-menu')}
+		{label: _('Switch Between Windows'), onActivate: () => executeFallbackAction('switch-windows')},
+		{label: _('Cycle Through Windows'), onActivate: () => executeFallbackAction('cycle-windows')},
+		{label: _('Switch Windows of Same App'), onActivate: () => executeFallbackAction('cycle-app-windows')},
+		{label: _('Window Menu'), onActivate: () => executeFallbackAction('window-menu')}
 	);
 	return specs;
 }
@@ -202,7 +225,7 @@ function toSpecs(items) {
 	return items.map(item => {
 		if (item.separator)
 			return {separator: true};
-		return {label: item.label, onActivate: () => executeFallbackAction(item.action)};
+		return {label: _(item.label), onActivate: () => executeFallbackAction(item.action)};
 	});
 }
 
@@ -211,58 +234,58 @@ const MENU_DATA = [
 		label: 'Finder',
 		appName: true,
 		items: [
-			{label: 'Open Files', action: 'open-files'},
-			{label: 'Settings', action: 'open-settings'},
+			{label: N_('Open Files'), action: 'open-files'},
+			{label: N_('Settings'), action: 'open-settings'},
 			{separator: true},
-			{label: 'Empty Trash', action: 'empty-trash'},
+			{label: N_('Empty Trash'), action: 'empty-trash'},
 		],
 	},
 	{
-		label: 'File',
+		label: N_('File'),
 		items: [
-			{label: 'New Window', action: 'open-files'},
-			{label: 'New Folder on Desktop', action: 'new-folder'},
-			{label: 'New Tab', action: 'new-tab'},
-			{label: 'Open', action: 'virtual-open'},
+			{label: N_('New Window'), action: 'open-files'},
+			{label: N_('New Folder on Desktop'), action: 'new-folder'},
+			{label: N_('New Tab'), action: 'new-tab'},
+			{label: N_('Open'), action: 'virtual-open'},
 			{separator: true},
-			{label: 'Properties', action: 'properties'},
+			{label: N_('Properties'), action: 'properties'},
 			{separator: true},
-			{label: 'Show Desktop', action: 'show-desktop'},
+			{label: N_('Show Desktop'), action: 'show-desktop'},
 			{separator: true},
-			{label: 'Close Window', action: 'close'},
+			{label: N_('Close Window'), action: 'close'},
 		],
 	},
 	{
-		label: 'Edit',
+		label: N_('Edit'),
 		items: [
-			{label: 'Undo', action: 'undo'},
-			{label: 'Redo', action: 'redo'},
+			{label: N_('Undo'), action: 'undo'},
+			{label: N_('Redo'), action: 'redo'},
 			{separator: true},
-			{label: 'Cut', action: 'cut'},
-			{label: 'Copy', action: 'copy'},
-			{label: 'Paste', action: 'paste'},
-			{label: 'Delete', action: 'delete-item'},
+			{label: N_('Cut'), action: 'cut'},
+			{label: N_('Copy'), action: 'copy'},
+			{label: N_('Paste'), action: 'paste'},
+			{label: N_('Delete'), action: 'delete-item'},
 			{separator: true},
-			{label: 'Select All', action: 'select-all'},
+			{label: N_('Select All'), action: 'select-all'},
 			{separator: true},
-			{label: 'Take Screenshot', action: 'screenshot-full'},
-			{label: 'Screenshot of Window', action: 'screenshot-window'},
-			{label: 'Screenshot of Area', action: 'screenshot-area'},
+			{label: N_('Take Screenshot'), action: 'screenshot-full'},
+			{label: N_('Screenshot of Window'), action: 'screenshot-window'},
+			{label: N_('Screenshot of Area'), action: 'screenshot-area'},
 		],
 	},
 	{
-		label: 'Go',
+		label: N_('Go'),
 		items: [
-			{label: 'Back', action: 'go-back'},
-			{label: 'Forward', action: 'go-forward'},
+			{label: N_('Back'), action: 'go-back'},
+			{label: N_('Forward'), action: 'go-forward'},
 			{separator: true},
-			{label: 'Next Workspace', action: 'next-workspace'},
-			{label: 'Previous Workspace', action: 'previous-workspace'},
-			{label: 'First Workspace', action: 'first-workspace'},
+			{label: N_('Next Workspace'), action: 'next-workspace'},
+			{label: N_('Previous Workspace'), action: 'previous-workspace'},
+			{label: N_('First Workspace'), action: 'first-workspace'},
 		],
 	},
 	{
-		label: 'Window',
+		label: N_('Window'),
 		windowActions: true,
 	},
 ];
@@ -284,16 +307,16 @@ function appMenuSpecs() {
 
 	if (!win || appName === 'Finder') {
 		return [
-			{label: 'About Finder', onActivate: () => executeFallbackAction('open-settings')},
+			{label: _('About Finder'), onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
-			{label: 'Settings…', onActivate: () => executeFallbackAction('open-settings')},
+			{label: _('Settings…'), onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
-			{label: 'Empty Trash', onActivate: () => executeFallbackAction('empty-trash')},
+			{label: _('Empty Trash'), onActivate: () => executeFallbackAction('empty-trash')},
 		];
 	}
 
 	return [
-		{label: `About ${appName}`, onActivate: () => {
+		{label: _('About %s').format(appName), onActivate: () => {
 			const activeWin = global.display.focus_window;
 			GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
 				if (activeWin && !activeWin.is_destroyed?.() && typeof activeWin.activate === 'function')
@@ -303,7 +326,7 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: 'Settings…', onActivate: () => {
+		{label: _('Settings…'), onActivate: () => {
 			const activeWin = global.display.focus_window;
 			GLib.timeout_add(GLib.PRIORITY_DEFAULT, 100, () => {
 				if (activeWin && !activeWin.is_destroyed?.() && typeof activeWin.activate === 'function')
@@ -313,17 +336,17 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: `Hide ${appName}`, onActivate: () => {
+		{label: _('Hide %s').format(appName), onActivate: () => {
 			new WindowActions().doAction('Minimize');
 		}},
-		{label: 'Hide Others', onActivate: () => {
+		{label: _('Hide Others'), onActivate: () => {
 			const ws = global.workspace_manager.get_active_workspace();
 			ws.list_windows().forEach(w => {
 				if (w !== win && !w.minimized && !w.is_skip_taskbar())
 					w.minimize();
 			});
 		}},
-		{label: 'Show All', onActivate: () => {
+		{label: _('Show All'), onActivate: () => {
 			const ws = global.workspace_manager.get_active_workspace();
 			ws.list_windows().forEach(w => {
 				if (w.minimized && !w.is_skip_taskbar())
@@ -331,7 +354,7 @@ function appMenuSpecs() {
 			});
 		}},
 		{separator: true},
-		{label: `Quit ${appName}`, onActivate: () => {
+		{label: _('Quit %s').format(appName), onActivate: () => {
 			new WindowActions().doAction('Close');
 		}},
 	];
@@ -348,7 +371,7 @@ export class FallbackMenu {
 		this._showTimeoutId = 0;
 
 		MENU_DATA.forEach((entry, index) => {
-			const btn = new MenuBarButton(entry.label, entry.appName ? {appName: true} : {});
+			const btn = new MenuBarButton(_(entry.label), entry.appName ? {appName: true} : {});
 			if (entry.appName)
 				btn.setItems(appMenuSpecs);
 			else if (entry.windowActions)

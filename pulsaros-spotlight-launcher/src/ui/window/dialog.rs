@@ -1,4 +1,5 @@
 //! Modal confirm/prompt dialog.
+use crate::i18n::tr;
 use super::*;
 
 pub(super) struct Dialog {
@@ -27,9 +28,9 @@ impl Dialog {
             let dialog_entry = gtk4::Entry::new();
             let dialog_buttons = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
             dialog_buttons.set_halign(gtk4::Align::End);
-            let dialog_cancel = gtk4::Button::with_label("Cancel");
+            let dialog_cancel = gtk4::Button::with_label(&tr("Cancel"));
             dialog_cancel.add_css_class("dialog-cancel-btn");
-            let dialog_ok = gtk4::Button::with_label("OK");
+            let dialog_ok = gtk4::Button::with_label(&tr("OK"));
             dialog_ok.add_css_class("dialog-ok-btn");
             dialog_ok.add_css_class("suggested-action");
             dialog_buttons.append(&dialog_cancel);

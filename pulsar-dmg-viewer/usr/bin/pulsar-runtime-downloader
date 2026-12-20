@@ -4,6 +4,7 @@
 # (c) Inled Group / Pulsar OS Project
 # ==============================================================================
 
+import gettext
 import os
 import sys
 import subprocess
@@ -15,29 +16,41 @@ gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, GLib, Gio, Pango
 
 
-DISCLAIMER_TEXT = (
-    "<b>Third-Party Software Notice &amp; Legal Disclaimer</b>\n\n"
-    "• <b>Runtime Component:</b> Reef (macOS Application Compatibility Layer)\n"
-    "• <b>Developer:</b> Cutefish OS Team\n"
-    "• <b>License / Nature:</b> Proprietary &amp; closed-source third-party software\n"
-    "• <b>Download Source:</b> Official Cutefish OS repositories (https://download.cutefish.org/reef)\n\n"
-    "<b>Repository Configuration:</b>\n"
-    "Installing this component configures official Cutefish OS repositories on your system "
-    "to ensure the compatibility layer receives future updates.\n\n"
-    "<b>Legal Waiver of Liability:</b>\n"
-    "Pulsar OS and Inled Group do NOT develop, host, mirror, or distribute Reef or any "
-    "macOS proprietary libraries. All components are retrieved directly from official Cutefish OS servers.\n\n"
-    "Any intellectual property, copyright, or licensing questions or claims must be directed "
-    "strictly to the upstream developers (Cutefish OS). By proceeding, you acknowledge that you "
-    "install and use this third-party runtime at your own discretion and sole risk, and you agree to "
-    "release, hold harmless, and indemnify Pulsar OS, Inled Group, and their contributors from any "
-    "legal claims, damages, or liabilities arising from the use of this software."
-)
+_t = gettext.translation("pulsar-dmg-viewer", fallback=True)
+_ = _t.gettext
+
+# The text is Pango markup: translators keep the <b> tags and write "&amp;" for "&".
+DISCLAIMER_TEXT = "\n\n".join([
+    _("<b>Third-Party Software Notice &amp; Legal Disclaimer</b>"),
+    _(
+        "• <b>Runtime Component:</b> Reef (macOS Application Compatibility Layer)\n"
+        "• <b>Developer:</b> Cutefish OS Team\n"
+        "• <b>License / Nature:</b> Proprietary &amp; closed-source third-party software\n"
+        "• <b>Download Source:</b> Official Cutefish OS repositories (https://download.cutefish.org/reef)"
+    ),
+    _(
+        "<b>Repository Configuration:</b>\n"
+        "Installing this component configures official Cutefish OS repositories on your system "
+        "to ensure the compatibility layer receives future updates."
+    ),
+    _(
+        "<b>Legal Waiver of Liability:</b>\n"
+        "Pulsar OS and Inled Group do NOT develop, host, mirror, or distribute Reef or any "
+        "macOS proprietary libraries. All components are retrieved directly from official Cutefish OS servers."
+    ),
+    _(
+        "Any intellectual property, copyright, or licensing questions or claims must be directed "
+        "strictly to the upstream developers (Cutefish OS). By proceeding, you acknowledge that you "
+        "install and use this third-party runtime at your own discretion and sole risk, and you agree to "
+        "release, hold harmless, and indemnify Pulsar OS, Inled Group, and their contributors from any "
+        "legal claims, damages, or liabilities arising from the use of this software."
+    ),
+])
 
 
 class DownloaderWindow(Adw.ApplicationWindow):
     def __init__(self, app, target_arg=None):
-        super().__init__(application=app, title="macOS Compatibility Layer (Reef)")
+        super().__init__(application=app, title=_("macOS Compatibility Layer (Reef)"))
         self.target_arg = target_arg
 
         self.set_default_size(540, 580)
@@ -64,12 +77,12 @@ class DownloaderWindow(Adw.ApplicationWindow):
         icon.set_margin_bottom(4)
         banner_box.append(icon)
 
-        title_lbl = Gtk.Label(label="macOS Compatibility Runtime")
+        title_lbl = Gtk.Label(label=_("macOS Compatibility Runtime"))
         title_lbl.add_css_class("title-2")
         banner_box.append(title_lbl)
 
         subtitle_lbl = Gtk.Label(
-            label="Third-party Cutefish Reef runtime is required to run macOS apps."
+            label=_("Third-party Cutefish Reef runtime is required to run macOS apps.")
         )
         subtitle_lbl.add_css_class("dim-label")
         banner_box.append(subtitle_lbl)
@@ -119,7 +132,7 @@ class DownloaderWindow(Adw.ApplicationWindow):
         # Checkbox
         self.accept_checkbox = Gtk.CheckButton()
         check_lbl = Gtk.Label(
-            label="I accept the third-party disclaimer, repository addition, and legal terms."
+            label=_("I accept the third-party disclaimer, repository addition, and legal terms.")
         )
         check_lbl.set_wrap(True)
         check_lbl.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
@@ -133,12 +146,12 @@ class DownloaderWindow(Adw.ApplicationWindow):
         self.action_box.set_halign(Gtk.Align.END)
         self.action_box.set_margin_top(4)
 
-        cancel_btn = Gtk.Button(label="Cancel")
+        cancel_btn = Gtk.Button(label=_("Cancel"))
         cancel_btn.connect("clicked", lambda b: self.close())
         cancel_btn.set_size_request(100, 36)
         self.action_box.append(cancel_btn)
 
-        self.install_btn = Gtk.Button(label="Download & Install")
+        self.install_btn = Gtk.Button(label=_("Download & Install"))
         self.install_btn.add_css_class("suggested-action")
         self.install_btn.set_size_request(160, 36)
         self.install_btn.set_sensitive(False)
@@ -153,7 +166,7 @@ class DownloaderWindow(Adw.ApplicationWindow):
         self.progress_bar.set_size_request(-1, 8)
         self.progress_box.append(self.progress_bar)
 
-        self.status_label = Gtk.Label(label="Connecting to official Cutefish OS repository...")
+        self.status_label = Gtk.Label(label=_("Connecting to official Cutefish OS repository…"))
         self.status_label.add_css_class("dim-label")
         self.status_label.set_xalign(0.5)
         self.progress_box.append(self.status_label)
@@ -174,7 +187,7 @@ class DownloaderWindow(Adw.ApplicationWindow):
     def start_installation(self, btn):
         self.accept_checkbox.set_sensitive(False)
         self.bottom_stack.set_visible_child_name("progress")
-        self.status_label.set_text("Connecting to Cutefish OS repository...")
+        self.status_label.set_text(_("Connecting to Cutefish OS repository…"))
         self.pulse_timer = GLib.timeout_add(100, self.do_pulse)
         threading.Thread(target=self.run_install, daemon=True).start()
 
@@ -183,7 +196,7 @@ class DownloaderWindow(Adw.ApplicationWindow):
         return True
 
     def run_install(self):
-        GLib.idle_add(self.status_label.set_text, "Querying official Cutefish OS servers...")
+        GLib.idle_add(self.status_label.set_text, _("Querying official Cutefish OS servers…"))
 
         if os.path.exists("/etc/arch-release"):
             # Arch Linux: download and adapt Cutefish Reef, Toolkit, and runtime libs on-the-fly
@@ -257,13 +270,13 @@ class DownloaderWindow(Adw.ApplicationWindow):
 
         if success:
             self.progress_bar.set_fraction(1.0)
-            self.status_label.set_text("Installation complete!")
+            self.status_label.set_text(_("Installation complete!"))
             GLib.timeout_add(1000, self.finish_and_launch)
         else:
-            self.status_label.set_text("Installation failed.")
+            self.status_label.set_text(_("Installation failed."))
             for child in list(self.action_box):
                 self.action_box.remove(child)
-            close_btn = Gtk.Button(label="Close")
+            close_btn = Gtk.Button(label=_("Close"))
             close_btn.connect("clicked", lambda b: self.close())
             close_btn.set_size_request(120, 36)
             self.action_box.append(close_btn)

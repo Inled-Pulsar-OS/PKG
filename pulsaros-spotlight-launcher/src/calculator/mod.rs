@@ -21,6 +21,7 @@ mod units;
 #[path = "../tests/calculator_tests.rs"]
 mod tests;
 
+use crate::i18n::tr;
 #[allow(unused_imports)]
 pub use currency::{refresh_currencies, CurrencyTable};
 #[allow(unused_imports)]
@@ -530,13 +531,13 @@ impl<'a> Parser<'a> {
     }
 
     fn convert(&mut self, mut v: Val) -> R<Val> {
-        self.src_cap = Some(if !v.disp.is_empty() { long_text(&v.disp) } else { "Number".into() });
+        self.src_cap = Some(if !v.disp.is_empty() { long_text(&v.disp) } else { tr("Number") });
         if let Some(Tok::Id(k)) = self.peek() {
             let base = match k.as_str() {
-                "hex" | "hexadecimal" => Some((16, "Hexadecimal")),
-                "bin" | "binary" => Some((2, "Binary")),
-                "oct" | "octal" => Some((8, "Octal")),
-                "dec" | "decimal" => Some((10, "Decimal")),
+                "hex" | "hexadecimal" => Some((16, tr("Hexadecimal"))),
+                "bin" | "binary" => Some((2, tr("Binary"))),
+                "oct" | "octal" => Some((8, tr("Octal"))),
+                "dec" | "decimal" => Some((10, tr("Decimal"))),
                 _ => None,
             };
             if let Some((b, name)) = base {
@@ -551,14 +552,14 @@ impl<'a> Parser<'a> {
             }
             if matches!(k.as_str(), "percent" | "percentage") {
                 self.pos += 1;
-                self.dst_cap = Some("Percent".into());
+                self.dst_cap = Some(tr("Percent"));
                 v.pct = true;
                 return Ok(v);
             }
         }
         if self.peek() == Some(&Tok::Op('%')) {
             self.pos += 1;
-            self.dst_cap = Some("Percent".into());
+            self.dst_cap = Some(tr("Percent"));
             v.pct = true;
             return Ok(v);
         }
@@ -1201,16 +1202,16 @@ pub fn calculate_with(ctx: &Ctx, query: &str) -> Option<CalcResult> {
     }
     let v = &ev.val;
     let answer = fmt_val(v);
-    let cq = ev.src_cap.unwrap_or_else(|| "Expression".to_string());
+    let cq = ev.src_cap.unwrap_or_else(|| tr("Expression"));
     let ca = ev.dst_cap.unwrap_or_else(|| {
         if v.pct {
-            "Percent".into()
+            tr("Percent")
         } else if !v.mixed.is_empty() {
             v.mixed.iter().map(|u| u.long.clone()).collect::<Vec<_>>().join(" + ")
         } else if !v.disp.is_empty() {
             long_text(&v.disp)
         } else {
-            "Result".into()
+            tr("Result")
         }
     });
     Some(CalcResult { question: raw.to_string(), answer, caption_question: cq, caption_answer: ca })

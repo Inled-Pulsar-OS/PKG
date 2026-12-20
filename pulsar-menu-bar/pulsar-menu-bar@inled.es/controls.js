@@ -14,6 +14,7 @@ import GLib from 'gi://GLib';
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as Slider from 'resource:///org/gnome/shell/ui/slider.js';
@@ -71,7 +72,7 @@ function mixerStream(kind) {
 function audioControl(kind) {
     const input = kind === 'input';
     return {
-        title: input ? 'Micrófono' : 'Sonido',
+        title: input ? _('Microphone') : _('Sound'),
         icon() {
             const s = mixerStream(kind);
             if (input)
@@ -97,7 +98,7 @@ function audioControl(kind) {
                 ctx.refreshIcon();
             });
             ctx.menu.addMenuItem(row.item);
-            const mute = new PopupMenu.PopupSwitchMenuItem(input ? 'Silenciar' : 'Silenciar', false);
+            const mute = new PopupMenu.PopupSwitchMenuItem(_('Mute'), false);
             mute.connect('toggled', (_i, state) => {
                 if (syncing)
                     return;
@@ -135,7 +136,7 @@ function displayControl() {
     const PATH = '/org/gnome/SettingsDaemon/Power';
     const IFACE = 'org.gnome.SettingsDaemon.Power.Screen';
     return {
-        title: 'Pantalla',
+        title: _('Display'),
         icon: () => 'display-brightness-symbolic',
         build(ctx) {
             let proxy = null;
@@ -233,7 +234,7 @@ export const CONTROLS = {
     mic: audioControl('input'),
     display: displayControl(),
     dark: switchControl({
-        title: 'Modo oscuro',
+        title: _('Dark Mode'),
         schema: 'org.gnome.desktop.interface',
         key: 'color-scheme',
         derive: gs => gs.get_string('color-scheme') === 'prefer-dark',
@@ -241,13 +242,13 @@ export const CONTROLS = {
         icon: () => 'weather-clear-night-symbolic',
     }),
     night: switchControl({
-        title: 'Modo nocturno',
+        title: _('Night Light'),
         schema: 'org.gnome.settings-daemon.plugins.color',
         key: 'night-light-enabled',
         icon: () => 'night-light-symbolic',
     }),
     focus: switchControl({
-        title: 'Concentración',
+        title: _('Focus'),
         schema: 'org.gnome.desktop.notifications',
         key: 'show-banners',
         invert: true,

@@ -14,7 +14,12 @@ import os
 import sys
 import json
 import argparse
+import gettext
 import subprocess
+
+_t = gettext.translation("flydrop", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
 
 pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for p in [pkg_root, "/usr/share", "/usr/share/flydrop"]:
@@ -54,30 +59,30 @@ def main():
         except Exception:
             pass
 
-    parser = argparse.ArgumentParser(description="FlyDrop - LocalSend & AirDrop para Pulsar OS")
+    parser = argparse.ArgumentParser(description=_("FlyDrop - LocalSend & AirDrop for Pulsar OS"))
     subparsers = parser.add_subparsers(dest="command")
 
     # Send files or open send dialog
-    send_p = subparsers.add_parser("send", help="Enviar archivos o portapapeles")
-    send_p.add_argument("files", nargs="*", default=[], help="Rutas de archivos a enviar (opcional)")
-    send_p.add_argument("--to", help="IP o ID del destinatario (opcional)")
+    send_p = subparsers.add_parser("send", help=_("Send files or clipboard"))
+    send_p.add_argument("files", nargs="*", default=[], help=_("Paths of the files to send (optional)"))
+    send_p.add_argument("--to", help=_("IP or ID of the recipient (optional)"))
 
     # Send text
-    text_p = subparsers.add_parser("text", help="Enviar texto")
-    text_p.add_argument("content", help="Texto a enviar")
-    text_p.add_argument("--to", help="IP o ID del destinatario (opcional)")
+    text_p = subparsers.add_parser("text", help=_("Send text"))
+    text_p.add_argument("content", help=_("Text to send"))
+    text_p.add_argument("--to", help=_("IP or ID of the recipient (optional)"))
 
     # Settings
-    subparsers.add_parser("settings", help="Abrir panel de ajustes")
+    subparsers.add_parser("settings", help=_("Open the settings window"))
 
     # List devices
-    subparsers.add_parser("list", help="Listar dispositivos detectados")
+    subparsers.add_parser("list", help=_("List detected devices"))
 
     # Scan
-    subparsers.add_parser("scan", help="Escanear red local")
+    subparsers.add_parser("scan", help=_("Scan the local network"))
 
     # Daemon
-    subparsers.add_parser("daemon", help="Ejecutar demonio en primer plano")
+    subparsers.add_parser("daemon", help=_("Run the daemon in the foreground"))
 
     args = parser.parse_args()
 
@@ -130,7 +135,7 @@ def main():
 
         valid_files = [os.path.abspath(f) for f in args.files if os.path.exists(f)]
         if not valid_files:
-            print("Error: Ningún archivo especificado existe.")
+            print(_("Error: none of the specified files exist."))
             sys.exit(1)
 
         iface = get_dbus_iface()
@@ -151,7 +156,7 @@ def main():
             return
 
         if args.to:
-            print(f"Enviando {len(valid_files)} archivo(s) a {args.to}...")
+            print(ngettext("Sending {count} file to {target}...", "Sending {count} files to {target}...", len(valid_files)).format(count=len(valid_files), target=args.to))
             iface.SendFiles(args.to, json.dumps(valid_files))
         else:
             iface.OpenSendDialog(json.dumps(valid_files))
@@ -163,7 +168,7 @@ def main():
             sys.exit(1)
 
         if args.to:
-            print(f"Enviando texto a {args.to}...")
+            print(_("Sending text to {target}...").format(target=args.to))
             iface.SendText(args.to, args.content)
         else:
             ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
@@ -178,7 +183,7 @@ def main():
             sys.exit(1)
         raw = iface.GetDiscoveredDevices()
         devices = json.loads(raw)
-        print(f"\n--- Dispositivos FlyDrop / LocalSend Detectados ({len(devices)}) ---")
+        print("\n" + ngettext("--- FlyDrop / LocalSend device detected ({count}) ---", "--- FlyDrop / LocalSend devices detected ({count}) ---", len(devices)).format(count=len(devices)))
         for d in devices:
             print(f" • {d.get('alias')} [{d.get('deviceModel', 'LocalSend')}] - {d.get('ip')}:{d.get('port')} ({d.get('deviceType')})")
         print()
@@ -189,7 +194,7 @@ def main():
         if not iface:
             sys.exit(1)
         iface.TriggerScan()
-        print("Escaneo de red iniciado por Multicast UDP...")
+        print(_("Network scan started via UDP multicast..."))
 
 
 if __name__ == "__main__":

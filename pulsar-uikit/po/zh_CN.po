@@ -132,64 +132,60 @@ msgstr "快捷键："
 
 #: ../calculator/data/es.inled.pulsar.Calculator.desktop:7
 msgid "Perform arithmetic and scientific calculations"
-msgstr ""
+msgstr "进行算术和科学计算"
 
 #: ../calculator/data/es.inled.pulsar.Calculator.desktop:15
 msgid "calculation;arithmetic;scientific;math;calculadora;"
-msgstr ""
+msgstr "计算;算术;科学;数学;计算器;calculadora;"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:7
-#, fuzzy
-#| msgid "File Search"
 msgid "File Manager"
-msgstr "文件搜索"
+msgstr "文件管理器"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:11
 msgid "Browse and manage files"
-msgstr ""
+msgstr "浏览和管理文件"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:21
 msgid "files;folders;browser;trash;archivos;carpetas;"
-msgstr ""
+msgstr "文件;文件夹;浏览器;废纸篓;archivos;carpetas;"
 
 #: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:12
 msgid "See processes and CPU, memory, disk and network activity"
-msgstr ""
+msgstr "查看进程以及 CPU、内存、磁盘和网络活动"
 
 #: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:22
 msgid "process;cpu;memory;network;activity;monitor;kill;"
-msgstr ""
+msgstr "进程;cpu;内存;网络;活动;监视器;结束;"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:3
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:7
-#, fuzzy
-#| msgid "System Monitor Settings"
 msgid "System Settings (New)"
-msgstr "系统监视器设置"
+msgstr "系统设置（新）"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:11
 msgid "Change your desktop, network, display, sound and other settings"
-msgstr ""
+msgstr "更改桌面、网络、显示器、声音和其他设置"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:21
 msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
-msgstr ""
+msgstr "偏好设置;wifi;蓝牙;显示器;声音;电源;键盘;鼠标;"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
-msgstr ""
+msgstr "播放影片和媒体文件"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
 msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr ""
+msgstr "视频;影片;媒体;播放器;reproductor;video;quicktime;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
-msgstr ""
+msgstr "自动"
 
 #: appearance_settings.cpp:212
 msgid "Multicolor"
-msgstr ""
+msgstr "多色"
 
 #: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:28
 msgid "Appearance"
@@ -214,245 +210,199 @@ msgstr "图标"
 
 #: applications.cpp:904
 msgid "No terminal emulator found to run terminal programs."
-msgstr ""
+msgstr "未找到可用于运行终端程序的终端模拟器。"
 
 #: applications.cpp:910
-#, fuzzy
-#| msgid "Empty"
 msgid "(Empty)"
-msgstr "空"
+msgstr "（空）"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Image"
 msgid "GIF Image"
-msgstr "图像"
+msgstr "GIF 图像"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Image"
 msgid "JPEG Image"
-msgstr "图像"
+msgstr "JPEG 图像"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Image"
 msgid "PNG Image"
-msgstr "图像"
+msgstr "PNG 图像"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Image"
 msgid "BMP Image"
-msgstr "图像"
+msgstr "BMP 图像"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Image"
 msgid "TIFF Image"
-msgstr "图像"
+msgstr "TIFF 图像"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Image"
 msgid "WebP Image"
-msgstr "图像"
+msgstr "WebP 图像"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Image"
 msgid "AVIF Image"
-msgstr "图像"
+msgstr "AVIF 图像"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Image"
 msgid "HEIC Image"
-msgstr "图像"
+msgstr "HEIC 图像"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Image"
 msgid "SVG Image"
-msgstr "图像"
+msgstr "SVG 图像"
 
 #: applications.cpp:950
 msgid "MPEG-4 Video"
-msgstr ""
+msgstr "MPEG-4 视频"
 
 #: applications.cpp:950
-#, fuzzy
-#| msgid "No Videos"
 msgid "Matroska Video"
-msgstr "没有视频"
+msgstr "Matroska 视频"
 
 #: applications.cpp:950
-#, fuzzy
-#| msgid "Video"
 msgid "WebM Video"
-msgstr "视频"
+msgstr "WebM 视频"
 
 #: applications.cpp:951
-#, fuzzy
-#| msgid "All Videos"
 msgid "AVI Video"
-msgstr "全部视频"
+msgstr "AVI 视频"
 
 #: applications.cpp:951
-#, fuzzy
-#| msgid "Video"
 msgid "MPEG Video"
-msgstr "视频"
+msgstr "MPEG 视频"
 
 #: applications.cpp:951
 msgid "QuickTime Video"
-msgstr ""
+msgstr "QuickTime 视频"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
-msgstr ""
+msgstr "FLAC 音频"
 
 #: applications.cpp:952
 msgid "MP3 Audio"
-msgstr ""
+msgstr "MP3 音频"
 
 #: applications.cpp:952
 msgid "WAV Audio"
-msgstr ""
+msgstr "WAV 音频"
 
 #: applications.cpp:953
 msgid "MPEG-4 Audio"
-msgstr ""
+msgstr "MPEG-4 音频"
 
 #: applications.cpp:953
 msgid "Ogg Audio"
-msgstr ""
+msgstr "Ogg 音频"
 
 #: applications.cpp:953 file_model.cpp:724
-#, fuzzy
-#| msgid "Documents"
 msgid "PDF Document"
-msgstr "文稿"
+msgstr "PDF 文稿"
 
 #: applications.cpp:954
-#, fuzzy
-#| msgid "Documents"
 msgid "HTML Document"
-msgstr "文稿"
+msgstr "HTML 文稿"
 
 #: applications.cpp:954
-#, fuzzy
-#| msgid "Documents"
 msgid "Markdown Document"
-msgstr "文稿"
+msgstr "Markdown 文稿"
 
 #: applications.cpp:954 file_model.cpp:725
-#, fuzzy
-#| msgid "Large Text"
 msgid "Plain Text"
-msgstr "大号文本"
+msgstr "纯文本"
 
 #: applications.cpp:955
-#, fuzzy
-#| msgid "Documents"
 msgid "JSON Document"
-msgstr "文稿"
+msgstr "JSON 文稿"
 
 #: applications.cpp:955
-#, fuzzy
-#| msgid "Documents"
 msgid "XML Document"
-msgstr "文稿"
+msgstr "XML 文稿"
 
 #: applications.cpp:955
 msgid "ZIP Archive"
-msgstr ""
+msgstr "ZIP 归档文件"
 
 #: applications.cpp:956
 msgid "Gzip Archive"
-msgstr ""
+msgstr "Gzip 归档文件"
 
 #: applications.cpp:956
 msgid "TAR Archive"
-msgstr ""
+msgstr "TAR 归档文件"
 
 #: applications.cpp:956 applications.cpp:957
 msgid "XZ Archive"
-msgstr ""
+msgstr "XZ 归档文件"
 
 #: applications.cpp:957
 msgid "7-Zip Archive"
-msgstr ""
+msgstr "7-Zip 归档文件"
 
 #: applications.cpp:958 file_model.cpp:720
-#, fuzzy
-#| msgid "Folders"
 msgid "Folder"
 msgstr "文件夹"
 
 #: applications.cpp:974
-#, fuzzy
-#| msgid "No apps are installed."
 msgid "is not installed."
-msgstr "没有已安装的应用。"
+msgstr "未安装。"
 
 #: applications.cpp:976
 msgid "Cannot set application as default for folders."
-msgstr ""
+msgstr "无法将该应用设为文件夹的默认打开方式。"
 
 #: applications.cpp:981
 msgid "cannot handle this file type."
-msgstr ""
+msgstr "无法处理此文件类型。"
 
 #: applications.cpp:1091
 msgid "Cannot find desktop file for"
-msgstr ""
+msgstr "找不到以下项目的 desktop 文件："
 
 #: applications.cpp:1097
 msgid "desktop file has no Exec line."
-msgstr ""
+msgstr "desktop 文件中没有 Exec 行。"
 
 #: applications.cpp:1104
 msgid "Cannot parse Exec line of"
-msgstr ""
+msgstr "无法解析以下项目的 Exec 行："
 
 #: applications.cpp:1163 applications.cpp:1180
 msgid "Program not found:"
-msgstr ""
+msgstr "未找到程序："
 
 #: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:815 main.cpp:1398
 msgid "Open With"
-msgstr ""
+msgstr "打开方式"
 
 #: applications.hpp:5 main.cpp:2240 main.cpp:2308 main.cpp:2412
 msgid "Properties"
-msgstr ""
+msgstr "属性"
 
 #: applications.hpp:41 file_panels.cpp:280
-#, fuzzy
-#| msgid "Switch Applications"
 msgid "Other Applications"
-msgstr "切换应用"
+msgstr "其他应用"
 
 #: archives.cpp:27
 msgid "Please select files or folders outside the trash."
-msgstr ""
+msgstr "请选择废纸篓之外的文件或文件夹。"
 
 #: archives.cpp:44
 msgid "Failed to compress:"
-msgstr ""
+msgstr "压缩失败："
 
 #: archives.cpp:85
 msgid "Please select an archive outside the trash."
-msgstr ""
+msgstr "请选择废纸篓之外的归档文件。"
 
 #: archives.cpp:95
 msgid "Destination directory does not exist or cannot be accessed."
-msgstr ""
+msgstr "目标目录不存在或无法访问。"
 
 #: archives.cpp:101
 msgid "Failed to extract:"
-msgstr ""
+msgstr "解压失败："
 
 #: browser.cpp:473
 msgid "Back"
@@ -492,15 +442,15 @@ msgstr "字幕"
 
 #: file_model.cpp:479 main.cpp:2506
 msgid "tag:"
-msgstr ""
+msgstr "标签："
 
 #: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
 msgid "Recents"
-msgstr ""
+msgstr "最近使用"
 
 #: file_model.cpp:481 main.cpp:2459
 msgid "Computer"
-msgstr ""
+msgstr "电脑"
 
 #: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
 msgid "Home"
@@ -512,7 +462,7 @@ msgstr "回收站"
 
 #: file_model.cpp:718
 msgid "Symbolic Link"
-msgstr ""
+msgstr "符号链接"
 
 #: file_model.cpp:721
 msgid "Image"
@@ -524,41 +474,35 @@ msgstr "视频"
 
 #: file_model.cpp:723
 msgid "Audio"
-msgstr ""
+msgstr "音频"
 
 #: file_model.cpp:726
 msgid "Source Code"
-msgstr ""
+msgstr "源代码"
 
 #: file_model.cpp:727
 msgid "Archive"
-msgstr ""
+msgstr "归档文件"
 
 #: file_model.cpp:728
 msgid "Unix Executable"
-msgstr ""
+msgstr "Unix 可执行文件"
 
 #: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
-#, fuzzy
-#| msgid "Documents"
 msgid "Document"
 msgstr "文稿"
 
 #: file_model.cpp:730
 msgid "Spreadsheet"
-msgstr ""
+msgstr "电子表格"
 
 #: file_model.cpp:731
-#, fuzzy
-#| msgid "Orientation"
 msgid "Presentation"
-msgstr "方向"
+msgstr "演示文稿"
 
 #: file_model.cpp:732
-#, fuzzy
-#| msgid "Image"
 msgid "Disk Image"
-msgstr "图像"
+msgstr "磁盘映像"
 
 #: file_model.cpp:733
 msgid "Font"
@@ -566,35 +510,35 @@ msgstr "字体"
 
 #: file_model.cpp:734
 msgid "Web Page"
-msgstr ""
+msgstr "网页"
 
 #: file_model.cpp:754
 msgid "Item not found:"
-msgstr ""
+msgstr "未找到项目："
 
 #: file_model.cpp:757
 msgid "Only the owner can add execute permission."
-msgstr ""
+msgstr "只有所有者才能添加执行权限。"
 
 #: file_model.cpp:758 file_panels.cpp:198
 msgid "Cannot change permissions:"
-msgstr ""
+msgstr "无法更改权限："
 
 #: file_model.cpp:767
 msgid "Cannot find this item. It may have been moved or deleted."
-msgstr ""
+msgstr "找不到此项目。它可能已被移动或删除。"
 
 #: file_model.cpp:792
 msgid "Cannot run"
-msgstr ""
+msgstr "无法运行"
 
 #: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
 msgid "items"
-msgstr ""
+msgstr "个项目"
 
 #: file_ops.cpp:56 file_ops.cpp:90
 msgid "Cancelling; waiting for safe completion…"
-msgstr ""
+msgstr "正在取消；等待安全完成…"
 
 #: file_ops.cpp:113
 msgid "Cancelled"
@@ -602,181 +546,159 @@ msgstr "已取消"
 
 #: file_ops.cpp:137
 msgid "more errors"
-msgstr ""
+msgstr "个其他错误"
 
 #: file_ops.cpp:156
-#, fuzzy
-#| msgid "Copy Link"
 msgid "Copying"
-msgstr "复制链接"
+msgstr "正在拷贝"
 
 #: file_ops.cpp:156 file_ops.cpp:196
 msgid "Moving"
-msgstr ""
+msgstr "正在移动"
 
 #: file_ops.cpp:161
-#, fuzzy
-#| msgid "Copy"
 msgid "Undo Copy"
-msgstr "复制"
+msgstr "撤销拷贝"
 
 #: file_ops.cpp:161
 msgid "Undo Move"
-msgstr ""
+msgstr "撤销移动"
 
 #: file_ops.cpp:161 file_ops.cpp:551
 msgid "Undo Replace"
-msgstr ""
+msgstr "撤销替换"
 
 #: file_ops.cpp:186
 msgid "Failed to complete"
-msgstr ""
+msgstr "未能完成"
 
 #: file_ops.cpp:196
-#, fuzzy
-#| msgid "Empty Trash…"
 msgid "to Trash…"
-msgstr "清空回收站…"
+msgstr "到废纸篓…"
 
 #: file_ops.cpp:199
 msgid "Undo Move to Trash"
-msgstr ""
+msgstr "撤销移到废纸篓"
 
 #: file_ops.cpp:208
 msgid "Failed to move to Trash:"
-msgstr ""
+msgstr "移到废纸篓失败："
 
 #: file_ops.cpp:217
-#, fuzzy
-#| msgid "Monitoring"
 msgid "Restoring"
-msgstr "监控"
+msgstr "正在恢复"
 
 #: file_ops.cpp:220
 msgid "Undo Restore"
-msgstr ""
+msgstr "撤销恢复"
 
 #: file_ops.cpp:225
 msgid "Cannot determine original location:"
-msgstr ""
+msgstr "无法确定原始位置："
 
 #: file_ops.cpp:237
-#, fuzzy
-#| msgid "File History"
 msgid "Failed to restore:"
-msgstr "文件历史"
+msgstr "恢复失败："
 
 #: file_ops.cpp:247
-#, fuzzy
-#| msgid "Empty Trash…"
 msgid "Emptying Trash…"
-msgstr "清空回收站…"
+msgstr "正在清倒废纸篓…"
 
 #: file_ops.cpp:282
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleting"
-msgstr "删除"
+msgstr "正在删除"
 
 #: file_ops.cpp:288
 msgid "Permanent deletion is only allowed for items in the Trash"
-msgstr ""
+msgstr "只允许永久删除废纸篓中的项目"
 
 #: file_ops.cpp:296
 msgid "Failed to delete:"
-msgstr ""
+msgstr "删除失败："
 
 #: file_ops.cpp:324
 msgid "Compressing…"
-msgstr ""
+msgstr "正在压缩…"
 
 #: file_ops.cpp:348
 msgid "Failed to compress: archive tool returned error"
-msgstr ""
+msgstr "压缩失败：归档工具返回错误"
 
 #: file_ops.cpp:442
 msgid "Extracting…"
-msgstr ""
+msgstr "正在解压…"
 
 #: file_ops.cpp:466
 msgid "Failed to extract: "
-msgstr ""
+msgstr "解压失败："
 
 #: file_ops.cpp:476 file_ops.cpp:498
 msgid "Please wait for the current file operation to complete."
-msgstr ""
+msgstr "请等待当前文件操作完成。"
 
 #: file_ops.cpp:481
 msgid "Name cannot be empty, '.' or '..', and cannot contain '/' or null characters."
-msgstr ""
+msgstr "名称不能为空、“.”或“..”，也不能包含“/”或空字符。"
 
 #: file_ops.cpp:488
 msgid "Undo Rename"
-msgstr ""
+msgstr "撤销重命名"
 
 #: file_ops.cpp:490
 msgid "Failed to rename:"
-msgstr ""
+msgstr "重命名失败："
 
 #: file_ops.cpp:501
-#, fuzzy
-#| msgid "Untitled job"
 msgid "Untitled Folder"
-msgstr "未命名任务"
+msgstr "未命名文件夹"
 
 #: file_ops.cpp:504
-#, fuzzy
-#| msgid "Use the default folder"
 msgid "Failed to create folder:"
-msgstr "使用默认文件夹"
+msgstr "创建文件夹失败："
 
 #: file_ops.cpp:504
 msgid "Name already in use"
-msgstr ""
+msgstr "名称已被使用"
 
 #: file_ops.cpp:510
-#, fuzzy
-#| msgid "Home Folder"
 msgid "Undo New Folder"
-msgstr "主目录"
+msgstr "撤销新建文件夹"
 
 #: file_ops.cpp:515
 msgid "Calculating folder size…"
-msgstr ""
+msgstr "正在计算文件夹大小…"
 
 #: file_ops.cpp:533
 msgid "Undo"
-msgstr ""
+msgstr "撤销"
 
 #: file_ops.cpp:538
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Undoing…"
-msgstr "正在连接…"
+msgstr "正在撤销…"
 
 #: file_ops.cpp:547
 msgid "Failed to undo:"
-msgstr ""
+msgstr "撤销失败："
 
 #: file_panels.cpp:194
 msgid "Only the owner can change permissions of this item."
-msgstr ""
+msgstr "只有所有者才能更改此项目的权限。"
 
 #: file_panels.cpp:195 file_panels.cpp:231
 msgid "This volume is read-only, permissions cannot be changed."
-msgstr ""
+msgstr "此宗卷为只读，无法更改权限。"
 
 #: file_panels.cpp:196
 msgid "The item no longer exists."
-msgstr ""
+msgstr "该项目已不存在。"
 
 #: file_panels.cpp:197
 msgid "Permission denied to change permissions."
-msgstr ""
+msgstr "没有更改权限的权限。"
 
 #: file_panels.cpp:203 main.cpp:976
 msgid "Cannot complete this operation."
-msgstr ""
+msgstr "无法完成此操作。"
 
 #: file_panels.cpp:204 main.cpp:977 main.cpp:1271 main.cpp:1388
 msgid "OK"
@@ -784,25 +706,23 @@ msgstr "确定"
 
 #: file_panels.cpp:237
 msgid "is in the Trash. Please restore it first."
-msgstr ""
+msgstr "在废纸篓中。请先将其恢复。"
 
 #: file_panels.cpp:240
 msgid "Cannot start"
-msgstr ""
+msgstr "无法启动"
 
 #: file_panels.cpp:246 file_panels.cpp:251
 msgid "Items in Trash cannot be set as default."
-msgstr ""
+msgstr "废纸篓中的项目无法设为默认。"
 
 #: file_panels.cpp:252
 msgid "Cannot write choice to mimeapps.list."
-msgstr ""
+msgstr "无法将所选内容写入 mimeapps.list。"
 
 #: file_panels.cpp:280
-#, fuzzy
-#| msgid "Legacy Applications"
 msgid "Recommended Applications"
-msgstr "传统应用"
+msgstr "推荐的应用"
 
 #: file_panels.cpp:281 main.cpp:2448
 msgid "Applications"
@@ -810,11 +730,11 @@ msgstr "应用程序"
 
 #: file_panels.cpp:305 file_panels.cpp:403
 msgid "Always open with this application"
-msgstr ""
+msgstr "始终使用此应用打开"
 
 #: file_panels.cpp:363
 msgid "No application found to open this item."
-msgstr ""
+msgstr "未找到可打开此项目的应用。"
 
 #: file_panels.cpp:408 file_panels.cpp:720 main.cpp:1407 main.cpp:1443
 msgid "Cancel"
@@ -822,103 +742,91 @@ msgstr "取消"
 
 #: file_panels.cpp:412 file_panels.cpp:415 main.cpp:912 main.cpp:2264
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 #: file_panels.cpp:554 file_panels.cpp:804
 msgid "Group"
-msgstr ""
+msgstr "群组"
 
 #: file_panels.cpp:554
 msgid "Others"
-msgstr ""
+msgstr "其他"
 
 #: file_panels.cpp:554 file_panels.cpp:803
 msgid "Owner"
-msgstr ""
+msgstr "所有者"
 
 #: file_panels.cpp:558
 msgid "Read & Write"
-msgstr ""
+msgstr "读与写"
 
 #: file_panels.cpp:559
-#, fuzzy
-#| msgid "Ready"
 msgid "Read Only"
-msgstr "就绪"
+msgstr "只读"
 
 #: file_panels.cpp:560
 msgid "No Access"
-msgstr ""
+msgstr "无访问权限"
 
 #: file_panels.cpp:598
 msgid "Allow executing file as program"
-msgstr ""
+msgstr "允许将文件作为程序执行"
 
 #: file_panels.cpp:601
 msgid "Allowed (click to disable)"
-msgstr ""
+msgstr "已允许（点按以停用）"
 
 #: file_panels.cpp:601
 msgid "Not allowed (click to enable)"
-msgstr ""
+msgstr "未允许（点按以启用）"
 
 #: file_panels.cpp:609
 msgid "Cannot read file permissions."
-msgstr ""
+msgstr "无法读取文件权限。"
 
 #: file_panels.cpp:721 file_panels.cpp:722 file_panels.cpp:769 main.cpp:2309
 msgid "Rename"
-msgstr ""
+msgstr "重命名"
 
 #: file_panels.cpp:788 main.cpp:2153
 msgid "Kind"
-msgstr ""
+msgstr "种类"
 
 #: file_panels.cpp:789
 msgid "Where"
-msgstr ""
+msgstr "位置"
 
 #: file_panels.cpp:793
 msgid "(Unreadable)"
-msgstr ""
+msgstr "（无法读取）"
 
 #: file_panels.cpp:793
-#, fuzzy
-#| msgid "Login Items"
 msgid "Original Item"
-msgstr "登录项"
+msgstr "原始项目"
 
 #: file_panels.cpp:797
-#, fuzzy
-#| msgid "Search Locations"
 msgid "Restore Location"
-msgstr "搜索位置"
+msgstr "恢复位置"
 
 #: file_panels.cpp:799 views.cpp:741
-#, fuzzy
-#| msgid "Elevated"
 msgid "Created"
-msgstr "偏高"
+msgstr "创建时间"
 
 #: file_panels.cpp:800 views.cpp:742
 msgid "Modified"
-msgstr ""
+msgstr "修改时间"
 
 #: file_panels.cpp:811
-#, fuzzy
-#| msgid "Special Keys"
 msgid "Special Permissions"
-msgstr "特殊按键"
+msgstr "特殊权限"
 
 #: file_panels.cpp:815
 msgid "None"
 msgstr "无"
 
 #: file_panels.cpp:817
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Calculating…"
-msgstr "正在连接…"
+msgstr "正在计算…"
 
 #: file_panels.cpp:818 main.cpp:1114 main.cpp:2153
 msgid "Size"
@@ -926,15 +834,15 @@ msgstr "大小"
 
 #: file_panels.cpp:825 file_panels.cpp:831
 msgid "Permissions:"
-msgstr ""
+msgstr "权限："
 
 #: file_panels.cpp:832 views.cpp:747
 msgid "Permissions"
-msgstr ""
+msgstr "权限"
 
 #: file_panels.cpp:834
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: gallery.cpp:208
 msgid " left"
@@ -954,23 +862,23 @@ msgstr "消息总线不可用。"
 
 #: glib_support.cpp:419
 msgid "A settings change is still pending"
-msgstr ""
+msgstr "仍有设置更改待处理"
 
 #: glib_support.cpp:435
 msgid "This setting is not available on this system"
-msgstr ""
+msgstr "此设置在本系统上不可用"
 
 #: glib_support.cpp:441
 msgid "Settings are read-only"
-msgstr ""
+msgstr "设置为只读"
 
 #: glib_support.cpp:441
 msgid "This setting is locked or not writable"
-msgstr ""
+msgstr "此设置已锁定或不可写入"
 
 #: glib_support.cpp:466
 msgid "No value was supplied"
-msgstr ""
+msgstr "未提供值"
 
 #: glib_support.cpp:743 panels_system.cpp:475
 msgid "Set"
@@ -978,22 +886,20 @@ msgstr "设置"
 
 #: glib_support.cpp:874
 msgid "No settings tool was supplied"
-msgstr ""
+msgstr "未提供设置工具"
 
 #: glib_support.hpp:209
 msgid "Files"
 msgstr "文件"
 
 #: i18n.hpp:24
-#, fuzzy
-#| msgid "Open…"
 msgctxt "menu"
 msgid "Open"
-msgstr "打开…"
+msgstr "打开"
 
 #: kconfig.cpp:426
 msgid "Cannot write configuration file"
-msgstr ""
+msgstr "无法写入配置文件"
 
 #: main.cpp:73
 msgid "Back (Alt+←)"
@@ -1021,15 +927,15 @@ msgstr "互联网账户"
 
 #: main.cpp:120
 msgid "Calculator"
-msgstr ""
+msgstr "计算器"
 
 #: main.cpp:120
 msgid "Thousands separators"
-msgstr ""
+msgstr "千位分隔符"
 
 #: main.cpp:121
 msgid "Angles"
-msgstr ""
+msgstr "角度"
 
 #: main.cpp:148
 msgid "Running"
@@ -1121,7 +1027,7 @@ msgstr "已读取"
 
 #: main.cpp:210
 msgid "Unable to change setting"
-msgstr ""
+msgstr "无法更改设置"
 
 #: main.cpp:213
 msgid "Bytes Written"
@@ -1161,7 +1067,7 @@ msgstr "运行时间"
 
 #: main.cpp:292
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 #: main.cpp:293
 msgid "CPU LOAD"
@@ -1201,19 +1107,19 @@ msgstr "内存压力"
 
 #: main.cpp:318
 msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
-msgstr ""
+msgstr "过去 10 秒内至少有一个任务在等待内存的时间占比（PSI some avg10），并非内存使用量。"
 
 #: main.cpp:319
 msgid "In use (total − available)"
-msgstr ""
+msgstr "使用中（总量 − 可用）"
 
 #: main.cpp:320
 msgid "Available cache (estimate)"
-msgstr ""
+msgstr "可用缓存（估计）"
 
 #: main.cpp:321
 msgid "Other available"
-msgstr ""
+msgstr "其他可用"
 
 #: main.cpp:322
 msgid "In use"
@@ -1221,7 +1127,7 @@ msgstr "使用中"
 
 #: main.cpp:325
 msgid "MEMORY PRESSURE (PSI · 10s)"
-msgstr ""
+msgstr "内存压力（PSI · 10 秒）"
 
 #: main.cpp:326
 msgid "MEMORY"
@@ -1229,7 +1135,7 @@ msgstr "内存"
 
 #: main.cpp:330
 msgid "MEMORY USAGE"
-msgstr ""
+msgstr "内存使用情况"
 
 #: main.cpp:331
 msgid "SWAP"
@@ -1237,7 +1143,7 @@ msgstr "交换空间"
 
 #: main.cpp:333
 msgid "Enter a path, e.g. ~/Documents"
-msgstr ""
+msgstr "输入路径，例如 ~/Documents"
 
 #: main.cpp:338
 msgid "Data read/s"
@@ -1249,7 +1155,7 @@ msgstr "写入数据/秒"
 
 #: main.cpp:340
 msgid "Go"
-msgstr ""
+msgstr "前往"
 
 #: main.cpp:340
 msgid "Reads/s"
@@ -1268,10 +1174,8 @@ msgid "Total written"
 msgstr "累计写入"
 
 #: main.cpp:346
-#, fuzzy
-#| msgid "Home Folder"
 msgid "Go to Folder"
-msgstr "主目录"
+msgstr "前往文件夹"
 
 #: main.cpp:350
 msgid "DISK ACTIVITY"
@@ -1335,21 +1239,19 @@ msgstr "严重"
 
 #: main.cpp:407
 msgid "Unavailable (PSI cannot be read)"
-msgstr ""
+msgstr "不可用（无法读取 PSI）"
 
 #: main.cpp:412
-#, fuzzy
-#| msgid "Video Player"
 msgid "QuickTime Player"
-msgstr "视频"
+msgstr "QuickTime Player"
 
 #: main.cpp:421
 msgid "Swap in"
-msgstr ""
+msgstr "换入"
 
 #: main.cpp:421
 msgid "Swap out"
-msgstr ""
+msgstr "换出"
 
 #: main.cpp:436
 msgid "No swap"
@@ -1357,11 +1259,11 @@ msgstr "无交换空间"
 
 #: main.cpp:466 main.cpp:1019
 msgid "available"
-msgstr ""
+msgstr "可用"
 
 #: main.cpp:470
 msgid "used"
-msgstr ""
+msgstr "已用"
 
 #: main.cpp:493
 msgid "Subtitles (C)"
@@ -1384,10 +1286,8 @@ msgid "This file can't be played"
 msgstr "无法播放此文件"
 
 #: main.cpp:514
-#, fuzzy
-#| msgid "Open in Finder"
 msgid "Finder"
-msgstr "在访达中打开"
+msgstr "访达"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1435,7 +1335,7 @@ msgstr "命令"
 
 #: main.cpp:550
 msgid " (Exited)"
-msgstr ""
+msgstr "（已退出）"
 
 #: main.cpp:550
 msgid "Add Folder to Library…"
@@ -1466,10 +1366,8 @@ msgid "Quit"
 msgstr "结束"
 
 #: main.cpp:594
-#, fuzzy
-#| msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately (SIGKILL); unsaved work is lost."
 msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately "
-msgstr "“结束”请求进程退出（SIGTERM）；“强制结束”立即终止进程（SIGKILL），未保存的工作将丢失。"
+msgstr "“退出”会请求进程退出（SIGTERM）。“强制退出”会立即停止该进程"
 
 #: main.cpp:608
 msgid "Subtitles: "
@@ -1477,7 +1375,7 @@ msgstr "字幕："
 
 #: main.cpp:612
 msgid "The target process has exited; no signal was sent."
-msgstr ""
+msgstr "目标进程已退出；未发送信号。"
 
 #: main.cpp:614
 msgid "Subtitle delay %+.1f s"
@@ -1485,23 +1383,23 @@ msgstr "字幕延迟 %+.1f 秒"
 
 #: main.cpp:614
 msgid "The process identity changed (PID reused); no signal was sent. Select it again."
-msgstr ""
+msgstr "进程标识已更改（PID 被重用）；未发送信号。请重新选择。"
 
 #: main.cpp:617
 msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
-msgstr ""
+msgstr "内核不支持安全的 pidfd 操作；已拒绝退出；不会回退到 PID 方式。"
 
 #: main.cpp:619
 msgid "No permission to bind or quit this process safely."
-msgstr ""
+msgstr "没有权限安全地绑定或退出此进程。"
 
 #: main.cpp:620
 msgid "No verified process binding; confirm again."
-msgstr ""
+msgstr "没有已验证的进程绑定；请再次确认。"
 
 #: main.cpp:622
 msgid "Could not safely operate on the target process; no signal was sent"
-msgstr ""
+msgstr "无法安全地操作目标进程；未发送信号"
 
 #: main.cpp:624 panels_devices.cpp:283 panels_network.cpp:482
 #: panels_network.cpp:934
@@ -1526,11 +1424,11 @@ msgstr "重置延迟"
 
 #: main.cpp:637
 msgid "Do you want to force quit “{name}”?"
-msgstr ""
+msgstr "要强制退出“{name}”吗？"
 
 #: main.cpp:637
 msgid "Do you want to quit “{name}”?"
-msgstr ""
+msgstr "要退出“{name}”吗？"
 
 #: main.cpp:681
 msgid "Active Processes"
@@ -1622,23 +1520,19 @@ msgstr "添加视频文件夹或打开文件，你的“视频”文件夹会自
 
 #: main.cpp:774 main.cpp:2104
 msgid "home"
-msgstr ""
+msgstr "主目录"
 
 #: main.cpp:775
 msgid "System Monitor Settings"
 msgstr "系统监视器设置"
 
 #: main.cpp:775
-#, fuzzy
-#| msgid "Small"
 msgid "all"
-msgstr "小"
+msgstr "全部"
 
 #: main.cpp:776
-#, fuzzy
-#| msgid "Percentage"
 msgid "recent"
-msgstr "百分比"
+msgstr "最近使用"
 
 #: main.cpp:778
 msgid "Folders"
@@ -1657,10 +1551,8 @@ msgid "Every Second"
 msgstr "每秒"
 
 #: main.cpp:782
-#, fuzzy
-#| msgid "Folders"
 msgid "folder:"
-msgstr "文件夹"
+msgstr "文件夹："
 
 #: main.cpp:794
 msgid "Monitoring"
@@ -1688,27 +1580,27 @@ msgstr "视频"
 
 #: main.cpp:849
 msgid "Cancel queued tasks and safely stop operation"
-msgstr ""
+msgstr "取消排队的任务并安全停止操作"
 
 #: main.cpp:852
 msgid "Icon size (Ctrl+scroll)"
-msgstr ""
+msgstr "图标大小（Ctrl+滚动）"
 
 #: main.cpp:860 main.cpp:919
 msgid "File name:"
-msgstr ""
+msgstr "文件名："
 
 #: main.cpp:875
 msgid "“%1” already exists. Do you want to replace it?"
-msgstr ""
+msgstr "“%1”已存在。要替换它吗？"
 
 #: main.cpp:880
 msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
-msgstr ""
+msgstr "此位置已存在同名文件。替换将覆盖其当前内容。"
 
 #: main.cpp:883 main.cpp:1627
 msgid "Replace"
-msgstr ""
+msgstr "替换"
 
 #: main.cpp:906
 msgid "Movies & audio"
@@ -1739,26 +1631,20 @@ msgid "Remove from Recently Played"
 msgstr "从最近播放移除"
 
 #: main.cpp:956
-#, fuzzy
-#| msgid "Back (Alt+←)"
 msgid "Back (Alt+Left)"
-msgstr "后退（Alt+←）"
+msgstr "返回（Alt+Left）"
 
 #: main.cpp:957
-#, fuzzy
-#| msgid "Forward (Alt+→)"
 msgid "Forward (Alt+Right)"
-msgstr "前进（Alt+→）"
+msgstr "前进（Alt+Right）"
 
 #: main.cpp:961
 msgid "View (Ctrl+1, Ctrl+2, Ctrl+3)"
-msgstr ""
+msgstr "显示方式（Ctrl+1、Ctrl+2、Ctrl+3）"
 
 #: main.cpp:962
-#, fuzzy
-#| msgid "Locations"
 msgid "Actions"
-msgstr "位置"
+msgstr "操作"
 
 #: main.cpp:964 views.cpp:685
 msgid "Empty"
@@ -1766,24 +1652,21 @@ msgstr "空"
 
 #: main.cpp:964
 msgid "Empty Trash (Ctrl+Shift+Delete)"
-msgstr ""
+msgstr "清倒废纸篓（Ctrl+Shift+Delete）"
 
 #: main.cpp:965 sidebar.cpp:361
 msgid "Eject"
-msgstr ""
+msgstr "推出"
 
 #: main.cpp:965
 msgid "Eject device (Ctrl+E)"
-msgstr ""
+msgstr "推出设备（Ctrl+E）"
 
 #: main.cpp:1004
 msgid " dropped frames"
 msgstr " 丢帧"
 
 #: main.cpp:1006
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " lines"
 msgid " lines"
 msgstr " 行"
 
@@ -1792,69 +1675,52 @@ msgid "No subtitles"
 msgstr "无字幕"
 
 #: main.cpp:1010
-#, fuzzy
-#| msgid " Result"
 msgid "result"
-msgstr " 个结果"
+msgstr "个结果"
 
 #: main.cpp:1010
-#, fuzzy
-#| msgid " Results"
 msgid "results"
-msgstr " 个结果"
+msgstr "个结果"
 
 #: main.cpp:1012
 msgid "items selected"
-msgstr ""
+msgstr "个项目已选择"
 
 #: main.cpp:1042
-#, fuzzy
-#| msgid "Hearing"
 msgid "Preparing "
-msgstr "听觉"
+msgstr "正在准备 "
 
 #: main.cpp:1043
-#, fuzzy
-#| msgid "Copy Link"
 msgid "Copying "
-msgstr "复制链接"
+msgstr "正在拷贝 "
 
 #: main.cpp:1044
 msgid "Committing "
-msgstr ""
+msgstr "正在提交 "
 
 #: main.cpp:1045
-#, fuzzy
-#| msgid "No input sources."
 msgid "Removing source "
-msgstr "没有输入源。"
+msgstr "正在移除源文件 "
 
 #: main.cpp:1046
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Reverting in "
 msgid "Restoring "
-msgstr "距离还原还有 "
+msgstr "正在恢复 "
 
 #: main.cpp:1047
-#, fuzzy
-#| msgid "Processes"
 msgid "Processing "
-msgstr "进程"
+msgstr "正在处理 "
 
 #: main.cpp:1049
 msgid "Safely finishing "
-msgstr ""
+msgstr "正在安全完成 "
 
 #: main.cpp:1061
 msgid "Video Player Settings"
 msgstr "视频设置"
 
 #: main.cpp:1072 main.cpp:1328 main.cpp:1919
-#, fuzzy
-#| msgid "Search Formats"
 msgid "Searching for "
-msgstr "搜索格式"
+msgstr "正在搜索 "
 
 #: main.cpp:1079
 msgid "Extra Large"
@@ -1910,7 +1776,7 @@ msgstr "正在连接…"
 
 #: main.cpp:1115
 msgid "Waiting for the cloud mount to respond."
-msgstr ""
+msgstr "正在等待云端挂载响应。"
 
 #: main.cpp:1116
 msgid "Folders are searched for videos, four levels deep."
@@ -1918,43 +1784,35 @@ msgstr "查找视频时最多深入四层文件夹。"
 
 #: main.cpp:1117 main.cpp:1411 main.cpp:1447 main.cpp:1460
 msgid "Cannot open"
-msgstr ""
+msgstr "无法打开"
 
 #: main.cpp:1118
-#, fuzzy
-#| msgid "You don't have permission to quit this process. It belongs to another user."
 msgid "You may not have permission to view its contents."
-msgstr "你无权结束此进程，它属于其他用户。"
+msgstr "你可能没有查看其内容的权限。"
 
 #: main.cpp:1120
-#, fuzzy
-#| msgid "No networks found."
 msgid "No results found"
-msgstr "未找到网络。"
+msgstr "未找到结果"
 
 #: main.cpp:1121
 msgid "No matches found for "
-msgstr ""
+msgstr "未找到匹配项："
 
 #: main.cpp:1121
-#, fuzzy
-#| msgid "Join"
 msgid "in"
-msgstr "加入"
+msgstr "在"
 
 #: main.cpp:1123
-#, fuzzy
-#| msgid "Remember Recent Files"
 msgid "No recent files"
-msgstr "记住最近使用的文件"
+msgstr "没有最近使用的文件"
 
 #: main.cpp:1124
 msgid "Files opened in other applications will appear here."
-msgstr ""
+msgstr "在其他应用中打开的文件将显示在这里。"
 
 #: main.cpp:1126
 msgid "Trash is empty"
-msgstr ""
+msgstr "废纸篓为空"
 
 #: main.cpp:1173
 msgid "No subtitles — drop an .srt file here"
@@ -1966,61 +1824,55 @@ msgstr "关闭字幕"
 
 #: main.cpp:1193
 msgid "File operations in progress"
-msgstr ""
+msgstr "文件操作正在进行"
 
 #: main.cpp:1193
 msgid "Waiting for safe completion before closing."
-msgstr ""
+msgstr "正在等待安全完成后再关闭。"
 
 #: main.cpp:1194
-#, fuzzy
-#| msgid "Window Menu"
 msgid "Keep Window Open"
-msgstr "窗口菜单"
+msgstr "保持窗口打开"
 
 #: main.cpp:1195
-#, fuzzy
-#| msgid "Cancel Jobs"
 msgid "Cancel and Close"
-msgstr "取消任务"
+msgstr "取消并关闭"
 
 #: main.cpp:1270
 msgid "Folder not found."
-msgstr ""
+msgstr "未找到文件夹。"
 
 #: main.cpp:1270
 msgid "does not exist."
-msgstr ""
+msgstr "不存在。"
 
 #: main.cpp:1405 main.cpp:1441
 msgid "is executable, but lacks execute permissions."
-msgstr ""
+msgstr "是可执行文件，但没有执行权限。"
 
 #: main.cpp:1406 main.cpp:1442
 msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr ""
+msgstr "出于安全原因，访达不会运行没有执行权限的可执行文件。"
 
 #: main.cpp:1408 main.cpp:1444
 msgid "Make Executable and Open"
-msgstr ""
+msgstr "设为可执行并打开"
 
 #: main.cpp:1483
 msgid "To use this item, please drag it out of the Trash or select Put Back."
-msgstr ""
+msgstr "要使用此项目，请将其拖出废纸篓或选择“放回原处”。"
 
 #: main.cpp:1483
-#, fuzzy
-#| msgid "Empty the Trash?"
 msgid "is in the Trash."
-msgstr "清空回收站吗？"
+msgstr "在废纸篓中。"
 
 #: main.cpp:1520
 msgid "Permanently delete "
-msgstr ""
+msgstr "永久删除 "
 
 #: main.cpp:1523 main.cpp:1571
 msgid "This action cannot be undone."
-msgstr ""
+msgstr "此操作无法撤销。"
 
 #: main.cpp:1525
 msgid "Delete"
@@ -2028,7 +1880,7 @@ msgstr "删除"
 
 #: main.cpp:1571
 msgid "Are you sure you want to permanently delete items in the Trash?"
-msgstr ""
+msgstr "确定要永久删除废纸篓中的项目吗？"
 
 #: main.cpp:1573 main.cpp:2222 main.cpp:2422
 msgid "Empty Trash"
@@ -2036,49 +1888,47 @@ msgstr "清空回收站"
 
 #: main.cpp:1581
 msgid "Cannot copy files"
-msgstr ""
+msgstr "无法拷贝文件"
 
 #: main.cpp:1581
 msgid "Failed to write to clipboard, please try again."
-msgstr ""
+msgstr "写入剪贴板失败，请重试。"
 
 #: main.cpp:1623
 msgid "Already exists:"
-msgstr ""
+msgstr "已存在："
 
 #: main.cpp:1624
 msgid "An item with the same name already exists in this location."
-msgstr ""
+msgstr "此位置已存在同名项目。"
 
 #: main.cpp:1625
 msgid "Apply to all duplicate items."
-msgstr ""
+msgstr "应用于所有重复项目。"
 
 #: main.cpp:1626
-#, fuzzy
-#| msgid "Keep Below"
 msgid "Keep Both"
-msgstr "保持在下"
+msgstr "保留两者"
 
 #: main.cpp:1635 main.cpp:1644
 msgid "Cannot paste"
-msgstr ""
+msgstr "无法粘贴"
 
 #: main.cpp:1635
 msgid "Clipboard contains no files or folders to paste."
-msgstr ""
+msgstr "剪贴板中没有可粘贴的文件或文件夹。"
 
 #: main.cpp:1644
 msgid "Source item no longer exists or cannot be accessed: "
-msgstr ""
+msgstr "源项目已不存在或无法访问："
 
 #: main.cpp:1664
 msgid "Cannot update clipboard"
-msgstr ""
+msgstr "无法更新剪贴板"
 
 #: main.cpp:1664
 msgid "File operation finished, but clipboard could not be updated."
-msgstr ""
+msgstr "文件操作已完成，但无法更新剪贴板。"
 
 #: main.cpp:1760 panels_system.cpp:240 panels_system.cpp:262
 #: panels_system.cpp:473
@@ -2086,78 +1936,64 @@ msgid "Change…"
 msgstr "更改…"
 
 #: main.cpp:2078
-#, fuzzy
-#| msgid "Can't open this image"
 msgid "Cannot open terminal."
-msgstr "无法打开这张图片"
+msgstr "无法打开终端。"
 
 #: main.cpp:2103
-#, fuzzy
-#| msgid "Revert Settings"
 msgid "Finder Settings"
-msgstr "还原设置"
+msgstr "访达设置"
 
 #: main.cpp:2105
 msgid "Last Visited Folder"
-msgstr ""
+msgstr "上次访问的文件夹"
 
 #: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "通用"
 
 #: main.cpp:2123
-#, fuzzy
-#| msgid "New Window Placement"
 msgid "New window opens:"
-msgstr "新窗口位置"
+msgstr "新窗口打开："
 
 #: main.cpp:2123 main.cpp:2246 main.cpp:2429
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "显示隐藏文件"
 
 #: main.cpp:2124
 msgid "Keep folders on top"
-msgstr ""
+msgstr "文件夹置顶"
 
 #: main.cpp:2125
-#, fuzzy
-#| msgid "Show Later"
 msgid "Show Path Bar"
-msgstr "向后显示"
+msgstr "显示路径栏"
 
 #: main.cpp:2125
-#, fuzzy
-#| msgid "Show Later"
 msgid "Show Status Bar"
-msgstr "向后显示"
+msgstr "显示状态栏"
 
 #: main.cpp:2125
 msgid "Window"
 msgstr "窗口"
 
 #: main.cpp:2126
-#, fuzzy
-#| msgid "Settings"
 msgid "Settings saved in "
-msgstr "系统设置"
+msgstr "设置已保存于 "
 
 #: main.cpp:2153
 msgid "Date Modified"
-msgstr ""
+msgstr "修改日期"
 
 #: main.cpp:2155
 msgid "Sort By: "
-msgstr ""
+msgstr "排序方式："
 
 #: main.cpp:2162
 msgid "Keep Folders on Top"
-msgstr ""
+msgstr "文件夹置顶"
 
 #: main.cpp:2172
-#, fuzzy
-#| msgid "Volume"
 msgid "Columns"
-msgstr "音量"
+msgstr "分栏"
 
 #: main.cpp:2172 panels_desktop.cpp:563 panels_kde.cpp:697
 msgid "Icons"
@@ -2165,29 +2001,23 @@ msgstr "图标"
 
 #: main.cpp:2172
 msgid "List"
-msgstr ""
+msgstr "列表"
 
 #: main.cpp:2175
-#, fuzzy
-#| msgid "View"
 msgid "View: "
-msgstr "视图"
+msgstr "显示方式："
 
 #: main.cpp:2198 panels_printing.cpp:286
 msgid "Default"
 msgstr "默认"
 
 #: main.cpp:2201
-#, fuzzy
-#| msgid "Add Application…"
 msgid "Other Application…"
-msgstr "添加应用…"
+msgstr "其他应用…"
 
 #: main.cpp:2203
-#, fuzzy
-#| msgid "Always On"
 msgid "Always Open With"
-msgstr "始终开启"
+msgstr "始终打开方式"
 
 #: main.cpp:2225 main.cpp:2401
 msgid "New Tab"
@@ -2195,139 +2025,127 @@ msgstr "新建标签页"
 
 #: main.cpp:2226 main.cpp:2408
 msgid "New Folder"
-msgstr ""
+msgstr "新建文件夹"
 
 #: main.cpp:2229 main.cpp:2314
-#, fuzzy
-#| msgid "Paste"
 msgid "Paste Item"
-msgstr "粘贴"
+msgstr "粘贴项目"
 
 #: main.cpp:2233 main.cpp:2375 main.cpp:2413
 msgid "Open in Terminal"
-msgstr ""
+msgstr "在终端中打开"
 
 #: main.cpp:2234 main.cpp:2315
 msgid "Copy Path"
-msgstr ""
+msgstr "拷贝路径"
 
 #: main.cpp:2236 main.cpp:2373
 msgid "Add to Sidebar"
-msgstr ""
+msgstr "添加到边栏"
 
 #: main.cpp:2239 main.cpp:2307 main.cpp:2411
 msgid "Get Info"
-msgstr ""
+msgstr "显示简介"
 
 #: main.cpp:2253 main.cpp:2368
 msgid "Scripts"
-msgstr ""
+msgstr "脚本"
 
 #: main.cpp:2271
 msgid "Compress…"
-msgstr ""
+msgstr "压缩…"
 
 #: main.cpp:2277
 msgid "Extract Here"
-msgstr ""
+msgstr "在此解压"
 
 #: main.cpp:2281
 msgid "Extract to…"
-msgstr ""
+msgstr "解压到…"
 
 #: main.cpp:2302
 msgid "Put Back"
-msgstr ""
+msgstr "放回原处"
 
 #: main.cpp:2304
 msgid "Quick Look"
-msgstr ""
+msgstr "快速查看"
 
 #: main.cpp:2310
 msgid "Duplicate"
-msgstr ""
+msgstr "复制"
 
 #: main.cpp:2313
 msgid "Cut"
-msgstr ""
+msgstr "剪切"
 
 #: main.cpp:2326 main.cpp:2503
 msgid "Tags"
-msgstr ""
+msgstr "标签"
 
 #: main.cpp:2327
 msgid "Share with Flydrop"
-msgstr ""
+msgstr "通过 Flydrop 共享"
 
 #: main.cpp:2355
 msgid "Choose Location…"
-msgstr ""
+msgstr "选取位置…"
 
 #: main.cpp:2361
 msgid "Move To"
-msgstr ""
+msgstr "移到"
 
 #: main.cpp:2371
 msgid "Show in Enclosing Folder"
-msgstr ""
+msgstr "在包含它的文件夹中显示"
 
 #: main.cpp:2374
-#, fuzzy
-#| msgid "New Tab"
 msgid "Open in New Tab"
-msgstr "新建标签页"
+msgstr "在新标签页中打开"
 
 #: main.cpp:2378
 msgid "Delete Immediately…"
-msgstr ""
+msgstr "立即删除…"
 
 #: main.cpp:2378
 msgid "Move to Trash"
-msgstr ""
+msgstr "移到废纸篓"
 
 #: main.cpp:2402
-#, fuzzy
-#| msgid "Close the tab"
 msgid "Close Tab"
 msgstr "关闭标签页"
 
 #: main.cpp:2403
 msgid "Hide Tab Bar"
-msgstr ""
+msgstr "隐藏标签页栏"
 
 #: main.cpp:2403
-#, fuzzy
-#| msgid "Show Later"
 msgid "Show Tab Bar"
-msgstr "向后显示"
+msgstr "显示标签页栏"
 
 #: main.cpp:2409
 msgid "Go to Folder…"
-msgstr ""
+msgstr "前往文件夹…"
 
 #: main.cpp:2417
 msgid "Eject "
-msgstr ""
+msgstr "推出 "
 
 #: main.cpp:2446
 msgid "Favorites"
 msgstr "个人收藏"
 
 #: main.cpp:2448
-#, fuzzy
-#| msgid "Applications"
 msgid "applications://pulsar"
-msgstr "应用程序"
+msgstr "applications://pulsar"
 
 #: main.cpp:2457
 msgid "Locations"
 msgstr "位置"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Ejecting…"
-msgstr "正在连接…"
+msgstr "正在推出…"
 
 #: main.cpp:2479 panels_system.cpp:1200 panels_system.cpp:1213
 #: panels_system.cpp:1226
@@ -2335,16 +2153,12 @@ msgid "Mount"
 msgstr "挂载"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Mounting…"
-msgstr "正在连接…"
+msgstr "正在挂载…"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Not Connected"
 msgid "Not mounted"
-msgstr "未连接"
+msgstr "未挂载"
 
 #: main.cpp:2480
 msgid "Mounted"
@@ -2352,75 +2166,71 @@ msgstr "已挂载"
 
 #: main.cpp:2480
 msgid "Mounted (Read-Only)"
-msgstr ""
+msgstr "已挂载（只读）"
 
 #: main.cpp:2486
 msgid "External Devices"
-msgstr ""
+msgstr "外置设备"
 
 #: main.cpp:2490
 msgid "Cloud"
-msgstr ""
+msgstr "云端"
 
 #: main.cpp:2501
-#, fuzzy
-#| msgid "Add Shortcut…"
 msgid "Add Cloud Account…"
-msgstr "添加快捷键…"
+msgstr "添加云端账户…"
 
 #: main.cpp:2501
 msgid "pulsar-cloud://choose"
-msgstr ""
+msgstr "pulsar-cloud://choose"
 
 #: main.cpp:2564
 msgid "Device disconnected, returned to home"
-msgstr ""
+msgstr "设备已断开连接，已返回主目录"
 
 #: main.cpp:2568
-#, fuzzy
-#| msgid "Devices"
 msgid "Device is in use"
-msgstr "设备"
+msgstr "设备正在使用中"
 
 #: main.cpp:2568
 msgid "Please wait for file operations to complete before ejecting."
-msgstr ""
+msgstr "请等待文件操作完成后再推出。"
 
 #: main.cpp:2583
 msgid "Ejecting "
-msgstr ""
+msgstr "正在推出 "
 
 #: main.cpp:2590
 msgid "Eject failed"
-msgstr ""
+msgstr "推出失败"
 
 #: main.cpp:2590
 msgid "was safely ejected and can be removed."
-msgstr ""
+msgstr "已安全推出，可以移除。"
 
 #: main.cpp:2590
 msgid "was unmounted and can be removed."
-msgstr ""
+msgstr "已卸载，可以移除。"
 
 #: main.cpp:2591
 msgid "Cannot eject"
-msgstr ""
+msgstr "无法推出"
 
 #: main.cpp:2638
 msgid "Remove Account “%1”?"
-msgstr ""
+msgstr "要移除账户“%1”吗？"
 
 #: main.cpp:2641
 msgid "Unmount"
-msgstr ""
+msgstr "卸载"
 
 #: main.cpp:2643
 msgid "Remove Account…"
-msgstr ""
+msgstr "移除账户…"
 
 #: main.cpp:2647
 msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
-msgstr ""
+msgstr "该账户及其已存储的凭证将从此电脑中移除。存储在云端的文件不会被删除。"
 
 #: main.cpp:2650 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
 msgid "Remove"
@@ -2428,33 +2238,27 @@ msgstr "移除"
 
 #: main.cpp:2671 sidebar.cpp:362
 msgid "Remove from Sidebar"
-msgstr ""
+msgstr "从边栏中移除"
 
 #: main.cpp:2719
-#, fuzzy
-#| msgid "Mount"
 msgid "Mounting "
-msgstr "挂载"
+msgstr "正在挂载 "
 
 #: main.cpp:2727
-#, fuzzy
-#| msgid "Mounted"
 msgid "Mount failed"
-msgstr "已挂载"
+msgstr "挂载失败"
 
 #: main.cpp:2728
 msgid "Cannot mount"
-msgstr ""
+msgstr "无法挂载"
 
 #: main.cpp:2734
-#, fuzzy
-#| msgid "Mounted"
 msgid "mounted"
 msgstr "已挂载"
 
 #: main.cpp:3049
 msgid "Cannot change permissions."
-msgstr ""
+msgstr "无法更改权限。"
 
 #: panels.cpp:18 panels_network.cpp:273
 msgid "Wi-Fi"
@@ -2498,7 +2302,7 @@ msgstr "鼠标与触摸板"
 
 #: panels.cpp:41 panels_desktop.cpp:968
 msgid "Sayri"
-msgstr ""
+msgstr "Sayri"
 
 #: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
@@ -2534,7 +2338,7 @@ msgstr "深色"
 
 #: panels_desktop.cpp:192
 msgid "Icon & widget style"
-msgstr ""
+msgstr "图标与小组件样式"
 
 #: panels_desktop.cpp:195 panels_kde.cpp:474
 msgid "Style"
@@ -2578,51 +2382,51 @@ msgstr "壁纸"
 
 #: panels_desktop.cpp:401
 msgid "Choose Video…"
-msgstr ""
+msgstr "选取视频…"
 
 #: panels_desktop.cpp:405
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: panels_desktop.cpp:409
 msgid "Animated & Video Wallpaper"
-msgstr ""
+msgstr "动态与视频壁纸"
 
 #: panels_desktop.cpp:410
 msgid "Video wallpapers for desktop and lockscreen"
-msgstr ""
+msgstr "适用于桌面和锁定屏幕的视频壁纸"
 
 #: panels_desktop.cpp:411
 msgid "Stop Live Wallpaper"
-msgstr ""
+msgstr "停止动态壁纸"
 
 #: panels_desktop.cpp:412
 msgid "Restore static picture wallpaper"
-msgstr ""
+msgstr "恢复静态图片壁纸"
 
 #: panels_desktop.cpp:414
 msgid "Download Collection…"
-msgstr ""
+msgstr "下载合集…"
 
 #: panels_desktop.cpp:421
 msgid "Starting download…"
-msgstr ""
+msgstr "正在开始下载…"
 
 #: panels_desktop.cpp:427
 msgid "Failed to start downloader"
-msgstr ""
+msgstr "无法启动下载程序"
 
 #: panels_desktop.cpp:454
 msgid "Download completed!"
-msgstr ""
+msgstr "下载完成！"
 
 #: panels_desktop.cpp:460
 msgid "macOS Wallpaper Collection"
-msgstr ""
+msgstr "macOS 壁纸合集"
 
 #: panels_desktop.cpp:461
 msgid "Official dynamic Apple 5K/6K wallpapers"
-msgstr ""
+msgstr "Apple 官方 5K/6K 动态壁纸"
 
 #: panels_desktop.cpp:503
 msgid "Search Fonts"
@@ -2665,8 +2469,6 @@ msgid "Slight"
 msgstr "轻微"
 
 #: panels_desktop.cpp:546
-#, fuzzy
-#| msgid "Anti-Aliasing"
 msgid "Antialiasing"
 msgstr "抗锯齿"
 
@@ -2721,88 +2523,88 @@ msgstr "主题"
 
 #: panels_desktop.cpp:600
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
-msgstr ""
+msgstr "macOS 键盘重映射（Cmd 作为 Ctrl）"
 
 #: panels_desktop.cpp:601
 msgid "Swap Control and Command for standard macOS shortcuts"
-msgstr ""
+msgstr "对调 Control 和 Command 键以使用标准 macOS 快捷键"
 
 #: panels_desktop.cpp:605
 msgid "macOS Fullscreen Spaces"
-msgstr ""
+msgstr "macOS 全屏幕空间"
 
 #: panels_desktop.cpp:606
 msgid "Move maximized apps to dedicated workspaces"
-msgstr ""
+msgstr "将最大化的应用移到专用工作区"
 
 #: panels_desktop.cpp:619 panels_desktop.cpp:665 panels_system.cpp:68
 #: panels_system.cpp:650
 msgid "Configure…"
-msgstr ""
+msgstr "配置…"
 
 #: panels_desktop.cpp:623
 msgid "Notch Dynamic Island"
-msgstr ""
+msgstr "刘海灵动岛"
 
 #: panels_desktop.cpp:624
 msgid "Dynamic island and drop shelf in top bar"
-msgstr ""
+msgstr "顶栏中的灵动岛和拖放暂存架"
 
 #: panels_desktop.cpp:625
 msgid "Notch Preferences"
-msgstr ""
+msgstr "刘海偏好设置"
 
 #: panels_desktop.cpp:626
 msgid "Configure size, media controls and behavior"
-msgstr ""
+msgstr "配置大小、媒体控制和行为"
 
 #: panels_desktop.cpp:660
 msgid "Classic (Frosted)"
-msgstr ""
+msgstr "经典（磨砂）"
 
 #: panels_desktop.cpp:660
 msgid "Vibrant (Tahoe)"
-msgstr ""
+msgstr "鲜明（Tahoe）"
 
 #: panels_desktop.cpp:669
 msgid "Liquid Glass Desktop Effects"
-msgstr ""
+msgstr "Liquid Glass 桌面效果"
 
 #: panels_desktop.cpp:670
 msgid "Translucent frosted blur for desktop elements"
-msgstr ""
+msgstr "桌面元素的半透明磨砂模糊"
 
 #: panels_desktop.cpp:671
 msgid "Liquid Glass Style"
-msgstr ""
+msgstr "Liquid Glass 样式"
 
 #: panels_desktop.cpp:672
 msgid "Choose between Tahoe vibrancy and classic frosted blur"
-msgstr ""
+msgstr "在 Tahoe 鲜明效果与经典磨砂模糊之间选择"
 
 #: panels_desktop.cpp:673
 msgid "Liquid Glass Preferences"
-msgstr ""
+msgstr "Liquid Glass 偏好设置"
 
 #: panels_desktop.cpp:674
 msgid "Adjust opacity, corner radius and shadows"
-msgstr ""
+msgstr "调整不透明度、圆角半径和阴影"
 
 #: panels_desktop.cpp:679
 msgid "Adwaita (GNOME)"
-msgstr ""
+msgstr "Adwaita (GNOME)"
 
 #: panels_desktop.cpp:679
 msgid "Tahoe (macOS)"
-msgstr ""
+msgstr "Tahoe (macOS)"
 
 #: panels_desktop.cpp:684
 msgid "Mouse & Trackpad Cursors"
-msgstr ""
+msgstr "鼠标和触控板光标"
 
 #: panels_desktop.cpp:685
 msgid "Tahoe cursor with drop shadow or classic Adwaita"
-msgstr ""
+msgstr "带投影的 Tahoe 光标或经典 Adwaita 光标"
 
 #: panels_desktop.cpp:693
 msgid "macOS 26 Tahoe (Default)"
@@ -2821,34 +2623,32 @@ msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
 msgstr "在 macOS 26 Tahoe（默认）与 macOS 27 Golden Gate 之间选择"
 
 #: panels_desktop.cpp:710
-#, fuzzy
-#| msgid "Cursor Size"
 msgid "Smooth Cursor Glide"
-msgstr "光标大小"
+msgstr "平滑光标滑动"
 
 #: panels_desktop.cpp:720
 msgid "Separate Menu Bar Icons"
-msgstr ""
+msgstr "独立的菜单栏图标"
 
 #: panels_desktop.cpp:721
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
-msgstr ""
+msgstr "显示独立的 Wi-Fi、Bluetooth 和控制中心图标"
 
 #: panels_desktop.cpp:724
 msgid "Restore Layout"
-msgstr ""
+msgstr "恢复布局"
 
 #: panels_desktop.cpp:728
 msgid "Shell Layout & Desktop"
-msgstr ""
+msgstr "Shell 布局与桌面"
 
 #: panels_desktop.cpp:729
 msgid "Reset top bar, clock and desktop layout to defaults"
-msgstr ""
+msgstr "将顶栏、时钟和桌面布局重置为默认设置"
 
 #: panels_desktop.cpp:731
 msgid "Desktop Experience & macOS Style"
-msgstr ""
+msgstr "桌面体验与 macOS 风格"
 
 #: panels_desktop.cpp:771 panels_kde.cpp:817
 msgid "Hot Corner"
@@ -3032,109 +2832,99 @@ msgstr "Shell 搜索提供方"
 
 #: panels_desktop.cpp:953
 msgid "Open Sayri"
-msgstr ""
+msgstr "打开 Sayri"
 
 #: panels_desktop.cpp:956
 msgid "Test Voice"
-msgstr ""
+msgstr "测试语音"
 
 #: panels_desktop.cpp:959
 msgid "Restart Daemon"
-msgstr ""
+msgstr "重新启动守护进程"
 
 #: panels_desktop.cpp:976 panels_desktop.cpp:983
 msgid "Install"
-msgstr ""
+msgstr "安装"
 
 #: panels_desktop.cpp:979
 msgid "Error: "
-msgstr ""
+msgstr "错误："
 
 #: panels_desktop.cpp:990 panels_desktop.cpp:997
-#, fuzzy
-#| msgid "Downloads"
 msgid "Download"
 msgstr "下载"
 
 #: panels_desktop.cpp:1004
-#, fuzzy
-#| msgid "Status"
 msgid "Check Status"
-msgstr "状态"
+msgstr "检查状态"
 
 #: panels_desktop.cpp:1013
 msgid "Whisper CLI (STT Binary)"
-msgstr ""
+msgstr "Whisper CLI（STT 程序）"
 
 #: panels_desktop.cpp:1014
 msgid "Piper TTS (TTS Binary)"
-msgstr ""
+msgstr "Piper TTS（TTS 程序）"
 
 #: panels_desktop.cpp:1015
 msgid "Speech Model (STT)"
-msgstr ""
+msgstr "语音模型（STT）"
 
 #: panels_desktop.cpp:1016
 msgid "Neural Voice (TTS)"
-msgstr ""
+msgstr "神经网络语音（TTS）"
 
 #: panels_desktop.cpp:1017
 msgid "Component Status"
-msgstr ""
+msgstr "组件状态"
 
 #: panels_desktop.cpp:1020
-#, fuzzy
-#| msgid "General"
 msgid "Generate PIN"
-msgstr "通用"
+msgstr "生成 PIN"
 
 #: panels_desktop.cpp:1030
-#, fuzzy
-#| msgid "Status"
 msgid "View Status"
-msgstr "状态"
+msgstr "查看状态"
 
 #: panels_desktop.cpp:1039
 msgid "Enable Remote API Server"
-msgstr ""
+msgstr "启用远程 API 服务器"
 
 #: panels_desktop.cpp:1042
 msgid "Gateway Host Mode"
-msgstr ""
+msgstr "网关主机模式"
 
 #: panels_desktop.cpp:1044
 msgid "Mobile Pairing (OTP)"
-msgstr ""
+msgstr "移动设备配对（OTP）"
 
 #: panels_desktop.cpp:1045
-#, fuzzy
-#| msgid "Show the Overview"
 msgid "Gateways Overview"
-msgstr "显示概览"
+msgstr "网关概览"
 
 #: panels_desktop.cpp:1049
 msgid "Enable Sayri Voice Assistant"
-msgstr ""
+msgstr "启用 Sayri 语音助手"
 
 #: panels_desktop.cpp:1050
 msgid "Voice interaction and intelligent assistant capabilities"
-msgstr ""
+msgstr "语音交互和智能助手功能"
 
 #: panels_desktop.cpp:1051
 msgid "Listening Mode"
-msgstr ""
+msgstr "聆听模式"
 
 #: panels_desktop.cpp:1052
 msgid "Wakeword (Hey Sayri)"
-msgstr ""
+msgstr "唤醒词（Hey Sayri）"
 
 #: panels_desktop.cpp:1053
 msgid "Always Listening"
-msgstr ""
+msgstr "持续聆听"
 
 #: panels_desktop.cpp:1054
 msgid "Manual (Push-to-Talk)"
-msgstr ""
+msgstr "手动（按键说话）"
 
 #: panels_desktop.cpp:1055
 msgid "Disabled"
@@ -3142,145 +2932,139 @@ msgstr "已禁用"
 
 #: panels_desktop.cpp:1056
 msgid "How Sayri listens for voice input"
-msgstr ""
+msgstr "Sayri 聆听语音输入的方式"
 
 #: panels_desktop.cpp:1057
 msgid "Phrase to trigger Sayri"
-msgstr ""
+msgstr "用于触发 Sayri 的短语"
 
 #: panels_desktop.cpp:1057
 msgid "Wake Word"
-msgstr ""
+msgstr "唤醒词"
 
 #: panels_desktop.cpp:1058
 msgid "Live Transcript"
-msgstr ""
+msgstr "实时听写文本"
 
 #: panels_desktop.cpp:1060
 msgid "Assistant Voice"
-msgstr ""
+msgstr "助手语音"
 
 #: panels_desktop.cpp:1069
 msgid "Text-to-speech voice model"
-msgstr ""
+msgstr "文字转语音的语音模型"
 
 #: panels_desktop.cpp:1070
-#, fuzzy
-#| msgid "Force Quit"
 msgid "Voice Quality"
-msgstr "强制结束"
+msgstr "语音质量"
 
 #: panels_desktop.cpp:1074
 msgid "Speech Speed"
-msgstr ""
+msgstr "语速"
 
 #: panels_desktop.cpp:1079
 msgid "Recognition Model (STT)"
-msgstr ""
+msgstr "识别模型（STT）"
 
 #: panels_desktop.cpp:1085
 msgid "Whisper speech recognition model size"
-msgstr ""
+msgstr "Whisper 语音识别模型大小"
 
 #: panels_desktop.cpp:1086
 msgid "Recognition Language"
-msgstr ""
+msgstr "识别语言"
 
 #: panels_desktop.cpp:1096
 msgid "Spoken language for speech-to-text"
-msgstr ""
+msgstr "语音转文字所用的口语语言"
 
 #: panels_desktop.cpp:1100
 msgid "AI Model"
-msgstr ""
+msgstr "AI 模型"
 
 #: panels_desktop.cpp:1101
 msgid "API Base URL"
-msgstr ""
+msgstr "API 基础 URL"
 
 #: panels_desktop.cpp:1101
 msgid "OpenAI-compatible server URL"
-msgstr ""
+msgstr "兼容 OpenAI 的服务器 URL"
 
 #: panels_desktop.cpp:1102
 msgid "API Key"
-msgstr ""
+msgstr "API 密钥"
 
 #: panels_desktop.cpp:1102
 msgid "Leave blank for local servers"
-msgstr ""
+msgstr "本地服务器请留空"
 
 #: panels_desktop.cpp:1103
 msgid "Agent & System Tools"
-msgstr ""
+msgstr "智能体与系统工具"
 
 #: panels_desktop.cpp:1112
 msgid "Interface Style"
-msgstr ""
+msgstr "界面样式"
 
 #: panels_desktop.cpp:1113
 msgid "Liquid Glass (macOS / iOS 27)"
-msgstr ""
+msgstr "Liquid Glass（macOS / iOS 27）"
 
 #: panels_desktop.cpp:1115
 msgid "Floating Orb"
-msgstr ""
+msgstr "悬浮球"
 
 #: panels_desktop.cpp:1116
 msgid "Visual interface overlay style"
-msgstr ""
+msgstr "视觉界面叠层样式"
 
 #: panels_desktop.cpp:1117
 msgid "Startup Behavior"
-msgstr ""
+msgstr "启动行为"
 
 #: panels_desktop.cpp:1118
 msgid "Start Liquid Glass UI & Daemon at login"
-msgstr ""
+msgstr "登录时启动 Liquid Glass 界面和守护进程"
 
 #: panels_desktop.cpp:1119
 msgid "Start background daemon only"
-msgstr ""
+msgstr "仅启动后台守护进程"
 
 #: panels_desktop.cpp:1120
 msgid "Do not start automatically"
-msgstr ""
+msgstr "不自动启动"
 
 #: panels_desktop.cpp:1121
 msgid "When Sayri automatically launches"
-msgstr ""
+msgstr "Sayri 自动启动的时机"
 
 #: panels_desktop.cpp:1122
-#, fuzzy
-#| msgid "Always On"
 msgid "Always on Top"
-msgstr "始终开启"
+msgstr "始终置顶"
 
 #: panels_desktop.cpp:1124
 msgid "Dismiss on Click Outside"
-msgstr ""
+msgstr "点按外部时关闭"
 
 #: panels_desktop.cpp:1130
 msgid "Sayri Gateways & Connect"
-msgstr ""
+msgstr "Sayri 网关与连接"
 
 #: panels_desktop.cpp:1131
 msgid "Sayri Downloads & Models"
-msgstr ""
+msgstr "Sayri 下载与模型"
 
 #: panels_desktop.cpp:1132
 msgid "Sayri Voice & Interaction"
-msgstr ""
+msgstr "Sayri 语音与交互"
 
 #: panels_desktop.cpp:1133
 msgid "Language Model (LLM Provider)"
-msgstr ""
+msgstr "语言模型（LLM 提供方）"
 
 #: panels_desktop.cpp:1134
-#, fuzzy
-#| msgid "Interface Text"
 msgid "Interface & Behavior"
-msgstr "界面字体"
+msgstr "界面与行为"
 
 #: panels_desktop.cpp:1152
 msgid "Web"
@@ -3364,7 +3148,7 @@ msgstr "内置显示器"
 
 #: panels_devices.cpp:302
 msgid "Invalid suspend timeout"
-msgstr ""
+msgstr "无效的睡眠超时时间"
 
 #: panels_devices.cpp:341
 msgid "Display settings need KScreen (kscreen-doctor)."
@@ -3395,15 +3179,12 @@ msgid "Keep these display settings?"
 msgstr "保留这些显示设置吗？"
 
 #: panels_devices.cpp:524
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " seconds."
 msgid " seconds."
 msgstr " 秒。"
 
 #: panels_devices.cpp:524
 msgid "Reverting in "
-msgstr ""
+msgstr "距离还原还有 "
 
 #: panels_devices.cpp:533
 msgid "Couldn't restore the display settings"
@@ -3430,9 +3211,6 @@ msgid "Displays are arranged side by side in the order shown."
 msgstr "显示器按所示顺序并排排列。"
 
 #: panels_devices.cpp:672
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " — Recommended"
 msgid " — Recommended"
 msgstr " — 推荐"
 
@@ -3490,7 +3268,7 @@ msgstr "确认后才会保留更改。"
 
 #: panels_devices.cpp:764
 msgid "Built-in display · "
-msgstr ""
+msgstr "内置显示器 · "
 
 #: panels_devices.cpp:765
 msgid "Display"
@@ -3547,11 +3325,11 @@ msgstr "越靠左色温越暖"
 
 #: panels_devices.cpp:843
 msgid "Screen Sleep & Energy Saving"
-msgstr ""
+msgstr "屏幕睡眠与节能"
 
 #: panels_devices.cpp:844
 msgid "Turn display off after"
-msgstr ""
+msgstr "在此时间后关闭显示器"
 
 #: panels_devices.cpp:847
 msgid "Never"
@@ -3559,19 +3337,19 @@ msgstr "从不"
 
 #: panels_devices.cpp:848
 msgid "Turns off the display to save power when not in use"
-msgstr ""
+msgstr "不使用时关闭显示器以节省电力"
 
 #: panels_devices.cpp:849
 msgid "Dim screen when inactive"
-msgstr ""
+msgstr "不活跃时调暗屏幕"
 
 #: panels_devices.cpp:850
 msgid "Slightly dims brightness before turning the screen off"
-msgstr ""
+msgstr "在关闭屏幕前略微调暗亮度"
 
 #: panels_devices.cpp:851
 msgid "Automatic Suspend When Inactive"
-msgstr ""
+msgstr "不活跃时自动睡眠"
 
 #: panels_devices.cpp:858
 msgid "Reverting in 20 seconds."
@@ -3591,15 +3369,15 @@ msgstr "静音"
 
 #: panels_devices.cpp:1116
 msgid "Recording..."
-msgstr ""
+msgstr "正在录音..."
 
 #: panels_devices.cpp:1123
 msgid "Playing..."
-msgstr ""
+msgstr "正在播放..."
 
 #: panels_devices.cpp:1128 panels_devices.cpp:1362
 msgid "Test Microphone"
-msgstr ""
+msgstr "测试麦克风"
 
 #: panels_devices.cpp:1149
 msgid "Output"
@@ -3615,7 +3393,7 @@ msgstr "音量"
 
 #: panels_devices.cpp:1150
 msgid "Sound Test"
-msgstr ""
+msgstr "声音测试"
 
 #: panels_devices.cpp:1151
 msgid "Input"
@@ -3627,7 +3405,7 @@ msgstr "输入设备"
 
 #: panels_devices.cpp:1152
 msgid "Microphone Test"
-msgstr ""
+msgstr "麦克风测试"
 
 #: panels_devices.cpp:1155
 msgid "Alert Sounds"
@@ -3667,7 +3445,7 @@ msgstr "平衡"
 
 #: panels_devices.cpp:1361
 msgid "Test Speakers"
-msgstr ""
+msgstr "测试扬声器"
 
 #: panels_devices.cpp:1364
 msgid "Apps"
@@ -3774,9 +3552,6 @@ msgid "Percentage"
 msgstr "百分比"
 
 #: panels_devices.cpp:1477
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " remaining"
 msgid " remaining"
 msgstr " 剩余"
 
@@ -3866,19 +3641,19 @@ msgstr "鼠标和触摸板的物理按钮顺序"
 
 #: panels_input.cpp:60
 msgid "Default (24px)"
-msgstr ""
+msgstr "默认（24 px）"
 
 #: panels_input.cpp:60
 msgid "Large (48px)"
-msgstr ""
+msgstr "大（48 px）"
 
 #: panels_input.cpp:60
 msgid "Largest (64px)"
-msgstr ""
+msgstr "最大（64 px）"
 
 #: panels_input.cpp:60
 msgid "Medium (32px)"
-msgstr ""
+msgstr "中（32 px）"
 
 #: panels_input.cpp:61
 msgid "Double-Click Delay"
@@ -3903,19 +3678,19 @@ msgstr "鼠标加速"
 
 #: panels_input.cpp:64
 msgid "Adaptive (Smooth macOS)"
-msgstr ""
+msgstr "自适应（macOS 平滑）"
 
 #: panels_input.cpp:64
 msgid "Flat (Linear)"
-msgstr ""
+msgstr "平坦（线性）"
 
 #: panels_input.cpp:65
 msgid "Smooth Cursor Motion"
-msgstr ""
+msgstr "平滑光标移动"
 
 #: panels_input.cpp:66
 msgid "Apple-like fluid cursor glide physics"
-msgstr ""
+msgstr "类似 Apple 的流畅光标滑动物理效果"
 
 #: panels_input.cpp:67 panels_input.cpp:95 panels_kde.cpp:1000
 #: panels_kde.cpp:1025
@@ -4193,11 +3968,11 @@ msgstr "下"
 
 #: panels_input.cpp:287
 msgid "Page Down"
-msgstr ""
+msgstr "向下翻页"
 
 #: panels_input.cpp:287
 msgid "Page Up"
-msgstr ""
+msgstr "向上翻页"
 
 #: panels_input.cpp:287
 msgid "Up"
@@ -4209,7 +3984,7 @@ msgstr "退格"
 
 #: panels_input.cpp:288
 msgid "Print Screen"
-msgstr ""
+msgstr "Print Screen"
 
 #: panels_input.cpp:290
 msgid "Next"
@@ -4386,7 +4161,7 @@ msgstr "右 Ctrl"
 
 #: panels_input.cpp:592
 msgid "Scroll Lock"
-msgstr ""
+msgstr "Scroll Lock"
 
 #: panels_input.cpp:593
 msgid "Type special characters as sequences, e.g. Compose, ', e → é"
@@ -4410,7 +4185,7 @@ msgstr "与 Ctrl 交换"
 
 #: panels_input.cpp:611
 msgid "Shortcuts: "
-msgstr ""
+msgstr "快捷键："
 
 #: panels_input.cpp:623 panels_input.cpp:679
 msgid "Accessibility Notice"
@@ -4634,19 +4409,19 @@ msgstr "悬停延迟"
 
 #: panels_kde.cpp:77
 msgid "Required Plasma settings tool is not installed"
-msgstr ""
+msgstr "未安装所需的 Plasma 设置工具"
 
 #: panels_kde.cpp:115
 msgid "Invalid timeout"
-msgstr ""
+msgstr "无效的超时时间"
 
 #: panels_kde.cpp:125
 msgid " seconds"
-msgstr ""
+msgstr " 秒"
 
 #: panels_kde.cpp:183
 msgid "This device property cannot be reset"
-msgstr ""
+msgstr "无法重置此设备属性"
 
 #: panels_kde.cpp:228
 msgid "Search Layouts"
@@ -4765,9 +4540,6 @@ msgid "Number of Desktops"
 msgstr "桌面数量"
 
 #: panels_kde.cpp:792
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Desktop "
 msgid "Desktop "
 msgstr "桌面 "
 
@@ -5029,7 +4801,7 @@ msgstr "索引隐藏文件"
 
 #: panels_kde.cpp:961
 msgid "KRunner"
-msgstr ""
+msgstr "KRunner"
 
 #: panels_kde.cpp:963
 msgid "Center"
@@ -5425,7 +5197,7 @@ msgstr "不使用代理的地址"
 
 #: panels_kde.cpp:1247 panels_network.cpp:675
 msgid "localhost, 127.0.0.0/8"
-msgstr ""
+msgstr "localhost, 127.0.0.0/8"
 
 #: panels_kde.cpp:1248
 msgid "Host and port separated by a space, like Plasma writes them."
@@ -5533,7 +5305,7 @@ msgstr "添加按钮…"
 
 #: panels_kwin.cpp:332
 msgid "Select a window decoration to apply"
-msgstr ""
+msgstr "选择要应用的窗口装饰"
 
 #: panels_kwin.cpp:362
 msgid "Left Buttons"
@@ -5593,7 +5365,7 @@ msgstr "装饰"
 
 #: panels_kwin.cpp:388
 msgid "Aurorae themes need the Aurorae plugin"
-msgstr ""
+msgstr "Aurorae 主题需要 Aurorae 插件"
 
 #: panels_kwin.cpp:391
 msgid "Borders"
@@ -5649,19 +5421,19 @@ msgstr "从文件安装…"
 
 #: panels_kwin.cpp:443
 msgid "All Files"
-msgstr ""
+msgstr "所有文件"
 
 #: panels_kwin.cpp:448
 msgid "Can't install the script"
-msgstr ""
+msgstr "无法安装脚本"
 
 #: panels_kwin.cpp:448
 msgid "kpackagetool6 isn't installed."
-msgstr ""
+msgstr "未安装 kpackagetool6。"
 
 #: panels_kwin.cpp:454
 msgid "Couldn't install the script"
-msgstr ""
+msgstr "无法安装脚本"
 
 #: panels_kwin.cpp:467
 msgid "Desktop Effects"
@@ -5685,7 +5457,7 @@ msgstr "登录时将不再启动。"
 
 #: panels_kwin.cpp:581
 msgid "Remove “"
-msgstr ""
+msgstr "移除“"
 
 #: panels_kwin.cpp:609
 msgid "Add Application…"
@@ -5729,16 +5501,13 @@ msgstr "加入"
 
 #: panels_network.cpp:187
 msgid "Enter the password for “"
-msgstr ""
+msgstr "请输入密码：“"
 
 #: panels_network.cpp:192
 msgid "Security"
 msgstr "安全性"
 
 #: panels_network.cpp:206
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Couldn't join “"
 msgid "Couldn't join “"
 msgstr "无法加入“"
 
@@ -5807,9 +5576,6 @@ msgid "Forget"
 msgstr "忘记"
 
 #: panels_network.cpp:455
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Forget “"
 msgid "Forget “"
 msgstr "忘记“"
 
@@ -5831,7 +5597,7 @@ msgstr "未找到无线网卡"
 
 #: panels_network.cpp:483
 msgid "Connected to “"
-msgstr ""
+msgstr "已连接到“"
 
 #: panels_network.cpp:485
 msgid "Not connected"
@@ -5907,11 +5673,11 @@ msgstr "无法更改有线连接"
 
 #: panels_network.cpp:604
 msgid "Ethernet ("
-msgstr ""
+msgstr "以太网（"
 
 #: panels_network.cpp:618
 msgid "Couldn't change “"
-msgstr ""
+msgstr "无法更改“"
 
 #: panels_network.cpp:624
 msgid "The VPN configuration is deleted from this computer."
@@ -5998,9 +5764,6 @@ msgid "Not Connected"
 msgstr "未连接"
 
 #: panels_network.cpp:891
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid "% battery"
 msgid "% battery"
 msgstr "% 电量"
 
@@ -6042,9 +5805,6 @@ msgid "No Bluetooth adapter found"
 msgstr "未找到蓝牙适配器"
 
 #: panels_network.cpp:935
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Discoverable as “"
 msgid "Discoverable as “"
 msgstr "可被发现为“"
 
@@ -6146,7 +5906,7 @@ msgstr "除非指定其他打印机，新任务会发送到这里"
 
 #: panels_printing.cpp:317
 msgid "Pause"
-msgstr ""
+msgstr "暂停"
 
 #: panels_printing.cpp:322
 msgid "Couldn't change the printer"
@@ -6242,7 +6002,7 @@ msgstr "USB 保护"
 
 #: panels_system.cpp:72 panels_system.cpp:542
 msgid "Touch ID & Face ID"
-msgstr ""
+msgstr "触控 ID 与面容 ID"
 
 #: panels_system.cpp:76
 msgid "Location"
@@ -6325,9 +6085,6 @@ msgid "Wellbeing Isn't Available"
 msgstr "健康使用功能不可用"
 
 #: panels_system.cpp:129
-#, fuzzy
-#| msgctxt "prefix"
-#| msgid "Every "
 msgid "Every "
 msgstr "每隔 "
 
@@ -6593,17 +6350,15 @@ msgstr "无法设置时间"
 
 #: panels_system.cpp:474
 msgid "YYYY-MM-DD HH:MM"
-msgstr ""
+msgstr "YYYY-MM-DD HH:MM"
 
 #: panels_system.cpp:530
 msgid "Couldn't change automatic login"
 msgstr "无法更改自动登录"
 
 #: panels_system.cpp:545
-#, fuzzy
-#| msgid "Password"
 msgid "Account & Password"
-msgstr "密码"
+msgstr "账户与密码"
 
 #: panels_system.cpp:547
 msgid "Automatic Login"
@@ -6615,19 +6370,13 @@ msgstr "启动时无需密码登录"
 
 #: panels_system.cpp:549
 msgid "Biometrics & Presence"
-msgstr ""
+msgstr "生物识别与存在检测"
 
 #: panels_system.cpp:566
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " · Administrator"
 msgid " · Administrator"
 msgstr " · 管理员"
 
 #: panels_system.cpp:566
-#, fuzzy
-#| msgctxt "suffix"
-#| msgid " · Standard account"
 msgid " · Standard account"
 msgstr " · 标准账户"
 
@@ -6660,10 +6409,8 @@ msgid "Account Type"
 msgstr "账户类型"
 
 #: panels_system.cpp:649
-#, fuzzy
-#| msgid "Change Picture…"
 msgid "Change Password…"
-msgstr "更换头像…"
+msgstr "更改密码…"
 
 #: panels_system.cpp:651
 msgid "No other users."
@@ -6715,7 +6462,7 @@ msgstr "当前未绑定任何账户或驱动器。"
 
 #: panels_system.cpp:1095
 msgid "Google"
-msgstr ""
+msgstr "Google"
 
 #: panels_system.cpp:1096
 msgid "Mail, Contacts, Calendars and Documents"
@@ -6723,7 +6470,7 @@ msgstr "邮件、通讯录、日历与文稿"
 
 #: panels_system.cpp:1108
 msgid "Microsoft 365"
-msgstr ""
+msgstr "Microsoft 365"
 
 #: panels_system.cpp:1109
 msgid "OneDrive, Outlook, Calendars and Contacts"
@@ -6731,7 +6478,7 @@ msgstr "OneDrive、Outlook、日历与通讯录"
 
 #: panels_system.cpp:1121
 msgid "Nextcloud / ownCloud"
-msgstr ""
+msgstr "Nextcloud / ownCloud"
 
 #: panels_system.cpp:1122
 msgid "Files, Calendars, Contacts and Tasks"
@@ -6739,7 +6486,7 @@ msgstr "文件、日历、通讯录与任务"
 
 #: panels_system.cpp:1134
 msgid "Microsoft Exchange"
-msgstr ""
+msgstr "Microsoft Exchange"
 
 #: panels_system.cpp:1135
 msgid "Corporate Exchange and Office 365 server"
@@ -6763,7 +6510,7 @@ msgstr "企业与机构网络"
 
 #: panels_system.cpp:1164
 msgid "Sign In"
-msgstr ""
+msgstr "登录"
 
 #: panels_system.cpp:1183
 msgid "Pulsar Cloud Assistant (70+ Providers)"
@@ -6771,7 +6518,7 @@ msgstr "Pulsar 云助手 (70+ 提供商)"
 
 #: panels_system.cpp:1184
 msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
-msgstr ""
+msgstr "无需终端的动态可视化配置器，采用 Liquid Glass 界面"
 
 #: panels_system.cpp:1196
 msgid "Google Drive (Pulsar Cloud)"
@@ -6779,7 +6526,7 @@ msgstr "Google Drive (Pulsar 云)"
 
 #: panels_system.cpp:1197
 msgid "Mount at ~/Cloud/google-drive via rclone"
-msgstr ""
+msgstr "通过 rclone 挂载到 ~/Cloud/google-drive"
 
 #: panels_system.cpp:1209
 msgid "Microsoft OneDrive (Pulsar Cloud)"
@@ -6787,7 +6534,7 @@ msgstr "Microsoft OneDrive (Pulsar 云)"
 
 #: panels_system.cpp:1210
 msgid "Mount at ~/Cloud/onedrive via rclone"
-msgstr ""
+msgstr "通过 rclone 挂载到 ~/Cloud/onedrive"
 
 #: panels_system.cpp:1222
 msgid "Dropbox (Pulsar Cloud)"
@@ -6795,7 +6542,7 @@ msgstr "Dropbox (Pulsar 云)"
 
 #: panels_system.cpp:1223
 msgid "Mount at ~/Cloud/dropbox via rclone"
-msgstr ""
+msgstr "通过 rclone 挂载到 ~/Cloud/dropbox"
 
 #: panels_system.cpp:1235
 msgid "Apple iCloud Drive (Pulsar Cloud)"
@@ -6803,7 +6550,7 @@ msgstr "Apple iCloud Drive (Pulsar 云)"
 
 #: panels_system.cpp:1236
 msgid "Mount at ~/Cloud/icloud via rclone"
-msgstr ""
+msgstr "通过 rclone 挂载到 ~/Cloud/icloud"
 
 #: panels_system.cpp:1248
 msgid "Rclone Web Dashboard"
@@ -6811,7 +6558,7 @@ msgstr "Rclone Web 控制面板"
 
 #: panels_system.cpp:1249
 msgid "Manage and authorize all drives in web interface"
-msgstr ""
+msgstr "在网页界面中管理并授权所有云端硬盘"
 
 #: panels_system.cpp:1269
 msgid "Linked Accounts & Drives"
@@ -6855,11 +6602,11 @@ msgstr "灰色"
 
 #: theme.cpp:176
 msgid "Graphite"
-msgstr ""
+msgstr "石墨色"
 
 #: toolbar.cpp:148
 msgid "More Actions"
-msgstr ""
+msgstr "更多操作"
 
 #: ui.cpp:21
 msgid "Not available on this system"
@@ -6867,77 +6614,71 @@ msgstr "此系统不支持"
 
 #: ui.cpp:23
 msgid "Locked or not writable"
-msgstr ""
+msgstr "已锁定或不可写入"
 
 #: ui.cpp:23
 msgid "Read-only mode"
-msgstr ""
+msgstr "只读模式"
 
 #: ui.cpp:471
 msgid "Read-only mode — system settings will not be changed"
-msgstr ""
+msgstr "只读模式 — 不会更改系统设置"
 
 #: ui.cpp:543
 msgid "No Results"
 msgstr "无搜索结果"
 
 #: views.cpp:737
-#, fuzzy
-#| msgid "Decoration"
 msgid "Information"
-msgstr "装饰"
+msgstr "信息"
 
 #: views.cpp:744
 msgid "Dimensions"
-msgstr ""
+msgstr "尺寸"
 
 #: volumes.cpp:30
 msgid "Cannot connect to disk service."
-msgstr ""
+msgstr "无法连接到磁盘服务。"
 
 #: volumes.cpp:49 volumes.cpp:78 volumes.cpp:154
 msgid "The device is disconnected. Please reconnect and try again."
-msgstr ""
+msgstr "设备已断开连接。请重新连接后再试。"
 
 #: volumes.cpp:53
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "This disk cannot be safely ejected."
-msgstr "无法播放此文件"
+msgstr "无法安全推出此磁盘。"
 
 #: volumes.cpp:60
 msgid "This device contains a system partition in use and cannot be ejected."
-msgstr ""
+msgstr "此设备包含正在使用的系统分区，无法推出。"
 
 #: volumes.cpp:73
 msgid "The device is busy. Please close any files or apps using it and try again."
-msgstr ""
+msgstr "设备正忙。请关闭所有正在使用它的文件或应用，然后重试。"
 
 #: volumes.cpp:75
 msgid "Authentication is required to perform this action."
-msgstr ""
+msgstr "执行此操作需要进行身份验证。"
 
 #: volumes.cpp:77
 msgid "Disk service is unavailable. Please install and start UDisks2."
-msgstr ""
+msgstr "磁盘服务不可用。请安装并启动 UDisks2。"
 
 #: volumes.cpp:79
 msgid "The file system or operation is not supported."
-msgstr ""
+msgstr "不支持该文件系统或操作。"
 
 #: volumes.cpp:80
 msgid "Disk operation failed. Please check the connection."
-msgstr ""
+msgstr "磁盘操作失败。请检查连接。"
 
 #: volumes.cpp:116
-#, fuzzy
-#| msgid "Untitled job"
 msgid "Untitled Disk"
-msgstr "未命名任务"
+msgstr "未命名磁盘"
 
 #: volumes.cpp:156
 msgid "This partition cannot be mounted."
-msgstr ""
+msgstr "无法挂载此分区。"
 
 #: widgets.cpp:485
 msgid "Inspect…"

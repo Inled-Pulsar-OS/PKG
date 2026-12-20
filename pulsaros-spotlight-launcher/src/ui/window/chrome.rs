@@ -1,4 +1,5 @@
 //! Window constants, zoom CSS, keycap widgets and icon helpers.
+use crate::i18n::tr_noop;
 use super::*;
 
 pub(super) const DEBOUNCE_MS: u64 = 80;
@@ -11,7 +12,7 @@ pub(super) const PILL_H: i32 = 60;
 pub(super) const MODE_BTN: f64 = 60.0;
 pub(super) const MODE_GAP: f64 = 12.0;
 /// Bar buttons: (shortcut number, tooltip). Order matches `shortcuts::mode_id`.
-pub(super) const BAR_BUTTONS: [(usize, &str); 4] = [(1, "Applications"), (2, "Files"), (3, "Actions"), (4, "Clipboard")];
+pub(super) const BAR_BUTTONS: [(usize, &str); 4] = [(1, tr_noop("Applications")), (2, tr_noop("Files")), (3, tr_noop("Actions")), (4, tr_noop("Clipboard"))];
 pub(super) const ZOOM_MIN: f64 = 0.8;
 pub(super) const ZOOM_MAX: f64 = 1.6;
 

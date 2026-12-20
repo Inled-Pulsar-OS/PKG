@@ -23,6 +23,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
+
 import * as Controls from './controls.js';
 
 /* A row with only a refresh button, right-aligned, for "look again" in the
@@ -88,19 +90,6 @@ function pget(dict, key, fallback = null) {
 }
 
 const BLUE = '#0a84ff';
-const LANG = (GLib.get_language_names()[0] ?? '').slice(0, 2);
-const ITALIAN = LANG === 'it';
-const SPANISH = LANG === 'es';
-
-/* Built-in dictionary: PulsarOS supports Spanish, Italian and English.
- * Anything not listed falls back to English. */
-function T(english, italian, spanish) {
-    if (SPANISH && spanish)
-        return spanish;
-    if (ITALIAN && italian)
-        return italian;
-    return english;
-}
 
 function later(ms, fn) {
     return GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
@@ -1031,8 +1020,8 @@ class BatteryService {
         } catch (e) {}
 
         this._optimizerStats = {
-            zramSaved: zramSavedStr || T('Active', 'Attivo', 'Activo'),
-            focusedApp: focusedApp || T('Normal', 'Normale', 'Normal'),
+            zramSaved: zramSavedStr || _('Active'),
+            focusedApp: focusedApp || _('Normal'),
             load: loadStr || '0.0',
         };
     }
@@ -1950,7 +1939,7 @@ class MenuBarIcons {
     /* ---------- Control Center ---------- */
 
     _buildControlCenter() {
-        const button = createBarButton(T('Control Center', 'Centro di Controllo', 'Centro de control'), true);
+        const button = createBarButton(_('Control Center'), true);
         /* Il tema non contiene 'control-center-symbolic': il nome veniva cercato
          * nei temi icone e, non trovato, la Shell disegnava image-missing (il
          * riquadro rosso). Carico l'SVG della nostra cartella icons/ come file
@@ -2080,7 +2069,7 @@ class MenuBarIcons {
         menu.addMenuItem(headerItem);
 
         this._phoneStatusItem = new PopupMenu.PopupMenuItem(
-            T('No phone connected', 'Nessun telefono connesso', 'Ningún teléfono conectado'),
+            _('No phone connected'),
             { reactive: false }
         );
         this._phoneStatusItem.label.add_style_class_name('pulsar-menu-subtitle');
@@ -2089,7 +2078,7 @@ class MenuBarIcons {
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         const viewItem = new PopupMenu.PopupMenuItem(
-            T('View phone screen', 'Visualizza schermo telefono', 'Ver pantalla del teléfono')
+            _('View phone screen')
         );
         viewItem.connect('activate', () => {
             try {
@@ -2103,7 +2092,7 @@ class MenuBarIcons {
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         this._phoneShowNameSwitch = new PopupMenu.PopupSwitchMenuItem(
-            T('Show device name in top bar', 'Mostra nome nella barra superiore', 'Mostrar nombre en la barra superior'),
+            _('Show device name in top bar'),
             this._phoneService?.showName ?? false
         );
         this._phoneShowNameSwitch.connect('toggled', (_item, state) => {
@@ -2116,7 +2105,7 @@ class MenuBarIcons {
         menu.addMenuItem(this._phoneDisconnectSeparator);
 
         this._phoneDisconnectItem = new PopupMenu.PopupMenuItem(
-            T('Disconnect stream', 'Disconnetti trasmissione', 'Desconectar transmisión')
+            _('Disconnect stream')
         );
         this._phoneDisconnectItem.connect('activate', () => {
             try {
@@ -2143,11 +2132,11 @@ class MenuBarIcons {
         this._phoneButton.visible = true;
 
         if (connected && primary) {
-            const name = primary.name || T('Phone', 'Telefono', 'Teléfono');
+            const name = primary.name || _('Phone');
             this._phoneLabel.text = name;
             this._phoneLabel.visible = Boolean(this._phoneService.showName);
             if (this._phoneStatusItem) {
-                const connStr = T('Connected', 'Connesso', 'Conectado');
+                const connStr = _('Connected');
                 const ipStr = primary.ip ? ` (${primary.ip})` : '';
                 this._phoneStatusItem.label.text = `${name} • ${connStr}${ipStr}`;
             }
@@ -2169,7 +2158,7 @@ class MenuBarIcons {
         } else {
             this._phoneLabel.visible = false;
             if (this._phoneStatusItem) {
-                this._phoneStatusItem.label.text = T('No phone connected', 'Nessun telefono connesso', 'Ningún teléfono conectado');
+                this._phoneStatusItem.label.text = _('No phone connected');
             }
             if (this._phoneDisconnectItem) {
                 this._phoneDisconnectItem.visible = false;
@@ -2191,13 +2180,13 @@ class MenuBarIcons {
     /* ---------- Wi-Fi ---------- */
 
     _buildWifi() {
-        const button = createBarButton(T('Wi-Fi', 'Wi-Fi'), false, 1.0);
+        const button = createBarButton(_('Wi-Fi'), false, 1.0);
         this._wifiIcon = createStatusIcon('network-wireless-signal-none-symbolic');
         button.add_child(this._wifiIcon);
 
         styleStatusMenu(button.menu, 'pulsar-wifi-menu-content');
 
-        this._wifiToggle = new PopupMenu.PopupSwitchMenuItem(T('Wi-Fi', 'Wi-Fi', 'Wi-Fi'), false);
+        this._wifiToggle = new PopupMenu.PopupSwitchMenuItem(_('Wi-Fi'), false);
         this._wifiToggle.add_style_class_name('pulsar-status-toggle');
         this._wifiToggle.connect('toggled', (_item, state) => {
             if (this._wifiSyncing)
@@ -2217,7 +2206,7 @@ class MenuBarIcons {
         button.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         const settings = new PopupMenu.PopupImageMenuItem(
-            T('Wi-Fi Settings…', 'Impostazioni Wi-Fi…', 'Ajustes de Wi-Fi…'),
+            _('Wi-Fi Settings…'),
             'preferences-system-symbolic');
         settings.connect('activate', () => {
             openSettingsPanel('gnome-wifi-panel.desktop',
@@ -2251,12 +2240,10 @@ class MenuBarIcons {
 
         this._wifiIcon.icon_name = service.iconName;
         this._wifiButton.accessible_name = service.ethernetConnected && !active
-            ? T(`Ethernet, connected (${service.activeEthernetName})`, `Ethernet, connesso (${service.activeEthernetName})`, `Ethernet, conectado (${service.activeEthernetName})`)
+            ? _('Ethernet, connected (%s)').format(service.activeEthernetName)
             : active
-                ? T(`Wi-Fi, connected to ${active}`, `Wi-Fi, connesso a ${active}`, `Wi-Fi, conectado a ${active}`)
-                : T(`Wi-Fi, ${service.enabled ? 'not connected' : 'off'}`,
-                    `Wi-Fi, ${service.enabled ? 'non connesso' : 'disattivato'}`,
-                    `Wi-Fi, ${service.enabled ? 'no conectado' : 'desactivado'}`);
+                ? _('Wi-Fi, connected to %s').format(active)
+                : (service.enabled ? _('Wi-Fi, not connected') : _('Wi-Fi, off'));
 
         this._wifiSyncing = true;
         try {
@@ -2265,7 +2252,7 @@ class MenuBarIcons {
             if (this._wifiToggle.setStatus)
                 this._wifiToggle.setStatus(service.hardwareEnabled
                     ? null
-                    : T('Unavailable', 'Non disponibile', 'No disponible'));
+                    : _('Unavailable'));
         } finally {
             this._wifiSyncing = false;
         }
@@ -2311,7 +2298,7 @@ class MenuBarIcons {
 
         if (ethName) {
             const ethItem = new PopupMenu.PopupImageMenuItem(
-                T(`Ethernet — ${ethName}`, `Ethernet — ${ethName}`, `Ethernet — ${ethName}`),
+                `Ethernet — ${ethName}`,
                 'network-wired-symbolic');
             ethItem.add_style_class_name('pulsar-wifi-active');
             ethItem.connect('activate', () => {
@@ -2327,13 +2314,13 @@ class MenuBarIcons {
 
         if (!networks.length) {
             this._wifiSection.addMenuItem(this._emptyRow(
-                T('Searching for networks…', 'Ricerca reti…', 'Buscando redes…')));
+                _('Searching for networks…')));
             return;
         }
 
         if (known.length) {
             this._wifiSection.addMenuItem(this._heading(
-                T('Known Networks', 'Reti conosciute', 'Redes conocidas')));
+                _('Known Networks')));
             for (const network of known)
                 this._wifiSection.addMenuItem(this._wifiRow(network));
         }
@@ -2341,8 +2328,8 @@ class MenuBarIcons {
         if (other.length) {
             this._wifiSection.addMenuItem(this._heading(
                 known.length
-                    ? T('Other Networks', 'Altre reti', 'Otras redes')
-                    : T('Networks', 'Reti', 'Redes')));
+                    ? _('Other Networks')
+                    : _('Networks')));
             for (const network of other)
                 this._wifiSection.addMenuItem(this._wifiRow(network));
         }
@@ -2369,8 +2356,8 @@ class MenuBarIcons {
         }
 
         item.accessible_name = network.active
-            ? T(`Disconnect from ${network.name}`, `Disconnetti da ${network.name}`, `Desconectar de ${network.name}`)
-            : T(`Connect to ${network.name}`, `Connetti a ${network.name}`, `Conectar a ${network.name}`);
+            ? _('Disconnect from %s').format(network.name)
+            : _('Connect to %s').format(network.name);
 
         item.connect('activate', () => {
             const handled = this._wifiService?.toggleNetwork(network);
@@ -2387,14 +2374,14 @@ class MenuBarIcons {
     /* ---------- Bluetooth ---------- */
 
     _buildBluetooth() {
-        const button = createBarButton(T('Bluetooth', 'Bluetooth', 'Bluetooth'), false, 1.0);
+        const button = createBarButton(_('Bluetooth'), false, 1.0);
         this._btIcon = createStatusIcon('bluetooth-disabled-symbolic');
         button.add_child(this._btIcon);
 
         styleStatusMenu(button.menu, 'pulsar-bluetooth-menu-content');
 
         this._btToggle = new PopupMenu.PopupSwitchMenuItem(
-            T('Bluetooth', 'Bluetooth', 'Bluetooth'), false);
+            _('Bluetooth'), false);
         this._btToggle.add_style_class_name('pulsar-status-toggle');
         this._btToggle.connect('toggled', (_item, state) => {
             if (this._btSyncing)
@@ -2415,7 +2402,7 @@ class MenuBarIcons {
         button.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         const settings = new PopupMenu.PopupImageMenuItem(
-            T('Bluetooth Settings…', 'Impostazioni Bluetooth…', 'Ajustes de Bluetooth…'),
+            _('Bluetooth Settings…'),
             'preferences-system-symbolic');
         settings.connect('activate', () => {
             openSettingsPanel('gnome-bluetooth-panel.desktop',
@@ -2455,18 +2442,15 @@ class MenuBarIcons {
 
         if (!service.available) {
             this._btButton.accessible_name =
-                T('Bluetooth, unavailable', 'Bluetooth, non disponibile', 'Bluetooth, no disponible');
+                _('Bluetooth, unavailable');
         } else if (!powered) {
             this._btButton.accessible_name =
-                T('Bluetooth, off', 'Bluetooth, disattivato', 'Bluetooth, desactivado');
+                _('Bluetooth, off');
         } else if (connected) {
-            this._btButton.accessible_name = T(
-                `Bluetooth, connected to ${connected.name}`,
-                `Bluetooth, connesso a ${connected.name}`,
-                `Bluetooth, conectado a ${connected.name}`);
+            this._btButton.accessible_name = _('Bluetooth, connected to %s').format(connected.name);
         } else {
             this._btButton.accessible_name =
-                T('Bluetooth, on', 'Bluetooth, attivo', 'Bluetooth, activado');
+                _('Bluetooth, on');
         }
 
         this._btSyncing = true;
@@ -2476,7 +2460,7 @@ class MenuBarIcons {
             if (this._btToggle.setStatus)
                 this._btToggle.setStatus(service.available
                     ? null
-                    : T('Unavailable', 'Non disponibile', 'No disponible'));
+                    : _('Unavailable'));
         } finally {
             this._btSyncing = false;
         }
@@ -2517,21 +2501,21 @@ class MenuBarIcons {
 
         if (saved.length > 0) {
             this._btSection.addMenuItem(this._heading(
-                T('Saved Devices', 'Dispositivi salvati', 'Dispositivos guardados')));
+                _('Saved Devices')));
             for (const device of saved)
                 this._btSection.addMenuItem(this._bluetoothRow(device));
         }
 
         if (discovered.length > 0) {
             this._btSection.addMenuItem(this._heading(
-                T('Nearby Devices', 'Dispositivi vicini', 'Dispositivos cercanos')));
+                _('Nearby Devices')));
             for (const device of discovered)
                 this._btSection.addMenuItem(this._bluetoothRow(device));
         } else if (saved.length === 0) {
             this._btSection.addMenuItem(this._emptyRow(
                 service.discovering
-                    ? T('Searching for devices…', 'Ricerca dispositivi…', 'Buscando dispositivos…')
-                    : T('No devices found', 'Nessun dispositivo', 'No se encontraron dispositivos')));
+                    ? _('Searching for devices…')
+                    : _('No devices found')));
         }
     }
 
@@ -2556,8 +2540,8 @@ class MenuBarIcons {
         }
 
         item.accessible_name = device.connected
-            ? T(`Disconnect ${device.name}`, `Disconnetti ${device.name}`, `Desconectar ${device.name}`)
-            : T(`Connect ${device.name}`, `Connetti ${device.name}`, `Conectar ${device.name}`);
+            ? _('Disconnect %s').format(device.name)
+            : _('Connect %s').format(device.name);
 
         item.connect('activate', () => {
             this._btService?.toggleDevice(device.path, !device.connected);
@@ -2570,7 +2554,7 @@ class MenuBarIcons {
     /* ---------- Battery & Optimizer ---------- */
 
     _buildBattery() {
-        const button = createBarButton(T('Battery', 'Batteria', 'Batería'), false, 1.0);
+        const button = createBarButton(_('Battery'), false, 1.0);
 
         const box = new St.BoxLayout({
             style_class: 'pulsar-bar-button-box',
@@ -2594,7 +2578,7 @@ class MenuBarIcons {
             style_class: 'pulsar-battery-title',
         });
         this._batteryStatusLabel = new St.Label({
-            text: T('Fully Charged', 'Carica completa', 'Carga completa'),
+            text: _('Fully Charged'),
             style_class: 'pulsar-status-note',
             y_align: Clutter.ActorAlign.CENTER,
         });
@@ -2632,7 +2616,7 @@ class MenuBarIcons {
 
         // Power Saver switch
         this._batterySaverToggle = new PopupMenu.PopupSwitchMenuItem(
-            T('Battery Saver', 'Risparmio energetico', 'Ahorro de batería'), false);
+            _('Battery Saver'), false);
         this._batterySaverToggle.add_style_class_name('pulsar-status-toggle');
         this._batterySaverToggle.connect('toggled', (_item, state) => {
             if (this._batterySyncing) return;
@@ -2644,7 +2628,7 @@ class MenuBarIcons {
 
         // Optimizer Section
         this._optimizerToggle = new PopupMenu.PopupSwitchMenuItem(
-            T('Pulsar OS Optimizer', 'Ottimizzatore Pulsar OS', 'Optimizador de Pulsar OS'), false);
+            _('Pulsar OS Optimizer'), false);
         this._optimizerToggle.add_style_class_name('pulsar-status-toggle');
         this._optimizerToggle.connect('toggled', (_item, state) => {
             if (this._batterySyncing) return;
@@ -2658,7 +2642,7 @@ class MenuBarIcons {
         button.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
         const optSettings = new PopupMenu.PopupImageMenuItem(
-            T('Open Optimizer Panel…', 'Apri pannello ottimizzatore…', 'Abrir panel de optimizador…'),
+            _('Open Optimizer Panel…'),
             'emblem-system-symbolic');
         optSettings.connect('activate', () => {
             try {
@@ -2670,7 +2654,7 @@ class MenuBarIcons {
         button.menu.addMenuItem(optSettings);
 
         const powerSettings = new PopupMenu.PopupImageMenuItem(
-            T('Power Settings…', 'Impostazioni batteria…', 'Ajustes de energía…'),
+            _('Power Settings…'),
             'preferences-system-symbolic');
         powerSettings.connect('activate', () => {
             openSettingsPanel('gnome-power-panel.desktop', 'gnome-control-center power');
@@ -2719,9 +2703,9 @@ class MenuBarIcons {
             this._batteryHeaderLabel.text = `${pct}%`;
 
         const stateText = s.isCharging
-            ? T('Charging', 'In carica', 'Cargando')
-            : (pct === 100 ? T('Fully Charged', 'Carica completa', 'Carga completa')
-                           : T('On Battery', 'A batteria', 'En uso'));
+            ? _('Charging')
+            : (pct === 100 ? _('Fully Charged')
+                           : _('On Battery'));
         if (this._batteryStatusLabel)
             this._batteryStatusLabel.text = stateText;
 
@@ -2768,7 +2752,7 @@ class MenuBarIcons {
         if (!stats) return;
 
         this._optimizerStatsSection.addMenuItem(this._heading(
-            T('Optimizer Status & Performance', 'Stato e prestazioni ottimizzatore', 'Estado y rendimiento del optimizador')));
+            _('Optimizer Status & Performance')));
 
         const mkStatRow = (label, val) => {
             const item = new PopupMenu.PopupMenuItem(label, {reactive: false, can_focus: false});
@@ -2783,12 +2767,12 @@ class MenuBarIcons {
         };
 
         const stateLabel = s.optimizerActive
-            ? T('Active (zero-lag governor)', 'Attivo (governor zero-lag)', 'Activo (protección fluidez)')
-            : T('Stopped', 'Fermo', 'Detenido');
-        this._optimizerStatsSection.addMenuItem(mkStatRow(T('Governor', 'Governor', 'Gobernador'), stateLabel));
-        this._optimizerStatsSection.addMenuItem(mkStatRow(T('zRAM Memory Saved', 'RAM risparmiata zRAM', 'RAM ahorrada con zRAM'), stats.zramSaved));
-        this._optimizerStatsSection.addMenuItem(mkStatRow(T('Focused App', 'App in primo piano', 'App en primer plano'), stats.focusedApp));
-        this._optimizerStatsSection.addMenuItem(mkStatRow(T('CPU Load Avg', 'Carico CPU medio', 'Carga CPU media'), stats.load));
+            ? _('Active (zero-lag governor)')
+            : _('Stopped');
+        this._optimizerStatsSection.addMenuItem(mkStatRow(_('Governor'), stateLabel));
+        this._optimizerStatsSection.addMenuItem(mkStatRow(_('zRAM Memory Saved'), stats.zramSaved));
+        this._optimizerStatsSection.addMenuItem(mkStatRow(_('Focused App'), stats.focusedApp));
+        this._optimizerStatsSection.addMenuItem(mkStatRow(_('CPU Load Avg'), stats.load));
     }
 
     /* ---------- shared menu pieces ---------- */

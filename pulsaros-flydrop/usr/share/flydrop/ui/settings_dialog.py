@@ -31,7 +31,7 @@ class SettingsWindow(Adw.PreferencesWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.config = Config.get()
-        self.set_title(_("settings_title"))
+        self.set_title(_("FlyDrop Settings"))
         self.set_default_size(520, 520)
 
         # Main Page
@@ -40,12 +40,12 @@ class SettingsWindow(Adw.PreferencesWindow):
 
         # 1. General Group
         group_general = Adw.PreferencesGroup()
-        group_general.set_title(_("general_section"))
+        group_general.set_title(_("General"))
         page.add(group_general)
 
         # Name Entry Row
         self.name_row = Adw.EntryRow()
-        self.name_row.set_title(_("device_name"))
+        self.name_row.set_title(_("Device Name"))
         self.name_row.set_text(self.config.alias)
         self.name_row.connect("apply", self.on_name_changed)
         self.name_row.connect("notify::text", self.on_name_text_changed)
@@ -53,32 +53,32 @@ class SettingsWindow(Adw.PreferencesWindow):
 
         # 2. Receiving Group
         group_receiving = Adw.PreferencesGroup()
-        group_receiving.set_title(_("receiving_section"))
+        group_receiving.set_title(_("Receiving"))
         page.add(group_receiving)
 
         # Auto Accept Switch Row
         self.auto_accept_row = Adw.SwitchRow()
-        self.auto_accept_row.set_title(_("auto_accept"))
-        self.auto_accept_row.set_subtitle(_("auto_accept_subtitle"))
+        self.auto_accept_row.set_title(_("Receive automatically"))
+        self.auto_accept_row.set_subtitle(_("Accept incoming files without asking for confirmation"))
         self.auto_accept_row.set_active(self.config.auto_accept)
         self.auto_accept_row.connect("notify::active", self.on_auto_accept_toggled)
         group_receiving.add(self.auto_accept_row)
 
         # Auto Open Switch Row
         self.auto_open_row = Adw.SwitchRow()
-        self.auto_open_row.set_title(_("auto_open"))
-        self.auto_open_row.set_subtitle(_("auto_open_subtitle"))
+        self.auto_open_row.set_title(_("Open automatically"))
+        self.auto_open_row.set_subtitle(_("Open received files once the transfer finishes"))
         self.auto_open_row.set_active(self.config.auto_open)
         self.auto_open_row.connect("notify::active", self.on_auto_open_toggled)
         group_receiving.add(self.auto_open_row)
 
         # Download Directory Action Row
         self.dir_row = Adw.ActionRow()
-        self.dir_row.set_title(_("save_destination"))
+        self.dir_row.set_title(_("Save destination"))
         self.dir_row.set_subtitle(self.config.download_dir)
         self.dir_row.set_activatable(True)
 
-        change_folder_btn = Gtk.Button(label=_("settings"))
+        change_folder_btn = Gtk.Button(label=_("Change..."))
         change_folder_btn.set_valign(Gtk.Align.CENTER)
         change_folder_btn.connect("clicked", self.on_choose_folder_clicked)
         self.dir_row.add_suffix(change_folder_btn)
@@ -86,8 +86,8 @@ class SettingsWindow(Adw.PreferencesWindow):
 
         # 3. Discovered Devices Group
         group_devices = Adw.PreferencesGroup()
-        group_devices.set_title(_("nearby_devices"))
-        group_devices.set_description(_("nearby_devices_subtitle"))
+        group_devices.set_title(_("Nearby Devices"))
+        group_devices.set_description(_("LocalSend & FlyDrop devices detected on Wi-Fi"))
         page.add(group_devices)
 
         self.devices_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -156,7 +156,7 @@ class SettingsWindow(Adw.PreferencesWindow):
 
     def on_choose_folder_clicked(self, btn):
         dialog = Gtk.FileDialog()
-        dialog.set_title(_("save_destination"))
+        dialog.set_title(_("Save destination"))
         dialog.select_folder(self, None, self.on_folder_selected)
 
     def on_folder_selected(self, dialog, result):
@@ -195,14 +195,14 @@ class SettingsWindow(Adw.PreferencesWindow):
 
         if not devices:
             empty_row = Adw.ActionRow()
-            empty_row.set_title(_("no_devices"))
-            empty_row.set_subtitle(_("scanning"))
+            empty_row.set_title(_("No devices found nearby"))
+            empty_row.set_subtitle(_("Scanning local network..."))
             self.devices_box.append(empty_row)
             return
 
         for dev in devices:
             row = Adw.ActionRow()
-            row.set_title(dev.get("alias", "Dispositivo"))
+            row.set_title(dev.get("alias", _("Device")))
             model = dev.get("deviceModel", "LocalSend")
             ip = dev.get("ip", "")
             row.set_subtitle(f"{ip} • {model}")
@@ -211,7 +211,7 @@ class SettingsWindow(Adw.PreferencesWindow):
             icon_name = "phone-symbolic" if dtype == "mobile" else "computer-symbolic"
             row.add_prefix(Gtk.Image.new_from_icon_name(icon_name))
 
-            send_btn = Gtk.Button(label=_("send_file"))
+            send_btn = Gtk.Button(label=_("Send File"))
             send_btn.set_valign(Gtk.Align.CENTER)
             send_btn.add_css_class("flat")
             send_btn.connect("clicked", lambda b, d=dev: self._open_file_chooser_for_device(d))
@@ -221,7 +221,7 @@ class SettingsWindow(Adw.PreferencesWindow):
 
     def _open_file_chooser_for_device(self, dev):
         dialog = Gtk.FileDialog()
-        dialog.set_title(f"{_('send_file')} → {dev.get('alias')}")
+        dialog.set_title(_("Send File to {device}").format(device=dev.get('alias')))
         dialog.open_multiple(self, None, lambda d, res: self._on_files_selected_for_send(d, res, dev))
 
     def _on_files_selected_for_send(self, dialog, result, dev):

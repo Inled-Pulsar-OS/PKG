@@ -7,7 +7,7 @@ and custom visualizers for Applications folders.
 import os
 import subprocess
 import urllib.parse
-import locale
+import gettext
 import gi
 
 gi.require_version("Nautilus", "4.0")
@@ -16,14 +16,8 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Nautilus, GObject, Gio
 
 
-def is_spanish():
-    try:
-        lang = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or locale.getdefaultlocale()[0] or "en"
-        return lang.lower().startswith("es")
-    except Exception:
-        return False
-
-IS_ES = is_spanish()
+_t = gettext.translation("pulsar-dmg-viewer", fallback=True)
+_ = _t.gettext
 
 
 class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
@@ -44,8 +38,8 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
 
         # 1. Handling .dmg disk images
         if path.lower().endswith(".dmg"):
-            label = "Abrir con Visor DMG de Pulsar" if IS_ES else "Open with Pulsar DMG Viewer"
-            tip = "Visualizar y montar imagen de disco con Pulsar DMG Viewer" if IS_ES else "View and mount disk image with Pulsar DMG Viewer"
+            label = _("Open with Pulsar DMG Viewer")
+            tip = _("View and mount disk image with Pulsar DMG Viewer")
             item = Nautilus.MenuItem(
                 name="PulsarAppExec::OpenDMG",
                 label=label,
@@ -57,8 +51,8 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
 
         # 2. Handling .app bundles
         elif path.endswith(".app") or os.path.exists(os.path.join(path, "Contents", "MacOS")):
-            label = "Ejecutar aplicación (AppExec)" if IS_ES else "Run application (AppExec)"
-            tip = "Ejecutar con el motor Pulsar AppExec" if IS_ES else "Run with Pulsar AppExec engine"
+            label = _("Run application (AppExec)")
+            tip = _("Run with Pulsar AppExec engine")
             item = Nautilus.MenuItem(
                 name="PulsarAppExec::RunApp",
                 label=label,
@@ -70,8 +64,8 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
 
         # 3. Handling Applications folder
         elif os.path.basename(path) == "Applications" and os.path.isdir(path):
-            label = "Abrir en el Visor de Aplicaciones" if IS_ES else "Open in Applications Viewer"
-            tip = "Abrir la vista nativa de aplicaciones de Pulsar" if IS_ES else "Open Pulsar native applications view"
+            label = _("Open in Applications Viewer")
+            tip = _("Open Pulsar native applications view")
             item = Nautilus.MenuItem(
                 name="PulsarAppExec::OpenAppsViewer",
                 label=label,
@@ -93,8 +87,8 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
 
         # If inside ~/Applications or /Applications
         if os.path.basename(path) == "Applications":
-            label = "Abrir en el Visor de Aplicaciones" if IS_ES else "Open in Applications Viewer"
-            tip = "Ver aplicaciones en la vista de cuadrícula nativa" if IS_ES else "View applications in native grid view"
+            label = _("Open in Applications Viewer")
+            tip = _("View applications in native grid view")
             item = Nautilus.MenuItem(
                 name="PulsarAppExec::BgAppsViewer",
                 label=label,

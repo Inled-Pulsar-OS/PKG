@@ -11,215 +11,173 @@ msgstr ""
 
 msgctxt "suffix"
 msgid " day"
-msgstr ""
+msgstr " día"
 
 msgctxt "suffix"
 msgid " days"
-msgstr ""
+msgstr " días"
 
 msgctxt "suffix"
 msgid " hour"
-msgstr ""
+msgstr " hora"
 
 msgctxt "suffix"
 msgid " hours"
-msgstr ""
+msgstr " horas"
 
 msgctxt "suffix"
 msgid " lines"
-msgstr ""
+msgstr " líneas"
 
 msgctxt "suffix"
 msgid " minute"
-msgstr ""
+msgstr " minuto"
 
 msgctxt "suffix"
 msgid " minutes"
-msgstr ""
+msgstr " minutos"
 
-#, fuzzy
-#| msgid "remaining"
 msgctxt "suffix"
 msgid " remaining"
-msgstr "restante"
+msgstr " restantes"
 
-#, fuzzy
-#| msgid " seconds"
 msgctxt "suffix"
 msgid " second"
-msgstr " segundos"
+msgstr " segundo"
 
-#, fuzzy
-#| msgid " seconds"
 msgctxt "suffix"
 msgid " seconds"
 msgstr " segundos"
 
-#, fuzzy
-#| msgid " seconds"
 msgctxt "suffix"
 msgid " seconds."
-msgstr " segundos"
+msgstr " segundos."
 
 msgctxt "suffix"
 msgid " · Administrator"
-msgstr ""
+msgstr " · Administrador"
 
 msgctxt "suffix"
 msgid " · Standard account"
-msgstr ""
+msgstr " · Cuenta estándar"
 
-#, fuzzy
-#| msgid "not available"
 msgctxt "suffix"
 msgid " · not available"
-msgstr "no disponible"
+msgstr " · no disponible"
 
 msgctxt "suffix"
 msgid " — Recommended"
-msgstr ""
+msgstr " — Recomendado"
 
-#, fuzzy
-#| msgid "Settings"
 msgctxt "suffix"
 msgid " — Settings"
-msgstr "Configuración"
+msgstr " — Ajustes"
 
-#, fuzzy
-#| msgid "Battery"
 msgctxt "suffix"
 msgid "% battery"
-msgstr "Batería"
+msgstr " % de batería"
 
-#, fuzzy
-#| msgid "Built-in display · "
 msgctxt "prefix"
 msgid "Built-in display · "
 msgstr "Pantalla integrada · "
 
-#, fuzzy
-#| msgid "Connected to “"
 msgctxt "prefix"
 msgid "Connected to “"
-msgstr "Conectado a «"
+msgstr "Conectado a “"
 
 #. TRANSLATORS: text that the program builds at run time is translated by matching its START (prefix) or END (suffix).
-#, fuzzy
-#| msgid "Couldn't change “"
 msgctxt "prefix"
 msgid "Couldn't change “"
-msgstr "No se pudo cambiar «"
+msgstr "No se pudo cambiar “"
 
-#, fuzzy
-#| msgid "Couldn't change “"
 msgctxt "prefix"
 msgid "Couldn't join “"
-msgstr "No se pudo cambiar «"
+msgstr "No se pudo unir a “"
 
-#, fuzzy
-#| msgid "Desktop"
 msgctxt "prefix"
 msgid "Desktop "
-msgstr "Escritorio"
+msgstr "Escritorio "
 
 msgctxt "prefix"
 msgid "Discoverable as “"
-msgstr ""
+msgstr "Visible como “"
 
-#, fuzzy
-#| msgid "Enter the password for “"
 msgctxt "prefix"
 msgid "Enter the password for “"
-msgstr "Introduce la contraseña de «"
+msgstr "Introduce la contraseña de “"
 
-#, fuzzy
-#| msgid "Error: "
 msgctxt "prefix"
 msgid "Error: "
 msgstr "Error: "
 
-#, fuzzy
-#| msgid "Every Second"
 msgctxt "prefix"
 msgid "Every "
-msgstr "Cada segundo"
+msgstr "Cada "
 
-#, fuzzy
-#| msgid "Forget"
 msgctxt "prefix"
 msgid "Forget “"
-msgstr "Olvidar"
+msgstr "Olvidar “"
 
-#, fuzzy
-#| msgid "Remove “"
 msgctxt "prefix"
 msgid "Remove “"
-msgstr "Eliminar «"
+msgstr "Eliminar “"
 
-#, fuzzy
-#| msgid "Reverting in "
 msgctxt "prefix"
 msgid "Reverting in "
-msgstr "Se revertirá en "
+msgstr "Revirtiendo en "
 
-#, fuzzy
-#| msgid "Shortcuts: "
 msgctxt "prefix"
 msgid "Shortcuts: "
 msgstr "Atajos: "
 
 #: ../calculator/data/es.inled.pulsar.Calculator.desktop:7
 msgid "Perform arithmetic and scientific calculations"
-msgstr ""
+msgstr "Realiza cálculos aritméticos y científicos"
 
 #: ../calculator/data/es.inled.pulsar.Calculator.desktop:15
 msgid "calculation;arithmetic;scientific;math;calculadora;"
-msgstr ""
+msgstr "cálculo;aritmética;científica;matemáticas;calculadora;"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:7
-#, fuzzy
-#| msgid "File name:"
 msgid "File Manager"
-msgstr "Nombre del archivo:"
+msgstr "Gestor de archivos"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:11
 msgid "Browse and manage files"
-msgstr ""
+msgstr "Explora y gestiona archivos"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:21
 msgid "files;folders;browser;trash;archivos;carpetas;"
-msgstr ""
+msgstr "archivos;carpetas;explorador;papelera;finder;"
 
 #: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:12
 msgid "See processes and CPU, memory, disk and network activity"
-msgstr ""
+msgstr "Consulta procesos y la actividad de CPU, memoria, disco y red"
 
 #: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:22
 msgid "process;cpu;memory;network;activity;monitor;kill;"
-msgstr ""
+msgstr "proceso;cpu;memoria;red;actividad;monitor;terminar;"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:3
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:7
-#, fuzzy
-#| msgid "System Monitor Settings"
 msgid "System Settings (New)"
-msgstr "Ajustes del Monitor del Sistema"
+msgstr "Ajustes del Sistema (nuevo)"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:11
 msgid "Change your desktop, network, display, sound and other settings"
-msgstr ""
+msgstr "Cambia el escritorio, la red, la pantalla, el sonido y otros ajustes"
 
 #: ../system-settings/data/es.inled.pulsar.Settings.desktop:21
 msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
-msgstr ""
+msgstr "preferencias;ajustes;wifi;bluetooth;pantalla;sonido;energía;teclado;ratón;"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
-msgstr ""
+msgstr "Reproduce películas y archivos multimedia"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
 msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr ""
+msgstr "vídeo;película;multimedia;reproductor;video;quicktime;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -248,215 +206,171 @@ msgstr "Nombre"
 
 #: applications.cpp:187
 msgid "Icon"
-msgstr ""
+msgstr "Icono"
 
 #: applications.cpp:904
 msgid "No terminal emulator found to run terminal programs."
-msgstr ""
+msgstr "No se encontró ningún emulador de terminal para ejecutar programas de terminal."
 
 #: applications.cpp:910
-#, fuzzy
-#| msgid "Empty"
 msgid "(Empty)"
-msgstr "Vacío"
+msgstr "(Vacío)"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Images"
 msgid "GIF Image"
-msgstr "Imágenes"
+msgstr "Imagen GIF"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Images"
 msgid "JPEG Image"
-msgstr "Imágenes"
+msgstr "Imagen JPEG"
 
 #: applications.cpp:947
-#, fuzzy
-#| msgid "Images"
 msgid "PNG Image"
-msgstr "Imágenes"
+msgstr "Imagen PNG"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Images"
 msgid "BMP Image"
-msgstr "Imágenes"
+msgstr "Imagen BMP"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Images"
 msgid "TIFF Image"
-msgstr "Imágenes"
+msgstr "Imagen TIFF"
 
 #: applications.cpp:948
-#, fuzzy
-#| msgid "Images"
 msgid "WebP Image"
-msgstr "Imágenes"
+msgstr "Imagen WebP"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Images"
 msgid "AVIF Image"
-msgstr "Imágenes"
+msgstr "Imagen AVIF"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Images"
 msgid "HEIC Image"
-msgstr "Imágenes"
+msgstr "Imagen HEIC"
 
 #: applications.cpp:949
-#, fuzzy
-#| msgid "Images"
 msgid "SVG Image"
-msgstr "Imágenes"
+msgstr "Imagen SVG"
 
 #: applications.cpp:950
 msgid "MPEG-4 Video"
-msgstr ""
+msgstr "Vídeo MPEG-4"
 
 #: applications.cpp:950
 msgid "Matroska Video"
-msgstr ""
+msgstr "Vídeo Matroska"
 
 #: applications.cpp:950
-#, fuzzy
-#| msgid "Video"
 msgid "WebM Video"
-msgstr "Vídeo"
+msgstr "Vídeo WebM"
 
 #: applications.cpp:951
-#, fuzzy
-#| msgid "Video"
 msgid "AVI Video"
-msgstr "Vídeo"
+msgstr "Vídeo AVI"
 
 #: applications.cpp:951
-#, fuzzy
-#| msgid "Video"
 msgid "MPEG Video"
-msgstr "Vídeo"
+msgstr "Vídeo MPEG"
 
 #: applications.cpp:951
 msgid "QuickTime Video"
-msgstr ""
+msgstr "Vídeo QuickTime"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
-msgstr ""
+msgstr "Audio FLAC"
 
 #: applications.cpp:952
 msgid "MP3 Audio"
-msgstr ""
+msgstr "Audio MP3"
 
 #: applications.cpp:952
 msgid "WAV Audio"
-msgstr ""
+msgstr "Audio WAV"
 
 #: applications.cpp:953
 msgid "MPEG-4 Audio"
-msgstr ""
+msgstr "Audio MPEG-4"
 
 #: applications.cpp:953
 msgid "Ogg Audio"
-msgstr ""
+msgstr "Audio Ogg"
 
 #: applications.cpp:953 file_model.cpp:724
-#, fuzzy
-#| msgid "Documents"
 msgid "PDF Document"
-msgstr "Documentos"
+msgstr "Documento PDF"
 
 #: applications.cpp:954
-#, fuzzy
-#| msgid "Documents"
 msgid "HTML Document"
-msgstr "Documentos"
+msgstr "Documento HTML"
 
 #: applications.cpp:954
-#, fuzzy
-#| msgid "Documents"
 msgid "Markdown Document"
-msgstr "Documentos"
+msgstr "Documento Markdown"
 
 #: applications.cpp:954 file_model.cpp:725
-#, fuzzy
-#| msgid "Large Text"
 msgid "Plain Text"
-msgstr "Texto grande"
+msgstr "Texto sin formato"
 
 #: applications.cpp:955
-#, fuzzy
-#| msgid "Documents"
 msgid "JSON Document"
-msgstr "Documentos"
+msgstr "Documento JSON"
 
 #: applications.cpp:955
-#, fuzzy
-#| msgid "Documents"
 msgid "XML Document"
-msgstr "Documentos"
+msgstr "Documento XML"
 
 #: applications.cpp:955
 msgid "ZIP Archive"
-msgstr ""
+msgstr "Archivo ZIP"
 
 #: applications.cpp:956
 msgid "Gzip Archive"
-msgstr ""
+msgstr "Archivo Gzip"
 
 #: applications.cpp:956
 msgid "TAR Archive"
-msgstr ""
+msgstr "Archivo TAR"
 
 #: applications.cpp:956 applications.cpp:957
 msgid "XZ Archive"
-msgstr ""
+msgstr "Archivo XZ"
 
 #: applications.cpp:957
 msgid "7-Zip Archive"
-msgstr ""
+msgstr "Archivo 7-Zip"
 
 #: applications.cpp:958 file_model.cpp:720
-#, fuzzy
-#| msgid "New Folder"
 msgid "Folder"
-msgstr "Nueva carpeta"
+msgstr "Carpeta"
 
 #: applications.cpp:974
-#, fuzzy
-#| msgid "No apps are installed."
 msgid "is not installed."
-msgstr "No hay aplicaciones instaladas."
+msgstr "no está instalado."
 
 #: applications.cpp:976
 msgid "Cannot set application as default for folders."
-msgstr ""
+msgstr "No se puede establecer la aplicación como predeterminada para carpetas."
 
 #: applications.cpp:981
 msgid "cannot handle this file type."
-msgstr ""
+msgstr "no puede abrir este tipo de archivo."
 
 #: applications.cpp:1091
 msgid "Cannot find desktop file for"
-msgstr ""
+msgstr "No se encuentra el archivo .desktop de"
 
 #: applications.cpp:1097
 msgid "desktop file has no Exec line."
-msgstr ""
+msgstr "el archivo .desktop no tiene línea Exec."
 
 #: applications.cpp:1104
 msgid "Cannot parse Exec line of"
-msgstr ""
+msgstr "No se puede interpretar la línea Exec de"
 
 #: applications.cpp:1163 applications.cpp:1180
-#, fuzzy
-#| msgid "Folder not found."
 msgid "Program not found:"
-msgstr "Carpeta no encontrada."
+msgstr "Programa no encontrado:"
 
 #: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:815 main.cpp:1398
 msgid "Open With"
@@ -464,41 +378,35 @@ msgstr "Abrir con"
 
 #: applications.hpp:5 main.cpp:2240 main.cpp:2308 main.cpp:2412
 msgid "Properties"
-msgstr ""
+msgstr "Propiedades"
 
 #: applications.hpp:41 file_panels.cpp:280
-#, fuzzy
-#| msgid "Switch Applications"
 msgid "Other Applications"
-msgstr "Cambiar de aplicación"
+msgstr "Otras aplicaciones"
 
 #: archives.cpp:27
 msgid "Please select files or folders outside the trash."
-msgstr ""
+msgstr "Selecciona archivos o carpetas fuera de la papelera."
 
 #: archives.cpp:44
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to compress:"
-msgstr "Error al expulsar"
+msgstr "Error al comprimir:"
 
 #: archives.cpp:85
 msgid "Please select an archive outside the trash."
-msgstr ""
+msgstr "Selecciona un archivo comprimido fuera de la papelera."
 
 #: archives.cpp:95
 msgid "Destination directory does not exist or cannot be accessed."
-msgstr ""
+msgstr "El directorio de destino no existe o no se puede acceder a él."
 
 #: archives.cpp:101
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to extract:"
-msgstr "Error al expulsar"
+msgstr "Error al extraer:"
 
 #: browser.cpp:473
 msgid "Back"
-msgstr ""
+msgstr "Atrás"
 
 #: file_icons.cpp:211 main.cpp:579 main.cpp:2359
 msgid "Downloads"
@@ -534,7 +442,7 @@ msgstr "Subtítulos"
 
 #: file_model.cpp:479 main.cpp:2506
 msgid "tag:"
-msgstr ""
+msgstr "etiqueta:"
 
 #: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
 msgid "Recents"
@@ -554,11 +462,11 @@ msgstr "Papelera"
 
 #: file_model.cpp:718
 msgid "Symbolic Link"
-msgstr ""
+msgstr "Enlace simbólico"
 
 #: file_model.cpp:721
 msgid "Image"
-msgstr ""
+msgstr "Imagen"
 
 #: file_model.cpp:722
 msgid "Video"
@@ -566,71 +474,63 @@ msgstr "Vídeo"
 
 #: file_model.cpp:723
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: file_model.cpp:726
 msgid "Source Code"
-msgstr ""
+msgstr "Código fuente"
 
 #: file_model.cpp:727
 msgid "Archive"
-msgstr ""
+msgstr "Archivo comprimido"
 
 #: file_model.cpp:728
 msgid "Unix Executable"
-msgstr ""
+msgstr "Ejecutable de Unix"
 
 #: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
-#, fuzzy
-#| msgid "Documents"
 msgid "Document"
-msgstr "Documentos"
+msgstr "Documento"
 
 #: file_model.cpp:730
 msgid "Spreadsheet"
-msgstr ""
+msgstr "Hoja de cálculo"
 
 #: file_model.cpp:731
-#, fuzzy
-#| msgid "Orientation"
 msgid "Presentation"
-msgstr "Orientación"
+msgstr "Presentación"
 
 #: file_model.cpp:732
-#, fuzzy
-#| msgid "Disk Read"
 msgid "Disk Image"
-msgstr "Lectura de disco"
+msgstr "Imagen de disco"
 
 #: file_model.cpp:733
 msgid "Font"
-msgstr ""
+msgstr "Tipografía"
 
 #: file_model.cpp:734
 msgid "Web Page"
-msgstr ""
+msgstr "Página web"
 
 #: file_model.cpp:754
-#, fuzzy
-#| msgid "Folder not found."
 msgid "Item not found:"
-msgstr "Carpeta no encontrada."
+msgstr "Elemento no encontrado:"
 
 #: file_model.cpp:757
 msgid "Only the owner can add execute permission."
-msgstr ""
+msgstr "Solo el propietario puede añadir el permiso de ejecución."
 
 #: file_model.cpp:758 file_panels.cpp:198
 msgid "Cannot change permissions:"
-msgstr ""
+msgstr "No se pueden cambiar los permisos:"
 
 #: file_model.cpp:767
 msgid "Cannot find this item. It may have been moved or deleted."
-msgstr ""
+msgstr "No se encuentra este elemento. Puede que se haya movido o eliminado."
 
 #: file_model.cpp:792
 msgid "Cannot run"
-msgstr ""
+msgstr "No se puede ejecutar"
 
 #: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
 msgid "items"
@@ -638,7 +538,7 @@ msgstr "elementos"
 
 #: file_ops.cpp:56 file_ops.cpp:90
 msgid "Cancelling; waiting for safe completion…"
-msgstr ""
+msgstr "Cancelando; esperando a una finalización segura…"
 
 #: file_ops.cpp:113
 msgid "Cancelled"
@@ -646,97 +546,75 @@ msgstr "Cancelado"
 
 #: file_ops.cpp:137
 msgid "more errors"
-msgstr ""
+msgstr "errores más"
 
 #: file_ops.cpp:156
-#, fuzzy
-#| msgid "Copy"
 msgid "Copying"
-msgstr "Copiar"
+msgstr "Copiando"
 
 #: file_ops.cpp:156 file_ops.cpp:196
 msgid "Moving"
-msgstr ""
+msgstr "Moviendo"
 
 #: file_ops.cpp:161
-#, fuzzy
-#| msgid "Copy"
 msgid "Undo Copy"
-msgstr "Copiar"
+msgstr "Deshacer copia"
 
 #: file_ops.cpp:161
 msgid "Undo Move"
-msgstr ""
+msgstr "Deshacer movimiento"
 
 #: file_ops.cpp:161 file_ops.cpp:551
 msgid "Undo Replace"
-msgstr ""
+msgstr "Deshacer sustitución"
 
 #: file_ops.cpp:186
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to complete"
-msgstr "Error al expulsar"
+msgstr "Error al completar"
 
 #: file_ops.cpp:196
-#, fuzzy
-#| msgid "Move to Trash"
 msgid "to Trash…"
-msgstr "Mover a la papelera"
+msgstr "a la papelera…"
 
 #: file_ops.cpp:199
-#, fuzzy
-#| msgid "Move to Trash"
 msgid "Undo Move to Trash"
-msgstr "Mover a la papelera"
+msgstr "Deshacer mover a la papelera"
 
 #: file_ops.cpp:208
-#, fuzzy
-#| msgid "Move to Trash"
 msgid "Failed to move to Trash:"
-msgstr "Mover a la papelera"
+msgstr "Error al mover a la papelera:"
 
 #: file_ops.cpp:217
-#, fuzzy
-#| msgid "Monitoring"
 msgid "Restoring"
-msgstr "Supervisión"
+msgstr "Restaurando"
 
 #: file_ops.cpp:220
 msgid "Undo Restore"
-msgstr ""
+msgstr "Deshacer restauración"
 
 #: file_ops.cpp:225
 msgid "Cannot determine original location:"
-msgstr ""
+msgstr "No se puede determinar la ubicación original:"
 
 #: file_ops.cpp:237
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to restore:"
-msgstr "Error al expulsar"
+msgstr "Error al restaurar:"
 
 #: file_ops.cpp:247
-#, fuzzy
-#| msgid "Empty Trash"
 msgid "Emptying Trash…"
-msgstr "Vaciar papelera"
+msgstr "Vaciando la papelera…"
 
 #: file_ops.cpp:282
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleting"
-msgstr "Eliminar"
+msgstr "Eliminando"
 
 #: file_ops.cpp:288
 msgid "Permanent deletion is only allowed for items in the Trash"
-msgstr ""
+msgstr "Solo se pueden eliminar definitivamente los elementos de la papelera"
 
 #: file_ops.cpp:296
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to delete:"
-msgstr "Error al expulsar"
+msgstr "Error al eliminar:"
 
 #: file_ops.cpp:324
 msgid "Compressing…"
@@ -744,99 +622,83 @@ msgstr "Comprimiendo…"
 
 #: file_ops.cpp:348
 msgid "Failed to compress: archive tool returned error"
-msgstr ""
+msgstr "Error al comprimir: la herramienta de compresión devolvió un error"
 
 #: file_ops.cpp:442
 msgid "Extracting…"
 msgstr "Descomprimiendo…"
 
 #: file_ops.cpp:466
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to extract: "
-msgstr "Error al expulsar"
+msgstr "Error al extraer: "
 
 #: file_ops.cpp:476 file_ops.cpp:498
 msgid "Please wait for the current file operation to complete."
-msgstr ""
+msgstr "Espera a que termine la operación de archivos en curso."
 
 #: file_ops.cpp:481
 msgid "Name cannot be empty, '.' or '..', and cannot contain '/' or null characters."
-msgstr ""
+msgstr "El nombre no puede estar vacío, ser '.' o '..', ni contener '/' ni caracteres nulos."
 
 #: file_ops.cpp:488
-#, fuzzy
-#| msgid "Rename"
 msgid "Undo Rename"
-msgstr "Renombrar"
+msgstr "Deshacer renombrado"
 
 #: file_ops.cpp:490
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to rename:"
-msgstr "Error al expulsar"
+msgstr "Error al renombrar:"
 
 #: file_ops.cpp:501
-#, fuzzy
-#| msgid "Untitled job"
 msgid "Untitled Folder"
-msgstr "Trabajo sin título"
+msgstr "Carpeta sin título"
 
 #: file_ops.cpp:504
-#, fuzzy
-#| msgid "Failed to start downloader"
 msgid "Failed to create folder:"
-msgstr "Error al iniciar la descarga"
+msgstr "Error al crear la carpeta:"
 
 #: file_ops.cpp:504
 msgid "Name already in use"
-msgstr ""
+msgstr "El nombre ya está en uso"
 
 #: file_ops.cpp:510
-#, fuzzy
-#| msgid "New Folder"
 msgid "Undo New Folder"
-msgstr "Nueva carpeta"
+msgstr "Deshacer nueva carpeta"
 
 #: file_ops.cpp:515
 msgid "Calculating folder size…"
-msgstr ""
+msgstr "Calculando tamaño de la carpeta…"
 
 #: file_ops.cpp:533
 msgid "Undo"
-msgstr ""
+msgstr "Deshacer"
 
 #: file_ops.cpp:538
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Undoing…"
-msgstr "Conectando…"
+msgstr "Deshaciendo…"
 
 #: file_ops.cpp:547
-#, fuzzy
-#| msgid "Failed to eject"
 msgid "Failed to undo:"
-msgstr "Error al expulsar"
+msgstr "Error al deshacer:"
 
 #: file_panels.cpp:194
 msgid "Only the owner can change permissions of this item."
-msgstr ""
+msgstr "Solo el propietario puede cambiar los permisos de este elemento."
 
 #: file_panels.cpp:195 file_panels.cpp:231
 msgid "This volume is read-only, permissions cannot be changed."
-msgstr ""
+msgstr "Este volumen es de solo lectura; no se pueden cambiar los permisos."
 
 #: file_panels.cpp:196
 msgid "The item no longer exists."
-msgstr ""
+msgstr "El elemento ya no existe."
 
 #: file_panels.cpp:197
 msgid "Permission denied to change permissions."
-msgstr ""
+msgstr "Permiso denegado para cambiar los permisos."
 
 #: file_panels.cpp:203 main.cpp:976
 msgid "Cannot complete this operation."
-msgstr ""
+msgstr "No se puede completar esta operación."
 
 #: file_panels.cpp:204 main.cpp:977 main.cpp:1271 main.cpp:1388
 msgid "OK"
@@ -844,27 +706,23 @@ msgstr "Aceptar"
 
 #: file_panels.cpp:237
 msgid "is in the Trash. Please restore it first."
-msgstr ""
+msgstr "está en la papelera. Restáuralo primero."
 
 #: file_panels.cpp:240
 msgid "Cannot start"
-msgstr ""
+msgstr "No se puede iniciar"
 
 #: file_panels.cpp:246 file_panels.cpp:251
 msgid "Items in Trash cannot be set as default."
-msgstr ""
+msgstr "Los elementos de la papelera no se pueden establecer como predeterminados."
 
 #: file_panels.cpp:252
-#, fuzzy
-#| msgid "Cannot write configuration file"
 msgid "Cannot write choice to mimeapps.list."
-msgstr "No se puede escribir el archivo de configuración"
+msgstr "No se puede escribir la elección en mimeapps.list."
 
 #: file_panels.cpp:280
-#, fuzzy
-#| msgid "Legacy Applications"
 msgid "Recommended Applications"
-msgstr "Aplicaciones heredadas"
+msgstr "Aplicaciones recomendadas"
 
 #: file_panels.cpp:281 main.cpp:2448
 msgid "Applications"
@@ -872,11 +730,11 @@ msgstr "Aplicaciones"
 
 #: file_panels.cpp:305 file_panels.cpp:403
 msgid "Always open with this application"
-msgstr ""
+msgstr "Abrir siempre con esta aplicación"
 
 #: file_panels.cpp:363
 msgid "No application found to open this item."
-msgstr ""
+msgstr "No se encontró ninguna aplicación para abrir este elemento."
 
 #: file_panels.cpp:408 file_panels.cpp:720 main.cpp:1407 main.cpp:1443
 msgid "Cancel"
@@ -903,8 +761,6 @@ msgid "Read & Write"
 msgstr "Lectura y escritura"
 
 #: file_panels.cpp:559
-#, fuzzy
-#| msgid "Read only"
 msgid "Read Only"
 msgstr "Solo lectura"
 
@@ -914,19 +770,19 @@ msgstr "Sin acceso"
 
 #: file_panels.cpp:598
 msgid "Allow executing file as program"
-msgstr ""
+msgstr "Permitir ejecutar el archivo como programa"
 
 #: file_panels.cpp:601
 msgid "Allowed (click to disable)"
-msgstr ""
+msgstr "Permitido (clic para desactivar)"
 
 #: file_panels.cpp:601
 msgid "Not allowed (click to enable)"
-msgstr ""
+msgstr "No permitido (clic para activar)"
 
 #: file_panels.cpp:609
 msgid "Cannot read file permissions."
-msgstr ""
+msgstr "No se pueden leer los permisos del archivo."
 
 #: file_panels.cpp:721 file_panels.cpp:722 file_panels.cpp:769 main.cpp:2309
 msgid "Rename"
@@ -942,57 +798,43 @@ msgstr "Ubicación"
 
 #: file_panels.cpp:793
 msgid "(Unreadable)"
-msgstr ""
+msgstr "(Ilegible)"
 
 #: file_panels.cpp:793
-#, fuzzy
-#| msgid "Login Items"
 msgid "Original Item"
-msgstr "Elementos de inicio"
+msgstr "Elemento original"
 
 #: file_panels.cpp:797
-#, fuzzy
-#| msgid "Restore Layout"
 msgid "Restore Location"
-msgstr "Restaurar diseño"
+msgstr "Ubicación de restauración"
 
 #: file_panels.cpp:799 views.cpp:741
-#, fuzzy
-#| msgid "Date Created"
 msgid "Created"
-msgstr "Fecha de creación"
+msgstr "Creado"
 
 #: file_panels.cpp:800 views.cpp:742
-#, fuzzy
-#| msgid "Date Modified"
 msgid "Modified"
-msgstr "Fecha de modificación"
+msgstr "Modificado"
 
 #: file_panels.cpp:811
-#, fuzzy
-#| msgid "Permissions"
 msgid "Special Permissions"
-msgstr "Permisos"
+msgstr "Permisos especiales"
 
 #: file_panels.cpp:815
 msgid "None"
 msgstr "Ninguno"
 
 #: file_panels.cpp:817
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Calculating…"
-msgstr "Conectando…"
+msgstr "Calculando…"
 
 #: file_panels.cpp:818 main.cpp:1114 main.cpp:2153
 msgid "Size"
 msgstr "Tamaño"
 
 #: file_panels.cpp:825 file_panels.cpp:831
-#, fuzzy
-#| msgid "Permissions"
 msgid "Permissions:"
-msgstr "Permisos"
+msgstr "Permisos:"
 
 #: file_panels.cpp:832 views.cpp:747
 msgid "Permissions"
@@ -1000,15 +842,15 @@ msgstr "Permisos"
 
 #: file_panels.cpp:834
 msgid "Done"
-msgstr ""
+msgstr "Hecho"
 
 #: gallery.cpp:208
 msgid " left"
-msgstr ""
+msgstr " restantes"
 
 #: gallery.cpp:209
 msgid "Can't be played"
-msgstr ""
+msgstr "No se puede reproducir"
 
 #: glib_support.cpp:48
 msgid "Unknown error"
@@ -1051,8 +893,6 @@ msgid "Files"
 msgstr "Archivos"
 
 #: i18n.hpp:24
-#, fuzzy
-#| msgid "Open"
 msgctxt "menu"
 msgid "Open"
 msgstr "Abrir"
@@ -1087,15 +927,15 @@ msgstr "Cuentas de Internet"
 
 #: main.cpp:120
 msgid "Calculator"
-msgstr ""
+msgstr "Calculadora"
 
 #: main.cpp:120
 msgid "Thousands separators"
-msgstr ""
+msgstr "Separadores de millares"
 
 #: main.cpp:121
 msgid "Angles"
-msgstr ""
+msgstr "Ángulos"
 
 #: main.cpp:148
 msgid "Running"
@@ -1159,7 +999,7 @@ msgstr "Estado"
 
 #: main.cpp:188
 msgid "Subtitle delay +0.2 s"
-msgstr ""
+msgstr "Retardo de subtítulos +0,2 s"
 
 #: main.cpp:192
 msgid "Memory"
@@ -1227,7 +1067,7 @@ msgstr "Tiempo encendido"
 
 #: main.cpp:292
 msgid "CPU"
-msgstr ""
+msgstr "CPU"
 
 #: main.cpp:293
 msgid "CPU LOAD"
@@ -1303,7 +1143,7 @@ msgstr "SWAP"
 
 #: main.cpp:333
 msgid "Enter a path, e.g. ~/Documents"
-msgstr ""
+msgstr "Introduce una ruta, p. ej. ~/Documentos"
 
 #: main.cpp:338
 msgid "Data read/s"
@@ -1334,10 +1174,8 @@ msgid "Total written"
 msgstr "Total escrito"
 
 #: main.cpp:346
-#, fuzzy
-#| msgid "Go to Folder…"
 msgid "Go to Folder"
-msgstr "Ir a la carpeta…"
+msgstr "Ir a la carpeta"
 
 #: main.cpp:350
 msgid "DISK ACTIVITY"
@@ -1405,7 +1243,7 @@ msgstr "No disponible (no se puede leer PSI)"
 
 #: main.cpp:412
 msgid "QuickTime Player"
-msgstr ""
+msgstr "QuickTime Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1429,7 +1267,7 @@ msgstr "usado"
 
 #: main.cpp:493
 msgid "Subtitles (C)"
-msgstr ""
+msgstr "Subtítulos (C)"
 
 #: main.cpp:506
 msgid "Disconnected"
@@ -1441,17 +1279,15 @@ msgstr "Sin dirección IPv4"
 
 #: main.cpp:511 main.cpp:773 main.cpp:1115
 msgid "Library"
-msgstr ""
+msgstr "Biblioteca"
 
 #: main.cpp:512
 msgid "This file can't be played"
-msgstr ""
+msgstr "Este archivo no se puede reproducir"
 
 #: main.cpp:514
-#, fuzzy
-#| msgid "Open in Finder"
 msgid "Finder"
-msgstr "Abrir en Finder"
+msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1483,11 +1319,11 @@ msgstr "Tiempo en ejecución"
 
 #: main.cpp:529
 msgid "No Videos"
-msgstr ""
+msgstr "Sin vídeos"
 
 #: main.cpp:531
 msgid "Open Video…"
-msgstr ""
+msgstr "Abrir vídeo…"
 
 #: main.cpp:532 main.cpp:1115
 msgid "Add Folder…"
@@ -1503,15 +1339,15 @@ msgstr " (finalizado)"
 
 #: main.cpp:550
 msgid "Add Folder to Library…"
-msgstr ""
+msgstr "Añadir carpeta a la biblioteca…"
 
 #: main.cpp:551
 msgid "Open Video… (Ctrl+O)"
-msgstr ""
+msgstr "Abrir vídeo… (Ctrl+O)"
 
 #: main.cpp:554
 msgid "Library (Esc)"
-msgstr ""
+msgstr "Biblioteca (Esc)"
 
 #: main.cpp:568
 msgid "Not permitted"
@@ -1530,14 +1366,12 @@ msgid "Quit"
 msgstr "Finalizar"
 
 #: main.cpp:594
-#, fuzzy
-#| msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately (SIGKILL); unsaved work is lost."
 msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately "
-msgstr "Finalizar pide al proceso que salga (SIGTERM). Forzar la finalización lo detiene de inmediato (SIGKILL); el trabajo sin guardar se pierde."
+msgstr "Salir pide al proceso que termine (SIGTERM). Forzar salida lo detiene de inmediato "
 
 #: main.cpp:608
 msgid "Subtitles: "
-msgstr ""
+msgstr "Subtítulos: "
 
 #: main.cpp:612
 msgid "The target process has exited; no signal was sent."
@@ -1545,7 +1379,7 @@ msgstr "El proceso de destino ya ha finalizado; no se envió ninguna señal."
 
 #: main.cpp:614
 msgid "Subtitle delay %+.1f s"
-msgstr ""
+msgstr "Retardo de subtítulos %+.1f s"
 
 #: main.cpp:614
 msgid "The process identity changed (PID reused); no signal was sent. Select it again."
@@ -1574,19 +1408,19 @@ msgstr "Desactivado"
 
 #: main.cpp:628
 msgid "Add Subtitle File…"
-msgstr ""
+msgstr "Añadir archivo de subtítulos…"
 
 #: main.cpp:630
 msgid "Show Earlier"
-msgstr ""
+msgstr "Mostrar antes"
 
 #: main.cpp:631
 msgid "Show Later"
-msgstr ""
+msgstr "Mostrar después"
 
 #: main.cpp:632
 msgid "Reset Delay"
-msgstr ""
+msgstr "Restablecer retardo"
 
 #: main.cpp:637
 msgid "Do you want to force quit “{name}”?"
@@ -1614,11 +1448,11 @@ msgstr "Otros usuarios"
 
 #: main.cpp:686
 msgid "All Videos"
-msgstr ""
+msgstr "Todos los vídeos"
 
 #: main.cpp:687
 msgid "Recently Played"
-msgstr ""
+msgstr "Reproducidos recientemente"
 
 #: main.cpp:689
 msgid "View"
@@ -1654,39 +1488,39 @@ msgstr "Red"
 
 #: main.cpp:725
 msgid " Result"
-msgstr ""
+msgstr " resultado"
 
 #: main.cpp:725
 msgid " Results"
-msgstr ""
+msgstr " resultados"
 
 #: main.cpp:739
 msgid "Continue Watching"
-msgstr ""
+msgstr "Seguir viendo"
 
 #: main.cpp:740
 msgid "Recently Added"
-msgstr ""
+msgstr "Añadidos recientemente"
 
 #: main.cpp:765
 msgid "Looking for Videos…"
-msgstr ""
+msgstr "Buscando vídeos…"
 
 #: main.cpp:766
 msgid "Nothing in your library matches “"
-msgstr ""
+msgstr "Nada en tu biblioteca coincide con “"
 
 #: main.cpp:767
 msgid "Videos you play appear here."
-msgstr ""
+msgstr "Los vídeos que reproduzcas aparecerán aquí."
 
 #: main.cpp:768
 msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
-msgstr ""
+msgstr "Añade una carpeta con vídeos o abre un archivo. Tu carpeta Vídeos se incluye automáticamente."
 
 #: main.cpp:774 main.cpp:2104
 msgid "home"
-msgstr ""
+msgstr "inicio"
 
 #: main.cpp:775
 msgid "System Monitor Settings"
@@ -1694,17 +1528,15 @@ msgstr "Ajustes del Monitor del Sistema"
 
 #: main.cpp:775
 msgid "all"
-msgstr ""
+msgstr "todos"
 
 #: main.cpp:776
-#, fuzzy
-#| msgid "Recents"
 msgid "recent"
-msgstr "Recientes"
+msgstr "recientes"
 
 #: main.cpp:778
 msgid "Folders"
-msgstr ""
+msgstr "Carpetas"
 
 #: main.cpp:781
 msgid "Every 2 Seconds"
@@ -1720,7 +1552,7 @@ msgstr "Cada segundo"
 
 #: main.cpp:782
 msgid "folder:"
-msgstr ""
+msgstr "carpeta:"
 
 #: main.cpp:794
 msgid "Monitoring"
@@ -1744,15 +1576,15 @@ msgstr "Menú"
 
 #: main.cpp:839 main.cpp:862
 msgid "Video Player"
-msgstr ""
+msgstr "Reproductor de vídeo"
 
 #: main.cpp:849
 msgid "Cancel queued tasks and safely stop operation"
-msgstr ""
+msgstr "Cancelar las tareas en cola y detener la operación de forma segura"
 
 #: main.cpp:852
 msgid "Icon size (Ctrl+scroll)"
-msgstr ""
+msgstr "Tamaño de iconos (Ctrl+desplazar)"
 
 #: main.cpp:860 main.cpp:919
 msgid "File name:"
@@ -1760,23 +1592,23 @@ msgstr "Nombre del archivo:"
 
 #: main.cpp:875
 msgid "“%1” already exists. Do you want to replace it?"
-msgstr ""
+msgstr "Ya existe “%1”. ¿Quieres reemplazarlo?"
 
 #: main.cpp:880
 msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
-msgstr ""
+msgstr "Ya existe un archivo con el mismo nombre en esta ubicación. Si lo reemplazas, se sobrescribirá su contenido actual."
 
 #: main.cpp:883 main.cpp:1627
 msgid "Replace"
-msgstr ""
+msgstr "Reemplazar"
 
 #: main.cpp:906
 msgid "Movies & audio"
-msgstr ""
+msgstr "Películas y audio"
 
 #: main.cpp:908
 msgid "All files"
-msgstr ""
+msgstr "Todos los archivos"
 
 #: main.cpp:912 panels_system.cpp:644
 msgid "Save"
@@ -1788,37 +1620,31 @@ msgstr "Reproducir"
 
 #: main.cpp:923
 msgid "Play from Beginning"
-msgstr ""
+msgstr "Reproducir desde el principio"
 
 #: main.cpp:930
 msgid "Show in Files"
-msgstr ""
+msgstr "Mostrar en Archivos"
 
 #: main.cpp:934
 msgid "Remove from Recently Played"
-msgstr ""
+msgstr "Quitar de reproducidos recientemente"
 
 #: main.cpp:956
-#, fuzzy
-#| msgid "Back (Alt+←)"
 msgid "Back (Alt+Left)"
-msgstr "Atrás (Alt+←)"
+msgstr "Atrás (Alt+Izquierda)"
 
 #: main.cpp:957
-#, fuzzy
-#| msgid "Forward (Alt+→)"
 msgid "Forward (Alt+Right)"
-msgstr "Adelante (Alt+→)"
+msgstr "Adelante (Alt+Derecha)"
 
 #: main.cpp:961
 msgid "View (Ctrl+1, Ctrl+2, Ctrl+3)"
-msgstr ""
+msgstr "Visualización (Ctrl+1, Ctrl+2, Ctrl+3)"
 
 #: main.cpp:962
-#, fuzzy
-#| msgid "Locations"
 msgid "Actions"
-msgstr "Ubicaciones"
+msgstr "Acciones"
 
 #: main.cpp:964 views.cpp:685
 msgid "Empty"
@@ -1826,7 +1652,7 @@ msgstr "Vacío"
 
 #: main.cpp:964
 msgid "Empty Trash (Ctrl+Shift+Delete)"
-msgstr ""
+msgstr "Vaciar la papelera (Ctrl+Mayús+Supr)"
 
 #: main.cpp:965 sidebar.cpp:361
 msgid "Eject"
@@ -1834,127 +1660,111 @@ msgstr "Expulsar"
 
 #: main.cpp:965
 msgid "Eject device (Ctrl+E)"
-msgstr ""
+msgstr "Expulsar dispositivo (Ctrl+E)"
 
 #: main.cpp:1004
 msgid " dropped frames"
-msgstr ""
+msgstr " fotogramas perdidos"
 
 #: main.cpp:1006
 msgid " lines"
-msgstr ""
+msgstr " líneas"
 
 #: main.cpp:1007
 msgid "No subtitles"
-msgstr ""
+msgstr "Sin subtítulos"
 
 #: main.cpp:1010
-#, fuzzy
-#| msgid "No Results"
 msgid "result"
-msgstr "Sin resultados"
+msgstr "resultado"
 
 #: main.cpp:1010
-#, fuzzy
-#| msgid "No Results"
 msgid "results"
-msgstr "Sin resultados"
+msgstr "resultados"
 
 #: main.cpp:1012
 msgid "items selected"
-msgstr ""
+msgstr "elementos seleccionados"
 
 #: main.cpp:1042
-#, fuzzy
-#| msgid "Preparing…"
 msgid "Preparing "
-msgstr "Preparando…"
+msgstr "Preparando "
 
 #: main.cpp:1043
-#, fuzzy
-#| msgid "Copying items…"
 msgid "Copying "
-msgstr "Copiando elementos…"
+msgstr "Copiando "
 
 #: main.cpp:1044
 msgid "Committing "
-msgstr ""
+msgstr "Confirmando "
 
 #: main.cpp:1045
-#, fuzzy
-#| msgid "No input sources."
 msgid "Removing source "
-msgstr "No hay fuentes de entrada."
+msgstr "Eliminando origen "
 
 #: main.cpp:1046
-#, fuzzy
-#| msgid "Reverting in "
 msgid "Restoring "
-msgstr "Se revertirá en "
+msgstr "Restaurando "
 
 #: main.cpp:1047
-#, fuzzy
-#| msgid "Processes"
 msgid "Processing "
-msgstr "Procesos"
+msgstr "Procesando "
 
 #: main.cpp:1049
 msgid "Safely finishing "
-msgstr ""
+msgstr "Terminando de forma segura "
 
 #: main.cpp:1061
 msgid "Video Player Settings"
-msgstr ""
+msgstr "Ajustes del reproductor de vídeo"
 
 #: main.cpp:1072 main.cpp:1328 main.cpp:1919
-#, fuzzy
-#| msgid "Search Fonts"
 msgid "Searching for "
-msgstr "Buscar fuentes"
+msgstr "Buscando "
 
 #: main.cpp:1079
 msgid "Extra Large"
-msgstr ""
+msgstr "Extragrande"
 
 #: main.cpp:1093
 msgid "Remove from Library"
-msgstr ""
+msgstr "Quitar de la biblioteca"
 
 #: main.cpp:1104
 msgid "No folders"
-msgstr ""
+msgstr "Sin carpetas"
 
 #: main.cpp:1109
 msgid "Playback"
-msgstr ""
+msgstr "Reproducción"
 
 #: main.cpp:1110
 msgid "Reopened videos continue from the last position"
-msgstr ""
+msgstr "Los vídeos reabiertos continúan desde la última posición"
 
 #: main.cpp:1110
 msgid "Resume where you left off"
-msgstr ""
+msgstr "Reanudar donde lo dejaste"
 
 #: main.cpp:1111
 msgid "Hardware decoding"
-msgstr ""
+msgstr "Decodificación por hardware"
 
 #: main.cpp:1111
 msgid "Takes effect with the next video"
-msgstr ""
+msgstr "Se aplica con el siguiente vídeo"
 
 #: main.cpp:1113
 msgid "Load automatically"
-msgstr ""
+msgstr "Cargar automáticamente"
 
 #: main.cpp:1113
 msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
-msgstr ""
+msgstr "Archivos de subtítulos con el mismo nombre que el vídeo (Movie.srt, Movie.en.srt)"
 
 #: main.cpp:1114
 msgid "A dark box behind each line"
-msgstr ""
+msgstr "Un recuadro oscuro detrás de cada línea"
 
 #: main.cpp:1114 panels_desktop.cpp:464
 msgid "Background"
@@ -1970,73 +1780,63 @@ msgstr "Esperando a que responda el montaje en la nube."
 
 #: main.cpp:1116
 msgid "Folders are searched for videos, four levels deep."
-msgstr ""
+msgstr "Se buscan vídeos en las carpetas, hasta cuatro niveles de profundidad."
 
 #: main.cpp:1117 main.cpp:1411 main.cpp:1447 main.cpp:1460
 msgid "Cannot open"
-msgstr ""
+msgstr "No se puede abrir"
 
 #: main.cpp:1118
 msgid "You may not have permission to view its contents."
-msgstr ""
+msgstr "Puede que no tengas permiso para ver su contenido."
 
 #: main.cpp:1120
-#, fuzzy
-#| msgid "No networks found."
 msgid "No results found"
-msgstr "No se encontraron redes."
+msgstr "No se encontraron resultados"
 
 #: main.cpp:1121
 msgid "No matches found for "
-msgstr ""
+msgstr "No se encontraron coincidencias para "
 
 #: main.cpp:1121
-#, fuzzy
-#| msgid "Join"
 msgid "in"
-msgstr "Unirse"
+msgstr "en"
 
 #: main.cpp:1123
 msgid "No recent files"
-msgstr ""
+msgstr "Sin archivos recientes"
 
 #: main.cpp:1124
 msgid "Files opened in other applications will appear here."
-msgstr ""
+msgstr "Los archivos abiertos en otras aplicaciones aparecerán aquí."
 
 #: main.cpp:1126
 msgid "Trash is empty"
-msgstr ""
+msgstr "La papelera está vacía"
 
 #: main.cpp:1173
 msgid "No subtitles — drop an .srt file here"
-msgstr ""
+msgstr "Sin subtítulos — suelta aquí un archivo .srt"
 
 #: main.cpp:1177
 msgid "Subtitles off"
-msgstr ""
+msgstr "Subtítulos desactivados"
 
 #: main.cpp:1193
 msgid "File operations in progress"
-msgstr ""
+msgstr "Operaciones de archivos en curso"
 
 #: main.cpp:1193
-#, fuzzy
-#| msgid "Waiting for the cloud mount to respond."
 msgid "Waiting for safe completion before closing."
-msgstr "Esperando a que responda el montaje en la nube."
+msgstr "Esperando una finalización segura antes de cerrar."
 
 #: main.cpp:1194
-#, fuzzy
-#| msgid "Window Menu"
 msgid "Keep Window Open"
-msgstr "Menú de ventana"
+msgstr "Mantener ventana abierta"
 
 #: main.cpp:1195
-#, fuzzy
-#| msgid "Cancel Jobs"
 msgid "Cancel and Close"
-msgstr "Cancelar trabajos"
+msgstr "Cancelar y cerrar"
 
 #: main.cpp:1270
 msgid "Folder not found."
@@ -2048,31 +1848,31 @@ msgstr "no existe."
 
 #: main.cpp:1405 main.cpp:1441
 msgid "is executable, but lacks execute permissions."
-msgstr ""
+msgstr "es ejecutable, pero carece de permisos de ejecución."
 
 #: main.cpp:1406 main.cpp:1442
 msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr ""
+msgstr "Por seguridad, el Finder no ejecuta archivos ejecutables sin permisos de ejecución."
 
 #: main.cpp:1408 main.cpp:1444
 msgid "Make Executable and Open"
-msgstr ""
+msgstr "Hacer ejecutable y abrir"
 
 #: main.cpp:1483
 msgid "To use this item, please drag it out of the Trash or select Put Back."
-msgstr ""
+msgstr "Para usar este elemento, sácalo de la papelera o selecciona Volver a colocar."
 
 #: main.cpp:1483
 msgid "is in the Trash."
-msgstr ""
+msgstr "está en la papelera."
 
 #: main.cpp:1520
 msgid "Permanently delete "
-msgstr ""
+msgstr "Eliminar definitivamente "
 
 #: main.cpp:1523 main.cpp:1571
 msgid "This action cannot be undone."
-msgstr ""
+msgstr "Esta acción no se puede deshacer."
 
 #: main.cpp:1525
 msgid "Delete"
@@ -2080,7 +1880,7 @@ msgstr "Eliminar"
 
 #: main.cpp:1571
 msgid "Are you sure you want to permanently delete items in the Trash?"
-msgstr ""
+msgstr "¿Seguro que quieres eliminar definitivamente los elementos de la papelera?"
 
 #: main.cpp:1573 main.cpp:2222 main.cpp:2422
 msgid "Empty Trash"
@@ -2088,68 +1888,64 @@ msgstr "Vaciar papelera"
 
 #: main.cpp:1581
 msgid "Cannot copy files"
-msgstr ""
+msgstr "No se pueden copiar los archivos"
 
 #: main.cpp:1581
 msgid "Failed to write to clipboard, please try again."
-msgstr ""
+msgstr "Error al escribir en el portapapeles; inténtalo de nuevo."
 
 #: main.cpp:1623
 msgid "Already exists:"
-msgstr ""
+msgstr "Ya existe:"
 
 #: main.cpp:1624
 msgid "An item with the same name already exists in this location."
-msgstr ""
+msgstr "Ya existe un elemento con el mismo nombre en esta ubicación."
 
 #: main.cpp:1625
 msgid "Apply to all duplicate items."
-msgstr ""
+msgstr "Aplicar a todos los elementos duplicados."
 
 #: main.cpp:1626
-#, fuzzy
-#| msgid "Keep Below"
 msgid "Keep Both"
-msgstr "Mantener debajo"
+msgstr "Conservar ambos"
 
 #: main.cpp:1635 main.cpp:1644
 msgid "Cannot paste"
-msgstr ""
+msgstr "No se puede pegar"
 
 #: main.cpp:1635
 msgid "Clipboard contains no files or folders to paste."
-msgstr ""
+msgstr "El portapapeles no contiene archivos ni carpetas que pegar."
 
 #: main.cpp:1644
 msgid "Source item no longer exists or cannot be accessed: "
-msgstr ""
+msgstr "El elemento de origen ya no existe o no se puede acceder a él: "
 
 #: main.cpp:1664
 msgid "Cannot update clipboard"
-msgstr ""
+msgstr "No se puede actualizar el portapapeles"
 
 #: main.cpp:1664
 msgid "File operation finished, but clipboard could not be updated."
-msgstr ""
+msgstr "La operación terminó, pero no se pudo actualizar el portapapeles."
 
 #: main.cpp:1760 panels_system.cpp:240 panels_system.cpp:262
 #: panels_system.cpp:473
 msgid "Change…"
-msgstr ""
+msgstr "Cambiar…"
 
 #: main.cpp:2078
 msgid "Cannot open terminal."
-msgstr ""
+msgstr "No se puede abrir la terminal."
 
 #: main.cpp:2103
-#, fuzzy
-#| msgid "Revert Settings"
 msgid "Finder Settings"
-msgstr "Revertir ajustes"
+msgstr "Ajustes del Finder"
 
 #: main.cpp:2105
 msgid "Last Visited Folder"
-msgstr ""
+msgstr "Última carpeta visitada"
 
 #: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
@@ -2157,7 +1953,7 @@ msgstr "General"
 
 #: main.cpp:2123
 msgid "New window opens:"
-msgstr ""
+msgstr "Las ventanas nuevas abren:"
 
 #: main.cpp:2123 main.cpp:2246 main.cpp:2429
 msgid "Show Hidden Files"
@@ -2165,27 +1961,23 @@ msgstr "Mostrar archivos ocultos"
 
 #: main.cpp:2124
 msgid "Keep folders on top"
-msgstr ""
+msgstr "Mantener carpetas arriba"
 
 #: main.cpp:2125
-#, fuzzy
-#| msgid "Show the Overview"
 msgid "Show Path Bar"
-msgstr "Mostrar la vista general"
+msgstr "Mostrar barra de ruta"
 
 #: main.cpp:2125
 msgid "Show Status Bar"
-msgstr ""
+msgstr "Mostrar barra de estado"
 
 #: main.cpp:2125
 msgid "Window"
-msgstr ""
+msgstr "Ventana"
 
 #: main.cpp:2126
-#, fuzzy
-#| msgid "Settings are read-only"
 msgid "Settings saved in "
-msgstr "Los ajustes son de solo lectura"
+msgstr "Ajustes guardados en "
 
 #: main.cpp:2153
 msgid "Date Modified"
@@ -2193,17 +1985,15 @@ msgstr "Fecha de modificación"
 
 #: main.cpp:2155
 msgid "Sort By: "
-msgstr ""
+msgstr "Ordenar por: "
 
 #: main.cpp:2162
 msgid "Keep Folders on Top"
-msgstr ""
+msgstr "Mantener carpetas arriba"
 
 #: main.cpp:2172
-#, fuzzy
-#| msgid "Volume"
 msgid "Columns"
-msgstr "Volumen"
+msgstr "Columnas"
 
 #: main.cpp:2172 panels_desktop.cpp:563 panels_kde.cpp:697
 msgid "Icons"
@@ -2211,43 +2001,35 @@ msgstr "Iconos"
 
 #: main.cpp:2172
 msgid "List"
-msgstr ""
+msgstr "Lista"
 
 #: main.cpp:2175
-#, fuzzy
-#| msgid "View"
 msgid "View: "
-msgstr "Ver"
+msgstr "Visualización: "
 
 #: main.cpp:2198 panels_printing.cpp:286
 msgid "Default"
 msgstr "Predeterminado"
 
 #: main.cpp:2201
-#, fuzzy
-#| msgid "Add Application…"
 msgid "Other Application…"
-msgstr "Añadir aplicación…"
+msgstr "Otra aplicación…"
 
 #: main.cpp:2203
-#, fuzzy
-#| msgid "Open With"
 msgid "Always Open With"
-msgstr "Abrir con"
+msgstr "Abrir siempre con"
 
 #: main.cpp:2225 main.cpp:2401
 msgid "New Tab"
-msgstr ""
+msgstr "Nueva pestaña"
 
 #: main.cpp:2226 main.cpp:2408
 msgid "New Folder"
 msgstr "Nueva carpeta"
 
 #: main.cpp:2229 main.cpp:2314
-#, fuzzy
-#| msgid "Paste"
 msgid "Paste Item"
-msgstr "Pegar"
+msgstr "Pegar elemento"
 
 #: main.cpp:2233 main.cpp:2375 main.cpp:2413
 msgid "Open in Terminal"
@@ -2258,10 +2040,8 @@ msgid "Copy Path"
 msgstr "Copiar ruta"
 
 #: main.cpp:2236 main.cpp:2373
-#, fuzzy
-#| msgid "Remove from Sidebar"
 msgid "Add to Sidebar"
-msgstr "Quitar de la barra lateral"
+msgstr "Añadir a la barra lateral"
 
 #: main.cpp:2239 main.cpp:2307 main.cpp:2411
 msgid "Get Info"
@@ -2272,20 +2052,16 @@ msgid "Scripts"
 msgstr "Scripts"
 
 #: main.cpp:2271
-#, fuzzy
-#| msgid "Compressing…"
 msgid "Compress…"
-msgstr "Comprimiendo…"
+msgstr "Comprimir…"
 
 #: main.cpp:2277
 msgid "Extract Here"
 msgstr "Descomprimir aquí"
 
 #: main.cpp:2281
-#, fuzzy
-#| msgid "Extracting…"
 msgid "Extract to…"
-msgstr "Descomprimiendo…"
+msgstr "Extraer en…"
 
 #: main.cpp:2302
 msgid "Put Back"
@@ -2308,10 +2084,8 @@ msgid "Tags"
 msgstr "Etiquetas"
 
 #: main.cpp:2327
-#, fuzzy
-#| msgid "Share with FlyDrop"
 msgid "Share with Flydrop"
-msgstr "Compartir con FlyDrop"
+msgstr "Compartir con Flydrop"
 
 #: main.cpp:2355
 msgid "Choose Location…"
@@ -2326,10 +2100,8 @@ msgid "Show in Enclosing Folder"
 msgstr "Mostrar en carpeta contenedora"
 
 #: main.cpp:2374
-#, fuzzy
-#| msgid "Open in Terminal"
 msgid "Open in New Tab"
-msgstr "Abrir en Terminal"
+msgstr "Abrir en pestaña nueva"
 
 #: main.cpp:2378
 msgid "Delete Immediately…"
@@ -2340,48 +2112,40 @@ msgid "Move to Trash"
 msgstr "Mover a la papelera"
 
 #: main.cpp:2402
-#, fuzzy
-#| msgid "Close"
 msgid "Close Tab"
-msgstr "Cerrar"
+msgstr "Cerrar pestaña"
 
 #: main.cpp:2403
 msgid "Hide Tab Bar"
-msgstr ""
+msgstr "Ocultar barra de pestañas"
 
 #: main.cpp:2403
 msgid "Show Tab Bar"
-msgstr ""
+msgstr "Mostrar barra de pestañas"
 
 #: main.cpp:2409
 msgid "Go to Folder…"
 msgstr "Ir a la carpeta…"
 
 #: main.cpp:2417
-#, fuzzy
-#| msgid "Eject"
 msgid "Eject "
-msgstr "Expulsar"
+msgstr "Expulsar "
 
 #: main.cpp:2446
 msgid "Favorites"
 msgstr "Favoritos"
 
 #: main.cpp:2448
-#, fuzzy
-#| msgid "Applications"
 msgid "applications://pulsar"
-msgstr "Aplicaciones"
+msgstr "applications://pulsar"
 
 #: main.cpp:2457
 msgid "Locations"
 msgstr "Ubicaciones"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Ejecting…"
-msgstr "Conectando…"
+msgstr "Expulsando…"
 
 #: main.cpp:2479 panels_system.cpp:1200 panels_system.cpp:1213
 #: panels_system.cpp:1226
@@ -2389,16 +2153,12 @@ msgid "Mount"
 msgstr "Montar"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Connecting…"
 msgid "Mounting…"
-msgstr "Conectando…"
+msgstr "Montando…"
 
 #: main.cpp:2479
-#, fuzzy
-#| msgid "Not connected"
 msgid "Not mounted"
-msgstr "No conectado"
+msgstr "No montado"
 
 #: main.cpp:2480
 msgid "Mounted"
@@ -2406,7 +2166,7 @@ msgstr "Montado"
 
 #: main.cpp:2480
 msgid "Mounted (Read-Only)"
-msgstr ""
+msgstr "Montado (solo lectura)"
 
 #: main.cpp:2486
 msgid "External Devices"
@@ -2417,50 +2177,44 @@ msgid "Cloud"
 msgstr "Cuentas en línea"
 
 #: main.cpp:2501
-#, fuzzy
-#| msgid "Remove Account…"
 msgid "Add Cloud Account…"
-msgstr "Eliminar cuenta…"
+msgstr "Añadir cuenta en la nube…"
 
 #: main.cpp:2501
 msgid "pulsar-cloud://choose"
-msgstr ""
+msgstr "pulsar-cloud://choose"
 
 #: main.cpp:2564
 msgid "Device disconnected, returned to home"
-msgstr ""
+msgstr "Dispositivo desconectado; se volvió al inicio"
 
 #: main.cpp:2568
-#, fuzzy
-#| msgid "Devices"
 msgid "Device is in use"
-msgstr "Dispositivos"
+msgstr "El dispositivo está en uso"
 
 #: main.cpp:2568
 msgid "Please wait for file operations to complete before ejecting."
-msgstr ""
+msgstr "Espera a que terminen las operaciones de archivos antes de expulsar."
 
 #: main.cpp:2583
-#, fuzzy
-#| msgid "Eject"
 msgid "Ejecting "
-msgstr "Expulsar"
+msgstr "Expulsando "
 
 #: main.cpp:2590
 msgid "Eject failed"
-msgstr ""
+msgstr "Error al expulsar"
 
 #: main.cpp:2590
 msgid "was safely ejected and can be removed."
-msgstr ""
+msgstr "se expulsó de forma segura y ya se puede retirar."
 
 #: main.cpp:2590
 msgid "was unmounted and can be removed."
-msgstr ""
+msgstr "se desmontó y ya se puede retirar."
 
 #: main.cpp:2591
 msgid "Cannot eject"
-msgstr ""
+msgstr "No se puede expulsar"
 
 #: main.cpp:2638
 msgid "Remove Account “%1”?"
@@ -2487,32 +2241,24 @@ msgid "Remove from Sidebar"
 msgstr "Quitar de la barra lateral"
 
 #: main.cpp:2719
-#, fuzzy
-#| msgid "Mount"
 msgid "Mounting "
-msgstr "Montar"
+msgstr "Montando "
 
 #: main.cpp:2727
-#, fuzzy
-#| msgid "Mounted"
 msgid "Mount failed"
-msgstr "Montado"
+msgstr "Error al montar"
 
 #: main.cpp:2728
-#, fuzzy
-#| msgid "Unmount"
 msgid "Cannot mount"
-msgstr "Desmontar"
+msgstr "No se puede montar"
 
 #: main.cpp:2734
-#, fuzzy
-#| msgid "Mounted"
 msgid "mounted"
-msgstr "Montado"
+msgstr "montado"
 
 #: main.cpp:3049
 msgid "Cannot change permissions."
-msgstr ""
+msgstr "No se pueden cambiar los permisos."
 
 #: panels.cpp:18 panels_network.cpp:273
 msgid "Wi-Fi"
@@ -2555,10 +2301,8 @@ msgid "Mouse & Touchpad"
 msgstr "Ratón y panel táctil"
 
 #: panels.cpp:41 panels_desktop.cpp:968
-#, fuzzy
-#| msgid "Open Sayri"
 msgid "Sayri"
-msgstr "Abrir Sayri"
+msgstr "Sayri"
 
 #: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
@@ -2594,7 +2338,7 @@ msgstr "Oscuro"
 
 #: panels_desktop.cpp:192
 msgid "Icon & widget style"
-msgstr ""
+msgstr "Estilo de iconos y widgets"
 
 #: panels_desktop.cpp:195 panels_kde.cpp:474
 msgid "Style"
@@ -2726,7 +2470,7 @@ msgstr "Ligero"
 
 #: panels_desktop.cpp:546
 msgid "Antialiasing"
-msgstr ""
+msgstr "Suavizado"
 
 #: panels_desktop.cpp:547
 msgid "Standard (Grayscale)"
@@ -2879,10 +2623,8 @@ msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
 msgstr "Elegir entre macOS 26 Tahoe (Predeterminado) y macOS 27 Golden Gate"
 
 #: panels_desktop.cpp:710
-#, fuzzy
-#| msgid "Smooth Cursor Motion"
 msgid "Smooth Cursor Glide"
-msgstr "Movimiento suave del cursor"
+msgstr "Desplazamiento suave del cursor"
 
 #: panels_desktop.cpp:720
 msgid "Separate Menu Bar Icons"
@@ -3098,79 +2840,67 @@ msgstr "Probar voz"
 
 #: panels_desktop.cpp:959
 msgid "Restart Daemon"
-msgstr ""
+msgstr "Reiniciar demonio"
 
 #: panels_desktop.cpp:976 panels_desktop.cpp:983
 msgid "Install"
-msgstr ""
+msgstr "Instalar"
 
 #: panels_desktop.cpp:979
 msgid "Error: "
 msgstr "Error: "
 
 #: panels_desktop.cpp:990 panels_desktop.cpp:997
-#, fuzzy
-#| msgid "Downloads"
 msgid "Download"
-msgstr "Descargas"
+msgstr "Descargar"
 
 #: panels_desktop.cpp:1004
-#, fuzzy
-#| msgid "Status"
 msgid "Check Status"
-msgstr "Estado"
+msgstr "Comprobar estado"
 
 #: panels_desktop.cpp:1013
 msgid "Whisper CLI (STT Binary)"
-msgstr ""
+msgstr "Whisper CLI (binario STT)"
 
 #: panels_desktop.cpp:1014
 msgid "Piper TTS (TTS Binary)"
-msgstr ""
+msgstr "Piper TTS (binario TTS)"
 
 #: panels_desktop.cpp:1015
-#, fuzzy
-#| msgid "Recognition Model (STT)"
 msgid "Speech Model (STT)"
-msgstr "Modelo de reconocimiento (STT)"
+msgstr "Modelo de voz (STT)"
 
 #: panels_desktop.cpp:1016
 msgid "Neural Voice (TTS)"
-msgstr ""
+msgstr "Voz neuronal (TTS)"
 
 #: panels_desktop.cpp:1017
 msgid "Component Status"
-msgstr ""
+msgstr "Estado de los componentes"
 
 #: panels_desktop.cpp:1020
-#, fuzzy
-#| msgid "General"
 msgid "Generate PIN"
-msgstr "General"
+msgstr "Generar PIN"
 
 #: panels_desktop.cpp:1030
-#, fuzzy
-#| msgid "Status"
 msgid "View Status"
-msgstr "Estado"
+msgstr "Ver estado"
 
 #: panels_desktop.cpp:1039
 msgid "Enable Remote API Server"
-msgstr ""
+msgstr "Activar servidor de API remoto"
 
 #: panels_desktop.cpp:1042
 msgid "Gateway Host Mode"
-msgstr ""
+msgstr "Modo de host de la pasarela"
 
 #: panels_desktop.cpp:1044
 msgid "Mobile Pairing (OTP)"
-msgstr ""
+msgstr "Emparejamiento móvil (OTP)"
 
 #: panels_desktop.cpp:1045
-#, fuzzy
-#| msgid "Show the Overview"
 msgid "Gateways Overview"
-msgstr "Mostrar la vista general"
+msgstr "Resumen de pasarelas"
 
 #: panels_desktop.cpp:1049
 msgid "Enable Sayri Voice Assistant"
@@ -3214,7 +2944,7 @@ msgstr "Palabra de activación"
 
 #: panels_desktop.cpp:1058
 msgid "Live Transcript"
-msgstr ""
+msgstr "Transcripción en vivo"
 
 #: panels_desktop.cpp:1060
 msgid "Assistant Voice"
@@ -3225,14 +2955,12 @@ msgid "Text-to-speech voice model"
 msgstr "Modelo de síntesis de voz"
 
 #: panels_desktop.cpp:1070
-#, fuzzy
-#| msgid "Force Quit"
 msgid "Voice Quality"
-msgstr "Forzar finalización"
+msgstr "Calidad de voz"
 
 #: panels_desktop.cpp:1074
 msgid "Speech Speed"
-msgstr ""
+msgstr "Velocidad de voz"
 
 #: panels_desktop.cpp:1079
 msgid "Recognition Model (STT)"
@@ -3272,7 +3000,7 @@ msgstr "Dejar en blanco para servidores locales"
 
 #: panels_desktop.cpp:1103
 msgid "Agent & System Tools"
-msgstr ""
+msgstr "Herramientas del agente y del sistema"
 
 #: panels_desktop.cpp:1112
 msgid "Interface Style"
@@ -3312,19 +3040,19 @@ msgstr "Cuándo se inicia Sayri automáticamente"
 
 #: panels_desktop.cpp:1122
 msgid "Always on Top"
-msgstr ""
+msgstr "Siempre visible"
 
 #: panels_desktop.cpp:1124
 msgid "Dismiss on Click Outside"
-msgstr ""
+msgstr "Cerrar al hacer clic fuera"
 
 #: panels_desktop.cpp:1130
 msgid "Sayri Gateways & Connect"
-msgstr ""
+msgstr "Pasarelas y conexión de Sayri"
 
 #: panels_desktop.cpp:1131
 msgid "Sayri Downloads & Models"
-msgstr ""
+msgstr "Descargas y modelos de Sayri"
 
 #: panels_desktop.cpp:1132
 msgid "Sayri Voice & Interaction"
@@ -3335,10 +3063,8 @@ msgid "Language Model (LLM Provider)"
 msgstr "Modelo de lenguaje (Proveedor LLM)"
 
 #: panels_desktop.cpp:1134
-#, fuzzy
-#| msgid "Interface Text"
 msgid "Interface & Behavior"
-msgstr "Texto de la interfaz"
+msgstr "Interfaz y comportamiento"
 
 #: panels_desktop.cpp:1152
 msgid "Web"
@@ -3453,10 +3179,8 @@ msgid "Keep these display settings?"
 msgstr "¿Conservar estos ajustes de pantalla?"
 
 #: panels_devices.cpp:524
-#, fuzzy
-#| msgid " seconds"
 msgid " seconds."
-msgstr " segundos"
+msgstr " segundos."
 
 #: panels_devices.cpp:524
 msgid "Reverting in "
@@ -3488,7 +3212,7 @@ msgstr "Las pantallas se colocan una al lado de otra en el orden mostrado."
 
 #: panels_devices.cpp:672
 msgid " — Recommended"
-msgstr ""
+msgstr " — Recomendado"
 
 #: panels_devices.cpp:736
 msgid "Landscape"
@@ -3828,10 +3552,8 @@ msgid "Percentage"
 msgstr "Porcentaje"
 
 #: panels_devices.cpp:1477
-#, fuzzy
-#| msgid "remaining"
 msgid " remaining"
-msgstr "restante"
+msgstr " restantes"
 
 #: panels_devices.cpp:1501
 msgid "Battery Health"
@@ -4759,137 +4481,135 @@ msgstr "Aplica juntos los colores, los iconos, el estilo de Plasma y los cursore
 
 #: panels_kde.cpp:617
 msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
-msgstr ""
+msgstr "Se aplica a todos los escritorios; la pantalla de bloqueo de Plasma conserva su propio fondo."
 
 #: panels_kde.cpp:666
 msgid "Fixed Width"
-msgstr ""
+msgstr "Ancho fijo"
 
 #: panels_kde.cpp:667
 msgid "Small"
-msgstr ""
+msgstr "Pequeño"
 
 #: panels_kde.cpp:668
 msgid "Toolbar"
-msgstr ""
+msgstr "Barra de herramientas"
 
 #: panels_kde.cpp:671
 msgid "Anti-Aliasing"
-msgstr ""
+msgstr "Suavizado"
 
 #: panels_kde.cpp:674
 msgid "Sub-Pixel Rendering"
-msgstr ""
+msgstr "Renderizado de subpíxeles"
 
 #: panels_kde.cpp:675
 msgid "Vertical BGR"
-msgstr ""
+msgstr "BGR vertical"
 
 #: panels_kde.cpp:675
 msgid "Vertical RGB"
-msgstr ""
+msgstr "RGB vertical"
 
 #: panels_kde.cpp:676
 msgid "Applications pick up font changes when they start."
-msgstr ""
+msgstr "Las aplicaciones aplican los cambios de tipografía al iniciarse."
 
 #: panels_kde.cpp:698
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: panels_kde.cpp:720
 msgid "Application Style"
-msgstr ""
+msgstr "Estilo de las aplicaciones"
 
 #: panels_kde.cpp:721
 msgid "Qt widget style; restart apps to see it everywhere"
-msgstr ""
+msgstr "Estilo de widgets de Qt; reinicia las aplicaciones para verlo en todas partes"
 
 #: panels_kde.cpp:724
 msgid "Plasma Style"
-msgstr ""
+msgstr "Estilo de Plasma"
 
 #: panels_kde.cpp:730
 msgid "Panels and widgets"
-msgstr ""
+msgstr "Paneles y widgets"
 
 #: panels_kde.cpp:772
 msgid "Number of Desktops"
-msgstr ""
+msgstr "Número de escritorios"
 
 #: panels_kde.cpp:792
-#, fuzzy
-#| msgid "Desktop"
 msgid "Desktop "
-msgstr "Escritorio"
+msgstr "Escritorio "
 
 #: panels_kde.cpp:816
 msgid "Screen Edges"
-msgstr ""
+msgstr "Bordes de pantalla"
 
 #: panels_kde.cpp:818
 msgid "Touch the top-left corner to open the Overview"
-msgstr ""
+msgstr "Toca la esquina superior izquierda para abrir la vista general"
 
 #: panels_kde.cpp:819
 msgid "Maximize at the Top Edge"
-msgstr ""
+msgstr "Maximizar en el borde superior"
 
 #: panels_kde.cpp:820
 msgid "Drag a window against the top edge to maximize it"
-msgstr ""
+msgstr "Arrastra una ventana contra el borde superior para maximizarla"
 
 #: panels_kde.cpp:821
 msgid "Tile at the Side Edges"
-msgstr ""
+msgstr "Ajustar en los bordes laterales"
 
 #: panels_kde.cpp:822
 msgid "Drag a window against the left or right edge to fill that half"
-msgstr ""
+msgstr "Arrastra una ventana contra el borde izquierdo o derecho para ocupar esa mitad"
 
 #: panels_kde.cpp:823
 msgid "Virtual Desktops"
-msgstr ""
+msgstr "Escritorios virtuales"
 
 #: panels_kde.cpp:825
 msgid "Desktops"
-msgstr ""
+msgstr "Escritorios"
 
 #: panels_kde.cpp:825
 msgid "Rows"
-msgstr ""
+msgstr "Filas"
 
 #: panels_kde.cpp:827
 msgid "Navigation Wraps Around"
-msgstr ""
+msgstr "La navegación es circular"
 
 #: panels_kde.cpp:828
 msgid "Task Switcher"
-msgstr ""
+msgstr "Cambio de tareas"
 
 #: panels_kde.cpp:830
 msgid "Windows on All Desktops"
-msgstr ""
+msgstr "Ventanas de todos los escritorios"
 
 #: panels_kde.cpp:830
 msgid "Windows on the Current Desktop"
-msgstr ""
+msgstr "Ventanas del escritorio actual"
 
 #: panels_kde.cpp:831
 msgid "Show Windows From"
-msgstr ""
+msgstr "Mostrar ventanas de"
 
 #: panels_kde.cpp:832
 msgid "All Screens"
-msgstr ""
+msgstr "Todas las pantallas"
 
 #: panels_kde.cpp:832
 msgid "The Current Screen"
-msgstr ""
+msgstr "La pantalla actual"
 
 #: panels_kde.cpp:836
 msgid "Help, Minimize, Maximize, Close"
-msgstr ""
+msgstr "Ayuda, minimizar, maximizar, cerrar"
 
 #: panels_kde.cpp:838
 msgid "Shade"
@@ -4897,143 +4617,143 @@ msgstr "Enrollar"
 
 #: panels_kde.cpp:842
 msgid "Focus Strictly Under Mouse"
-msgstr ""
+msgstr "Enfocar estrictamente bajo el ratón"
 
 #: panels_kde.cpp:842
 msgid "Focus Under Mouse"
-msgstr ""
+msgstr "Enfocar bajo el ratón"
 
 #: panels_kde.cpp:843
 msgid "New Window Placement"
-msgstr ""
+msgstr "Posición de ventanas nuevas"
 
 #: panels_kde.cpp:843
 msgid "Placement"
-msgstr ""
+msgstr "Posición"
 
 #: panels_kde.cpp:844
 msgid "Maximized"
-msgstr ""
+msgstr "Maximizada"
 
 #: panels_kde.cpp:844
 msgid "Maximizing"
-msgstr ""
+msgstr "Maximizando"
 
 #: panels_kde.cpp:844
 msgid "Minimal Overlapping"
-msgstr ""
+msgstr "Solapamiento mínimo"
 
 #: panels_kde.cpp:844
 msgid "Smart"
-msgstr ""
+msgstr "Inteligente"
 
 #: panels_kde.cpp:845
 msgid "Random"
-msgstr ""
+msgstr "Aleatoria"
 
 #: panels_kde.cpp:845
 msgid "Top-Left Corner"
-msgstr ""
+msgstr "Esquina superior izquierda"
 
 #: panels_kde.cpp:845
 msgid "Under the Pointer"
-msgstr ""
+msgstr "Bajo el puntero"
 
 #: panels_kde.cpp:846
 msgid "Separate Screen Focus"
-msgstr ""
+msgstr "Foco independiente por pantalla"
 
 #: panels_kde.cpp:847
 msgid "Each screen keeps its own focused window"
-msgstr ""
+msgstr "Cada pantalla mantiene su propia ventana enfocada"
 
 #: panels_kde.cpp:861
 msgid "Until"
-msgstr ""
+msgstr "Hasta"
 
 #: panels_kde.cpp:903
 msgid "Show Popups"
-msgstr ""
+msgstr "Mostrar avisos emergentes"
 
 #: panels_kde.cpp:904
 msgid "Show in Do Not Disturb"
-msgstr ""
+msgstr "Mostrar en No molestar"
 
 #: panels_kde.cpp:905
 msgid "Keep in History"
-msgstr ""
+msgstr "Conservar en el historial"
 
 #: panels_kde.cpp:906
 msgid "Show Badges"
-msgstr ""
+msgstr "Mostrar globos de aviso"
 
 #: panels_kde.cpp:906
 msgid "Unread counts on the app's task"
-msgstr ""
+msgstr "Contadores de no leídos en la tarea de la app"
 
 #: panels_kde.cpp:915
 msgid "Notification popups are hidden until you turn this off"
-msgstr ""
+msgstr "Los avisos emergentes se ocultan hasta que lo desactives"
 
 #: panels_kde.cpp:916
 msgid "Critical Notifications in Do Not Disturb"
-msgstr ""
+msgstr "Notificaciones críticas en No molestar"
 
 #: panels_kde.cpp:917
 msgid "Do Not Disturb While Screens Are Mirrored"
-msgstr ""
+msgstr "No molestar con pantallas duplicadas"
 
 #: panels_kde.cpp:918
 msgid "Useful for presentations"
-msgstr ""
+msgstr "Útil para presentaciones"
 
 #: panels_kde.cpp:919
 msgid "Popups"
-msgstr ""
+msgstr "Avisos emergentes"
 
 #: panels_kde.cpp:920 panels_kde.cpp:962
 msgid "Position"
-msgstr ""
+msgstr "Posición"
 
 #: panels_kde.cpp:921
 msgid "Near the Notification Icon"
-msgstr ""
+msgstr "Cerca del icono de notificaciones"
 
 #: panels_kde.cpp:921
 msgid "Top Center"
-msgstr ""
+msgstr "Arriba al centro"
 
 #: panels_kde.cpp:921
 msgid "Top Left"
-msgstr ""
+msgstr "Arriba a la izquierda"
 
 #: panels_kde.cpp:922
 msgid "Bottom Center"
-msgstr ""
+msgstr "Abajo al centro"
 
 #: panels_kde.cpp:922
 msgid "Bottom Left"
-msgstr ""
+msgstr "Abajo a la izquierda"
 
 #: panels_kde.cpp:922
 msgid "Top Right"
-msgstr ""
+msgstr "Arriba a la derecha"
 
 #: panels_kde.cpp:923
 msgid "Bottom Right"
-msgstr ""
+msgstr "Abajo a la derecha"
 
 #: panels_kde.cpp:924
 msgid "Hide After"
-msgstr ""
+msgstr "Ocultar después de"
 
 #: panels_kde.cpp:927
 msgid "Low Priority Popups"
-msgstr ""
+msgstr "Avisos de baja prioridad"
 
 #: panels_kde.cpp:928
 msgid "Application Progress"
-msgstr ""
+msgstr "Progreso de las aplicaciones"
 
 #: panels_kde.cpp:928 panels_printing.cpp:347
 msgid "Jobs"
@@ -5041,163 +4761,163 @@ msgstr "Trabajos"
 
 #: panels_kde.cpp:929
 msgid "Copying files and downloads show their progress"
-msgstr ""
+msgstr "La copia de archivos y las descargas muestran su progreso"
 
 #: panels_kde.cpp:930
 msgid "Badges"
-msgstr ""
+msgstr "Globos de aviso"
 
 #: panels_kde.cpp:930
 msgid "Badges in the Task Manager"
-msgstr ""
+msgstr "Globos de aviso en el gestor de tareas"
 
 #: panels_kde.cpp:942
 msgid "Basic Settings"
-msgstr ""
+msgstr "Ajustes básicos"
 
 #: panels_kde.cpp:956
 msgid "File Search"
-msgstr ""
+msgstr "Búsqueda de archivos"
 
 #: panels_kde.cpp:957
 msgid "File Indexing"
-msgstr ""
+msgstr "Indexado de archivos"
 
 #: panels_kde.cpp:957
 msgid "Find files by name in KRunner and Dolphin"
-msgstr ""
+msgstr "Busca archivos por nombre en KRunner y Dolphin"
 
 #: panels_kde.cpp:958
 msgid "Index File Content"
-msgstr ""
+msgstr "Indexar contenido de archivos"
 
 #: panels_kde.cpp:959
 msgid "Search inside documents, not just names"
-msgstr ""
+msgstr "Busca dentro de los documentos, no solo por nombre"
 
 #: panels_kde.cpp:960
 msgid "Index Hidden Files"
-msgstr ""
+msgstr "Indexar archivos ocultos"
 
 #: panels_kde.cpp:961
 msgid "KRunner"
-msgstr ""
+msgstr "KRunner"
 
 #: panels_kde.cpp:963
 msgid "Center"
-msgstr ""
+msgstr "Centro"
 
 #: panels_kde.cpp:963
 msgid "Top of the Screen"
-msgstr ""
+msgstr "Parte superior de la pantalla"
 
 #: panels_kde.cpp:964
 msgid "Search When Typing on the Desktop"
-msgstr ""
+msgstr "Buscar al escribir en el escritorio"
 
 #: panels_kde.cpp:965
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 #: panels_kde.cpp:966
 msgid "Show Recent Searches"
-msgstr ""
+msgstr "Mostrar búsquedas recientes"
 
 #: panels_kde.cpp:966
 msgid "Suggest Completions"
-msgstr ""
+msgstr "Sugerir finalizaciones"
 
 #: panels_kde.cpp:986
 msgid "Order of the physical buttons"
-msgstr ""
+msgstr "Orden de los botones físicos"
 
 #: panels_kde.cpp:989
 msgid "Clicking Files and Folders"
-msgstr ""
+msgstr "Al hacer clic en archivos y carpetas"
 
 #: panels_kde.cpp:990
 msgid "Opens Them"
-msgstr ""
+msgstr "Los abre"
 
 #: panels_kde.cpp:990
 msgid "Selects Them"
-msgstr ""
+msgstr "Los selecciona"
 
 #: panels_kde.cpp:992
 msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
-msgstr ""
+msgstr "Los dispositivos señaladores se configuran mediante KWin en Wayland, que no está disponible."
 
 #: panels_kde.cpp:1001
 msgid "Scrolling Speed"
-msgstr ""
+msgstr "Velocidad de desplazamiento"
 
 #: panels_kde.cpp:1038
 msgid "Open Shortcut Settings…"
-msgstr ""
+msgstr "Abrir ajustes de atajos…"
 
 #: panels_kde.cpp:1042
 msgid "Plasma's System Settings isn't installed"
-msgstr ""
+msgstr "Los Ajustes del Sistema de Plasma no están instalados"
 
 #: panels_kde.cpp:1042
 msgid "Shortcuts are edited with systemsettings (kcm_keys)."
-msgstr ""
+msgstr "Los atajos se editan con systemsettings (kcm_keys)."
 
 #: panels_kde.cpp:1047
 msgid "Layout Switching"
-msgstr ""
+msgstr "Cambio de distribución"
 
 #: panels_kde.cpp:1048
 msgid "Global"
-msgstr ""
+msgstr "Global"
 
 #: panels_kde.cpp:1048
 msgid "Switch Layouts"
-msgstr ""
+msgstr "Cambiar distribución"
 
 #: panels_kde.cpp:1049
 msgid "Per App"
-msgstr ""
+msgstr "Por aplicación"
 
 #: panels_kde.cpp:1049
 msgid "Per Virtual Desktop"
-msgstr ""
+msgstr "Por escritorio virtual"
 
 #: panels_kde.cpp:1056
 msgid "Repeat Rate"
-msgstr ""
+msgstr "Velocidad de repetición"
 
 #: panels_kde.cpp:1057
 msgid "Characters per second"
-msgstr ""
+msgstr "Caracteres por segundo"
 
 #: panels_kde.cpp:1058
 msgid "Num Lock at Login"
-msgstr ""
+msgstr "Bloq Num al iniciar sesión"
 
 #: panels_kde.cpp:1059
 msgid "Leave Unchanged"
-msgstr ""
+msgstr "Dejar sin cambios"
 
 #: panels_kde.cpp:1062
 msgid "Left Meta"
-msgstr ""
+msgstr "Meta izquierda"
 
 #: panels_kde.cpp:1062
 msgid "Right Meta"
-msgstr ""
+msgstr "Meta derecha"
 
 #: panels_kde.cpp:1072
 msgid "Global shortcuts for Plasma, KWin and apps"
-msgstr ""
+msgstr "Atajos globales para Plasma, KWin y aplicaciones"
 
 #: panels_kde.cpp:1072
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Atajos de teclado"
 
 #: panels_kde.cpp:1072
 msgid "Shortcuts"
-msgstr ""
+msgstr "Atajos"
 
 #: panels_kde.cpp:1086
 msgid "Reduce Animation"
@@ -5209,11 +4929,11 @@ msgstr "Complementos"
 
 #: panels_kde.cpp:1089
 msgid "Shake Cursor to Find It"
-msgstr ""
+msgstr "Agitar el cursor para encontrarlo"
 
 #: panels_kde.cpp:1089
 msgid "The pointer grows while you shake it"
-msgstr ""
+msgstr "El puntero crece mientras lo agitas"
 
 #: panels_kde.cpp:1090
 msgid "Enabled"
@@ -5221,51 +4941,51 @@ msgstr "Activado"
 
 #: panels_kde.cpp:1091
 msgid "Zoom & Colors"
-msgstr ""
+msgstr "Zoom y colores"
 
 #: panels_kde.cpp:1092
 msgid "Meta+= and Meta+- zoom the whole screen"
-msgstr ""
+msgstr "Meta+= y Meta+- amplían toda la pantalla"
 
 #: panels_kde.cpp:1093
 msgid "A lens follows the pointer"
-msgstr ""
+msgstr "Una lupa sigue al puntero"
 
 #: panels_kde.cpp:1093
 msgid "Magnifier"
-msgstr ""
+msgstr "Lupa"
 
 #: panels_kde.cpp:1094
 msgid "Meta+Ctrl+I inverts the screen"
-msgstr ""
+msgstr "Meta+Ctrl+I invierte los colores de la pantalla"
 
 #: panels_kde.cpp:1095
 msgid "Color Blindness Correction"
-msgstr ""
+msgstr "Corrección de daltonismo"
 
 #: panels_kde.cpp:1098
 msgid "Bell"
-msgstr ""
+msgstr "Campanilla"
 
 #: panels_kde.cpp:1098
 msgid "Flash the screen for the system bell"
-msgstr ""
+msgstr "Hacer parpadear la pantalla con la campanilla del sistema"
 
 #: panels_kde.cpp:1098
 msgid "Visual Bell"
-msgstr ""
+msgstr "Campanilla visual"
 
 #: panels_kde.cpp:1099
 msgid "Audible Bell"
-msgstr ""
+msgstr "Campanilla sonora"
 
 #: panels_kde.cpp:1104
 msgid "Gestures"
-msgstr ""
+msgstr "Gestos"
 
 #: panels_kde.cpp:1105
 msgid "Turn these features on and off with keyboard gestures"
-msgstr ""
+msgstr "Activa y desactiva estas funciones con gestos de teclado"
 
 #: panels_kde.cpp:1120 panels_system.cpp:33
 msgid "Clear History…"
@@ -5285,171 +5005,171 @@ msgstr "La lista de archivos usados recientemente se vacía para todas las aplic
 
 #: panels_kde.cpp:1125
 msgid "RecentDocuments"
-msgstr ""
+msgstr "Documentos recientes"
 
 #: panels_kde.cpp:1132 panels_system.cpp:45
 msgid "Empty Trash…"
-msgstr ""
+msgstr "Vaciar la papelera…"
 
 #: panels_kde.cpp:1134
 msgid "All items in the Trash are permanently deleted."
-msgstr ""
+msgstr "Todos los elementos de la papelera se eliminarán definitivamente."
 
 #: panels_kde.cpp:1134
 msgid "Empty the Trash?"
-msgstr ""
+msgstr "¿Vaciar la papelera?"
 
 #: panels_kde.cpp:1136
 msgid "Couldn't empty the Trash"
-msgstr ""
+msgstr "No se pudo vaciar la papelera"
 
 #: panels_kde.cpp:1141 panels_system.cpp:75
 msgid "Screen Lock"
-msgstr ""
+msgstr "Bloqueo de pantalla"
 
 #: panels_kde.cpp:1142
 msgid "After the screen has been idle"
-msgstr ""
+msgstr "Tras un periodo de inactividad de la pantalla"
 
 #: panels_kde.cpp:1142
 msgid "Lock Automatically"
-msgstr ""
+msgstr "Bloquear automáticamente"
 
 #: panels_kde.cpp:1143
 msgid "Lock After"
-msgstr ""
+msgstr "Bloquear después de"
 
 #: panels_kde.cpp:1143
 msgid "Timeout"
-msgstr ""
+msgstr "Tiempo de espera"
 
 #: panels_kde.cpp:1146
 msgid "Lock After Waking From Sleep"
-msgstr ""
+msgstr "Bloquear al salir de reposo"
 
 #: panels_kde.cpp:1147
 msgid "Unlock Without Password For"
-msgstr ""
+msgstr "Desbloquear sin contraseña durante"
 
 #: panels_kde.cpp:1148
 msgid "No Grace Period"
-msgstr ""
+msgstr "Sin periodo de gracia"
 
 #: panels_kde.cpp:1149
 msgid "Right after the screen locks by itself"
-msgstr ""
+msgstr "Justo después de que la pantalla se bloquee sola"
 
 #: panels_kde.cpp:1150 panels_system.cpp:81 panels_system.cpp:82
 msgid "File History"
-msgstr ""
+msgstr "Historial de archivos"
 
 #: panels_kde.cpp:1151
 msgid "Remember Recent Files"
-msgstr ""
+msgstr "Recordar archivos recientes"
 
 #: panels_kde.cpp:1152
 msgid "Activity Tracking"
-msgstr ""
+msgstr "Seguimiento de actividad"
 
 #: panels_kde.cpp:1155
 msgid "Recent documents and apps in launchers"
-msgstr ""
+msgstr "Documentos y aplicaciones recientes en los lanzadores"
 
 #: panels_kde.cpp:1155
 msgid "Remember All Apps"
-msgstr ""
+msgstr "Recordar todas las aplicaciones"
 
 #: panels_kde.cpp:1155
 msgid "Remember Nothing"
-msgstr ""
+msgstr "No recordar nada"
 
 #: panels_kde.cpp:1164
 msgid "Mount Drives When Plugged In"
-msgstr ""
+msgstr "Montar unidades al conectarlas"
 
 #: panels_kde.cpp:1165
 msgid "Mount Drives at Login"
-msgstr ""
+msgstr "Montar unidades al iniciar sesión"
 
 #: panels_kde.cpp:1166
 msgid "Drives that were mounted before"
-msgstr ""
+msgstr "Unidades que estaban montadas antes"
 
 #: panels_kde.cpp:1183
 msgid "Turn Off Screen"
-msgstr ""
+msgstr "Apagar la pantalla"
 
 #: panels_kde.cpp:1186
 msgid "After this much inactivity"
-msgstr ""
+msgstr "Tras este tiempo de inactividad"
 
 #: panels_kde.cpp:1189
 msgid "When Plugged In"
-msgstr ""
+msgstr "Con el cargador conectado"
 
 #: panels_kde.cpp:1193
 msgid "On Battery"
-msgstr ""
+msgstr "Con batería"
 
 #: panels_kde.cpp:1196
 msgid "Shut Down"
-msgstr ""
+msgstr "Apagar"
 
 #: panels_kde.cpp:1196
 msgid "Sleep"
-msgstr ""
+msgstr "Reposo"
 
 #: panels_kde.cpp:1197
 msgid "Do Nothing"
-msgstr ""
+msgstr "No hacer nada"
 
 #: panels_kde.cpp:1197
 msgid "Show Logout Screen"
-msgstr ""
+msgstr "Mostrar pantalla de cierre de sesión"
 
 #: panels_kde.cpp:1198
 msgid "Power Button"
-msgstr ""
+msgstr "Botón de encendido"
 
 #: panels_kde.cpp:1200
 msgid "Closing the Lid"
-msgstr ""
+msgstr "Al cerrar la tapa"
 
 #: panels_kde.cpp:1201
 msgid "Buttons"
-msgstr ""
+msgstr "Botones"
 
 #: panels_kde.cpp:1217
 msgid "Automatic"
-msgstr ""
+msgstr "Automático"
 
 #: panels_kde.cpp:1217
 msgid "Mode"
-msgstr ""
+msgstr "Modo"
 
 #: panels_kde.cpp:1221
 msgid "Times"
-msgstr ""
+msgstr "Horarios"
 
 #: panels_kde.cpp:1227
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #: panels_kde.cpp:1228
 msgid "Always On"
-msgstr ""
+msgstr "Siempre activo"
 
 #: panels_kde.cpp:1228
 msgid "Constant"
-msgstr ""
+msgstr "Constante"
 
 #: panels_kde.cpp:1228
 msgid "Custom Times"
-msgstr ""
+msgstr "Horarios personalizados"
 
 #: panels_kde.cpp:1238
 msgid "Proxy Settings"
-msgstr ""
+msgstr "Ajustes del proxy"
 
 #: panels_kde.cpp:1243
 msgid "HTTP Proxy"
@@ -5473,15 +5193,15 @@ msgstr "Proxy SOCKS"
 
 #: panels_kde.cpp:1247
 msgid "No Proxy For"
-msgstr ""
+msgstr "Sin proxy para"
 
 #: panels_kde.cpp:1247 panels_network.cpp:675
 msgid "localhost, 127.0.0.0/8"
-msgstr ""
+msgstr "localhost, 127.0.0.0/8"
 
 #: panels_kde.cpp:1248
 msgid "Host and port separated by a space, like Plasma writes them."
-msgstr ""
+msgstr "Servidor y puerto separados por un espacio, como los escribe Plasma."
 
 #: panels_kde.cpp:1249 panels_network.cpp:688
 msgid "Automatic Proxy"
@@ -5493,7 +5213,7 @@ msgstr "URL de configuración"
 
 #: panels_kde.cpp:1249
 msgid "Proxy Config Script"
-msgstr ""
+msgstr "Script de configuración del proxy"
 
 #: panels_kde.cpp:1256 panels_network.cpp:697
 msgid "Network Proxy"
@@ -5788,10 +5508,8 @@ msgid "Security"
 msgstr "Seguridad"
 
 #: panels_network.cpp:206
-#, fuzzy
-#| msgid "Couldn't change “"
 msgid "Couldn't join “"
-msgstr "No se pudo cambiar «"
+msgstr "No se pudo unir a “"
 
 #: panels_network.cpp:233
 msgid "Signal"
@@ -5858,10 +5576,8 @@ msgid "Forget"
 msgstr "Olvidar"
 
 #: panels_network.cpp:455
-#, fuzzy
-#| msgid "Forget"
 msgid "Forget “"
-msgstr "Olvidar"
+msgstr "Olvidar “"
 
 #: panels_network.cpp:456
 msgid "Your computer will no longer join this network automatically, and its password is removed."
@@ -5957,7 +5673,7 @@ msgstr "No se pudo cambiar la conexión por cable"
 
 #: panels_network.cpp:604
 msgid "Ethernet ("
-msgstr ""
+msgstr "Ethernet ("
 
 #: panels_network.cpp:618
 msgid "Couldn't change “"
@@ -5997,61 +5713,59 @@ msgstr "Servidores ignorados"
 
 #: panels_network.cpp:707
 msgid "No wired network adapters."
-msgstr ""
+msgstr "No hay adaptadores de red cableada."
 
 #: panels_network.cpp:707
 msgid "Wired"
-msgstr ""
+msgstr "Cableada"
 
 #: panels_network.cpp:708
 msgid "No VPN connections."
-msgstr ""
+msgstr "No hay conexiones VPN."
 
 #: panels_network.cpp:708
 msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
-msgstr ""
+msgstr "Se pueden importar archivos OpenVPN (.ovpn) y WireGuard (.conf)."
 
 #: panels_network.cpp:716
 msgid "Network settings need NetworkManager and its nmcli tool."
-msgstr ""
+msgstr "Los ajustes de red necesitan NetworkManager y su herramienta nmcli."
 
 #: panels_network.cpp:771
 msgid "Bluetooth service not available"
-msgstr ""
+msgstr "Servicio Bluetooth no disponible"
 
 #: panels_network.cpp:809
 msgid "Powered"
-msgstr ""
+msgstr "Encendido"
 
 #: panels_network.cpp:810
 msgid "Discovering"
-msgstr ""
+msgstr "Buscando"
 
 #: panels_network.cpp:821
 msgid "Paired"
-msgstr ""
+msgstr "Emparejado"
 
 #: panels_network.cpp:842
 msgid "Blocked"
-msgstr ""
+msgstr "Bloqueado"
 
 #: panels_network.cpp:859
 msgid "Couldn't change Bluetooth"
-msgstr ""
+msgstr "No se pudo cambiar el Bluetooth"
 
 #: panels_network.cpp:884
 msgid "Couldn't remove the device"
-msgstr ""
+msgstr "No se pudo quitar el dispositivo"
 
 #: panels_network.cpp:890
 msgid "Not Connected"
-msgstr ""
+msgstr "No conectado"
 
 #: panels_network.cpp:891
-#, fuzzy
-#| msgid "Battery"
 msgid "% battery"
-msgstr "Batería"
+msgstr "% de batería"
 
 #: panels_network.cpp:900 panels_system.cpp:1099 panels_system.cpp:1112
 #: panels_system.cpp:1125
@@ -6060,67 +5774,67 @@ msgstr "Conectar"
 
 #: panels_network.cpp:900
 msgid "Couldn't connect"
-msgstr ""
+msgstr "No se pudo conectar"
 
 #: panels_network.cpp:910
 msgid "Forget This Device…"
-msgstr ""
+msgstr "Olvidar este dispositivo…"
 
 #: panels_network.cpp:912
 msgid "You'll need to pair it again to use it with this computer."
-msgstr ""
+msgstr "Tendrás que emparejarlo de nuevo para usarlo con este ordenador."
 
 #: panels_network.cpp:919
 msgid "Couldn't pair"
-msgstr ""
+msgstr "No se pudo emparejar"
 
 #: panels_network.cpp:920
 msgid "Trusted"
-msgstr ""
+msgstr "De confianza"
 
 #: panels_network.cpp:921
 msgid "Paired, but couldn't connect"
-msgstr ""
+msgstr "Emparejado, pero no se pudo conectar"
 
 #: panels_network.cpp:924
 msgid "Pair"
-msgstr ""
+msgstr "Emparejar"
 
 #: panels_network.cpp:933
 msgid "No Bluetooth adapter found"
-msgstr ""
+msgstr "No se encontró ningún adaptador Bluetooth"
 
 #: panels_network.cpp:935
 msgid "Discoverable as “"
-msgstr ""
+msgstr "Visible como “"
 
 #: panels_network.cpp:963
 msgid "My Devices"
-msgstr ""
+msgstr "Mis dispositivos"
 
 #: panels_network.cpp:963
 msgid "No devices are paired with this computer."
-msgstr ""
+msgstr "No hay dispositivos emparejados con este ordenador."
 
 #: panels_network.cpp:964
 msgid "Looking for devices…"
-msgstr ""
+msgstr "Buscando dispositivos…"
 
 #: panels_network.cpp:964
 msgid "Nearby Devices"
-msgstr ""
+msgstr "Dispositivos cercanos"
 
 #: panels_network.cpp:965
 msgid "Devices appear here when they are in pairing mode."
-msgstr ""
+msgstr "Los dispositivos aparecen aquí cuando están en modo de emparejamiento."
 
 #: panels_network.cpp:972
 msgid "Bluetooth Isn't Available"
-msgstr ""
+msgstr "Bluetooth no está disponible"
 
 #: panels_network.cpp:973
 msgid "The BlueZ service (bluetoothd) isn't installed or running."
-msgstr ""
+msgstr "El servicio BlueZ (bluetoothd) no está instalado o no se está ejecutando."
 
 #: panels_printing.cpp:201
 msgid "Held"
@@ -6260,125 +5974,123 @@ msgstr "Instala la biblioteca cliente de CUPS (libcups) para gestionar impresora
 
 #: panels_system.cpp:55
 msgid "Automatic Screen Lock"
-msgstr ""
+msgstr "Bloqueo automático de pantalla"
 
 #: panels_system.cpp:55
 msgid "Locks the screen when it turns off"
-msgstr ""
+msgstr "Bloquea la pantalla cuando se apaga"
 
 #: panels_system.cpp:56
 msgid "Lock Delay"
-msgstr ""
+msgstr "Retardo de bloqueo"
 
 #: panels_system.cpp:57
 msgid "When the Screen Turns Off"
-msgstr ""
+msgstr "Cuando se apaga la pantalla"
 
 #: panels_system.cpp:59
 msgid "Blank Screen Delay"
-msgstr ""
+msgstr "Retardo de pantalla en negro"
 
 #: panels_system.cpp:66
 msgid "Blocks new USB devices while the screen is locked"
-msgstr ""
+msgstr "Bloquea los nuevos dispositivos USB mientras la pantalla está bloqueada"
 
 #: panels_system.cpp:66
 msgid "USB Protection"
-msgstr ""
+msgstr "Protección USB"
 
 #: panels_system.cpp:72 panels_system.cpp:542
 msgid "Touch ID & Face ID"
-msgstr ""
+msgstr "Touch ID y Face ID"
 
 #: panels_system.cpp:76
 msgid "Location"
-msgstr ""
+msgstr "Ubicación"
 
 #: panels_system.cpp:76
 msgid "Location Services"
-msgstr ""
+msgstr "Servicios de localización"
 
 #: panels_system.cpp:77
 msgid "Apps can determine where you are, with your permission"
-msgstr ""
+msgstr "Las aplicaciones pueden saber dónde estás, con tu permiso"
 
 #: panels_system.cpp:78
 msgid "Camera & Microphone"
-msgstr ""
+msgstr "Cámara y micrófono"
 
 #: panels_system.cpp:79
 msgid "Apps can use the camera"
-msgstr ""
+msgstr "Las aplicaciones pueden usar la cámara"
 
 #: panels_system.cpp:79
 msgid "Camera Access"
-msgstr ""
+msgstr "Acceso a la cámara"
 
 #: panels_system.cpp:80
 msgid "Apps can use the microphone"
-msgstr ""
+msgstr "Las aplicaciones pueden usar el micrófono"
 
 #: panels_system.cpp:80
 msgid "Microphone Access"
-msgstr ""
+msgstr "Acceso al micrófono"
 
 #: panels_system.cpp:82
 msgid "Remember recently used files"
-msgstr ""
+msgstr "Recordar archivos usados recientemente"
 
 #: panels_system.cpp:83
 msgid "Keep History"
-msgstr ""
+msgstr "Conservar historial"
 
 #: panels_system.cpp:84
 msgid "Forever"
-msgstr ""
+msgstr "Siempre"
 
 #: panels_system.cpp:86
 msgid "Trash & Temporary Files"
-msgstr ""
+msgstr "Papelera y archivos temporales"
 
 #: panels_system.cpp:87
 msgid "Automatically Delete Trash Content"
-msgstr ""
+msgstr "Eliminar automáticamente el contenido de la papelera"
 
 #: panels_system.cpp:88
 msgid "Automatically Delete Temporary Files"
-msgstr ""
+msgstr "Eliminar automáticamente los archivos temporales"
 
 #: panels_system.cpp:89
 msgid "Delete After"
-msgstr ""
+msgstr "Eliminar después de"
 
 #: panels_system.cpp:93
 msgid "Automatic Problem Reporting"
-msgstr ""
+msgstr "Informe automático de problemas"
 
 #: panels_system.cpp:93
 msgid "Diagnostics"
-msgstr ""
+msgstr "Diagnósticos"
 
 #: panels_system.cpp:94
 msgid "Send reports of technical problems to the distributor"
-msgstr ""
+msgstr "Enviar informes de problemas técnicos al distribuidor"
 
 #: panels_system.cpp:125
 msgid "Screen time and break reminders need GNOME 48 or later."
-msgstr ""
+msgstr "El tiempo de pantalla y los recordatorios de descanso requieren GNOME 48 o posterior."
 
 #: panels_system.cpp:125
 msgid "Wellbeing Isn't Available"
-msgstr ""
+msgstr "Bienestar digital no está disponible"
 
 #: panels_system.cpp:129
-#, fuzzy
-#| msgid "Every Second"
 msgid "Every "
-msgstr "Cada segundo"
+msgstr "Cada "
 
 #: panels_system.cpp:132
 msgid "Healthy screen habits: daily limits and regular breaks."
-msgstr ""
+msgstr "Hábitos saludables con la pantalla: límites diarios y descansos regulares."
 
 #: panels_system.cpp:132
 msgid "Wellbeing"
@@ -6386,335 +6098,331 @@ msgstr "Bienestar"
 
 #: panels_system.cpp:133
 msgid "Screen Time"
-msgstr ""
+msgstr "Tiempo de uso"
 
 #: panels_system.cpp:134
 msgid "Record how long the screen is used"
-msgstr ""
+msgstr "Registrar cuánto tiempo se usa la pantalla"
 
 #: panels_system.cpp:134
 msgid "Screen Time History"
-msgstr ""
+msgstr "Historial de tiempo de uso"
 
 #: panels_system.cpp:135
 msgid "A reminder when the limit is reached"
-msgstr ""
+msgstr "Un recordatorio al alcanzar el límite"
 
 #: panels_system.cpp:135
 msgid "Daily Limit"
-msgstr ""
+msgstr "Límite diario"
 
 #: panels_system.cpp:136
 msgid "Limit"
-msgstr ""
+msgstr "Límite"
 
 #: panels_system.cpp:137
 msgid "Grayscale"
-msgstr ""
+msgstr "Escala de grises"
 
 #: panels_system.cpp:137
 msgid "Turn the screen gray once the limit is reached"
-msgstr ""
+msgstr "Poner la pantalla en gris al alcanzar el límite"
 
 #: panels_system.cpp:138
 msgid "Break Reminders"
-msgstr ""
+msgstr "Recordatorios de descanso"
 
 #: panels_system.cpp:139
 msgid "Eyesight Reminders"
-msgstr ""
+msgstr "Recordatorios para la vista"
 
 #: panels_system.cpp:139
 msgid "Look away from the screen regularly"
-msgstr ""
+msgstr "Aparta la vista de la pantalla con regularidad"
 
 #: panels_system.cpp:140
 msgid "Eyesight Breaks"
-msgstr ""
+msgstr "Descansos para la vista"
 
 #: panels_system.cpp:141
 msgid "Get up and move around"
-msgstr ""
+msgstr "Levántate y muévete"
 
 #: panels_system.cpp:141
 msgid "Movement Reminders"
-msgstr ""
+msgstr "Recordatorios de movimiento"
 
 #: panels_system.cpp:142
 msgid "Movement Breaks"
-msgstr ""
+msgstr "Descansos de movimiento"
 
 #: panels_system.cpp:143
 msgid "Play a sound when a break starts"
-msgstr ""
+msgstr "Reproducir un sonido al empezar un descanso"
 
 #: panels_system.cpp:246
 msgid "Couldn't change the language"
-msgstr ""
+msgstr "No se pudo cambiar el idioma"
 
 #: panels_system.cpp:249
 msgid "Search Languages"
-msgstr ""
+msgstr "Buscar idiomas"
 
 #: panels_system.cpp:258
 msgid "Same as Language"
-msgstr ""
+msgstr "Igual que el idioma"
 
 #: panels_system.cpp:266
 msgid "Search Formats"
-msgstr ""
+msgstr "Buscar formatos"
 
 #: panels_system.cpp:291
 msgid "Your Account"
-msgstr ""
+msgstr "Tu cuenta"
 
 #: panels_system.cpp:292 panels_system.cpp:328
 msgid "Language"
-msgstr ""
+msgstr "Idioma"
 
 #: panels_system.cpp:293
 msgid "Takes effect the next time you log in"
-msgstr ""
+msgstr "Se aplica la próxima vez que inicies sesión"
 
 #: panels_system.cpp:294
 msgid "Formats"
-msgstr ""
+msgstr "Formatos"
 
 #: panels_system.cpp:295
 msgid "Dates, times, numbers and currency"
-msgstr ""
+msgstr "Fechas, horas, números y moneda"
 
 #: panels_system.cpp:301
 msgid "Locale"
-msgstr ""
+msgstr "Configuración regional"
 
 #: panels_system.cpp:306
 msgid "Use My Settings"
-msgstr ""
+msgstr "Usar mis ajustes"
 
 #: panels_system.cpp:311
 msgid "Change the system language?"
-msgstr ""
+msgstr "¿Cambiar el idioma del sistema?"
 
 #: panels_system.cpp:312
 msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
-msgstr ""
+msgstr "La pantalla de inicio de sesión y las cuentas nuevas usarán tu idioma y tus formatos. Se necesitan derechos de administrador."
 
 #: panels_system.cpp:313
 msgid "Change"
-msgstr ""
+msgstr "Cambiar"
 
 #: panels_system.cpp:323
 msgid "Couldn't change the system language"
-msgstr ""
+msgstr "No se pudo cambiar el idioma del sistema"
 
 #: panels_system.cpp:327
 msgid "Login Screen"
-msgstr ""
+msgstr "Pantalla de inicio de sesión"
 
 #: panels_system.cpp:329
 msgid "Keyboard Layout"
-msgstr ""
+msgstr "Distribución del teclado"
 
 #: panels_system.cpp:331
 msgid "Used before anyone logs in and for new users."
-msgstr ""
+msgstr "Se usa antes de que alguien inicie sesión y para los usuarios nuevos."
 
 #: panels_system.cpp:349
 msgid "Couldn't change automatic time"
-msgstr ""
+msgstr "No se pudo cambiar la hora automática"
 
 #: panels_system.cpp:367 panels_system.cpp:376
 msgid "Automatic Date & Time"
-msgstr ""
+msgstr "Fecha y hora automáticas"
 
 #: panels_system.cpp:367
 msgid "Requires internet access"
-msgstr ""
+msgstr "Requiere acceso a internet"
 
 #: panels_system.cpp:368 panels_system.cpp:379
 msgid "Time Zone"
-msgstr ""
+msgstr "Zona horaria"
 
 #: panels_system.cpp:370
 msgid "The clock format follows Region & Language; right-click the panel clock for more options."
-msgstr ""
+msgstr "El formato del reloj sigue a Región e idioma; haz clic derecho en el reloj del panel para más opciones."
 
 #: panels_system.cpp:377
 msgid "Automatic Time Zone"
-msgstr ""
+msgstr "Zona horaria automática"
 
 #: panels_system.cpp:378
 msgid "Requires location services"
-msgstr ""
+msgstr "Requiere servicios de localización"
 
 #: panels_system.cpp:381
 msgid "Clock & Calendar"
-msgstr ""
+msgstr "Reloj y calendario"
 
 #: panels_system.cpp:382
 msgid "AM / PM"
-msgstr ""
+msgstr "AM / PM"
 
 #: panels_system.cpp:382
 msgid "Time Format"
-msgstr ""
+msgstr "Formato de hora"
 
 #: panels_system.cpp:383
 msgid "In the top bar clock"
-msgstr ""
+msgstr "En el reloj de la barra superior"
 
 #: panels_system.cpp:383
 msgid "Week Day"
-msgstr ""
+msgstr "Día de la semana"
 
 #: panels_system.cpp:384
 msgid "Date"
-msgstr ""
+msgstr "Fecha"
 
 #: panels_system.cpp:385
 msgid "Seconds"
-msgstr ""
+msgstr "Segundos"
 
 #: panels_system.cpp:386
 msgid "In the calendar"
-msgstr ""
+msgstr "En el calendario"
 
 #: panels_system.cpp:386
 msgid "Week Numbers"
-msgstr ""
+msgstr "Números de semana"
 
 #: panels_system.cpp:387
 msgid "First Day of the Week"
-msgstr ""
+msgstr "Primer día de la semana"
 
 #: panels_system.cpp:388
 msgid "Language Default"
-msgstr ""
+msgstr "Predeterminado del idioma"
 
 #: panels_system.cpp:388
 msgid "Monday"
-msgstr ""
+msgstr "Lunes"
 
 #: panels_system.cpp:388
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 #: panels_system.cpp:389
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 #: panels_system.cpp:398
 msgid "timedated is not available"
-msgstr ""
+msgstr "timedated no está disponible"
 
 #: panels_system.cpp:401
 msgid "Timezone"
-msgstr ""
+msgstr "Zona horaria"
 
 #: panels_system.cpp:413
 msgid "Couldn't list time zones"
-msgstr ""
+msgstr "No se pudieron listar las zonas horarias"
 
 #: panels_system.cpp:424
 msgid "Couldn't change the time zone"
-msgstr ""
+msgstr "No se pudo cambiar la zona horaria"
 
 #: panels_system.cpp:427
 msgid "Search Cities and Regions"
-msgstr ""
+msgstr "Buscar ciudades y regiones"
 
 #: panels_system.cpp:453
 msgid "Invalid date"
-msgstr ""
+msgstr "Fecha no válida"
 
 #: panels_system.cpp:453
 msgid "Use the form 2025-01-31 18:30."
-msgstr ""
+msgstr "Usa el formato 2025-01-31 18:30."
 
 #: panels_system.cpp:461
 msgid "Couldn't set the time"
-msgstr ""
+msgstr "No se pudo establecer la hora"
 
 #: panels_system.cpp:474
 msgid "YYYY-MM-DD HH:MM"
-msgstr ""
+msgstr "AAAA-MM-DD HH:MM"
 
 #: panels_system.cpp:530
 msgid "Couldn't change automatic login"
-msgstr ""
+msgstr "No se pudo cambiar el inicio de sesión automático"
 
 #: panels_system.cpp:545
-#, fuzzy
-#| msgid "Password"
 msgid "Account & Password"
-msgstr "Contraseña"
+msgstr "Cuenta y contraseña"
 
 #: panels_system.cpp:547
 msgid "Automatic Login"
-msgstr ""
+msgstr "Inicio de sesión automático"
 
 #: panels_system.cpp:547
 msgid "Log in without a password at startup"
-msgstr ""
+msgstr "Iniciar sesión sin contraseña al arrancar"
 
 #: panels_system.cpp:549
 msgid "Biometrics & Presence"
-msgstr ""
+msgstr "Biometría y presencia"
 
 #: panels_system.cpp:566
 msgid " · Administrator"
-msgstr ""
+msgstr " · Administrador"
 
 #: panels_system.cpp:566
 msgid " · Standard account"
-msgstr ""
+msgstr " · Cuenta estándar"
 
 #: panels_system.cpp:572
 msgid "Administrator"
-msgstr ""
+msgstr "Administrador"
 
 #: panels_system.cpp:572
 msgid "Standard"
-msgstr ""
+msgstr "Estándar"
 
 #: panels_system.cpp:608
 msgid "Couldn't change your name"
-msgstr ""
+msgstr "No se pudo cambiar tu nombre"
 
 #: panels_system.cpp:619
 msgid "Couldn't change your picture"
-msgstr ""
+msgstr "No se pudo cambiar tu imagen"
 
 #: panels_system.cpp:643
 msgid "Full Name"
-msgstr ""
+msgstr "Nombre completo"
 
 #: panels_system.cpp:645
 msgid "Change Picture…"
-msgstr ""
+msgstr "Cambiar imagen…"
 
 #: panels_system.cpp:647
 msgid "Account Type"
-msgstr ""
+msgstr "Tipo de cuenta"
 
 #: panels_system.cpp:649
-#, fuzzy
-#| msgid "Password"
 msgid "Change Password…"
-msgstr "Contraseña"
+msgstr "Cambiar contraseña…"
 
 #: panels_system.cpp:651
 msgid "No other users."
-msgstr ""
+msgstr "No hay otros usuarios."
 
 #: panels_system.cpp:659
 msgid "Accounts Service Isn't Running"
-msgstr ""
+msgstr "El servicio de cuentas no se está ejecutando"
 
 #: panels_system.cpp:660
 msgid "User settings need the accountsservice daemon."
-msgstr ""
+msgstr "Los ajustes de usuario necesitan el demonio accountsservice."
 
 #: panels_system.cpp:776 panels_system.cpp:828
 msgid "Device Name"
@@ -6754,7 +6462,7 @@ msgstr "No hay cuentas ni unidades vinculadas actualmente."
 
 #: panels_system.cpp:1095
 msgid "Google"
-msgstr ""
+msgstr "Google"
 
 #: panels_system.cpp:1096
 msgid "Mail, Contacts, Calendars and Documents"
@@ -6762,7 +6470,7 @@ msgstr "Correo, Contactos, Calendarios y Documentos"
 
 #: panels_system.cpp:1108
 msgid "Microsoft 365"
-msgstr ""
+msgstr "Microsoft 365"
 
 #: panels_system.cpp:1109
 msgid "OneDrive, Outlook, Calendars and Contacts"
@@ -6770,7 +6478,7 @@ msgstr "OneDrive, Outlook, Calendarios y Contactos"
 
 #: panels_system.cpp:1121
 msgid "Nextcloud / ownCloud"
-msgstr ""
+msgstr "Nextcloud / ownCloud"
 
 #: panels_system.cpp:1122
 msgid "Files, Calendars, Contacts and Tasks"
@@ -6778,7 +6486,7 @@ msgstr "Archivos, Calendarios, Contactos y Tareas"
 
 #: panels_system.cpp:1134
 msgid "Microsoft Exchange"
-msgstr ""
+msgstr "Microsoft Exchange"
 
 #: panels_system.cpp:1135
 msgid "Corporate Exchange and Office 365 server"
@@ -6921,60 +6629,56 @@ msgid "No Results"
 msgstr "Sin resultados"
 
 #: views.cpp:737
-#, fuzzy
-#| msgid "Decoration"
 msgid "Information"
-msgstr "Decoración"
+msgstr "Información"
 
 #: views.cpp:744
 msgid "Dimensions"
-msgstr ""
+msgstr "Dimensiones"
 
 #: volumes.cpp:30
 msgid "Cannot connect to disk service."
-msgstr ""
+msgstr "No se puede conectar con el servicio de discos."
 
 #: volumes.cpp:49 volumes.cpp:78 volumes.cpp:154
 msgid "The device is disconnected. Please reconnect and try again."
-msgstr ""
+msgstr "El dispositivo está desconectado. Vuelve a conectarlo e inténtalo de nuevo."
 
 #: volumes.cpp:53
 msgid "This disk cannot be safely ejected."
-msgstr ""
+msgstr "Este disco no se puede expulsar de forma segura."
 
 #: volumes.cpp:60
 msgid "This device contains a system partition in use and cannot be ejected."
-msgstr ""
+msgstr "Este dispositivo contiene una partición del sistema en uso y no se puede expulsar."
 
 #: volumes.cpp:73
 msgid "The device is busy. Please close any files or apps using it and try again."
-msgstr ""
+msgstr "El dispositivo está ocupado. Cierra los archivos o aplicaciones que lo usen e inténtalo de nuevo."
 
 #: volumes.cpp:75
 msgid "Authentication is required to perform this action."
-msgstr ""
+msgstr "Se requiere autenticación para realizar esta acción."
 
 #: volumes.cpp:77
 msgid "Disk service is unavailable. Please install and start UDisks2."
-msgstr ""
+msgstr "El servicio de discos no está disponible. Instala e inicia UDisks2."
 
 #: volumes.cpp:79
 msgid "The file system or operation is not supported."
-msgstr ""
+msgstr "El sistema de archivos o la operación no es compatible."
 
 #: volumes.cpp:80
 msgid "Disk operation failed. Please check the connection."
-msgstr ""
+msgstr "La operación de disco falló. Comprueba la conexión."
 
 #: volumes.cpp:116
-#, fuzzy
-#| msgid "Untitled job"
 msgid "Untitled Disk"
-msgstr "Trabajo sin título"
+msgstr "Disco sin título"
 
 #: volumes.cpp:156
 msgid "This partition cannot be mounted."
-msgstr ""
+msgstr "Esta partición no se puede montar."
 
 #: widgets.cpp:485
 msgid "Inspect…"

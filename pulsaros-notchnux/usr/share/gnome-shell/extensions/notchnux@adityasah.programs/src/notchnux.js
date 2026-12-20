@@ -22,6 +22,7 @@ import { ShelfHelper } from './helpers/shelf.js';
 import { WallpaperHelper } from './helpers/wallpaper.js';
 import { Vinyl, AlbumArtDisc, Knob, RingMeter, AnalogClock, EqBars, CameraView, ACCENT, AMBER, setAccent, accentHex, accentRgbStr } from './helpers/widgets.js';
 import { ConfigStore, TAB_DEFS, FEATURE_DEFS, blurPreset } from './helpers/config.js';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // Configuration constants
 // Minimum idle width. _pillWidth() measures the actual content (clock + battery
@@ -430,8 +431,8 @@ export const NotchNux = GObject.registerClass({
                     this._activeTab = 'shelf';
                     let files = this._shelf.getFiles();
                     let latest = files[files.length - 1];
-                    let preview = latest ? latest.name : 'Item';
-                    let badge = (type === 'image') ? `📷 Image Staged`
+                    let preview = latest ? latest.name : _('Item');
+                    let badge = (type === 'image') ? _('📷 Image Staged')
                               : (type === 'file') ? `📁 ${preview}`
                               : `📋 ${preview.length > 20 ? preview.slice(0, 20) + '…' : preview}`;
 
@@ -1138,7 +1139,7 @@ export const NotchNux = GObject.registerClass({
             return;
         }
         for (let action of shown) {
-            let label = (action?.label || 'Open').toString();
+            let label = (action?.label || _('Open')).toString();
             let btn = new St.Button({
                 style_class: 'nook-notif-peek-action',
                 label,
@@ -1174,7 +1175,7 @@ export const NotchNux = GObject.registerClass({
         // shown, and in what order, is driven by user config below.
         this._tabs = {};
         for (let t of TAB_DEFS)
-            this._tabs[t.id] = { label: t.label, icon: t.icon };
+            this._tabs[t.id] = { label: _(t.label), icon: t.icon };
         // Ordered list of *visible* tab ids (config order, enabled only) — the
         // carousel and forward/back navigation walk this list.
         this._tabOrder = this._config.visibleTabs;
@@ -1352,12 +1353,12 @@ export const NotchNux = GObject.registerClass({
             return item;
         };
 
-        addAction('Lock', 'system-lock-screen-symbolic', 'lock-screen');
-        addAction('Suspend', 'media-playback-pause-symbolic', 'suspend');
+        addAction(_('Lock'), 'system-lock-screen-symbolic', 'lock-screen');
+        addAction(_('Suspend'), 'media-playback-pause-symbolic', 'suspend');
         this._powerMenu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        addAction('Log Out…', 'system-log-out-symbolic', 'logout');
-        addAction('Restart…', 'view-refresh-symbolic', 'restart');
-        addAction('Power Off…', 'system-shutdown-symbolic', 'power-off');
+        addAction(_('Log Out…'), 'system-log-out-symbolic', 'logout');
+        addAction(_('Restart…'), 'view-refresh-symbolic', 'restart');
+        addAction(_('Power Off…'), 'system-shutdown-symbolic', 'power-off');
     }
 
     _destroyPowerMenu() {
@@ -2428,8 +2429,8 @@ export const NotchNux = GObject.registerClass({
         // Coerce to string defensively: if mpris ever hands back an un-unwrapped
         // GLib.Variant, passing it as an St.Label `text:` throws and takes the
         // whole render (and thus expand) down with it.
-        let title = String(info.hasMedia ? info.title : 'Nothing playing');
-        let artist = String(info.hasMedia ? info.artist : 'Start something in your player');
+        let title = String(info.hasMedia ? info.title : _('Nothing playing'));
+        let artist = String(info.hasMedia ? info.artist : _('Start something in your player'));
         if (title.length > 44) title = title.substring(0, 42) + '…';
         if (artist.length > 48) artist = artist.substring(0, 46) + '…';
         mid.add_child(new St.Label({ text: title, style_class: 'nook-track-title' }));
@@ -2501,7 +2502,7 @@ export const NotchNux = GObject.registerClass({
         knobCol.add_child(knobStack);
         let scrollHint = new St.BoxLayout({ style_class: 'nook-scroll-hint', x_align: Clutter.ActorAlign.CENTER });
         scrollHint.add_child(new St.Icon({ icon_name: 'input-mouse-symbolic', icon_size: 11, y_align: Clutter.ActorAlign.CENTER }));
-        scrollHint.add_child(new St.Label({ text: 'SCROLL', y_align: Clutter.ActorAlign.CENTER }));
+        scrollHint.add_child(new St.Label({ text: _('SCROLL'), y_align: Clutter.ActorAlign.CENTER }));
         knobCol.add_child(scrollHint);
         body.add_child(knobCol);
 
@@ -2811,7 +2812,7 @@ export const NotchNux = GObject.registerClass({
         let devCard = new St.BoxLayout({ style_class: 'nook-devices-card', orientation: Clutter.Orientation.VERTICAL, x_expand: true });
         // Header row: eyebrow on the left, Bluetooth radio toggle on the right.
         let devHead = new St.BoxLayout({ style_class: 'nook-devices-head', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
-        devHead.add_child(new St.Label({ text: 'DEVICES', style_class: 'nook-card-eyebrow',
+        devHead.add_child(new St.Label({ text: _('DEVICES'), style_class: 'nook-card-eyebrow',
             x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
         let btOn = this._system.getBluetoothPowered();
         let btToggle = new St.Button({
@@ -2833,17 +2834,17 @@ export const NotchNux = GObject.registerClass({
         // showing only "This device" until the next 3s poll.
         let devices = this._system.getBluetoothDevices(() => this._scheduleTrayReRender());
         let bat = this._system.getBatteryInfo();
-        let rows = [{ name: 'This device', icon: 'battery-good-symbolic', pct: bat.percentage }];
+        let rows = [{ name: _('This device'), icon: 'battery-good-symbolic', pct: bat.percentage }];
         // Show every paired/connected accessory inline (like the pair overlay,
         // minus live scanning) so the user can connect straight from the card.
         // The list grows with content and scrolls past ~4 rows.
         for (let d of devices)
             rows.push({ name: d.name, icon: d.icon, pct: d.percentage,
-                status: d.connected ? 'Connected' : 'Paired',
+                status: d.connected ? _('Connected') : _('Paired'),
                 // Carry the fields needed to toggle the connection on click.
                 dbusPath: d.dbusPath, connected: d.connected, bluetooth: true });
         if (rows.length === 1)
-            rows.push({ name: 'No wireless devices', icon: 'bluetooth-disconnected-symbolic', pct: null });
+            rows.push({ name: _('No wireless devices'), icon: 'bluetooth-disconnected-symbolic', pct: null });
 
         // Rows are added straight to the card (a ScrollView collapses to zero
         // height in this side-by-side layout). To keep the card compact we cap
@@ -2863,7 +2864,7 @@ export const NotchNux = GObject.registerClass({
         let addDevInner = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         addDevInner.add_child(new St.Icon({ icon_name: 'list-add-symbolic', icon_size: 14,
             style_class: 'nook-add-icon', y_align: Clutter.ActorAlign.CENTER }));
-        addDevInner.add_child(new St.Label({ text: 'Add device…', style_class: 'nook-add-label',
+        addDevInner.add_child(new St.Label({ text: _('Add device…'), style_class: 'nook-add-label',
             x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
         addDev.set_child(addDevInner);
         addDev.connect('clicked', () => this._openBluetoothScanOverlay());
@@ -2921,7 +2922,7 @@ export const NotchNux = GObject.registerClass({
         let muted = this._system.isMuted;
         // TOP arm — Sound (cavity on its bottom edge).
         let top = mkArm(muted ? 'audio-volume-muted-symbolic' : 'audio-volume-high-symbolic',
-            muted ? 'Muted' : 'Sound', muted ? 'Off' : `${this._system.volume}%`, muted, 'top', () => {
+            muted ? _('Muted') : _('Sound'), muted ? _('Off') : `${this._system.volume}%`, muted, 'top', () => {
             this._system.setMuted(!this._system.isMuted); this._renderActiveTab();
         });
         top.set_size(ARM_W, ARM_H);
@@ -2929,21 +2930,21 @@ export const NotchNux = GObject.registerClass({
 
         // BOTTOM arm — Focus (cavity on its top edge).
         let bottom = mkArm(isDnd ? 'notifications-disabled-symbolic' : 'preferences-system-notifications-symbolic',
-            'Focus', isDnd ? 'On' : 'Off', isDnd, 'bottom', () => {
+            _('Focus'), isDnd ? _('On') : _('Off'), isDnd, 'bottom', () => {
             dndSettings.set_boolean('show-banners', isDnd); this._renderActiveTab();
         });
         bottom.set_size(ARM_W, ARM_H);
         bottom.set_position(Math.round(cx - ARM_W / 2), Math.round(cy + halfC + GAP));
 
         // LEFT arm — Screenshot (cavity on its right edge).
-        let left = mkArm('accessories-screenshot-symbolic', 'Shot', 'Capture', false, 'left', () => {
+        let left = mkArm('accessories-screenshot-symbolic', _('Shot'), _('Capture'), false, 'left', () => {
             this._collapseImmediately(); Main.screenshotUI.open();
         });
         left.set_size(V_ARM_W, V_ARM_H);
         left.set_position(Math.round(cx - halfC - GAP - V_ARM_W), Math.round(cy - V_ARM_H / 2));
 
         // RIGHT arm — Lock (cavity on its left edge).
-        let right = mkArm('preferences-desktop-screensaver-symbolic', 'Lock', 'Screen', false, 'right', () => {
+        let right = mkArm('preferences-desktop-screensaver-symbolic', _('Lock'), _('Screen'), false, 'right', () => {
             this._collapseImmediately(); Main.screenShield.lock(true);
         });
         right.set_size(V_ARM_W, V_ARM_H);
@@ -3089,7 +3090,7 @@ export const NotchNux = GObject.registerClass({
         // hotspot are explicit controls now; the network list below handles
         // connecting to individual networks.
         let head = new St.BoxLayout({ style_class: 'nook-wifi-head', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
-        head.add_child(new St.Label({ text: 'WIFI', style_class: 'nook-card-eyebrow',
+        head.add_child(new St.Label({ text: _('WIFI'), style_class: 'nook-card-eyebrow',
             x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
 
         // Hotspot button — only meaningful while WiFi is on.
@@ -3104,15 +3105,13 @@ export const NotchNux = GObject.registerClass({
             hotBtn.reactive = false;
             this._system.setHotspotEnabled(!info.hotspot, (ok, detail) => {
                 if (ok && detail && detail.ssid)
-                    Main.notify('NotchNux Hotspot',
-                        `SSID: ${detail.ssid}\nPassword: ${detail.password}`);
+                    Main.notify(_('NotchNux Hotspot'),
+                        _('SSID: %s\nPassword: %s').format(detail.ssid, detail.password));
                 // Warn when the client had to be dropped: this adapter can only
                 // share a channel for AP+client on 2.4 GHz, and we were on 5 GHz.
                 if (ok && detail && detail.concurrent === false)
-                    Main.notify('NotchNux Hotspot',
-                        'Wi-Fi was on a 5 GHz channel, which can\'t host a hotspot. ' +
-                        'The hotspot started on 2.4 GHz and the Wi-Fi connection was dropped ' +
-                        '(this adapter has a single radio).');
+                    Main.notify(_('NotchNux Hotspot'),
+                        _('Wi-Fi was on a 5 GHz channel, which can\'t host a hotspot. The hotspot started on 2.4 GHz and the Wi-Fi connection was dropped (this adapter has a single radio).'));
                 this._scheduleTrayReRender();
             });
         });
@@ -3142,12 +3141,12 @@ export const NotchNux = GObject.registerClass({
             let statusIcon = info.hotspot ? 'network-wireless-hotspot-symbolic'
                 : info.enabled ? 'network-wireless-signal-none-symbolic'
                 : 'network-wireless-offline-symbolic';
-            let primary = !info.enabled ? 'Wi-Fi Off'
-                : info.hotspot ? 'Hotspot'
-                : 'Not connected';
-            let secondary = !info.enabled ? 'Off'
-                : info.hotspot ? 'Sharing'
-                : 'On';
+            let primary = !info.enabled ? _('Wi-Fi Off')
+                : info.hotspot ? _('Hotspot')
+                : _('Not connected');
+            let secondary = !info.enabled ? _('Off')
+                : info.hotspot ? _('Sharing')
+                : _('On');
             let statusRow = new St.BoxLayout({ style_class: 'nook-wifi-row', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
             statusRow.add_child(new St.Icon({ icon_name: statusIcon, icon_size: 16, style_class: 'nook-wifi-icon', y_align: Clutter.ActorAlign.CENTER }));
             statusRow.add_child(new St.Label({ text: primary, style_class: 'nook-wifi-name', x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
@@ -3177,7 +3176,7 @@ export const NotchNux = GObject.registerClass({
             let addNetInner = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
             addNetInner.add_child(new St.Icon({ icon_name: 'list-add-symbolic', icon_size: 14,
                 style_class: 'nook-add-icon', y_align: Clutter.ActorAlign.CENTER }));
-            addNetInner.add_child(new St.Label({ text: 'Add network…', style_class: 'nook-add-label',
+            addNetInner.add_child(new St.Label({ text: _('Add network…'), style_class: 'nook-add-label',
                 x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
             addNet.set_child(addNetInner);
             addNet.connect('clicked', () => this._openWifiScanOverlay());
@@ -3202,7 +3201,7 @@ export const NotchNux = GObject.registerClass({
         // The connected network is just a normal row marked "Connected" (no
         // percentage readout); other rows are clickable to switch to them.
         if (net.connected)
-            inner.add_child(new St.Label({ text: 'Connected',
+            inner.add_child(new St.Label({ text: _('Connected'),
                 style_class: 'nook-wifi-net-sub', y_align: Clutter.ActorAlign.CENTER }));
         row.set_child(inner);
         if (!net.connected) {
@@ -3211,10 +3210,10 @@ export const NotchNux = GObject.registerClass({
                 this._system.activateSavedWifi(net.uuid, (ok, err) => {
                     if (!ok) {
                         row.reactive = true;
-                        Main.notify('NotchNux Wi-Fi',
+                        Main.notify(_('NotchNux Wi-Fi'),
                             err === 'not in range'
-                                ? `${net.ssid} is not in range`
-                                : `Could not connect to ${net.ssid}` + (err ? `: ${err}` : ''));
+                                ? _('%s is not in range').format(net.ssid)
+                                : (err ? _('Could not connect to %s: %s').format(net.ssid, err) : _('Could not connect to %s').format(net.ssid)));
                     }
                     this._scheduleTrayReRender();
                 });
@@ -3325,10 +3324,10 @@ export const NotchNux = GObject.registerClass({
     // nearby devices, refreshing on a timer. Tapping a device pairs+connects it.
     _openBluetoothScanOverlay() {
         let ov = this._openScanOverlay({
-            title: 'Add Bluetooth Device',
+            title: _('Add Bluetooth Device'),
             onClose: () => this._system.stopBluetoothDiscovery(),
         });
-        ov.setStatus('Scanning…');
+        ov.setStatus(_('Scanning…'));
 
         // Ensure the adapter is on, then begin discovery.
         this._system.setBluetoothRadio(true, () => {
@@ -3344,7 +3343,7 @@ export const NotchNux = GObject.registerClass({
             let devices = this._system.getDiscoveredBluetoothDevices();
             ov.body.destroy_all_children();
             if (devices.length === 0) {
-                ov.body.add_child(new St.Label({ text: 'Searching for nearby devices…',
+                ov.body.add_child(new St.Label({ text: _('Searching for nearby devices…'),
                     style_class: 'nook-scan-empty' }));
                 return;
             }
@@ -3357,9 +3356,9 @@ export const NotchNux = GObject.registerClass({
                     style_class: 'nook-scan-row-icon', y_align: Clutter.ActorAlign.CENTER }));
                 inner.add_child(new St.Label({ text: d.name, style_class: 'nook-scan-row-name',
                     x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
-                let sub = busy ? 'Pairing…'
-                    : d.connected ? 'Connected'
-                    : d.paired ? 'Paired' : '';
+                let sub = busy ? _('Pairing…')
+                    : d.connected ? _('Connected')
+                    : d.paired ? _('Paired') : '';
                 inner.add_child(new St.Label({ text: sub, style_class: 'nook-scan-row-sub',
                     y_align: Clutter.ActorAlign.CENTER }));
                 row.set_child(inner);
@@ -3370,8 +3369,8 @@ export const NotchNux = GObject.registerClass({
                         this._system.pairBluetoothDevice(d.dbusPath, (ok, err) => {
                             pairing.delete(d.dbusPath);
                             if (!ok)
-                                Main.notify('NotchNux Bluetooth',
-                                    `Could not pair ${d.name}` + (err ? `: ${err}` : ''));
+                                Main.notify(_('NotchNux Bluetooth'),
+                                    err ? _('Could not pair %s: %s').format(d.name, err) : _('Could not pair %s').format(d.name));
                             if (this._scanOverlay === ov) refresh();
                             // Reflect the new connection in the card behind.
                             this._scheduleTrayReRender();
@@ -3394,8 +3393,8 @@ export const NotchNux = GObject.registerClass({
     // timer. Secure APs reveal an inline password field; open APs connect on
     // tap. A saved profile for the SSID is reused rather than duplicated.
     _openWifiScanOverlay() {
-        let ov = this._openScanOverlay({ title: 'Add Wi-Fi Network' });
-        ov.setStatus('Scanning…');
+        let ov = this._openScanOverlay({ title: _('Add Wi-Fi Network') });
+        ov.setStatus(_('Scanning…'));
         this._system.requestWifiScan(() => {});
 
         // Which SSID currently has its password field expanded (only one at a
@@ -3408,7 +3407,7 @@ export const NotchNux = GObject.registerClass({
             let aps = this._system.getWifiAccessPoints();
             ov.body.destroy_all_children();
             if (aps.length === 0) {
-                ov.body.add_child(new St.Label({ text: 'Looking for networks…',
+                ov.body.add_child(new St.Label({ text: _('Looking for networks…'),
                     style_class: 'nook-scan-empty' }));
                 return;
             }
@@ -3430,7 +3429,7 @@ export const NotchNux = GObject.registerClass({
                 if (ap.secure)
                     inner.add_child(new St.Icon({ icon_name: 'channel-secure-symbolic', icon_size: 12,
                         style_class: 'nook-scan-row-lock', y_align: Clutter.ActorAlign.CENTER }));
-                let sub = busy ? 'Connecting…' : ap.active ? 'Connected' : '';
+                let sub = busy ? _('Connecting…') : ap.active ? _('Connected') : '';
                 if (sub)
                     inner.add_child(new St.Label({ text: sub, style_class: 'nook-scan-row-sub',
                         y_align: Clutter.ActorAlign.CENTER }));
@@ -3443,10 +3442,10 @@ export const NotchNux = GObject.registerClass({
                     this._system.connectWifi(ap.ssid, password, (ok, err) => {
                         connecting.delete(ap.ssid);
                         if (!ok)
-                            Main.notify('NotchNux Wi-Fi',
+                            Main.notify(_('NotchNux Wi-Fi'),
                                 err === 'not in range'
-                                    ? `${ap.ssid} is not in range`
-                                    : `Could not connect to ${ap.ssid}` + (err ? `: ${err}` : ''));
+                                    ? _('%s is not in range').format(ap.ssid)
+                                    : (err ? _('Could not connect to %s: %s').format(ap.ssid, err) : _('Could not connect to %s').format(ap.ssid)));
                         if (ok) this._closeScanOverlay();
                         else if (this._scanOverlay === ov) refresh();
                         this._scheduleTrayReRender();
@@ -3467,11 +3466,11 @@ export const NotchNux = GObject.registerClass({
                 if (ap.secure && expanded === ap.ssid && !busy) {
                     let pwRow = new St.BoxLayout({ style_class: 'nook-scan-pw', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
                     let entry = new St.Entry({ style_class: 'nook-scan-entry',
-                        hint_text: 'Password', can_focus: true, x_expand: true });
+                        hint_text: _('Password'), can_focus: true, x_expand: true });
                     entry.clutter_text.set_password_char('●');
                     entry.clutter_text.connect('activate', () => connect(entry.get_text()));
                     let go = new St.Button({ style_class: 'nook-scan-connect', reactive: true, can_focus: true });
-                    go.set_child(new St.Label({ text: 'Connect' }));
+                    go.set_child(new St.Label({ text: _('Connect') }));
                     go.connect('clicked', () => connect(entry.get_text()));
                     pwRow.add_child(entry);
                     pwRow.add_child(go);
@@ -3518,7 +3517,7 @@ export const NotchNux = GObject.registerClass({
         if (!statusArea) return null;
 
         let card = new St.BoxLayout({ style_class: 'nook-tray-mirror', orientation: Clutter.Orientation.VERTICAL, x_expand: true });
-        card.add_child(new St.Label({ text: 'MENU BAR', style_class: 'nook-card-eyebrow' }));
+        card.add_child(new St.Label({ text: _('MENU BAR'), style_class: 'nook-card-eyebrow' }));
         let iconRow = new St.BoxLayout({ style_class: 'nook-tray-mirror-row', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
 
         // Every indicator we *can* mirror is collected here as { id, label }
@@ -3588,7 +3587,7 @@ export const NotchNux = GObject.registerClass({
         this._config.publishTrayMirrorItems(catalog);
 
         if (!shown) {
-            iconRow.add_child(new St.Label({ text: 'No indicators',
+            iconRow.add_child(new St.Label({ text: _('No indicators'),
                 style_class: 'nook-tray-mirror-empty', y_align: Clutter.ActorAlign.CENTER }));
         }
         // Keep TOP BAR indicators strictly inside the notch.
@@ -3975,7 +3974,7 @@ export const NotchNux = GObject.registerClass({
         let cond = new St.BoxLayout({ style_class: 'nook-cond-col', orientation: Clutter.Orientation.VERTICAL, x_expand: true });
         let locRow = new St.BoxLayout({ style_class: 'nook-loc-row', orientation: Clutter.Orientation.HORIZONTAL });
         locRow.add_child(new St.Icon({ icon_name: 'find-location-symbolic', icon_size: 14, y_align: Clutter.ActorAlign.CENTER }));
-        locRow.add_child(new St.Label({ text: w.city || 'Locating…', y_align: Clutter.ActorAlign.CENTER }));
+        locRow.add_child(new St.Label({ text: w.city || _('Locating…'), y_align: Clutter.ActorAlign.CENTER }));
         let refreshWx = new St.Button({ style_class: 'nook-weather-icon-btn', reactive: true, y_align: Clutter.ActorAlign.CENTER });
         refreshWx.set_child(new St.Icon({ icon_name: 'view-refresh-symbolic', icon_size: 13 }));
         refreshWx.connect('clicked', () => this._weather.updateWeather());
@@ -3986,7 +3985,7 @@ export const NotchNux = GObject.registerClass({
         tempRow.add_child(new St.Label({ text: w.temp || '--°', style_class: 'nook-temp', x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
         tempRow.add_child(new St.Icon({ icon_name: w.icon || 'weather-few-clouds-symbolic', icon_size: 52, style_class: 'nook-cond-icon', y_align: Clutter.ActorAlign.CENTER }));
         cond.add_child(tempRow);
-        cond.add_child(new St.Label({ text: w.condition || 'No Data', style_class: 'nook-cond-text' }));
+        cond.add_child(new St.Label({ text: w.condition || _('No Data'), style_class: 'nook-cond-text' }));
         cond.add_child(new St.Label({ text: `H:${w.high}  L:${w.low}`, style_class: 'nook-cond-hl' }));
 
         // Detail grid: humidity / wind / sunrise / sunset.
@@ -3999,10 +3998,10 @@ export const NotchNux = GObject.registerClass({
             r.add_child(new St.Label({ text: value, style_class: 'nook-wx-value', y_align: Clutter.ActorAlign.CENTER }));
             return r;
         };
-        dl.attach(mkStat('weather-showers-symbolic', 'Humidity', w.humidity), 0, 0, 1, 1);
-        dl.attach(mkStat('weather-windy-symbolic', 'Wind', w.wind), 1, 0, 1, 1);
-        dl.attach(mkStat('daytime-sunrise-symbolic', 'Sunrise', w.sunrise), 0, 1, 1, 1);
-        dl.attach(mkStat('daytime-sunset-symbolic', 'Sunset', w.sunset), 1, 1, 1, 1);
+        dl.attach(mkStat('weather-showers-symbolic', _('Humidity'), w.humidity), 0, 0, 1, 1);
+        dl.attach(mkStat('weather-windy-symbolic', _('Wind'), w.wind), 1, 0, 1, 1);
+        dl.attach(mkStat('daytime-sunrise-symbolic', _('Sunrise'), w.sunrise), 0, 1, 1, 1);
+        dl.attach(mkStat('daytime-sunset-symbolic', _('Sunset'), w.sunset), 1, 1, 1, 1);
         cond.add_child(dGrid);
         top.add_child(cond);
         panel.add_child(top);
@@ -4026,7 +4025,7 @@ export const NotchNux = GObject.registerClass({
 
         if (!this._media.available) {
             panel.add_child(new St.Label({
-                text: 'GStreamer is unavailable — camera/mic capture can’t start.',
+                text: _('GStreamer is unavailable — camera/mic capture can’t start.'),
                 style_class: 'nook-studio-error' }));
             this._contentContainer.add_child(panel);
             return;
@@ -4053,7 +4052,7 @@ export const NotchNux = GObject.registerClass({
         let recBtn = new St.Button({ style_class: 'nook-studio-rec', reactive: true, can_focus: true });
         let recVideoOn = this._media.isRecording && this._media.recordingKind === 'video';
         this._studioVideoRecBtn = recBtn;
-        recBtn.set_child(this._mkRecLabel(recVideoOn, 'Record'));
+        recBtn.set_child(this._mkRecLabel(recVideoOn, _('Record')));
         if (recVideoOn) recBtn.add_style_class_name('nook-studio-rec-on');
         recBtn.connect('clicked', () => this._toggleStudioVideoRecord());
         recBtn.reactive = !!this._selectedCam;
@@ -4067,12 +4066,12 @@ export const NotchNux = GObject.registerClass({
                 this._selectedCam = dev;
                 this._startStudioPreview();
                 this._syncStudioButtons();
-            }, 'No camera'));
+            }, _('No camera')));
         mid.add_child(this._mkStudioPicker('audio-input-microphone-symbolic', mics, this._selectedMic,
             (dev) => {
                 this._selectedMic = dev;
                 this._syncStudioButtons();
-            }, 'No microphone'));
+            }, _('No microphone')));
         row.add_child(mid);
 
         // ---- Right: audio recorder square ----
@@ -4090,7 +4089,7 @@ export const NotchNux = GObject.registerClass({
         let audBtn = new St.Button({ style_class: 'nook-studio-rec', reactive: true, can_focus: true });
         let recAudioOn = this._media.isRecording && this._media.recordingKind === 'audio';
         this._studioAudioRecBtn = audBtn;
-        audBtn.set_child(this._mkRecLabel(recAudioOn, 'Record'));
+        audBtn.set_child(this._mkRecLabel(recAudioOn, _('Record')));
         if (recAudioOn) audBtn.add_style_class_name('nook-studio-rec-on');
         audBtn.connect('clicked', () => this._toggleStudioAudioRecord());
         audBtn.reactive = !!this._selectedMic;
@@ -4125,7 +4124,7 @@ export const NotchNux = GObject.registerClass({
     _mkRecLabel(on, idle) {
         let box = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_align: Clutter.ActorAlign.CENTER });
         box.add_child(new St.Widget({ style_class: 'nook-studio-rec-dot' }));
-        box.add_child(new St.Label({ text: on ? 'Stop' : idle, y_align: Clutter.ActorAlign.CENTER }));
+        box.add_child(new St.Label({ text: on ? _('Stop') : idle, y_align: Clutter.ActorAlign.CENTER }));
         return box;
     }
 
@@ -4185,10 +4184,10 @@ export const NotchNux = GObject.registerClass({
         if (!this._media) return;
         if (this._media.isRecording && this._media.recordingKind === 'video') {
             this._media.stopRecording();
-            Main.notify('NotchNux', 'Video saved to Videos.');
+            Main.notify(_('NotchNux'), _('Video saved to Videos.'));
         } else if (!this._media.isRecording && this._selectedCam) {
             let path = this._media.startVideoRecording(this._selectedCam, this._selectedMic);
-            if (!path) Main.notify('NotchNux', 'Could not start recording.');
+            if (!path) Main.notify(_('NotchNux'), _('Could not start recording.'));
         }
         this._syncStudioButtons();
     }
@@ -4197,10 +4196,10 @@ export const NotchNux = GObject.registerClass({
         if (!this._media) return;
         if (this._media.isRecording && this._media.recordingKind === 'audio') {
             this._media.stopRecording();
-            Main.notify('NotchNux', 'Recording saved to Music.');
+            Main.notify(_('NotchNux'), _('Recording saved to Music.'));
         } else if (!this._media.isRecording && this._selectedMic) {
             let path = this._media.startAudioRecording(this._selectedMic);
-            if (!path) Main.notify('NotchNux', 'Could not start recording.');
+            if (!path) Main.notify(_('NotchNux'), _('Could not start recording.'));
         }
         this._syncStudioButtons();
     }
@@ -4215,14 +4214,14 @@ export const NotchNux = GObject.registerClass({
 
         if (this._studioVideoRecBtn) {
             let on = rec && kind === 'video';
-            this._studioVideoRecBtn.set_child(this._mkRecLabel(on, 'Record'));
+            this._studioVideoRecBtn.set_child(this._mkRecLabel(on, _('Record')));
             this._studioVideoRecBtn.reactive = !!this._selectedCam && (!rec || on);
             if (on) this._studioVideoRecBtn.add_style_class_name('nook-studio-rec-on');
             else this._studioVideoRecBtn.remove_style_class_name('nook-studio-rec-on');
         }
         if (this._studioAudioRecBtn) {
             let on = rec && kind === 'audio';
-            this._studioAudioRecBtn.set_child(this._mkRecLabel(on, 'Record'));
+            this._studioAudioRecBtn.set_child(this._mkRecLabel(on, _('Record')));
             this._studioAudioRecBtn.reactive = !!this._selectedMic && (!rec || on);
             if (on) this._studioAudioRecBtn.add_style_class_name('nook-studio-rec-on');
             else this._studioAudioRecBtn.remove_style_class_name('nook-studio-rec-on');
@@ -4298,7 +4297,7 @@ export const NotchNux = GObject.registerClass({
         // (see _refreshCalendarAgenda) instead of tearing down the whole tab.
         this._calPanel = panel;
         this._calAgenda = this._buildCalendarAgenda({
-            title: this._dayKey(selected) === this._dayKey(new Date()) ? 'Today' : 'Events',
+            title: this._dayKey(selected) === this._dayKey(new Date()) ? _('Today') : _('Events'),
             days: 45,
             selectedDate: selected,
             fullHeight: true
@@ -4320,7 +4319,7 @@ export const NotchNux = GObject.registerClass({
             return false;
         let selected = this._startOfDay(this._selectedCalendarDate ?? new Date());
         let fresh = this._buildCalendarAgenda({
-            title: this._dayKey(selected) === this._dayKey(new Date()) ? 'Today' : 'Events',
+            title: this._dayKey(selected) === this._dayKey(new Date()) ? _('Today') : _('Events'),
             days: 45,
             selectedDate: selected,
             fullHeight: true
@@ -4498,7 +4497,7 @@ export const NotchNux = GObject.registerClass({
             let meta = this._unpackVariantMap(attrs);
             return {
                 id: String(id),
-                title: String(title || 'Untitled event'),
+                title: String(title || _('Untitled event')),
                 location: String(meta.location ?? ''),
                 start,
                 end,
@@ -4564,7 +4563,7 @@ export const NotchNux = GObject.registerClass({
                 let col = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_align: Clutter.ActorAlign.CENTER });
                 let weekday = new St.Label({ style_class: 'nook-date-weekday', x_align: Clutter.ActorAlign.CENTER });
                 let number = new St.Label({ style_class: 'nook-date-number', x_align: Clutter.ActorAlign.CENTER });
-                let todayTag = new St.Label({ text: 'TODAY', style_class: 'nook-date-today', x_align: Clutter.ActorAlign.CENTER });
+                let todayTag = new St.Label({ text: _('TODAY'), style_class: 'nook-date-today', x_align: Clutter.ActorAlign.CENTER });
                 col.add_child(weekday);
                 col.add_child(number);
                 col.add_child(todayTag);
@@ -4700,7 +4699,7 @@ export const NotchNux = GObject.registerClass({
     }
 
     _buildCalendarAgenda(options = {}) {
-        let title = options.title ?? 'Today';
+        let title = options.title ?? _('Today');
         let days = options.days ?? 14;
         let selectedDate = this._startOfDay(options.selectedDate ?? new Date());
         let outer = new St.BoxLayout({
@@ -4728,8 +4727,8 @@ export const NotchNux = GObject.registerClass({
             let emptyIcon = new St.Icon({ icon_name: 'x-office-calendar-symbolic', icon_size: 24, style_class: 'nook-calendar-empty-icon', x_align: Clutter.ActorAlign.CENTER });
             emptyIcon.set_style(`color: rgba(${accentRgbStr()}, 0.75);`);
             empty.add_child(emptyIcon);
-            empty.add_child(new St.Label({ text: 'No events for this day', style_class: 'nook-calendar-empty-title', x_align: Clutter.ActorAlign.CENTER }));
-            empty.add_child(new St.Label({ text: 'Scroll the dates to check another day.', style_class: 'nook-calendar-empty-sub', x_align: Clutter.ActorAlign.CENTER }));
+            empty.add_child(new St.Label({ text: _('No events for this day'), style_class: 'nook-calendar-empty-title', x_align: Clutter.ActorAlign.CENTER }));
+            empty.add_child(new St.Label({ text: _('Scroll the dates to check another day.'), style_class: 'nook-calendar-empty-sub', x_align: Clutter.ActorAlign.CENTER }));
             list.add_child(empty);
         } else {
             let grouped = this._groupEventsByDay(events);
@@ -4744,7 +4743,7 @@ export const NotchNux = GObject.registerClass({
                     time.add_child(new St.Label({ text: ev.allDay ? 'day' : this._fmtEventTime(ev.end), style_class: 'nook-calendar-end' }));
                     row.add_child(time);
                     let text = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
-                    text.add_child(new St.Label({ text: this._ellipsize(ev.title || 'Untitled event', 42), style_class: 'nook-calendar-event-title' }));
+                    text.add_child(new St.Label({ text: this._ellipsize(ev.title || _('Untitled event'), 42), style_class: 'nook-calendar-event-title' }));
                     if (ev.location)
                         text.add_child(new St.Label({ text: this._ellipsize(ev.location, 56), style_class: 'nook-calendar-event-location' }));
                     row.add_child(text);
@@ -4781,7 +4780,7 @@ export const NotchNux = GObject.registerClass({
                 if (!evEnd || Number.isNaN(evEnd.getTime()))
                     evEnd = evStart;
                 out.push({
-                    title: String(ev.summary ?? ev.title ?? ev.name ?? 'Untitled event'),
+                    title: String(ev.summary ?? ev.title ?? ev.name ?? _('Untitled event')),
                     location: String(ev.location ?? ''),
                     start: evStart,
                     end: evEnd,
@@ -4851,8 +4850,8 @@ export const NotchNux = GObject.registerClass({
             let key = this._dayKey(ev.start);
             let group = groups.find(g => g.key === key);
             if (!group) {
-                let label = key === todayKey ? 'Today' :
-                    key === tomorrowKey ? 'Tomorrow' :
+                let label = key === todayKey ? _('Today') :
+                    key === tomorrowKey ? _('Tomorrow') :
                     ev.start.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
                 group = { key, label, events: [] };
                 groups.push(group);
@@ -4894,7 +4893,7 @@ export const NotchNux = GObject.registerClass({
         // Header: "Notifications" + count badge · Clear all.
         let header = new St.BoxLayout({ style_class: 'nook-alerts-header', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         let titleBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
-        titleBox.add_child(new St.Label({ text: 'Notifications', style_class: 'nook-alerts-title', y_align: Clutter.ActorAlign.CENTER }));
+        titleBox.add_child(new St.Label({ text: _('Notifications'), style_class: 'nook-alerts-title', y_align: Clutter.ActorAlign.CENTER }));
         if (messages.length > 0) {
             let badge = new St.Bin({ style_class: 'nook-alerts-badge', y_align: Clutter.ActorAlign.CENTER });
             badge.set_style(`background-color: ${accentHex()};`);
@@ -4905,7 +4904,7 @@ export const NotchNux = GObject.registerClass({
         let clearBtn = new St.Button({ style_class: 'nook-clear-btn', reactive: true, y_align: Clutter.ActorAlign.CENTER });
         let clearRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         clearRow.add_child(new St.Icon({ icon_name: 'edit-clear-all-symbolic', icon_size: 13, y_align: Clutter.ActorAlign.CENTER }));
-        clearRow.add_child(new St.Label({ text: 'Clear all', y_align: Clutter.ActorAlign.CENTER }));
+        clearRow.add_child(new St.Label({ text: _('Clear all'), y_align: Clutter.ActorAlign.CENTER }));
         clearBtn.set_child(clearRow);
         clearBtn.connect('clicked', () => { this._clearNotifications(); this._renderActiveTab(); });
         header.add_child(clearBtn);
@@ -4924,8 +4923,8 @@ export const NotchNux = GObject.registerClass({
         } else {
             let empty = new St.BoxLayout({ style_class: 'nook-alerts-empty', orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_expand: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER });
             empty.add_child(new St.Icon({ icon_name: 'preferences-system-notifications-symbolic', icon_size: 30, style_class: 'nook-alerts-empty-icon', x_align: Clutter.ActorAlign.CENTER }));
-            empty.add_child(new St.Label({ text: 'You’re all caught up', style_class: 'nook-alerts-empty-title', x_align: Clutter.ActorAlign.CENTER }));
-            empty.add_child(new St.Label({ text: 'New notifications will land here.', style_class: 'nook-alerts-empty-sub', x_align: Clutter.ActorAlign.CENTER }));
+            empty.add_child(new St.Label({ text: _('You’re all caught up'), style_class: 'nook-alerts-empty-title', x_align: Clutter.ActorAlign.CENTER }));
+            empty.add_child(new St.Label({ text: _('New notifications will land here.'), style_class: 'nook-alerts-empty-sub', x_align: Clutter.ActorAlign.CENTER }));
             panel.add_child(empty);
         }
 
@@ -5211,7 +5210,7 @@ export const NotchNux = GObject.registerClass({
             // Transient/resident flags vary by shell; a missing flag means show.
             if (notification && notification.acknowledged) return;
 
-            let title = (notification?.title || source?.title || 'Notification').toString();
+            let title = (notification?.title || source?.title || _('Notification')).toString();
             let body = (notification?.body || '').toString();
             let gicon = notification?.gicon ?? notification?.icon ??
                         source?.icon ?? source?.gicon ?? null;
@@ -5450,7 +5449,7 @@ export const NotchNux = GObject.registerClass({
                 for (let n of notifs) {
                     if (n?.acknowledged) continue;
                     out.push({
-                        title: (n.title || source.title || 'Notification').toString(),
+                        title: (n.title || source.title || _('Notification')).toString(),
                         body: (n.body || '').toString()
                     });
                 }
@@ -5501,7 +5500,7 @@ export const NotchNux = GObject.registerClass({
         let header = new St.BoxLayout({ style_class: 'nook-shelf-header', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         let titleBox = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         titleBox.add_child(new St.Icon({ icon_name: 'document-send-symbolic', icon_size: 16, style_class: 'nook-shelf-header-icon', y_align: Clutter.ActorAlign.CENTER }));
-        titleBox.add_child(new St.Label({ text: 'FlyDrop Shelf', style_class: 'nook-shelf-title', y_align: Clutter.ActorAlign.CENTER }));
+        titleBox.add_child(new St.Label({ text: _('FlyDrop Shelf'), style_class: 'nook-shelf-title', y_align: Clutter.ActorAlign.CENTER }));
         if (files.length > 0) {
             let badge = new St.Bin({ style_class: 'nook-shelf-badge', y_align: Clutter.ActorAlign.CENTER });
             badge.set_style(`background-color: ${accentHex()};`);
@@ -5516,7 +5515,7 @@ export const NotchNux = GObject.registerClass({
         let dlBtn = new St.Button({ style_class: 'nook-shelf-hdr-btn', reactive: true, y_align: Clutter.ActorAlign.CENTER });
         let dlRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         dlRow.add_child(new St.Icon({ icon_name: 'folder-download-symbolic', icon_size: 13, y_align: Clutter.ActorAlign.CENTER }));
-        dlRow.add_child(new St.Label({ text: 'Downloads', y_align: Clutter.ActorAlign.CENTER }));
+        dlRow.add_child(new St.Label({ text: _('Downloads'), y_align: Clutter.ActorAlign.CENTER }));
         dlBtn.set_child(dlRow);
         dlBtn.connect('clicked', () => this._shelf.openDownloadsFolder());
         headerActions.add_child(dlBtn);
@@ -5531,7 +5530,7 @@ export const NotchNux = GObject.registerClass({
             let clearBtn = new St.Button({ style_class: 'nook-clear-btn', reactive: true, y_align: Clutter.ActorAlign.CENTER });
             let clearRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
             clearRow.add_child(new St.Icon({ icon_name: 'edit-clear-all-symbolic', icon_size: 13, y_align: Clutter.ActorAlign.CENTER }));
-            clearRow.add_child(new St.Label({ text: 'Clear', y_align: Clutter.ActorAlign.CENTER }));
+            clearRow.add_child(new St.Label({ text: _('Clear'), y_align: Clutter.ActorAlign.CENTER }));
             clearBtn.set_child(clearRow);
             clearBtn.connect('clicked', () => { this._shelf.clearShelf(); this._renderActiveTab(); });
             headerActions.add_child(clearBtn);
@@ -5585,8 +5584,8 @@ export const NotchNux = GObject.registerClass({
         topRow.add_child(new St.Icon({ icon_name: iconName, icon_size: 16, y_align: Clutter.ActorAlign.CENTER, style_class: 'nook-flydrop-icon' }));
 
         let title = t.isCompleted
-            ? (t.success ? '✓ Transfer completed!' : `✕ Transfer failed: ${t.message || ''}`)
-            : `${t.currentFile || 'Transferring…'} (${t.progressPercent || 0}%)`;
+            ? (t.success ? _('✓ Transfer completed!') : _('✕ Transfer failed: %s').format(t.message || ''))
+            : `${t.currentFile || _('Transferring…')} (${t.progressPercent || 0}%)`;
         let label = new St.Label({ text: title, style_class: 'nook-flydrop-title', x_expand: true, y_align: Clutter.ActorAlign.CENTER });
         label.clutter_text.ellipsize = Pango.EllipsizeMode.MIDDLE;
         this._transferStatusLabel = label;
@@ -5612,16 +5611,16 @@ export const NotchNux = GObject.registerClass({
     _buildNearbyDevicesBar(devices) {
         let box = new St.BoxLayout({ style_class: 'nook-flydrop-devices-box', orientation: Clutter.Orientation.VERTICAL, x_expand: true });
         let head = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
-        head.add_child(new St.Label({ text: 'Nearby Devices (FlyDrop / LocalSend)', style_class: 'nook-share-title', x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
+        head.add_child(new St.Label({ text: _('Nearby Devices (FlyDrop / LocalSend)'), style_class: 'nook-share-title', x_expand: true, y_align: Clutter.ActorAlign.CENTER }));
 
         let scanBtn = new St.Button({ style_class: 'nook-scan-btn', reactive: true, y_align: Clutter.ActorAlign.CENTER });
         let scanRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         scanRow.add_child(new St.Icon({ icon_name: 'view-refresh-symbolic', icon_size: 12, y_align: Clutter.ActorAlign.CENTER }));
-        scanRow.add_child(new St.Label({ text: 'Scan', y_align: Clutter.ActorAlign.CENTER }));
+        scanRow.add_child(new St.Label({ text: _('Scan'), y_align: Clutter.ActorAlign.CENTER }));
         scanBtn.set_child(scanRow);
         scanBtn.connect('clicked', () => {
             this._shelf.triggerScan();
-            this._flashShareStatus('Scanning for FlyDrop devices…');
+            this._flashShareStatus(_('Scanning for FlyDrop devices…'));
         });
         head.add_child(scanBtn);
         box.add_child(head);
@@ -5714,23 +5713,23 @@ export const NotchNux = GObject.registerClass({
         inner.add_child(new St.Icon({ icon_name: 'document-send-symbolic',
             icon_size: spacious ? 30 : 22, style_class: 'nook-shelf-drop-icon',
             x_align: Clutter.ActorAlign.CENTER }));
-        inner.add_child(new St.Label({ text: 'Drop files here to stage or send',
+        inner.add_child(new St.Label({ text: _('Drop files here to stage or send'),
             style_class: 'nook-shelf-drop-title', x_align: Clutter.ActorAlign.CENTER }));
-        inner.add_child(new St.Label({ text: 'Drag into notch · Click to browse · Paste from clipboard',
+        inner.add_child(new St.Label({ text: _('Drag into notch · Click to browse · Paste from clipboard'),
             style_class: 'nook-shelf-drop-sub', x_align: Clutter.ActorAlign.CENTER }));
 
         let pasteBtn = new St.Button({ style_class: 'nook-shelf-paste', reactive: true, can_focus: false,
             x_align: Clutter.ActorAlign.CENTER });
         let pasteRow = new St.BoxLayout({ orientation: Clutter.Orientation.HORIZONTAL });
         pasteRow.add_child(new St.Icon({ icon_name: 'edit-paste-symbolic', icon_size: 12, y_align: Clutter.ActorAlign.CENTER }));
-        pasteRow.add_child(new St.Label({ text: 'Paste from clipboard', y_align: Clutter.ActorAlign.CENTER }));
+        pasteRow.add_child(new St.Label({ text: _('Paste from clipboard'), y_align: Clutter.ActorAlign.CENTER }));
         pasteBtn.set_child(pasteRow);
         pasteBtn.set_style(`color: ${accentHex()};`);
         pasteBtn.connect('clicked', () => {
             this._shelf.pasteFilesFromClipboard((added) => {
                 if (added === -1) { this._flashShareStatus('Install wl-clipboard to paste files'); return; }
                 if (added > 0 && this._activeTab === 'shelf') this._renderActiveTab();
-                else if (added === 0) this._flashShareStatus('No file on the clipboard');
+                else if (added === 0) this._flashShareStatus(_('No file on the clipboard'));
             });
             return Clutter.EVENT_STOP;
         });
@@ -5833,10 +5832,10 @@ export const NotchNux = GObject.registerClass({
                 if (this._shelf.sendFileToDevice(d, f.path))
                     this._flashShareStatus(`Sending to ${d.name}…`);
                 else
-                    this._flashShareStatus('Send failed');
+                    this._flashShareStatus(_('Send failed'));
             });
         } else if (devices && devices.length > 1) {
-            let sendBtn = mkAction('send-to-symbolic', 'Send to device', () => {});
+            let sendBtn = mkAction('send-to-symbolic', _('Send to device'), () => {});
             sendBtn.connect('clicked', () => this._showDevicePicker(sendBtn, f, devices));
         } else {
             mkAction('send-to-symbolic', 'Send via FlyDrop', () => {
@@ -5845,16 +5844,16 @@ export const NotchNux = GObject.registerClass({
         }
 
         // Copy file to clipboard
-        mkAction('edit-copy-symbolic', 'Copy to clipboard', () => {
+        mkAction('edit-copy-symbolic', _('Copy to clipboard'), () => {
             if (!this._shelf.copyFileToClipboard(f.path))
                 this._shelf.copyToClipboard(f.uri);
-            this._flashShareStatus('Copied file to clipboard');
+            this._flashShareStatus(_('Copied file to clipboard'));
         });
         // Write a copy wherever the user wants. This is the way a shelf item
         // actually reaches the filesystem again.
-        mkAction('document-save-symbolic', 'Save a copy…', () => {
+        mkAction('document-save-symbolic', _('Save a copy…'), () => {
             this._shelf.saveCopyToChosenPath(f.path, (n) => {
-                this._flashShareStatus(n > 0 ? 'Copy saved' : 'Save cancelled');
+                this._flashShareStatus(n > 0 ? _('Copy saved') : _('Save cancelled'));
             });
         });
         mkAction('document-open-symbolic', 'Open', () => this._shelf.openFile(f.path));
@@ -5880,7 +5879,7 @@ export const NotchNux = GObject.registerClass({
                 if (this._shelf.sendFileToDevice(d, f.path))
                     this._flashShareStatus(`Sending to ${d.name}…`);
                 else
-                    this._flashShareStatus('Send failed');
+                    this._flashShareStatus(_('Send failed'));
             });
             menu.addMenuItem(item);
         }
@@ -6011,7 +6010,7 @@ export const NotchNux = GObject.registerClass({
         if (!this._activeFlydropTransfer) {
             this._activeFlydropTransfer = {
                 sessionId: data.sessionId,
-                currentFile: data.message || 'Transfer',
+                currentFile: data.message || _('Transfer'),
                 speedStr: '',
                 progressPercent: 100,
             };
@@ -6041,8 +6040,8 @@ export const NotchNux = GObject.registerClass({
         let t = this._activeFlydropTransfer;
         if (this._transferStatusLabel) {
             this._transferStatusLabel.text = t.isCompleted
-                ? (t.success ? '✓ Transfer completed!' : `✕ Transfer failed: ${t.message || ''}`)
-                : `${t.currentFile || 'Transferring…'} (${t.progressPercent || 0}%)`;
+                ? (t.success ? _('✓ Transfer completed!') : _('✕ Transfer failed: %s').format(t.message || ''))
+                : `${t.currentFile || _('Transferring…')} (${t.progressPercent || 0}%)`;
         }
         if (this._transferSpeedLabel) {
             this._transferSpeedLabel.text = t.isCompleted ? '' : (t.speedStr || '');
@@ -6071,11 +6070,11 @@ export const NotchNux = GObject.registerClass({
         // deliberately don't repeat a settings shortcut here.
         let header = new St.BoxLayout({ style_class: 'nook-wp-header', orientation: Clutter.Orientation.HORIZONTAL, x_expand: true });
         let titleBox = new St.BoxLayout({ orientation: Clutter.Orientation.VERTICAL, x_expand: true });
-        titleBox.add_child(new St.Label({ text: 'Wallpaper', style_class: 'nook-wp-title' }));
+        titleBox.add_child(new St.Label({ text: _('Wallpaper'), style_class: 'nook-wp-title' }));
         let currentItem = items.find(w => w.current);
         this._wpSubtitle = new St.Label({
             text: currentItem ? currentItem.name
-                : (items.length ? 'Scroll to pick a wallpaper' : ''),
+                : (items.length ? _('Scroll to pick a wallpaper') : ''),
             style_class: 'nook-wp-subtitle',
         });
         titleBox.add_child(this._wpSubtitle);
@@ -6086,16 +6085,16 @@ export const NotchNux = GObject.registerClass({
         if (!wpCfg.folder) {
             panel.add_child(this._buildWallpaperEmpty(
                 'preferences-desktop-wallpaper-symbolic',
-                'No wallpaper folder set',
-                'Choose a folder in settings to rotate through your images.'));
+                _('No wallpaper folder set'),
+                _('Choose a folder in settings to rotate through your images.')));
             this._contentContainer.add_child(panel);
             return;
         }
         if (items.length === 0) {
             panel.add_child(this._buildWallpaperEmpty(
                 'image-missing-symbolic',
-                'No images in this folder',
-                'Add JPG, PNG or WebP images to the folder you picked.'));
+                _('No images in this folder'),
+                _('Add JPG, PNG or WebP images to the folder you picked.')));
             this._contentContainer.add_child(panel);
             return;
         }

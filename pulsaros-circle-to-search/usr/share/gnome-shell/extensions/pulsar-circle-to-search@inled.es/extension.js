@@ -6,7 +6,7 @@ import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { getPointerWatcher } from './pointerWatcher.js';
 
 import { ScreenshotOCRController } from './ocr.js';
@@ -535,7 +535,7 @@ export default class ShotzyExtension extends Extension {
             });
             this._actionsRow.add_child(this._sayriButton);
 
-            const sayriTooltip = new Tooltip(this._sayriButton, 'Ask Sayri');
+            const sayriTooltip = new Tooltip(this._sayriButton, _('Ask Sayri'));
             ui.add_child(sayriTooltip);
             this._tooltips.push(sayriTooltip);
         }
@@ -569,7 +569,7 @@ export default class ShotzyExtension extends Extension {
             });
             this._actionsRow.add_child(this._lensButton);
 
-            const lensTooltip = new Tooltip(this._lensButton, 'Search with Google');
+            const lensTooltip = new Tooltip(this._lensButton, _('Search with Google'));
             ui.add_child(lensTooltip);
             this._tooltips.push(lensTooltip);
         }
@@ -590,7 +590,7 @@ export default class ShotzyExtension extends Extension {
             });
             this._actionsRow.add_child(this._copyTextButton);
 
-            const copyTooltip = new Tooltip(this._copyTextButton, 'Copy Text');
+            const copyTooltip = new Tooltip(this._copyTextButton, _('Copy Text'));
             ui.add_child(copyTooltip);
             this._tooltips.push(copyTooltip);
         }
@@ -746,7 +746,7 @@ export default class ShotzyExtension extends Extension {
 
             const filename = GLib.build_filenamev([GLib.get_tmp_dir(), `sayri_circle_${Date.now()}.png`]);
             if (pixbuf.savev(filename, 'png', [], [])) {
-                Main.notify('Sayri', 'Opening Sayri with selection...');
+                Main.notify('Sayri', _('Opening Sayri with selection...'));
                 Gio.Subprocess.new(
                     ['python3', '-c', `
 import socket, os
@@ -806,15 +806,15 @@ for s in candidate_sockets:
             const filename = GLib.build_filenamev([GLib.get_tmp_dir(), `shotzy_${Date.now()}.png`]);
             
             if (pixbuf.savev(filename, 'png', [], [])) {
-                Main.notify('Shotzy', 'Uploading screenshot...');
+                Main.notify('Shotzy', _('Uploading screenshot...'));
                 this._uploader.upload(filename).catch(e => {
                     log(`Shotzy upload error: ${e.message}`);
-                    Main.notify('Shotzy', `Upload failed: ${e.message}`);
+                    Main.notify('Shotzy', _('Upload failed: %s').format(e.message));
                 });
             } else {
                 if (GLib.file_test(filename, GLib.FileTest.EXISTS))
                     GLib.unlink(filename);
-                Main.notify('Shotzy', 'Failed to prepare screenshot for upload.');
+                Main.notify('Shotzy', _('Failed to prepare screenshot for upload.'));
             }
         } catch (e) {
             log(`Shotzy capture error: ${e.message}`);
@@ -825,7 +825,7 @@ for s in candidate_sockets:
     async _handleQRClick() {
         const ui = Main.screenshotUI;
         if (!ui?._selectionButton?.checked) {
-            Main.notify('Shotzy QR', 'Switch to selection mode to scan QR.');
+            Main.notify('Shotzy QR', _('Switch to selection mode to scan QR.'));
             return;
         }
 
@@ -881,15 +881,15 @@ for s in candidate_sockets:
                     // Copy decoded QR content for reuse.
                     const clipboard = St.Clipboard.get_default();
                     clipboard.set_text(St.ClipboardType.CLIPBOARD, result);
-                    Main.notify('Shotzy QR', 'Content copied to clipboard.');
+                    Main.notify('Shotzy QR', _('Content copied to clipboard.'));
                     ui.close();
                 } else {
-                    this._showScreenshotMessage('No QR code found in selection.');
+                    this._showScreenshotMessage(_('No QR code found in selection.'));
                 }
             } else {
                 if (GLib.file_test(filename, GLib.FileTest.EXISTS))
                     GLib.unlink(filename);
-                this._showScreenshotMessage('Failed to prepare selection for scanning.');
+                this._showScreenshotMessage(_('Failed to prepare selection for scanning.'));
             }
         } catch (e) {
             log(`Shotzy QR scan error: ${e.message}`);

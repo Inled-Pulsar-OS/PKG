@@ -1,6 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import { gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
 const DBUS_SERVICE = 'org.freedesktop.DBus';
 const DBUS_PATH = '/org/freedesktop/DBus';
@@ -393,8 +394,8 @@ export class MprisHelper {
     getActiveTrackInfo() {
         if (!this.activePlayerBus) {
             return {
-                title: 'No Media',
-                artist: 'Nothing playing',
+                title: _('No Media'),
+                artist: _('Nothing playing'),
                 albumArt: '',
                 status: 'Stopped',
                 hasMedia: false,
@@ -407,8 +408,8 @@ export class MprisHelper {
         let proxy = this.players.get(this.activePlayerBus);
         if (!proxy) {
             return {
-                title: 'No Media',
-                artist: 'Nothing playing',
+                title: _('No Media'),
+                artist: _('Nothing playing'),
                 albumArt: '',
                 status: 'Stopped',
                 hasMedia: false,

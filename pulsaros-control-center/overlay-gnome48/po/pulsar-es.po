@@ -224,3 +224,83 @@ msgstr "Desactivar Circle to Search con ratón"
 msgid "Prevents accidental triggers when moving an external mouse"
 msgstr "Evita activaciones accidentales al mover un ratón físico"
 
+msgid "Choose between macOS Tahoe (Default) and macOS 27"
+msgstr "Elige entre macOS Tahoe (predeterminado) y macOS 27"
+
+msgid "Choose your preferred look for Liquid Glass."
+msgstr "Elige el aspecto que prefieras para Liquid Glass."
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Download"
+msgstr "Descargar"
+
+msgid "Enable Notch"
+msgstr "Activar el notch"
+
+msgid "Icon Theme"
+msgstr "Tema de iconos"
+
+msgid "Legal Notice & Attribution"
+msgstr "Aviso legal y atribuciones"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Liquid Glass"
+msgstr "Liquid Glass"
+
+msgid "Local Account"
+msgstr "Cuenta local"
+
+msgid "Notch"
+msgstr "Notch"
+
+msgid "Notch Settings"
+msgstr "Ajustes del notch"
+
+msgid "NotchNux dynamic pill island and its drop shelf"
+msgstr "Isla dinámica NotchNux y su bandeja para soltar archivos"
+
+msgid "Open…"
+msgstr "Abrir…"
+
+msgid "Play startup melody when the system turns on"
+msgstr "Reproducir una melodía al encender el sistema"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Restore Default Shell Layout"
+msgstr "Restaurar la disposición predeterminada de la shell"
+
+msgid "Shelf behaviour, media, weather and appearance options"
+msgstr "Comportamiento de la bandeja, multimedia, tiempo y opciones de apariencia"
+
+msgid "Shell Layout & Desktop"
+msgstr "Disposición de la shell y escritorio"
+
+msgid "Show the dynamic island, media controls and file shelf in the top bar"
+msgstr "Mostrar la isla dinámica, los controles multimedia y la bandeja de archivos en la barra superior"
+
+msgid "Startup Sound"
+msgstr "Sonido de inicio"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "Warning: Development Version"
+msgstr "Aviso: versión de desarrollo"
+
+msgid "_Disable Touchpad While Typing"
+msgstr "_Desactivar el panel táctil al escribir"
+
+msgid "_Fade"
+msgstr "_Atenuar"

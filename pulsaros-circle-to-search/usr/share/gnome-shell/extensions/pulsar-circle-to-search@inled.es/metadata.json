@@ -1,5 +1,6 @@
 {
   "description": "Circle to Search with Sayri AI, Google Lens, and OCR text extraction for Pulsar OS.",
+  "gettext-domain": "pulsar-circle-to-search",
   "name": "Pulsar Circle to Search",
   "settings-schema": "org.gnome.shell.extensions.shotzy",
   "shell-version": [

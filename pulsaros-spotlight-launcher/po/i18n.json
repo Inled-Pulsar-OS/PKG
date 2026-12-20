@@ -1,0 +1,12 @@
+{
+  "domain": "pulsaros-spotlight",
+  "sources": [
+    {
+      "kind": "rust",
+      "files": ["src/**/*.rs"],
+      "keywords": ["trc:1c,2", "ntr:1,2", "tr_noop"]
+    }
+  ],
+  "exclude": ["^src/tests/", "^src/i18n\\.rs$"],
+  "desktop": [{"from": "data/*.desktop", "to": "usr/share/applications/"}]
+}

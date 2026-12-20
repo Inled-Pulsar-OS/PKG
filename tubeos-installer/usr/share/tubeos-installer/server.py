@@ -10,6 +10,7 @@ and OOTB setup over LAN.
 
 import argparse
 import datetime
+import gettext
 import glob
 import io
 import json
@@ -28,6 +29,13 @@ from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+TEXT_DOMAIN = "tubeos-installer"
+
+
+def N_(text: str) -> str:
+    """Marks a string for translation. The browser translates it (see /api/i18n), so the text stays English here."""
+    return text
+
 app = FastAPI(title="Tube OS Web Installer")
 
 ootb_mode = False
@@ -37,7 +45,8 @@ STATIC_DIR = Path(__file__).parent / "static"
 install_state = {
     "status": "idle",       # idle | running | done | error
     "progress": 0.0,        # 0.0 to 1.0
-    "step": "",             # Current human-readable step
+    "step": "",             # Current step: an English msgid, translated by the browser
+    "step_args": {},        # Values for the {placeholders} of "step"
     "logs": [],             # Array of log strings
     "error": None,
 }
@@ -274,11 +283,12 @@ def append_installer_log(msg: str):
         pass
     print(line)
 
-def update_installer_progress(fraction: float, step: str):
-    """Update active installation percentage and label."""
+def update_installer_progress(fraction: float, step: str, **args):
+    """Update active installation percentage and label. `step` is a msgid, `args` fill its {placeholders}."""
     install_state["progress"] = min(max(fraction, 0.0), 1.0)
     install_state["step"] = step
-    append_installer_log(f">>> {step} ({int(install_state['progress'] * 100)}%)")
+    install_state["step_args"] = args
+    append_installer_log(f">>> {step.format(**args)} ({int(install_state['progress'] * 100)}%)")
 
 def cleanup_mounts():
     """Safely unmount /mnt in strict reverse order without killing host processes."""
@@ -319,7 +329,7 @@ def execute_installation_backend(config: Dict):
     install_state["status"] = "running"
     install_state["logs"] = []
     install_state["error"] = None
-    update_installer_progress(0.01, "Initializing Tube OS Installation")
+    update_installer_progress(0.01, N_("Initializing Tube OS Installation"))
 
     disk = config.get("disk")
     mode = config.get("mode", "clean")             # clean | dualboot
@@ -344,7 +354,7 @@ def execute_installation_backend(config: Dict):
         run("swapoff -a 2>/dev/null || true")
 
         # 2. Partitioning
-        update_installer_progress(0.05, "Partitioning target storage")
+        update_installer_progress(0.05, N_("Partitioning target storage"))
         if mode == "clean":
             if not disk:
                 raise Exception("No target disk specified for clean install")
@@ -364,7 +374,7 @@ def execute_installation_backend(config: Dict):
             run("udevadm settle 2>/dev/null || sleep 2")
 
             # 3. Formatting
-            update_installer_progress(0.12, "Formatting file systems")
+            update_installer_progress(0.12, N_("Formatting file systems"))
             run(f"mkfs.vfat -F32 -n EFI {part_efi}")
             if fs_type == "btrfs":
                 if not shutil.which("mkfs.btrfs"):
@@ -380,7 +390,7 @@ def execute_installation_backend(config: Dict):
                 run(f"mkfs.ext4 -F -L TUBEOS_ROOT {part_root}")
 
             # 4. Mounting
-            update_installer_progress(0.18, "Mounting target file system")
+            update_installer_progress(0.18, N_("Mounting target file system"))
             cleanup_mounts()
             Path("/mnt").mkdir(parents=True, exist_ok=True)
             
@@ -447,7 +457,7 @@ def execute_installation_backend(config: Dict):
                 run(f"mount {part_efi} /mnt/boot/efi")
 
         # 5. System Replication (rsync with real-time progress)
-        update_installer_progress(0.25, "Copying base system files to disk...")
+        update_installer_progress(0.25, N_("Copying base system files to disk..."))
         rsync_cmd = [
             "rsync", "-aAXx", "--info=progress2",
             "--exclude=/dev/*", "--exclude=/proc/*", "--exclude=/sys/*",
@@ -482,7 +492,8 @@ def execute_installation_backend(config: Dict):
                         install_state["rsync_pct"] = pct
                         update_installer_progress(
                             overall_progress,
-                            f"Copying system files to disk ({pct}% · {speed})"
+                            N_("Copying system files to disk ({pct}% · {speed})"),
+                            pct=pct, speed=speed,
                         )
                     except Exception:
                         pass
@@ -495,7 +506,7 @@ def execute_installation_backend(config: Dict):
         append_installer_log("Base system files synchronized successfully")
 
         # 6. Bind mount pseudo-filesystems for chroot operations
-        update_installer_progress(0.55, "Configuring chroot environment")
+        update_installer_progress(0.55, N_("Configuring chroot environment"))
         run("mount -t proc proc /mnt/proc")
         run("mount -t sysfs sys /mnt/sys")
         run("mount --bind /dev /mnt/dev")
@@ -509,11 +520,11 @@ def execute_installation_backend(config: Dict):
             shutil.copy("/etc/resolv.conf", "/mnt/etc/resolv.conf")
 
         # 7. Online Package Download & Customization for Chosen Edition
-        update_installer_progress(0.65, f"Downloading & installing edition packages: {edition}")
+        update_installer_progress(0.65, N_("Downloading & installing edition packages: {edition}"), edition=edition)
         append_installer_log(f"Online edition configuration: {edition} on {distro}")
 
         # 8. User Creation & Privileges
-        update_installer_progress(0.75, "Configuring user accounts & privileges")
+        update_installer_progress(0.75, N_("Configuring user accounts & privileges"))
         admin_group = "sudo" if distro == "debian" else "wheel"
 
         # Purge any leftover installer/live users from the base image so only the configured user exists
@@ -589,7 +600,7 @@ def execute_installation_backend(config: Dict):
         run(f"chmod 0440 /mnt/etc/sudoers.d/{username}")
 
         # 9. Clean Desktop Sessions & Configure Display Manager
-        update_installer_progress(0.82, f"Configuring interface for edition: {edition}")
+        update_installer_progress(0.82, N_("Configuring interface for edition: {edition}"), edition=edition)
         xsessions = Path("/mnt/usr/share/xsessions")
         wayland_sessions = Path("/mnt/usr/share/wayland-sessions")
 
@@ -880,7 +891,7 @@ def execute_installation_backend(config: Dict):
                 run_chroot("systemctl disable docker rclone tubeos-gateway tubeos-message-bus tubeos-user-service tubeos-local-storage tubeos-app-management tubeos dockermigrate 2>/dev/null || true")
 
         # 9. Localization & Hostname
-        update_installer_progress(0.85, "Configuring system locale, timezone and hostname")
+        update_installer_progress(0.85, N_("Configuring system locale, timezone and hostname"))
         with open("/mnt/etc/hostname", "w") as hf:
             hf.write(f"{hostname}\n")
         
@@ -981,7 +992,7 @@ def execute_installation_backend(config: Dict):
         run_chroot(f"localectl set-keymap {keymap} 2>/dev/null || true")
 
         # 10. Kernel initramfs & Bootloader Installation
-        update_installer_progress(0.88, "Regenerating initramfs for installed storage")
+        update_installer_progress(0.88, N_("Regenerating initramfs for installed storage"))
         # Remove live archiso mkinitcpio configuration on the installed drive
         if Path("/mnt/etc/mkinitcpio.conf.d/archiso.conf").exists():
             try:
@@ -1006,7 +1017,7 @@ def execute_installation_backend(config: Dict):
         else:
             run_chroot("mkinitcpio -P 2>&1 || true")
 
-        update_installer_progress(0.92, "Installing and generating bootloader configuration")
+        update_installer_progress(0.92, N_("Installing and generating bootloader configuration"))
 
         # Copy Particle-circle-window GRUB theme to target
         append_installer_log("Installing Tube OS modern graphical GRUB theme...")
@@ -1112,7 +1123,7 @@ def execute_installation_backend(config: Dict):
             append_installer_log("FATAL: failed to generate grub.cfg")
 
         # 11. Generate fstab
-        update_installer_progress(0.95, "Generating filesystem table (fstab)")
+        update_installer_progress(0.95, N_("Generating filesystem table (fstab)"))
         if shutil.which("genfstab"):
             run("genfstab -U /mnt > /mnt/etc/fstab")
         else:
@@ -1172,11 +1183,11 @@ def execute_installation_backend(config: Dict):
         run_chroot("systemctl enable NetworkManager avahi-daemon 2>/dev/null || true")
 
         # 12. Cleanup mounts
-        update_installer_progress(0.99, "Cleaning up and synchronizing disk writes")
+        update_installer_progress(0.99, N_("Cleaning up and synchronizing disk writes"))
         cleanup_mounts()
         run("sync")
 
-        update_installer_progress(1.0, "Installation Complete")
+        update_installer_progress(1.0, N_("Installation Complete"))
         install_state["status"] = "done"
         append_installer_log("System installed. Ready to reboot.")
 
@@ -1284,23 +1295,23 @@ async def api_editions():
             "editions": [
                 {
                     "id": "bigscreen_casaos",
-                    "title": "Plasma Bigscreen + CasaOS",
+                    "title": N_("Plasma Bigscreen + CasaOS"),
                     "badge": "TV UI & Home Server",
-                    "desc": "KDE Plasma Bigscreen 10-foot TV interface (100% remote/gamepad navigation) alongside background CasaOS Docker, Nextcloud, and NAS services.",
+                    "desc": N_("KDE Plasma Bigscreen 10-foot TV interface (100% remote/gamepad navigation) alongside background CasaOS Docker, Nextcloud, and NAS services."),
                     "icon": "tv-server",
                 },
                 {
                     "id": "bigscreen_solo",
-                    "title": "Plasma Bigscreen",
+                    "title": N_("Plasma Bigscreen"),
                     "badge": "Standalone TV UI",
-                    "desc": "KDE Plasma Bigscreen interface designed for big-screen televisions, remotes, gamepads, and media apps.",
+                    "desc": N_("KDE Plasma Bigscreen interface designed for big-screen televisions, remotes, gamepads, and media apps."),
                     "icon": "tv",
                 },
                 {
                     "id": "casaos_solo",
-                    "title": "CasaOS Server",
+                    "title": N_("CasaOS Server"),
                     "badge": "Headless (No Display)",
-                    "desc": "Headless home server and personal cloud without a local GUI. Web dashboard on port 80 for Docker containers, Jellyfin, and storage.",
+                    "desc": N_("Headless home server and personal cloud without a local GUI. Web dashboard on port 80 for Docker containers, Jellyfin, and storage."),
                     "icon": "server",
                 },
             ]
@@ -1311,23 +1322,23 @@ async def api_editions():
             "editions": [
                 {
                     "id": "tubeos_ui_casaos",
-                    "title": "Tube OS (TV) + CasaOS (Server)",
+                    "title": N_("Tube OS (TV) + CasaOS (Server)"),
                     "badge": "Recommended · TV & Cloud",
-                    "desc": "Complete living room experience: tvOS-style Smart TV interface with TV remote navigation + CasaOS web dashboard on port 80 for Docker, Nextcloud, and NAS.",
+                    "desc": N_("Complete living room experience: tvOS-style Smart TV interface with TV remote navigation + CasaOS web dashboard on port 80 for Docker, Nextcloud, and NAS."),
                     "icon": "tv-server",
                 },
                 {
                     "id": "tubeos_ui_solo",
-                    "title": "Tube OS (Standalone Smart TV)",
+                    "title": N_("Tube OS (Standalone Smart TV)"),
                     "badge": "Lightweight Smart TV",
-                    "desc": "Fast and lightweight 10-foot media center interface: live IPTV channels worldwide, IMDb movie & series catalog, app launcher, and virtual keyboard.",
+                    "desc": N_("Fast and lightweight 10-foot media center interface: live IPTV channels worldwide, IMDb movie & series catalog, app launcher, and virtual keyboard."),
                     "icon": "tv",
                 },
                 {
                     "id": "casaos_solo",
-                    "title": "CasaOS Server (Headless / Cloud)",
+                    "title": N_("CasaOS Server (Headless / Cloud)"),
                     "badge": "Headless Server",
-                    "desc": "Dedicated headless home server. Web dashboard on port 80 to manage Docker containers, disks, and backups without a local desktop interface.",
+                    "desc": N_("Dedicated headless home server. Web dashboard on port 80 to manage Docker containers, disks, and backups without a local desktop interface."),
                     "icon": "server",
                 },
             ]
@@ -1441,11 +1452,26 @@ async def api_localization():
 async def api_install(request: Request):
     global install_state
     if install_state["status"] == "running":
-        return JSONResponse({"error": "Installation already in progress"}, status_code=400)
+        return JSONResponse({"error": N_("Installation already in progress")}, status_code=400)
     
     body = await request.json()
     threading.Thread(target=execute_installation_backend, args=(body,), daemon=True).start()
     return {"status": "started"}
+
+@app.get("/api/i18n")
+async def api_i18n(lang: str = ""):
+    """Catalogue for the browser: {msgid: translation} for the first language we have (e.g. "es-ES,es;q=0.9,en")."""
+    languages = []
+    for part in lang.split(","):
+        code = part.split(";")[0].strip().replace("-", "_")
+        if code and re.fullmatch(r"[A-Za-z]{2,3}(_[A-Za-z0-9]{2,4})?", code):
+            languages.append(code)
+    try:
+        catalog = gettext.translation(TEXT_DOMAIN, languages=languages or ["en"])._catalog
+    except OSError:
+        return {}
+    return {k: v for k, v in catalog.items() if isinstance(k, str) and k and v and k != v}
+
 
 @app.get("/api/install/progress")
 async def api_install_progress():
@@ -1453,6 +1479,7 @@ async def api_install_progress():
         "status": install_state["status"],
         "progress": install_state["progress"],
         "step": install_state["step"],
+        "step_args": install_state.get("step_args", {}),
         "error": install_state["error"],
         "logs": install_state["logs"][-60:], # Return recent logs
     }

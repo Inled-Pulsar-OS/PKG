@@ -1,13 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-whatsnew
 pkgver=1.0.0
-pkgrel=2
+pkgrel=3
 
 pkgdesc="Pulsar OS release notes viewer (changelog shown after updates)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
 depends=(python python-gobject gtk4 libadwaita webkitgtk-6.0)
+makedepends=(gettext python)
 install=pulsaros-whatsnew.install
 source=()
 
@@ -57,4 +58,6 @@ package() {
     mkdir -p "$pkgdir/usr/share/libalpm/hooks"
     install -m 644 "$_src/usr/share/libalpm/hooks/pulsaros-whatsnew.hook" \
         "$pkgdir/usr/share/libalpm/hooks/pulsaros-whatsnew.hook"
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-whatsnew "$pkgdir"
 }

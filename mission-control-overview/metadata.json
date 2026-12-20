@@ -2,6 +2,7 @@
   "name": "Mission Control Overview",
   "description": "Transforms GNOME Shell overview into macOS Mission Control: full-screen wallpaper, top workspaces shelf with glass blur background, and search tab removed.",
   "uuid": "mission-control-overview@pulsar.local",
+  "gettext-domain": "mission-control-overview",
   "shell-version": [
     "45",
     "46",

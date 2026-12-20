@@ -1,12 +1,13 @@
 # Maintainer: Pulsar OS Team <info@inled.es>
 pkgname=pulsaros-timemachine
 pkgver=2.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Pulsar OS Time Machine - system snapshots (view, create, restore, delete)"
 arch=('any')
 url="https://github.com/pulsar-os"
 license=('GPL3')
 depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'pulsaros-snapshots')
+makedepends=('gettext' 'python')
 source=()
 install=pulsaros-timemachine.install
 
@@ -36,4 +37,6 @@ package() {
     mkdir -p "$pkgdir/usr/lib/systemd/system"
     install -m 644 "$_src/usr/lib/systemd/system/pulsaros-timemachine.service" "$pkgdir/usr/lib/systemd/system/" 2>/dev/null || true
     install -m 644 "$_src/usr/lib/systemd/system/pulsaros-timemachine.timer" "$pkgdir/usr/lib/systemd/system/" 2>/dev/null || true
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-timemachine "$pkgdir"
 }

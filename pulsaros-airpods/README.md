@@ -42,7 +42,6 @@ battery and no case, AirPods 1 to 3 have no listening modes at all.
 | `.../ctl.js` | runs `librepods-ctl` with one validated verb, no shell |
 | `.../indicator.js` | the panel button and popover |
 | `.../compat.js` | GNOME Shell 48 / 51 differences |
-| `.../i18n.js`, `.../i18n/*.json` | translations (see below) |
 | `daemon/` | the librepods daemon (C++/Qt 6, GPL-3.0), its own tests in `daemon/tests` |
 | `daemon/packaging/` | the packaged systemd unit |
 | `docs/` | research notes (AAP protocol feasibility) |
@@ -77,11 +76,10 @@ click and shows an error.
 
 ## Translations
 
-Catalogs are plain JSON in `gnome-shell-extension/i18n/<lang>.json`: the English text is the key and the
-translation the value. `i18n.js` picks the first catalog that matches the session language (`es_ES.UTF-8`
-tries `es_ES`, then `es`) and falls back to English. To add a language, copy `es.json`, translate the
-values and keep `{name}` and `{level}` placeholders. Wrap new UI strings in `_('...')` in `indicator.js`;
-`tests/test_i18n.py` fails when a catalog and the source disagree.
+Strings are translated with gettext (domain `pulsaros-airpods`, set as `gettext-domain` in `metadata.json`).
+Wrap UI strings in `_('...')` in the extension's `.js` files; the catalogues live in `po/<lang>.po` and are
+compiled by `i18n/pulsar-i18n build` when the package is built. See `i18n/README.md` in the repository root.
+The daemon (`daemon/`, a modified copy of librepods) is not covered: it is third-party code.
 
 ## Known limits
 

@@ -163,13 +163,13 @@ impl ResultView {
         }
         let kl = kind_label(r);
         if !kl.is_empty() && !matches!(row.kind, RowKind::App | RowKind::Command) {
-            let l = gtk4::Label::new(Some(kl));
+            let l = gtk4::Label::new(Some(&kl));
             l.add_css_class("result-kind");
             acc.append(&l);
         }
         // Primary-action hint, only visible on the selected row (see CSS).
         let hint = gtk4::Label::new(Some(
-            crate::ui::window::primary_title(r).split_whitespace().next().unwrap_or("Open"),
+            crate::ui::window::primary_title(r).split_whitespace().next().unwrap_or_default(),
         ));
         hint.add_css_class("row-hint");
         acc.append(&hint);

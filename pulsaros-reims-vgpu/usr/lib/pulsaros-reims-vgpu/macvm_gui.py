@@ -20,7 +20,7 @@ from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 import reims_backend as backend  # noqa: E402
 import macvm_common as common  # noqa: E402
-from macvm_common import t  # noqa: E402
+from macvm_common import _, ngettext  # noqa: E402
 
 APP_ID = "es.pulsaros.MacVM"
 
@@ -40,8 +40,8 @@ class MacVmApplication(Adw.Application):
 
 def _graphics_subtitle():
     if backend.graphics_default() == "reims-vgpu":
-        return t("reims-vgpu on the host's Vulkan driver, accelerated")
-    return t(
+        return _("reims-vgpu on the host's Vulkan driver, accelerated")
+    return _(
         "QEMU's VMware SVGA: no acceleration on this computer, whose QEMU "
         "does not carry reims-vgpu's GPU device"
     )
@@ -54,20 +54,20 @@ def _svga():
 
 def _resolution_subtitle():
     if _svga():
-        return t(
+        return _(
             "macOS decides it: with no driver for VMware SVGA the guest keeps "
             "the size it boots with"
         )
-    return t("the size the window opens at; the guest follows the window")
+    return _("the size the window opens at; the guest follows the window")
 
 
 def _mode_subtitle():
-    subtitle = t(
+    subtitle = _(
         "borderless fills the whole screen, with no title bar or borders "
         "(Ctrl+Alt+F leaves it)"
     )
     if _svga():
-        subtitle += " " + t(
+        subtitle += " " + _(
             "the guest keeps its own size, so fullscreen scales the picture and "
             "may leave black bars"
         )
@@ -76,7 +76,7 @@ def _mode_subtitle():
 
 class MacVmWindow(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title=t("MacOS"))
+        super().__init__(application=app, title=_("MacOS"))
         self.set_default_size(900, 680)
         self.ctl = backend.ctl_path()
         self.vms = []
@@ -101,15 +101,15 @@ class MacVmWindow(Adw.ApplicationWindow):
         self.toasts = Adw.ToastOverlay()
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        header.set_title_widget(Adw.WindowTitle(title=t("MacOS")))
+        header.set_title_widget(Adw.WindowTitle(title=_("MacOS")))
 
         self.settings_button = Gtk.Button.new_from_icon_name("preferences-system-symbolic")
-        self.settings_button.set_tooltip_text(t("Settings"))
+        self.settings_button.set_tooltip_text(_("Settings"))
         self.settings_button.connect("clicked", self.open_settings)
         header.pack_end(self.settings_button)
 
         self.new_button = Gtk.Button.new_from_icon_name("list-add-symbolic")
-        self.new_button.set_tooltip_text(t("New VM"))
+        self.new_button.set_tooltip_text(_("New VM"))
         self.new_button.add_css_class("suggested-action")
         self.new_button.connect("clicked", self.new_vm)
         header.pack_end(self.new_button)
@@ -145,10 +145,10 @@ class MacVmWindow(Adw.ApplicationWindow):
         bar.set_margin_end(12)
         icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
         bar.append(icon)
-        label = Gtk.Label(label=t("The diagnosis found problems"), xalign=0, wrap=True)
+        label = Gtk.Label(label=_("The diagnosis found problems"), xalign=0, wrap=True)
         label.set_hexpand(True)
         bar.append(label)
-        details = Gtk.Button(label=t("See details"))
+        details = Gtk.Button(label=_("See details"))
         details.set_valign(Gtk.Align.CENTER)
         details.connect("clicked", self.open_settings)
         bar.append(details)
@@ -168,10 +168,10 @@ class MacVmWindow(Adw.ApplicationWindow):
         bar.append(Gtk.Image.new_from_icon_name("software-update-available-symbolic"))
         texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         texts.set_hexpand(True)
-        self.engine_title = Gtk.Label(label=t("A newer reims engine is available"), xalign=0, wrap=True)
+        self.engine_title = Gtk.Label(label=_("A newer reims engine is available"), xalign=0, wrap=True)
         self.engine_title.add_css_class("heading")
         self.engine_detail = Gtk.Label(
-            label=t("The engine in use is out of date compared with the official reims-vgpu repository."),
+            label=_("The engine in use is out of date compared with the official reims-vgpu repository."),
             xalign=0,
             wrap=True,
         )
@@ -179,11 +179,11 @@ class MacVmWindow(Adw.ApplicationWindow):
         texts.append(self.engine_title)
         texts.append(self.engine_detail)
         bar.append(texts)
-        self.engine_later = Gtk.Button(label=t("Later"))
+        self.engine_later = Gtk.Button(label=_("Later"))
         self.engine_later.set_valign(Gtk.Align.CENTER)
         self.engine_later.connect("clicked", lambda *_a: self.engine_banner.set_reveal_child(False))
         bar.append(self.engine_later)
-        self.engine_button = Gtk.Button(label=t("Update engine"))
+        self.engine_button = Gtk.Button(label=_("Update engine"))
         self.engine_button.add_css_class("suggested-action")
         self.engine_button.set_valign(Gtk.Align.CENTER)
         self.engine_button.connect("clicked", self.update_engine)
@@ -208,11 +208,11 @@ class MacVmWindow(Adw.ApplicationWindow):
     def update_engine(self, *_args):
         missing = backend.engine_update_tools_missing()
         if missing:
-            self.toast(t("Updating needs git, cargo and patch (missing: %s)") % ", ".join(missing))
+            self.toast(_("Updating needs git, cargo and patch (missing: %s)") % ", ".join(missing))
             return
         self.engine_button.set_sensitive(False)
         self.engine_later.set_sensitive(False)
-        self.engine_title.set_label(t("Updating the engine…"))
+        self.engine_title.set_label(_("Updating the engine…"))
 
         def progress(line):
             if line.startswith("==>"):
@@ -224,9 +224,9 @@ class MacVmWindow(Adw.ApplicationWindow):
             ok = not isinstance(result, Exception) and result[0] == 0
             if ok:
                 self.engine_banner.set_reveal_child(False)
-                self.toast(t("Engine updated. New VM starts use it."))
+                self.toast(_("Engine updated. New VM starts use it."))
             else:
-                self.engine_title.set_label(t("Engine update failed; the current engine was kept"))
+                self.engine_title.set_label(_("Engine update failed; the current engine was kept"))
                 self.engine_detail.set_label(
                     (str(result) if isinstance(result, Exception) else result[1].strip().splitlines()[-1])[:200]
                 )
@@ -236,10 +236,10 @@ class MacVmWindow(Adw.ApplicationWindow):
     def _build_empty_page(self):
         page = Adw.StatusPage(
             icon_name="computer-symbolic",
-            title=t("No virtual machines yet"),
-            description=t("Create a macOS virtual machine to get started."),
+            title=_("No virtual machines yet"),
+            description=_("Create a macOS virtual machine to get started."),
         )
-        button = Gtk.Button(label=t("Create a virtual machine"))
+        button = Gtk.Button(label=_("Create a virtual machine"))
         button.add_css_class("suggested-action")
         button.add_css_class("pill")
         button.set_halign(Gtk.Align.CENTER)
@@ -251,12 +251,12 @@ class MacVmWindow(Adw.ApplicationWindow):
     def _build_list_page(self):
         page = Adw.PreferencesPage()
         self.vms_group = Adw.PreferencesGroup(
-            title=t("Virtual machines"),
-            description=t("started and configured through reims-ctl"),
+            title=_("Virtual machines"),
+            description=_("started and configured through reims-ctl"),
         )
         refresh = Gtk.Button.new_from_icon_name("view-refresh-symbolic")
         refresh.add_css_class("flat")
-        refresh.set_tooltip_text(t("Refresh"))
+        refresh.set_tooltip_text(_("Refresh"))
         refresh.set_valign(Gtk.Align.CENTER)
         refresh.connect("clicked", self.refresh_vms)
         self.vms_group.set_header_suffix(refresh)
@@ -300,9 +300,9 @@ class MacVmWindow(Adw.ApplicationWindow):
         if config.get("resolution") and config.get("graphics") != "vmware-svga":
             parts.append(config["resolution"])
         parts.append(
-            t("Borderless fullscreen")
+            _("Borderless fullscreen")
             if config.get("borderless")
-            else t("Normal window")
+            else _("Normal window")
         )
         if config.get("graphics") == "vmware-svga":
             parts.append("VMware SVGA")
@@ -314,14 +314,14 @@ class MacVmWindow(Adw.ApplicationWindow):
         )
         toggle.add_css_class("flat")
         toggle.set_valign(Gtk.Align.CENTER)
-        toggle.set_tooltip_text(t("Stop") if running else t("Start"))
+        toggle.set_tooltip_text(_("Stop") if running else _("Start"))
         toggle.connect("clicked", lambda *_: self.toggle_vm(vm))
         row.add_suffix(toggle)
 
         settings = Gtk.Button.new_from_icon_name("preferences-system-symbolic")
         settings.add_css_class("flat")
         settings.set_valign(Gtk.Align.CENTER)
-        settings.set_tooltip_text(t("Settings"))
+        settings.set_tooltip_text(_("Settings"))
         settings.connect("clicked", lambda *_: self.open_vm_settings(vm))
         row.add_suffix(settings)
 
@@ -329,7 +329,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         menu.set_icon_name("view-more-symbolic")
         menu.add_css_class("flat")
         menu.set_valign(Gtk.Align.CENTER)
-        menu.set_tooltip_text(t("More"))
+        menu.set_tooltip_text(_("More"))
         menu.set_popover(self._vm_menu(vm, running))
         row.add_suffix(menu)
         return row
@@ -355,13 +355,13 @@ class MacVmWindow(Adw.ApplicationWindow):
             button.connect("clicked", clicked)
             box.append(button)
 
-        item(t("QEMU log"), lambda: self.show_logs(vm, serial=False))
-        item(t("Serial console"), lambda: self.show_logs(vm, serial=True))
-        item(t("QEMU command"), lambda: self.show_command(vm))
-        item(t("Settings"), lambda: self.open_vm_settings(vm))
+        item(_("QEMU log"), lambda: self.show_logs(vm, serial=False))
+        item(_("Serial console"), lambda: self.show_logs(vm, serial=True))
+        item(_("QEMU command"), lambda: self.show_command(vm))
+        item(_("Settings"), lambda: self.open_vm_settings(vm))
         if running:
-            item(t("Power off now"), lambda: self.power_off(vm))
-        item(t("Delete\u2026"), lambda: self.delete_vm(vm))
+            item(_("Power off now"), lambda: self.power_off(vm))
+        item(_("Delete\u2026"), lambda: self.delete_vm(vm))
         return popover
 
     def toggle_vm(self, vm):
@@ -371,26 +371,26 @@ class MacVmWindow(Adw.ApplicationWindow):
         if vm.get("state") == "running":
             self.stop_vm(vm)
             return
-        self.toast(t("Starting %s\u2026") % name)
+        self.toast(_("Starting %s\u2026") % name)
 
         def done(result):
             if isinstance(result, Exception):
                 self.toast(str(result))
             else:
-                self.toast(t("%s started") % name)
+                self.toast(_("%s started") % name)
             self.refresh_vms()
 
         common.run_async(lambda: backend.start_vm(name), done)
 
     def stop_vm(self, vm):
         name = vm.get("name")
-        self.toast(t("Stopping %s\u2026") % name)
+        self.toast(_("Stopping %s\u2026") % name)
 
         def done(result):
             if isinstance(result, Exception):
                 self.toast(str(result))
             else:
-                self.toast(t("%s stopped") % name)
+                self.toast(_("%s stopped") % name)
             self.refresh_vms()
 
         common.run_async(lambda: backend.stop_vm(name), done)
@@ -403,19 +403,19 @@ class MacVmWindow(Adw.ApplicationWindow):
                 if isinstance(result, Exception):
                     self.toast(str(result))
                 else:
-                    self.toast(t("%s stopped") % name)
+                    self.toast(_("%s stopped") % name)
                 self.refresh_vms()
 
             common.run_async(lambda: backend.stop_vm(name, force=True), done)
 
         common.confirm(
             self,
-            t("Power off now?"),
-            t(
+            _("Power off now?"),
+            _(
                 "The guest is powered off at once, as if the cable were pulled. Unsaved "
                 "work in macOS is lost."
             ),
-            t("Power off"),
+            _("Power off"),
             accept,
         )
 
@@ -427,22 +427,22 @@ class MacVmWindow(Adw.ApplicationWindow):
                 if isinstance(result, Exception):
                     self.toast(str(result))
                 else:
-                    self.toast(t("%s deleted") % name)
+                    self.toast(_("%s deleted") % name)
                 self.refresh_vms()
 
             common.run_async(lambda: backend.delete_vm(name), done)
 
         common.confirm(
             self,
-            t("Delete \u201c%s\u201d?") % name,
-            t("Its disk and settings are deleted too. This cannot be undone."),
-            t("Delete"),
+            _("Delete \u201c%s\u201d?") % name,
+            _("Its disk and settings are deleted too. This cannot be undone."),
+            _("Delete"),
             accept,
         )
 
     def show_logs(self, vm, serial=False):
         name = vm.get("name")
-        title = t("Serial console") if serial else t("QEMU log")
+        title = _("Serial console") if serial else _("QEMU log")
 
         def done(result):
             if isinstance(result, Exception):
@@ -459,7 +459,7 @@ class MacVmWindow(Adw.ApplicationWindow):
             if isinstance(result, Exception):
                 self.toast(str(result))
             else:
-                common.show_text_dialog(self, t("QEMU command"), result)
+                common.show_text_dialog(self, _("QEMU command"), result)
 
         common.run_async(lambda: backend.stdout_of("command", name), done)
 
@@ -477,7 +477,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         self.ctl = backend.ctl_path()
         self._sync_buttons()
         if not self.ctl:
-            self.toast(t("reims-ctl is not installed"))
+            self.toast(_("reims-ctl is not installed"))
             self.open_settings()
             return False
         return True
@@ -509,7 +509,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         self.ctl = backend.ctl_path()
         if not self.ctl:
             if not silent:
-                self.toast(t("reims-ctl is not installed"))
+                self.toast(_("reims-ctl is not installed"))
             return
         self.doctor_running = True
         self._notify_doctor()
@@ -521,7 +521,7 @@ class MacVmWindow(Adw.ApplicationWindow):
             else:
                 self._report_doctor(*result)
             if not silent:
-                self.toast(t("Diagnosis finished"))
+                self.toast(_("Diagnosis finished"))
 
         common.run_async(backend.doctor, done)
 
@@ -530,7 +530,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         if backend.is_bundled():
             # This copy has no git checkout behind it: it comes from the package.
             lines = [
-                "ok   checkout: " + t("bundled with the app (updated with Pulsar OS)")
+                "ok   checkout: " + _("bundled with the app (updated with Pulsar OS)")
                 if line.startswith("FAIL checkout")
                 else line
                 for line in lines
@@ -543,16 +543,14 @@ class MacVmWindow(Adw.ApplicationWindow):
 
     def doctor_summary(self):
         if self.doctor_running:
-            return t("Running diagnosis\u2026")
+            return _("Running diagnosis\u2026")
         if self.doctor_status is None:
-            return t("Diagnosis not run yet")
+            return _("Diagnosis not run yet")
         if self.doctor_failures == 0 and self.doctor_status in (0, 1):
-            return t("Everything is ready: this computer can run macOS VMs.")
-        if self.doctor_failures == 1:
-            return t("%d check failed.") % 1
-        if self.doctor_failures > 1:
-            return t("%d checks failed.") % self.doctor_failures
-        return t("The diagnosis reported problems.")
+            return _("Everything is ready: this computer can run macOS VMs.")
+        if self.doctor_failures >= 1:
+            return ngettext("%d check failed.", "%d checks failed.", self.doctor_failures) % self.doctor_failures
+        return _("The diagnosis reported problems.")
 
 
 class AppSettingsDialog:
@@ -564,8 +562,8 @@ class AppSettingsDialog:
 
         if not window.ctl:
             group = Adw.PreferencesGroup(
-                title=t("The built-in reims-ctl is missing"),
-                description=t(
+                title=_("The built-in reims-ctl is missing"),
+                description=_(
                     "reims-ctl and reims-util come inside this package, so nothing is "
                     "downloaded at run time. If they do not appear, the installation is "
                     "incomplete: reinstall MacOS from Pulsar Store."
@@ -576,7 +574,7 @@ class AppSettingsDialog:
             box.set_margin_bottom(8)
             box.set_margin_start(12)
             box.set_margin_end(12)
-            again = Gtk.Button(label=t("Search again"))
+            again = Gtk.Button(label=_("Search again"))
             again.add_css_class("suggested-action")
             again.set_halign(Gtk.Align.START)
             again.connect("clicked", self._search_again)
@@ -585,16 +583,16 @@ class AppSettingsDialog:
             page.add(group)
 
         diagnosis = Adw.PreferencesGroup(
-            title=t("System diagnosis"),
-            description=t(
+            title=_("System diagnosis"),
+            description=_(
                 "Checks that this computer can run macOS with graphics acceleration: "
                 "KVM, Vulkan, the GPU, udmabuf, QEMU and reims-util."
             ),
         )
-        self.status_row = Adw.ActionRow(title=t("Status"), subtitle=t("Diagnosis not run yet"))
+        self.status_row = Adw.ActionRow(title=_("Status"), subtitle=_("Diagnosis not run yet"))
         self.status_icon = Gtk.Image.new_from_icon_name("dialog-question-symbolic")
         self.status_row.add_prefix(self.status_icon)
-        self.run_button = Gtk.Button(label=t("Run diagnosis"))
+        self.run_button = Gtk.Button(label=_("Run diagnosis"))
         self.run_button.add_css_class("suggested-action")
         self.run_button.set_valign(Gtk.Align.CENTER)
         self.run_button.connect("clicked", lambda *_: self.window.run_doctor())
@@ -602,7 +600,7 @@ class AppSettingsDialog:
         diagnosis.add(self.status_row)
         page.add(diagnosis)
 
-        self.output_group = Adw.PreferencesGroup(title=t("Output"))
+        self.output_group = Adw.PreferencesGroup(title=_("Output"))
         self.output_view = common.make_text_view()
         scroller = Gtk.ScrolledWindow()
         scroller.set_child(self.output_view)
@@ -612,15 +610,15 @@ class AppSettingsDialog:
         self.output_group.set_visible(False)
         page.add(self.output_group)
 
-        engine = Adw.PreferencesGroup(title=t("Engine"))
+        engine = Adw.PreferencesGroup(title=_("Engine"))
         self.engine_row = Adw.ActionRow(title="reims-ctl", subtitle=window.ctl or "")
         engine.add(self.engine_row)
-        engine.add(Adw.ActionRow(title=t("Graphics"), subtitle=_graphics_subtitle()))
+        engine.add(Adw.ActionRow(title=_("Graphics"), subtitle=_graphics_subtitle()))
         page.add(engine)
 
         self.dialog = Adw.PreferencesDialog()
         try:
-            self.dialog.set_title(t("Settings"))
+            self.dialog.set_title(_("Settings"))
         except Exception:  # noqa: BLE001 - older libadwaita
             pass
         self.dialog.add(page)
@@ -636,20 +634,20 @@ class AppSettingsDialog:
         self.window.ctl = backend.ctl_path()
         self.window._sync_buttons()
         if self.window.ctl:
-            self.window.toast(t("reims-ctl found"))
+            self.window.toast(_("reims-ctl found"))
             self.engine_row.set_subtitle(self.window.ctl)
             self.window.run_doctor()
 
     def sync(self):
         if self.window.doctor_running:
-            self.status_row.set_subtitle(t("Running diagnosis\u2026"))
+            self.status_row.set_subtitle(_("Running diagnosis\u2026"))
             self.status_icon.set_from_icon_name("content-loading-symbolic")
             self.run_button.set_sensitive(False)
-            self.run_button.set_label(t("Running diagnosis\u2026"))
+            self.run_button.set_label(_("Running diagnosis\u2026"))
         else:
             self.status_row.set_subtitle(self.window.doctor_summary())
             self.run_button.set_sensitive(True)
-            self.run_button.set_label(t("Run diagnosis"))
+            self.run_button.set_label(_("Run diagnosis"))
             if self.window.doctor_status is None:
                 icon = "dialog-question-symbolic"
             elif self.window.doctor_failures:
@@ -694,8 +692,8 @@ class NewVmDialog:
 
         header = Adw.HeaderBar()
         header.set_show_end_title_buttons(False)
-        header.set_title_widget(Gtk.Label(label=t("New virtual machine")))
-        cancel = Gtk.Button(label=t("Cancel"))
+        header.set_title_widget(Gtk.Label(label=_("New virtual machine")))
+        cancel = Gtk.Button(label=_("Cancel"))
         cancel.connect("clicked", lambda *_: self.dialog.close())
         header.pack_start(cancel)
 
@@ -737,26 +735,26 @@ class NewVmDialog:
         page = Adw.PreferencesPage()
 
         group = Adw.PreferencesGroup(
-            title=t("macOS"),
-            description=t("reims-ctl downloads the installer from Apple and installs it."),
+            title=_("macOS"),
+            description=_("reims-ctl downloads the installer from Apple and installs it."),
         )
         self.version_row = self._combo_row(
-            t("Version"),
-            t("the macOS that reims-ctl downloads from Apple and installs"),
+            _("Version"),
+            _("the macOS that reims-ctl downloads from Apple and installs"),
             [version["name"] for version in self.versions],
         )
         self.version_row.set_selected(0)
         group.add(self.version_row)
 
         self.offline_row = Adw.SwitchRow(
-            title=t("Offline installer"),
-            subtitle=t("one whole release (13 to 20 GB) that installs without a network"),
+            title=_("Offline installer"),
+            subtitle=_("one whole release (13 to 20 GB) that installs without a network"),
         )
         group.add(self.offline_row)
 
-        self.name_row = Adw.EntryRow(title=t("Name"))
+        self.name_row = Adw.EntryRow(title=_("Name"))
         self.name_row.set_tooltip_text(
-            t("letters, digits, - _ and . ; empty names it after the macOS version")
+            _("letters, digits, - _ and . ; empty names it after the macOS version")
         )
         try:
             self.name_row.set_show_apply_button(False)
@@ -765,14 +763,14 @@ class NewVmDialog:
         group.add(self.name_row)
         page.add(group)
 
-        resources = Adw.PreferencesGroup(title=t("Resources"))
+        resources = Adw.PreferencesGroup(title=_("Resources"))
         self.cpus_row = self._spin_row(
-            t("CPU cores"), "%d" % host["host_cpus"], host["cpus"], 1, 32, 1
+            _("CPU cores"), "%d" % host["host_cpus"], host["cpus"], 1, 32, 1
         )
         resources.add(self.cpus_row)
         self.memory_row = self._spin_row(
-            t("Memory"),
-            t("in GB; this host has %d GB") % host["host_memory_gb"],
+            _("Memory"),
+            _("in GB; this host has %d GB") % host["host_memory_gb"],
             host["memory_gb"],
             1,
             max(4, host["host_memory_gb"]),
@@ -780,42 +778,42 @@ class NewVmDialog:
         )
         resources.add(self.memory_row)
         self.disk_row = self._spin_row(
-            t("Disk size"), t("in GB; it only takes what the guest writes"), 128, 16, 2048, 16
+            _("Disk size"), _("in GB; it only takes what the guest writes"), 128, 16, 2048, 16
         )
         resources.add(self.disk_row)
         page.add(resources)
 
-        display = Adw.PreferencesGroup(title=t("Display"))
-        graphics_row = Adw.ActionRow(title=t("Graphics"), subtitle=_graphics_subtitle())
+        display = Adw.PreferencesGroup(title=_("Display"))
+        graphics_row = Adw.ActionRow(title=_("Graphics"), subtitle=_graphics_subtitle())
         graphics_row.add_prefix(Gtk.Image.new_from_icon_name("video-display-symbolic"))
         display.add(graphics_row)
         self.resolution_row = self._combo_row(
-            t("Resolution"), _resolution_subtitle(), list(backend.RESOLUTIONS)
+            _("Resolution"), _resolution_subtitle(), list(backend.RESOLUTIONS)
         )
         self.resolution_row.set_selected(0)
         self.resolution_row.set_sensitive(not _svga())
         display.add(self.resolution_row)
         self.mode_row = self._combo_row(
-            t("Window mode"),
+            _("Window mode"),
             _mode_subtitle(),
-            [t("Normal window"), t("Borderless fullscreen")],
+            [_("Normal window"), _("Borderless fullscreen")],
         )
         self.mode_row.set_selected(0)
         display.add(self.mode_row)
         page.add(display)
 
-        devices = Adw.PreferencesGroup(title=t("Devices"))
+        devices = Adw.PreferencesGroup(title=_("Devices"))
         self.audio_row = Adw.SwitchRow(
-            title=t("Audio"), subtitle=t("Sound and microphone in the guest")
+            title=_("Audio"), subtitle=_("Sound and microphone in the guest")
         )
         self.audio_row.set_active(True)
         devices.add(self.audio_row)
         self.network_row = Adw.SwitchRow(
-            title=t("Network"), subtitle=t("user-mode networking (NAT)")
+            title=_("Network"), subtitle=_("user-mode networking (NAT)")
         )
         self.network_row.set_active(True)
         devices.add(self.network_row)
-        self.start_row = Adw.SwitchRow(title=t("Start it once created"))
+        self.start_row = Adw.SwitchRow(title=_("Start it once created"))
         self.start_row.set_active(True)
         devices.add(self.start_row)
         page.add(devices)
@@ -825,7 +823,7 @@ class NewVmDialog:
         footer_box.set_halign(Gtk.Align.CENTER)
         footer_box.set_margin_top(6)
         footer_box.set_margin_bottom(6)
-        self.create_button = Gtk.Button(label=t("Create virtual machine"))
+        self.create_button = Gtk.Button(label=_("Create virtual machine"))
         self.create_button.add_css_class("suggested-action")
         self.create_button.add_css_class("pill")
         self.create_button.set_size_request(260, -1)
@@ -837,7 +835,7 @@ class NewVmDialog:
 
     def _build_progress(self):
         page = Adw.PreferencesPage()
-        group = Adw.PreferencesGroup(title=t("Progress"))
+        group = Adw.PreferencesGroup(title=_("Progress"))
 
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_margin_top(8)
@@ -857,12 +855,12 @@ class NewVmDialog:
         scroller.set_child(self.progress_view)
         scroller.set_min_content_height(220)
         scroller.add_css_class("card")
-        self.progress_expander = Gtk.Expander(label=t("Details"))
+        self.progress_expander = Gtk.Expander(label=_("Details"))
         self.progress_expander.set_child(scroller)
         self.progress_expander.set_expanded(True)
         box.append(self.progress_expander)
 
-        self.back_button = Gtk.Button(label=t("Back"))
+        self.back_button = Gtk.Button(label=_("Back"))
         self.back_button.set_halign(Gtk.Align.CENTER)
         self.back_button.set_margin_top(8)
         self.back_button.connect("clicked", self._back)
@@ -900,13 +898,13 @@ class NewVmDialog:
         version = self._selected_version()
         name = self.name_row.get_text().strip() or version["slug"]
         if not name:
-            self.window.toast(t("Name is required."))
+            self.window.toast(_("Name is required."))
             return
         if not NAME_RE.match(name):
-            self.window.toast(t("The name can only hold letters, digits, - _ and ."))
+            self.window.toast(_("The name can only hold letters, digits, - _ and ."))
             return
         if any(vm.get("name") == name for vm in self.window.vms):
-            self.window.toast(t("A VM with that name already exists."))
+            self.window.toast(_("A VM with that name already exists."))
             return
 
         resolution = backend.RESOLUTIONS[max(0, self.resolution_row.get_selected())]
@@ -927,9 +925,9 @@ class NewVmDialog:
 
         self.stack.set_visible_child_name("progress")
         self.progress_spinner.start()
-        self.progress_label.set_text(t("Creating %s\u2026") % name)
+        self.progress_label.set_text(_("Creating %s\u2026") % name)
         self.progress_label.set_tooltip_text(
-            t("The installer is downloaded from Apple: this can take a while.")
+            _("The installer is downloaded from Apple: this can take a while.")
         )
         self.back_button.set_visible(False)
         common.set_text(self.progress_view, "")
@@ -940,12 +938,12 @@ class NewVmDialog:
         def done(status, output):
             self.progress_spinner.stop()
             if status == 0:
-                self.window.toast(t("VM created"))
+                self.window.toast(_("VM created"))
                 self.dialog.close()
                 self.window.refresh_vms()
                 return
-            self.progress_label.set_text(t("reims-ctl failed"))
-            self.window.toast(t("reims-ctl failed"))
+            self.progress_label.set_text(_("reims-ctl failed"))
+            self.window.toast(_("reims-ctl failed"))
             if not output.strip():
                 common.append_line(self.progress_view, "reims-ctl exited with %s" % status)
             self.back_button.set_visible(True)
@@ -972,14 +970,14 @@ class VmSettingsDialog:
 
         page = Adw.PreferencesPage()
 
-        resources = Adw.PreferencesGroup(title=t("Resources"))
+        resources = Adw.PreferencesGroup(title=_("Resources"))
         self.cpus_row = NewVmDialog._spin_row(
-            t("CPU cores"), "%d" % host["host_cpus"], int(cpus), 1, 32, 1
+            _("CPU cores"), "%d" % host["host_cpus"], int(cpus), 1, 32, 1
         )
         resources.add(self.cpus_row)
         self.memory_row = NewVmDialog._spin_row(
-            t("Memory"),
-            t("in GB; this host has %d GB") % host["host_memory_gb"],
+            _("Memory"),
+            _("in GB; this host has %d GB") % host["host_memory_gb"],
             int(memory),
             1,
             max(4, host["host_memory_gb"]),
@@ -992,50 +990,50 @@ class VmSettingsDialog:
         if resolution not in resolutions:
             resolutions.insert(0, resolution)
         svga = (config.get("graphics") or backend.graphics_default()) == "vmware-svga"
-        display = Adw.PreferencesGroup(title=t("Display"))
+        display = Adw.PreferencesGroup(title=_("Display"))
         self.resolution_row = NewVmDialog._combo_row(
-            t("Resolution"), _resolution_subtitle(), resolutions
+            _("Resolution"), _resolution_subtitle(), resolutions
         )
         self.resolution_row.set_selected(resolutions.index(resolution))
         self.resolution_row.set_sensitive(not svga)
         display.add(self.resolution_row)
         self.mode_row = NewVmDialog._combo_row(
-            t("Window mode"),
+            _("Window mode"),
             _mode_subtitle(),
-            [t("Normal window"), t("Borderless fullscreen")],
+            [_("Normal window"), _("Borderless fullscreen")],
         )
         self.mode_row.set_selected(1 if config.get("borderless") else 0)
         display.add(self.mode_row)
         page.add(display)
 
-        devices = Adw.PreferencesGroup(title=t("Devices"))
+        devices = Adw.PreferencesGroup(title=_("Devices"))
         self.audio_row = Adw.SwitchRow(
-            title=t("Audio"), subtitle=t("Sound and microphone in the guest")
+            title=_("Audio"), subtitle=_("Sound and microphone in the guest")
         )
         self.audio_row.set_active(audio)
         devices.add(self.audio_row)
         self.network_row = Adw.SwitchRow(
-            title=t("Network"), subtitle=t("user-mode networking (NAT)")
+            title=_("Network"), subtitle=_("user-mode networking (NAT)")
         )
         self.network_row.set_active(network)
         devices.add(self.network_row)
         page.add(devices)
 
         page.add(
-            Adw.PreferencesGroup(description=t("Saved. They apply at the next start."))
+            Adw.PreferencesGroup(description=_("Saved. They apply at the next start."))
         )
 
         self._resolutions = resolutions
 
         header = Adw.HeaderBar()
         header.set_show_end_title_buttons(False)
-        title = Gtk.Label(label=t("Settings of %s") % name)
+        title = Gtk.Label(label=_("Settings of %s") % name)
         title.add_css_class("title")
         header.set_title_widget(title)
-        cancel = Gtk.Button(label=t("Cancel"))
+        cancel = Gtk.Button(label=_("Cancel"))
         cancel.connect("clicked", lambda *_: self.dialog.close())
         header.pack_start(cancel)
-        save = Gtk.Button(label=t("Save"))
+        save = Gtk.Button(label=_("Save"))
         save.add_css_class("suggested-action")
         save.connect("clicked", lambda *_: self.save())
         header.pack_end(save)
@@ -1064,14 +1062,14 @@ class VmSettingsDialog:
 
         def done(status, output):
             if status == 0:
-                self.window.toast(t("Saved. They apply at the next start."))
+                self.window.toast(_("Saved. They apply at the next start."))
                 self.dialog.close()
                 self.window.refresh_vms()
             else:
                 self.window.toast(
                     output.strip().splitlines()[-1]
                     if output.strip()
-                    else t("reims-ctl failed")
+                    else _("reims-ctl failed")
                 )
 
         common.run_stream(command, lambda line: None, done)
@@ -1079,7 +1077,7 @@ class VmSettingsDialog:
 
 def main():
     GLib.set_prgname("pulsar-macvm")
-    GLib.set_application_name(t("MacOS"))
+    GLib.set_application_name(_("MacOS"))
     try:
         Gtk.Window.set_default_icon_name("pulsar-macvm")
     except Exception:  # noqa: BLE001

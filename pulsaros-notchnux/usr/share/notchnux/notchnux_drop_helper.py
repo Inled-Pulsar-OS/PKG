@@ -20,6 +20,7 @@ share that one window:
     100% interactive.
 """
 
+import gettext
 import sys
 
 import gi
@@ -29,6 +30,11 @@ gi.require_version('Gdk', '4.0')
 gi.require_version('Pango', '1.0')
 from gi.repository import Gtk, Gio, GLib, Gdk, GObject, Pango
 
+# Shares the catalogue of the shell extension (po/notchnux.po).
+_t = gettext.translation('notchnux', fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
+
 EXT_BUS_NAME = 'org.gnome.Shell'
 EXT_PATH = '/org/gnome/Shell/Extensions/NotchNux'
 EXT_IFACE = 'org.gnome.Shell.Extensions.NotchNux'
@@ -37,7 +43,7 @@ CALL_TIMEOUT_MS = 5000
 HIDE_IDLE_MS = 4000       # hide drop zone after this long without drag activity
 HIDE_AFTER_DROP_MS = 1400  # give feedback briefly after a drop
 
-DEFAULT_LABEL = 'Drop files here to add them to the Shelf'
+DEFAULT_LABEL = _('Drop files here to add them to the Shelf')
 
 
 def stage_uris(uris):
@@ -337,12 +343,12 @@ class DropApp(Gtk.Application):
         count = len(files)
         if count == 1:
             name = files[0].get_basename()
-            lbl = Gtk.Label(label=name or '1 file')
+            lbl = Gtk.Label(label=name or ngettext('{count} file', '{count} files', 1).format(count=1))
             lbl.set_max_width_chars(28)
             lbl.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
             box.append(lbl)
         else:
-            box.append(Gtk.Label(label=f'{count} files'))
+            box.append(Gtk.Label(label=ngettext('{count} file', '{count} files', count).format(count=count)))
         return box
 
     def _make_file_provider(self, files):

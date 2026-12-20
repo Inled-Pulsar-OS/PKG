@@ -30,17 +30,6 @@ chmod -R 755 "$STAGE_DIR/usr/share/pulsaros-hblock"
 cp -f usr/share/applications/*.desktop "$STAGE_DIR/usr/share/applications/"
 cp -rf usr/share/icons/. "$STAGE_DIR/usr/share/icons/"
 
-# Compile translations (PO -> MO) into the staged app when gettext is available
-if command -v msgfmt >/dev/null 2>&1; then
-    for po in locale/*/LC_MESSAGES/*.po; do
-        rel="${po#locale/}"                       # en/LC_MESSAGES/x.po
-        target="usr/share/pulsaros-hblock/locale/${rel%.po}.mo"
-        mkdir -p "$(dirname "$target")"
-        msgfmt -o "$target" "$po" || true
-        echo "✅ Compiled $po -> $target"
-    done
-fi
-
 # Clean pycache from staging
 find "$STAGE_DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 find "$STAGE_DIR" -type f -name "*.pyc" -delete 2>/dev/null || true

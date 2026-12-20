@@ -1,14 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-spotlight-launcher
 pkgver=2.0.44
-pkgrel=3
+pkgrel=4
 pkgdesc="Spotlight search for Pulsar OS"
 arch=(x86_64 aarch64)
 url="https://inled.es"
 license=(GPL-3.0-or-later)
 install=pulsaros-spotlight-launcher.install
 depends=(gtk4 libadwaita glib2 sqlite json-glib curl wl-clipboard gnome-shell python)
-makedepends=(cargo pkgconf)
+makedepends=(cargo pkgconf gettext python)
 optdepends=(
     'nautilus: integration with GNOME Files search provider'
     'ydotool: paste fallback when the Shell extension is unavailable'
@@ -72,4 +72,6 @@ package() {
         find "$_tree" -type f -exec chmod 644 {} +
         find "$_tree" -type d -exec chmod 755 {} +
     done
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-spotlight-launcher "$pkgdir"
 }

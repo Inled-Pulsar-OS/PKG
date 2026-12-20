@@ -1,0 +1,9 @@
+{
+  "domain": "flydrop",
+  "sources": [
+    {"kind": "python", "files": ["usr/share/flydrop/ui/*.py", "usr/share/flydrop/daemon/*.py", "usr/share/nautilus-python/extensions/*.py", "usr/bin/flydrop"]},
+    {"kind": "js", "files": ["usr/share/gnome-shell/extensions/flydrop@pulsaros.org/*.js"]}
+  ],
+  "desktop": ["usr/share/applications/*.desktop"],
+  "exclude": ["i18n\\.py$"]
+}

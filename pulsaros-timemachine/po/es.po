@@ -1,0 +1,181 @@
+# Translations for pulsaros-timemachine (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-timemachine package.
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-timemachine\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: 2026-12-20 12:00+0100\n"
+"Last-Translator: Pulsar OS translators\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:2
+msgid "Time Machine"
+msgstr "Time Machine"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:3
+msgid "System Snapshots"
+msgstr "Snapshots del sistema"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:4
+msgid "See, create, restore and delete system snapshots"
+msgstr "Ver, crear, restaurar y eliminar snapshots del sistema"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:10
+msgid "backup;restore;timemachine;btrfs;snapshot;"
+msgstr "copia de seguridad;restaurar;timemachine;btrfs;snapshot;"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:38
+#: usr/share/pulsaros-timemachine/ui/app.py:39
+msgid "Before a system update"
+msgstr "Antes de actualizar el sistema"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:40
+msgid "Created by hand"
+msgstr "Creado a mano"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:41
+msgid "Before a restore"
+msgstr "Estado anterior a una restauración"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:45
+msgid ""
+"It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it.\n"
+"\n"
+"The previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or cloud have not been touched: you can still open them with restic."
+msgstr "Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\nSe ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic."
+
+#: usr/share/pulsaros-timemachine/ui/app.py:80
+msgid "Create snapshot now"
+msgstr "Crear snapshot ahora"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:99
+msgid "Back to how the system was before an update. Your files in /home are never touched."
+msgstr "Vuelve a cómo estaba el sistema antes de una actualización. Tus archivos de /home no se tocan nunca."
+
+#: usr/share/pulsaros-timemachine/ui/app.py:107
+msgid "Space"
+msgstr "Espacio"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:108
+msgid "System disk"
+msgstr "Disco del sistema"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:112
+msgid "Automatic snapshots before updates"
+msgstr "Snapshots automáticos antes de actualizar"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:115
+msgid "Limits"
+msgstr "Límites"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:120
+msgid "Snapshots"
+msgstr "Snapshots"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:134
+msgid "Time Machine has changed"
+msgstr "Time Machine ha cambiado"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:136
+msgid "Got it"
+msgstr "Entendido"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:163
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} libres de {total}"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:174
+#, python-brace-format
+msgid "Keeps the last {keep}, at most {days} days old, and leaves at least {gb} GB free"
+msgstr "Se conservan los últimos {keep}, de como mucho {days} días, y se dejan libres al menos {gb} GB"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:180
+msgid "Could not read the snapshots"
+msgstr "No se pudieron leer los snapshots"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:180
+msgid "No permission"
+msgstr "Sin permisos"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:186
+msgid "No snapshots yet"
+msgstr "Aún no hay snapshots"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:187
+msgid "One is created automatically before the next update."
+msgstr "Se crea uno automáticamente antes de la próxima actualización."
+
+#: usr/share/pulsaros-timemachine/ui/app.py:195
+msgid "Snapshot"
+msgstr "Snapshot"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:200
+msgid "In use"
+msgstr "En uso"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:205
+msgid "Keep (never deleted automatically)"
+msgstr "Conservar (no se borra solo)"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:208
+msgid "Restore"
+msgstr "Restaurar"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:214
+#: usr/share/pulsaros-timemachine/ui/app.py:265
+msgid "Delete"
+msgstr "Eliminar"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:242
+#, python-brace-format
+msgid "Could not: {err}"
+msgstr "No se pudo: {err}"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:242
+msgid "error"
+msgstr "error"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:248
+msgid "Snapshot created"
+msgstr "Snapshot creado"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:255
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:263
+msgid "Delete this snapshot?"
+msgstr "¿Eliminar este snapshot?"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:264
+#, python-brace-format
+msgid "The snapshot of {date} is deleted and the space it used is freed. This cannot be undone."
+msgstr "Se borra el snapshot del {date} y se libera el espacio que ocupaba. No se puede deshacer."
+
+#: usr/share/pulsaros-timemachine/ui/app.py:265
+msgid "Snapshot deleted"
+msgstr "Snapshot eliminado"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:268
+msgid "Restore this snapshot?"
+msgstr "¿Restaurar este snapshot?"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:269
+#, python-brace-format
+msgid "The system goes back to how it was on {date} and the computer restarts. The current state is kept as a snapshot, and your files in /home do not change."
+msgstr "El sistema volverá a cómo estaba el {date} y se reiniciará el equipo. El estado actual se guarda como snapshot, y tus archivos de /home no cambian."
+
+#: usr/share/pulsaros-timemachine/ui/app.py:270
+msgid "Restore and restart"
+msgstr "Restaurar y reiniciar"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:271
+msgid "Restarting…"
+msgstr "Reiniciando…"

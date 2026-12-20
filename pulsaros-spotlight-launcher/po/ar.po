@@ -1,0 +1,1307 @@
+# Translations for pulsaros-spotlight (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-spotlight package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr "Project-Id-Version: pulsaros-spotlight\nReport-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ar\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: data/pulsaros-spotlight.desktop:2
+msgid "Spotlight Search"
+msgstr "بحث Spotlight"
+
+#: data/pulsaros-spotlight.desktop:12
+msgid "System Search & Launcher"
+msgstr "البحث في النظام ومشغل التطبيقات"
+
+#: data/pulsaros-spotlight.desktop:22
+msgid "Search files, apps, calculations, and web"
+msgstr "البحث في الملفات والتطبيقات والحسابات والويب"
+
+#: data/pulsaros-spotlight.desktop:39
+msgid "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
+msgstr ""
+
+#: src/calculator/dates.rs:249
+#, rust-format
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:250
+#, rust-format
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:251
+#, rust-format
+msgid "{n} month"
+msgid_plural "{n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:252
+#, rust-format
+msgid "{n} year"
+msgid_plural "{n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:253
+#, rust-format
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:254
+#, rust-format
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:255
+#, rust-format
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:256
+#, rust-format
+msgid "{n} work day"
+msgid_plural "{n} work days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/calculator/dates.rs:297 src/calculator/dates.rs:298
+#: src/calculator/dates.rs:345 src/calculator/dates.rs:402
+#: src/calculator/dates.rs:410
+msgid "Date"
+msgstr ""
+
+#: src/calculator/dates.rs:323
+#, rust-format
+msgid "From {date}"
+msgstr ""
+
+#: src/calculator/dates.rs:324
+msgid "Before today"
+msgstr ""
+
+#: src/calculator/dates.rs:325
+msgid "From today"
+msgstr ""
+
+#: src/calculator/dates.rs:332
+msgid "Date and time"
+msgstr ""
+
+#: src/calculator/dates.rs:336
+msgid "Work days"
+msgstr ""
+
+#: src/calculator/dates.rs:357
+msgid "Since"
+msgstr ""
+
+#: src/calculator/dates.rs:357
+msgid "Until"
+msgstr ""
+
+#: src/calculator/dates.rs:384
+msgid "Between"
+msgstr ""
+
+#: src/calculator/dates.rs:384
+#, rust-format
+msgid "{start} and {end}"
+msgstr ""
+
+#: src/calculator/dates.rs:410
+#, rust-format
+msgid "In {duration}"
+msgstr ""
+
+#: src/calculator/dates.rs:410
+#, rust-format
+msgid "{duration} ago"
+msgstr ""
+
+#: src/calculator/dates.rs:431 src/calculator/dates.rs:438
+msgid "Unix time"
+msgstr ""
+
+#: src/calculator/dates.rs:432
+#, rust-format
+msgid "Local {datetime}"
+msgstr ""
+
+#: src/calculator/dates.rs:454
+msgid "Now"
+msgstr ""
+
+#: src/calculator/dates.rs:460
+msgid "Local midnight"
+msgstr ""
+
+#: src/calculator/mod.rs:534
+msgid "Number"
+msgstr ""
+
+#: src/calculator/mod.rs:537
+msgid "Hexadecimal"
+msgstr ""
+
+#: src/calculator/mod.rs:538
+msgid "Binary"
+msgstr ""
+
+#: src/calculator/mod.rs:539
+msgid "Octal"
+msgstr ""
+
+#: src/calculator/mod.rs:540
+msgid "Decimal"
+msgstr ""
+
+#: src/calculator/mod.rs:555 src/calculator/mod.rs:562
+#: src/calculator/mod.rs:1208
+msgid "Percent"
+msgstr ""
+
+#: src/calculator/mod.rs:1205
+msgid "Expression"
+msgstr ""
+
+#: src/calculator/mod.rs:1214
+msgid "Result"
+msgstr ""
+
+#: src/category.rs:69
+msgid "All"
+msgstr ""
+
+#: src/category.rs:70
+msgid "Apps"
+msgstr ""
+
+#: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
+#: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
+msgid "Files"
+msgstr ""
+
+#: src/category.rs:72
+msgid "Docs"
+msgstr ""
+
+#: src/category.rs:73 src/category.rs:117
+msgid "Images"
+msgstr ""
+
+#: src/category.rs:74 src/category.rs:118
+msgid "Music"
+msgstr ""
+
+#: src/category.rs:75 src/category.rs:119
+msgid "Videos"
+msgstr ""
+
+#: src/category.rs:76
+msgid "Clip"
+msgstr ""
+
+#: src/category.rs:77 src/ui/window/chrome.rs:15
+msgid "Actions"
+msgstr ""
+
+#: src/category.rs:78 src/core/windows.rs:70 src/ui/window/views.rs:266
+msgid "Windows"
+msgstr ""
+
+#: src/category.rs:79 src/ui/window/snippets.rs:26 src/ui/window/views.rs:255
+#: src/ui/window/views.rs:258
+msgid "Snippets"
+msgstr ""
+
+#: src/category.rs:80
+msgid "Calc"
+msgstr ""
+
+#: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
+#: src/ui/window/search.rs:211
+msgid "Web"
+msgstr ""
+
+#: src/category.rs:97
+msgid "Spotlight Search..."
+msgstr ""
+
+#: src/category.rs:98
+msgid "Search Applications..."
+msgstr ""
+
+#: src/category.rs:99
+msgid "Search Files..."
+msgstr ""
+
+#: src/category.rs:100
+msgid "Search Documents..."
+msgstr ""
+
+#: src/category.rs:101
+msgid "Search Images..."
+msgstr ""
+
+#: src/category.rs:102
+msgid "Search Music..."
+msgstr ""
+
+#: src/category.rs:103
+msgid "Search Videos..."
+msgstr ""
+
+#: src/category.rs:104
+msgid "Search Clipboard..."
+msgstr ""
+
+#: src/category.rs:105
+msgid "Search Commands & Settings..."
+msgstr ""
+
+#: src/category.rs:106
+msgid "Filter Open Windows..."
+msgstr ""
+
+#: src/category.rs:107
+msgid "Search Snippets..."
+msgstr ""
+
+#: src/category.rs:108
+msgid "Calculate (e.g. 24*15, $50 in EUR)..."
+msgstr ""
+
+#: src/category.rs:109
+msgid "Search the Web..."
+msgstr ""
+
+#: src/category.rs:116
+msgid "Documents"
+msgstr ""
+
+#: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
+#: src/ui/window/views.rs:295 src/ui/window/views.rs:298
+msgid "Results"
+msgstr ""
+
+#: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
+#: src/ui/window/search.rs:198
+msgid "Calculator"
+msgstr ""
+
+#: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
+#: src/ui/window/search.rs:137
+msgid "Calculator History"
+msgstr ""
+
+#: src/core/commands.rs:66 src/core/commands.rs:126
+msgid "Settings"
+msgstr ""
+
+#: src/core/commands.rs:81 src/core/commands.rs:182
+msgid "Accessibility"
+msgstr ""
+
+#: src/core/commands.rs:82
+msgid "Airplane Mode"
+msgstr ""
+
+#: src/core/commands.rs:83
+msgid "Animations"
+msgstr ""
+
+#: src/core/commands.rs:84 src/core/commands.rs:168
+msgid "Appearance"
+msgstr ""
+
+#: src/core/commands.rs:85
+msgid "Area"
+msgstr ""
+
+#: src/core/commands.rs:86
+msgid "Auto-hide"
+msgstr ""
+
+#: src/core/commands.rs:87
+msgid "Battery Percentage"
+msgstr ""
+
+#: src/core/commands.rs:88 src/core/commands.rs:164
+msgid "Bluetooth"
+msgstr ""
+
+#: src/core/commands.rs:89
+msgid "Clock"
+msgstr ""
+
+#: src/core/commands.rs:90 src/core/commands.rs:192
+msgid "Dark Style"
+msgstr ""
+
+#: src/core/commands.rs:91 src/core/commands.rs:184
+msgid "Date & Time"
+msgstr ""
+
+#: src/core/commands.rs:92 src/core/commands.rs:262
+msgid "Disks"
+msgstr ""
+
+#: src/core/commands.rs:93 src/core/commands.rs:165
+msgid "Displays"
+msgstr ""
+
+#: src/core/commands.rs:94
+msgid "Do Not Disturb"
+msgstr ""
+
+#: src/core/commands.rs:95
+msgid "Dock"
+msgstr ""
+
+#: src/core/commands.rs:96
+msgid "Downloads"
+msgstr ""
+
+#: src/core/commands.rs:97
+msgid "Empty"
+msgstr ""
+
+#: src/core/commands.rs:98 src/core/commands.rs:258
+msgid "Extensions"
+msgstr ""
+
+#: src/core/commands.rs:100 src/core/commands.rs:235
+msgid "Hibernate"
+msgstr ""
+
+#: src/core/commands.rs:101
+msgid "Home"
+msgstr ""
+
+#: src/core/commands.rs:102
+msgid "Hot Corner"
+msgstr ""
+
+#: src/core/commands.rs:103
+msgid "Input"
+msgstr ""
+
+#: src/core/commands.rs:104
+msgid "Interactive"
+msgstr ""
+
+#: src/core/commands.rs:105 src/core/commands.rs:193
+msgid "Light Style"
+msgstr ""
+
+#: src/core/commands.rs:106 src/core/commands.rs:233
+msgid "Lock Screen"
+msgstr ""
+
+#: src/core/commands.rs:107 src/core/commands.rs:241
+msgid "Log Out"
+msgstr ""
+
+#: src/core/commands.rs:108 src/core/commands.rs:263
+msgid "Logs"
+msgstr ""
+
+#: src/core/commands.rs:109 src/core/commands.rs:176
+msgid "Mouse & Touchpad"
+msgstr ""
+
+#: src/core/commands.rs:110 src/core/commands.rs:171
+msgid "Multitasking"
+msgstr ""
+
+#: src/core/commands.rs:111
+msgid "Mute"
+msgstr ""
+
+#: src/core/commands.rs:112
+msgid "Natural Scrolling"
+msgstr ""
+
+#: src/core/commands.rs:113 src/core/commands.rs:163
+msgid "Network"
+msgstr ""
+
+#: src/core/commands.rs:114
+msgid "Night Light"
+msgstr ""
+
+#: src/core/commands.rs:115 src/core/commands.rs:169
+msgid "Notifications"
+msgstr ""
+
+#: src/core/commands.rs:116
+msgid "Off"
+msgstr ""
+
+#: src/core/commands.rs:117
+msgid "On"
+msgstr ""
+
+#: src/core/commands.rs:118
+msgid "Output"
+msgstr ""
+
+#: src/core/commands.rs:119
+msgid "Overview"
+msgstr ""
+
+#: src/core/commands.rs:120 src/core/commands.rs:167
+msgid "Power"
+msgstr ""
+
+#: src/core/commands.rs:121 src/core/commands.rs:237
+msgid "Restart"
+msgstr ""
+
+#: src/core/commands.rs:122 src/core/commands.rs:264
+msgid "Restart Files"
+msgstr ""
+
+#: src/core/commands.rs:123
+msgid "Screen"
+msgstr ""
+
+#: src/core/commands.rs:124
+msgid "Screenshot"
+msgstr ""
+
+#: src/core/commands.rs:125
+msgid "Seconds"
+msgstr ""
+
+#: src/core/commands.rs:127
+msgid "Shell"
+msgstr ""
+
+#: src/core/commands.rs:128 src/core/commands.rs:239
+msgid "Shut Down"
+msgstr ""
+
+#: src/core/commands.rs:129 src/core/commands.rs:234
+msgid "Sleep"
+msgstr ""
+
+#: src/core/commands.rs:130 src/core/commands.rs:261
+msgid "Software"
+msgstr ""
+
+#: src/core/commands.rs:131 src/core/commands.rs:166
+msgid "Sound"
+msgstr ""
+
+#: src/core/commands.rs:132 src/core/commands.rs:243
+msgid "Switch User"
+msgstr ""
+
+#: src/core/commands.rs:133
+msgid "System"
+msgstr ""
+
+#: src/core/commands.rs:134 src/core/commands.rs:257
+msgid "System Monitor"
+msgstr ""
+
+#: src/core/commands.rs:135
+msgid "Tap to Click"
+msgstr ""
+
+#: src/core/commands.rs:136
+msgid "Terminal"
+msgstr ""
+
+#: src/core/commands.rs:137
+msgid "Tools"
+msgstr ""
+
+#: src/core/commands.rs:138
+msgid "Trash"
+msgstr ""
+
+#: src/core/commands.rs:139 src/core/commands.rs:259
+msgid "Tweaks"
+msgstr ""
+
+#: src/core/commands.rs:140
+msgid "Unmute"
+msgstr ""
+
+#: src/core/commands.rs:141 src/core/commands.rs:230
+msgid "Volume Down"
+msgstr ""
+
+#: src/core/commands.rs:142 src/core/commands.rs:229
+msgid "Volume Up"
+msgstr ""
+
+#: src/core/commands.rs:143
+msgid "Weekday"
+msgstr ""
+
+#: src/core/commands.rs:144 src/core/commands.rs:162
+msgid "Wi-Fi"
+msgstr ""
+
+#: src/core/commands.rs:145
+msgid "Window"
+msgstr ""
+
+#: src/core/commands.rs:170
+msgid "Search"
+msgstr ""
+
+#: src/core/commands.rs:172 src/core/root_search.rs:217
+#: src/ui/window/chrome.rs:15
+msgid "Applications"
+msgstr ""
+
+#: src/core/commands.rs:173
+msgid "Privacy"
+msgstr ""
+
+#: src/core/commands.rs:174
+msgid "Online Accounts"
+msgstr ""
+
+#: src/core/commands.rs:175
+msgid "Sharing"
+msgstr ""
+
+#: src/core/commands.rs:177
+msgid "Keyboard"
+msgstr ""
+
+#: src/core/commands.rs:178
+msgid "Printers"
+msgstr ""
+
+#: src/core/commands.rs:179
+msgid "Removable Media"
+msgstr ""
+
+#: src/core/commands.rs:180
+msgid "Color"
+msgstr ""
+
+#: src/core/commands.rs:181
+msgid "Region & Language"
+msgstr ""
+
+#: src/core/commands.rs:183
+msgid "Users"
+msgstr ""
+
+#: src/core/commands.rs:185
+msgid "About"
+msgstr ""
+
+#: src/core/commands.rs:186
+msgid "Wacom Tablet"
+msgstr ""
+
+#: src/core/commands.rs:194
+msgid "Turn On Night Light"
+msgstr ""
+
+#: src/core/commands.rs:195
+msgid "Turn Off Night Light"
+msgstr ""
+
+#: src/core/commands.rs:196
+msgid "Turn On Do Not Disturb"
+msgstr ""
+
+#: src/core/commands.rs:197
+msgid "Turn Off Do Not Disturb"
+msgstr ""
+
+#: src/core/commands.rs:198
+msgid "Enable Animations"
+msgstr ""
+
+#: src/core/commands.rs:199
+msgid "Disable Animations"
+msgstr ""
+
+#: src/core/commands.rs:200
+msgid "Show Clock Seconds"
+msgstr ""
+
+#: src/core/commands.rs:201
+msgid "Show Clock Weekday"
+msgstr ""
+
+#: src/core/commands.rs:202
+msgid "Show Battery Percentage"
+msgstr ""
+
+#: src/core/commands.rs:203
+msgid "Enable Hot Corner"
+msgstr ""
+
+#: src/core/commands.rs:204
+msgid "Disable Hot Corner"
+msgstr ""
+
+#: src/core/commands.rs:205
+msgid "Enable Tap to Click"
+msgstr ""
+
+#: src/core/commands.rs:206
+msgid "Disable Tap to Click"
+msgstr ""
+
+#: src/core/commands.rs:207
+msgid "Enable Natural Scrolling"
+msgstr ""
+
+#: src/core/commands.rs:208
+msgid "Disable Natural Scrolling"
+msgstr ""
+
+#: src/core/commands.rs:209
+msgid "Enable Dock Auto-hide"
+msgstr ""
+
+#: src/core/commands.rs:210
+msgid "Disable Dock Auto-hide"
+msgstr ""
+
+#: src/core/commands.rs:213
+msgid "Turn On Wi-Fi"
+msgstr ""
+
+#: src/core/commands.rs:215
+msgid "Turn Off Wi-Fi"
+msgstr ""
+
+#: src/core/commands.rs:217
+msgid "Turn On Bluetooth"
+msgstr ""
+
+#: src/core/commands.rs:219
+msgid "Turn Off Bluetooth"
+msgstr ""
+
+#: src/core/commands.rs:221
+msgid "Turn On Airplane Mode"
+msgstr ""
+
+#: src/core/commands.rs:222
+msgid "Turn Off Airplane Mode"
+msgstr ""
+
+#: src/core/commands.rs:225
+msgid "Mute Volume"
+msgstr ""
+
+#: src/core/commands.rs:226
+msgid "Unmute Volume"
+msgstr ""
+
+#: src/core/commands.rs:227
+msgid "Mute Microphone"
+msgstr ""
+
+#: src/core/commands.rs:228
+msgid "Unmute Microphone"
+msgstr ""
+
+#: src/core/commands.rs:246
+msgid "Empty Trash"
+msgstr ""
+
+#: src/core/commands.rs:248
+msgid "Open Trash"
+msgstr ""
+
+#: src/core/commands.rs:249
+msgid "Open Home Folder"
+msgstr ""
+
+#: src/core/commands.rs:250
+msgid "Open Downloads"
+msgstr ""
+
+#: src/core/commands.rs:251
+msgid "Take Screenshot"
+msgstr ""
+
+#: src/core/commands.rs:252
+msgid "Screenshot Entire Screen"
+msgstr ""
+
+#: src/core/commands.rs:253
+msgid "Screenshot Window"
+msgstr ""
+
+#: src/core/commands.rs:254
+msgid "Screenshot Area"
+msgstr ""
+
+#: src/core/commands.rs:260
+msgid "Open Terminal"
+msgstr ""
+
+#: src/core/commands.rs:265
+msgid "Show Overview"
+msgstr ""
+
+#: src/core/quicklinks.rs:42
+msgid "The alias must be a single word"
+msgstr ""
+
+#: src/core/quicklinks.rs:45
+msgid "The URL is empty"
+msgstr ""
+
+#: src/core/quicklinks.rs:48
+#, rust-format
+msgid "Alias \"{alias}\" already exists"
+msgstr ""
+
+#: src/core/quicklinks.rs:78
+#, rust-format
+msgid "Open {name}"
+msgstr ""
+
+#: src/core/quicklinks.rs:78
+#, rust-format
+msgid "Open {name}: {query}"
+msgstr ""
+
+#: src/core/root_search.rs:64 src/core/root_search.rs:139
+#: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
+msgid "Open"
+msgstr ""
+
+#: src/core/root_search.rs:118
+msgid "Add to Favorites"
+msgstr ""
+
+#: src/core/root_search.rs:118
+msgid "Remove from Favorites"
+msgstr ""
+
+#: src/core/root_search.rs:122
+msgid "Set Alias"
+msgstr ""
+
+#: src/core/root_search.rs:123
+msgid "Disable"
+msgstr ""
+
+#: src/core/root_search.rs:158 src/ui/window/actions.rs:163
+#: src/ui/window/panel.rs:55
+msgid "Run"
+msgstr ""
+
+#: src/core/root_search.rs:204 src/ui/window/search.rs:185
+msgid "Favorites"
+msgstr ""
+
+#: src/core/root_search.rs:205 src/ui/window/search.rs:185
+msgid "Suggestions"
+msgstr ""
+
+#: src/core/root_search.rs:207
+msgid "Commands"
+msgstr ""
+
+#: src/core/root_search.rs:242 src/ui/window/search.rs:170
+msgid "Search the web"
+msgstr ""
+
+#: src/core/root_search.rs:249
+#, rust-format
+msgid "Use \"{query}\" with {engine}"
+msgstr ""
+
+#: src/core/root_search.rs:250
+#, rust-format
+msgid "Search {engine}"
+msgstr ""
+
+#: src/core/script_commands.rs:178
+msgid "Script Commands"
+msgstr ""
+
+#: src/core/script_commands.rs:272
+msgid "timed out"
+msgstr ""
+
+#: src/core/script_commands.rs:276
+#, rust-format
+msgid "exit code {code}"
+msgstr ""
+
+#: src/core/script_commands.rs:291
+msgid "missing required argument"
+msgstr ""
+
+#: src/core/settings.rs:88
+#, rust-format
+msgid "Alias \"{alias}\" is already used by {owner}"
+msgstr ""
+
+#: src/core/snippets.rs:61
+msgid "Name and text are required"
+msgstr ""
+
+#: src/core/snippets.rs:66
+#, rust-format
+msgid "Keyword \"{keyword}\" is already used"
+msgstr ""
+
+#: src/core/windows.rs:60
+#, rust-format
+msgid "{app} - Workspace {number}"
+msgstr ""
+
+#: src/core/windows.rs:72 src/ui/window/panel.rs:48 src/ui/window/views.rs:320
+msgid "Switch to Window"
+msgstr ""
+
+#: src/core/windows.rs:73 src/ui/window/views.rs:321
+msgid "Close Window"
+msgstr ""
+
+#: src/search_providers.rs:65
+#, rust-format
+msgid "Open Google search for '{query}'"
+msgstr ""
+
+#: src/search_providers.rs:65
+#, rust-format
+msgid "Search '{query}' on the Web"
+msgstr ""
+
+#: src/ui/dmenu.rs:88 src/ui/window/panel.rs:48
+msgid "Select"
+msgstr ""
+
+#: src/ui/results/model.rs:47
+msgid "Application"
+msgstr ""
+
+#: src/ui/results/model.rs:48
+msgid "Command"
+msgstr ""
+
+#: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
+#: src/ui/window/search.rs:191
+msgid "Clipboard"
+msgstr ""
+
+#: src/ui/results/model.rs:54
+msgid "Folder"
+msgstr ""
+
+#: src/ui/results/model.rs:55
+msgid "File"
+msgstr ""
+
+#: src/ui/window.rs:162
+#, rust-format
+msgid "Cannot remove {app}: required by other system packages"
+msgstr ""
+
+#: src/ui/window.rs:569
+#, rust-format
+msgid "Could not save settings: {error}"
+msgstr ""
+
+#: src/ui/window.rs:764 src/ui/window/panel.rs:162
+msgid "Filter open windows…"
+msgstr ""
+
+#: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
+msgid "Search snippets…"
+msgstr ""
+
+#: src/ui/window.rs:832
+msgid ".. (Parent directory)"
+msgstr ""
+
+#: src/ui/window/actions.rs:28 src/ui/window/panel.rs:57
+msgid "Copy Answer"
+msgstr ""
+
+#: src/ui/window/actions.rs:29
+msgid "Paste Answer"
+msgstr ""
+
+#: src/ui/window/actions.rs:30
+msgid "Copy Question = Answer"
+msgstr ""
+
+#: src/ui/window/actions.rs:32
+msgid "Delete Entry"
+msgstr ""
+
+#: src/ui/window/actions.rs:33
+msgid "Delete All History"
+msgstr ""
+
+#: src/ui/window/actions.rs:53
+msgid "Copy Name"
+msgstr ""
+
+#: src/ui/window/actions.rs:56
+msgid "Copy Path"
+msgstr ""
+
+#: src/ui/window/actions.rs:58
+msgid "Open Containing Folder"
+msgstr ""
+
+#: src/ui/window/actions.rs:62
+msgid "Copy Text"
+msgstr ""
+
+#: src/ui/window/actions.rs:77
+msgid "Pin to Dock"
+msgstr ""
+
+#: src/ui/window/actions.rs:77
+msgid "Unpin from Dock"
+msgstr ""
+
+#: src/ui/window/actions.rs:78 src/ui/window/actions.rs:266
+msgid "Uninstall"
+msgstr ""
+
+#: src/ui/window/actions.rs:130
+msgid "Deleted from history"
+msgstr ""
+
+#: src/ui/window/actions.rs:137
+msgid "Delete all calculator history?"
+msgstr ""
+
+#: src/ui/window/actions.rs:138
+msgid "This cannot be undone."
+msgstr ""
+
+#: src/ui/window/actions.rs:140
+msgid "Delete All"
+msgstr ""
+
+#: src/ui/window/actions.rs:144
+msgid "History cleared"
+msgstr ""
+
+#: src/ui/window/actions.rs:160
+#, rust-format
+msgid "{title}?"
+msgstr ""
+
+#: src/ui/window/actions.rs:161
+msgid "This action can interrupt your session. Continue?"
+msgstr ""
+
+#: src/ui/window/actions.rs:177
+#, rust-format
+msgid "Added to Favorites: {title}"
+msgstr ""
+
+#: src/ui/window/actions.rs:177
+#, rust-format
+msgid "Removed from Favorites: {title}"
+msgstr ""
+
+#: src/ui/window/actions.rs:190
+#, rust-format
+msgid "Alias for {title}"
+msgstr ""
+
+#: src/ui/window/actions.rs:191
+msgid "Type the alias to put this item first. Leave empty to remove it."
+msgstr ""
+
+#: src/ui/window/actions.rs:193 src/ui/window/snippets.rs:82
+#: src/ui/window/snippets.rs:105
+msgid "Save"
+msgstr ""
+
+#: src/ui/window/actions.rs:200
+msgid "Alias saved"
+msgstr ""
+
+#: src/ui/window/actions.rs:214
+#, rust-format
+msgid "Disabled {title}"
+msgstr ""
+
+#: src/ui/window/actions.rs:230
+msgid "Copied"
+msgstr ""
+
+#: src/ui/window/actions.rs:235
+msgid "Copied path"
+msgstr ""
+
+#: src/ui/window/actions.rs:251
+msgid "Unpinned from dock"
+msgstr ""
+
+#: src/ui/window/actions.rs:254
+msgid "Pinned to dock"
+msgstr ""
+
+#: src/ui/window/actions.rs:263
+#, rust-format
+msgid "Uninstall {name}?"
+msgstr ""
+
+#: src/ui/window/actions.rs:264
+msgid "The package will be removed from the system."
+msgstr ""
+
+#: src/ui/window/actions.rs:300
+#, rust-format
+msgid "Could not run {command}: {error}"
+msgstr ""
+
+#: src/ui/window/actions.rs:315
+#, rust-format
+msgid "Could not open {title}"
+msgstr ""
+
+#: src/ui/window/actions.rs:349 src/ui/window/keys.rs:94
+#, rust-format
+msgid "Browsing: {path}"
+msgstr ""
+
+#: src/ui/window/actions.rs:366
+#, rust-format
+msgid "Uninstalling {name}..."
+msgstr ""
+
+#: src/ui/window/actions.rs:376
+#, rust-format
+msgid "✓ {name} uninstalled successfully"
+msgstr ""
+
+#: src/ui/window/args.rs:33
+msgid "Argument"
+msgstr ""
+
+#: src/ui/window/args.rs:83
+#, rust-format
+msgid "{name} (optional)"
+msgstr ""
+
+#: src/ui/window/dialog.rs:31
+msgid "Cancel"
+msgstr ""
+
+#: src/ui/window/dialog.rs:33
+msgid "OK"
+msgstr ""
+
+#: src/ui/window/emoji.rs:111
+#, rust-format
+msgid "Paste {emoji}"
+msgstr ""
+
+#: src/ui/window/emoji.rs:112
+#, rust-format
+msgid "Copy {emoji}"
+msgstr ""
+
+#: src/ui/window/emoji.rs:115
+#, rust-format
+msgid "Paste {emoji}  skin tone"
+msgstr ""
+
+#: src/ui/window/header.rs:37
+msgid "Toggle Grid / List View"
+msgstr ""
+
+#: src/ui/window/header.rs:48
+msgid "Actions (Ctrl+K)"
+msgstr ""
+
+#: src/ui/window/header.rs:126
+msgid "Undo"
+msgstr ""
+
+#: src/ui/window/panel.rs:27
+msgid "Search for actions…"
+msgstr ""
+
+#: src/ui/window/panel.rs:48 src/ui/window/snippets.rs:27
+#: src/ui/window/views.rs:313
+msgid "Paste Snippet"
+msgstr ""
+
+#: src/ui/window/panel.rs:48
+msgid "Run Script"
+msgstr ""
+
+#: src/ui/window/panel.rs:54
+msgid "Open Application"
+msgstr ""
+
+#: src/ui/window/panel.rs:56
+msgid "Paste"
+msgstr ""
+
+#: src/ui/window/panel.rs:59
+msgid "Open Folder"
+msgstr ""
+
+#: src/ui/window/panel.rs:60
+msgid "Open in Browser"
+msgstr ""
+
+#: src/ui/window/panel.rs:65
+msgid "Search Again"
+msgstr ""
+
+#: src/ui/window/scripts.rs:12
+msgid "Script not found"
+msgstr ""
+
+#: src/ui/window/scripts.rs:40
+#, rust-format
+msgid "{title}: done"
+msgstr ""
+
+#: src/ui/window/scripts.rs:51
+#, rust-format
+msgid "{title} failed: {error}"
+msgstr ""
+
+#: src/ui/window/search.rs:266
+msgid "Recent searches"
+msgstr ""
+
+#: src/ui/window/search.rs:273
+msgid "Search calculator history…"
+msgstr ""
+
+#: src/ui/window/snippets.rs:68
+#, rust-format
+msgid "Could not save snippets: {error}"
+msgstr ""
+
+#: src/ui/window/snippets.rs:71
+msgid "Snippet deleted"
+msgstr ""
+
+#: src/ui/window/snippets.rs:79 src/ui/window/views.rs:255
+#: src/ui/window/views.rs:256
+msgid "Create Snippet"
+msgstr ""
+
+#: src/ui/window/snippets.rs:80
+msgid "Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
+msgstr ""
+
+#: src/ui/window/snippets.rs:81
+msgid "Keyword (optional)"
+msgstr ""
+
+#: src/ui/window/snippets.rs:81
+msgid "Name"
+msgstr ""
+
+#: src/ui/window/snippets.rs:81
+msgid "Text"
+msgstr ""
+
+#: src/ui/window/snippets.rs:87
+msgid "Snippet saved"
+msgstr ""
+
+#: src/ui/window/snippets.rs:88 src/ui/window/snippets.rs:111
+#, rust-format
+msgid "Could not save: {error}"
+msgstr ""
+
+#: src/ui/window/snippets.rs:102
+msgid "Create Quicklink"
+msgstr ""
+
+#: src/ui/window/snippets.rs:103
+#, rust-format
+msgid "Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query."
+msgstr ""
+
+#: src/ui/window/snippets.rs:104
+msgid "Alias, e.g. gh"
+msgstr ""
+
+#: src/ui/window/snippets.rs:104
+msgid "Name, e.g. GitHub search"
+msgstr ""
+
+#: src/ui/window/snippets.rs:104
+#, rust-format
+msgid "URL, e.g. {example}"
+msgstr ""
+
+#: src/ui/window/snippets.rs:110
+msgid "Quicklink saved"
+msgstr ""
+
+#: src/ui/window/snippets.rs:129
+msgid "Manage Quicklinks"
+msgstr ""
+
+#: src/ui/window/snippets.rs:129
+msgid "No quicklinks yet. Use Create Quicklink."
+msgstr ""
+
+#: src/ui/window/snippets.rs:186
+msgid "Done"
+msgstr ""
+
+#: src/ui/window/snippets.rs:191
+msgid "Delete"
+msgstr ""
+
+#: src/ui/window/views.rs:281
+msgid "Open Link"
+msgstr ""
+
+#: src/ui/window/views.rs:314
+msgid "Copy Snippet"
+msgstr ""
+
+#: src/ui/window/views.rs:315
+msgid "Delete Snippet"
+msgstr ""
+
+#: src/ui/window/views.rs:342
+msgid "Search emoji…"
+msgstr ""
+
+#: src/ui/window/views.rs:343
+msgid "Switch window…"
+msgstr ""
+
+#: src/ui/window/views.rs:383
+msgid "Closing window"
+msgstr ""

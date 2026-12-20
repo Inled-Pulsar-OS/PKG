@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-feedback",
+  "sources": [ {"kind": "python", "files": ["usr/lib/pulsaros-feedback/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

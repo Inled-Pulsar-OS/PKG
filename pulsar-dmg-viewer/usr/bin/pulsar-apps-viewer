@@ -7,6 +7,7 @@
 import os
 import sys
 import glob
+import gettext
 import plistlib
 import subprocess
 import shutil
@@ -15,6 +16,9 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Gtk, Adw, Gio, GLib, Gdk, Pango
+
+_t = gettext.translation("pulsar-dmg-viewer", fallback=True)
+_ = _t.gettext
 
 
 def extract_best_png_from_icns(icns_path, output_png_path):
@@ -94,7 +98,7 @@ def get_app_info(app_dir):
 class AppsViewerWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
-        self.set_title("Aplicaciones")
+        self.set_title(_("Applications"))
         self.set_default_size(680, 440)
 
         self.apps_data = []
@@ -147,10 +151,10 @@ class AppsViewerWindow(Adw.ApplicationWindow):
 
         # HeaderBar
         header = Adw.HeaderBar()
-        title_label = Gtk.Label(label="Aplicaciones", css_classes=["title"])
+        title_label = Gtk.Label(label=_("Applications"), css_classes=["title"])
         header.set_title_widget(title_label)
 
-        add_btn = Gtk.Button(icon_name="list-add-symbolic", tooltip_text="Instalar nueva aplicación (.dmg / .app)...")
+        add_btn = Gtk.Button(icon_name="list-add-symbolic", tooltip_text=_("Install a new application (.dmg / .app)…"))
         add_btn.connect("clicked", self._on_add_clicked)
         header.pack_start(add_btn)
 
@@ -168,7 +172,7 @@ class AppsViewerWindow(Adw.ApplicationWindow):
 
         self.search_entry = Gtk.SearchEntry()
         self.search_entry.set_hexpand(True)
-        self.search_entry.set_placeholder_text("Buscar aplicaciones...")
+        self.search_entry.set_placeholder_text(_("Search applications…"))
         self.search_entry.connect("search-changed", self._on_search_changed)
         search_box.append(self.search_entry)
         main_box.append(search_box)
@@ -309,7 +313,7 @@ class AppsViewerWindow(Adw.ApplicationWindow):
         box.append(title_lbl)
 
         # Open button
-        open_btn = Gtk.Button(label="Abrir aplicación")
+        open_btn = Gtk.Button(label=_("Open application"))
         open_btn.set_icon_name("media-playback-start-symbolic")
         open_btn.add_css_class("flat")
         open_btn.add_css_class("context-btn")
@@ -321,7 +325,7 @@ class AppsViewerWindow(Adw.ApplicationWindow):
         box.append(open_btn)
 
         # Show in files
-        files_btn = Gtk.Button(label="Mostrar en Archivos")
+        files_btn = Gtk.Button(label=_("Show in Files"))
         files_btn.set_icon_name("folder-open-symbolic")
         files_btn.add_css_class("flat")
         files_btn.add_css_class("context-btn")
@@ -337,7 +341,7 @@ class AppsViewerWindow(Adw.ApplicationWindow):
         box.append(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
 
         # Uninstall button
-        del_btn = Gtk.Button(label="Desinstalar...")
+        del_btn = Gtk.Button(label=_("Uninstall…"))
         del_btn.set_icon_name("user-trash-symbolic")
         del_btn.add_css_class("flat")
         del_btn.add_css_class("destructive-action")
@@ -356,11 +360,11 @@ class AppsViewerWindow(Adw.ApplicationWindow):
     def _confirm_uninstall(self, app):
         dialog = Adw.MessageDialog(
             transient_for=self,
-            heading=f"¿Desinstalar «{app['name']}»?",
-            body=f"Esta acción eliminará por completo la aplicación de {app['path']}."
+            heading=_("Uninstall “{name}”?").format(name=app["name"]),
+            body=_("This will completely remove the application from {path}.").format(path=app["path"])
         )
-        dialog.add_response("cancel", "Cancelar")
-        dialog.add_response("uninstall", "Desinstalar")
+        dialog.add_response("cancel", _("Cancel"))
+        dialog.add_response("uninstall", _("Uninstall"))
         dialog.set_response_appearance("uninstall", Adw.ResponseAppearance.DESTRUCTIVE)
         dialog.set_default_response("cancel")
         dialog.set_close_response("cancel")
@@ -406,20 +410,20 @@ class AppsViewerWindow(Adw.ApplicationWindow):
                     os.remove(cache_icon)
                 except Exception:
                     pass
-            toast = Adw.Toast.new(f"«{app['name']}» se ha desinstalado.")
+            toast = Adw.Toast.new(_("“{name}” has been uninstalled.").format(name=app["name"]))
             self.toast_overlay.add_toast(toast)
             self.reload_apps()
         else:
-            toast = Adw.Toast.new(f"No se pudo desinstalar: {err_msg or 'Permiso denegado'}")
+            toast = Adw.Toast.new(_("Could not uninstall: {error}").format(error=err_msg or _("Permission denied")))
             self.toast_overlay.add_toast(toast)
 
     def _on_search_changed(self, entry):
         self._refresh_grid(entry.get_text())
 
     def _on_add_clicked(self, btn):
-        dialog = Gtk.FileDialog(title="Seleccionar instalador (.dmg o .app)")
+        dialog = Gtk.FileDialog(title=_("Select an installer (.dmg or .app)"))
         f_dmg = Gtk.FileFilter()
-        f_dmg.set_name("Archivos macOS (*.dmg, *.app)")
+        f_dmg.set_name(_("macOS files (*.dmg, *.app)"))
         f_dmg.add_pattern("*.dmg")
         f_dmg.add_pattern("*.app")
         filters = Gio.ListStore.new(Gtk.FileFilter)

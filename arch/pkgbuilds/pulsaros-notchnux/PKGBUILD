@@ -2,7 +2,7 @@
 
 pkgname=pulsaros-notchnux
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc="macOS-style dynamic notch and dashboard for Pulsar OS"
 arch=(any)
 url="https://inled.es"
@@ -13,6 +13,8 @@ depends=(
   gstreamer
   gst-plugins-base-libs
 )
+
+makedepends=(gettext python)
 
 optdepends=(
   'gst-plugins-good: additional GStreamer support for the Studio tab'
@@ -36,4 +38,6 @@ package() {
     find "$pkgdir/usr" -type d -exec chmod 755 {} +
     find "$pkgdir/usr/share" -type f -exec chmod 644 {} +
     chmod 755 "$pkgdir/usr/share/notchnux/notchnux_drop_helper.py" "$pkgdir/usr/bin/notchnux-drop-helper" 2>/dev/null || true
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-notchnux "$pkgdir"
 }

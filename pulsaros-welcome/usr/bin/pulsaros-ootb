@@ -15,12 +15,12 @@ if [ -f /usr/share/pulsaros/welcome_ootb.py ]; then
     fi
 
     if command -v pkexec >/dev/null 2>&1; then
-        if pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" /usr/bin/python3 /usr/share/pulsaros/welcome_ootb.py "$@"; then
+        if pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" LANG="$LANG" LANGUAGE="$LANGUAGE" LC_ALL="$LC_ALL" LC_MESSAGES="$LC_MESSAGES" /usr/bin/python3 /usr/share/pulsaros/welcome_ootb.py "$@"; then
             exit 0
         fi
     fi
 
-    exec sudo env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" /usr/bin/python3 /usr/share/pulsaros/welcome_ootb.py "$@"
+    exec sudo env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" WAYLAND_DISPLAY="$WAYLAND_DISPLAY" XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" LANG="$LANG" LANGUAGE="$LANGUAGE" LC_ALL="$LC_ALL" LC_MESSAGES="$LC_MESSAGES" /usr/bin/python3 /usr/share/pulsaros/welcome_ootb.py "$@"
 fi
 
 echo "Error: /usr/share/pulsaros/welcome_ootb.py not found" >&2

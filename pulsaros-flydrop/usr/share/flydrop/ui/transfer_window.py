@@ -237,8 +237,13 @@ class FlyDropTransferWindow(Adw.Window):
         card.set_margin_bottom(16)
 
         title_label = Gtk.Label()
-        prefix = _("receiving") if mode == "incoming" else _("sending")
-        title_label.set_markup(f"<span size='medium' weight='bold'>{prefix} {peer_name}</span>")
+        if mode == "incoming":
+            # TRANSLATORS: {peer} is the name of the device sending files to this computer.
+            title = _("Receiving from {peer}").format(peer=peer_name)
+        else:
+            # TRANSLATORS: {peer} is the name of the device receiving the files.
+            title = _("Sending to {peer}").format(peer=peer_name)
+        title_label.set_markup(f"<span size='medium' weight='bold'>{GLib.markup_escape_text(title)}</span>")
         title_label.set_ellipsize(3)
         card.append(title_label)
 
@@ -258,7 +263,7 @@ class FlyDropTransferWindow(Adw.Window):
         btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         btn_box.set_halign(Gtk.Align.CENTER)
 
-        self.cancel_btn = Gtk.Button(label=_("cancel"))
+        self.cancel_btn = Gtk.Button(label=_("Cancel"))
         self.cancel_btn.add_css_class("cancel-button")
         self.cancel_btn.connect("clicked", lambda b: self.close())
         btn_box.append(self.cancel_btn)
@@ -318,13 +323,13 @@ class FlyDropTransferWindow(Adw.Window):
             if status_data.get("status") == "completed":
                 self._finish_ui(True, status_data.get("message", ""))
             elif status_data.get("status") == "failed":
-                self._finish_ui(False, status_data.get("message", "Error"))
+                self._finish_ui(False, status_data.get("message", _("Error")))
             elif status_data.get("status") == "in_progress":
                 prog = float(status_data.get("progress", 0.0))
                 self.stalled = bool(status_data.get("stalled"))
                 if self.stalled:
-                    self._stall_speed = status_data.get("speed_str") or "⚠ sin datos"
-                    self._stall_message = status_data.get("message") or "Sin datos del dispositivo"
+                    self._stall_speed = status_data.get("speed_str") or "⚠ " + _("no data")
+                    self._stall_message = status_data.get("message") or _("No data from the device")
                     self.progress_widget.set_progress(prog, self._stall_speed)
                     self.status_label.set_text(self._stall_message)
                 else:
@@ -388,12 +393,12 @@ class FlyDropTransferWindow(Adw.Window):
 
         def on_anim_done():
             if success:
-                self.status_label.set_text(_("completed"))
+                self.status_label.set_text(_("Completed"))
                 self.cancel_btn.set_visible(False)
                 GLib.timeout_add(1500, self.close)
             else:
-                self.status_label.set_text(f"{_('failed')}: {message}")
-                self.cancel_btn.set_label(_("cancel"))
+                self.status_label.set_text(_("Transfer failed: {message}").format(message=message))
+                self.cancel_btn.set_label(_("Cancel"))
 
         self.progress_widget.set_completed(success, on_finish=on_anim_done)
 
@@ -416,8 +421,8 @@ class FlyDropTransferApp(Adw.Application):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--session", default="")
-    parser.add_argument("--peer", default="Dispositivo")
-    parser.add_argument("--summary", default="Transfiriendo...")
+    parser.add_argument("--peer", default=_("Device"))
+    parser.add_argument("--summary", default=_("Transferring..."))
     parser.add_argument("--mode", default="incoming")
     parser.add_argument("--saved-file", default="")
     args, unknown = parser.parse_known_args()

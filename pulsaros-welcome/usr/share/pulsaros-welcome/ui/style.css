@@ -442,3 +442,6 @@ html, body {
 .carousel-nav-next {
   right: 10px;
 }
+
+/* Android apps overlay: inline code inside translatable sentences */
+#android-overlay code { color: #f5f5f7; }

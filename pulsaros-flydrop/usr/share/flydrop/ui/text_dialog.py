@@ -78,7 +78,7 @@ class TextDialogWindow(Adw.Window):
 
         self._apply_css()
 
-        self.set_title(f"{_('text_received')} — {self.sender}")
+        self.set_title(_("Text received from {sender}").format(sender=self.sender))
         self.set_default_size(480, 520)
         self.set_resizable(True)
 
@@ -97,7 +97,7 @@ class TextDialogWindow(Adw.Window):
         title_lbl.add_css_class("title-3")
         header_text_box.append(title_lbl)
 
-        self._base_sub_text = f"{_('text_received')}"
+        self._base_sub_text = _("Text Received")
         if self.sender_ip:
             self._base_sub_text = f"{self._base_sub_text} • {self.sender_ip}:{self.sender_port}"
         self.status_lbl = Gtk.Label(label=self._base_sub_text, xalign=0)
@@ -106,13 +106,13 @@ class TextDialogWindow(Adw.Window):
         header_text_box.append(self.status_lbl)
         header_row.append(header_text_box)
 
-        self.copy_btn = Gtk.Button(label=_("copy_clipboard"))
+        self.copy_btn = Gtk.Button(label=_("Copy to clipboard"))
         self.copy_btn.add_css_class("pill")
         self.copy_btn.connect("clicked", self.on_copy_clicked)
         header_row.append(self.copy_btn)
 
         if self.file_path and os.path.exists(self.file_path):
-            self.save_btn = Gtk.Button(label=_("save_file"))
+            self.save_btn = Gtk.Button(label=_("Save as file"))
             self.save_btn.add_css_class("pill")
             self.save_btn.connect("clicked", self.on_save_clicked)
             header_row.append(self.save_btn)
@@ -148,14 +148,14 @@ class TextDialogWindow(Adw.Window):
         reply_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.reply_entry = Gtk.Entry()
         self.reply_entry.set_hexpand(True)
-        self.reply_entry.set_placeholder_text("Responder..." if self._is_spanish() else "Reply...")
+        self.reply_entry.set_placeholder_text(_("Reply..."))
         self.reply_entry.connect("activate", self.on_send_clicked)
         reply_row.append(self.reply_entry)
 
         self.send_btn = Gtk.Button(icon_name="mail-send-symbolic")
         self.send_btn.add_css_class("pill")
         self.send_btn.add_css_class("suggested-action")
-        self.send_btn.set_tooltip_text("Enviar" if self._is_spanish() else "Send")
+        self.send_btn.set_tooltip_text(_("Send"))
         self.send_btn.connect("clicked", self.on_send_clicked)
         if not self.sender_ip:
             self.send_btn.set_sensitive(False)
@@ -166,10 +166,6 @@ class TextDialogWindow(Adw.Window):
         self.set_content(main_box)
 
         self.connect("close-request", self.on_close_request)
-
-    def _is_spanish(self):
-        lang = os.environ.get("LANG", "").lower()
-        return lang.startswith("es")
 
     def _apply_css(self):
         provider = Gtk.CssProvider()
@@ -190,7 +186,7 @@ class TextDialogWindow(Adw.Window):
             p.communicate(input=text.encode("utf-8"), timeout=1)
         except Exception:
             pass
-        self.status_lbl.set_text(_("copied"))
+        self.status_lbl.set_text(_("Copied!"))
         GLib.timeout_add(1600, lambda: (self.status_lbl.set_text(self._base_sub_text), False)[1])
 
     def append_bubble(self, author, message, is_outgoing=False):
@@ -208,7 +204,7 @@ class TextDialogWindow(Adw.Window):
         click.connect("released", lambda g, n, x, y, txt=message: self._copy_text(txt))
         bubble.add_controller(click)
         bubble.set_cursor_from_name("pointer")
-        bubble.set_tooltip_text("Clic para copiar" if self._is_spanish() else "Click to copy")
+        bubble.set_tooltip_text(_("Click to copy"))
 
         author_lbl = Gtk.Label(label=author, xalign=0)
         author_lbl.add_css_class("chat-author")
@@ -228,7 +224,7 @@ class TextDialogWindow(Adw.Window):
             resend_btn = Gtk.Button(icon_name="view-refresh-symbolic")
             resend_btn.add_css_class("flat")
             resend_btn.add_css_class("circular")
-            resend_btn.set_tooltip_text("Volver a enviar" if self._is_spanish() else "Resend")
+            resend_btn.set_tooltip_text(_("Resend"))
             footer.append(resend_btn)
 
             status_check_lbl = Gtk.Label(label="✓")
@@ -258,7 +254,7 @@ class TextDialogWindow(Adw.Window):
             return
 
         self.reply_entry.set_text("")
-        you_label = "Tú" if self._is_spanish() else "You"
+        you_label = _("You")
         status_check_lbl = self.append_bubble(you_label, reply_text, is_outgoing=True)
         self._send_message(reply_text, status_check_lbl)
 
@@ -308,7 +304,7 @@ class TextDialogWindow(Adw.Window):
                             status_check_lbl.add_css_class("chat-status-err")
                             status_check_lbl.set_text("✕")
                         err = result_holder["msg"] or "Error"
-                        self.status_lbl.set_text(f"Error: {err}")
+                        self.status_lbl.set_text(_("Error: {error}").format(error=err))
                     return False
 
                 GLib.idle_add(finish_ui)
@@ -319,7 +315,7 @@ class TextDialogWindow(Adw.Window):
                         status_check_lbl.remove_css_class("chat-status")
                         status_check_lbl.add_css_class("chat-status-err")
                         status_check_lbl.set_text("✕")
-                    self.status_lbl.set_text(f"Error: {e}")
+                    self.status_lbl.set_text(_("Error: {error}").format(error=e))
                     return False
 
                 GLib.idle_add(err_ui)
@@ -328,13 +324,13 @@ class TextDialogWindow(Adw.Window):
 
     def on_copy_clicked(self, btn):
         self._copy_text(self.text)
-        self.copy_btn.set_label(_("copied"))
+        self.copy_btn.set_label(_("Copied!"))
         self.copy_btn.add_css_class("success")
 
     def on_save_clicked(self, btn):
         self.saved_permanently = True
         self.save_btn.set_sensitive(False)
-        self.save_btn.set_label(_("file_saved"))
+        self.save_btn.set_label(_("File saved"))
 
     def on_close_request(self, win):
         if not self.saved_permanently and self.file_path and os.path.exists(self.file_path):

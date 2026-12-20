@@ -367,7 +367,7 @@ export default class MissionControlOverviewExtension extends Extension {
                 x, y: y - h - 30, width: Math.round(w), height: Math.round(h),
                 opacity: 0, reactive: false,
             });
-            const label = new St.Label({text: _('Escritorio %d').format(global.workspace_manager.n_workspaces), style_class: 'mission-control-workspace-name'});
+            const label = new St.Label({text: _('Desktop %d').format(global.workspace_manager.n_workspaces), style_class: 'mission-control-workspace-name'});
             card.add_child(label);
             label.set_position(0, Math.round(h + 4));
             this._addWorkspaceBtn.get_parent().add_child(card);
@@ -1014,7 +1014,7 @@ export default class MissionControlOverviewExtension extends Extension {
         const getWsName = () => {
             const wsIdx = getWsIdx();
             const names = wmSettings.get_strv('workspace-names');
-            return (names && names[wsIdx] && names[wsIdx].trim()) ? names[wsIdx] : `Escritorio ${wsIdx + 1}`;
+            return (names && names[wsIdx] && names[wsIdx].trim()) ? names[wsIdx] : _('Desktop %d').format(wsIdx + 1);
         };
 
         const nameLabel = new St.Label({
@@ -1094,7 +1094,7 @@ export default class MissionControlOverviewExtension extends Extension {
             const finishEdit = () => {
                 if (saved) return;
                 saved = true;
-                const newName = entry.get_text().trim() || `Escritorio ${wsIdx + 1}`;
+                const newName = entry.get_text().trim() || _('Desktop %d').format(wsIdx + 1);
                 const currentNames = [...wmSettings.get_strv('workspace-names')];
                 while (currentNames.length <= wsIdx) currentNames.push('');
                 currentNames[wsIdx] = newName;

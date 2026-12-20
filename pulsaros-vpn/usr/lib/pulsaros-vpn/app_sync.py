@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import gettext
 import os
 import re
 import sys
@@ -11,6 +12,10 @@ from typing import Tuple, List, Dict, Optional
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] %(levelname)s: %(message)s")
 logger = logging.getLogger("PulsarPhone.AppSync")
+
+_t = gettext.translation("pulsaros-vpn", fallback=True)
+_ = _t.gettext
+ngettext = _t.ngettext
 
 ICONS_DIR = Path.home() / ".local/share/icons/pulsar_phone_apps"
 DESKTOP_DIR = Path.home() / ".local/share/applications"
@@ -30,7 +35,7 @@ def resolve_adb_serial() -> Optional[str]:
 
 def sync_phone_apps_http(phone_ip: str) -> Tuple[bool, int, str]:
     if not phone_ip:
-        return False, 0, "No phone IP provided"
+        return False, 0, _("No phone IP provided")
 
     logger.info(f"Syncing apps over HTTP from phone at {phone_ip}:53319")
     ICONS_DIR.mkdir(parents=True, exist_ok=True)
@@ -47,7 +52,7 @@ def sync_phone_apps_http(phone_ip: str) -> Tuple[bool, int, str]:
 
         apps = data.get("apps", [])
         if not apps:
-            return False, 0, "No apps returned by phone"
+            return False, 0, _("No apps returned by phone")
 
         synced_count = 0
         for app in apps:
@@ -94,7 +99,7 @@ def sync_phone_apps_http(phone_ip: str) -> Tuple[bool, int, str]:
             pass
 
         logger.info(f"Successfully synced {synced_count} apps over HTTP from {phone_ip}")
-        return True, synced_count, f"{synced_count} apps sincronizadas correctamente"
+        return True, synced_count, ngettext("{count} app synced successfully", "{count} apps synced successfully", synced_count).format(count=synced_count)
     except Exception as e:
         logger.error(f"Error syncing apps over HTTP: {e}")
         return False, 0, str(e)
@@ -125,7 +130,7 @@ def sync_phone_apps(serial: Optional[str] = None, phone_ip: Optional[str] = None
     if not serial:
         serial = resolve_adb_serial()
     if not serial:
-        return False, 0, "No device connected"
+        return False, 0, _("No device connected")
 
     logger.info(f"Syncing apps with device: {serial}")
 
@@ -151,7 +156,7 @@ def sync_phone_apps(serial: Optional[str] = None, phone_ip: Optional[str] = None
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
         lines = [l.strip() for l in res.stdout.splitlines() if "/" in l.strip() and not l.strip().startswith("Activity")]
     except Exception as e:
-        return False, 0, f"Error querying packages: {e}"
+        return False, 0, _("Error querying packages: {error}").format(error=e)
 
     packages = {}
     for l in lines:
@@ -162,7 +167,7 @@ def sync_phone_apps(serial: Optional[str] = None, phone_ip: Optional[str] = None
             packages[pkg] = act
 
     if not packages:
-        return False, 0, "No launcher apps found on phone"
+        return False, 0, _("No launcher apps found on phone")
 
     logger.info(f"Found {len(packages)} launcher apps on device")
 
@@ -237,7 +242,7 @@ def sync_phone_apps(serial: Optional[str] = None, phone_ip: Optional[str] = None
 
     shutil.rmtree(temp_pull_dir, ignore_errors=True)
     logger.info(f"Successfully synced {synced_count} phone apps")
-    return True, synced_count, f"{synced_count} apps sincronizadas correctamente"
+    return True, synced_count, ngettext("{count} app synced successfully", "{count} apps synced successfully", synced_count).format(count=synced_count)
 
 if __name__ == "__main__":
     ok, count, msg = sync_phone_apps()

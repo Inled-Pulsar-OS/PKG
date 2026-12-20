@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-hblock",
+  "sources": [ {"kind": "python", "files": ["usr/share/pulsaros-hblock/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

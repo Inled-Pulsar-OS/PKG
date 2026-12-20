@@ -1,12 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname='pulsaros-hblock'
 pkgver=1.0.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Visual switch and statistics for the hblock DNS ad-blocker'
 arch=('any')
 url='https://inled.es'
 license=('GPL3')
 depends=('hblock' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
+makedepends=('gettext' 'python')
 options=('!strip')
 
 package() {
@@ -30,4 +31,6 @@ package() {
 
     chmod -R a+rX "$pkgdir/usr"
     find "$pkgdir/usr" -type d -exec chmod 755 {} +
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-hblock "$pkgdir"
 }

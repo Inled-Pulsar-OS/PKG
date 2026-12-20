@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-recovery",
+  "sources": [],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

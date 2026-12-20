@@ -1,0 +1,20 @@
+{
+  "domain": "pulsaros-welcome",
+  "sources": [
+    {"kind": "python", "files": [
+      "usr/share/pulsaros/welcome_ootb.py",
+      "usr/share/pulsaros/welcome_ootb_beta.py",
+      "usr/share/pulsaros-welcome/welcome.py"
+    ]},
+    {"kind": "js", "keywords": ["t", "N_"], "files": [
+      "usr/share/pulsaros-welcome/ui/app.js",
+      "usr/share/pulsaros-welcome/ui/html-strings.js",
+      "usr/share/pulsaros-welcome/src/**/*.ts",
+      "usr/share/pulsaros-welcome/src/**/*.tsx"
+    ]},
+    {"kind": "json", "keys": ["title", "description"], "files": ["usr/share/pulsaros-welcome/src/assets/site.json"]},
+    {"kind": "json", "keys": ["role"], "files": ["usr/share/pulsaros-welcome/src/assets/contributors.json"]}
+  ],
+  "exclude": ["\\.bak$", "node_modules", "/dist/"],
+  "desktop": ["etc/xdg/autostart/*.desktop"]
+}

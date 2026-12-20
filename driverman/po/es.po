@@ -1,0 +1,281 @@
+# Machine translation: review welcome
+# Translations for driverman (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the driverman package.
+msgid ""
+msgstr ""
+"Project-Id-Version: driverman\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: 2026-12-20 12:00+0100\n"
+"Last-Translator: Pulsar OS translators\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gui/driverman-gui.py:105
+msgid "Nouveau — 100% free, no blobs"
+msgstr "Nouveau — 100 % libre, sin blobs"
+
+#: gui/driverman-gui.py:106
+msgid "Open kernel module (nvidia-open)"
+msgstr "Módulo de kernel abierto (nvidia-open)"
+
+#: gui/driverman-gui.py:107
+msgid "Proprietary (closed-source)"
+msgstr "Propietario (código cerrado)"
+
+#: gui/driverman-gui.py:131
+msgid "driverman binary not found (build it first: cmake --build build/)"
+msgstr "No se encuentra el binario de driverman (compílalo primero: cmake --build build/)"
+
+#: gui/driverman-gui.py:136
+msgid "driverman produced no output"
+msgstr "driverman no ha producido ninguna salida"
+
+#: gui/driverman-gui.py:146
+msgid "Recommended packages"
+msgstr "Paquetes recomendados"
+
+#: gui/driverman-gui.py:208
+msgid "No GPU detected yet"
+msgstr "Aún no se ha detectado ninguna GPU"
+
+#: gui/driverman-gui.py:220
+msgid "Driver:"
+msgstr "Controlador:"
+
+#: gui/driverman-gui.py:229 gui/driverman-gui.py:531
+msgid "AUR"
+msgstr "AUR"
+
+#: gui/driverman-gui.py:229 gui/driverman-gui.py:530
+msgid "Package"
+msgstr "Paquete"
+
+#: gui/driverman-gui.py:229 gui/driverman-gui.py:530
+msgid "Type"
+msgstr "Tipo"
+
+#: gui/driverman-gui.py:230 gui/driverman-gui.py:531
+msgid "Description"
+msgstr "Descripción"
+
+#: gui/driverman-gui.py:230 gui/driverman-gui.py:531
+msgid "Status"
+msgstr "Estado"
+
+#: gui/driverman-gui.py:247
+msgid "Install"
+msgstr "Instalar"
+
+#: gui/driverman-gui.py:269 gui/driverman-gui.py:548
+#, python-brace-format
+msgid "Vendor: {vendor}"
+msgstr "Fabricante: {vendor}"
+
+#: gui/driverman-gui.py:271
+#, python-brace-format
+msgid "PCI: {address}   IDs: {ids}"
+msgstr "PCI: {address}   ID: {ids}"
+
+#: gui/driverman-gui.py:274
+#, python-brace-format
+msgid "[inside {vm}]"
+msgstr "[dentro de {vm}]"
+
+#: gui/driverman-gui.py:288
+#, python-brace-format
+msgid "{label}  (Recommended)"
+msgstr "{label}  (recomendado)"
+
+#: gui/driverman-gui.py:307
+#, python-brace-format
+msgid "Unrelated driver installed: {package} — {reason}"
+msgstr "Controlador no relacionado instalado: {package} — {reason}"
+
+#: gui/driverman-gui.py:312
+#, python-brace-format
+msgid "Incompatible driver installed: {package} — {description}"
+msgstr "Controlador incompatible instalado: {package} — {description}"
+
+#: gui/driverman-gui.py:316
+#, python-brace-format
+msgid "Kernel/headers version mismatch: {package} does not match the running kernel — DKMS build will fail."
+msgstr "Las versiones del kernel y de sus cabeceras no coinciden: {package} no corresponde al kernel en ejecución; la compilación de DKMS fallará."
+
+#: gui/driverman-gui.py:329
+msgid "Remove"
+msgstr "Eliminar"
+
+#: gui/driverman-gui.py:339
+msgid "Remove these packages?"
+msgstr "¿Eliminar estos paquetes?"
+
+#: gui/driverman-gui.py:357 gui/driverman-gui.py:469
+#, python-brace-format
+msgid "[{manager} exited with code {code}]"
+msgstr "[{manager} ha terminado con el código {code}]"
+
+#: gui/driverman-gui.py:376 gui/driverman-gui.py:566
+msgid "installed"
+msgstr "instalado"
+
+#: gui/driverman-gui.py:376 gui/driverman-gui.py:566
+msgid "not installed"
+msgstr "no instalado"
+
+#: gui/driverman-gui.py:386
+msgid "All packages already installed."
+msgstr "Todos los paquetes ya están instalados."
+
+#: gui/driverman-gui.py:390
+#, python-brace-format
+msgid "{n} package to install."
+msgid_plural "{n} packages to install."
+msgstr[0] "{n} paquete por instalar."
+msgstr[1] "{n} paquetes por instalar."
+
+#: gui/driverman-gui.py:403
+msgid "[error] No terminal emulator found to run the command interactively."
+msgstr "[error] No se ha encontrado ningún emulador de terminal para ejecutar el comando de forma interactiva."
+
+#: gui/driverman-gui.py:405
+#, python-brace-format
+msgid "Opening {terminal} to run: {command}"
+msgstr "Abriendo {terminal} para ejecutar: {command}"
+
+#: gui/driverman-gui.py:421
+msgid "Operation failed — likely a package conflict."
+msgstr "La operación ha fallado, probablemente por un conflicto entre paquetes."
+
+#: gui/driverman-gui.py:423
+msgid "You can take control of a terminal to resolve it manually."
+msgstr "Puedes abrir una terminal para resolverlo manualmente."
+
+#: gui/driverman-gui.py:439
+msgid "The following packages will be installed:"
+msgstr "Se instalarán los siguientes paquetes:"
+
+#: gui/driverman-gui.py:444
+msgid "(opens a terminal — needs your password + build confirmation)"
+msgstr "(abre una terminal: necesita tu contraseña y la confirmación de la compilación)"
+
+#: gui/driverman-gui.py:448
+msgid "Install driver packages?"
+msgstr "¿Instalar los paquetes del controlador?"
+
+#: gui/driverman-gui.py:478
+msgid "[error] AUR packages are only supported on Arch Linux."
+msgstr "[error] Los paquetes de AUR solo son compatibles con Arch Linux."
+
+#: gui/driverman-gui.py:483
+msgid "[error] No AUR helper found (paru/yay/trizen). Install one first, e.g.: git clone https://aur.archlinux.org/paru.git"
+msgstr "[error] No se ha encontrado ningún asistente de AUR (paru/yay/trizen). Instala uno primero, por ejemplo: git clone https://aur.archlinux.org/paru.git"
+
+#: gui/driverman-gui.py:487
+msgid "Done — press Enter to close."
+msgstr "Hecho: pulsa Intro para cerrar."
+
+#: gui/driverman-gui.py:502
+#, python-brace-format
+msgid "[error refreshing status] {error}"
+msgstr "[error al actualizar el estado] {error}"
+
+#: gui/driverman-gui.py:519
+msgid "Type a GPU name and hit Check"
+msgstr "Escribe el nombre de una GPU y pulsa Comprobar"
+
+#: gui/driverman-gui.py:530
+msgid "Driver choice"
+msgstr "Opción de controlador"
+
+#: gui/driverman-gui.py:561
+#, python-brace-format
+msgid "{label}  (recommended)"
+msgstr "{label}  (recomendado)"
+
+#: gui/driverman-gui.py:563
+#, python-brace-format
+msgid "{label}  (not compatible)"
+msgstr "{label}  (no compatible)"
+
+#: gui/driverman-gui.py:583
+msgid "GPU driver manager"
+msgstr "Gestor de controladores de GPU"
+
+#: gui/driverman-gui.py:586
+msgid "Re-detect GPU"
+msgstr "Volver a detectar la GPU"
+
+#: gui/driverman-gui.py:589
+msgid "Simulate…"
+msgstr "Simular…"
+
+#: gui/driverman-gui.py:592
+msgid "Clean All…"
+msgstr "Limpiar todo…"
+
+#: gui/driverman-gui.py:594
+msgid "Remove every known GPU driver package (any vendor) for a fresh start"
+msgstr "Elimina todos los paquetes de controladores de GPU conocidos (de cualquier fabricante) para empezar de cero"
+
+#: gui/driverman-gui.py:608 gui/driverman-gui.py:747
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "Error: {error}"
+
+#: gui/driverman-gui.py:611
+msgid "No GPU detected"
+msgstr "No se ha detectado ninguna GPU"
+
+#: gui/driverman-gui.py:640
+msgid "Nothing to clean"
+msgstr "No hay nada que limpiar"
+
+#: gui/driverman-gui.py:641
+msgid "No known GPU driver packages installed."
+msgstr "No hay instalados paquetes de controladores de GPU conocidos."
+
+#: gui/driverman-gui.py:649
+msgid "Remove ALL GPU driver packages (any vendor)?"
+msgstr "¿Eliminar TODOS los paquetes de controladores de GPU (de cualquier fabricante)?"
+
+#: gui/driverman-gui.py:667
+#, python-brace-format
+msgid "[driverman exited with code {code}]"
+msgstr "[driverman ha terminado con el código {code}]"
+
+#: gui/driverman-gui.py:680
+msgid "Simulate — driverman"
+msgstr "Simular — driverman"
+
+#: gui/driverman-gui.py:691
+msgid "Common GPUs"
+msgstr "GPU habituales"
+
+#: gui/driverman-gui.py:718
+msgid "Type a GPU model, e.g. “Gigabyte GTX 1050 Ti OC 4G”"
+msgstr "Escribe un modelo de GPU, p. ej. «Gigabyte GTX 1050 Ti OC 4G»"
+
+#: gui/driverman-gui.py:721
+msgid "Check"
+msgstr "Comprobar"
+
+#: usr/share/applications/driverman-gui.desktop:2
+msgid "Driver Manager"
+msgstr "Gestor de controladores"
+
+#: usr/share/applications/driverman-gui.desktop:3
+msgid "Hardware Drivers"
+msgstr "Controladores de hardware"
+
+#: usr/share/applications/driverman-gui.desktop:4
+msgid "Install and manage GPU and hardware drivers"
+msgstr "Instala y gestiona controladores de GPU y hardware"
+
+#: usr/share/applications/driverman-gui.desktop:10
+msgid "driver;gpu;nvidia;amd;intel;graphics;"
+msgstr "controlador;gpu;nvidia;amd;intel;gráfica;"

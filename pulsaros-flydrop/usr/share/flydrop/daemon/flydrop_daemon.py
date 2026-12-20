@@ -46,7 +46,7 @@ import dbus.mainloop.glib
 from daemon.config import Config
 from daemon.discovery import DeviceDiscovery
 from daemon.localsend_protocol import LocalSendServer, LocalSendClient
-from ui.i18n import _
+from ui.i18n import _, ngettext
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(name)s] [%(levelname)s]: %(message)s")
 logger = logging.getLogger("FlyDrop.Daemon")
@@ -59,8 +59,8 @@ DBUS_INTERFACE_NAME = "es.pulsaros.FlyDrop"
 # STALL_WARN_S s, la UI muestra 'sin datos' (el corte duro a los
 # STALL_ABORT_S s del protocolo lo hace el servidor).
 STALL_WARN_S = 5.0
-STALL_SPEED_TEXT = "⚠ sin datos"
-STALL_MESSAGE = "Sin datos del dispositivo — ¿pantalla del móvil encendida?"
+STALL_SPEED_TEXT = "⚠ " + _("no data")
+STALL_MESSAGE = _("No data from the device. Is the phone screen on?")
 
 
 def get_gui_env():
@@ -314,14 +314,14 @@ class FlyDropDaemon:
             menu = Gtk.Menu()
 
             # 0. Send
-            send_item = Gtk.MenuItem(label=_("send"))
+            send_item = Gtk.MenuItem(label=_("Send..."))
             send_item.connect("activate", lambda w: self._open_send())
             menu.append(send_item)
 
             menu.append(Gtk.SeparatorMenuItem())
 
             # 1. Receive without asking (checkbox)
-            self.indicator_auto_accept_item = Gtk.CheckMenuItem(label=_("receive_without_asking"))
+            self.indicator_auto_accept_item = Gtk.CheckMenuItem(label=_("Receive without asking"))
             self.indicator_auto_accept_item.set_active(self.config.auto_accept)
             self.indicator_auto_accept_item.connect("toggled", self._on_indicator_auto_accept_toggled)
             menu.append(self.indicator_auto_accept_item)
@@ -330,12 +330,12 @@ class FlyDropDaemon:
             menu.append(Gtk.SeparatorMenuItem())
 
             # 2. Open Downloads
-            open_downloads_item = Gtk.MenuItem(label=_("open_downloads"))
+            open_downloads_item = Gtk.MenuItem(label=_("Open Downloads"))
             open_downloads_item.connect("activate", lambda w: self._open_downloads())
             menu.append(open_downloads_item)
 
             # 3. Settings
-            settings_item = Gtk.MenuItem(label=_("settings"))
+            settings_item = Gtk.MenuItem(label=_("Settings..."))
             settings_item.connect("activate", lambda w: self._open_settings())
             menu.append(settings_item)
 
@@ -343,7 +343,7 @@ class FlyDropDaemon:
             menu.append(Gtk.SeparatorMenuItem())
 
             # 4. Quit
-            quit_item = Gtk.MenuItem(label=_("quit"))
+            quit_item = Gtk.MenuItem(label=_("Quit"))
             quit_item.connect("activate", lambda w: self.shutdown())
             menu.append(quit_item)
 
@@ -411,10 +411,10 @@ class FlyDropDaemon:
         self.transfer_updated_at[session_id] = time.time()
 
     def _on_incoming_transfer_request(self, session, decision_callback=None, accepted=False):
-        sender_alias = session.sender_info.get("alias", "Dispositivo LocalSend")
+        sender_alias = session.sender_info.get("alias", _("LocalSend device"))
         files_count = len(session.files_dict)
-        first_file = next(iter(session.files_dict.values()), {}).get("fileName", "Archivo")
-        summary = f"{first_file}" if files_count == 1 else f"{first_file} (+{files_count - 1})"
+        first_file = next(iter(session.files_dict.values()), {}).get("fileName", _("File"))
+        summary = first_file if files_count == 1 else f"{first_file} (+{files_count - 1})"
         size_mb = session.total_size / (1024 * 1024)
         size_str = f"{size_mb:.1f} MB" if size_mb >= 1.0 else f"{session.total_size / 1024:.1f} KB"
 
@@ -470,8 +470,8 @@ class FlyDropDaemon:
             cb(accept)
             if accept:
                 session = self.server.active_sessions.get(session_id)
-                sender_alias = session.sender_info.get("alias", "Dispositivo") if session else "Remoto"
-                summary = "Recibiendo archivos..."
+                sender_alias = session.sender_info.get("alias", _("Device")) if session else _("Remote device")
+                summary = _("Receiving files...")
                 if session_id in self.transfer_states:
                     self.transfer_states[session_id]["status"] = "in_progress"
                 self._touch_transfer(session_id)
@@ -607,8 +607,8 @@ class FlyDropDaemon:
             target = {"ip": target_ip_or_id, "port": 53317, "alias": target_ip_or_id, "protocol": "https"}
 
         session_id = f"out-{int(time.time()*1000)}"
-        peer_name = target.get("alias", "Dispositivo")
-        summary = f"{len(file_paths)} archivo(s)" if len(file_paths) > 1 else os.path.basename(file_paths[0])
+        peer_name = target.get("alias", _("Device"))
+        summary = ngettext("{count} file", "{count} files", len(file_paths)).format(count=len(file_paths)) if len(file_paths) > 1 else os.path.basename(file_paths[0])
         target_proto = target.get("protocol", "https")
 
         self.transfer_states[session_id] = {
@@ -696,8 +696,8 @@ class FlyDropDaemon:
             target = {"ip": target_ip_or_id, "port": 53317, "alias": target_ip_or_id, "protocol": "https"}
 
         session_id = f"out-txt-{int(time.time()*1000)}"
-        peer_name = target.get("alias", "Dispositivo")
-        summary = f"Texto ({len(text)} caracteres)"
+        peer_name = target.get("alias", _("Device"))
+        summary = ngettext("Text ({count} character)", "Text ({count} characters)", len(text)).format(count=len(text))
         target_proto = target.get("protocol", "https")
 
         self.transfer_states[session_id] = {

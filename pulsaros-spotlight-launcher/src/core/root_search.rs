@@ -1,4 +1,5 @@
 //! Root search: turns (query, apps, commands, settings, frecency) into display sections.
+use crate::i18n::{fill, tr};
 use std::collections::HashMap;
 
 use super::commands::Command;
@@ -60,7 +61,7 @@ impl Row {
             alias: None,
             favorite: false,
             confirm: false,
-            actions: vec![ActionDesc { id: "open".into(), title: "Open".into(), argv: None }],
+            actions: vec![ActionDesc { id: "open".into(), title: tr("Open"), argv: None }],
         }
     }
 }
@@ -114,12 +115,12 @@ impl SearchIndex {
 pub struct RootSearch;
 
 fn actions(settings: &Settings, id: &str, primary: ActionDesc) -> Vec<ActionDesc> {
-    let fav = if settings.is_favorite(id) { "Remove from Favorites" } else { "Add to Favorites" };
+    let fav = if settings.is_favorite(id) { tr("Remove from Favorites") } else { tr("Add to Favorites") };
     vec![
         primary,
-        ActionDesc { id: "favorite".into(), title: fav.into(), argv: None },
-        ActionDesc { id: "alias".into(), title: "Set Alias".into(), argv: None },
-        ActionDesc { id: "disable".into(), title: "Disable".into(), argv: None },
+        ActionDesc { id: "favorite".into(), title: fav, argv: None },
+        ActionDesc { id: "alias".into(), title: tr("Set Alias"), argv: None },
+        ActionDesc { id: "disable".into(), title: tr("Disable"), argv: None },
     ]
 }
 
@@ -135,7 +136,7 @@ fn app_row(a: &AppEntry, s: &Settings) -> Row {
         alias: s.alias(&a.id).map(String::from),
         favorite: s.is_favorite(&a.id),
         confirm: false,
-        actions: actions(s, &a.id, ActionDesc { id: "open".into(), title: "Open".into(), argv: None }),
+        actions: actions(s, &a.id, ActionDesc { id: "open".into(), title: tr("Open"), argv: None }),
     }
 }
 
@@ -154,7 +155,7 @@ fn cmd_row(c: &Command, ctx: &Ctx) -> Row {
         actions: actions(
             ctx.settings,
             &c.id,
-            ActionDesc { id: "run".into(), title: "Run".into(), argv: Some(c.argv.clone()) },
+            ActionDesc { id: "run".into(), title: tr("Run"), argv: Some(c.argv.clone()) },
         ),
     }
 }
@@ -200,10 +201,10 @@ impl RootSearch {
             .filter_map(|id| Self::row_by_id(id, ctx))
             .take(SUGGESTION_MAX)
             .collect();
-        out.push(Section { title: "Favorites".into(), rows: fav_rows });
-        out.push(Section { title: "Suggestions".into(), rows: suggestions });
+        out.push(Section { title: tr("Favorites"), rows: fav_rows });
+        out.push(Section { title: tr("Suggestions"), rows: suggestions });
         out.push(Section {
-            title: "Commands".into(),
+            title: tr("Commands"),
             rows: ctx
                 .commands
                 .iter()
@@ -213,7 +214,7 @@ impl RootSearch {
         });
         let mut apps: Vec<&AppEntry> = ctx.apps.iter().filter(|a| !ctx.settings.is_disabled(&a.id)).collect();
         apps.sort_by_key(|a| (a.name.to_lowercase(), a.id.clone()));
-        out.push(Section { title: "Applications".into(), rows: apps.iter().map(|a| app_row(a, ctx.settings)).collect() });
+        out.push(Section { title: tr("Applications"), rows: apps.iter().map(|a| app_row(a, ctx.settings)).collect() });
     }
 
     fn query(q: &str, ctx: &Ctx, index: &SearchIndex, out: &mut Vec<Section>) {
@@ -234,19 +235,19 @@ impl RootSearch {
         let mut rows: Vec<Row> = ctx.extra.iter().filter(|r| r.kind == RowKind::Calc).cloned().collect();
         rows.extend(scored.iter().filter_map(|(i, _)| Self::row_by_id(&i.id, ctx)));
         rows.extend(ctx.extra.iter().filter(|r| r.kind != RowKind::Calc).cloned());
-        out.push(Section { title: "Results".into(), rows });
+        out.push(Section { title: tr("Results"), rows });
 
         let enc = urlencoding::encode(q);
         out.push(Section {
-            title: "Search the web".into(),
+            title: tr("Search the web"),
             rows: ctx
                 .settings
                 .fallbacks()
                 .iter()
                 .map(|f| {
                     let url = f.url.replace("{q}", &enc);
-                    let mut r = Row::simple(RowKind::Fallback, &format!("fallback:{}", f.name.to_lowercase()), &format!("Use \"{q}\" with {}", f.name), &url, "web-browser-symbolic");
-                    r.actions = vec![ActionDesc { id: "open_url".into(), title: format!("Search {}", f.name), argv: Some(vec!["xdg-open".into(), url]) }];
+                    let mut r = Row::simple(RowKind::Fallback, &format!("fallback:{}", f.name.to_lowercase()), &fill(tr("Use \"{query}\" with {engine}"), &[("query", q), ("engine", &f.name)]), &url, "web-browser-symbolic");
+                    r.actions = vec![ActionDesc { id: "open_url".into(), title: fill(tr("Search {engine}"), &[("engine", &f.name)]), argv: Some(vec!["xdg-open".into(), url]) }];
                     r
                 })
                 .collect(),

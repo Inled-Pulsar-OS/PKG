@@ -22,6 +22,7 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+from ui.i18n import _
 from .config import Config, CONFIG_DIR
 from .tls_cert import get_or_generate_cert
 
@@ -582,7 +583,7 @@ class LocalSendServer:
                         logger.info(f"File '{file_name}' received successfully ({bytes_received} bytes)")
 
                         if len(session.saved_files) >= len(session.files_dict):
-                            outer.notify_completed(session, True, "Transferencia completada")
+                            outer.notify_completed(session, True, _("Transfer completed"))
 
                         self._send_json(200, {"message": "OK"})
 
@@ -595,8 +596,7 @@ class LocalSendServer:
                     except Exception as e:
                         err_msg = str(e)
                         if isinstance(e, TimeoutError) or "timed out" in err_msg.lower():
-                            err_msg = (f"Sin datos del dispositivo durante "
-                                       f"{int(STALL_ABORT_S)} s — ¿pantalla del móvil encendida?")
+                            err_msg = _("No data from the device for {seconds} s. Is the phone screen on?").format(seconds=int(STALL_ABORT_S))
                             logger.warning(f"Timeout leyendo {dest_path}: {err_msg}")
                         else:
                             logger.error(f"Error saving incoming file {dest_path}: {err_msg}")
@@ -618,7 +618,7 @@ class LocalSendServer:
                     session_id = query.get("sessionId", [""])[0]
                     session = outer.active_sessions.get(session_id)
                     if session:
-                        outer.notify_completed(session, False, "Transferencia cancelada")
+                        outer.notify_completed(session, False, _("Transfer cancelled"))
                     self._send_json(200, {"message": "Cancelled"})
                     return
 
@@ -667,13 +667,13 @@ class LocalSendClient:
             if os.path.isfile(path):
                 expanded_files.append(path)
             elif os.path.isdir(path):
-                for root, _, files in os.walk(path):
+                for root, _dirs, files in os.walk(path):
                     for file in files:
                         expanded_files.append(os.path.join(root, file))
 
         if not expanded_files:
             if on_completed:
-                on_completed(False, "No hay archivos válidos para enviar")
+                on_completed(False, _("There are no valid files to send"))
             return
 
         files_dict = {}
@@ -684,7 +684,7 @@ class LocalSendClient:
             fid = str(uuid.uuid4())
             fname = os.path.basename(path)
             fsize = os.path.getsize(path)
-            mime, _ = mimetypes.guess_type(path)
+            mime, _enc = mimetypes.guess_type(path)
             if not mime:
                 mime = "application/octet-stream"
 
@@ -763,7 +763,7 @@ class LocalSendClient:
                         break
                     elif resp.status_code == 403:
                         if on_completed:
-                            on_completed(False, "El destinatario rechazó la transferencia")
+                            on_completed(False, _("The recipient declined the transfer"))
                         return
                     else:
                         logger.warning(f"prepare-upload failed on {proto} (cert={bool(cert_to_pass)}) with status {resp.status_code}: {resp.text}")
@@ -773,7 +773,7 @@ class LocalSendClient:
 
             if not session_id or not used_url_base:
                 if on_completed:
-                    on_completed(False, f"No se pudo establecer conexión con {target_ip}:{target_port}")
+                    on_completed(False, _("Could not connect to {address}").format(address=f"{target_ip}:{target_port}"))
                 return
 
             # Progreso compartido entre los hilos de subida (throttled a 0,15 s)
@@ -840,7 +840,7 @@ class LocalSendClient:
             if on_progress:
                 on_progress(1.0, 0.0, "Completado", total_bytes, total_bytes)
             if on_completed:
-                on_completed(True, "Todos los archivos se enviaron con éxito")
+                on_completed(True, _("All files were sent successfully"))
         finally:
             http.close()
 
@@ -936,7 +936,7 @@ class LocalSendClient:
                     break
                 elif resp.status_code == 403:
                     if on_completed:
-                        on_completed(False, "El destinatario rechazó la transferencia")
+                        on_completed(False, _("The recipient declined the transfer"))
                     return
             except Exception as e:
                 logger.warning(f"Connection failed on {proto} (cert={bool(cert_to_pass)}) to {url_base}: {e}")
@@ -944,7 +944,7 @@ class LocalSendClient:
 
         if not session_id or not used_url_base:
             if on_completed:
-                on_completed(False, f"No se pudo establecer conexión con {target_ip}:{target_port}")
+                on_completed(False, _("Could not connect to {address}").format(address=f"{target_ip}:{target_port}"))
             return
 
         token = tokens.get(fid)
@@ -978,4 +978,4 @@ class LocalSendClient:
         if on_progress:
             on_progress(1.0, 0.0, "Completado", fsize, fsize)
         if on_completed:
-            on_completed(True, "Texto enviado con éxito")
+            on_completed(True, _("Text sent successfully"))

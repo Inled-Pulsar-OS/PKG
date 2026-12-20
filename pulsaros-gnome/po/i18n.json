@@ -1,0 +1,4 @@
+{
+  "domain": "pulsaros-idle-guard",
+  "sources": [ {"kind": "js", "files": ["usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/*.js"]} ]
+}

@@ -13,6 +13,7 @@ import { isSecured } from "../utils";
 import { INITIAL_FORM } from "../constants";
 import { WifiDetailPanel } from "../components/network-detail-panel";
 import { cn } from "@/modules/ui/utils";
+import { t } from "@/modules/i18n";
 
 interface WifiPageProps {
   onContinue: () => void;
@@ -54,7 +55,7 @@ export function WifiPage({ onContinue, onBack }: WifiPageProps) {
       setForm((f) => ({
         ...f,
         connecting: false,
-        error: typeof result === "string" ? result : "Connection failed.",
+        error: typeof result === "string" ? result : t("Connection failed."),
       }));
     }
   };
@@ -69,15 +70,15 @@ export function WifiPage({ onContinue, onBack }: WifiPageProps) {
 
   return (
     <Layout
-      title="Select Your Wi-Fi Network"
-      subtitle="Choose a network to connect to the internet."
+      title={t("Select Your Wi-Fi Network")}
+      subtitle={t("Choose a network to connect to the internet.")}
       footer={
         <div className="flex w-full items-center justify-end gap-2">
           <button className="btn-secondary" onClick={onBack}>
-            Back
+            {t("Back")}
           </button>
           <button className="btn-primary" onClick={onContinue}>
-            {!loading && !networks.length ? "Skip" : "Continue"}
+            {!loading && !networks.length ? t("Skip") : t("Continue")}
           </button>
         </div>
       }
@@ -118,7 +119,7 @@ export function WifiPage({ onContinue, onBack }: WifiPageProps) {
               onClick={scan}
               className="text-xs text-text-secondary hover:text-text-primary hover:underline"
             >
-              Scan again
+              {t("Scan again")}
             </button>
           )}
         </div>
@@ -142,7 +143,7 @@ export function WifiPage({ onContinue, onBack }: WifiPageProps) {
           className="btn-secondary mt-2 self-center"
           onClick={() => launchWifiSettings()}
         >
-          Open Wi-Fi Settings
+          {t("Open Wi-Fi Settings")}
         </button>
       )}
     </Layout>

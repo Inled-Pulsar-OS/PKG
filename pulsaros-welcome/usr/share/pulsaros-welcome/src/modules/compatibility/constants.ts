@@ -1,3 +1,5 @@
+import { N_ } from "@/modules/i18n";
+
 export interface AppEntry {
   id: string;
   name: string;
@@ -18,7 +20,7 @@ export const CROSS_PLATFORM_APPS: AppEntry[] = [
     id: "pulsar-windows",
     name: "Pulsar Windows",
     description:
-      "Windows apps as native windows. Real Windows instance underneath, no Wine, no activation.",
+      N_("Windows apps as native windows. Real Windows instance underneath, no Wine, no activation."),
     logo: "./logos/pulsar-windows.svg",
     launch: "pulsar-windows",
   },
@@ -26,20 +28,20 @@ export const CROSS_PLATFORM_APPS: AppEntry[] = [
     id: "pulsar-phone",
     name: "Pulsar Phone",
     description:
-      "Seamlessly connect your Android phone. Stream screens, run mobile apps on PC and sync notifications.",
+      N_("Seamlessly connect your Android phone. Stream screens, run mobile apps on PC and sync notifications."),
     logo: "./logos/pulsar-phone.svg",
     launch: "pulsar-vpn",
     url: FDROID_REPO,
-    urlLabel: "Get the Android app",
+    urlLabel: N_("Get the Android app"),
   },
   {
     id: "sayri",
     name: "Sayri AI",
     description:
-      "Your intelligent native assistant with voice, vision and deep system integration. Sayri Mobile runs it on your phone.",
+      N_("Your intelligent native assistant with voice, vision and deep system integration. Sayri Mobile runs it on your phone."),
     logo: "./logos/sayri.png",
     launch: "sayri",
     url: FDROID_REPO,
-    urlLabel: "Get Sayri for Android",
+    urlLabel: N_("Get Sayri for Android"),
   },
 ];

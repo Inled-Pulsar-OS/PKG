@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 """Native System Package backend (Debian APT / Arch Pacman / .deb / .pkg.tar.zst) for Pulsar Store."""
 
+import gettext
 import os
 import re
 import sys
@@ -10,6 +11,9 @@ import shutil
 import tempfile
 import urllib.request
 from typing import Dict, Any, List, Optional
+
+_t = gettext.translation("pulsar-store", fallback=True)
+_ = _t.gettext
 
 
 class SystemPackageBackend:
@@ -44,7 +48,7 @@ class SystemPackageBackend:
                 proc.stdout.close()
             ok = proc.wait() == 0
             if not ok:
-                self.last_error = "\n".join(lines[-15:]) or f"Command failed: {' '.join(actual_cmd)}"
+                self.last_error = "\n".join(lines[-15:]) or _("Command failed: {command}").format(command=" ".join(actual_cmd))
             return ok
         except Exception as e:
             self.log(f"[Error] Command error: {e}")
@@ -164,7 +168,7 @@ class SystemPackageBackend:
                             self.last_installed_name = filename[: -len(".deb")] or None
                             return True
                         return False
-                    self.last_error = "A .deb package cannot be installed on this Arch system (no dpkg available)."
+                    self.last_error = _("A .deb package cannot be installed on this Arch system (no dpkg available).")
                     self.log("[System] Warning: .deb package format on Arch requires dpkg or conversion.")
                     return False
         except Exception as e:
@@ -236,7 +240,7 @@ class SystemPackageBackend:
                 self.log(f"[System] '{name}' is not a repository package; will be assumed installed.")
                 assume.append(name)
             else:
-                self.last_error = f"Could not install dependency '{name}':\n" + "\n".join(tail.splitlines()[-8:])
+                self.last_error = _("Could not install dependency “{name}”:").format(name=name) + "\n" + "\n".join(tail.splitlines()[-8:])
                 return False
         self._assume_list = assume
         return True

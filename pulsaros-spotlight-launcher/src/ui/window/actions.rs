@@ -1,4 +1,5 @@
 //! Row actions: the Ctrl+K action list and its execution.
+use crate::i18n::{fill, tr};
 use super::*;
 
 /// One entry of the Ctrl+K panel.
@@ -24,14 +25,14 @@ impl SpotlightWindow {
         if let Some(c) = &rd.calc {
             let hist = rd.row.id.starts_with("calchist:");
             let _ = c;
-            out.push(mk("calc_copy", "Copy Answer", shortcuts::label(Act::Run(0)), false, None));
-            out.push(mk("calc_paste", "Paste Answer", shortcuts::label(Act::Run(1)), false, None));
-            out.push(mk("calc_full", "Copy Question = Answer", shortcuts::label(Act::CopyFull), false, None));
+            out.push(mk("calc_copy", &tr("Copy Answer"), shortcuts::label(Act::Run(0)), false, None));
+            out.push(mk("calc_paste", &tr("Paste Answer"), shortcuts::label(Act::Run(1)), false, None));
+            out.push(mk("calc_full", &tr("Copy Question = Answer"), shortcuts::label(Act::CopyFull), false, None));
             if hist {
-                out.push(mk("calc_del", "Delete Entry", shortcuts::label(Act::DelItem), true, None));
-                out.push(mk("calc_delall", "Delete All History", shortcuts::label(Act::DelAll), true, None));
+                out.push(mk("calc_del", &tr("Delete Entry"), shortcuts::label(Act::DelItem), true, None));
+                out.push(mk("calc_delall", &tr("Delete All History"), shortcuts::label(Act::DelAll), true, None));
             } else {
-                out.push(mk("calc_history", "Calculator History", Vec::new(), false, None));
+                out.push(mk("calc_history", &tr("Calculator History"), Vec::new(), false, None));
             }
             return out;
         }
@@ -49,16 +50,16 @@ impl SpotlightWindow {
         ));
         match rd.row.kind {
             RowKind::App | RowKind::Command => {
-                out.push(mk("copy_name", "Copy Name", shortcuts::label(Act::Run(1)), false, None));
+                out.push(mk("copy_name", &tr("Copy Name"), shortcuts::label(Act::Run(1)), false, None));
             }
             RowKind::File => {
-                out.push(mk("copy_path", "Copy Path", shortcuts::label(Act::Run(1)), false, None));
+                out.push(mk("copy_path", &tr("Copy Path"), shortcuts::label(Act::Run(1)), false, None));
                 if rd.payload.as_ref().is_some_and(|p| p.url.starts_with("file://")) {
-                    out.push(mk("open_folder", "Open Containing Folder", shortcuts::label(Act::Run(2)), false, None));
+                    out.push(mk("open_folder", &tr("Open Containing Folder"), shortcuts::label(Act::Run(2)), false, None));
                 }
             }
             RowKind::Clipboard => {
-                out.push(mk("copy_name", "Copy Text", shortcuts::label(Act::Run(1)), false, None));
+                out.push(mk("copy_name", &tr("Copy Text"), shortcuts::label(Act::Run(1)), false, None));
             }
             _ => {}
         }
@@ -73,8 +74,8 @@ impl SpotlightWindow {
         if rd.row.kind == RowKind::App {
             let desktop = rd.row.id.strip_prefix("app:").unwrap_or(&rd.row.id);
             let pinned = get_favorites().iter().any(|f| f == desktop);
-            out.push(mk("pin", if pinned { "Unpin from Dock" } else { "Pin to Dock" }, Vec::new(), false, None));
-            out.push(mk("uninstall", "Uninstall", Vec::new(), true, None));
+            out.push(mk("pin", &if pinned { tr("Unpin from Dock") } else { tr("Pin to Dock") }, Vec::new(), false, None));
+            out.push(mk("uninstall", &tr("Uninstall"), Vec::new(), true, None));
         }
         out
     }
@@ -126,21 +127,21 @@ impl SpotlightWindow {
             "calc_del" => {
                 if let Some(n) = id.strip_prefix("calchist:").and_then(|n| n.parse::<u64>().ok()) {
                     self.search_state.calc_history.borrow_mut().delete(n);
-                    self.toast("Deleted from history", None);
+                    self.toast(&tr("Deleted from history"), None);
                     self.do_search(true);
                 }
             }
             "calc_delall" => {
                 let s = self.clone();
                 self.show_dialog(
-                    "Delete all calculator history?",
-                    "This cannot be undone.",
+                    &tr("Delete all calculator history?"),
+                    &tr("This cannot be undone."),
                     None,
-                    "Delete All",
+                    &tr("Delete All"),
                     true,
                     Box::new(move |_| {
                         s.search_state.calc_history.borrow_mut().delete_all();
-                        s.toast("History cleared", None);
+                        s.toast(&tr("History cleared"), None);
                         s.do_search(true);
                     }),
                 );
@@ -156,10 +157,10 @@ impl SpotlightWindow {
                     let s = self.clone();
                     let title = rd.row.title.clone();
                     self.show_dialog(
-                        &format!("{title}?"),
-                        "This action can interrupt your session. Continue?",
+                        &fill(tr("{title}?"), &[("title", &title)]),
+                        &tr("This action can interrupt your session. Continue?"),
                         None,
-                        "Run",
+                        &tr("Run"),
                         true,
                         Box::new(move |_| s.launch(rd.clone(), argv.clone())),
                     );
@@ -173,7 +174,7 @@ impl SpotlightWindow {
                 let s = self.clone();
                 let id2 = id.clone();
                 self.toast(
-                    &format!("{} {}", if added { "Added to Favorites:" } else { "Removed from Favorites:" }, rd.row.title),
+                    &fill(if added { tr("Added to Favorites: {title}") } else { tr("Removed from Favorites: {title}") }, &[("title", &rd.row.title)]),
                     Some(Rc::new(move || {
                         s.settings.borrow_mut().toggle_favorite(&id2);
                         s.save_settings();
@@ -186,17 +187,17 @@ impl SpotlightWindow {
                 let current = self.settings.borrow().alias(&id).unwrap_or("").to_string();
                 let s = self.clone();
                 self.show_dialog(
-                    &format!("Alias for {}", rd.row.title),
-                    "Type the alias to put this item first. Leave empty to remove it.",
+                    &fill(tr("Alias for {title}"), &[("title", &rd.row.title)]),
+                    &tr("Type the alias to put this item first. Leave empty to remove it."),
                     Some(current),
-                    "Save",
+                    &tr("Save"),
                     false,
                     Box::new(move |text| {
                         let res = s.settings.borrow_mut().set_alias(&id, &text);
                         match res {
                             Ok(()) => {
                                 s.save_settings();
-                                s.toast("Alias saved", None);
+                                s.toast(&tr("Alias saved"), None);
                                 s.do_search(true);
                             }
                             Err(e) => s.toast(&e, None),
@@ -210,7 +211,7 @@ impl SpotlightWindow {
                 let s = self.clone();
                 let id2 = id.clone();
                 self.toast(
-                    &format!("Disabled {}", rd.row.title),
+                    &fill(tr("Disabled {title}"), &[("title", &rd.row.title)]),
                     Some(Rc::new(move || {
                         s.settings.borrow_mut().enable(&id2);
                         s.save_settings();
@@ -226,12 +227,12 @@ impl SpotlightWindow {
             }
             "copy_name" => {
                 self.copy(&rd.row.title);
-                self.toast("Copied", None);
+                self.toast(&tr("Copied"), None);
             }
             "copy_path" => {
                 let text = rd.payload.as_ref().map(|p| p.url.trim_start_matches("file://").to_string()).unwrap_or_default();
                 self.copy(&text);
-                self.toast("Copied path", None);
+                self.toast(&tr("Copied path"), None);
             }
             "open_folder" => {
                 if let Some(p) = &rd.payload {
@@ -247,22 +248,22 @@ impl SpotlightWindow {
                 let mut favs = get_favorites();
                 let msg = if favs.contains(&desktop) {
                     favs.retain(|x| x != &desktop);
-                    "Unpinned from dock"
+                    tr("Unpinned from dock")
                 } else {
                     favs.push(desktop);
-                    "Pinned to dock"
+                    tr("Pinned to dock")
                 };
                 set_favorites(&favs);
-                self.toast(msg, None);
+                self.toast(&msg, None);
             }
             "uninstall" => {
                 let s = self.clone();
                 let name = rd.row.title.clone();
                 self.show_dialog(
-                    &format!("Uninstall {name}?"),
-                    "The package will be removed from the system.",
+                    &fill(tr("Uninstall {name}?"), &[("name", &name)]),
+                    &tr("The package will be removed from the system."),
                     None,
-                    "Uninstall",
+                    &tr("Uninstall"),
                     true,
                     Box::new(move |_| s.uninstall(id.strip_prefix("app:").unwrap_or(&id).to_string(), name.clone())),
                 );
@@ -296,7 +297,7 @@ impl SpotlightWindow {
                             });
                         }
                         Err(e) => {
-                            self.toast(&format!("Could not run {}: {e}", argv[0]), None);
+                            self.toast(&fill(tr("Could not run {command}: {error}"), &[("command", &argv[0]), ("error", &e.to_string())]), None);
                             return;
                         }
                     }
@@ -311,7 +312,7 @@ impl SpotlightWindow {
             }
         }
         if !ok {
-            self.toast(&format!("Could not open {}", rd.row.title), None);
+            self.toast(&fill(tr("Could not open {title}"), &[("title", &rd.row.title)]), None);
             return;
         }
         if matches!(rd.row.kind, RowKind::App | RowKind::Command) {
@@ -345,7 +346,7 @@ impl SpotlightWindow {
         let clean_path = res.url.trim_start_matches("file://");
         if Path::new(clean_path).is_dir() && (res.mime == "inode/directory" || res.mime == "folder") {
             self.nav_apply(NavEvent::OpenDir(clean_path.to_string()));
-            self.search_entry.set_placeholder_text(Some(&format!("Browsing: {}", clean_path)));
+            self.search_entry.set_placeholder_text(Some(&fill(tr("Browsing: {path}"), &[("path", clean_path)])));
             if self.search_entry.text().is_empty() {
                 self.do_search(false);
             } else {
@@ -362,7 +363,7 @@ impl SpotlightWindow {
     }
 
     pub(super) fn uninstall(self: &Rc<Self>, desktop_id: String, app_name: String) {
-        self.progress.label.set_label(&format!("Uninstalling {}...", app_name));
+        self.progress.label.set_label(&fill(tr("Uninstalling {name}..."), &[("name", &app_name)]));
         self.progress.spinner.start();
         self.progress.revealer.set_reveal_child(true);
 
@@ -372,7 +373,7 @@ impl SpotlightWindow {
             Ok((success, message)) => {
                 s.progress.spinner.stop();
                 let (text, delay) = if success {
-                    (format!("\u{2713} {} uninstalled successfully", app_name), 1800)
+                    (fill(tr("\u{2713} {name} uninstalled successfully"), &[("name", &app_name)]), 1800)
                 } else {
                     s.progress.label.set_tooltip_text(Some(&message));
                     (format!("\u{2717} {}", clean_uninstall_message(&message, &app_name)), 4000)

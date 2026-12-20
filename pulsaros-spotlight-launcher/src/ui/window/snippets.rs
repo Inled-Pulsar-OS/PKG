@@ -1,4 +1,5 @@
 //! Snippets, quicklinks and the form dialogs they share.
+use crate::i18n::{fill, tr};
 use super::*;
 use crate::core::root_search::ActionDesc;
 use crate::core::snippets::{self, Env, Snippet};
@@ -22,8 +23,8 @@ pub(super) fn snippet_row(s: &Snippet) -> RowData {
     let first = s.text.lines().next().unwrap_or("").chars().take(80).collect::<String>();
     let sub = if s.keyword.is_empty() { first } else { format!("{}  \u{b7}  {first}", s.keyword) };
     let mut r = Row::simple(RowKind::Command, &format!("snippet:{}", s.id), &s.name, &sub, "insert-text-symbolic");
-    r.breadcrumb = "Snippets".into();
-    r.actions = vec![ActionDesc { id: "snippet_paste".into(), title: "Paste Snippet".into(), argv: None }];
+    r.breadcrumb = tr("Snippets");
+    r.actions = vec![ActionDesc { id: "snippet_paste".into(), title: tr("Paste Snippet"), argv: None }];
     RowData { row: r, payload: None, calc: None }
 }
 
@@ -64,10 +65,10 @@ impl SpotlightWindow {
         let removed = self.x.snippets.borrow_mut().remove(sid);
         if removed {
             if let Err(e) = self.x.snippets.borrow().save(&self.store) {
-                self.toast(&format!("Could not save snippets: {e}"), None);
+                self.toast(&fill(tr("Could not save snippets: {error}"), &[("error", &e.to_string())]), None);
                 return;
             }
-            self.toast("Snippet deleted", None);
+            self.toast(&tr("Snippet deleted"), None);
             self.do_search(true);
         }
     }
@@ -75,16 +76,16 @@ impl SpotlightWindow {
     pub(super) fn snippet_form(self: &Rc<Self>) {
         let s = self.clone();
         self.show_form(
-            "Create Snippet",
-            "Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}",
-            &[("Name", "", false), ("Keyword (optional)", "", false), ("Text", "", true)],
-            "Save",
+            &tr("Create Snippet"),
+            &tr("Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"),
+            &[(&tr("Name"), "", false), (&tr("Keyword (optional)"), "", false), (&tr("Text"), "", true)],
+            &tr("Save"),
             Box::new(move |v| {
                 let res = s.x.snippets.borrow_mut().add(&v[0], &v[1], &v[2]);
                 match res {
                     Ok(_) => match s.x.snippets.borrow().save(&s.store) {
-                        Ok(()) => s.toast("Snippet saved", None),
-                        Err(e) => s.toast(&format!("Could not save: {e}"), None),
+                        Ok(()) => s.toast(&tr("Snippet saved"), None),
+                        Err(e) => s.toast(&fill(tr("Could not save: {error}"), &[("error", &e.to_string())]), None),
                     },
                     Err(e) => s.toast(&e, None),
                 }
@@ -98,16 +99,16 @@ impl SpotlightWindow {
     pub(super) fn quicklink_form(self: &Rc<Self>) {
         let s = self.clone();
         self.show_form(
-            "Create Quicklink",
-            "Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query.",
-            &[("Alias, e.g. gh", "", false), ("Name, e.g. GitHub search", "", false), ("URL, e.g. https://github.com/search?q={query}", "", false)],
-            "Save",
+            &tr("Create Quicklink"),
+            &tr("Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query."),
+            &[(&tr("Alias, e.g. gh"), "", false), (&tr("Name, e.g. GitHub search"), "", false), (&fill(tr("URL, e.g. {example}"), &[("example", "https://github.com/search?q={query}")]), "", false)],
+            &tr("Save"),
             Box::new(move |v| {
                 let res = s.x.quicklinks.borrow_mut().add(&v[0], &v[1], &v[2]);
                 match res {
                     Ok(()) => match s.x.quicklinks.borrow().save(&s.store) {
-                        Ok(()) => s.toast("Quicklink saved", None),
-                        Err(e) => s.toast(&format!("Could not save: {e}"), None),
+                        Ok(()) => s.toast(&tr("Quicklink saved"), None),
+                        Err(e) => s.toast(&fill(tr("Could not save: {error}"), &[("error", &e.to_string())]), None),
                     },
                     Err(e) => s.toast(&e, None),
                 }
@@ -125,7 +126,7 @@ impl SpotlightWindow {
             .map(|q| (q.alias.clone(), format!("{}  \u{b7}  {}", q.alias, if q.name.is_empty() { &q.url } else { &q.name })))
             .collect();
         let s = self.clone();
-        self.show_list_dialog("Manage Quicklinks", "No quicklinks yet. Use Create Quicklink.", items, Rc::new(move |alias| {
+        self.show_list_dialog(&tr("Manage Quicklinks"), &tr("No quicklinks yet. Use Create Quicklink."), items, Rc::new(move |alias| {
             s.x.quicklinks.borrow_mut().remove(&alias);
             let _ = s.x.quicklinks.borrow().save(&s.store);
             s.quicklink_manage();
@@ -182,12 +183,12 @@ impl SpotlightWindow {
 
     /// Simple list with a delete button per row (reuses the dialog card). `items` = (key, label).
     pub(super) fn show_list_dialog(self: &Rc<Self>, title: &str, empty: &str, items: Vec<(String, String)>, on_delete: Rc<dyn Fn(String)>) {
-        self.show_dialog(title, if items.is_empty() { empty } else { "" }, None, "Done", false, Box::new(|_| {}));
+        self.show_dialog(title, if items.is_empty() { empty } else { "" }, None, &tr("Done"), false, Box::new(|_| {}));
         self.form_reset();
         for (key, label) in items {
             let row = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
             let l = gtk4::Label::builder().label(&label).xalign(0.0).hexpand(true).ellipsize(gtk4::pango::EllipsizeMode::End).max_width_chars(44).build();
-            let b = gtk4::Button::with_label("Delete");
+            let b = gtk4::Button::with_label(&tr("Delete"));
             b.add_css_class("destructive");
             let cb = on_delete.clone();
             b.connect_clicked(move |_| cb(key.clone()));

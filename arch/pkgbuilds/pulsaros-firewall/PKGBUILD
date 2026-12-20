@@ -1,13 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-firewall
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 
 pkgdesc="Pulsar OS Firewall and Network Security Suite"
 arch=(any)
 url="https://inled.es"
 license=(custom)
 depends=(python python-gobject gtk4 libadwaita ufw iproute2 polkit)
+makedepends=(gettext python)
 optdepends=()
 source=()
 
@@ -45,4 +46,6 @@ package() {
 
     mkdir -p "$pkgdir/usr/share/icons"
     cp -rf "$_src/usr/share/icons/." "$pkgdir/usr/share/icons/"
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-firewall "$pkgdir"
 }

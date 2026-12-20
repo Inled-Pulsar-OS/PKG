@@ -91,6 +91,19 @@ def config(pkg):
     return cfg
 
 
+def desktop_map(pkg, cfg):
+    """[(source rel path, installed rel path)]; entries are globs or {"from": glob, "to": install dir or file}."""
+    out = []
+    for d in cfg["desktop"]:
+        if isinstance(d, str):
+            out += [(f, f) for f in expand(pkg, [d], cfg["exclude"])]
+        else:
+            for f in expand(pkg, [d["from"]], cfg["exclude"]):
+                to = d["to"]
+                out.append((f, to + os.path.basename(f) if to.endswith("/") else to))
+    return out
+
+
 def expand(pkg, patterns, exclude):
     files = []
     for pat in patterns:
@@ -133,7 +146,7 @@ def extract(pkg):
                 args[1:1] = [f"--keyword={k}" for k in extra]
                 run(args, cwd=pkg)
             parts.append(str(out))
-        deskt = expand(pkg, cfg["desktop"], cfg["exclude"])
+        deskt = [f for f, _ in desktop_map(pkg, cfg)]
         if deskt:
             out = tmp / "desktop.pot"
             run(["xgettext", *XGETTEXT_LANG["desktop"], *header_args(cfg, pkg), "-o", str(out), *deskt], cwd=pkg)
@@ -141,11 +154,9 @@ def extract(pkg):
         if not parts:
             die(f"{pkg.name}: nothing to extract")
         pot = po / f"{cfg['domain']}.pot"
-        keep = ""
-        if pot.exists():  # keep hand-added strings (manual section) so extraction never loses them
-            manual = po / "manual.pot"
-            if manual.exists():
-                parts.append(str(manual))
+        manual = po / "manual.pot"  # hand-written strings (text built at run time, data files...)
+        if manual.exists():
+            parts.append(str(manual))
         merged = tmp / "all.pot"
         run(["msgcat", "--use-first", "--no-wrap", "--sort-by-file", "-o", str(merged), *parts])
         text = merged.read_text(encoding="utf-8")
@@ -186,12 +197,21 @@ def build(pkg, dest):
         n += 1
     # .desktop files: Name[es]= etc. straight from the catalogues
     if n:
-        for rel in expand(pkg, cfg["desktop"], cfg["exclude"]):
+        for src_rel, rel in desktop_map(pkg, cfg):
             target = dest / rel
             if not target.is_file():
                 continue
             tmp = target.with_suffix(target.suffix + ".i18n")
-            run(["msgfmt", "--desktop", "--template", str(target), "-d", str(pkg / "po"), "-o", str(tmp)])
+            # msgfmt --desktop needs a LINGUAS file next to the .po files: build one from what exists
+            src = target.read_text(encoding="utf-8")
+            clean = re.sub(r"^(Name|GenericName|Comment|Keywords|Icon)\[[^\]]+\]=.*\n", "", src, flags=re.M)
+            if clean != src:  # catalogues are the single source of translated .desktop text
+                target.write_text(clean, encoding="utf-8")
+            with tempfile.TemporaryDirectory(prefix="pulsar-i18n-") as pod:
+                for po in po_files(pkg):
+                    shutil.copy(po, pod)
+                Path(pod, "LINGUAS").write_text("\n".join(p.stem for p in po_files(pkg)) + "\n")
+                run(["msgfmt", "--desktop", "--template", str(target), "-d", pod, "-o", str(tmp)])
             tmp.replace(target)
     # translations are source, not payload
     shutil.rmtree(dest / "po", ignore_errors=True)
@@ -273,9 +293,11 @@ def new_lang(code, pkgs):
         if not pot.exists():
             extract(p)
         text = pot.read_text(encoding="utf-8")
-        text = re.sub(r'"Language:[^"]*"\n', "", text)
+        text = re.sub(r'^"Language:[^\n]*\n', "", text, flags=re.M)
+        text = re.sub(r"^#, fuzzy\n", "", text, count=1, flags=re.M)
+        text = re.sub(r"^# FIRST AUTHOR.*\n", "", text, flags=re.M)
         plural = PLURALS.get(code, "nplurals=2; plural=(n != 1);")
-        text = re.sub(r'"Plural-Forms:[^"]*"\n', "", text)
+        text = re.sub(r'^"Plural-Forms:[^\n]*\n', "", text, flags=re.M)
         text = text.replace('"Content-Transfer-Encoding: 8bit\\n"',
                             f'"Content-Transfer-Encoding: 8bit\\n"\n"Language: {code}\\n"\n"Plural-Forms: {plural}\\n"', 1)
         po.write_text(text, encoding="utf-8")

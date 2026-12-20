@@ -1,4 +1,5 @@
 //! Quicklinks: `alias -> URL template` with `{query}` and `{clipboard}` placeholders (both URL-encoded).
+use crate::i18n::{fill, tr};
 use super::store::Store;
 use serde::{Deserialize, Serialize};
 
@@ -38,13 +39,13 @@ impl Quicklinks {
         let alias = alias.trim();
         let url = url.trim();
         if alias.is_empty() || alias.contains(char::is_whitespace) {
-            return Err("alias must be a single word".into());
+            return Err(tr("The alias must be a single word"));
         }
         if url.is_empty() {
-            return Err("url is empty".into());
+            return Err(tr("The URL is empty"));
         }
         if self.find(alias).is_some() {
-            return Err(format!("alias \"{alias}\" already exists"));
+            return Err(fill(tr("Alias \"{alias}\" already exists"), &[("alias", alias)]));
         }
         self.items.push(Quicklink { alias: alias.into(), name: name.trim().into(), url: url.into() });
         Ok(())
@@ -74,7 +75,7 @@ impl Quicklinks {
         };
         let q = self.find(alias)?;
         let name = if q.name.is_empty() { &q.alias } else { &q.name };
-        let title = if query.is_empty() { format!("Open {name}") } else { format!("Open {name}: {query}") };
+        let title = if query.is_empty() { fill(tr("Open {name}"), &[("name", name)]) } else { fill(tr("Open {name}: {query}"), &[("name", name), ("query", query)]) };
         Some(Resolved { title, url: expand(&q.url, query, clipboard) })
     }
 }

@@ -10,561 +10,7 @@ import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
 import * as Appearance from './appearance.js';
 import {fadeToBlack} from './fadeTransition.js';
-
-const I18N = {
-    en: {
-        aboutPulsar: "About Pulsar OS",
-        systemSettings: "System Settings...",
-        appStore: "App Store...",
-        lockScreen: "Lock Screen",
-        logOut: "Log Out...",
-        sleep: "Sleep",
-        restart: "Restart...",
-        shutDown: "Shut Down...",
-        aboutApp: "About %s",
-        hideApp: "Hide %s",
-        hideOthers: "Hide Others",
-        showAll: "Show All",
-        quitApp: "Quit %s",
-        file: "File",
-        newWindow: "New Window",
-        closeWindow: "Close Window",
-        edit: "Edit",
-        undo: "Undo",
-        redo: "Redo",
-        cut: "Cut",
-        copy: "Copy",
-        paste: "Paste",
-        go: "Go",
-        back: "Back",
-        home: "Home",
-        documents: "Documents",
-        downloads: "Downloads",
-        pictures: "Pictures",
-        window: "Window",
-        minimize: "Minimize",
-        maximize: "Maximize",
-        close: "Close",
-        help: "Help",
-        confirmRestartTitle: "Are you sure you want to restart your computer now?",
-        confirmShutdownTitle: "Are you sure you want to shut down your computer now?",
-        confirmRestartDesc: "If you do nothing, the computer will restart automatically in %d seconds.",
-        confirmShutdownDesc: "If you do nothing, the computer will shut down automatically in %d seconds.",
-        reopenWindows: "Reopen windows when logging in",
-        cancel: "Cancel",
-        restartBtn: "Restart",
-        shutDownBtn: "Shut Down",
-        deviceName: "Device Name:",
-        processor: "Processor:",
-        memory: "Memory:",
-        graphics: "Graphics:",
-        storage: "Storage:",
-        copyInfo: "Copy Info",
-        viewLogs: "View Logs",
-        version: "Version",
-        themeLogoutTitle: "Appearance Changed",
-        themeLogoutDesc: "Logging out in %d seconds to apply the new appearance completely.",
-        logoutNowBtn: "Log Out Now",
-    },
-    es: {
-        aboutPulsar: "Acerca de Pulsar OS",
-        systemSettings: "Ajustes del Sistema...",
-        appStore: "App Store...",
-        lockScreen: "Bloquear Pantalla",
-        logOut: "Cerrar Sesión...",
-        sleep: "Reposo",
-        restart: "Reiniciar...",
-        shutDown: "Apagar...",
-        aboutApp: "Acerca de %s",
-        hideApp: "Ocultar %s",
-        hideOthers: "Ocultar Otros",
-        showAll: "Mostrar Todo",
-        quitApp: "Salir de %s",
-        file: "Archivo",
-        newWindow: "Nueva Ventana",
-        closeWindow: "Cerrar Ventana",
-        edit: "Edición",
-        undo: "Deshacer",
-        redo: "Rehacer",
-        cut: "Cortar",
-        copy: "Copiar",
-        paste: "Pegar",
-        go: "Ir",
-        back: "Atrás",
-        home: "Inicio",
-        documents: "Documentos",
-        downloads: "Descargas",
-        pictures: "Imágenes",
-        window: "Ventana",
-        minimize: "Minimizar",
-        maximize: "Maximizar",
-        close: "Cerrar",
-        help: "Ayuda",
-        confirmRestartTitle: "¿Seguro que quieres reiniciar el ordenador ahora?",
-        confirmShutdownTitle: "¿Seguro que quieres apagar el ordenador ahora?",
-        confirmRestartDesc: "Si no haces nada, el ordenador se reiniciará automáticamente en %d segundos.",
-        confirmShutdownDesc: "Si no haces nada, el ordenador se apagará automáticamente en %d segundos.",
-        reopenWindows: "Volver a abrir las ventanas al reiniciar sesión",
-        cancel: "Cancelar",
-        restartBtn: "Reiniciar",
-        shutDownBtn: "Apagar",
-        deviceName: "Nombre del dispositivo:",
-        processor: "Procesador:",
-        memory: "Memoria:",
-        graphics: "Gráficos:",
-        storage: "Almacenamiento:",
-        copyInfo: "Copiar información",
-        viewLogs: "Ver registros",
-        version: "Versión",
-        themeLogoutTitle: "Cambio de aspecto aplicado",
-        themeLogoutDesc: "Se cerrará la sesión en %d segundos para aplicar el nuevo tema por completo.",
-        logoutNowBtn: "Cerrar sesión ahora",
-    },
-    fr: {
-        aboutPulsar: "À propos de Pulsar OS",
-        systemSettings: "Réglages Système...",
-        appStore: "App Store...",
-        lockScreen: "Verrouiller l'écran",
-        logOut: "Fermer la session...",
-        sleep: "Suspendre",
-        restart: "Redémarrer...",
-        shutDown: "Éteindre...",
-        aboutApp: "À propos de %s",
-        hideApp: "Masquer %s",
-        hideOthers: "Masquer les autres",
-        showAll: "Tout afficher",
-        quitApp: "Quitter %s",
-        file: "Fichier",
-        newWindow: "Nouvelle fenêtre",
-        closeWindow: "Fermer la fenêtre",
-        edit: "Édition",
-        undo: "Annuler",
-        redo: "Rétablir",
-        cut: "Couper",
-        copy: "Copier",
-        paste: "Coller",
-        go: "Aller",
-        back: "Retour",
-        home: "Départ",
-        documents: "Documents",
-        downloads: "Téléchargements",
-        pictures: "Images",
-        window: "Fenêtre",
-        minimize: "Réduire",
-        maximize: "Agrandir",
-        close: "Fermer",
-        help: "Aide",
-        confirmRestartTitle: "Voulez-vous vraiment redémarrer votre ordinateur maintenant ?",
-        confirmShutdownTitle: "Voulez-vous vraiment éteindre votre ordinateur maintenant ?",
-        confirmRestartDesc: "Sans action de votre part, l'ordinateur redémarrera automatiquement dans %d secondes.",
-        confirmShutdownDesc: "Sans action de votre part, l'ordinateur s'éteindra automatiquement dans %d secondes.",
-        reopenWindows: "Rouvrir toutes les fenêtres à la réouverture de session",
-        cancel: "Annuler",
-        restartBtn: "Redémarrer",
-        shutDownBtn: "Éteindre",
-        deviceName: "Nom de l'appareil :",
-        processor: "Processeur :",
-        memory: "Mémoire :",
-        graphics: "Graphismes :",
-        storage: "Stockage :",
-        copyInfo: "Copier les infos",
-        version: "Version",
-    },
-    de: {
-        aboutPulsar: "Über Pulsar OS",
-        systemSettings: "Systemeinstellungen...",
-        appStore: "App Store...",
-        lockScreen: "Bildschirm sperren",
-        logOut: "Abmelden...",
-        sleep: "Ruhezustand",
-        restart: "Neustart...",
-        shutDown: "Ausschalten...",
-        aboutApp: "Über %s",
-        hideApp: "%s ausblenden",
-        hideOthers: "Andere ausblenden",
-        showAll: "Alle einblenden",
-        quitApp: "%s beenden",
-        file: "Ablage",
-        newWindow: "Neues Fenster",
-        closeWindow: "Fenster schließen",
-        edit: "Bearbeiten",
-        undo: "Widerrufen",
-        redo: "Wiederholen",
-        cut: "Ausschneiden",
-        copy: "Kopieren",
-        paste: "Einsetzen",
-        go: "Gehe zu",
-        back: "Zurück",
-        home: "Benutzerordner",
-        documents: "Dokumente",
-        downloads: "Downloads",
-        pictures: "Bilder",
-        window: "Fenster",
-        minimize: "Minimieren",
-        maximize: "Maximieren",
-        close: "Schließen",
-        help: "Hilfe",
-        confirmRestartTitle: "Möchtest du deinen Computer jetzt wirklich neu starten?",
-        confirmShutdownTitle: "Möchtest du deinen Computer jetzt wirklich ausschalten?",
-        confirmRestartDesc: "Wenn du nichts tust, startet der Computer in %d Sekunden automatisch neu.",
-        confirmShutdownDesc: "Wenn du nichts tust, schaltet sich der Computer in %d Sekunden automatisch aus.",
-        reopenWindows: "Beim nächsten Anmelden alle Fenster wieder öffnen",
-        cancel: "Abbrechen",
-        restartBtn: "Neustart",
-        shutDownBtn: "Ausschalten",
-        deviceName: "Gerätename:",
-        processor: "Prozessor:",
-        memory: "Speicher:",
-        graphics: "Grafik:",
-        storage: "Festplatte:",
-        copyInfo: "Info kopieren",
-        version: "Version",
-    },
-    it: {
-        aboutPulsar: "Informazioni su Pulsar OS",
-        systemSettings: "Impostazioni di Sistema...",
-        appStore: "App Store...",
-        lockScreen: "Blocca schermo",
-        logOut: "Esci...",
-        sleep: "Stop",
-        restart: "Riavvia...",
-        shutDown: "Spegni...",
-        aboutApp: "Informazioni su %s",
-        hideApp: "Nascondi %s",
-        hideOthers: "Nascondi altre",
-        showAll: "Mostra tutte",
-        quitApp: "Esci da %s",
-        file: "File",
-        newWindow: "Nuova finestra",
-        closeWindow: "Chiudi finestra",
-        edit: "Modifica",
-        undo: "Annulla",
-        redo: "Ripristina",
-        cut: "Taglia",
-        copy: "Copia",
-        paste: "Incolla",
-        go: "Vai",
-        back: "Indietro",
-        home: "Inizio",
-        documents: "Documenti",
-        downloads: "Download",
-        pictures: "Immagini",
-        window: "Finestra",
-        minimize: "Contrai",
-        maximize: "Ingrandisci",
-        close: "Chiudi",
-        help: "Aiuto",
-        confirmRestartTitle: "Sei sicuro di voler riavviare il computer adesso?",
-        confirmShutdownTitle: "Sei sicuro di voler spegnere il computer adesso?",
-        confirmRestartDesc: "Se non esegui alcuna operazione, il computer si riavvierà automaticamente tra %d secondi.",
-        confirmShutdownDesc: "Se non esegui alcuna operazione, il computer si spegnerà automaticamente tra %d secondi.",
-        reopenWindows: "Riapri le finestre al login successivo",
-        cancel: "Annulla",
-        restartBtn: "Riavvia",
-        shutDownBtn: "Spegni",
-        deviceName: "Nome dispositivo:",
-        processor: "Processore:",
-        memory: "Memoria:",
-        graphics: "Grafica:",
-        storage: "Spazio:",
-        copyInfo: "Copia info",
-        version: "Versione",
-    },
-    pt: {
-        aboutPulsar: "Acerca do Pulsar OS",
-        systemSettings: "Definições do Sistema...",
-        appStore: "App Store...",
-        lockScreen: "Bloquear ecrã",
-        logOut: "Terminar sessão...",
-        sleep: "Suspender",
-        restart: "Reiniciar...",
-        shutDown: "Desligar...",
-        aboutApp: "Acerca de %s",
-        hideApp: "Ocultar %s",
-        hideOthers: "Ocultar outras",
-        showAll: "Mostrar tudo",
-        quitApp: "Sair do %s",
-        file: "Ficheiro",
-        newWindow: "Nova janela",
-        closeWindow: "Fechar janela",
-        edit: "Editar",
-        undo: "Desfazer",
-        redo: "Refazer",
-        cut: "Cortar",
-        copy: "Copiar",
-        paste: "Colar",
-        go: "Ir",
-        back: "Recuar",
-        home: "Pasta pessoal",
-        documents: "Documentos",
-        downloads: "Descargas",
-        pictures: "Imagens",
-        window: "Janela",
-        minimize: "Minimizar",
-        maximize: "Maximizar",
-        close: "Fechar",
-        help: "Ajuda",
-        confirmRestartTitle: "Tem a certeza de que pretende reiniciar o computador agora?",
-        confirmShutdownTitle: "Tem a certeza de que pretende desligar o computador agora?",
-        confirmRestartDesc: "Se não fizer nada, o computador será reiniciado automaticamente em %d segundos.",
-        confirmShutdownDesc: "Se não fizer nada, o computador será desligado automaticamente em %d segundos.",
-        reopenWindows: "Reabrir janelas ao iniciar sessão",
-        cancel: "Cancelar",
-        restartBtn: "Reiniciar",
-        shutDownBtn: "Desligar",
-        deviceName: "Nome do dispositivo:",
-        processor: "Processador:",
-        memory: "Memória:",
-        graphics: "Placa gráfica:",
-        storage: "Armazenamento:",
-        copyInfo: "Copiar informações",
-        version: "Versão",
-    },
-    zh: {
-        aboutPulsar: "关于 Pulsar OS",
-        systemSettings: "系统设置...",
-        appStore: "App Store...",
-        lockScreen: "锁定屏幕",
-        logOut: "退出登录...",
-        sleep: "睡眠",
-        restart: "重新启动...",
-        shutDown: "关机...",
-        aboutApp: "关于 %s",
-        hideApp: "隐藏 %s",
-        hideOthers: "隐藏其他",
-        showAll: "显示全部",
-        quitApp: "退出 %s",
-        file: "文件",
-        newWindow: "新建窗口",
-        closeWindow: "关闭窗口",
-        edit: "编辑",
-        undo: "撤销",
-        redo: "重做",
-        cut: "剪切",
-        copy: "拷贝",
-        paste: "粘贴",
-        go: "前往",
-        back: "返回",
-        home: "个人目录",
-        documents: "文稿",
-        downloads: "下载",
-        pictures: "图片",
-        window: "窗口",
-        minimize: "最小化",
-        maximize: "最大化",
-        close: "关闭",
-        help: "帮助",
-        confirmRestartTitle: "您确定现在要重新启动电脑吗？",
-        confirmShutdownTitle: "您确定现在要将电脑关机吗？",
-        confirmRestartDesc: "如果您不采取任何操作，电脑将在 %d 秒后自动重新启动。",
-        confirmShutdownDesc: "如果您不采取任何操作，电脑将在 %d 秒后自动关机。",
-        reopenWindows: "再次登录时重新打开窗口",
-        cancel: "取消",
-        restartBtn: "重新启动",
-        shutDownBtn: "关机",
-        deviceName: "设备名称：",
-        processor: "处理器：",
-        memory: "内存：",
-        graphics: "图形卡：",
-        storage: "存储空间：",
-        copyInfo: "拷贝信息",
-        version: "版本",
-    },
-    ja: {
-        aboutPulsar: "このコンピュータについて",
-        systemSettings: "システム設定...",
-        appStore: "App Store...",
-        lockScreen: "画面をロック",
-        logOut: "ログアウト...",
-        sleep: "スリープ",
-        restart: "再起動...",
-        shutDown: "システム終了...",
-        aboutApp: "%s について",
-        hideApp: "%s を非表示",
-        hideOthers: "ほかを非表示",
-        showAll: "すべてを表示",
-        quitApp: "%s を終了",
-        file: "ファイル",
-        newWindow: "新規ウインドウ",
-        closeWindow: "ウインドウを閉じる",
-        edit: "編集",
-        undo: "取り消す",
-        redo: "やり直す",
-        cut: "カット",
-        copy: "コピー",
-        paste: "ペースト",
-        go: "移動",
-        back: "戻る",
-        home: "ホーム",
-        documents: "書類",
-        downloads: "ダウンロード",
-        pictures: "ピクチャ",
-        window: "ウインドウ",
-        minimize: "しまう",
-        maximize: "拡大",
-        close: "閉じる",
-        help: "ヘルプ",
-        confirmRestartTitle: "今すぐコンピュータを再起動してもよろしいですか？",
-        confirmShutdownTitle: "今すぐコンピュータをシステム終了してもよろしいですか？",
-        confirmRestartDesc: "何もしない場合、コンピュータは %d 秒後に自動的に再起動します。",
-        confirmShutdownDesc: "何もしない場合、コンピュータは %d 秒後に自動的にシステム終了します。",
-        reopenWindows: "再ログイン時にウインドウを再度開く",
-        cancel: "キャンセル",
-        restartBtn: "再起動",
-        shutDownBtn: "システム終了",
-        deviceName: "デバイス名:",
-        processor: "プロセッサ:",
-        memory: "メモリ:",
-        graphics: "グラフィックス:",
-        storage: "ストレージ:",
-        copyInfo: "情報をコピー",
-        version: "バージョン",
-    },
-    ru: {
-        aboutPulsar: "Об этом компьютере",
-        systemSettings: "Системные настройки...",
-        appStore: "App Store...",
-        lockScreen: "Заблокировать экран",
-        logOut: "Завершить сеанс...",
-        sleep: "Режим сна",
-        restart: "Перезагрузить...",
-        shutDown: "Выключить...",
-        aboutApp: "О программе %s",
-        hideApp: "Скрыть %s",
-        hideOthers: "Скрыть остальные",
-        showAll: "Показать все",
-        quitApp: "Завершить %s",
-        file: "Файл",
-        newWindow: "Новое окно",
-        closeWindow: "Закрыть окно",
-        edit: "Правка",
-        undo: "Отменить",
-        redo: "Повторить",
-        cut: "Вырезать",
-        copy: "Скопировать",
-        paste: "Вставить",
-        go: "Переход",
-        back: "Назад",
-        home: "Личная папка",
-        documents: "Документы",
-        downloads: "Загрузки",
-        pictures: "Изображения",
-        window: "Окно",
-        minimize: "Свернуть",
-        maximize: "Развернуть",
-        close: "Закрыть",
-        help: "Справка",
-        confirmRestartTitle: "Вы действительно хотите перезагрузить компьютер?",
-        confirmShutdownTitle: "Вы действительно хотите выключить компьютер?",
-        confirmRestartDesc: "Если не выполнить никаких действий, компьютер перезагрузится через %d сек.",
-        confirmShutdownDesc: "Если не выполнить никаких действий, компьютер выключится через %d сек.",
-        reopenWindows: "Снова открывать окна при повторном входе в систему",
-        cancel: "Отменить",
-        restartBtn: "Перезагрузить",
-        shutDownBtn: "Выключить",
-        deviceName: "Имя устройства:",
-        processor: "Процессор:",
-        memory: "Память:",
-        graphics: "Графика:",
-        storage: "Хранилище:",
-        copyInfo: "Скопировать сведения",
-        version: "Версия",
-    },
-    ar: {
-        aboutPulsar: "حول Pulsar OS",
-        systemSettings: "إعدادات النظام...",
-        appStore: "App Store...",
-        lockScreen: "قفل الشاشة",
-        logOut: "تسجيل الخروج...",
-        sleep: "إسبات",
-        restart: "إعادة التشغيل...",
-        shutDown: "إيقاف التشغيل...",
-        aboutApp: "حول %s",
-        hideApp: "إخفاء %s",
-        hideOthers: "إخفاء البقية",
-        showAll: "إظهار الكل",
-        quitApp: "إنهاء %s",
-        file: "ملف",
-        newWindow: "نافذة جديدة",
-        closeWindow: "إغلاق النافذة",
-        edit: "تعديل",
-        undo: "تراجع",
-        redo: "إعادة",
-        cut: "قص",
-        copy: "نسخ",
-        paste: "لصق",
-        go: "انتقال",
-        back: "رجوع",
-        home: "الصفحة الرئيسية",
-        documents: "المستندات",
-        downloads: "التنزيلات",
-        pictures: "الصور",
-        window: "نافذة",
-        minimize: "تصغير",
-        maximize: "تكبير",
-        close: "إغلاق",
-        help: "مساعدة",
-        confirmRestartTitle: "هل أنت متأكد من أنك تريد إعادة تشغيل الكمبيوتر الآن؟",
-        confirmShutdownTitle: "هل أنت متأكد من أنك تريد إيقاف تشغيل الكمبيوتر الآن؟",
-        confirmRestartDesc: "إذا لم تقم بأي إجراء، فستتم إعادة تشغيل الكمبيوتر تلقائيًا خلال %d ثانية.",
-        confirmShutdownDesc: "إذا لم تقم بأي إجراء، فسيتم إيقاف تشغيل الكمبيوتر تلقائيًا خلال %d ثانية.",
-        reopenWindows: "إعادة فتح النوافذ عند تسجيل الدخول مرة أخرى",
-        cancel: "إلغاء",
-        restartBtn: "إعادة التشغيل",
-        shutDownBtn: "إيقاف التشغيل",
-        deviceName: "اسم الجهاز:",
-        processor: "المعالج:",
-        memory: "الذاكرة:",
-        graphics: "الرسومات:",
-        storage: "مساحة التخزين:",
-        copyInfo: "نسخ المعلومات",
-        version: "الإصدار",
-    }
-};
-
-function _t(key, ...args) {
-    let lang = "en";
-    try {
-        let langs = GLib.get_language_names();
-        for (let l of langs) {
-            let prefix = l.split(/[@._-]/)[0].toLowerCase();
-            if (I18N[prefix] && prefix !== "c" && prefix !== "posix") {
-                lang = prefix;
-                break;
-            }
-        }
-        if (lang === "en") {
-            let userConfig = GLib.build_filenamev([GLib.get_user_config_dir(), 'locale.conf']);
-            let paths = [userConfig, '/etc/locale.conf', '/etc/default/locale'];
-            for (let fpath of paths) {
-                let file = Gio.File.new_for_path(fpath);
-                if (file.query_exists(null)) {
-                    let [ok, bytes] = file.load_contents(null);
-                    if (ok) {
-                        let text = new TextDecoder().decode(bytes);
-                        let match = text.match(/(?:LANG|LANGUAGE)=([a-zA-Z0-9_]+)/);
-                        if (match) {
-                            let cand = match[1].split(/[@._-]/)[0].toLowerCase();
-                            if (I18N[cand]) {
-                                lang = cand;
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    } catch (e) {
-        lang = "en";
-    }
-    let dict = I18N[lang] || I18N.en;
-    let text = dict[key] || I18N.en[key] || key;
-    if (args.length > 0) {
-        let idx = 0;
-        text = text.replace(/%[sd]/g, () => args[idx++] !== undefined ? args[idx - 1] : '');
-    }
-    return text;
-}
+import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 
 const AboutDialog = GObject.registerClass({
@@ -615,7 +61,7 @@ const AboutDialog = GObject.registerClass({
 
         // Version Info
         let verLabel = new St.Label({
-            text: `${_t('version')} ${osVersion}`,
+            text: `${_('Version')} ${osVersion}`,
             style_class: 'pulsaros-about-subtitle',
             x_align: Clutter.ActorAlign.CENTER
         });
@@ -649,15 +95,15 @@ const AboutDialog = GObject.registerClass({
             detailsBox.add_child(row);
         };
 
-        addDetail(_t('deviceName'), hostName);
-        addDetail(_t('processor'), cpuModel);
-        addDetail(_t('memory'), memTotal);
-        addDetail(_t('graphics'), gpuModel);
-        addDetail(_t('storage'), diskInfo);
+        addDetail(_('Device Name:'), hostName);
+        addDetail(_('Processor:'), cpuModel);
+        addDetail(_('Memory:'), memTotal);
+        addDetail(_('Graphics:'), gpuModel);
+        addDetail(_('Storage:'), diskInfo);
 
         // View Logs Button
         this.addButton({
-            label: _t('viewLogs') || "Ver registros",
+            label: _('View Logs'),
             action: () => {
                 try {
                     let logsDir = "/var/log/pulsaros";
@@ -675,7 +121,7 @@ const AboutDialog = GObject.registerClass({
 
         // Copy Info Button
         this.addButton({
-            label: _t('copyInfo'),
+            label: _('Copy Info'),
             action: () => {
                 let clipboardText = `${osName || "Pulsar OS"}\n` +
                                     `Version: ${osVersion}\n` +
@@ -690,7 +136,7 @@ const AboutDialog = GObject.registerClass({
 
         // Close Button
         this.addButton({
-            label: _t('close') || "Close",
+            label: _('Close'),
             action: () => {
                 this.close();
             },
@@ -698,11 +144,6 @@ const AboutDialog = GObject.registerClass({
         });
     }
 });
-
-const _isSpanish = () => {
-    let langs = GLib.get_language_names ? GLib.get_language_names() : [];
-    return langs.length > 0 && langs[0].startsWith('es');
-};
 
 const PowerConfirmDialog = GObject.registerClass({
     GTypeName: 'PulsarosPowerConfirmDialog'
@@ -751,8 +192,8 @@ const PowerConfirmDialog = GObject.registerClass({
         // Title (Left aligned, wrapping, full text)
         let isRestart = actionType === 'restart';
         let titleText = isRestart
-            ? _t('confirmRestartTitle')
-            : _t('confirmShutdownTitle');
+            ? _('Are you sure you want to restart your computer now?')
+            : _('Are you sure you want to shut down your computer now?');
         this._titleLabel = new St.Label({
             text: titleText,
             style_class: 'pulsaros-power-title',
@@ -765,8 +206,8 @@ const PowerConfirmDialog = GObject.registerClass({
 
         // Subtitle / Countdown prompt (Left aligned, wrapping)
         let getDescText = (secs) => isRestart
-            ? _t('confirmRestartDesc', secs)
-            : _t('confirmShutdownDesc', secs);
+            ? _('If you do nothing, the computer will restart automatically in %d seconds.').format(secs)
+            : _('If you do nothing, the computer will shut down automatically in %d seconds.').format(secs);
 
         this._descLabel = new St.Label({
             text: getDescText(this._countdown),
@@ -810,7 +251,7 @@ const PowerConfirmDialog = GObject.registerClass({
         checkLayout.add_child(checkIcon);
 
         let checkLabel = new St.Label({
-            text: _t('reopenWindows'),
+            text: _('Reopen windows when logging in'),
             style_class: 'pulsaros-power-checkbox-label',
             y_align: Clutter.ActorAlign.CENTER
         });
@@ -837,7 +278,7 @@ const PowerConfirmDialog = GObject.registerClass({
 
         // Cancel Button
         this._cancelBtn = this.addButton({
-            label: _t('cancel'),
+            label: _('Cancel'),
             action: () => {
                 this._cleanup();
                 this.close();
@@ -849,7 +290,7 @@ const PowerConfirmDialog = GObject.registerClass({
         }
 
         // Action Button (Restart / Shut Down)
-        let actionLabel = isRestart ? _t('restartBtn') : _t('shutDownBtn');
+        let actionLabel = isRestart ? _('Restart') : _('Shut Down');
         this._actionBtn = this.addButton({
             label: actionLabel,
             action: () => {
@@ -911,11 +352,8 @@ const PowerConfirmDialog = GObject.registerClass({
         if (this._actionBtn) this._actionBtn.hide();
 
         let isRestart = this._actionType === 'restart';
-        let actionName = isRestart ? 'Restarting' : 'Shutting down';
-        let targetAction = isRestart ? 'restart' : 'power off';
-
-        this._titleLabel.text = `${actionName}…`;
-        this._descLabel.text = "Saving session state to disk…";
+        this._titleLabel.text = isRestart ? _('Restarting…') : _('Shutting down…');
+        this._descLabel.text = _('Saving session state to disk…');
 
         // Progress Container
         let progressBox = new St.BoxLayout({
@@ -940,14 +378,16 @@ const PowerConfirmDialog = GObject.registerClass({
 
         // Progress Status Text
         let statusLabel = new St.Label({
-            text: "Preparing memory and application snapshot…",
+            text: _('Preparing memory and application snapshot…'),
             style_class: 'pulsaros-power-progress-status',
             x_align: Clutter.ActorAlign.CENTER
         });
         progressBox.add_child(statusLabel);
 
         let noteLabel = new St.Label({
-            text: `The computer will ${targetAction} automatically. Your session will be restored on next boot.`,
+            text: isRestart
+                ? _('The computer will restart automatically. Your session will be restored on next boot.')
+                : _('The computer will power off automatically. Your session will be restored on next boot.'),
             style_class: 'pulsaros-power-progress-note',
             x_align: Clutter.ActorAlign.CENTER
         });
@@ -967,9 +407,9 @@ const PowerConfirmDialog = GObject.registerClass({
             progressFill.set_width(currentWidth);
 
             if (elapsedSec > 0.8 && elapsedSec < 2.0) {
-                statusLabel.text = "Syncing system state and VRAM to disk…";
+                statusLabel.text = _('Syncing system state and VRAM to disk…');
             } else if (elapsedSec >= 2.0) {
-                statusLabel.text = "Writing memory snapshot to SSD…";
+                statusLabel.text = _('Writing memory snapshot to SSD…');
             }
 
             // Trigger the power action and close modal immediately so snapshot is clean
@@ -1030,7 +470,7 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
 
         // Title
         let titleLabel = new St.Label({
-            text: _t('themeLogoutTitle') || "Cambio de aspecto aplicado",
+            text: _('Appearance Changed'),
             style_class: 'pulsaros-theme-prompt-title',
             x_align: Clutter.ActorAlign.CENTER
         });
@@ -1038,7 +478,7 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
 
         // Description
         let getDescText = (sec) => {
-            let t = _t('themeLogoutDesc', sec);
+            let t = _('Logging out in %d seconds to apply the new appearance completely.').format(sec);
             return t || `Se cerrará la sesión en ${sec} segundos para aplicar el nuevo tema por completo.`;
         };
 
@@ -1051,7 +491,7 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
 
         // Cancel Button
         this._cancelBtn = this.addButton({
-            label: _t('cancel') || "Cancelar",
+            label: _('Cancel'),
             action: () => {
                 this._cleanup();
                 this.close();
@@ -1064,7 +504,7 @@ export const ThemeLogoutPromptDialog = GObject.registerClass({
 
         // Action Button
         this._actionBtn = this.addButton({
-            label: _t('logoutNowBtn') || "Cerrar sesión ahora",
+            label: _('Log Out Now'),
             action: () => {
                 this._cleanup();
                 this.close();
@@ -1151,7 +591,7 @@ export const PulsarLogoButton = GObject.registerClass({
     }
 
     _buildMenu() {
-        let aboutItem = new PopupMenu.PopupMenuItem(_t('aboutPulsar'));
+        let aboutItem = new PopupMenu.PopupMenuItem(_('About Pulsar OS'));
         aboutItem.connect('activate', () => {
             let hostName = GLib.get_host_name();
             let memTotal = 'N/A';
@@ -1225,7 +665,7 @@ export const PulsarLogoButton = GObject.registerClass({
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        let settingsItem = new PopupMenu.PopupMenuItem(_t('systemSettings'));
+        let settingsItem = new PopupMenu.PopupMenuItem(_('System Settings...'));
         settingsItem.connect('activate', () => {
             try {
                 let app = Gio.AppInfo.create_from_commandline('gnome-control-center', 'GNOME Settings', Gio.AppInfoCreateFlags.NONE);
@@ -1236,7 +676,7 @@ export const PulsarLogoButton = GObject.registerClass({
         });
         this.menu.addMenuItem(settingsItem);
 
-        let appStoreItem = new PopupMenu.PopupMenuItem(_t('appStore'));
+        let appStoreItem = new PopupMenu.PopupMenuItem(_('App Store...'));
         appStoreItem.connect('activate', () => {
             try {
                 let app = Gio.AppInfo.create_from_commandline('es.inled.AppInstall', 'App Store', Gio.AppInfoCreateFlags.NONE);
@@ -1249,7 +689,7 @@ export const PulsarLogoButton = GObject.registerClass({
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        let lockItem = new PopupMenu.PopupMenuItem(_t('lockScreen'));
+        let lockItem = new PopupMenu.PopupMenuItem(_('Lock Screen'));
         lockItem.connect('activate', () => {
             if (this._extension._lockScreenOverlay) {
                 this._extension._lockScreenOverlay.lock();
@@ -1262,13 +702,13 @@ export const PulsarLogoButton = GObject.registerClass({
         });
         this.menu.addMenuItem(lockItem);
 
-        let logoutItem = new PopupMenu.PopupMenuItem(_t('logOut'));
+        let logoutItem = new PopupMenu.PopupMenuItem(_('Log Out...'));
         logoutItem.connect('activate', () => {
             this._logoutSession();
         });
         this.menu.addMenuItem(logoutItem);
 
-        let sleepItem = new PopupMenu.PopupMenuItem(_t('sleep'));
+        let sleepItem = new PopupMenu.PopupMenuItem(_('Sleep'));
         sleepItem.connect('activate', () => {
             this._login1Action('Suspend', 'systemctl suspend');
         });
@@ -1276,7 +716,7 @@ export const PulsarLogoButton = GObject.registerClass({
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 
-        let restartItem = new PopupMenu.PopupMenuItem(_t('restart'));
+        let restartItem = new PopupMenu.PopupMenuItem(_('Restart...'));
         restartItem.connect('activate', () => {
             let dialog = new PowerConfirmDialog('restart', () => {
                 this._login1Action('Reboot', 'systemctl reboot');
@@ -1286,7 +726,7 @@ export const PulsarLogoButton = GObject.registerClass({
         });
         this.menu.addMenuItem(restartItem);
 
-        let shutdownItem = new PopupMenu.PopupMenuItem(_t('shutDown'));
+        let shutdownItem = new PopupMenu.PopupMenuItem(_('Shut Down...'));
         shutdownItem.connect('activate', () => {
             this.triggerPowerAction('shutdown');
         });

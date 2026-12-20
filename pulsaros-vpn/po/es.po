@@ -1,0 +1,377 @@
+# Machine translation: review welcome
+# Translations for pulsaros-vpn (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-vpn package.
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-vpn\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: 2026-12-20 12:00+0100\n"
+"Last-Translator: Pulsar OS translators\n"
+"Language-Team: Spanish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/bin/pulsar-phone-viewer:57
+msgid "Pulsar Phone"
+msgstr "Pulsar Phone"
+
+#: usr/bin/pulsar-phone-viewer:91
+msgid "Back"
+msgstr "Atrás"
+
+#: usr/bin/pulsar-phone-viewer:98
+msgid "Home"
+msgstr "Inicio"
+
+#: usr/bin/pulsar-phone-viewer:105
+msgid "Recent apps"
+msgstr "Aplicaciones recientes"
+
+#: usr/bin/pulsar-phone-viewer:112
+msgid "Reload screen connection"
+msgstr "Recargar la conexión de pantalla"
+
+#: usr/bin/pulsar-phone-viewer:119
+msgid "Enable phone audio"
+msgstr "Activar el sonido del móvil"
+
+#: usr/bin/pulsar-phone-viewer:187
+msgid "Waiting for phone connection…"
+msgstr "Esperando la conexión con el teléfono…"
+
+#: usr/bin/pulsar-phone-viewer:188 usr/lib/pulsaros-vpn/vpn_gui.py:235
+#: usr/lib/pulsaros-vpn/vpn_gui.py:691
+msgid "Open Pulsar Phone on your device and tap 'Stream to PC'"
+msgstr "Abre Pulsar Phone en tu móvil y pulsa «Transmitir al PC»"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:38
+msgid "No phone IP provided"
+msgstr "No se ha indicado la IP del teléfono"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:55
+msgid "No apps returned by phone"
+msgstr "El teléfono no ha devuelto ninguna aplicación"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:102 usr/lib/pulsaros-vpn/app_sync.py:245
+#, python-brace-format
+msgid "{count} app synced successfully"
+msgid_plural "{count} apps synced successfully"
+msgstr[0] "{count} aplicación sincronizada correctamente"
+msgstr[1] "{count} aplicaciones sincronizadas correctamente"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:133
+msgid "No device connected"
+msgstr "No se ha detectado ningún teléfono conectado"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:159
+#, python-brace-format
+msgid "Error querying packages: {error}"
+msgstr "Error al consultar los paquetes: {error}"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:170
+msgid "No launcher apps found on phone"
+msgstr "No se han encontrado aplicaciones con icono de lanzador en el teléfono"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:89
+#, python-brace-format
+msgid ""
+"The computer <b>{hostname}</b> ({ip}) on your private network wants to see your screen, listen to the audio and control your mouse and keyboard.\n"
+"\n"
+"Do you want to allow remote access?"
+msgstr "El equipo <b>{hostname}</b> ({ip}) de tu red privada solicita ver tu pantalla, escuchar el audio y controlar tu ratón y teclado.\n\n¿Quieres permitir el acceso remoto?"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:95
+msgid "Pulsar OS • Remote Access"
+msgstr "Pulsar OS • Acceso remoto"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:97
+msgid "Allow Access"
+msgstr "Permitir acceso"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:98
+msgid "Deny"
+msgstr "Rechazar"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:134
+#, python-brace-format
+msgid "Display {connector}"
+msgstr "Pantalla {connector}"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:145
+msgid "Main display"
+msgstr "Pantalla principal"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:1110
+msgid "Remote access and streaming are active"
+msgstr "Acceso remoto y retransmisión activos"
+
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:1951
+msgid "Access was denied by the user of the remote computer"
+msgstr "El usuario del equipo remoto ha rechazado el acceso"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:55 usr/lib/pulsaros-vpn/vpn_gui.py:103
+msgid "Pulsar VPN"
+msgstr "Pulsar VPN"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:106
+msgid "Refresh status"
+msgstr "Actualizar estado"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:138
+msgid "Pulsar VPN & Phone"
+msgstr "Pulsar VPN y Teléfono"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:145
+msgid "Checking connection…"
+msgstr "Comprobando la conexión…"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:166 usr/lib/pulsaros-vpn/vpn_gui.py:460
+msgid "CONNECT VPN"
+msgstr "CONECTAR VPN"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:184
+msgid ""
+"Simply sign in with the same account on another device\n"
+"or scan the QR code shown below."
+msgstr "Inicia sesión con la misma cuenta en otro dispositivo\no escanea el código QR que se muestra a continuación."
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:193
+msgid "Pair with Mobile Phone"
+msgstr "Vincular con tu móvil"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:217
+msgid "Copy Pairing Link"
+msgstr "Copiar enlace de vinculación"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:228
+msgid "Shared Screen & Phone Control"
+msgstr "Pantalla compartida y control del móvil"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:229
+msgid "View and control your Android phone or stream this PC screen in real-time without cables."
+msgstr "Visualiza y controla tu teléfono Android o transmite la pantalla de este PC en tiempo real y sin cables."
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:234
+msgid "View & Control Phone on PC"
+msgstr "Ver y controlar el teléfono en el PC"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:238 usr/lib/pulsaros-vpn/vpn_gui.py:698
+msgid "Open"
+msgstr "Abrir"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:246
+msgid "Sync Phone Apps to Menu"
+msgstr "Sincronizar las apps del móvil con el menú"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:247
+msgid "Integrates all installed apps from phone into your desktop app grid"
+msgstr "Integra las aplicaciones de tu móvil en la cuadrícula de apps del PC"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:250 usr/lib/pulsaros-vpn/vpn_gui.py:777
+msgid "Sync"
+msgstr "Sincronizar"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:259
+msgid "Stream PC to Phone (Screen + Sound)"
+msgstr "Transmitir el PC al teléfono (pantalla y sonido)"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:260 usr/lib/pulsaros-vpn/vpn_gui.py:672
+msgid "Sends entire desktop and system sound to mobile via Wi-Fi / VPN"
+msgstr "Envía el escritorio completo y el sonido del sistema al móvil por Wi-Fi o VPN"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:263 usr/lib/pulsaros-vpn/vpn_gui.py:669
+msgid "Start"
+msgstr "Iniciar"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:272
+msgid "Remote Access & Power"
+msgstr "Acceso remoto y energía"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:273
+msgid "Keep PC awake when idle or lid closed for 24/7 remote access"
+msgstr "Mantiene el PC encendido para permitir el acceso remoto cuando estés fuera"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:277
+msgid "Prevent PC Sleep"
+msgstr "Impedir la suspensión del PC"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:278
+msgid "Prevents system sleep when idle or lid is closed so you can connect anytime"
+msgstr "Evita que el equipo se suspenda por inactividad o al cerrar la tapa"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:290
+msgid "Tailnet Computers (Remote Access)"
+msgstr "Equipos de la Tailnet (acceso remoto)"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:291
+msgid "Connect via SSH or control screen and audio of other PCs on your private network"
+msgstr "Conéctate por SSH o controla la pantalla y el audio de otros equipos de tu red privada"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:295
+msgid "No other computers found on Tailnet"
+msgstr "No se han encontrado otros equipos en la Tailnet"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:441
+msgid "Tailscale Not Installed"
+msgstr "Tailscale no está instalado"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:442
+msgid "INSTALL TAILSCALE"
+msgstr "INSTALAR TAILSCALE"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:447
+msgid "Protected & Connected"
+msgstr "Protegido y conectado"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:448
+msgid "DISCONNECT"
+msgstr "DESCONECTAR"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:453
+msgid "Login Required"
+msgstr "Se requiere iniciar sesión"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:454
+msgid "LOG IN"
+msgstr "INICIAR SESIÓN"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:459
+msgid "Local Mode (No VPN)"
+msgstr "Modo local (sin VPN)"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:470
+msgid "Local Wi-Fi Network"
+msgstr "Red Wi-Fi local"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:470
+msgid "Tailscale Private Network"
+msgstr "Red privada de Tailscale"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:473
+#, python-brace-format
+msgid "Local: {lan_ip} • VPN: {vpn_ip}"
+msgstr "Local: {lan_ip} • VPN: {vpn_ip}"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:476
+msgid "End-to-end encrypted"
+msgstr "Cifrado de extremo a extremo"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:480
+#, python-brace-format
+msgid "VPN IP: {vpn_ip} • Local IP: {lan_ip} • Port: {port}"
+msgstr "IP de VPN: {vpn_ip} • IP local: {lan_ip} • Puerto: {port}"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:481
+msgid "Inactive"
+msgstr "Inactiva"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:522
+msgid "Offline"
+msgstr "Desconectado"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:522
+msgid "Online"
+msgstr "En línea"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:539
+msgid "SSH"
+msgstr "SSH"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:540
+msgid "SSH Terminal"
+msgstr "Terminal SSH"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:546 usr/lib/pulsaros-vpn/vpn_gui.py:547
+msgid "Remote Desktop"
+msgstr "Escritorio remoto"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:573
+msgid "No terminal emulator found"
+msgstr "No se ha encontrado ningún emulador de terminal"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:580
+#, python-brace-format
+msgid "SSH terminal opened to {host}"
+msgstr "Terminal SSH abierta hacia {host}"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:588
+msgid "Requesting remote desktop access…"
+msgstr "Solicitando acceso al escritorio remoto…"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:608
+#, python-brace-format
+msgid "Connecting to {host}…"
+msgstr "Conectando con {host}…"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:610
+msgid "Access denied"
+msgstr "Acceso denegado"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:614
+#, python-brace-format
+msgid "Remote desktop request was denied by {host}"
+msgstr "{host} ha rechazado la solicitud de escritorio remoto"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:616 usr/lib/pulsaros-vpn/vpn_gui.py:619
+#, python-brace-format
+msgid "Failed to connect to {host}: {error}"
+msgstr "No se pudo conectar con {host}: {error}"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:659
+msgid "Pairing link copied to clipboard"
+msgstr "Enlace de vinculación copiado al portapapeles"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:664
+msgid "Stop"
+msgstr "Detener"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:667
+msgid "Streaming live screen and audio…"
+msgstr "Transmitiendo la pantalla y el sonido en directo…"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:679
+msgid "Android Phone"
+msgstr "Teléfono Android"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:683
+msgid "Ready to view & control"
+msgstr "Listo para ver y controlar"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:683
+msgid "Viewing in PC window"
+msgstr "Visualizando en una ventana del PC"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:689
+msgid "Viewing phone screen and audio"
+msgstr "Visualizando la pantalla y el audio del teléfono"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:695
+msgid "Close"
+msgstr "Cerrar"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:759
+msgid "Syncing apps…"
+msgstr "Sincronizando apps…"
+
+#: usr/lib/pulsaros-vpn/vpn_gui.py:768
+#, python-brace-format
+msgid "{count} phone app synced to the desktop menu!"
+msgid_plural "{count} phone apps synced to the desktop menu!"
+msgstr[0] "¡{count} aplicación del móvil sincronizada con el menú!"
+msgstr[1] "¡{count} aplicaciones del móvil sincronizadas con el menú!"
+
+#: usr/share/applications/es.pulsaros.Vpn.desktop:3
+msgid "VPN & Phone Bridge"
+msgstr "VPN y puente con el teléfono"
+
+#: usr/share/applications/es.pulsaros.Vpn.desktop:4
+msgid "Secure WireGuard VPN & Phone integration for Pulsar OS"
+msgstr "VPN segura con WireGuard e integración del teléfono para Pulsar OS"
+
+#: usr/share/applications/es.pulsaros.Vpn.desktop:12
+msgid "vpn;tailscale;wireguard;phone;broadway;remote;"
+msgstr "vpn;tailscale;wireguard;teléfono;móvil;broadway;remoto;"
