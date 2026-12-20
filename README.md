@@ -11,6 +11,8 @@ This repository contains all packages for all Pulsar OS distributions, which are
 
 You may want to [check the ISO repository](https://github.com/Inled-Pulsar-OS/ISO) to learn how the ISO image is built.
 
+**Want to tune the Pulsar UI Liquid Glass?** See [LIQUID-GLASS-TUNING.md](LIQUID-GLASS-TUNING.md).
+
 ---
 
 ## Outdated packages
