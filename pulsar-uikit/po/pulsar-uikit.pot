@@ -1,4486 +1,6685 @@
-# Pulsar OS - uikit and stock application strings (template).
 msgid ""
-msgstr ""
-"Project-Id-Version: pulsar-uikit 0.3.0\n"
-"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
-"Language: \n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid " (Exited)"
+msgctxt "suffix"
+msgid " day"
 msgstr ""
 
-msgid " Photo"
+msgctxt "suffix"
+msgid " days"
 msgstr ""
 
-msgid " Photos"
+msgctxt "suffix"
+msgid " hour"
 msgstr ""
 
-msgid " Result"
+msgctxt "suffix"
+msgid " hours"
 msgstr ""
 
-msgid " Results"
+msgctxt "suffix"
+msgid " lines"
 msgstr ""
 
-msgid " dropped frames"
+msgctxt "suffix"
+msgid " minute"
 msgstr ""
 
-msgid " left"
+msgctxt "suffix"
+msgid " minutes"
 msgstr ""
 
-msgid " photos"
+msgctxt "suffix"
+msgid " remaining"
 msgstr ""
 
-msgid " pixels"
+msgctxt "suffix"
+msgid " second"
 msgstr ""
 
+msgctxt "suffix"
 msgid " seconds"
 msgstr ""
 
+msgctxt "suffix"
+msgid " seconds."
+msgstr ""
+
+msgctxt "suffix"
+msgid " · Administrator"
+msgstr ""
+
+msgctxt "suffix"
+msgid " · Standard account"
+msgstr ""
+
+msgctxt "suffix"
+msgid " · not available"
+msgstr ""
+
+msgctxt "suffix"
+msgid " — Recommended"
+msgstr ""
+
+msgctxt "suffix"
 msgid " — Settings"
 msgstr ""
 
-msgid "% Memory"
+msgctxt "suffix"
+msgid "% battery"
 msgstr ""
 
-msgid "1 photo"
-msgstr ""
-
-msgid "100%"
-msgstr ""
-
-msgid "32-bit"
-msgstr ""
-
-msgid "64-bit"
-msgstr ""
-
-msgid "A dark box behind each line"
-msgstr ""
-
-msgid "A lens follows the pointer"
-msgstr ""
-
-msgid "A paused printer keeps jobs in the queue"
-msgstr ""
-
-msgid "A reminder when the limit is reached"
-msgstr ""
-
-msgid "A settings change is still pending"
-msgstr ""
-
-msgid "AI Model"
-msgstr ""
-
-msgid "AM / PM"
-msgstr ""
-
-msgid "API Base URL"
-msgstr ""
-
-msgid "API Key"
-msgstr ""
-
-msgid "Aborted"
-msgstr ""
-
-msgid "About"
-msgstr ""
-
-msgid "Accent Color"
-msgstr ""
-
-msgid "Accept New Jobs"
-msgstr ""
-
-msgid "Accessibility"
-msgstr ""
-
-msgid "Accessibility Menu"
-msgstr ""
-
-msgid "Accessibility Notice"
-msgstr ""
-
-msgid "Account"
-msgstr ""
-
-msgid "Account Type"
-msgstr ""
-
-msgid "Accounts Service Isn't Running"
-msgstr ""
-
-msgid "Active"
-msgstr ""
-
-msgid "Active Processes"
-msgstr ""
-
-msgid "Active Screen Edges"
-msgstr ""
-
-msgid "Active accounts synced on this computer."
-msgstr ""
-
-msgid "Active synchronized accounts on this computer."
-msgstr ""
-
-msgid "Activity Tracking"
-msgstr ""
-
-msgid "Adaptive"
-msgstr ""
-
-msgid "Adaptive (Smooth macOS)"
-msgstr ""
-
-msgid "Add"
-msgstr ""
-
-msgid "Add Application…"
-msgstr ""
-
-msgid "Add Button…"
-msgstr ""
-
-msgid "Add Custom Shortcut"
-msgstr ""
-
-msgid "Add Folder to Library…"
-msgstr ""
-
-msgid "Add Folder…"
-msgstr ""
-
-msgid "Add Input Source…"
-msgstr ""
-
-msgid "Add Layout…"
-msgstr ""
-
-msgid "Add Picture…"
-msgstr ""
-
-msgid "Add Shortcut…"
-msgstr ""
-
-msgid "Add Subtitle File…"
-msgstr ""
-
-msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
-msgstr ""
-
-msgid "Adjust opacity, corner radius and shadows"
-msgstr ""
-
-msgid "Adjusts to the light around you"
-msgstr ""
-
-msgid "Administrator"
-msgstr ""
-
-msgid "Adwaita (GNOME)"
-msgstr ""
-
-msgid "After the screen has been idle"
-msgstr ""
-
-msgid "After this much inactivity"
-msgstr ""
-
-msgid "Airplane Mode"
-msgstr ""
-
-msgid "Alert Sounds"
-msgstr ""
-
-msgid "All Displays"
-msgstr ""
-
-msgid "All Files"
-msgstr ""
-
-msgid "All Processes"
-msgstr ""
-
-msgid "All Screens"
-msgstr ""
-
-msgid "All Videos"
-msgstr ""
-
-msgid "All files"
-msgstr ""
-
-msgid "All items in the Trash are permanently deleted."
-msgstr ""
-
-msgid "All on the Left"
-msgstr ""
-
-msgid "Allows raising the volume above 100%; may distort the sound"
-msgstr ""
-
-msgid "Alternate Characters Key"
-msgstr ""
-
-msgid "Always Listening"
-msgstr ""
-
-msgid "Always On"
-msgstr ""
-
-msgid "Always Show Scrollbars"
-msgstr ""
-
-msgid "Always show the accessibility menu in the top bar"
-msgstr ""
-
-msgid "Animated & Video Wallpaper"
-msgstr ""
-
-msgid "Anti-Aliasing"
-msgstr ""
-
-msgid "App Notifications"
-msgstr ""
-
-msgid "App Search"
-msgstr ""
-
-msgid "App Switching"
-msgstr ""
-
-msgid "Appearance"
-msgstr ""
-
-msgid "Apple iCloud Drive (Pulsar Cloud)"
-msgstr ""
-
-msgid "Apple-like fluid cursor glide physics"
-msgstr ""
-
-msgid "Application Progress"
-msgstr ""
-
-msgid "Application Style"
-msgstr ""
-
-msgid "Applications"
-msgstr ""
-
-msgid "Applications listed here run when you log in. System entries come from /etc/xdg/autostart."
-msgstr ""
-
-msgid "Applications pick up font changes when they start."
-msgstr ""
-
-msgid "Applications that start when you sign in, from the user and system autostart folders."
-msgstr ""
-
-msgid "Applications use these folders for documents, music and pictures."
-msgstr ""
-
-msgid "Applies colours, icons, Plasma style and cursors together"
-msgstr ""
-
-msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
-msgstr ""
-
-msgid "Apply"
-msgstr ""
-
-msgid "Apps"
-msgstr ""
-
-msgid "Apps can be turned off individually."
-msgstr ""
-
-msgid "Apps can determine where you are, with your permission"
-msgstr ""
-
-msgid "Apps can use the camera"
-msgstr ""
-
-msgid "Apps can use the microphone"
-msgstr ""
-
-msgid "Apps on All Workspaces"
-msgstr ""
-
-msgid "Apps on the Current Workspace"
-msgstr ""
-
-msgid "Arrangement"
-msgstr ""
-
-msgid "Ask before closing"
-msgstr ""
-
-msgid "Ask what to do when a disc or camera is connected"
-msgstr ""
-
-msgid "Assistant Voice"
-msgstr ""
-
-msgid "Attach Modal Dialogs"
-msgstr ""
-
-msgid "Audible Bell"
-msgstr ""
-
-msgid "Aurorae themes need the Aurorae plugin"
-msgstr ""
-
-msgid "Auto"
-msgstr ""
-
-msgid "Auto-Join"
-msgstr ""
-
-msgid "Automatic"
-msgstr ""
-
-msgid "Automatic (PAC File)"
-msgstr ""
-
-msgid "Automatic Brightness"
-msgstr ""
-
-msgid "Automatic Date & Time"
-msgstr ""
-
-msgid "Automatic Login"
-msgstr ""
-
-msgid "Automatic Power Saver"
-msgstr ""
-
-msgid "Automatic Problem Reporting"
-msgstr ""
-
-msgid "Automatic Proxy"
-msgstr ""
-
-msgid "Automatic Screen Lock"
-msgstr ""
-
-msgid "Automatic Suspend When Inactive"
-msgstr ""
-
-msgid "Automatic Suspend When Plugged In"
-msgstr ""
-
-msgid "Automatic Suspend on Battery"
-msgstr ""
-
-msgid "Automatic Time Zone"
-msgstr ""
-
-msgid "Automatically Delete Temporary Files"
-msgstr ""
-
-msgid "Automatically Delete Trash Content"
-msgstr ""
-
-msgid "Automatically Open Media"
-msgstr ""
-
-msgid "Available"
-msgstr ""
-
-msgid "Available cache (estimate)"
-msgstr ""
-
-msgid "Back"
-msgstr ""
-
-msgid "Back (Alt+←)"
-msgstr ""
-
-msgid "Back to Library (Esc)"
-msgstr ""
-
-msgid "Background"
-msgstr ""
-
-msgid "Backspace"
-msgstr ""
-
-msgid "Badges"
-msgstr ""
-
-msgid "Badges in the Task Manager"
-msgstr ""
-
-msgid "Balance"
-msgstr ""
-
-msgid "Balanced"
-msgstr ""
-
-msgid "Basic"
-msgstr ""
-
-msgid "Basic Settings"
-msgstr ""
-
-msgid "Battery"
-msgstr ""
-
-msgid "Battery Health"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-msgid "Blank Screen Delay"
-msgstr ""
-
-msgid "Blink"
-msgstr ""
-
-msgid "Block"
-msgstr ""
-
-msgid "Blocked"
-msgstr ""
-
-msgid "Blocks new USB devices while the screen is locked"
-msgstr ""
-
-msgid "Blue"
-msgstr ""
-
-msgid "Bluetooth"
-msgstr ""
-
-msgid "Bluetooth Isn't Available"
-msgstr ""
-
-msgid "Bluetooth service not available"
-msgstr ""
-
-msgid "Border Size"
-msgstr ""
-
-msgid "Borders"
-msgstr ""
-
-msgid "Bottom Center"
-msgstr ""
-
-msgid "Bottom Half"
-msgstr ""
-
-msgid "Bottom Left"
-msgstr ""
-
-msgid "Bottom Right"
-msgstr ""
-
-msgid "Bounce Keys"
-msgstr ""
-
-msgid "Break Reminders"
-msgstr ""
-
-msgid "Breeze, Oxygen and other decoration plugins; Aurorae themes need the Aurorae plugin"
-msgstr ""
-
-msgid "Brightness"
-msgstr ""
-
-msgid "Built-in Display"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Built-in display · "
 msgstr ""
 
-msgid "Button Tooltips"
-msgstr ""
-
-msgid "Buttons"
-msgstr ""
-
-msgid "Bytes Read"
-msgstr ""
-
-msgid "Bytes Written"
-msgstr ""
-
-msgid "COMMAND"
-msgstr ""
-
-msgid "CORES"
-msgstr ""
-
-msgid "CPU LOAD"
-msgstr ""
-
-msgid "CPU Time"
-msgstr ""
-
-msgid "CUPS refused the request."
-msgstr ""
-
-msgid "Cable unplugged"
-msgstr ""
-
-msgid "Cached"
-msgstr ""
-
-msgid "Cached Files"
-msgstr ""
-
-msgid "Calendar"
-msgstr ""
-
-msgid "Camera & Microphone"
-msgstr ""
-
-msgid "Camera Access"
-msgstr ""
-
-msgid "Can't be played"
-msgstr ""
-
-msgid "Can't install the script"
-msgstr ""
-
-msgid "Can't open this image"
-msgstr ""
-
-msgid "Cancel"
-msgstr ""
-
-msgid "Cancel All Jobs"
-msgstr ""
-
-msgid "Cancel Job"
-msgstr ""
-
-msgid "Cancel Jobs"
-msgstr ""
-
-msgid "Cancel all jobs for “"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Cannot write configuration file"
-msgstr ""
-
-msgid "Caps Lock"
-msgstr ""
-
-msgid "Center"
-msgstr ""
-
-msgid "Center New Windows"
-msgstr ""
-
-msgid "Centered"
-msgstr ""
-
-msgid "Change"
-msgstr ""
-
-msgid "Change Picture…"
-msgstr ""
-
-msgid "Change it with “passwd” in a terminal"
-msgstr ""
-
-msgid "Change the system language?"
-msgstr ""
-
-msgid "Changes are kept only if you confirm them."
-msgstr ""
-
-msgid "Change…"
-msgstr ""
-
-msgid "Characters per second"
-msgstr ""
-
-msgid "Charge Cycles"
-msgstr ""
-
-msgid "Charging"
-msgstr ""
-
-msgid "Choose Location…"
-msgstr ""
-
-msgid "Choose Video…"
-msgstr ""
-
-msgid "Choose between Tahoe vibrancy and classic frosted blur"
-msgstr ""
-
-msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
-msgstr ""
-
-msgid "Choose…"
-msgstr ""
-
-msgid "Classic (Frosted)"
-msgstr ""
-
-msgid "Clear History"
-msgstr ""
-
-msgid "Clear History…"
-msgstr ""
-
-msgid "Clear Library"
-msgstr ""
-
-msgid "Clear Scrollback"
-msgstr ""
-
-msgid "Clear Tags"
-msgstr ""
-
-msgid "Clear file history?"
-msgstr ""
-
-msgid "Clearing the library never deletes files. Favorites are remembered either way."
-msgstr ""
-
-msgid "Click by resting the pointer"
-msgstr ""
-
-msgid "Click to Focus"
-msgstr ""
-
-msgid "Clicking"
-msgstr ""
-
-msgid "Clicking Files and Folders"
-msgstr ""
-
-msgid "Clock & Calendar"
-msgstr ""
-
-msgid "Close"
-msgstr ""
-
-msgid "Close Window"
-msgstr ""
-
-msgid "Close if the shell exited cleanly"
-msgstr ""
-
-msgid "Close on Double-Click of the Window Menu"
-msgstr ""
-
-msgid "Close on the Left"
-msgstr ""
-
-msgid "Close the tab"
-msgstr ""
-
-msgid "Closing it will terminate the running processes in it."
-msgstr ""
-
-msgid "Closing the Lid"
-msgstr ""
-
-msgid "Cloud"
-msgstr ""
-
-msgid "Cloud Drives (Pulsar Cloud / Rclone)"
-msgstr ""
-
-msgid "Cloud Storage"
-msgstr ""
-
-msgid "Color Blindness Correction"
-msgstr ""
-
-msgid "Color Scheme"
-msgstr ""
-
-msgid "Color Temperature"
-msgstr ""
-
-msgid "Colors"
-msgstr ""
-
-msgid "Command"
-msgstr ""
-
-msgid "Completed"
-msgstr ""
-
-msgid "Compose Key"
-msgstr ""
-
-msgid "Compositor effects KWin runs while drawing windows. Turning one off frees GPU time."
-msgstr ""
-
-msgid "Compress"
-msgstr ""
-
-msgid "Compress Selection"
-msgstr ""
-
-msgid "Compressing…"
-msgstr ""
-
-msgid "Computer"
-msgstr ""
-
-msgid "Configuration URL"
-msgstr ""
-
-msgid "Configure"
-msgstr ""
-
-msgid "Configure size, media controls and behavior"
-msgstr ""
-
-msgid "Configure your service accounts and cloud storage to sync your data."
-msgstr ""
-
-msgid "Configure…"
-msgstr ""
-
-msgid "Connect"
-msgstr ""
-
-msgid "Connect automatically"
-msgstr ""
-
-msgid "Connected"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Connected to “"
 msgstr ""
 
-msgid "Connecting…"
-msgstr ""
-
-msgid "Constant"
-msgstr ""
-
-msgid "Context Help"
-msgstr ""
-
-msgid "Continue Watching"
-msgstr ""
-
-msgid "Control the pointer with the keypad"
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Copy Command"
-msgstr ""
-
-msgid "Copy Details"
-msgstr ""
-
-msgid "Copy Link"
-msgstr ""
-
-msgid "Copy PID"
-msgstr ""
-
-msgid "Copy Path"
-msgstr ""
-
-msgid "Copy System Details"
-msgstr ""
-
-msgid "Copying files and downloads show their progress"
-msgstr ""
-
-msgid "Copying items…"
-msgstr ""
-
-msgid "Corner Push"
-msgstr ""
-
-msgid "Corporate Exchange and Office 365 server"
-msgstr ""
-
-msgid "Corporate and institutional networks"
-msgstr ""
-
-msgid "Could not safely operate on the target process; no signal was sent"
-msgstr ""
-
-msgid "Couldn't add the login item"
-msgstr ""
-
-msgid "Couldn't apply the display settings"
-msgstr ""
-
-msgid "Couldn't cancel the job"
-msgstr ""
-
-msgid "Couldn't change Bluetooth"
-msgstr ""
-
-msgid "Couldn't change Wi-Fi"
-msgstr ""
-
-msgid "Couldn't change automatic login"
-msgstr ""
-
-msgid "Couldn't change automatic time"
-msgstr ""
-
-msgid "Couldn't change the default app"
-msgstr ""
-
-msgid "Couldn't change the language"
-msgstr ""
-
-msgid "Couldn't change the power mode"
-msgstr ""
-
-msgid "Couldn't change the printer"
-msgstr ""
-
-msgid "Couldn't change the system language"
-msgstr ""
-
-msgid "Couldn't change the time zone"
-msgstr ""
-
-msgid "Couldn't change the wired connection"
-msgstr ""
-
-msgid "Couldn't change your name"
-msgstr ""
-
-msgid "Couldn't change your picture"
-msgstr ""
-
+#. TRANSLATORS: text that the program builds at run time is translated by matching its START (prefix) or END (suffix).
+msgctxt "prefix"
 msgid "Couldn't change “"
 msgstr ""
 
-msgid "Couldn't connect"
+msgctxt "prefix"
+msgid "Couldn't join “"
 msgstr ""
 
-msgid "Couldn't disconnect"
+msgctxt "prefix"
+msgid "Desktop "
 msgstr ""
 
-msgid "Couldn't empty the Trash"
+msgctxt "prefix"
+msgid "Discoverable as “"
 msgstr ""
 
-msgid "Couldn't forget the network"
-msgstr ""
-
-msgid "Couldn't import the VPN"
-msgstr ""
-
-msgid "Couldn't install the script"
-msgstr ""
-
-msgid "Couldn't list time zones"
-msgstr ""
-
-msgid "Couldn't pair"
-msgstr ""
-
-msgid "Couldn't remove the VPN"
-msgstr ""
-
-msgid "Couldn't remove the device"
-msgstr ""
-
-msgid "Couldn't rename the device"
-msgstr ""
-
-msgid "Couldn't restore the display settings"
-msgstr ""
-
-msgid "Couldn't set the time"
-msgstr ""
-
-msgid "Critical"
-msgstr ""
-
-msgid "Critical Notifications in Do Not Disturb"
-msgstr ""
-
-msgid "Ctrl+= and Ctrl+- change it too"
-msgstr ""
-
-msgid "Current default"
-msgstr ""
-
-msgid "Cursor"
-msgstr ""
-
-msgid "Cursor Blinking"
-msgstr ""
-
-msgid "Cursor Size"
-msgstr ""
-
-msgid "Custom Shortcuts"
-msgstr ""
-
-msgid "Custom Times"
-msgstr ""
-
-msgid "Custom shortcut"
-msgstr ""
-
-msgid "Cut"
-msgstr ""
-
-msgid "DISK ACTIVITY"
-msgstr ""
-
-msgid "Daily Limit"
-msgstr ""
-
-msgid "Dark"
-msgstr ""
-
-msgid "Data read/s"
-msgstr ""
-
-msgid "Data written/s"
-msgstr ""
-
-msgid "Date"
-msgstr ""
-
-msgid "Date & Time"
-msgstr ""
-
-msgid "Date Created"
-msgstr ""
-
-msgid "Date Modified"
-msgstr ""
-
-msgid "Dates, times, numbers and currency"
-msgstr ""
-
-msgid "Dead"
-msgstr ""
-
-msgid "Decoration"
-msgstr ""
-
-msgid "Default"
-msgstr ""
-
-msgid "Default (24)"
-msgstr ""
-
-msgid "Default (24px)"
-msgstr ""
-
-msgid "Default (monospace)"
-msgstr ""
-
-msgid "Default Apps"
-msgstr ""
-
-msgid "Default Printer"
-msgstr ""
-
-msgid "Delay Until Repeat"
-msgstr ""
-
-msgid "Delete"
-msgstr ""
-
-msgid "Delete After"
-msgstr ""
-
-msgid "Delete Immediately…"
-msgstr ""
-
-msgid "Desktop"
-msgstr ""
-
-msgid "Desktop Effects"
-msgstr ""
-
-msgid "Desktop Experience & macOS Style"
-msgstr ""
-
-msgid "Desktop Folder"
-msgstr ""
-
-msgid "Desktop Zoom"
-msgstr ""
-
-msgid "Desktops"
-msgstr ""
-
-msgid "Details"
-msgstr ""
-
-msgid "Detect Automatically"
-msgstr ""
-
-msgid "Device Name"
-msgstr ""
-
-msgid "Devices"
-msgstr ""
-
-msgid "Devices appear here when they are in pairing mode."
-msgstr ""
-
-msgid "Diagnostics"
-msgstr ""
-
-msgid "Dialogs move with their parent window"
-msgstr ""
-
-msgid "Dim Screen"
-msgstr ""
-
-msgid "Dim screen when inactive"
-msgstr ""
-
-msgid "Disable While Typing"
-msgstr ""
-
-msgid "Disabled"
-msgstr ""
-
-msgid "Discharging"
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Disconnected"
-msgstr ""
-
-msgid "Discovering"
-msgstr ""
-
-msgid "Disk"
-msgstr ""
-
-msgid "Disk Capacity"
-msgstr ""
-
-msgid "Disk Read"
-msgstr ""
-
-msgid "Disk Written"
-msgstr ""
-
-msgid "Display"
-msgstr ""
-
-msgid "Display controller"
-msgstr ""
-
-msgid "Display settings need GNOME's compositor (Mutter)."
-msgstr ""
-
-msgid "Display settings need KScreen (kscreen-doctor)."
-msgstr ""
-
-msgid "Displays"
-msgstr ""
-
-msgid "Displays are arranged side by side in the order shown."
-msgstr ""
-
-msgid "Do Not Disturb"
-msgstr ""
-
-msgid "Do Not Disturb While Screens Are Mirrored"
-msgstr ""
-
-msgid "Do Nothing"
-msgstr ""
-
-msgid "Do not start automatically"
-msgstr ""
-
-msgid "Do you want to close this tab?"
-msgstr ""
-
-msgid "Do you want to close this window?"
-msgstr ""
-
-msgid "Do you want to force quit “{name}”?"
-msgstr ""
-
-msgid "Do you want to quit “{name}”?"
-msgstr ""
-
-msgid "Document Text"
-msgstr ""
-
-msgid "Documents"
-msgstr ""
-
-msgid "Don't close the tab"
-msgstr ""
-
-msgid "Double-Click Delay"
-msgstr ""
-
-msgid "Double-Click Titlebar"
-msgstr ""
-
-msgid "Double-clicking the window menu button closes the window"
-msgstr ""
-
-msgid "Double-tap and hold to drag"
-msgstr ""
-
-msgid "Down"
-msgstr ""
-
-msgid "Download Collection…"
-msgstr ""
-
-msgid "Download completed!"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Drag Lock"
-msgstr ""
-
-msgid "Drag a window against the left or right edge to fill that half"
-msgstr ""
-
-msgid "Drag a window against the top edge to maximize it"
-msgstr ""
-
-msgid "Drag windows against the top, left, and right screen edges to resize them"
-msgstr ""
-
-msgid "Drives that were mounted before"
-msgstr ""
-
-msgid "Drop images or folders here, or import them."
-msgstr ""
-
-msgid "Dropbox (Pulsar Cloud)"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Dynamic"
-msgstr ""
-
-msgid "Dynamic island and drop shelf in top bar"
-msgstr ""
-
-msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
-msgstr ""
-
-msgid "Dynamic visual setup with Liquid Glass UI without terminal"
-msgstr ""
-
-msgid "Dynamic workspaces are removed when empty"
-msgstr ""
-
-msgid "Each screen keeps its own focused window"
-msgstr ""
-
-msgid "Edge Scrolling"
-msgstr ""
-
-msgid "Edit"
-msgstr ""
-
-msgid "Edit Shortcut"
-msgstr ""
-
-msgid "Effects marked by the system as required are always on."
-msgstr ""
-
-msgid "Eject"
-msgstr ""
-
-msgid "Elevated"
-msgstr ""
-
-msgid "Empty"
-msgstr ""
-
-msgid "Empty Trash"
-msgstr ""
-
-msgid "Empty Trash…"
-msgstr ""
-
-msgid "Empty the Trash?"
-msgstr ""
-
-msgid "Enable Sayri Voice Assistant"
-msgstr ""
-
-msgid "Enable by Keyboard"
-msgstr ""
-
-msgid "Enabled"
-msgstr ""
-
-msgid "Enter Fullscreen"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Enter the password for “"
 msgstr ""
 
-msgid "Enterprise Login (Kerberos)"
-msgstr ""
-
-msgid "Enterprise network"
-msgstr ""
-
-msgid "Entire Screen"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Error: "
 msgstr ""
 
-msgid "Every 2 Seconds"
+msgctxt "prefix"
+msgid "Every "
 msgstr ""
 
-msgid "Every 5 Seconds"
+msgctxt "prefix"
+msgid "Forget “"
 msgstr ""
 
-msgid "Every Second"
-msgstr ""
-
-msgid "Exclude From Capture"
-msgstr ""
-
-msgid "Exit Fullscreen"
-msgstr ""
-
-msgid "External Devices"
-msgstr ""
-
-msgid "Extra Large"
-msgstr ""
-
-msgid "Extract Here"
-msgstr ""
-
-msgid "Extract to Subfolder"
-msgstr ""
-
-msgid "Extracting…"
-msgstr ""
-
-msgid "Eyesight Breaks"
-msgstr ""
-
-msgid "Eyesight Reminders"
-msgstr ""
-
-msgid "FTP Proxy"
-msgstr ""
-
-msgid "Failed to eject"
-msgstr ""
-
-msgid "Failed to start downloader"
-msgstr ""
-
-msgid "Faster movements travel further"
-msgstr ""
-
-msgid "Favorite"
-msgstr ""
-
-msgid "Favorite (F)"
-msgstr ""
-
-msgid "Favorites"
-msgstr ""
-
-msgid "File History"
-msgstr ""
-
-msgid "File Indexing"
-msgstr ""
-
-msgid "File Search"
-msgstr ""
-
-msgid "File name:"
-msgstr ""
-
-msgid "Files"
-msgstr ""
-
-msgid "Files in these folders appear in search results."
-msgstr ""
-
-msgid "Files, Calendars, Contacts and Tasks"
-msgstr ""
-
-msgid "Find files by name in KRunner and Dolphin"
-msgstr ""
-
-msgid "Firmware Version"
-msgstr ""
-
-msgid "First Day of the Week"
-msgstr ""
-
-msgid "Fit"
-msgstr ""
-
-msgid "Fixed Number"
-msgstr ""
-
-msgid "Fixed Width"
-msgstr ""
-
-msgid "Flash Area"
-msgstr ""
-
-msgid "Flash the screen for alert sounds"
-msgstr ""
-
-msgid "Flash the screen for the system bell"
-msgstr ""
-
-msgid "Flat"
-msgstr ""
-
-msgid "Flat (Linear)"
-msgstr ""
-
-msgid "Floating Orb"
-msgstr ""
-
-msgid "Focus"
-msgstr ""
-
-msgid "Focus Follows Mouse"
-msgstr ""
-
-msgid "Focus Strictly Under Mouse"
-msgstr ""
-
-msgid "Focus Under Mouse"
-msgstr ""
-
-msgid "Focus on Hover"
-msgstr ""
-
-msgid "Folder not found."
-msgstr ""
-
-msgid "Folders"
-msgstr ""
-
-msgid "Folders are searched for videos, four levels deep."
-msgstr ""
-
-msgid "Follow the Theme's Recommendation"
-msgstr ""
-
-msgid "Font"
-msgstr ""
-
-msgid "Fonts"
-msgstr ""
-
-msgid "For All Windows"
-msgstr ""
-
-msgid "Force Quit"
-msgstr ""
-
-msgid "Forever"
-msgstr ""
-
-msgid "Forget"
-msgstr ""
-
-msgid "Forget This Device…"
-msgstr ""
-
-msgid "Formats"
-msgstr ""
-
-msgid "Forward (Alt+→)"
-msgstr ""
-
-msgid "Free"
-msgstr ""
-
-msgid "Frequency"
-msgstr ""
-
-msgid "From"
-msgstr ""
-
-msgid "From Color Scheme"
-msgstr ""
-
-msgid "From Environment Variables"
-msgstr ""
-
-msgid "Full"
-msgstr ""
-
-msgid "Full Name"
-msgstr ""
-
-msgid "Full Screen"
-msgstr ""
-
-msgid "Fully charged"
-msgstr ""
-
-msgid "GNOME Version"
-msgstr ""
-
-msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
-msgstr ""
-
-msgid "General"
-msgstr ""
-
-msgid "Gestures"
-msgstr ""
-
-msgid "Get Info"
-msgstr ""
-
-msgid "Get up and move around"
-msgstr ""
-
-msgid "Global"
-msgstr ""
-
-msgid "Global Theme"
-msgstr ""
-
-msgid "Global shortcuts for Plasma, KWin and apps"
-msgstr ""
-
-msgid "Go"
-msgstr ""
-
-msgid "Go to Folder…"
-msgstr ""
-
-msgid "Google Drive (Pulsar Cloud)"
-msgstr ""
-
-msgid "Graphics"
-msgstr ""
-
-msgid "Graphite"
-msgstr ""
-
-msgid "Gray"
-msgstr ""
-
-msgid "Grayscale"
-msgstr ""
-
-msgid "Green"
-msgstr ""
-
-msgid "Group"
-msgstr ""
-
-msgid "HTTP Proxy"
-msgstr ""
-
-msgid "HTTPS Proxy"
-msgstr ""
-
-msgid "Hardware"
-msgstr ""
-
-msgid "Hardware Address"
-msgstr ""
-
-msgid "Hardware Default"
-msgstr ""
-
-msgid "Hardware Model"
-msgstr ""
-
-msgid "Hardware decoding"
-msgstr ""
-
-msgid "Healthy screen habits: daily limits and regular breaks."
-msgstr ""
-
-msgid "Hearing"
-msgstr ""
-
-msgid "Held"
-msgstr ""
-
-msgid "Help, Minimize, Maximize, Close"
-msgstr ""
-
-msgid "Hibernate"
-msgstr ""
-
-msgid "Hide After"
-msgstr ""
-
-msgid "Hide Window"
-msgstr ""
-
-msgid "High Contrast"
-msgstr ""
-
-msgid "High performance and power usage"
-msgstr ""
-
-msgid "Hinting"
-msgstr ""
-
-msgid "History"
-msgstr ""
-
-msgid "Hold the primary button to right-click"
-msgstr ""
-
-msgid "Holding a key repeats its character"
-msgstr ""
-
-msgid "Home"
-msgstr ""
-
-msgid "Home Folder"
-msgstr ""
-
-msgid "Homebrew"
-msgstr ""
-
-msgid "Host"
-msgstr ""
-
-msgid "Host and port separated by a space, like Plasma writes them."
-msgstr ""
-
-msgid "Hot Corner"
-msgstr ""
-
-msgid "Hover Click"
-msgstr ""
-
-msgid "Hover Delay"
-msgstr ""
-
-msgid "How Sayri listens for voice input"
-msgstr ""
-
-msgid "Huge"
-msgstr ""
-
-msgid "IMAP and SMTP Mail"
-msgstr ""
-
-msgid "INTERFACES"
-msgstr ""
-
-msgid "IPv4 Address"
-msgstr ""
-
-msgid "IPv6 Address"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "Icon Theme"
-msgstr ""
-
-msgid "Icons"
-msgstr ""
-
-msgid "Idle"
-msgstr ""
-
-msgid "If a program is still running"
-msgstr ""
-
-msgid "Ignore fast repeated presses of the same key"
-msgstr ""
-
-msgid "Ignored Hosts"
-msgstr ""
-
-msgid "Image"
-msgstr ""
-
-msgid "Images"
-msgstr ""
-
-msgid "Import"
-msgstr ""
-
-msgid "Import VPN Configuration…"
-msgstr ""
-
-msgid "Imported photos come back next time"
-msgstr ""
-
-msgid "In text fields"
-msgstr ""
-
-msgid "In the calendar"
-msgstr ""
-
-msgid "In the top bar"
-msgstr ""
-
-msgid "In the top bar clock"
-msgstr ""
-
-msgid "In use"
-msgstr ""
-
-msgid "In use (total − available)"
-msgstr ""
-
-msgid "Index File Content"
-msgstr ""
-
-msgid "Index Hidden Files"
-msgstr ""
-
-msgid "Info"
-msgstr ""
-
-msgid "Inled Account"
-msgstr ""
-
-msgid "Input"
-msgstr ""
-
-msgid "Input Device"
-msgstr ""
-
-msgid "Input Feedback Sounds"
-msgstr ""
-
-msgid "Input Port"
-msgstr ""
-
-msgid "Input Source Switching"
-msgstr ""
-
-msgid "Input Sources"
-msgstr ""
-
-msgid "Inspect Process (Enter)"
-msgstr ""
-
-msgid "Inspect…"
-msgstr ""
-
-msgid "Install from File…"
-msgstr ""
-
-msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
-msgstr ""
-
-msgid "Install the CUPS client library (libcups) to manage printers here."
-msgstr ""
-
-msgid "Interface Style"
-msgstr ""
-
-msgid "Interface Text"
-msgstr ""
-
-msgid "Internet & Cloud Accounts"
-msgstr ""
-
-msgid "Internet Accounts"
-msgstr ""
-
-msgid "Invalid date"
-msgstr ""
-
-msgid "Invalid suspend timeout"
-msgstr ""
-
-msgid "Invalid timeout"
-msgstr ""
-
-msgid "Invert Colors"
-msgstr ""
-
-msgid "It no longer starts when you log in."
-msgstr ""
-
-msgid "Jobs"
-msgstr ""
-
-msgid "Jobs appear here while they are queued or printing."
-msgstr ""
-
-msgid "Join"
-msgstr ""
-
-msgid "Join a hidden network"
-msgstr ""
-
-msgid "KDE Plasma Version"
-msgstr ""
-
-msgid "KWin Scripts"
-msgstr ""
-
-msgid "Keep Above"
-msgstr ""
-
-msgid "Keep Below"
-msgstr ""
-
-msgid "Keep Changes"
-msgstr ""
-
-msgid "Keep History"
-msgstr ""
-
-msgid "Keep in History"
-msgstr ""
-
-msgid "Keep these display settings?"
-msgstr ""
-
-msgid "Kernel"
-msgstr ""
-
-msgid "Kernel Version"
-msgstr ""
-
-msgid "Kernel thread"
-msgstr ""
-
-msgid "Key Repeat"
-msgstr ""
-
-msgid "Keyboard"
-msgstr ""
-
-msgid "Keyboard Layout"
-msgstr ""
-
-msgid "Keyboard Layouts"
-msgstr ""
-
-msgid "Keyboard Shortcuts"
-msgstr ""
-
-msgid "Keys must be held before they register"
-msgstr ""
-
-msgid "Kind"
-msgstr ""
-
-msgid "Known Networks"
-msgstr ""
-
-msgid "Landscape"
-msgstr ""
-
-msgid "Landscape (Flipped)"
-msgstr ""
-
-msgid "Language"
-msgstr ""
-
-msgid "Language Default"
-msgstr ""
-
-msgid "Language Model (LLM Provider)"
-msgstr ""
-
-msgid "Large"
-msgstr ""
-
-msgid "Large (48)"
-msgstr ""
-
-msgid "Large (48px)"
-msgstr ""
-
-msgid "Large Text"
-msgstr ""
-
-msgid "Larger"
-msgstr ""
-
-msgid "Larger (64)"
-msgstr ""
-
-msgid "Largest"
-msgstr ""
-
-msgid "Largest (64px)"
-msgstr ""
-
-msgid "Largest (96)"
-msgstr ""
-
-msgid "Launch Terminal"
-msgstr ""
-
-msgid "Launch Web Browser"
-msgstr ""
-
-msgid "Launchers"
-msgstr ""
-
-msgid "Layout"
-msgstr ""
-
-msgid "Layout Default"
-msgstr ""
-
-msgid "Layout Switching"
-msgstr ""
-
-msgid "Leave Unchanged"
-msgstr ""
-
-msgid "Leave blank for local servers"
-msgstr ""
-
-msgid "Left"
-msgstr ""
-
-msgid "Left Alt"
-msgstr ""
-
-msgid "Left Buttons"
-msgstr ""
-
-msgid "Left Half"
-msgstr ""
-
-msgid "Left Meta"
-msgstr ""
-
-msgid "Left Super"
-msgstr ""
-
-msgid "Left is warmer"
-msgstr ""
-
-msgid "Legacy Applications"
-msgstr ""
-
-msgid "Lets the display follow the frame rate of games and video"
-msgstr ""
-
-msgid "Library"
-msgstr ""
-
-msgid "Library (Esc)"
-msgstr ""
-
-msgid "Lifting the finger briefly doesn't end a drag"
-msgstr ""
-
-msgid "Light"
-msgstr ""
-
-msgid "Limit"
-msgstr ""
-
-msgid "Line spacing"
-msgstr ""
-
-msgid "Link Speed"
-msgstr ""
-
-msgid "Linked Accounts & Drives"
-msgstr ""
-
-msgid "Linked drives are automatically mounted in ~/Cloud and appear in Finder."
-msgstr ""
-
-msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
-msgstr ""
-
-msgid "Liquid Glass (macOS / iOS 27)"
-msgstr ""
-
-msgid "Liquid Glass Desktop Effects"
-msgstr ""
-
-msgid "Liquid Glass Preferences"
-msgstr ""
-
-msgid "Liquid Glass Style"
-msgstr ""
-
-msgid "Listening Mode"
-msgstr ""
-
-msgid "Load Average"
-msgstr ""
-
-msgid "Load automatically"
-msgstr ""
-
-msgid "Locale"
-msgstr ""
-
-msgid "Locate Pointer"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Location Services"
-msgstr ""
-
-msgid "Locations"
-msgstr ""
-
-msgid "Lock After"
-msgstr ""
-
-msgid "Lock After Waking From Sleep"
-msgstr ""
-
-msgid "Lock Automatically"
-msgstr ""
-
-msgid "Lock Delay"
-msgstr ""
-
-msgid "Lock Screen"
-msgstr ""
-
-msgid "Lock Screen Notifications"
-msgstr ""
-
-msgid "Locked or not writable"
-msgstr ""
-
-msgid "Locks the screen when it turns off"
-msgstr ""
-
-msgid "Log In"
-msgstr ""
-
-msgid "Log Out"
-msgstr ""
-
-msgid "Log in without a password at startup"
-msgstr ""
-
-msgid "Login Items"
-msgstr ""
-
-msgid "Login Screen"
-msgstr ""
-
-msgid "Look away from the screen regularly"
-msgstr ""
-
-msgid "Looking for Videos…"
-msgstr ""
-
-msgid "Looking for devices…"
-msgstr ""
-
-msgid "Low Priority Popups"
-msgstr ""
-
-msgid "Lower"
-msgstr ""
-
-msgid "MEMORY"
-msgstr ""
-
-msgid "MEMORY PRESSURE"
-msgstr ""
-
-msgid "MEMORY PRESSURE (PSI · 10s)"
-msgstr ""
-
-msgid "MEMORY USAGE"
-msgstr ""
-
-msgid "Magnification"
-msgstr ""
-
-msgid "Magnifier"
-msgstr ""
-
-msgid "Magnifier Position"
-msgstr ""
-
-msgid "Mail"
-msgstr ""
-
-msgid "Mail, Contacts, Calendars and Documents"
-msgstr ""
-
-msgid "Make Default"
-msgstr ""
-
-msgid "Makes text 25% bigger"
-msgstr ""
-
-msgid "Makes the screen warmer to reduce eye strain at night"
-msgstr ""
-
-msgid "Manage and authorize all drives in a web browser"
-msgstr ""
-
-msgid "Manage and authorize all drives in web interface"
-msgstr ""
-
-msgid "Manual"
-msgstr ""
-
-msgid "Manual (Push-to-Talk)"
-msgstr ""
-
-msgid "Manual Proxy"
-msgstr ""
-
-msgid "Manual Schedule"
-msgstr ""
-
-msgid "Mark photos with the heart button or press F."
-msgstr ""
-
-msgid "Maximize"
-msgstr ""
-
-msgid "Maximize Jelly Effect"
-msgstr ""
-
-msgid "Maximize at the Top Edge"
-msgstr ""
-
-msgid "Maximized"
-msgstr ""
-
-msgid "Maximizing"
-msgstr ""
-
-msgid "Medium"
-msgstr ""
-
-msgid "Medium (32)"
-msgstr ""
-
-msgid "Medium (32px)"
-msgstr ""
-
-msgid "Memory"
-msgstr ""
-
-msgid "Memory Pressure"
-msgstr ""
-
-msgid "Memory Used"
-msgstr ""
-
-msgid "Menu"
-msgstr ""
-
-msgid "Meta+= and Meta+- zoom the whole screen"
-msgstr ""
-
-msgid "Meta+Ctrl+I inverts the screen"
-msgstr ""
-
-msgid "Microphone Access"
-msgstr ""
-
-msgid "Microphone Test"
-msgstr ""
-
-msgid "Microsoft OneDrive (Pulsar Cloud)"
-msgstr ""
-
-msgid "Middle Click Emulation"
-msgstr ""
-
-msgid "Minimal Overlapping"
-msgstr ""
-
-msgid "Minimize"
-msgstr ""
-
-msgid "Minimize, Close"
-msgstr ""
-
-msgid "Minimize, Maximize, Close"
-msgstr ""
-
-msgid "Mode"
-msgstr ""
-
-msgid "Model"
-msgstr ""
-
-msgid "Model name (e.g. qwen3.5:9b, gpt-4o)"
-msgstr ""
-
-msgid "Monday"
-msgstr ""
-
-msgid "Monitoring"
-msgstr ""
-
-msgid "Monospace Text"
-msgstr ""
-
-msgid "More Actions"
-msgstr ""
-
-msgid "Mount"
-msgstr ""
-
-msgid "Mount Drives Automatically"
-msgstr ""
-
-msgid "Mount Drives When Plugged In"
-msgstr ""
-
-msgid "Mount Drives at Login"
-msgstr ""
-
-msgid "Mount at ~/Cloud/dropbox via rclone"
-msgstr ""
-
-msgid "Mount at ~/Cloud/google-drive via rclone"
-msgstr ""
-
-msgid "Mount at ~/Cloud/icloud via rclone"
-msgstr ""
-
-msgid "Mount at ~/Cloud/onedrive via rclone"
-msgstr ""
-
-msgid "Mount to ~/Cloud/dropbox via rclone"
-msgstr ""
-
-msgid "Mount to ~/Cloud/google-drive via rclone"
-msgstr ""
-
-msgid "Mount to ~/Cloud/icloud via rclone"
-msgstr ""
-
-msgid "Mount to ~/Cloud/onedrive via rclone"
-msgstr ""
-
-msgid "Mounted"
-msgstr ""
-
-msgid "Mouse"
-msgstr ""
-
-msgid "Mouse & Touchpad"
-msgstr ""
-
-msgid "Mouse & Trackpad Cursors"
-msgstr ""
-
-msgid "Mouse Acceleration"
-msgstr ""
-
-msgid "Mouse Keys"
-msgstr ""
-
-msgid "Move Left"
-msgstr ""
-
-msgid "Move Right"
-msgstr ""
-
-msgid "Move To"
-msgstr ""
-
-msgid "Move To…"
-msgstr ""
-
-msgid "Move Up"
-msgstr ""
-
-msgid "Move Window"
-msgstr ""
-
-msgid "Move Window One Workspace to the Left"
-msgstr ""
-
-msgid "Move Window One Workspace to the Right"
-msgstr ""
-
-msgid "Move maximized apps to dedicated workspaces"
-msgstr ""
-
-msgid "Move to Trash"
-msgstr ""
-
-msgid "Movement Breaks"
-msgstr ""
-
-msgid "Movement Reminders"
-msgstr ""
-
-msgid "Movies & audio"
-msgstr ""
-
-msgid "Moving items…"
-msgstr ""
-
-msgid "Multi-Monitor"
-msgstr ""
-
-msgid "Multicolor"
-msgstr ""
-
-msgid "Multitasking"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Mute"
-msgstr ""
-
-msgid "My Devices"
-msgstr ""
-
-msgid "My Processes"
-msgstr ""
-
-msgid "NETWORK"
-msgstr ""
-
-msgid "Name"
-msgstr ""
-
-msgid "Natural Scrolling"
-msgstr ""
-
-msgid "Navigation"
-msgstr ""
-
-msgid "Navigation Wraps Around"
-msgstr ""
-
-msgid "Near the Notification Icon"
-msgstr ""
-
-msgid "Nearby Devices"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Network Name"
-msgstr ""
-
-msgid "Network Proxy"
-msgstr ""
-
-msgid "Network settings need NetworkManager and its nmcli tool."
-msgstr ""
-
-msgid "NetworkManager Isn't Running"
-msgstr ""
-
-msgid "NetworkManager reported an error."
-msgstr ""
-
-msgid "Networks that need a username and certificate (802.1X) can be set up with nm-connection-editor."
-msgstr ""
-
-msgid "Networks this computer has joined before. Forgetting one removes its password."
-msgstr ""
-
-msgid "Never"
-msgstr ""
-
-msgid "New Folder"
-msgstr ""
-
-msgid "New Tab"
-msgstr ""
-
-msgid "New Window Placement"
-msgstr ""
-
-msgid "New jobs go here unless another printer is chosen"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "Next (→)"
-msgstr ""
-
-msgid "Next Track"
-msgstr ""
-
-msgid "Night Light"
-msgstr ""
-
-msgid "No Access"
-msgstr ""
-
-msgid "No Bluetooth adapter found"
-msgstr ""
-
-msgid "No Borders"
-msgstr ""
-
-msgid "No Devices"
-msgstr ""
-
-msgid "No Favorites"
-msgstr ""
-
-msgid "No Grace Period"
-msgstr ""
-
-msgid "No IPv4 address"
-msgstr ""
-
-msgid "No KWin scripts are installed."
-msgstr ""
-
-msgid "No Photos"
-msgstr ""
-
-msgid "No Proxy For"
-msgstr ""
-
-msgid "No Results"
-msgstr ""
-
-msgid "No Side Borders"
-msgstr ""
-
-msgid "No VPN connections."
-msgstr ""
-
-msgid "No Videos"
-msgstr ""
-
-msgid "No Wi-Fi adapter found"
-msgstr ""
-
-msgid "No accounts or drives currently linked."
-msgstr ""
-
-msgid "No applications start automatically."
-msgstr ""
-
-msgid "No apps are installed."
-msgstr ""
-
-msgid "No apps are playing sound."
-msgstr ""
-
-msgid "No apps have sent notifications yet."
-msgstr ""
-
-msgid "No custom shortcuts."
-msgstr ""
-
-msgid "No devices are paired with this computer."
-msgstr ""
-
-msgid "No displays are turned on."
-msgstr ""
-
-msgid "No documents are waiting."
-msgstr ""
-
-msgid "No folders"
-msgstr ""
-
-msgid "No folders are configured."
-msgstr ""
-
-msgid "No folders are searched."
-msgstr ""
-
-msgid "No input sources."
-msgstr ""
-
-msgid "No layouts configured: the system default is used."
-msgstr ""
-
-msgid "No networks found."
-msgstr ""
-
-msgid "No other users."
-msgstr ""
-
-msgid "No permission to bind or quit this process safely."
-msgstr ""
-
-msgid "No photo names contain “"
-msgstr ""
-
-msgid "No power modes available."
-msgstr ""
-
-msgid "No printers are configured."
-msgstr ""
-
-msgid "No saved Wi-Fi networks."
-msgstr ""
-
-msgid "No saved networks are in range."
-msgstr ""
-
-msgid "No settings tool was supplied"
-msgstr ""
-
-msgid "No subtitles"
-msgstr ""
-
-msgid "No subtitles — drop an .srt file here"
-msgstr ""
-
-msgid "No swap"
-msgstr ""
-
-msgid "No titlebar buttons on this side."
-msgstr ""
-
-msgid "No value was supplied"
-msgstr ""
-
-msgid "No verified process binding; confirm again."
-msgstr ""
-
-msgid "No wired network adapters."
-msgstr ""
-
-msgid "None"
-msgstr ""
-
-msgid "Normal"
-msgstr ""
-
-msgid "Not Connected"
-msgstr ""
-
-msgid "Not available on this system"
-msgstr ""
-
-msgid "Not charging"
-msgstr ""
-
-msgid "Not connected"
-msgstr ""
-
-msgid "Not managed by NetworkManager"
-msgstr ""
-
-msgid "Not permitted"
-msgstr ""
-
-msgid "Not running"
-msgstr ""
-
-msgid "Not set"
-msgstr ""
-
-msgid "Notch Dynamic Island"
-msgstr ""
-
-msgid "Notch Preferences"
-msgstr ""
-
-msgid "Nothing"
-msgstr ""
-
-msgid "Nothing in your library matches “"
-msgstr ""
-
-msgid "Notification Popups"
-msgstr ""
-
-msgid "Notification popups are hidden until you turn this off"
-msgstr ""
-
-msgid "Notification popups are hidden; they still appear in the message tray"
-msgstr ""
-
-msgid "Notifications"
-msgstr ""
-
-msgid "Num Lock at Login"
-msgstr ""
-
-msgid "Number of Desktops"
-msgstr ""
-
-msgid "Number of Workspaces"
-msgstr ""
-
-msgid "OK"
-msgstr ""
-
-msgid "OS Name"
-msgstr ""
-
-msgid "OS Type"
-msgstr ""
-
-msgid "OS Version"
-msgstr ""
-
-msgid "Ocean"
-msgstr ""
-
-msgid "Off"
-msgstr ""
-
-msgid "Off With a Mouse"
-msgstr ""
-
-msgid "Official dynamic Apple 5K/6K wallpapers"
-msgstr ""
-
-msgid "On"
-msgstr ""
-
-msgid "On All Desktops"
-msgstr ""
-
-msgid "On Battery"
-msgstr ""
-
-msgid "OneDrive, Outlook, Calendars and Contacts"
-msgstr ""
-
-msgid "Open"
-msgstr ""
-
-msgid "Open Folder…"
-msgstr ""
-
-msgid "Open Images…"
-msgstr ""
-
-msgid "Open Link"
-msgstr ""
-
-msgid "Open Sayri"
-msgstr ""
-
-msgid "Open Scripts Folder"
-msgstr ""
-
-msgid "Open Shortcut Settings…"
-msgstr ""
-
-msgid "Open Video…"
-msgstr ""
-
-msgid "Open Video… (Ctrl+O)"
-msgstr ""
-
-msgid "Open With"
-msgstr ""
-
-msgid "Open With Photos"
-msgstr ""
-
-msgid "Open With…"
-msgstr ""
-
-msgid "Open in Finder"
-msgstr ""
-
-msgid "Open in Terminal"
-msgstr ""
-
-msgid "Open the Quick Settings Menu"
-msgstr ""
-
-msgid "OpenAI-compatible server URL"
-msgstr ""
-
-msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
-msgstr ""
-
-msgid "Opens Them"
-msgstr ""
-
-msgid "Open…"
-msgstr ""
-
-msgid "Options"
-msgstr ""
-
-msgid "Orange"
-msgstr ""
-
-msgid "Order of the physical buttons"
-msgstr ""
-
-msgid "Order of the physical buttons on mice and touchpads"
-msgstr ""
-
-msgid "Orientation"
-msgstr ""
-
-msgid "Other"
-msgstr ""
-
-msgid "Other Networks"
-msgstr ""
-
-msgid "Other Users"
-msgstr ""
-
-msgid "Other available"
-msgstr ""
-
-msgid "Others"
-msgstr ""
-
-msgid "Other…"
-msgstr ""
-
-msgid "Output"
-msgstr ""
-
-msgid "Output Device"
-msgstr ""
-
-msgid "Output Port"
-msgstr ""
-
-msgid "Over-Amplification"
-msgstr ""
-
-msgid "Overamplification"
-msgstr ""
-
-msgid "Oversized"
-msgstr ""
-
-msgid "Owner"
-msgstr ""
-
-msgid "Packets in/s"
-msgstr ""
-
-msgid "Packets out/s"
-msgstr ""
-
-msgid "Page Down"
-msgstr ""
-
-msgid "Page Up"
-msgstr ""
-
-msgid "Pair"
-msgstr ""
-
-msgid "Paired"
-msgstr ""
-
-msgid "Paired, but couldn't connect"
-msgstr ""
-
-msgid "Panels and widgets"
-msgstr ""
-
-msgid "Parent"
-msgstr ""
-
-msgid "Password"
-msgstr ""
-
-msgid "Paste"
-msgstr ""
-
-msgid "Pause"
-msgstr ""
-
-msgid "Paused"
-msgstr ""
-
-msgid "Per App"
-msgstr ""
-
-msgid "Per Virtual Desktop"
-msgstr ""
-
-msgid "Per Window"
-msgstr ""
-
-msgid "Percentage"
-msgstr ""
-
-msgid "Performance"
-msgstr ""
-
-msgid "Permissions"
-msgstr ""
-
-msgid "Personal Folders"
-msgstr ""
-
-msgid "Photos"
-msgstr ""
-
-msgid "Photos Settings"
-msgstr ""
-
-msgid "Phrase to trigger Sayri"
-msgstr ""
-
-msgid "Physical Memory"
-msgstr ""
-
-msgid "Picture Position"
-msgstr ""
-
-msgid "Pictures"
-msgstr ""
-
-msgid "Pink"
-msgstr ""
-
-msgid "Placement"
-msgstr ""
-
-msgid "Plasma Style"
-msgstr ""
-
-msgid "Plasma's System Settings isn't installed"
-msgstr ""
-
-msgid "Play"
-msgstr ""
-
-msgid "Play (or Play/Pause)"
-msgstr ""
-
-msgid "Play a sound when a break starts"
-msgstr ""
-
-msgid "Play a sound when the volume changes"
-msgstr ""
-
-msgid "Play from Beginning"
-msgstr ""
-
-msgid "Playback"
-msgstr ""
-
-msgid "Playing..."
-msgstr ""
-
-msgid "Plugins"
-msgstr ""
-
-msgid "Pointer Speed"
-msgstr ""
-
-msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
-msgstr ""
-
-msgid "Pointing & Clicking"
-msgstr ""
-
-msgid "Popups"
-msgstr ""
-
-msgid "Port"
-msgstr ""
-
-msgid "Portrait Left"
-msgstr ""
-
-msgid "Portrait Right"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Power"
-msgstr ""
-
-msgid "Power Button"
-msgstr ""
-
-msgid "Power Button Behavior"
-msgstr ""
-
-msgid "Power Mode"
-msgstr ""
-
-msgid "Power Off"
-msgstr ""
-
-msgid "Power Saver"
-msgstr ""
-
-msgid "Power Saving"
-msgstr ""
-
-msgid "Powered"
-msgstr ""
-
-msgid "Preparing…"
-msgstr ""
-
-msgid "Preserve Battery Health"
-msgstr ""
-
-msgid "Press Ctrl to highlight the pointer"
-msgstr ""
-
-msgid "Press a shortcut · Esc cancels · Backspace disables"
-msgstr ""
-
-msgid "Press modifier keys one after another"
-msgstr ""
-
-msgid "Pressing both buttons together pastes"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Previous (←)"
-msgstr ""
-
-msgid "Previous Track"
-msgstr ""
-
-msgid "Primary"
-msgstr ""
-
-msgid "Primary Button"
-msgstr ""
-
-msgid "Primary Display"
-msgstr ""
-
-msgid "Primary Display Only"
-msgstr ""
-
-msgid "Print Jobs"
-msgstr ""
-
-msgid "Print Screen"
-msgstr ""
-
-msgid "Print queues managed by CUPS and the documents waiting in them."
-msgstr ""
-
-msgid "Printers"
-msgstr ""
-
-msgid "Printers added with CUPS or the desktop's printer tool appear here."
-msgstr ""
-
-msgid "Printing"
-msgstr ""
-
-msgid "Printing Isn't Available"
-msgstr ""
-
-msgid "Privacy & Security"
-msgstr ""
-
-msgid "Pro"
-msgstr ""
-
-msgid "Process Name"
-msgstr ""
-
-msgid "Processes"
-msgstr ""
-
-msgid "Processor"
-msgstr ""
-
-msgid "Profile"
-msgstr ""
-
-msgid "Profiles"
-msgstr ""
-
-msgid "Proxy"
-msgstr ""
-
-msgid "Proxy Config Script"
-msgstr ""
-
-msgid "Proxy Settings"
-msgstr ""
-
-msgid "Public"
-msgstr ""
-
-msgid "Pulsar Cloud Assistant (70+ Providers)"
-msgstr ""
-
-msgid "Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality."
-msgstr ""
-
-msgid "Purple"
-msgstr ""
-
-msgid "Put Back"
-msgstr ""
-
-msgid "Qt widget style; restart apps to see it everywhere"
-msgstr ""
-
-msgid "Queued documents are discarded."
-msgstr ""
-
-msgid "Quick Look"
-msgstr ""
-
-msgid "Quickly touch the touchpad to click"
-msgstr ""
-
-msgid "Quit"
-msgstr ""
-
-msgid "Quit Process (Delete)"
-msgstr ""
-
-msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately (SIGKILL); unsaved work is lost."
-msgstr ""
-
-msgid "READ ↑ · WRITTEN ↓"
-msgstr ""
-
-msgid "RECEIVED ↑ · SENT ↓"
-msgstr ""
-
-msgid "Random"
-msgstr ""
-
-msgid "Rclone Web Dashboard"
-msgstr ""
-
-msgid "Read & Write"
-msgstr ""
-
-msgid "Read only"
-msgstr ""
-
-msgid "Read-only mode"
-msgstr ""
-
-msgid "Read-only mode — system settings will not be changed"
-msgstr ""
-
-msgid "Read/s"
-msgstr ""
-
-msgid "Reads the screen aloud (Orca)"
-msgstr ""
-
-msgid "Reads/s"
-msgstr ""
-
-msgid "Ready"
-msgstr ""
-
-msgid "Received/s"
-msgstr ""
-
-msgid "Recent documents and apps in launchers"
-msgstr ""
-
-msgid "RecentDocuments"
-msgstr ""
-
-msgid "Recently Added"
-msgstr ""
-
-msgid "Recently Played"
-msgstr ""
-
-msgid "Recents"
-msgstr ""
-
-msgid "Recognition Language"
-msgstr ""
-
-msgid "Recognition Model (STT)"
-msgstr ""
-
-msgid "Record a Screencast Interactively"
-msgstr ""
-
-msgid "Record how long the screen is used"
-msgstr ""
-
-msgid "Recording..."
-msgstr ""
-
-msgid "Red"
-msgstr ""
-
-msgid "Reduce Animation"
-msgstr ""
-
-msgid "Reduced performance and power usage"
-msgstr ""
-
-msgid "Reduces brightness after a short time of inactivity"
-msgstr ""
-
-msgid "Refresh"
-msgstr ""
-
-msgid "Refresh Rate"
-msgstr ""
-
-msgid "Region & Language"
-msgstr ""
-
-msgid "Remember All Apps"
-msgstr ""
-
-msgid "Remember Nothing"
-msgstr ""
-
-msgid "Remember Num Lock"
-msgstr ""
-
-msgid "Remember Recent Files"
-msgstr ""
-
-msgid "Remember recently used files"
-msgstr ""
-
-msgid "Removable Media"
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
-msgid "Remove Account “%1”?"
-msgstr ""
-
-msgid "Remove Account…"
-msgstr ""
-
-msgid "Remove from Library"
-msgstr ""
-
-msgid "Remove from Recently Played"
-msgstr ""
-
-msgid "Remove from Sidebar"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Remove “"
 msgstr ""
 
-msgid "Rename"
-msgstr ""
-
-msgid "Reopen library at launch"
-msgstr ""
-
-msgid "Reopened videos continue from the last position"
-msgstr ""
-
-msgid "Repeat Interval"
-msgstr ""
-
-msgid "Repeat Rate"
-msgstr ""
-
-msgid "Required Plasma settings tool is not installed"
-msgstr ""
-
-msgid "Requires internet access"
-msgstr ""
-
-msgid "Requires location services"
-msgstr ""
-
-msgid "Reset"
-msgstr ""
-
-msgid "Reset Delay"
-msgstr ""
-
-msgid "Reset to Default"
-msgstr ""
-
-msgid "Reset top bar, clock and desktop layout to defaults"
-msgstr ""
-
-msgid "Resizable edges around the window"
-msgstr ""
-
-msgid "Resize Window"
-msgstr ""
-
-msgid "Resolution"
-msgstr ""
-
-msgid "Restore Layout"
-msgstr ""
-
-msgid "Restore static picture wallpaper"
-msgstr ""
-
-msgid "Resume where you left off"
-msgstr ""
-
-msgid "Revert"
-msgstr ""
-
-msgid "Revert Settings"
-msgstr ""
-
+msgctxt "prefix"
 msgid "Reverting in "
 msgstr ""
 
-msgid "Reverting in 20 seconds."
-msgstr ""
-
-msgid "Right"
-msgstr ""
-
-msgid "Right Alt"
-msgstr ""
-
-msgid "Right Buttons"
-msgstr ""
-
-msgid "Right Ctrl"
-msgstr ""
-
-msgid "Right Half"
-msgstr ""
-
-msgid "Right Meta"
-msgstr ""
-
-msgid "Right Super"
-msgstr ""
-
-msgid "Right after the screen locks by itself"
-msgstr ""
-
-msgid "Router"
-msgstr ""
-
-msgid "Rows"
-msgstr ""
-
-msgid "Run any command with a key combination."
-msgstr ""
-
-msgid "Running"
-msgstr ""
-
-msgid "Running For"
-msgstr ""
-
-msgid "SOCKS Host"
-msgstr ""
-
-msgid "SOCKS Proxy"
-msgstr ""
-
-msgid "SWAP"
-msgstr ""
-
-msgid "Safe to remove device"
-msgstr ""
-
-msgid "Same as Language"
-msgstr ""
-
-msgid "Sampling more often costs a little CPU"
-msgstr ""
-
-msgid "Saturday"
-msgstr ""
-
-msgid "Save"
-msgstr ""
-
-msgid "Saved Networks"
-msgstr ""
-
-msgid "Sayri Voice & Interaction"
-msgstr ""
-
-msgid "Scale"
-msgstr ""
-
-msgid "Scaled"
-msgstr ""
-
-msgid "Scaling Factor"
-msgstr ""
-
-msgid "Scan"
-msgstr ""
-
-msgid "Schedule"
-msgstr ""
-
-msgid "Screen Blank"
-msgstr ""
-
-msgid "Screen Edges"
-msgstr ""
-
-msgid "Screen Keyboard"
-msgstr ""
-
-msgid "Screen Lock"
-msgstr ""
-
-msgid "Screen Reader"
-msgstr ""
-
-msgid "Screen Sleep & Energy Saving"
-msgstr ""
-
-msgid "Screen Time"
-msgstr ""
-
-msgid "Screen Time History"
-msgstr ""
-
-msgid "Screen time and break reminders need GNOME 48 or later."
-msgstr ""
-
-msgid "Screensaver"
-msgstr ""
-
-msgid "Screenshots"
-msgstr ""
-
-msgid "Scripts"
-msgstr ""
-
-msgid "Scripts add behaviour to the window manager; they are installed from a file or from store.kde.org."
-msgstr ""
-
-msgid "Scroll Lock"
-msgstr ""
-
-msgid "Scroll along the right edge"
-msgstr ""
-
-msgid "Scrollback"
-msgstr ""
-
-msgid "Scrolling"
-msgstr ""
-
-msgid "Scrolling Speed"
-msgstr ""
-
-msgid "Scrolling moves the content, not the view"
-msgstr ""
-
-msgid "Search"
-msgstr ""
-
-msgid "Search Buttons"
-msgstr ""
-
-msgid "Search Cities and Regions"
-msgstr ""
-
-msgid "Search Fonts"
-msgstr ""
-
-msgid "Search Formats"
-msgstr ""
-
-msgid "Search Languages"
-msgstr ""
-
-msgid "Search Languages and Layouts"
-msgstr ""
-
-msgid "Search Layouts"
-msgstr ""
-
-msgid "Search Locations"
-msgstr ""
-
-msgid "Search Results"
-msgstr ""
-
-msgid "Search When Typing on the Desktop"
-msgstr ""
-
-msgid "Search inside documents, not just names"
-msgstr ""
-
-msgid "Search results from apps in the Activities Overview"
-msgstr ""
-
-msgid "Secondary Click"
-msgstr ""
-
-msgid "Secondary Click Delay"
-msgstr ""
-
-msgid "Seconds"
-msgstr ""
-
-msgid "Security"
-msgstr ""
-
-msgid "Seeing"
-msgstr ""
-
-msgid "Select All"
-msgstr ""
-
-msgid "Select a provider to sign in or manage linked accounts."
-msgstr ""
-
-msgid "Select a provider to sign in or manage your linked accounts."
-msgstr ""
-
-msgid "Select a window decoration to apply"
-msgstr ""
-
-msgid "Selects Them"
-msgstr ""
-
-msgid "Send reports of technical problems to the distributor"
-msgstr ""
-
-msgid "Sent/s"
-msgstr ""
-
-msgid "Separate Menu Bar Icons"
-msgstr ""
-
-msgid "Separate Screen Focus"
-msgstr ""
-
-msgid "Service Accounts (GNOME Online Accounts)"
-msgstr ""
-
-msgid "Set"
-msgstr ""
-
-msgid "Set Shortcut"
-msgstr ""
-
-msgid "Set the Time"
-msgstr ""
-
-msgid "Settings"
-msgstr ""
-
-msgid "Settings (Ctrl+,)"
-msgstr ""
-
-msgid "Settings are read-only"
-msgstr ""
-
-msgid "Settings…"
-msgstr ""
-
-msgid "Shade"
-msgstr ""
-
-msgid "Shake Cursor to Find It"
-msgstr ""
-
-msgid "Shape"
-msgstr ""
-
-msgid "Shapes in addition to colours for status indicators"
-msgstr ""
-
-msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
-msgstr ""
-
-msgid "Share with FlyDrop"
-msgstr ""
-
-msgid "Shell"
-msgstr ""
-
-msgid "Shell Layout & Desktop"
-msgstr ""
-
-msgid "Shell Search Provider"
-msgstr ""
-
-msgid "Shortcut"
-msgstr ""
-
-msgid "Shortcuts"
-msgstr ""
-
-msgid "Shortcuts are edited with systemsettings (kcm_keys)."
-msgstr ""
-
+msgctxt "prefix"
 msgid "Shortcuts: "
 msgstr ""
 
-msgid "Shorter is faster"
+#: ../calculator/data/es.inled.pulsar.Calculator.desktop:7
+msgid "Perform arithmetic and scientific calculations"
 msgstr ""
 
-msgid "Show All Apps"
+#: ../calculator/data/es.inled.pulsar.Calculator.desktop:15
+msgid "calculation;arithmetic;scientific;math;calculadora;"
 msgstr ""
 
-msgid "Show Badges"
+#: ../finder/data/es.inled.pulsar.Finder.desktop:7
+msgid "File Manager"
 msgstr ""
 
-msgid "Show Battery Percentage"
+#: ../finder/data/es.inled.pulsar.Finder.desktop:11
+msgid "Browse and manage files"
 msgstr ""
 
-msgid "Show Desktop Animation"
+#: ../finder/data/es.inled.pulsar.Finder.desktop:21
+msgid "files;folders;browser;trash;archivos;carpetas;"
 msgstr ""
 
-msgid "Show Earlier"
+#: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:12
+msgid "See processes and CPU, memory, disk and network activity"
 msgstr ""
 
-msgid "Show Hidden Files"
+#: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:22
+msgid "process;cpu;memory;network;activity;monitor;kill;"
 msgstr ""
 
-msgid "Show Kernel Threads"
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:3
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:7
+msgid "System Settings (New)"
 msgstr ""
 
-msgid "Show Later"
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:11
+msgid "Change your desktop, network, display, sound and other settings"
 msgstr ""
 
-msgid "Show Logout Screen"
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:21
+msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
 msgstr ""
 
-msgid "Show Message Content on Lock Screen"
+#: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
+msgid "Play movies and media files"
 msgstr ""
 
-msgid "Show Popups"
+#: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
+msgid "video;movie;media;player;reproductor;video;quicktime;"
 msgstr ""
 
-msgid "Show Recent Searches"
+#: appearance_settings.cpp:18
+msgid "Auto"
 msgstr ""
 
-msgid "Show Windows From"
+#: appearance_settings.cpp:212
+msgid "Multicolor"
 msgstr ""
 
-msgid "Show a tooltip when hovering a titlebar button"
+#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:28
+msgid "Appearance"
 msgstr ""
 
-msgid "Show in Do Not Disturb"
+#: appearance_settings.cpp:269 panels_desktop.cpp:143
+msgid "Accent Color"
 msgstr ""
 
-msgid "Show in Enclosing Folder"
-msgstr ""
-
-msgid "Show in Files"
-msgstr ""
-
-msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
-msgstr ""
-
-msgid "Show kernel threads"
-msgstr ""
-
-msgid "Show the Notification List"
-msgstr ""
-
-msgid "Show the Overview"
-msgstr ""
-
-msgid "Shown to other devices on the network"
-msgstr ""
-
-msgid "Shut Down"
-msgstr ""
-
-msgid "Sign In"
-msgstr ""
-
-msgid "Signal"
-msgstr ""
-
-msgid "Simulated Secondary Click"
-msgstr ""
-
-msgid "Size"
-msgstr ""
-
-msgid "Slate"
-msgstr ""
-
-msgid "Sleep"
-msgstr ""
-
-msgid "Sleeping"
-msgstr ""
-
-msgid "Slight"
-msgstr ""
-
-msgid "Slightly dims brightness before turning the screen off"
-msgstr ""
-
-msgid "Slow Keys"
-msgstr ""
-
-msgid "Slow to fast"
-msgstr ""
-
-msgid "Small"
-msgstr ""
-
-msgid "Smart"
-msgstr ""
-
-msgid "Smooth Cursor Motion"
-msgstr ""
-
-msgid "Sockets"
-msgstr ""
-
-msgid "Software"
-msgstr ""
-
-msgid "Solarized Dark"
-msgstr ""
-
-msgid "Solarized Light"
-msgstr ""
-
-msgid "Sound"
-msgstr ""
-
-msgid "Sound Alerts"
-msgstr ""
-
-msgid "Sound Settings Aren't Available"
-msgstr ""
-
-msgid "Sound Test"
-msgstr ""
-
-msgid "Sound and Media"
-msgstr ""
-
-msgid "Sounds"
-msgstr ""
-
-msgid "Spacer"
-msgstr ""
-
-msgid "Spanned"
-msgstr ""
-
-msgid "Special Keys"
-msgstr ""
-
-msgid "Spoken language for speech-to-text"
-msgstr ""
-
-msgid "Standard"
-msgstr ""
-
-msgid "Standard (Grayscale)"
-msgstr ""
-
-msgid "Standard email servers"
-msgstr ""
-
-msgid "Standard performance and power usage"
-msgstr ""
-
-msgid "Start Liquid Glass UI & Daemon at login"
-msgstr ""
-
-msgid "Start background daemon only"
-msgstr ""
-
-msgid "Starting download…"
-msgstr ""
-
-msgid "Startup Behavior"
-msgstr ""
-
-msgid "State"
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-msgid "Status Shapes"
-msgstr ""
-
-msgid "Sticky Keys"
-msgstr ""
-
-msgid "Stop"
-msgstr ""
-
-msgid "Stop Live Wallpaper"
-msgstr ""
-
-msgid "Stopped"
-msgstr ""
-
-msgid "Stops charging before full to slow battery wear"
-msgstr ""
-
-msgid "Strength"
-msgstr ""
-
-msgid "Stretched"
-msgstr ""
-
-msgid "Stronger borders and text"
-msgstr ""
-
-msgid "Style"
-msgstr ""
-
-msgid "Sub-Pixel Rendering"
-msgstr ""
-
-msgid "Subpixel (LCD screens)"
-msgstr ""
-
-msgid "Subtitle delay %+.1f s"
-msgstr ""
-
-msgid "Subtitle delay +0.2 s"
-msgstr ""
-
-msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
-msgstr ""
-
-msgid "Subtitles"
-msgstr ""
-
-msgid "Subtitles (C)"
-msgstr ""
-
-msgid "Subtitles off"
-msgstr ""
-
-msgid "Subtitles: "
-msgstr ""
-
-msgid "Suggest Completions"
-msgstr ""
-
-msgid "Sunday"
-msgstr ""
-
-msgid "Sunset to Sunrise"
-msgstr ""
-
-msgid "Suspend"
-msgstr ""
-
-msgid "Suspend & Power Button"
-msgstr ""
-
-msgid "Swap Activity"
-msgstr ""
-
-msgid "Swap Control and Command for standard macOS shortcuts"
-msgstr ""
-
-msgid "Swap Used"
-msgstr ""
-
-msgid "Swap in"
-msgstr ""
-
-msgid "Swap out"
-msgstr ""
-
-msgid "Swap with Ctrl"
-msgstr ""
-
-msgid "Switch Applications"
-msgstr ""
-
-msgid "Switch Between"
-msgstr ""
-
-msgid "Switch Layouts"
-msgstr ""
-
-msgid "Switch Sources"
-msgstr ""
-
-msgid "Switch Windows"
-msgstr ""
-
-msgid "Switch Windows of an Application"
-msgstr ""
-
-msgid "Switch to Next Input Source"
-msgstr ""
-
-msgid "Switch to Workspace on the Left"
-msgstr ""
-
-msgid "Switch to Workspace on the Right"
-msgstr ""
-
-msgid "System"
-msgstr ""
-
-msgid "System Monitor"
-msgstr ""
-
-msgid "System Monitor Settings"
-msgstr ""
-
-msgid "Tags"
-msgstr ""
-
-msgid "Tahoe (macOS)"
-msgstr ""
-
-msgid "Tahoe cursor with drop shadow or classic Adwaita"
-msgstr ""
-
-msgid "Take a Screenshot"
-msgstr ""
-
-msgid "Take a Screenshot Interactively"
-msgstr ""
-
-msgid "Take a Screenshot of a Window"
-msgstr ""
-
-msgid "Takes effect the next time you log in"
-msgstr ""
-
-msgid "Takes effect with the next video"
-msgstr ""
-
-msgid "Tap Buttons"
-msgstr ""
-
-msgid "Tap and Drag"
-msgstr ""
-
-msgid "Tap to Click"
-msgstr ""
-
-msgid "Task Manager"
-msgstr ""
-
-msgid "Task Manager Settings"
-msgstr ""
-
-msgid "Task Switcher"
-msgstr ""
-
-msgid "Teal"
-msgstr ""
-
-msgid "Temperature"
-msgstr ""
-
-msgid "Templates"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Terminal Settings"
-msgstr ""
-
-msgid "Test Microphone"
-msgstr ""
-
-msgid "Test Speakers"
-msgstr ""
-
-msgid "Test Voice"
-msgstr ""
-
-msgid "Text"
-msgstr ""
-
-msgid "Text Editor"
-msgstr ""
-
-msgid "Text-to-speech voice model"
-msgstr ""
-
-msgid "The BlueZ service (bluetoothd) isn't installed or running."
-msgstr ""
-
-msgid "The Current Screen"
-msgstr ""
-
-msgid "The VPN configuration is deleted from this computer."
-msgstr ""
-
-msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
-msgstr ""
-
-msgid "The clock format follows Region & Language; right-click the panel clock for more options."
-msgstr ""
-
-msgid "The decoration plugin picks the border size it was designed for"
-msgstr ""
-
-msgid "The display configuration service went away."
-msgstr ""
-
-msgid "The first layout is the default. Switch with Meta+Alt+K."
-msgstr ""
-
-msgid "The first source is the default. Switch with Super+Space."
-msgstr ""
-
-msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
-msgstr ""
-
-msgid "The list of recently used files is emptied for every app."
-msgstr ""
-
-msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
-msgstr ""
-
-msgid "The message bus is not available."
-msgstr ""
-
-msgid "The pointer grows while you shake it"
-msgstr ""
-
-msgid "The process identity changed (PID reused); no signal was sent. Select it again."
-msgstr ""
-
-msgid "The target process has exited; no signal was sent."
-msgstr ""
-
-msgid "The titlebar layout, border size and decoration plugin KWin draws every window with."
-msgstr ""
-
-msgid "Theme"
-msgstr ""
-
-msgid "Themes"
-msgstr ""
-
-msgid "This computer runs on external power."
-msgstr ""
-
-msgid "This device property cannot be reset"
-msgstr ""
-
-msgid "This file can't be played"
-msgstr ""
-
-msgid "This setting is locked or not writable"
-msgstr ""
-
-msgid "This setting is not available on this system"
-msgstr ""
-
-msgid "Threads"
-msgstr ""
-
-msgid "Thumbnail size"
-msgstr ""
-
-msgid "Thumbnail size (or pinch)"
-msgstr ""
-
-msgid "Tile at the Side Edges"
-msgstr ""
-
-msgid "Time Format"
-msgstr ""
-
-msgid "Time Zone"
-msgstr ""
-
-msgid "Timeout"
-msgstr ""
-
-msgid "Times"
-msgstr ""
-
-msgid "Timezone"
-msgstr ""
-
-msgid "Tiny"
-msgstr ""
-
-msgid "Titlebar Buttons"
-msgstr ""
-
-msgid "To"
-msgstr ""
-
-msgid "Toggle Fullscreen"
-msgstr ""
-
-msgid "Toggle Maximization"
-msgstr ""
-
-msgid "Toolbar"
-msgstr ""
-
-msgid "Tools"
-msgstr ""
-
-msgid "Top Center"
-msgstr ""
-
-msgid "Top Half"
-msgstr ""
-
-msgid "Top Left"
-msgstr ""
-
-msgid "Top Right"
-msgstr ""
-
-msgid "Top of the Screen"
-msgstr ""
-
-msgid "Top-Left Corner"
-msgstr ""
-
-msgid "Total read"
-msgstr ""
-
-msgid "Total received"
-msgstr ""
-
-msgid "Total sent"
-msgstr ""
-
-msgid "Total written"
-msgstr ""
-
-msgid "Touch the top-left corner to open the Activities Overview"
-msgstr ""
-
-msgid "Touch the top-left corner to open the Overview"
-msgstr ""
-
-msgid "Touchpad"
-msgstr ""
-
-msgid "Touchpad Acceleration"
-msgstr ""
-
-msgid "Traced"
-msgstr ""
-
-msgid "Translucent frosted blur for desktop elements"
-msgstr ""
-
-msgid "Trash"
-msgstr ""
-
-msgid "Trash & Temporary Files"
-msgstr ""
-
-msgid "Trusted"
-msgstr ""
-
-msgid "Turn Off Screen"
-msgstr ""
-
-msgid "Turn display off after"
-msgstr ""
-
-msgid "Turn the screen gray once the limit is reached"
-msgstr ""
-
-msgid "Turn these features on and off with keyboard gestures"
-msgstr ""
-
-msgid "Turn these features on and off with the keyboard"
-msgstr ""
-
-msgid "Turns off Wi-Fi, Bluetooth and mobile broadband"
-msgstr ""
-
-msgid "Turns off the display to save power when not in use"
-msgstr ""
-
-msgid "Turns on power saver mode when the battery is low"
-msgstr ""
-
-msgid "Turns the screen off after this much inactivity"
-msgstr ""
-
-msgid "Two Finger Push"
-msgstr ""
-
-msgid "Two Fingers Middle, Three Right"
-msgstr ""
-
-msgid "Two Fingers Right, Three Middle"
-msgstr ""
-
-msgid "Two-Finger Scrolling"
-msgstr ""
-
+#: applications.cpp:179 file_panels.cpp:813
 msgid "Type"
 msgstr ""
 
-msgid "Type special characters as sequences, e.g. Compose, ', e → é"
+#: applications.cpp:185 main.cpp:2153 panels_input.cpp:457
+#: panels_system.cpp:546
+msgid "Name"
 msgstr ""
 
-msgid "Typing"
+#: applications.cpp:187
+msgid "Icon"
 msgstr ""
 
-msgid "USAGE"
+#: applications.cpp:904
+msgid "No terminal emulator found to run terminal programs."
 msgstr ""
 
-msgid "USB Protection"
+#: applications.cpp:910
+msgid "(Empty)"
 msgstr ""
 
-msgid "Unable to change setting"
+#: applications.cpp:947
+msgid "GIF Image"
 msgstr ""
 
-msgid "Unavailable (PSI cannot be read)"
+#: applications.cpp:947
+msgid "JPEG Image"
 msgstr ""
 
-msgid "Under the Pointer"
+#: applications.cpp:947
+msgid "PNG Image"
 msgstr ""
 
-msgid "Underline"
+#: applications.cpp:948
+msgid "BMP Image"
 msgstr ""
 
-msgid "Unknown"
+#: applications.cpp:948
+msgid "TIFF Image"
 msgstr ""
 
-msgid "Unknown App"
+#: applications.cpp:948
+msgid "WebP Image"
 msgstr ""
 
-msgid "Unknown button"
+#: applications.cpp:949
+msgid "AVIF Image"
 msgstr ""
 
-msgid "Unknown error"
+#: applications.cpp:949
+msgid "HEIC Image"
 msgstr ""
 
-msgid "Unknown printer"
+#: applications.cpp:949
+msgid "SVG Image"
 msgstr ""
 
-msgid "Unlink"
+#: applications.cpp:950
+msgid "MPEG-4 Video"
 msgstr ""
 
-msgid "Unlock Without Password For"
+#: applications.cpp:950
+msgid "Matroska Video"
 msgstr ""
 
-msgid "Unmount"
+#: applications.cpp:950
+msgid "WebM Video"
 msgstr ""
 
-msgid "Unmute"
+#: applications.cpp:951
+msgid "AVI Video"
 msgstr ""
 
-msgid "Unread counts on the app's task"
+#: applications.cpp:951
+msgid "MPEG Video"
 msgstr ""
 
-msgid "Until"
+#: applications.cpp:951
+msgid "QuickTime Video"
 msgstr ""
 
-msgid "Untitled job"
+#: applications.cpp:952
+msgid "FLAC Audio"
 msgstr ""
 
-msgid "Up"
+#: applications.cpp:952
+msgid "MP3 Audio"
 msgstr ""
 
-msgid "Update Every 2 Seconds"
+#: applications.cpp:952
+msgid "WAV Audio"
 msgstr ""
 
-msgid "Update Every 5 Seconds"
+#: applications.cpp:953
+msgid "MPEG-4 Audio"
 msgstr ""
 
-msgid "Update Every Second"
+#: applications.cpp:953
+msgid "Ogg Audio"
 msgstr ""
 
-msgid "Update frequency"
+#: applications.cpp:953 file_model.cpp:724
+msgid "PDF Document"
 msgstr ""
 
-msgid "Uptime"
+#: applications.cpp:954
+msgid "HTML Document"
 msgstr ""
 
-msgid "Use"
+#: applications.cpp:954
+msgid "Markdown Document"
 msgstr ""
 
-msgid "Use My Settings"
+#: applications.cpp:954 file_model.cpp:725
+msgid "Plain Text"
 msgstr ""
 
-msgid "Use a modifier: Super, Ctrl or Alt"
+#: applications.cpp:955
+msgid "JSON Document"
 msgstr ""
 
-msgid "Use bright colors for bold text"
+#: applications.cpp:955
+msgid "XML Document"
 msgstr ""
 
-msgid "Use the default folder"
+#: applications.cpp:955
+msgid "ZIP Archive"
 msgstr ""
 
-msgid "Use the form 2025-01-31 18:30."
+#: applications.cpp:956
+msgid "Gzip Archive"
 msgstr ""
 
-msgid "Used"
+#: applications.cpp:956
+msgid "TAR Archive"
 msgstr ""
 
-msgid "Used before anyone logs in and for new users."
+#: applications.cpp:956 applications.cpp:957
+msgid "XZ Archive"
 msgstr ""
 
-msgid "Used by KDE apps; others read their own settings"
+#: applications.cpp:957
+msgid "7-Zip Archive"
 msgstr ""
 
-msgid "Useful for presentations"
+#: applications.cpp:958 file_model.cpp:720
+msgid "Folder"
 msgstr ""
 
-msgid "User"
+#: applications.cpp:974
+msgid "is not installed."
 msgstr ""
 
-msgid "User settings need the accountsservice daemon."
+#: applications.cpp:976
+msgid "Cannot set application as default for folders."
 msgstr ""
 
-msgid "Users"
+#: applications.cpp:981
+msgid "cannot handle this file type."
 msgstr ""
 
-msgid "VOLUMES"
+#: applications.cpp:1091
+msgid "Cannot find desktop file for"
 msgstr ""
 
-msgid "VPN Configurations"
+#: applications.cpp:1097
+msgid "desktop file has no Exec line."
 msgstr ""
 
-msgid "Variable Refresh Rate"
+#: applications.cpp:1104
+msgid "Cannot parse Exec line of"
 msgstr ""
 
-msgid "Variant"
+#: applications.cpp:1163 applications.cpp:1180
+msgid "Program not found:"
 msgstr ""
 
-msgid "Vertical BGR"
+#: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:815 main.cpp:1398
+msgid "Open With"
 msgstr ""
 
-msgid "Vertical Bar"
+#: applications.hpp:5 main.cpp:2240 main.cpp:2308 main.cpp:2412
+msgid "Properties"
 msgstr ""
 
-msgid "Vertical RGB"
+#: applications.hpp:41 file_panels.cpp:280
+msgid "Other Applications"
 msgstr ""
 
-msgid "Very Huge"
+#: archives.cpp:27
+msgid "Please select files or folders outside the trash."
 msgstr ""
 
-msgid "Very Large"
+#: archives.cpp:44
+msgid "Failed to compress:"
 msgstr ""
 
-msgid "Vibrant (Tahoe)"
+#: archives.cpp:85
+msgid "Please select an archive outside the trash."
 msgstr ""
 
-msgid "Video"
+#: archives.cpp:95
+msgid "Destination directory does not exist or cannot be accessed."
 msgstr ""
 
-msgid "Video Player"
+#: archives.cpp:101
+msgid "Failed to extract:"
 msgstr ""
 
-msgid "Video Player Settings"
+#: browser.cpp:473
+msgid "Back"
 msgstr ""
 
-msgid "Video wallpapers for desktop and lockscreen"
+#: file_icons.cpp:211 main.cpp:579 main.cpp:2359
+msgid "Downloads"
 msgstr ""
 
+#: file_icons.cpp:212 main.cpp:578 main.cpp:2358
+msgid "Documents"
+msgstr ""
+
+#: file_icons.cpp:213 main.cpp:577 main.cpp:2357
+msgid "Desktop"
+msgstr ""
+
+#: file_icons.cpp:214 main.cpp:580
+msgid "Pictures"
+msgstr ""
+
+#: file_icons.cpp:215 main.cpp:581
+msgid "Music"
+msgstr ""
+
+#: file_icons.cpp:216 main.cpp:581
 msgid "Videos"
 msgstr ""
 
-msgid "Videos you play appear here."
+#: file_icons.cpp:217
+msgid "Public"
 msgstr ""
 
-msgid "View"
+#: file_model.cpp:73 main.cpp:1112
+msgid "Subtitles"
 msgstr ""
 
-msgid "View Split on Left"
+#: file_model.cpp:479 main.cpp:2506
+msgid "tag:"
 msgstr ""
 
-msgid "View Split on Right"
+#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+msgid "Recents"
 msgstr ""
 
-msgid "Violet"
+#: file_model.cpp:481 main.cpp:2459
+msgid "Computer"
 msgstr ""
 
-msgid "Virtual"
+#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+msgid "Home"
 msgstr ""
 
-msgid "Virtual Desktop Switching Animation"
+#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+msgid "Trash"
 msgstr ""
 
-msgid "Virtual Desktops"
+#: file_model.cpp:718
+msgid "Symbolic Link"
 msgstr ""
 
-msgid "Virtual Memory"
+#: file_model.cpp:721
+msgid "Image"
 msgstr ""
 
-msgid "Visual Alerts"
+#: file_model.cpp:722
+msgid "Video"
 msgstr ""
 
-msgid "Visual Bell"
+#: file_model.cpp:723
+msgid "Audio"
 msgstr ""
 
-msgid "Visual bell"
+#: file_model.cpp:726
+msgid "Source Code"
 msgstr ""
 
-msgid "Visual interface overlay style"
+#: file_model.cpp:727
+msgid "Archive"
 msgstr ""
 
-msgid "Voice interaction and intelligent assistant capabilities"
+#: file_model.cpp:728
+msgid "Unix Executable"
 msgstr ""
 
-msgid "Volume"
+#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+msgid "Document"
 msgstr ""
 
-msgid "Volume Down"
+#: file_model.cpp:730
+msgid "Spreadsheet"
 msgstr ""
 
-msgid "Volume Feedback"
+#: file_model.cpp:731
+msgid "Presentation"
 msgstr ""
 
-msgid "Volume Mute"
+#: file_model.cpp:732
+msgid "Disk Image"
 msgstr ""
 
-msgid "Volume Up"
+#: file_model.cpp:733
+msgid "Font"
 msgstr ""
 
-msgid "WPA/WPA2 Personal"
+#: file_model.cpp:734
+msgid "Web Page"
 msgstr ""
 
-msgid "WPA3 Personal"
+#: file_model.cpp:754
+msgid "Item not found:"
 msgstr ""
 
-msgid "Waiting"
+#: file_model.cpp:757
+msgid "Only the owner can add execute permission."
 msgstr ""
 
-msgid "Waiting and printing documents for this printer."
+#: file_model.cpp:758 file_panels.cpp:198
+msgid "Cannot change permissions:"
 msgstr ""
 
-msgid "Waiting for the cloud mount to respond."
+#: file_model.cpp:767
+msgid "Cannot find this item. It may have been moved or deleted."
 msgstr ""
 
-msgid "Wake Word"
+#: file_model.cpp:792
+msgid "Cannot run"
 msgstr ""
 
-msgid "Wakeword (Hey Sayri)"
-msgstr ""
-
-msgid "Wallpaper"
-msgstr ""
-
-msgid "Web"
-msgstr ""
-
-msgid "Week Day"
-msgstr ""
-
-msgid "Week Numbers"
-msgstr ""
-
-msgid "Wellbeing"
-msgstr ""
-
-msgid "Wellbeing Isn't Available"
-msgstr ""
-
-msgid "When Plugged In"
-msgstr ""
-
-msgid "When Sayri automatically launches"
-msgstr ""
-
-msgid "When the Screen Turns Off"
-msgstr ""
-
-msgid "When the shell exits"
-msgstr ""
-
-msgid "Where"
-msgstr ""
-
-msgid "Where workspaces switch"
-msgstr ""
-
-msgid "Whisper speech recognition model size"
-msgstr ""
-
-msgid "Wi-Fi"
-msgstr ""
-
-msgid "Wi-Fi settings need NetworkManager and its nmcli tool."
-msgstr ""
-
-msgid "Window"
-msgstr ""
-
-msgid "Window Decorations"
-msgstr ""
-
-msgid "Window Focus"
-msgstr ""
-
-msgid "Window Jelly & Wobbly Effect"
-msgstr ""
-
-msgid "Window Management"
-msgstr ""
-
-msgid "Window Menu"
-msgstr ""
-
-msgid "Window Open/Close Animation"
-msgstr ""
-
-msgid "Window Title"
-msgstr ""
-
-msgid "Windowing System"
-msgstr ""
-
-msgid "Windows"
-msgstr ""
-
-msgid "Windows on All Desktops"
-msgstr ""
-
-msgid "Windows on the Current Desktop"
-msgstr ""
-
-msgid "Wired"
-msgstr ""
-
-msgid "Wobble window when maximizing or unmaximizing"
-msgstr ""
-
-msgid "Wobbly window animations on drag and maximize"
-msgstr ""
-
-msgid "Workspaces"
-msgstr ""
-
-msgid "Write/s"
-msgstr ""
-
-msgid "Writes/s"
-msgstr ""
-
-msgid "Yellow"
-msgstr ""
-
-msgid "You don't have permission to quit this process. It belongs to another user."
-msgstr ""
-
-msgid "You'll need to pair it again to use it with this computer."
-msgstr ""
-
-msgid "Your Account"
-msgstr ""
-
-msgid "Your computer will no longer join this network automatically, and its password is removed."
-msgstr ""
-
-msgid "Zombie"
-msgstr ""
-
-msgid "Zoom"
-msgstr ""
-
-msgid "Zoom & Colors"
-msgstr ""
-
-msgid "Zoom In (+)"
-msgstr ""
-
-msgid "Zoom Out (−)"
-msgstr ""
-
-msgid "[Process completed]"
-msgstr ""
-
-msgid "available"
-msgstr ""
-
-msgid "does not exist."
-msgstr ""
-
-msgid "item"
-msgstr ""
-
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
 msgid "items"
 msgstr ""
 
-msgid "kpackagetool6 isn't installed."
+#: file_ops.cpp:56 file_ops.cpp:90
+msgid "Cancelling; waiting for safe completion…"
 msgstr ""
 
-msgid "macOS 26 Tahoe (Default)"
+#: file_ops.cpp:113
+msgid "Cancelled"
 msgstr ""
 
-msgid "macOS 27 Golden Gate"
+#: file_ops.cpp:137
+msgid "more errors"
 msgstr ""
 
-msgid "macOS Fullscreen Spaces"
+#: file_ops.cpp:156
+msgid "Copying"
 msgstr ""
 
-msgid "macOS Keyboard Remap (Cmd as Ctrl)"
+#: file_ops.cpp:156 file_ops.cpp:196
+msgid "Moving"
 msgstr ""
 
-msgid "macOS Wallpaper Collection"
+#: file_ops.cpp:161
+msgid "Undo Copy"
 msgstr ""
 
-msgid "not available"
+#: file_ops.cpp:161
+msgid "Undo Move"
 msgstr ""
 
-msgid "remaining"
+#: file_ops.cpp:161 file_ops.cpp:551
+msgid "Undo Replace"
 msgstr ""
 
-msgid "timedated is not available"
+#: file_ops.cpp:186
+msgid "Failed to complete"
 msgstr ""
 
+#: file_ops.cpp:196
+msgid "to Trash…"
+msgstr ""
+
+#: file_ops.cpp:199
+msgid "Undo Move to Trash"
+msgstr ""
+
+#: file_ops.cpp:208
+msgid "Failed to move to Trash:"
+msgstr ""
+
+#: file_ops.cpp:217
+msgid "Restoring"
+msgstr ""
+
+#: file_ops.cpp:220
+msgid "Undo Restore"
+msgstr ""
+
+#: file_ops.cpp:225
+msgid "Cannot determine original location:"
+msgstr ""
+
+#: file_ops.cpp:237
+msgid "Failed to restore:"
+msgstr ""
+
+#: file_ops.cpp:247
+msgid "Emptying Trash…"
+msgstr ""
+
+#: file_ops.cpp:282
+msgid "Deleting"
+msgstr ""
+
+#: file_ops.cpp:288
+msgid "Permanent deletion is only allowed for items in the Trash"
+msgstr ""
+
+#: file_ops.cpp:296
+msgid "Failed to delete:"
+msgstr ""
+
+#: file_ops.cpp:324
+msgid "Compressing…"
+msgstr ""
+
+#: file_ops.cpp:348
+msgid "Failed to compress: archive tool returned error"
+msgstr ""
+
+#: file_ops.cpp:442
+msgid "Extracting…"
+msgstr ""
+
+#: file_ops.cpp:466
+msgid "Failed to extract: "
+msgstr ""
+
+#: file_ops.cpp:476 file_ops.cpp:498
+msgid "Please wait for the current file operation to complete."
+msgstr ""
+
+#: file_ops.cpp:481
+msgid "Name cannot be empty, '.' or '..', and cannot contain '/' or null characters."
+msgstr ""
+
+#: file_ops.cpp:488
+msgid "Undo Rename"
+msgstr ""
+
+#: file_ops.cpp:490
+msgid "Failed to rename:"
+msgstr ""
+
+#: file_ops.cpp:501
+msgid "Untitled Folder"
+msgstr ""
+
+#: file_ops.cpp:504
+msgid "Failed to create folder:"
+msgstr ""
+
+#: file_ops.cpp:504
+msgid "Name already in use"
+msgstr ""
+
+#: file_ops.cpp:510
+msgid "Undo New Folder"
+msgstr ""
+
+#: file_ops.cpp:515
+msgid "Calculating folder size…"
+msgstr ""
+
+#: file_ops.cpp:533
+msgid "Undo"
+msgstr ""
+
+#: file_ops.cpp:538
+msgid "Undoing…"
+msgstr ""
+
+#: file_ops.cpp:547
+msgid "Failed to undo:"
+msgstr ""
+
+#: file_panels.cpp:194
+msgid "Only the owner can change permissions of this item."
+msgstr ""
+
+#: file_panels.cpp:195 file_panels.cpp:231
+msgid "This volume is read-only, permissions cannot be changed."
+msgstr ""
+
+#: file_panels.cpp:196
+msgid "The item no longer exists."
+msgstr ""
+
+#: file_panels.cpp:197
+msgid "Permission denied to change permissions."
+msgstr ""
+
+#: file_panels.cpp:203 main.cpp:976
+msgid "Cannot complete this operation."
+msgstr ""
+
+#: file_panels.cpp:204 main.cpp:977 main.cpp:1271 main.cpp:1388
+msgid "OK"
+msgstr ""
+
+#: file_panels.cpp:237
+msgid "is in the Trash. Please restore it first."
+msgstr ""
+
+#: file_panels.cpp:240
+msgid "Cannot start"
+msgstr ""
+
+#: file_panels.cpp:246 file_panels.cpp:251
+msgid "Items in Trash cannot be set as default."
+msgstr ""
+
+#: file_panels.cpp:252
+msgid "Cannot write choice to mimeapps.list."
+msgstr ""
+
+#: file_panels.cpp:280
+msgid "Recommended Applications"
+msgstr ""
+
+#: file_panels.cpp:281 main.cpp:2448
+msgid "Applications"
+msgstr ""
+
+#: file_panels.cpp:305 file_panels.cpp:403
+msgid "Always open with this application"
+msgstr ""
+
+#: file_panels.cpp:363
+msgid "No application found to open this item."
+msgstr ""
+
+#: file_panels.cpp:408 file_panels.cpp:720 main.cpp:1407 main.cpp:1443
+msgid "Cancel"
+msgstr ""
+
+#: file_panels.cpp:412 file_panels.cpp:415 main.cpp:912 main.cpp:2264
+msgid "Open"
+msgstr ""
+
+#: file_panels.cpp:554 file_panels.cpp:804
+msgid "Group"
+msgstr ""
+
+#: file_panels.cpp:554
+msgid "Others"
+msgstr ""
+
+#: file_panels.cpp:554 file_panels.cpp:803
+msgid "Owner"
+msgstr ""
+
+#: file_panels.cpp:558
+msgid "Read & Write"
+msgstr ""
+
+#: file_panels.cpp:559
+msgid "Read Only"
+msgstr ""
+
+#: file_panels.cpp:560
+msgid "No Access"
+msgstr ""
+
+#: file_panels.cpp:598
+msgid "Allow executing file as program"
+msgstr ""
+
+#: file_panels.cpp:601
+msgid "Allowed (click to disable)"
+msgstr ""
+
+#: file_panels.cpp:601
+msgid "Not allowed (click to enable)"
+msgstr ""
+
+#: file_panels.cpp:609
+msgid "Cannot read file permissions."
+msgstr ""
+
+#: file_panels.cpp:721 file_panels.cpp:722 file_panels.cpp:769 main.cpp:2309
+msgid "Rename"
+msgstr ""
+
+#: file_panels.cpp:788 main.cpp:2153
+msgid "Kind"
+msgstr ""
+
+#: file_panels.cpp:789
+msgid "Where"
+msgstr ""
+
+#: file_panels.cpp:793
+msgid "(Unreadable)"
+msgstr ""
+
+#: file_panels.cpp:793
+msgid "Original Item"
+msgstr ""
+
+#: file_panels.cpp:797
+msgid "Restore Location"
+msgstr ""
+
+#: file_panels.cpp:799 views.cpp:741
+msgid "Created"
+msgstr ""
+
+#: file_panels.cpp:800 views.cpp:742
+msgid "Modified"
+msgstr ""
+
+#: file_panels.cpp:811
+msgid "Special Permissions"
+msgstr ""
+
+#: file_panels.cpp:815
+msgid "None"
+msgstr ""
+
+#: file_panels.cpp:817
+msgid "Calculating…"
+msgstr ""
+
+#: file_panels.cpp:818 main.cpp:1114 main.cpp:2153
+msgid "Size"
+msgstr ""
+
+#: file_panels.cpp:825 file_panels.cpp:831
+msgid "Permissions:"
+msgstr ""
+
+#: file_panels.cpp:832 views.cpp:747
+msgid "Permissions"
+msgstr ""
+
+#: file_panels.cpp:834
+msgid "Done"
+msgstr ""
+
+#: gallery.cpp:208
+msgid " left"
+msgstr ""
+
+#: gallery.cpp:209
+msgid "Can't be played"
+msgstr ""
+
+#: glib_support.cpp:48
+msgid "Unknown error"
+msgstr ""
+
+#: glib_support.cpp:144
+msgid "The message bus is not available."
+msgstr ""
+
+#: glib_support.cpp:419
+msgid "A settings change is still pending"
+msgstr ""
+
+#: glib_support.cpp:435
+msgid "This setting is not available on this system"
+msgstr ""
+
+#: glib_support.cpp:441
+msgid "Settings are read-only"
+msgstr ""
+
+#: glib_support.cpp:441
+msgid "This setting is locked or not writable"
+msgstr ""
+
+#: glib_support.cpp:466
+msgid "No value was supplied"
+msgstr ""
+
+#: glib_support.cpp:743 panels_system.cpp:475
+msgid "Set"
+msgstr ""
+
+#: glib_support.cpp:874
+msgid "No settings tool was supplied"
+msgstr ""
+
+#: glib_support.hpp:209
+msgid "Files"
+msgstr ""
+
+#: i18n.hpp:24
+msgctxt "menu"
+msgid "Open"
+msgstr ""
+
+#: kconfig.cpp:426
+msgid "Cannot write configuration file"
+msgstr ""
+
+#: main.cpp:73
+msgid "Back (Alt+←)"
+msgstr ""
+
+#: main.cpp:75
+msgid "Forward (Alt+→)"
+msgstr ""
+
+#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+msgid "Search"
+msgstr ""
+
+#: main.cpp:87 main.cpp:2312
+msgid "Copy"
+msgstr ""
+
+#: main.cpp:88 main.cpp:2229
+msgid "Paste"
+msgstr ""
+
+#: main.cpp:110
+msgid "Internet Accounts"
+msgstr ""
+
+#: main.cpp:120
+msgid "Calculator"
+msgstr ""
+
+#: main.cpp:120
+msgid "Thousands separators"
+msgstr ""
+
+#: main.cpp:121
+msgid "Angles"
+msgstr ""
+
+#: main.cpp:148
+msgid "Running"
+msgstr ""
+
+#: main.cpp:149
+msgid "Sleeping"
+msgstr ""
+
+#: main.cpp:150
+msgid "Waiting"
+msgstr ""
+
+#: main.cpp:151
+msgid "Zombie"
+msgstr ""
+
+#: main.cpp:152
+msgid "Stopped"
+msgstr ""
+
+#: main.cpp:153
+msgid "Traced"
+msgstr ""
+
+#: main.cpp:154
+msgid "Idle"
+msgstr ""
+
+#: main.cpp:155
+msgid "Dead"
+msgstr ""
+
+#: main.cpp:156
+msgid "Unknown"
+msgstr ""
+
+#: main.cpp:165
+msgid "Settings"
+msgstr ""
+
+#: main.cpp:168
+msgid "Process Name"
+msgstr ""
+
+#: main.cpp:171
+msgid "User"
+msgstr ""
+
+#: main.cpp:172
+msgid "Threads"
+msgstr ""
+
+#: main.cpp:185
+msgid "CPU Time"
+msgstr ""
+
+#: main.cpp:188
+msgid "State"
+msgstr ""
+
+#: main.cpp:188
+msgid "Subtitle delay +0.2 s"
+msgstr ""
+
+#: main.cpp:192
+msgid "Memory"
+msgstr ""
+
+#: main.cpp:194
+msgid "% Memory"
+msgstr ""
+
+#: main.cpp:201
+msgid "Virtual"
+msgstr ""
+
+#: main.cpp:206
+msgid "Read/s"
+msgstr ""
+
+#: main.cpp:208
+msgid "Write/s"
+msgstr ""
+
+#: main.cpp:210
+msgid "Bytes Read"
+msgstr ""
+
+#: main.cpp:210
+msgid "Unable to change setting"
+msgstr ""
+
+#: main.cpp:213
+msgid "Bytes Written"
+msgstr ""
+
+#: main.cpp:219
+msgid "Sockets"
+msgstr ""
+
+#: main.cpp:232
+msgid "System Monitor"
+msgstr ""
+
+#: main.cpp:277
+msgid "System"
+msgstr ""
+
+#: main.cpp:280
+msgid "Frequency"
+msgstr ""
+
+#: main.cpp:281
+msgid "Temperature"
+msgstr ""
+
+#: main.cpp:287
+msgid "Processes"
+msgstr ""
+
+#: main.cpp:289
+msgid "Load Average"
+msgstr ""
+
+#: main.cpp:290
+msgid "Uptime"
+msgstr ""
+
+#: main.cpp:292
+msgid "CPU"
+msgstr ""
+
+#: main.cpp:293
+msgid "CPU LOAD"
+msgstr ""
+
+#: main.cpp:294
+msgid "CORES"
+msgstr ""
+
+#: main.cpp:309
+msgid "Physical Memory"
+msgstr ""
+
+#: main.cpp:310
+msgid "Memory Used"
+msgstr ""
+
+#: main.cpp:311
+msgid "Cached Files"
+msgstr ""
+
+#: main.cpp:312
+msgid "Available"
+msgstr ""
+
+#: main.cpp:313
+msgid "Swap Used"
+msgstr ""
+
+#: main.cpp:314
+msgid "Swap Activity"
+msgstr ""
+
+#: main.cpp:317
+msgid "Memory Pressure"
+msgstr ""
+
+#: main.cpp:318
+msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
+msgstr ""
+
+#: main.cpp:319
+msgid "In use (total − available)"
+msgstr ""
+
+#: main.cpp:320
+msgid "Available cache (estimate)"
+msgstr ""
+
+#: main.cpp:321
+msgid "Other available"
+msgstr ""
+
+#: main.cpp:322
+msgid "In use"
+msgstr ""
+
+#: main.cpp:325
+msgid "MEMORY PRESSURE (PSI · 10s)"
+msgstr ""
+
+#: main.cpp:326
+msgid "MEMORY"
+msgstr ""
+
+#: main.cpp:330
+msgid "MEMORY USAGE"
+msgstr ""
+
+#: main.cpp:331
+msgid "SWAP"
+msgstr ""
+
+#: main.cpp:333
+msgid "Enter a path, e.g. ~/Documents"
+msgstr ""
+
+#: main.cpp:338
+msgid "Data read/s"
+msgstr ""
+
+#: main.cpp:339
+msgid "Data written/s"
+msgstr ""
+
+#: main.cpp:340
+msgid "Go"
+msgstr ""
+
+#: main.cpp:340
+msgid "Reads/s"
+msgstr ""
+
+#: main.cpp:341
+msgid "Writes/s"
+msgstr ""
+
+#: main.cpp:342
+msgid "Total read"
+msgstr ""
+
+#: main.cpp:343
+msgid "Total written"
+msgstr ""
+
+#: main.cpp:346
+msgid "Go to Folder"
+msgstr ""
+
+#: main.cpp:350
+msgid "DISK ACTIVITY"
+msgstr ""
+
+#: main.cpp:351
+msgid "READ ↑ · WRITTEN ↓"
+msgstr ""
+
+#: main.cpp:352
+msgid "VOLUMES"
+msgstr ""
+
+#: main.cpp:356
+msgid "Received/s"
+msgstr ""
+
+#: main.cpp:357
+msgid "Sent/s"
+msgstr ""
+
+#: main.cpp:358
+msgid "Packets in/s"
+msgstr ""
+
+#: main.cpp:359
+msgid "Packets out/s"
+msgstr ""
+
+#: main.cpp:360
+msgid "Total received"
+msgstr ""
+
+#: main.cpp:361
+msgid "Total sent"
+msgstr ""
+
+#: main.cpp:368
+msgid "NETWORK"
+msgstr ""
+
+#: main.cpp:369
+msgid "RECEIVED ↑ · SENT ↓"
+msgstr ""
+
+#: main.cpp:370
+msgid "INTERFACES"
+msgstr ""
+
+#: main.cpp:403
+msgid "Normal"
+msgstr ""
+
+#: main.cpp:404
+msgid "Elevated"
+msgstr ""
+
+#: main.cpp:405
+msgid "Critical"
+msgstr ""
+
+#: main.cpp:407
+msgid "Unavailable (PSI cannot be read)"
+msgstr ""
+
+#: main.cpp:412
+msgid "QuickTime Player"
+msgstr ""
+
+#: main.cpp:421
+msgid "Swap in"
+msgstr ""
+
+#: main.cpp:421
+msgid "Swap out"
+msgstr ""
+
+#: main.cpp:436
+msgid "No swap"
+msgstr ""
+
+#: main.cpp:466 main.cpp:1019
+msgid "available"
+msgstr ""
+
+#: main.cpp:470
 msgid "used"
 msgstr ""
 
-msgid "“Basic” follows the light or dark appearance."
+#: main.cpp:493
+msgid "Subtitles (C)"
+msgstr ""
+
+#: main.cpp:506
+msgid "Disconnected"
+msgstr ""
+
+#: main.cpp:506
+msgid "No IPv4 address"
+msgstr ""
+
+#: main.cpp:511 main.cpp:773 main.cpp:1115
+msgid "Library"
+msgstr ""
+
+#: main.cpp:512
+msgid "This file can't be played"
+msgstr ""
+
+#: main.cpp:514
+msgid "Finder"
+msgstr ""
+
+#: main.cpp:521
+msgid "Quit Process (Delete)"
+msgstr ""
+
+#: main.cpp:522
+msgid "Inspect Process (Enter)"
+msgstr ""
+
+#: main.cpp:527
+msgid "Parent"
+msgstr ""
+
+#: main.cpp:527
+msgid "Virtual Memory"
+msgstr ""
+
+#: main.cpp:528
+msgid "Disk Read"
+msgstr ""
+
+#: main.cpp:528
+msgid "Disk Written"
+msgstr ""
+
+#: main.cpp:528
+msgid "Running For"
+msgstr ""
+
+#: main.cpp:529
+msgid "No Videos"
+msgstr ""
+
+#: main.cpp:531
+msgid "Open Video…"
+msgstr ""
+
+#: main.cpp:532 main.cpp:1115
+msgid "Add Folder…"
+msgstr ""
+
+#: main.cpp:536
+msgid "COMMAND"
+msgstr ""
+
+#: main.cpp:550
+msgid " (Exited)"
+msgstr ""
+
+#: main.cpp:550
+msgid "Add Folder to Library…"
+msgstr ""
+
+#: main.cpp:551
+msgid "Open Video… (Ctrl+O)"
+msgstr ""
+
+#: main.cpp:554
+msgid "Library (Esc)"
+msgstr ""
+
+#: main.cpp:568
+msgid "Not permitted"
+msgstr ""
+
+#: main.cpp:576
+msgid "Kernel thread"
+msgstr ""
+
+#: main.cpp:589 widgets.cpp:492
+msgid "Force Quit"
+msgstr ""
+
+#: main.cpp:590 widgets.cpp:489
+msgid "Quit"
+msgstr ""
+
+#: main.cpp:594
+msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately "
+msgstr ""
+
+#: main.cpp:608
+msgid "Subtitles: "
+msgstr ""
+
+#: main.cpp:612
+msgid "The target process has exited; no signal was sent."
+msgstr ""
+
+#: main.cpp:614
+msgid "Subtitle delay %+.1f s"
+msgstr ""
+
+#: main.cpp:614
+msgid "The process identity changed (PID reused); no signal was sent. Select it again."
+msgstr ""
+
+#: main.cpp:617
+msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
+msgstr ""
+
+#: main.cpp:619
+msgid "No permission to bind or quit this process safely."
+msgstr ""
+
+#: main.cpp:620
+msgid "No verified process binding; confirm again."
+msgstr ""
+
+#: main.cpp:622
+msgid "Could not safely operate on the target process; no signal was sent"
+msgstr ""
+
+#: main.cpp:624 panels_devices.cpp:283 panels_network.cpp:482
+#: panels_network.cpp:934
+msgid "Off"
+msgstr ""
+
+#: main.cpp:628
+msgid "Add Subtitle File…"
+msgstr ""
+
+#: main.cpp:630
+msgid "Show Earlier"
+msgstr ""
+
+#: main.cpp:631
+msgid "Show Later"
+msgstr ""
+
+#: main.cpp:632
+msgid "Reset Delay"
+msgstr ""
+
+#: main.cpp:637
+msgid "Do you want to force quit “{name}”?"
+msgstr ""
+
+#: main.cpp:637
+msgid "Do you want to quit “{name}”?"
+msgstr ""
+
+#: main.cpp:681
+msgid "Active Processes"
+msgstr ""
+
+#: main.cpp:681
+msgid "All Processes"
+msgstr ""
+
+#: main.cpp:681
+msgid "My Processes"
+msgstr ""
+
+#: main.cpp:681
+msgid "Other Users"
+msgstr ""
+
+#: main.cpp:686
+msgid "All Videos"
+msgstr ""
+
+#: main.cpp:687
+msgid "Recently Played"
+msgstr ""
+
+#: main.cpp:689
+msgid "View"
+msgstr ""
+
+#: main.cpp:701
+msgid "Update Every 2 Seconds"
+msgstr ""
+
+#: main.cpp:701
+msgid "Update Every Second"
+msgstr ""
+
+#: main.cpp:702
+msgid "Update Every 5 Seconds"
+msgstr ""
+
+#: main.cpp:703
+msgid "Show Kernel Threads"
+msgstr ""
+
+#: main.cpp:713 main.cpp:2410
+msgid "Settings…"
+msgstr ""
+
+#: main.cpp:717
+msgid "Disk"
+msgstr ""
+
+#: main.cpp:717
+msgid "Network"
+msgstr ""
+
+#: main.cpp:725
+msgid " Result"
+msgstr ""
+
+#: main.cpp:725
+msgid " Results"
+msgstr ""
+
+#: main.cpp:739
+msgid "Continue Watching"
+msgstr ""
+
+#: main.cpp:740
+msgid "Recently Added"
+msgstr ""
+
+#: main.cpp:765
+msgid "Looking for Videos…"
+msgstr ""
+
+#: main.cpp:766
+msgid "Nothing in your library matches “"
+msgstr ""
+
+#: main.cpp:767
+msgid "Videos you play appear here."
+msgstr ""
+
+#: main.cpp:768
+msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
+msgstr ""
+
+#: main.cpp:774 main.cpp:2104
+msgid "home"
+msgstr ""
+
+#: main.cpp:775
+msgid "System Monitor Settings"
+msgstr ""
+
+#: main.cpp:775
+msgid "all"
+msgstr ""
+
+#: main.cpp:776
+msgid "recent"
+msgstr ""
+
+#: main.cpp:778
+msgid "Folders"
+msgstr ""
+
+#: main.cpp:781
+msgid "Every 2 Seconds"
+msgstr ""
+
+#: main.cpp:781
+msgid "Every 5 Seconds"
+msgstr ""
+
+#: main.cpp:781
+msgid "Every Second"
+msgstr ""
+
+#: main.cpp:782
+msgid "folder:"
+msgstr ""
+
+#: main.cpp:794
+msgid "Monitoring"
+msgstr ""
+
+#: main.cpp:794
+msgid "Sampling more often costs a little CPU"
+msgstr ""
+
+#: main.cpp:794
+msgid "Update frequency"
+msgstr ""
+
+#: main.cpp:795
+msgid "Show kernel threads"
+msgstr ""
+
+#: main.cpp:810
+msgid "Menu"
+msgstr ""
+
+#: main.cpp:839 main.cpp:862
+msgid "Video Player"
+msgstr ""
+
+#: main.cpp:849
+msgid "Cancel queued tasks and safely stop operation"
+msgstr ""
+
+#: main.cpp:852
+msgid "Icon size (Ctrl+scroll)"
+msgstr ""
+
+#: main.cpp:860 main.cpp:919
+msgid "File name:"
+msgstr ""
+
+#: main.cpp:875
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr ""
+
+#: main.cpp:880
+msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
+msgstr ""
+
+#: main.cpp:883 main.cpp:1627
+msgid "Replace"
+msgstr ""
+
+#: main.cpp:906
+msgid "Movies & audio"
+msgstr ""
+
+#: main.cpp:908
+msgid "All files"
+msgstr ""
+
+#: main.cpp:912 panels_system.cpp:644
+msgid "Save"
+msgstr ""
+
+#: main.cpp:921 panels_input.cpp:290
+msgid "Play"
+msgstr ""
+
+#: main.cpp:923
+msgid "Play from Beginning"
+msgstr ""
+
+#: main.cpp:930
+msgid "Show in Files"
+msgstr ""
+
+#: main.cpp:934
+msgid "Remove from Recently Played"
+msgstr ""
+
+#: main.cpp:956
+msgid "Back (Alt+Left)"
+msgstr ""
+
+#: main.cpp:957
+msgid "Forward (Alt+Right)"
+msgstr ""
+
+#: main.cpp:961
+msgid "View (Ctrl+1, Ctrl+2, Ctrl+3)"
+msgstr ""
+
+#: main.cpp:962
+msgid "Actions"
+msgstr ""
+
+#: main.cpp:964 views.cpp:685
+msgid "Empty"
+msgstr ""
+
+#: main.cpp:964
+msgid "Empty Trash (Ctrl+Shift+Delete)"
+msgstr ""
+
+#: main.cpp:965 sidebar.cpp:361
+msgid "Eject"
+msgstr ""
+
+#: main.cpp:965
+msgid "Eject device (Ctrl+E)"
+msgstr ""
+
+#: main.cpp:1004
+msgid " dropped frames"
+msgstr ""
+
+#: main.cpp:1006
+msgid " lines"
+msgstr ""
+
+#: main.cpp:1007
+msgid "No subtitles"
+msgstr ""
+
+#: main.cpp:1010
+msgid "result"
+msgstr ""
+
+#: main.cpp:1010
+msgid "results"
+msgstr ""
+
+#: main.cpp:1012
+msgid "items selected"
+msgstr ""
+
+#: main.cpp:1042
+msgid "Preparing "
+msgstr ""
+
+#: main.cpp:1043
+msgid "Copying "
+msgstr ""
+
+#: main.cpp:1044
+msgid "Committing "
+msgstr ""
+
+#: main.cpp:1045
+msgid "Removing source "
+msgstr ""
+
+#: main.cpp:1046
+msgid "Restoring "
+msgstr ""
+
+#: main.cpp:1047
+msgid "Processing "
+msgstr ""
+
+#: main.cpp:1049
+msgid "Safely finishing "
+msgstr ""
+
+#: main.cpp:1061
+msgid "Video Player Settings"
+msgstr ""
+
+#: main.cpp:1072 main.cpp:1328 main.cpp:1919
+msgid "Searching for "
+msgstr ""
+
+#: main.cpp:1079
+msgid "Extra Large"
+msgstr ""
+
+#: main.cpp:1093
+msgid "Remove from Library"
+msgstr ""
+
+#: main.cpp:1104
+msgid "No folders"
+msgstr ""
+
+#: main.cpp:1109
+msgid "Playback"
+msgstr ""
+
+#: main.cpp:1110
+msgid "Reopened videos continue from the last position"
+msgstr ""
+
+#: main.cpp:1110
+msgid "Resume where you left off"
+msgstr ""
+
+#: main.cpp:1111
+msgid "Hardware decoding"
+msgstr ""
+
+#: main.cpp:1111
+msgid "Takes effect with the next video"
+msgstr ""
+
+#: main.cpp:1113
+msgid "Load automatically"
+msgstr ""
+
+#: main.cpp:1113
+msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
+msgstr ""
+
+#: main.cpp:1114
+msgid "A dark box behind each line"
+msgstr ""
+
+#: main.cpp:1114 panels_desktop.cpp:464
+msgid "Background"
+msgstr ""
+
+#: main.cpp:1114 panels_network.cpp:484
+msgid "Connecting…"
+msgstr ""
+
+#: main.cpp:1115
+msgid "Waiting for the cloud mount to respond."
+msgstr ""
+
+#: main.cpp:1116
+msgid "Folders are searched for videos, four levels deep."
+msgstr ""
+
+#: main.cpp:1117 main.cpp:1411 main.cpp:1447 main.cpp:1460
+msgid "Cannot open"
+msgstr ""
+
+#: main.cpp:1118
+msgid "You may not have permission to view its contents."
+msgstr ""
+
+#: main.cpp:1120
+msgid "No results found"
+msgstr ""
+
+#: main.cpp:1121
+msgid "No matches found for "
+msgstr ""
+
+#: main.cpp:1121
+msgid "in"
+msgstr ""
+
+#: main.cpp:1123
+msgid "No recent files"
+msgstr ""
+
+#: main.cpp:1124
+msgid "Files opened in other applications will appear here."
+msgstr ""
+
+#: main.cpp:1126
+msgid "Trash is empty"
+msgstr ""
+
+#: main.cpp:1173
+msgid "No subtitles — drop an .srt file here"
+msgstr ""
+
+#: main.cpp:1177
+msgid "Subtitles off"
+msgstr ""
+
+#: main.cpp:1193
+msgid "File operations in progress"
+msgstr ""
+
+#: main.cpp:1193
+msgid "Waiting for safe completion before closing."
+msgstr ""
+
+#: main.cpp:1194
+msgid "Keep Window Open"
+msgstr ""
+
+#: main.cpp:1195
+msgid "Cancel and Close"
+msgstr ""
+
+#: main.cpp:1270
+msgid "Folder not found."
+msgstr ""
+
+#: main.cpp:1270
+msgid "does not exist."
+msgstr ""
+
+#: main.cpp:1405 main.cpp:1441
+msgid "is executable, but lacks execute permissions."
+msgstr ""
+
+#: main.cpp:1406 main.cpp:1442
+msgid "For security reasons, Finder will not run executable files without execute permissions."
+msgstr ""
+
+#: main.cpp:1408 main.cpp:1444
+msgid "Make Executable and Open"
+msgstr ""
+
+#: main.cpp:1483
+msgid "To use this item, please drag it out of the Trash or select Put Back."
+msgstr ""
+
+#: main.cpp:1483
+msgid "is in the Trash."
+msgstr ""
+
+#: main.cpp:1520
+msgid "Permanently delete "
+msgstr ""
+
+#: main.cpp:1523 main.cpp:1571
+msgid "This action cannot be undone."
+msgstr ""
+
+#: main.cpp:1525
+msgid "Delete"
+msgstr ""
+
+#: main.cpp:1571
+msgid "Are you sure you want to permanently delete items in the Trash?"
+msgstr ""
+
+#: main.cpp:1573 main.cpp:2222 main.cpp:2422
+msgid "Empty Trash"
+msgstr ""
+
+#: main.cpp:1581
+msgid "Cannot copy files"
+msgstr ""
+
+#: main.cpp:1581
+msgid "Failed to write to clipboard, please try again."
+msgstr ""
+
+#: main.cpp:1623
+msgid "Already exists:"
+msgstr ""
+
+#: main.cpp:1624
+msgid "An item with the same name already exists in this location."
+msgstr ""
+
+#: main.cpp:1625
+msgid "Apply to all duplicate items."
+msgstr ""
+
+#: main.cpp:1626
+msgid "Keep Both"
+msgstr ""
+
+#: main.cpp:1635 main.cpp:1644
+msgid "Cannot paste"
+msgstr ""
+
+#: main.cpp:1635
+msgid "Clipboard contains no files or folders to paste."
+msgstr ""
+
+#: main.cpp:1644
+msgid "Source item no longer exists or cannot be accessed: "
+msgstr ""
+
+#: main.cpp:1664
+msgid "Cannot update clipboard"
+msgstr ""
+
+#: main.cpp:1664
+msgid "File operation finished, but clipboard could not be updated."
+msgstr ""
+
+#: main.cpp:1760 panels_system.cpp:240 panels_system.cpp:262
+#: panels_system.cpp:473
+msgid "Change…"
+msgstr ""
+
+#: main.cpp:2078
+msgid "Cannot open terminal."
+msgstr ""
+
+#: main.cpp:2103
+msgid "Finder Settings"
+msgstr ""
+
+#: main.cpp:2105
+msgid "Last Visited Folder"
+msgstr ""
+
+#: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
+msgid "General"
+msgstr ""
+
+#: main.cpp:2123
+msgid "New window opens:"
+msgstr ""
+
+#: main.cpp:2123 main.cpp:2246 main.cpp:2429
+msgid "Show Hidden Files"
+msgstr ""
+
+#: main.cpp:2124
+msgid "Keep folders on top"
+msgstr ""
+
+#: main.cpp:2125
+msgid "Show Path Bar"
+msgstr ""
+
+#: main.cpp:2125
+msgid "Show Status Bar"
+msgstr ""
+
+#: main.cpp:2125
+msgid "Window"
+msgstr ""
+
+#: main.cpp:2126
+msgid "Settings saved in "
+msgstr ""
+
+#: main.cpp:2153
+msgid "Date Modified"
+msgstr ""
+
+#: main.cpp:2155
+msgid "Sort By: "
+msgstr ""
+
+#: main.cpp:2162
+msgid "Keep Folders on Top"
+msgstr ""
+
+#: main.cpp:2172
+msgid "Columns"
+msgstr ""
+
+#: main.cpp:2172 panels_desktop.cpp:563 panels_kde.cpp:697
+msgid "Icons"
+msgstr ""
+
+#: main.cpp:2172
+msgid "List"
+msgstr ""
+
+#: main.cpp:2175
+msgid "View: "
+msgstr ""
+
+#: main.cpp:2198 panels_printing.cpp:286
+msgid "Default"
+msgstr ""
+
+#: main.cpp:2201
+msgid "Other Application…"
+msgstr ""
+
+#: main.cpp:2203
+msgid "Always Open With"
+msgstr ""
+
+#: main.cpp:2225 main.cpp:2401
+msgid "New Tab"
+msgstr ""
+
+#: main.cpp:2226 main.cpp:2408
+msgid "New Folder"
+msgstr ""
+
+#: main.cpp:2229 main.cpp:2314
+msgid "Paste Item"
+msgstr ""
+
+#: main.cpp:2233 main.cpp:2375 main.cpp:2413
+msgid "Open in Terminal"
+msgstr ""
+
+#: main.cpp:2234 main.cpp:2315
+msgid "Copy Path"
+msgstr ""
+
+#: main.cpp:2236 main.cpp:2373
+msgid "Add to Sidebar"
+msgstr ""
+
+#: main.cpp:2239 main.cpp:2307 main.cpp:2411
+msgid "Get Info"
+msgstr ""
+
+#: main.cpp:2253 main.cpp:2368
+msgid "Scripts"
+msgstr ""
+
+#: main.cpp:2271
+msgid "Compress…"
+msgstr ""
+
+#: main.cpp:2277
+msgid "Extract Here"
+msgstr ""
+
+#: main.cpp:2281
+msgid "Extract to…"
+msgstr ""
+
+#: main.cpp:2302
+msgid "Put Back"
+msgstr ""
+
+#: main.cpp:2304
+msgid "Quick Look"
+msgstr ""
+
+#: main.cpp:2310
+msgid "Duplicate"
+msgstr ""
+
+#: main.cpp:2313
+msgid "Cut"
+msgstr ""
+
+#: main.cpp:2326 main.cpp:2503
+msgid "Tags"
+msgstr ""
+
+#: main.cpp:2327
+msgid "Share with Flydrop"
+msgstr ""
+
+#: main.cpp:2355
+msgid "Choose Location…"
+msgstr ""
+
+#: main.cpp:2361
+msgid "Move To"
+msgstr ""
+
+#: main.cpp:2371
+msgid "Show in Enclosing Folder"
+msgstr ""
+
+#: main.cpp:2374
+msgid "Open in New Tab"
+msgstr ""
+
+#: main.cpp:2378
+msgid "Delete Immediately…"
+msgstr ""
+
+#: main.cpp:2378
+msgid "Move to Trash"
+msgstr ""
+
+#: main.cpp:2402
+msgid "Close Tab"
+msgstr ""
+
+#: main.cpp:2403
+msgid "Hide Tab Bar"
+msgstr ""
+
+#: main.cpp:2403
+msgid "Show Tab Bar"
+msgstr ""
+
+#: main.cpp:2409
+msgid "Go to Folder…"
+msgstr ""
+
+#: main.cpp:2417
+msgid "Eject "
+msgstr ""
+
+#: main.cpp:2446
+msgid "Favorites"
+msgstr ""
+
+#: main.cpp:2448
+msgid "applications://pulsar"
+msgstr ""
+
+#: main.cpp:2457
+msgid "Locations"
+msgstr ""
+
+#: main.cpp:2479
+msgid "Ejecting…"
+msgstr ""
+
+#: main.cpp:2479 panels_system.cpp:1200 panels_system.cpp:1213
+#: panels_system.cpp:1226
+msgid "Mount"
+msgstr ""
+
+#: main.cpp:2479
+msgid "Mounting…"
+msgstr ""
+
+#: main.cpp:2479
+msgid "Not mounted"
+msgstr ""
+
+#: main.cpp:2480
+msgid "Mounted"
+msgstr ""
+
+#: main.cpp:2480
+msgid "Mounted (Read-Only)"
+msgstr ""
+
+#: main.cpp:2486
+msgid "External Devices"
+msgstr ""
+
+#: main.cpp:2490
+msgid "Cloud"
+msgstr ""
+
+#: main.cpp:2501
+msgid "Add Cloud Account…"
+msgstr ""
+
+#: main.cpp:2501
+msgid "pulsar-cloud://choose"
+msgstr ""
+
+#: main.cpp:2564
+msgid "Device disconnected, returned to home"
+msgstr ""
+
+#: main.cpp:2568
+msgid "Device is in use"
+msgstr ""
+
+#: main.cpp:2568
+msgid "Please wait for file operations to complete before ejecting."
+msgstr ""
+
+#: main.cpp:2583
+msgid "Ejecting "
+msgstr ""
+
+#: main.cpp:2590
+msgid "Eject failed"
+msgstr ""
+
+#: main.cpp:2590
+msgid "was safely ejected and can be removed."
+msgstr ""
+
+#: main.cpp:2590
+msgid "was unmounted and can be removed."
+msgstr ""
+
+#: main.cpp:2591
+msgid "Cannot eject"
+msgstr ""
+
+#: main.cpp:2638
+msgid "Remove Account “%1”?"
+msgstr ""
+
+#: main.cpp:2641
+msgid "Unmount"
+msgstr ""
+
+#: main.cpp:2643
+msgid "Remove Account…"
+msgstr ""
+
+#: main.cpp:2647
+msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
+msgstr ""
+
+#: main.cpp:2650 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
+msgid "Remove"
+msgstr ""
+
+#: main.cpp:2671 sidebar.cpp:362
+msgid "Remove from Sidebar"
+msgstr ""
+
+#: main.cpp:2719
+msgid "Mounting "
+msgstr ""
+
+#: main.cpp:2727
+msgid "Mount failed"
+msgstr ""
+
+#: main.cpp:2728
+msgid "Cannot mount"
+msgstr ""
+
+#: main.cpp:2734
+msgid "mounted"
+msgstr ""
+
+#: main.cpp:3049
+msgid "Cannot change permissions."
+msgstr ""
+
+#: panels.cpp:18 panels_network.cpp:273
+msgid "Wi-Fi"
+msgstr ""
+
+#: panels.cpp:19 panels_network.cpp:760
+msgid "Bluetooth"
+msgstr ""
+
+#: panels.cpp:23
+msgid "Notifications"
+msgstr ""
+
+#: panels.cpp:24
+msgid "Sound"
+msgstr ""
+
+#: panels.cpp:29
+msgid "Accessibility"
+msgstr ""
+
+#: panels.cpp:31
+msgid "Displays"
+msgstr ""
+
+#: panels.cpp:32 panels_devices.cpp:1516
+msgid "Battery"
+msgstr ""
+
+#: panels.cpp:33
+msgid "Privacy & Security"
+msgstr ""
+
+#: panels.cpp:36
+msgid "Keyboard"
+msgstr ""
+
+#: panels.cpp:37
+msgid "Mouse & Touchpad"
+msgstr ""
+
+#: panels.cpp:41 panels_desktop.cpp:968
+msgid "Sayri"
+msgstr ""
+
+#: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
+msgid "Date & Time"
+msgstr ""
+
+#: panels.cpp:45
+msgid "Default Apps"
+msgstr ""
+
+#: panels.cpp:46
+msgid "Inled Account"
+msgstr ""
+
+#: panels.cpp:47
+msgid "Login Items"
+msgstr ""
+
+#: panels_desktop.cpp:85
+msgid "Teal"
+msgstr ""
+
+#: panels_desktop.cpp:88
+msgid "Pink"
+msgstr ""
+
+#: panels_desktop.cpp:89
+msgid "Slate"
+msgstr ""
+
+#: panels_desktop.cpp:111
+msgid "Dark"
+msgstr ""
+
+#: panels_desktop.cpp:192
+msgid "Icon & widget style"
+msgstr ""
+
+#: panels_desktop.cpp:195 panels_kde.cpp:474
+msgid "Style"
+msgstr ""
+
+#: panels_desktop.cpp:368 panels_kde.cpp:590
+msgid "Add Picture…"
+msgstr ""
+
+#: panels_desktop.cpp:370
+msgid "Images"
+msgstr ""
+
+#: panels_desktop.cpp:397
+msgid "Picture Position"
+msgstr ""
+
+#: panels_desktop.cpp:398
+msgid "Centered"
+msgstr ""
+
+#: panels_desktop.cpp:398
+msgid "Scaled"
+msgstr ""
+
+#: panels_desktop.cpp:398 panels_input.cpp:695 panels_kde.cpp:1092
+msgid "Zoom"
+msgstr ""
+
+#: panels_desktop.cpp:399
+msgid "Spanned"
+msgstr ""
+
+#: panels_desktop.cpp:399
+msgid "Stretched"
+msgstr ""
+
+#: panels_desktop.cpp:399 panels_kde.cpp:616
+msgid "Wallpaper"
+msgstr ""
+
+#: panels_desktop.cpp:401
+msgid "Choose Video…"
+msgstr ""
+
+#: panels_desktop.cpp:405
+msgid "Stop"
+msgstr ""
+
+#: panels_desktop.cpp:409
+msgid "Animated & Video Wallpaper"
+msgstr ""
+
+#: panels_desktop.cpp:410
+msgid "Video wallpapers for desktop and lockscreen"
+msgstr ""
+
+#: panels_desktop.cpp:411
+msgid "Stop Live Wallpaper"
+msgstr ""
+
+#: panels_desktop.cpp:412
+msgid "Restore static picture wallpaper"
+msgstr ""
+
+#: panels_desktop.cpp:414
+msgid "Download Collection…"
+msgstr ""
+
+#: panels_desktop.cpp:421
+msgid "Starting download…"
+msgstr ""
+
+#: panels_desktop.cpp:427
+msgid "Failed to start downloader"
+msgstr ""
+
+#: panels_desktop.cpp:454
+msgid "Download completed!"
+msgstr ""
+
+#: panels_desktop.cpp:460
+msgid "macOS Wallpaper Collection"
+msgstr ""
+
+#: panels_desktop.cpp:461
+msgid "Official dynamic Apple 5K/6K wallpapers"
+msgstr ""
+
+#: panels_desktop.cpp:503
+msgid "Search Fonts"
+msgstr ""
+
+#: panels_desktop.cpp:539 panels_kde.cpp:664
+msgid "Fonts"
+msgstr ""
+
+#: panels_desktop.cpp:540
+msgid "Interface Text"
+msgstr ""
+
+#: panels_desktop.cpp:541
+msgid "Document Text"
+msgstr ""
+
+#: panels_desktop.cpp:542
+msgid "Monospace Text"
+msgstr ""
+
+#: panels_desktop.cpp:543
+msgid "Scaling Factor"
+msgstr ""
+
+#: panels_desktop.cpp:544 panels_kde.cpp:672
+msgid "Hinting"
+msgstr ""
+
+#: panels_desktop.cpp:545
+msgid "Full"
+msgstr ""
+
+#: panels_desktop.cpp:545
+msgid "Medium"
+msgstr ""
+
+#: panels_desktop.cpp:545
+msgid "Slight"
+msgstr ""
+
+#: panels_desktop.cpp:546
+msgid "Antialiasing"
+msgstr ""
+
+#: panels_desktop.cpp:547
+msgid "Standard (Grayscale)"
+msgstr ""
+
+#: panels_desktop.cpp:547
+msgid "Subpixel (LCD screens)"
+msgstr ""
+
+#: panels_desktop.cpp:559 panels_kde.cpp:705
+msgid "Cursor"
+msgstr ""
+
+#: panels_desktop.cpp:560 panels_input.cpp:59 panels_input.cpp:689
+#: panels_kde.cpp:1087
+msgid "Cursor Size"
+msgstr ""
+
+#: panels_desktop.cpp:561
+msgid "Default (24)"
+msgstr ""
+
+#: panels_desktop.cpp:561
+msgid "Large (48)"
+msgstr ""
+
+#: panels_desktop.cpp:561
+msgid "Larger (64)"
+msgstr ""
+
+#: panels_desktop.cpp:561
+msgid "Medium (32)"
+msgstr ""
+
+#: panels_desktop.cpp:562
+msgid "Largest (96)"
+msgstr ""
+
+#: panels_desktop.cpp:568
+msgid "Legacy Applications"
+msgstr ""
+
+#: panels_desktop.cpp:569
+msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
+msgstr ""
+
+#: panels_desktop.cpp:570 panels_kde.cpp:732
+msgid "Themes"
+msgstr ""
+
+#: panels_desktop.cpp:600
+msgid "macOS Keyboard Remap (Cmd as Ctrl)"
+msgstr ""
+
+#: panels_desktop.cpp:601
+msgid "Swap Control and Command for standard macOS shortcuts"
+msgstr ""
+
+#: panels_desktop.cpp:605
+msgid "macOS Fullscreen Spaces"
+msgstr ""
+
+#: panels_desktop.cpp:606
+msgid "Move maximized apps to dedicated workspaces"
+msgstr ""
+
+#: panels_desktop.cpp:619 panels_desktop.cpp:665 panels_system.cpp:68
+#: panels_system.cpp:650
+msgid "Configure…"
+msgstr ""
+
+#: panels_desktop.cpp:623
+msgid "Notch Dynamic Island"
+msgstr ""
+
+#: panels_desktop.cpp:624
+msgid "Dynamic island and drop shelf in top bar"
+msgstr ""
+
+#: panels_desktop.cpp:625
+msgid "Notch Preferences"
+msgstr ""
+
+#: panels_desktop.cpp:626
+msgid "Configure size, media controls and behavior"
+msgstr ""
+
+#: panels_desktop.cpp:660
+msgid "Classic (Frosted)"
+msgstr ""
+
+#: panels_desktop.cpp:660
+msgid "Vibrant (Tahoe)"
+msgstr ""
+
+#: panels_desktop.cpp:669
+msgid "Liquid Glass Desktop Effects"
+msgstr ""
+
+#: panels_desktop.cpp:670
+msgid "Translucent frosted blur for desktop elements"
+msgstr ""
+
+#: panels_desktop.cpp:671
+msgid "Liquid Glass Style"
+msgstr ""
+
+#: panels_desktop.cpp:672
+msgid "Choose between Tahoe vibrancy and classic frosted blur"
+msgstr ""
+
+#: panels_desktop.cpp:673
+msgid "Liquid Glass Preferences"
+msgstr ""
+
+#: panels_desktop.cpp:674
+msgid "Adjust opacity, corner radius and shadows"
+msgstr ""
+
+#: panels_desktop.cpp:679
+msgid "Adwaita (GNOME)"
+msgstr ""
+
+#: panels_desktop.cpp:679
+msgid "Tahoe (macOS)"
+msgstr ""
+
+#: panels_desktop.cpp:684
+msgid "Mouse & Trackpad Cursors"
+msgstr ""
+
+#: panels_desktop.cpp:685
+msgid "Tahoe cursor with drop shadow or classic Adwaita"
+msgstr ""
+
+#: panels_desktop.cpp:693
+msgid "macOS 26 Tahoe (Default)"
+msgstr ""
+
+#: panels_desktop.cpp:693
+msgid "macOS 27 Golden Gate"
+msgstr ""
+
+#: panels_desktop.cpp:705
+msgid "Icon Theme"
+msgstr ""
+
+#: panels_desktop.cpp:706
+msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
+msgstr ""
+
+#: panels_desktop.cpp:710
+msgid "Smooth Cursor Glide"
+msgstr ""
+
+#: panels_desktop.cpp:720
+msgid "Separate Menu Bar Icons"
+msgstr ""
+
+#: panels_desktop.cpp:721
+msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
+msgstr ""
+
+#: panels_desktop.cpp:724
+msgid "Restore Layout"
+msgstr ""
+
+#: panels_desktop.cpp:728
+msgid "Shell Layout & Desktop"
+msgstr ""
+
+#: panels_desktop.cpp:729
+msgid "Reset top bar, clock and desktop layout to defaults"
+msgstr ""
+
+#: panels_desktop.cpp:731
+msgid "Desktop Experience & macOS Style"
+msgstr ""
+
+#: panels_desktop.cpp:771 panels_kde.cpp:817
+msgid "Hot Corner"
+msgstr ""
+
+#: panels_desktop.cpp:772
+msgid "Touch the top-left corner to open the Activities Overview"
+msgstr ""
+
+#: panels_desktop.cpp:773
+msgid "Active Screen Edges"
+msgstr ""
+
+#: panels_desktop.cpp:774
+msgid "Drag windows against the top, left, and right screen edges to resize them"
+msgstr ""
+
+#: panels_desktop.cpp:775 panels_desktop.cpp:776
+msgid "Workspaces"
+msgstr ""
+
+#: panels_desktop.cpp:776
+msgid "Dynamic"
+msgstr ""
+
+#: panels_desktop.cpp:776
+msgid "Fixed Number"
+msgstr ""
+
+#: panels_desktop.cpp:777
+msgid "Dynamic workspaces are removed when empty"
+msgstr ""
+
+#: panels_desktop.cpp:778
+msgid "Number of Workspaces"
+msgstr ""
+
+#: panels_desktop.cpp:779
+msgid "Multi-Monitor"
+msgstr ""
+
+#: panels_desktop.cpp:780
+msgid "All Displays"
+msgstr ""
+
+#: panels_desktop.cpp:780
+msgid "Primary Display Only"
+msgstr ""
+
+#: panels_desktop.cpp:781
+msgid "Where workspaces switch"
+msgstr ""
+
+#: panels_desktop.cpp:782
+msgid "App Switching"
+msgstr ""
+
+#: panels_desktop.cpp:783 panels_kde.cpp:829
+msgid "Switch Between"
+msgstr ""
+
+#: panels_desktop.cpp:784
+msgid "Apps on All Workspaces"
+msgstr ""
+
+#: panels_desktop.cpp:784
+msgid "Apps on the Current Workspace"
+msgstr ""
+
+#: panels_desktop.cpp:785 panels_kde.cpp:833
+msgid "Windows"
+msgstr ""
+
+#: panels_desktop.cpp:786 panels_kde.cpp:834
+msgid "Titlebar Buttons"
+msgstr ""
+
+#: panels_desktop.cpp:787
+msgid "Close"
+msgstr ""
+
+#: panels_desktop.cpp:788
+msgid "Minimize, Close"
+msgstr ""
+
+#: panels_desktop.cpp:789
+msgid "Minimize, Maximize, Close"
+msgstr ""
+
+#: panels_desktop.cpp:790
+msgid "Close on the Left"
+msgstr ""
+
+#: panels_desktop.cpp:791
+msgid "All on the Left"
+msgstr ""
+
+#: panels_desktop.cpp:792 panels_kde.cpp:837
+msgid "Double-Click Titlebar"
+msgstr ""
+
+#: panels_desktop.cpp:793
+msgid "Lower"
+msgstr ""
+
+#: panels_desktop.cpp:793
+msgid "Maximize"
+msgstr ""
+
+#: panels_desktop.cpp:793
+msgid "Minimize"
+msgstr ""
+
+#: panels_desktop.cpp:794
+msgid "Nothing"
+msgstr ""
+
+#: panels_desktop.cpp:795 panels_kde.cpp:840
+msgid "Window Focus"
+msgstr ""
+
+#: panels_desktop.cpp:796
+msgid "Click to Focus"
+msgstr ""
+
+#: panels_desktop.cpp:796
+msgid "Focus on Hover"
+msgstr ""
+
+#: panels_desktop.cpp:797
+msgid "Focus Follows Mouse"
+msgstr ""
+
+#: panels_desktop.cpp:798
+msgid "Center New Windows"
+msgstr ""
+
+#: panels_desktop.cpp:799
+msgid "Attach Modal Dialogs"
+msgstr ""
+
+#: panels_desktop.cpp:800
+msgid "Dialogs move with their parent window"
+msgstr ""
+
+#: panels_desktop.cpp:818
+msgid "App Notifications"
+msgstr ""
+
+#: panels_desktop.cpp:818
+msgid "No apps have sent notifications yet."
+msgstr ""
+
+#: panels_desktop.cpp:841
+msgid "Sound Alerts"
+msgstr ""
+
+#: panels_desktop.cpp:842
+msgid "Notification Popups"
+msgstr ""
+
+#: panels_desktop.cpp:843 panels_desktop.cpp:859 panels_system.cpp:62
+msgid "Lock Screen Notifications"
+msgstr ""
+
+#: panels_desktop.cpp:844
+msgid "Show Message Content on Lock Screen"
+msgstr ""
+
+#: panels_desktop.cpp:857 panels_kde.cpp:915
+msgid "Do Not Disturb"
+msgstr ""
+
+#: panels_desktop.cpp:858
+msgid "Notification popups are hidden; they still appear in the message tray"
+msgstr ""
+
+#: panels_desktop.cpp:885
+msgid "Shell Search Provider"
+msgstr ""
+
+#: panels_desktop.cpp:953
+msgid "Open Sayri"
+msgstr ""
+
+#: panels_desktop.cpp:956
+msgid "Test Voice"
+msgstr ""
+
+#: panels_desktop.cpp:959
+msgid "Restart Daemon"
+msgstr ""
+
+#: panels_desktop.cpp:976 panels_desktop.cpp:983
+msgid "Install"
+msgstr ""
+
+#: panels_desktop.cpp:979
+msgid "Error: "
+msgstr ""
+
+#: panels_desktop.cpp:990 panels_desktop.cpp:997
+msgid "Download"
+msgstr ""
+
+#: panels_desktop.cpp:1004
+msgid "Check Status"
+msgstr ""
+
+#: panels_desktop.cpp:1013
+msgid "Whisper CLI (STT Binary)"
+msgstr ""
+
+#: panels_desktop.cpp:1014
+msgid "Piper TTS (TTS Binary)"
+msgstr ""
+
+#: panels_desktop.cpp:1015
+msgid "Speech Model (STT)"
+msgstr ""
+
+#: panels_desktop.cpp:1016
+msgid "Neural Voice (TTS)"
+msgstr ""
+
+#: panels_desktop.cpp:1017
+msgid "Component Status"
+msgstr ""
+
+#: panels_desktop.cpp:1020
+msgid "Generate PIN"
+msgstr ""
+
+#: panels_desktop.cpp:1030
+msgid "View Status"
+msgstr ""
+
+#: panels_desktop.cpp:1039
+msgid "Enable Remote API Server"
+msgstr ""
+
+#: panels_desktop.cpp:1042
+msgid "Gateway Host Mode"
+msgstr ""
+
+#: panels_desktop.cpp:1044
+msgid "Mobile Pairing (OTP)"
+msgstr ""
+
+#: panels_desktop.cpp:1045
+msgid "Gateways Overview"
+msgstr ""
+
+#: panels_desktop.cpp:1049
+msgid "Enable Sayri Voice Assistant"
+msgstr ""
+
+#: panels_desktop.cpp:1050
+msgid "Voice interaction and intelligent assistant capabilities"
+msgstr ""
+
+#: panels_desktop.cpp:1051
+msgid "Listening Mode"
+msgstr ""
+
+#: panels_desktop.cpp:1052
+msgid "Wakeword (Hey Sayri)"
+msgstr ""
+
+#: panels_desktop.cpp:1053
+msgid "Always Listening"
+msgstr ""
+
+#: panels_desktop.cpp:1054
+msgid "Manual (Push-to-Talk)"
+msgstr ""
+
+#: panels_desktop.cpp:1055
+msgid "Disabled"
+msgstr ""
+
+#: panels_desktop.cpp:1056
+msgid "How Sayri listens for voice input"
+msgstr ""
+
+#: panels_desktop.cpp:1057
+msgid "Phrase to trigger Sayri"
+msgstr ""
+
+#: panels_desktop.cpp:1057
+msgid "Wake Word"
+msgstr ""
+
+#: panels_desktop.cpp:1058
+msgid "Live Transcript"
+msgstr ""
+
+#: panels_desktop.cpp:1060
+msgid "Assistant Voice"
+msgstr ""
+
+#: panels_desktop.cpp:1069
+msgid "Text-to-speech voice model"
+msgstr ""
+
+#: panels_desktop.cpp:1070
+msgid "Voice Quality"
+msgstr ""
+
+#: panels_desktop.cpp:1074
+msgid "Speech Speed"
+msgstr ""
+
+#: panels_desktop.cpp:1079
+msgid "Recognition Model (STT)"
+msgstr ""
+
+#: panels_desktop.cpp:1085
+msgid "Whisper speech recognition model size"
+msgstr ""
+
+#: panels_desktop.cpp:1086
+msgid "Recognition Language"
+msgstr ""
+
+#: panels_desktop.cpp:1096
+msgid "Spoken language for speech-to-text"
+msgstr ""
+
+#: panels_desktop.cpp:1100
+msgid "AI Model"
+msgstr ""
+
+#: panels_desktop.cpp:1101
+msgid "API Base URL"
+msgstr ""
+
+#: panels_desktop.cpp:1101
+msgid "OpenAI-compatible server URL"
+msgstr ""
+
+#: panels_desktop.cpp:1102
+msgid "API Key"
+msgstr ""
+
+#: panels_desktop.cpp:1102
+msgid "Leave blank for local servers"
+msgstr ""
+
+#: panels_desktop.cpp:1103
+msgid "Agent & System Tools"
+msgstr ""
+
+#: panels_desktop.cpp:1112
+msgid "Interface Style"
+msgstr ""
+
+#: panels_desktop.cpp:1113
+msgid "Liquid Glass (macOS / iOS 27)"
+msgstr ""
+
+#: panels_desktop.cpp:1115
+msgid "Floating Orb"
+msgstr ""
+
+#: panels_desktop.cpp:1116
+msgid "Visual interface overlay style"
+msgstr ""
+
+#: panels_desktop.cpp:1117
+msgid "Startup Behavior"
+msgstr ""
+
+#: panels_desktop.cpp:1118
+msgid "Start Liquid Glass UI & Daemon at login"
+msgstr ""
+
+#: panels_desktop.cpp:1119
+msgid "Start background daemon only"
+msgstr ""
+
+#: panels_desktop.cpp:1120
+msgid "Do not start automatically"
+msgstr ""
+
+#: panels_desktop.cpp:1121
+msgid "When Sayri automatically launches"
+msgstr ""
+
+#: panels_desktop.cpp:1122
+msgid "Always on Top"
+msgstr ""
+
+#: panels_desktop.cpp:1124
+msgid "Dismiss on Click Outside"
+msgstr ""
+
+#: panels_desktop.cpp:1130
+msgid "Sayri Gateways & Connect"
+msgstr ""
+
+#: panels_desktop.cpp:1131
+msgid "Sayri Downloads & Models"
+msgstr ""
+
+#: panels_desktop.cpp:1132
+msgid "Sayri Voice & Interaction"
+msgstr ""
+
+#: panels_desktop.cpp:1133
+msgid "Language Model (LLM Provider)"
+msgstr ""
+
+#: panels_desktop.cpp:1134
+msgid "Interface & Behavior"
+msgstr ""
+
+#: panels_desktop.cpp:1152
+msgid "Web"
+msgstr ""
+
+#: panels_desktop.cpp:1153
+msgid "Mail"
+msgstr ""
+
+#: panels_desktop.cpp:1154
+msgid "Calendar"
+msgstr ""
+
+#: panels_desktop.cpp:1157
+msgid "Photos"
+msgstr ""
+
+#: panels_desktop.cpp:1159
+msgid "Text Editor"
+msgstr ""
+
+#: panels_desktop.cpp:1193
+msgid "Couldn't change the default app"
+msgstr ""
+
+#: panels_desktop.cpp:1212
+msgid "No apps are installed."
+msgstr ""
+
+#: panels_desktop.cpp:1246 panels_kde.cpp:1163
+msgid "Removable Media"
+msgstr ""
+
+#: panels_desktop.cpp:1247
+msgid "Automatically Open Media"
+msgstr ""
+
+#: panels_desktop.cpp:1248
+msgid "Ask what to do when a disc or camera is connected"
+msgstr ""
+
+#: panels_desktop.cpp:1249
+msgid "Mount Drives Automatically"
+msgstr ""
+
+#: panels_desktop.cpp:1274
+msgid "Templates"
+msgstr ""
+
+#: panels_desktop.cpp:1323
+msgid "No folders are configured."
+msgstr ""
+
+#: panels_desktop.cpp:1323
+msgid "Personal Folders"
+msgstr ""
+
+#: panels_desktop.cpp:1324
+msgid "Applications use these folders for documents, music and pictures."
+msgstr ""
+
+#: panels_desktop.cpp:1332
+msgid "Not set"
+msgstr ""
+
+#: panels_desktop.cpp:1333
+msgid "Choose…"
+msgstr ""
+
+#: panels_desktop.cpp:1341
+msgid "Reset"
+msgstr ""
+
+#: panels_desktop.cpp:1341
+msgid "Use the default folder"
+msgstr ""
+
+#: panels_devices.cpp:199
+msgid "Built-in Display"
+msgstr ""
+
+#: panels_devices.cpp:302
+msgid "Invalid suspend timeout"
+msgstr ""
+
+#: panels_devices.cpp:341
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr ""
+
+#: panels_devices.cpp:342
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr ""
+
+#: panels_devices.cpp:464
+msgid "The display configuration service went away."
+msgstr ""
+
+#: panels_devices.cpp:493
+msgid "Couldn't apply the display settings"
+msgstr ""
+
+#: panels_devices.cpp:509
+msgid "Keep Changes"
+msgstr ""
+
+#: panels_devices.cpp:510
+msgid "Revert Settings"
+msgstr ""
+
+#: panels_devices.cpp:511
+msgid "Keep these display settings?"
+msgstr ""
+
+#: panels_devices.cpp:524
+msgid " seconds."
+msgstr ""
+
+#: panels_devices.cpp:524
+msgid "Reverting in "
+msgstr ""
+
+#: panels_devices.cpp:533
+msgid "Couldn't restore the display settings"
+msgstr ""
+
+#: panels_devices.cpp:620
+msgid "No displays are turned on."
+msgstr ""
+
+#: panels_devices.cpp:635
+msgid "Primary Display"
+msgstr ""
+
+#: panels_devices.cpp:644 panels_system.cpp:1151
+msgid "Configure"
+msgstr ""
+
+#: panels_devices.cpp:648
+msgid "Arrangement"
+msgstr ""
+
+#: panels_devices.cpp:648
+msgid "Displays are arranged side by side in the order shown."
+msgstr ""
+
+#: panels_devices.cpp:672
+msgid " — Recommended"
+msgstr ""
+
+#: panels_devices.cpp:736
+msgid "Landscape"
+msgstr ""
+
+#: panels_devices.cpp:736
+msgid "Landscape (Flipped)"
+msgstr ""
+
+#: panels_devices.cpp:736
+msgid "Portrait Left"
+msgstr ""
+
+#: panels_devices.cpp:736
+msgid "Portrait Right"
+msgstr ""
+
+#: panels_devices.cpp:742
+msgid "Refresh Rate"
+msgstr ""
+
+#: panels_devices.cpp:742
+msgid "Resolution"
+msgstr ""
+
+#: panels_devices.cpp:744
+msgid "Variable Refresh Rate"
+msgstr ""
+
+#: panels_devices.cpp:747
+msgid "Lets the display follow the frame rate of games and video"
+msgstr ""
+
+#: panels_devices.cpp:749
+msgid "Scale"
+msgstr ""
+
+#: panels_devices.cpp:750
+msgid "Orientation"
+msgstr ""
+
+#: panels_devices.cpp:752
+msgid "Revert"
+msgstr ""
+
+#: panels_devices.cpp:757
+msgid "Apply"
+msgstr ""
+
+#: panels_devices.cpp:758
+msgid "Changes are kept only if you confirm them."
+msgstr ""
+
+#: panels_devices.cpp:764
+msgid "Built-in display · "
+msgstr ""
+
+#: panels_devices.cpp:765
+msgid "Display"
+msgstr ""
+
+#: panels_devices.cpp:801 panels_devices.cpp:810
+msgid "Brightness"
+msgstr ""
+
+#: panels_devices.cpp:809
+msgid "Adjusts to the light around you"
+msgstr ""
+
+#: panels_devices.cpp:809
+msgid "Automatic Brightness"
+msgstr ""
+
+#: panels_devices.cpp:824 panels_kde.cpp:1218
+msgid "From"
+msgstr ""
+
+#: panels_devices.cpp:825 panels_kde.cpp:1219
+msgid "To"
+msgstr ""
+
+#: panels_devices.cpp:832 panels_devices.cpp:833 panels_kde.cpp:1226
+#: panels_kde.cpp:1227
+msgid "Night Light"
+msgstr ""
+
+#: panels_devices.cpp:834
+msgid "Makes the screen warmer to reduce eye strain at night"
+msgstr ""
+
+#: panels_devices.cpp:835
+msgid "Manual Schedule"
+msgstr ""
+
+#: panels_devices.cpp:835 panels_kde.cpp:1228
+msgid "Schedule"
+msgstr ""
+
+#: panels_devices.cpp:835
+msgid "Sunset to Sunrise"
+msgstr ""
+
+#: panels_devices.cpp:837 panels_kde.cpp:1230
+msgid "Color Temperature"
+msgstr ""
+
+#: panels_devices.cpp:838
+msgid "Left is warmer"
+msgstr ""
+
+#: panels_devices.cpp:843
+msgid "Screen Sleep & Energy Saving"
+msgstr ""
+
+#: panels_devices.cpp:844
+msgid "Turn display off after"
+msgstr ""
+
+#: panels_devices.cpp:847
+msgid "Never"
+msgstr ""
+
+#: panels_devices.cpp:848
+msgid "Turns off the display to save power when not in use"
+msgstr ""
+
+#: panels_devices.cpp:849
+msgid "Dim screen when inactive"
+msgstr ""
+
+#: panels_devices.cpp:850
+msgid "Slightly dims brightness before turning the screen off"
+msgstr ""
+
+#: panels_devices.cpp:851
+msgid "Automatic Suspend When Inactive"
+msgstr ""
+
+#: panels_devices.cpp:858
+msgid "Reverting in 20 seconds."
+msgstr ""
+
+#: panels_devices.cpp:933
+msgid "not available"
+msgstr ""
+
+#: panels_devices.cpp:1013
+msgid "Unknown App"
+msgstr ""
+
+#: panels_devices.cpp:1088
+msgid "Mute"
+msgstr ""
+
+#: panels_devices.cpp:1116
+msgid "Recording..."
+msgstr ""
+
+#: panels_devices.cpp:1123
+msgid "Playing..."
+msgstr ""
+
+#: panels_devices.cpp:1128 panels_devices.cpp:1362
+msgid "Test Microphone"
+msgstr ""
+
+#: panels_devices.cpp:1149
+msgid "Output"
+msgstr ""
+
+#: panels_devices.cpp:1149
+msgid "Output Device"
+msgstr ""
+
+#: panels_devices.cpp:1149 panels_devices.cpp:1151
+msgid "Volume"
+msgstr ""
+
+#: panels_devices.cpp:1150
+msgid "Sound Test"
+msgstr ""
+
+#: panels_devices.cpp:1151
+msgid "Input"
+msgstr ""
+
+#: panels_devices.cpp:1151
+msgid "Input Device"
+msgstr ""
+
+#: panels_devices.cpp:1152
+msgid "Microphone Test"
+msgstr ""
+
+#: panels_devices.cpp:1155
+msgid "Alert Sounds"
+msgstr ""
+
+#: panels_devices.cpp:1155 panels_kde.cpp:1268 panels_system.cpp:143
+msgid "Sounds"
+msgstr ""
+
+#: panels_devices.cpp:1156
+msgid "Input Feedback Sounds"
+msgstr ""
+
+#: panels_devices.cpp:1157 panels_kde.cpp:1097 panels_kde.cpp:1270
+msgid "Over-Amplification"
+msgstr ""
+
+#: panels_devices.cpp:1158
+msgid "Allows raising the volume above 100%; may distort the sound"
+msgstr ""
+
+#: panels_devices.cpp:1258
+msgid "No Devices"
+msgstr ""
+
+#: panels_devices.cpp:1339
+msgid "Output Port"
+msgstr ""
+
+#: panels_devices.cpp:1340
+msgid "Input Port"
+msgstr ""
+
+#: panels_devices.cpp:1360
+msgid "Balance"
+msgstr ""
+
+#: panels_devices.cpp:1361
+msgid "Test Speakers"
+msgstr ""
+
+#: panels_devices.cpp:1364
+msgid "Apps"
+msgstr ""
+
+#: panels_devices.cpp:1364
+msgid "No apps are playing sound."
+msgstr ""
+
+#: panels_devices.cpp:1371
+msgid "Sound Settings Aren't Available"
+msgstr ""
+
+#: panels_devices.cpp:1372
+msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
+msgstr ""
+
+#: panels_devices.cpp:1394
+msgid "Charging"
+msgstr ""
+
+#: panels_devices.cpp:1395
+msgid "Discharging"
+msgstr ""
+
+#: panels_devices.cpp:1397
+msgid "Fully charged"
+msgstr ""
+
+#: panels_devices.cpp:1398
+msgid "Not charging"
+msgstr ""
+
+#: panels_devices.cpp:1432
+msgid "Power Saving"
+msgstr ""
+
+#: panels_devices.cpp:1433
+msgid "Dim Screen"
+msgstr ""
+
+#: panels_devices.cpp:1433
+msgid "Reduces brightness after a short time of inactivity"
+msgstr ""
+
+#: panels_devices.cpp:1434
+msgid "Screen Blank"
+msgstr ""
+
+#: panels_devices.cpp:1438
+msgid "Turns the screen off after this much inactivity"
+msgstr ""
+
+#: panels_devices.cpp:1439
+msgid "Automatic Power Saver"
+msgstr ""
+
+#: panels_devices.cpp:1440
+msgid "Turns on power saver mode when the battery is low"
+msgstr ""
+
+#: panels_devices.cpp:1441
+msgid "Suspend & Power Button"
+msgstr ""
+
+#: panels_devices.cpp:1442
+msgid "Automatic Suspend on Battery"
+msgstr ""
+
+#: panels_devices.cpp:1443
+msgid "Automatic Suspend When Plugged In"
+msgstr ""
+
+#: panels_devices.cpp:1444
+msgid "Power Button Behavior"
+msgstr ""
+
+#: panels_devices.cpp:1445
+msgid "Hibernate"
+msgstr ""
+
+#: panels_devices.cpp:1445
+msgid "Power Off"
+msgstr ""
+
+#: panels_devices.cpp:1445
+msgid "Suspend"
+msgstr ""
+
+#: panels_devices.cpp:1447
+msgid "Show Battery Percentage"
+msgstr ""
+
+#: panels_devices.cpp:1448
+msgid "In the top bar"
+msgstr ""
+
+#: panels_devices.cpp:1468
+msgid "This computer runs on external power."
+msgstr ""
+
+#: panels_devices.cpp:1473
+msgid "Percentage"
+msgstr ""
+
+#: panels_devices.cpp:1477
+msgid " remaining"
+msgstr ""
+
+#: panels_devices.cpp:1501
+msgid "Battery Health"
+msgstr ""
+
+#: panels_devices.cpp:1503
+msgid "Charge Cycles"
+msgstr ""
+
+#: panels_devices.cpp:1506
+msgid "Preserve Battery Health"
+msgstr ""
+
+#: panels_devices.cpp:1511
+msgid "Stops charging before full to slow battery wear"
+msgstr ""
+
+#: panels_devices.cpp:1552
+msgid "Profiles"
+msgstr ""
+
+#: panels_devices.cpp:1560
+msgid "Profile"
+msgstr ""
+
+#: panels_devices.cpp:1573
+msgid "Balanced"
+msgstr ""
+
+#: panels_devices.cpp:1573
+msgid "Performance"
+msgstr ""
+
+#: panels_devices.cpp:1573
+msgid "Power Saver"
+msgstr ""
+
+#: panels_devices.cpp:1574
+msgid "Reduced performance and power usage"
+msgstr ""
+
+#: panels_devices.cpp:1575
+msgid "Standard performance and power usage"
+msgstr ""
+
+#: panels_devices.cpp:1576
+msgid "High performance and power usage"
+msgstr ""
+
+#: panels_devices.cpp:1582
+msgid "Couldn't change the power mode"
+msgstr ""
+
+#: panels_devices.cpp:1600
+msgid "No power modes available."
+msgstr ""
+
+#: panels_devices.cpp:1600
+msgid "Power Mode"
+msgstr ""
+
+#: panels_devices.cpp:1602
+msgid "Devices"
+msgstr ""
+
+#: panels_input.cpp:29
+msgid "Faster movements travel further"
+msgstr ""
+
+#: panels_input.cpp:57
+msgid "Left"
+msgstr ""
+
+#: panels_input.cpp:57 panels_kde.cpp:985
+msgid "Primary Button"
+msgstr ""
+
+#: panels_input.cpp:57
+msgid "Right"
+msgstr ""
+
+#: panels_input.cpp:58
+msgid "Order of the physical buttons on mice and touchpads"
+msgstr ""
+
+#: panels_input.cpp:60
+msgid "Default (24px)"
+msgstr ""
+
+#: panels_input.cpp:60
+msgid "Large (48px)"
+msgstr ""
+
+#: panels_input.cpp:60
+msgid "Largest (64px)"
+msgstr ""
+
+#: panels_input.cpp:60
+msgid "Medium (32px)"
+msgstr ""
+
+#: panels_input.cpp:61
+msgid "Double-Click Delay"
+msgstr ""
+
+#: panels_input.cpp:62 panels_kde.cpp:996
+msgid "Mouse"
+msgstr ""
+
+#: panels_input.cpp:62 panels_input.cpp:78 panels_kde.cpp:998
+#: panels_kde.cpp:1010
+msgid "Pointer Speed"
+msgstr ""
+
+#: panels_input.cpp:62
+msgid "Slow to fast"
+msgstr ""
+
+#: panels_input.cpp:63
+msgid "Mouse Acceleration"
+msgstr ""
+
+#: panels_input.cpp:64
+msgid "Adaptive (Smooth macOS)"
+msgstr ""
+
+#: panels_input.cpp:64
+msgid "Flat (Linear)"
+msgstr ""
+
+#: panels_input.cpp:65
+msgid "Smooth Cursor Motion"
+msgstr ""
+
+#: panels_input.cpp:66
+msgid "Apple-like fluid cursor glide physics"
+msgstr ""
+
+#: panels_input.cpp:67 panels_input.cpp:95 panels_kde.cpp:1000
+#: panels_kde.cpp:1025
+msgid "Natural Scrolling"
+msgstr ""
+
+#: panels_input.cpp:67
+msgid "Scrolling moves the content, not the view"
+msgstr ""
+
+#: panels_input.cpp:68 panels_kde.cpp:1002
+msgid "Middle Click Emulation"
+msgstr ""
+
+#: panels_input.cpp:69
+msgid "Pressing both buttons together pastes"
+msgstr ""
+
+#: panels_input.cpp:73 panels_input.cpp:75 panels_kde.cpp:1006
+#: panels_kde.cpp:1008
+msgid "Touchpad"
+msgstr ""
+
+#: panels_input.cpp:76
+msgid "Off With a Mouse"
+msgstr ""
+
+#: panels_input.cpp:76
+msgid "On"
+msgstr ""
+
+#: panels_input.cpp:77 panels_kde.cpp:1009
+msgid "Disable While Typing"
+msgstr ""
+
+#: panels_input.cpp:79
+msgid "Touchpad Acceleration"
+msgstr ""
+
+#: panels_input.cpp:82 panels_kde.cpp:1012
+msgid "Clicking"
+msgstr ""
+
+#: panels_input.cpp:84 panels_kde.cpp:1014
+msgid "Secondary Click"
+msgstr ""
+
+#: panels_input.cpp:85
+msgid "Corner Push"
+msgstr ""
+
+#: panels_input.cpp:85
+msgid "Hardware Default"
+msgstr ""
+
+#: panels_input.cpp:85
+msgid "Two Finger Push"
+msgstr ""
+
+#: panels_input.cpp:86
+msgid "Quickly touch the touchpad to click"
+msgstr ""
+
+#: panels_input.cpp:86 panels_kde.cpp:1016
+msgid "Tap to Click"
+msgstr ""
+
+#: panels_input.cpp:87
+msgid "Double-tap and hold to drag"
+msgstr ""
+
+#: panels_input.cpp:87 panels_kde.cpp:1017
+msgid "Tap and Drag"
+msgstr ""
+
+#: panels_input.cpp:88 panels_kde.cpp:1018
+msgid "Drag Lock"
+msgstr ""
+
+#: panels_input.cpp:88
+msgid "Lifting the finger briefly doesn't end a drag"
+msgstr ""
+
+#: panels_input.cpp:89 panels_kde.cpp:1019
+msgid "Tap Buttons"
+msgstr ""
+
+#: panels_input.cpp:90
+msgid "Two Fingers Middle, Three Right"
+msgstr ""
+
+#: panels_input.cpp:90
+msgid "Two Fingers Right, Three Middle"
+msgstr ""
+
+#: panels_input.cpp:91 panels_kde.cpp:1021
+msgid "Scrolling"
+msgstr ""
+
+#: panels_input.cpp:93 panels_kde.cpp:1023
+msgid "Two-Finger Scrolling"
+msgstr ""
+
+#: panels_input.cpp:94 panels_kde.cpp:1024
+msgid "Edge Scrolling"
+msgstr ""
+
+#: panels_input.cpp:94
+msgid "Scroll along the right edge"
+msgstr ""
+
+#: panels_input.cpp:220
+msgid "Navigation"
+msgstr ""
+
+#: panels_input.cpp:220
+msgid "Show the Overview"
+msgstr ""
+
+#: panels_input.cpp:221
+msgid "Show All Apps"
+msgstr ""
+
+#: panels_input.cpp:222
+msgid "Switch Applications"
+msgstr ""
+
+#: panels_input.cpp:223
+msgid "Switch Windows"
+msgstr ""
+
+#: panels_input.cpp:224
+msgid "Switch Windows of an Application"
+msgstr ""
+
+#: panels_input.cpp:225
+msgid "Switch to Workspace on the Left"
+msgstr ""
+
+#: panels_input.cpp:226
+msgid "Switch to Workspace on the Right"
+msgstr ""
+
+#: panels_input.cpp:227
+msgid "Move Window One Workspace to the Left"
+msgstr ""
+
+#: panels_input.cpp:228
+msgid "Move Window One Workspace to the Right"
+msgstr ""
+
+#: panels_input.cpp:229
+msgid "Switch to Next Input Source"
+msgstr ""
+
+#: panels_input.cpp:230
+msgid "Close Window"
+msgstr ""
+
+#: panels_input.cpp:231
+msgid "Hide Window"
+msgstr ""
+
+#: panels_input.cpp:232
+msgid "Toggle Maximization"
+msgstr ""
+
+#: panels_input.cpp:233
+msgid "Toggle Fullscreen"
+msgstr ""
+
+#: panels_input.cpp:234
+msgid "View Split on Left"
+msgstr ""
+
+#: panels_input.cpp:235
+msgid "View Split on Right"
+msgstr ""
+
+#: panels_input.cpp:236
+msgid "Move Window"
+msgstr ""
+
+#: panels_input.cpp:237
+msgid "Resize Window"
+msgstr ""
+
+#: panels_input.cpp:238
+msgid "Lock Screen"
+msgstr ""
+
+#: panels_input.cpp:239
+msgid "Log Out"
+msgstr ""
+
+#: panels_input.cpp:240
+msgid "Show the Notification List"
+msgstr ""
+
+#: panels_input.cpp:241
+msgid "Open the Quick Settings Menu"
+msgstr ""
+
+#: panels_input.cpp:243
+msgid "Screenshots"
+msgstr ""
+
+#: panels_input.cpp:243
+msgid "Take a Screenshot Interactively"
+msgstr ""
+
+#: panels_input.cpp:244
+msgid "Take a Screenshot"
+msgstr ""
+
+#: panels_input.cpp:245
+msgid "Take a Screenshot of a Window"
+msgstr ""
+
+#: panels_input.cpp:246
+msgid "Record a Screencast Interactively"
+msgstr ""
+
+#: panels_input.cpp:247
+msgid "Home Folder"
+msgstr ""
+
+#: panels_input.cpp:247
+msgid "Launchers"
+msgstr ""
+
+#: panels_input.cpp:248
+msgid "Launch Web Browser"
+msgstr ""
+
+#: panels_input.cpp:249
+msgid "Launch Terminal"
+msgstr ""
+
+#: panels_input.cpp:251
+msgid "Sound and Media"
+msgstr ""
+
+#: panels_input.cpp:251
+msgid "Volume Up"
+msgstr ""
+
+#: panels_input.cpp:252
+msgid "Volume Down"
+msgstr ""
+
+#: panels_input.cpp:253
+msgid "Volume Mute"
+msgstr ""
+
+#: panels_input.cpp:254
+msgid "Play (or Play/Pause)"
+msgstr ""
+
+#: panels_input.cpp:255
+msgid "Next Track"
+msgstr ""
+
+#: panels_input.cpp:256
+msgid "Previous Track"
+msgstr ""
+
+#: panels_input.cpp:281
+msgid "Primary"
+msgstr ""
+
+#: panels_input.cpp:287
+msgid "Down"
+msgstr ""
+
+#: panels_input.cpp:287
+msgid "Page Down"
+msgstr ""
+
+#: panels_input.cpp:287
+msgid "Page Up"
+msgstr ""
+
+#: panels_input.cpp:287
+msgid "Up"
+msgstr ""
+
+#: panels_input.cpp:288
+msgid "Backspace"
+msgstr ""
+
+#: panels_input.cpp:288
+msgid "Print Screen"
+msgstr ""
+
+#: panels_input.cpp:290
+msgid "Next"
+msgstr ""
+
+#: panels_input.cpp:290
+msgid "Previous"
+msgstr ""
+
+#: panels_input.cpp:291
+msgid "Screensaver"
+msgstr ""
+
+#: panels_input.cpp:291
+msgid "Tools"
+msgstr ""
+
+#: panels_input.cpp:355
+msgid "Use a modifier: Super, Ctrl or Alt"
+msgstr ""
+
+#: panels_input.cpp:369
+msgid "Press a shortcut · Esc cancels · Backspace disables"
+msgstr ""
+
+#: panels_input.cpp:375
+msgid "Set Shortcut"
+msgstr ""
+
+#: panels_input.cpp:389
+msgid "Reset to Default"
+msgstr ""
+
+#: panels_input.cpp:412
+msgid "Add Shortcut…"
+msgstr ""
+
+#: panels_input.cpp:427
+msgid "Edit"
+msgstr ""
+
+#: panels_input.cpp:458
+msgid "Command"
+msgstr ""
+
+#: panels_input.cpp:464
+msgid "Custom shortcut"
+msgstr ""
+
+#: panels_input.cpp:469
+msgid "Add"
+msgstr ""
+
+#: panels_input.cpp:471
+msgid "Add Custom Shortcut"
+msgstr ""
+
+#: panels_input.cpp:471
+msgid "Edit Shortcut"
+msgstr ""
+
+#: panels_input.cpp:472
+msgid "Shortcut"
+msgstr ""
+
+#: panels_input.cpp:497
+msgid "Custom Shortcuts"
+msgstr ""
+
+#: panels_input.cpp:497
+msgid "No custom shortcuts."
+msgstr ""
+
+#: panels_input.cpp:497
+msgid "Run any command with a key combination."
+msgstr ""
+
+#: panels_input.cpp:517
+msgid "Search Languages and Layouts"
+msgstr ""
+
+#: panels_input.cpp:527 panels_kde.cpp:264
+msgid "Move Up"
+msgstr ""
+
+#: panels_input.cpp:553
+msgid "Add Input Source…"
+msgstr ""
+
+#: panels_input.cpp:554
+msgid "Input Sources"
+msgstr ""
+
+#: panels_input.cpp:554
+msgid "No input sources."
+msgstr ""
+
+#: panels_input.cpp:554
+msgid "The first source is the default. Switch with Super+Space."
+msgstr ""
+
+#: panels_input.cpp:580
+msgid "Input Source Switching"
+msgstr ""
+
+#: panels_input.cpp:581
+msgid "Switch Sources"
+msgstr ""
+
+#: panels_input.cpp:582
+msgid "For All Windows"
+msgstr ""
+
+#: panels_input.cpp:582
+msgid "Per Window"
+msgstr ""
+
+#: panels_input.cpp:583 panels_input.cpp:707 panels_kde.cpp:1051
+#: panels_kde.cpp:1100
+msgid "Typing"
+msgstr ""
+
+#: panels_input.cpp:584
+msgid "Holding a key repeats its character"
+msgstr ""
+
+#: panels_input.cpp:584 panels_kde.cpp:1052
+msgid "Key Repeat"
+msgstr ""
+
+#: panels_input.cpp:585
+msgid "Delay Until Repeat"
+msgstr ""
+
+#: panels_input.cpp:586
+msgid "Repeat Interval"
+msgstr ""
+
+#: panels_input.cpp:586
+msgid "Shorter is faster"
+msgstr ""
+
+#: panels_input.cpp:587
+msgid "Remember Num Lock"
+msgstr ""
+
+#: panels_input.cpp:588 panels_kde.cpp:1060
+msgid "Special Keys"
+msgstr ""
+
+#: panels_input.cpp:589
+msgid "Compose Key"
+msgstr ""
+
+#: panels_input.cpp:590
+msgid "Left Super"
+msgstr ""
+
+#: panels_input.cpp:590
+msgid "Right Alt"
+msgstr ""
+
+#: panels_input.cpp:590
+msgid "Right Super"
+msgstr ""
+
+#: panels_input.cpp:591
+msgid "Caps Lock"
+msgstr ""
+
+#: panels_input.cpp:591
+msgid "Right Ctrl"
+msgstr ""
+
+#: panels_input.cpp:592
+msgid "Scroll Lock"
+msgstr ""
+
+#: panels_input.cpp:593
+msgid "Type special characters as sequences, e.g. Compose, ', e → é"
+msgstr ""
+
+#: panels_input.cpp:594
+msgid "Alternate Characters Key"
+msgstr ""
+
+#: panels_input.cpp:595
+msgid "Layout Default"
+msgstr ""
+
+#: panels_input.cpp:595
+msgid "Left Alt"
+msgstr ""
+
+#: panels_input.cpp:598
+msgid "Swap with Ctrl"
+msgstr ""
+
+#: panels_input.cpp:611
+msgid "Shortcuts: "
+msgstr ""
+
+#: panels_input.cpp:623 panels_input.cpp:679
+msgid "Accessibility Notice"
+msgstr ""
+
+#: panels_input.cpp:624 panels_input.cpp:680
+msgid "Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality."
+msgstr ""
+
+#: panels_input.cpp:641
+msgid "Large Text"
+msgstr ""
+
+#: panels_input.cpp:648
+msgid "Makes text 25% bigger"
+msgstr ""
+
+#: panels_input.cpp:683
+msgid "Accessibility Menu"
+msgstr ""
+
+#: panels_input.cpp:684
+msgid "Always show the accessibility menu in the top bar"
+msgstr ""
+
+#: panels_input.cpp:686 panels_kde.cpp:1085
+msgid "Seeing"
+msgstr ""
+
+#: panels_input.cpp:687
+msgid "High Contrast"
+msgstr ""
+
+#: panels_input.cpp:687
+msgid "Stronger borders and text"
+msgstr ""
+
+#: panels_input.cpp:690
+msgid "Large"
+msgstr ""
+
+#: panels_input.cpp:690
+msgid "Larger"
+msgstr ""
+
+#: panels_input.cpp:690
+msgid "Largest"
+msgstr ""
+
+#: panels_input.cpp:691
+msgid "Always Show Scrollbars"
+msgstr ""
+
+#: panels_input.cpp:692
+msgid "Shapes in addition to colours for status indicators"
+msgstr ""
+
+#: panels_input.cpp:692
+msgid "Status Shapes"
+msgstr ""
+
+#: panels_input.cpp:693
+msgid "Locate Pointer"
+msgstr ""
+
+#: panels_input.cpp:693
+msgid "Press Ctrl to highlight the pointer"
+msgstr ""
+
+#: panels_input.cpp:694
+msgid "Reads the screen aloud (Orca)"
+msgstr ""
+
+#: panels_input.cpp:694 panels_kde.cpp:1090
+msgid "Screen Reader"
+msgstr ""
+
+#: panels_input.cpp:696
+msgid "Desktop Zoom"
+msgstr ""
+
+#: panels_input.cpp:697
+msgid "Magnification"
+msgstr ""
+
+#: panels_input.cpp:698
+msgid "Magnifier Position"
+msgstr ""
+
+#: panels_input.cpp:699
+msgid "Bottom Half"
+msgstr ""
+
+#: panels_input.cpp:699
+msgid "Full Screen"
+msgstr ""
+
+#: panels_input.cpp:699
+msgid "Top Half"
+msgstr ""
+
+#: panels_input.cpp:700
+msgid "Left Half"
+msgstr ""
+
+#: panels_input.cpp:700
+msgid "Right Half"
+msgstr ""
+
+#: panels_input.cpp:701 panels_kde.cpp:1094
+msgid "Invert Colors"
+msgstr ""
+
+#: panels_input.cpp:702 panels_kde.cpp:1096
+msgid "Hearing"
+msgstr ""
+
+#: panels_input.cpp:703
+msgid "Overamplification"
+msgstr ""
+
+#: panels_input.cpp:704
+msgid "Flash the screen for alert sounds"
+msgstr ""
+
+#: panels_input.cpp:704
+msgid "Visual Alerts"
+msgstr ""
+
+#: panels_input.cpp:705
+msgid "Flash Area"
+msgstr ""
+
+#: panels_input.cpp:706
+msgid "Entire Screen"
+msgstr ""
+
+#: panels_input.cpp:706
+msgid "Window Title"
+msgstr ""
+
+#: panels_input.cpp:708
+msgid "Screen Keyboard"
+msgstr ""
+
+#: panels_input.cpp:709
+msgid "Press modifier keys one after another"
+msgstr ""
+
+#: panels_input.cpp:709 panels_kde.cpp:1101
+msgid "Sticky Keys"
+msgstr ""
+
+#: panels_input.cpp:710
+msgid "Keys must be held before they register"
+msgstr ""
+
+#: panels_input.cpp:710 panels_kde.cpp:1102
+msgid "Slow Keys"
+msgstr ""
+
+#: panels_input.cpp:711 panels_kde.cpp:1103
+msgid "Bounce Keys"
+msgstr ""
+
+#: panels_input.cpp:711
+msgid "Ignore fast repeated presses of the same key"
+msgstr ""
+
+#: panels_input.cpp:712 panels_kde.cpp:1104
+msgid "Enable by Keyboard"
+msgstr ""
+
+#: panels_input.cpp:712
+msgid "Turn these features on and off with the keyboard"
+msgstr ""
+
+#: panels_input.cpp:713
+msgid "Cursor Blinking"
+msgstr ""
+
+#: panels_input.cpp:713
+msgid "In text fields"
+msgstr ""
+
+#: panels_input.cpp:714 panels_kde.cpp:1106
+msgid "Pointing & Clicking"
+msgstr ""
+
+#: panels_input.cpp:715
+msgid "Control the pointer with the keypad"
+msgstr ""
+
+#: panels_input.cpp:715 panels_kde.cpp:1107
+msgid "Mouse Keys"
+msgstr ""
+
+#: panels_input.cpp:716
+msgid "Simulated Secondary Click"
+msgstr ""
+
+#: panels_input.cpp:717
+msgid "Hold the primary button to right-click"
+msgstr ""
+
+#: panels_input.cpp:718
+msgid "Secondary Click Delay"
+msgstr ""
+
+#: panels_input.cpp:719
+msgid "Click by resting the pointer"
+msgstr ""
+
+#: panels_input.cpp:719
+msgid "Hover Click"
+msgstr ""
+
+#: panels_input.cpp:720
+msgid "Hover Delay"
+msgstr ""
+
+#: panels_kde.cpp:77
+msgid "Required Plasma settings tool is not installed"
+msgstr ""
+
+#: panels_kde.cpp:115
+msgid "Invalid timeout"
+msgstr ""
+
+#: panels_kde.cpp:125
+msgid " seconds"
+msgstr ""
+
+#: panels_kde.cpp:183
+msgid "This device property cannot be reset"
+msgstr ""
+
+#: panels_kde.cpp:228
+msgid "Search Layouts"
+msgstr ""
+
+#: panels_kde.cpp:254
+msgid "Layout"
+msgstr ""
+
+#: panels_kde.cpp:254
+msgid "Use"
+msgstr ""
+
+#: panels_kde.cpp:293
+msgid "Add Layout…"
+msgstr ""
+
+#: panels_kde.cpp:294
+msgid "Keyboard Layouts"
+msgstr ""
+
+#: panels_kde.cpp:294
+msgid "No layouts configured: the system default is used."
+msgstr ""
+
+#: panels_kde.cpp:295
+msgid "The first layout is the default. Switch with Meta+Alt+K."
+msgstr ""
+
+#: panels_kde.cpp:301
+msgid "Options"
+msgstr ""
+
+#: panels_kde.cpp:370
+msgid "Violet"
+msgstr ""
+
+#: panels_kde.cpp:424
+msgid "Light"
+msgstr ""
+
+#: panels_kde.cpp:445
+msgid "From Color Scheme"
+msgstr ""
+
+#: panels_kde.cpp:460
+msgid "Color Scheme"
+msgstr ""
+
+#: panels_kde.cpp:466
+msgid "Global Theme"
+msgstr ""
+
+#: panels_kde.cpp:472
+msgid "Applies colours, icons, Plasma style and cursors together"
+msgstr ""
+
+#: panels_kde.cpp:617
+msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
+msgstr ""
+
+#: panels_kde.cpp:666
+msgid "Fixed Width"
+msgstr ""
+
+#: panels_kde.cpp:667
+msgid "Small"
+msgstr ""
+
+#: panels_kde.cpp:668
+msgid "Toolbar"
+msgstr ""
+
+#: panels_kde.cpp:671
+msgid "Anti-Aliasing"
+msgstr ""
+
+#: panels_kde.cpp:674
+msgid "Sub-Pixel Rendering"
+msgstr ""
+
+#: panels_kde.cpp:675
+msgid "Vertical BGR"
+msgstr ""
+
+#: panels_kde.cpp:675
+msgid "Vertical RGB"
+msgstr ""
+
+#: panels_kde.cpp:676
+msgid "Applications pick up font changes when they start."
+msgstr ""
+
+#: panels_kde.cpp:698
+msgid "Theme"
+msgstr ""
+
+#: panels_kde.cpp:720
+msgid "Application Style"
+msgstr ""
+
+#: panels_kde.cpp:721
+msgid "Qt widget style; restart apps to see it everywhere"
+msgstr ""
+
+#: panels_kde.cpp:724
+msgid "Plasma Style"
+msgstr ""
+
+#: panels_kde.cpp:730
+msgid "Panels and widgets"
+msgstr ""
+
+#: panels_kde.cpp:772
+msgid "Number of Desktops"
+msgstr ""
+
+#: panels_kde.cpp:792
+msgid "Desktop "
+msgstr ""
+
+#: panels_kde.cpp:816
+msgid "Screen Edges"
+msgstr ""
+
+#: panels_kde.cpp:818
+msgid "Touch the top-left corner to open the Overview"
+msgstr ""
+
+#: panels_kde.cpp:819
+msgid "Maximize at the Top Edge"
+msgstr ""
+
+#: panels_kde.cpp:820
+msgid "Drag a window against the top edge to maximize it"
+msgstr ""
+
+#: panels_kde.cpp:821
+msgid "Tile at the Side Edges"
+msgstr ""
+
+#: panels_kde.cpp:822
+msgid "Drag a window against the left or right edge to fill that half"
+msgstr ""
+
+#: panels_kde.cpp:823
+msgid "Virtual Desktops"
+msgstr ""
+
+#: panels_kde.cpp:825
+msgid "Desktops"
+msgstr ""
+
+#: panels_kde.cpp:825
+msgid "Rows"
+msgstr ""
+
+#: panels_kde.cpp:827
+msgid "Navigation Wraps Around"
+msgstr ""
+
+#: panels_kde.cpp:828
+msgid "Task Switcher"
+msgstr ""
+
+#: panels_kde.cpp:830
+msgid "Windows on All Desktops"
+msgstr ""
+
+#: panels_kde.cpp:830
+msgid "Windows on the Current Desktop"
+msgstr ""
+
+#: panels_kde.cpp:831
+msgid "Show Windows From"
+msgstr ""
+
+#: panels_kde.cpp:832
+msgid "All Screens"
+msgstr ""
+
+#: panels_kde.cpp:832
+msgid "The Current Screen"
+msgstr ""
+
+#: panels_kde.cpp:836
+msgid "Help, Minimize, Maximize, Close"
+msgstr ""
+
+#: panels_kde.cpp:838
+msgid "Shade"
+msgstr ""
+
+#: panels_kde.cpp:842
+msgid "Focus Strictly Under Mouse"
+msgstr ""
+
+#: panels_kde.cpp:842
+msgid "Focus Under Mouse"
+msgstr ""
+
+#: panels_kde.cpp:843
+msgid "New Window Placement"
+msgstr ""
+
+#: panels_kde.cpp:843
+msgid "Placement"
+msgstr ""
+
+#: panels_kde.cpp:844
+msgid "Maximized"
+msgstr ""
+
+#: panels_kde.cpp:844
+msgid "Maximizing"
+msgstr ""
+
+#: panels_kde.cpp:844
+msgid "Minimal Overlapping"
+msgstr ""
+
+#: panels_kde.cpp:844
+msgid "Smart"
+msgstr ""
+
+#: panels_kde.cpp:845
+msgid "Random"
+msgstr ""
+
+#: panels_kde.cpp:845
+msgid "Top-Left Corner"
+msgstr ""
+
+#: panels_kde.cpp:845
+msgid "Under the Pointer"
+msgstr ""
+
+#: panels_kde.cpp:846
+msgid "Separate Screen Focus"
+msgstr ""
+
+#: panels_kde.cpp:847
+msgid "Each screen keeps its own focused window"
+msgstr ""
+
+#: panels_kde.cpp:861
+msgid "Until"
+msgstr ""
+
+#: panels_kde.cpp:903
+msgid "Show Popups"
+msgstr ""
+
+#: panels_kde.cpp:904
+msgid "Show in Do Not Disturb"
+msgstr ""
+
+#: panels_kde.cpp:905
+msgid "Keep in History"
+msgstr ""
+
+#: panels_kde.cpp:906
+msgid "Show Badges"
+msgstr ""
+
+#: panels_kde.cpp:906
+msgid "Unread counts on the app's task"
+msgstr ""
+
+#: panels_kde.cpp:915
+msgid "Notification popups are hidden until you turn this off"
+msgstr ""
+
+#: panels_kde.cpp:916
+msgid "Critical Notifications in Do Not Disturb"
+msgstr ""
+
+#: panels_kde.cpp:917
+msgid "Do Not Disturb While Screens Are Mirrored"
+msgstr ""
+
+#: panels_kde.cpp:918
+msgid "Useful for presentations"
+msgstr ""
+
+#: panels_kde.cpp:919
+msgid "Popups"
+msgstr ""
+
+#: panels_kde.cpp:920 panels_kde.cpp:962
+msgid "Position"
+msgstr ""
+
+#: panels_kde.cpp:921
+msgid "Near the Notification Icon"
+msgstr ""
+
+#: panels_kde.cpp:921
+msgid "Top Center"
+msgstr ""
+
+#: panels_kde.cpp:921
+msgid "Top Left"
+msgstr ""
+
+#: panels_kde.cpp:922
+msgid "Bottom Center"
+msgstr ""
+
+#: panels_kde.cpp:922
+msgid "Bottom Left"
+msgstr ""
+
+#: panels_kde.cpp:922
+msgid "Top Right"
+msgstr ""
+
+#: panels_kde.cpp:923
+msgid "Bottom Right"
+msgstr ""
+
+#: panels_kde.cpp:924
+msgid "Hide After"
+msgstr ""
+
+#: panels_kde.cpp:927
+msgid "Low Priority Popups"
+msgstr ""
+
+#: panels_kde.cpp:928
+msgid "Application Progress"
+msgstr ""
+
+#: panels_kde.cpp:928 panels_printing.cpp:347
+msgid "Jobs"
+msgstr ""
+
+#: panels_kde.cpp:929
+msgid "Copying files and downloads show their progress"
+msgstr ""
+
+#: panels_kde.cpp:930
+msgid "Badges"
+msgstr ""
+
+#: panels_kde.cpp:930
+msgid "Badges in the Task Manager"
+msgstr ""
+
+#: panels_kde.cpp:942
+msgid "Basic Settings"
+msgstr ""
+
+#: panels_kde.cpp:956
+msgid "File Search"
+msgstr ""
+
+#: panels_kde.cpp:957
+msgid "File Indexing"
+msgstr ""
+
+#: panels_kde.cpp:957
+msgid "Find files by name in KRunner and Dolphin"
+msgstr ""
+
+#: panels_kde.cpp:958
+msgid "Index File Content"
+msgstr ""
+
+#: panels_kde.cpp:959
+msgid "Search inside documents, not just names"
+msgstr ""
+
+#: panels_kde.cpp:960
+msgid "Index Hidden Files"
+msgstr ""
+
+#: panels_kde.cpp:961
+msgid "KRunner"
+msgstr ""
+
+#: panels_kde.cpp:963
+msgid "Center"
+msgstr ""
+
+#: panels_kde.cpp:963
+msgid "Top of the Screen"
+msgstr ""
+
+#: panels_kde.cpp:964
+msgid "Search When Typing on the Desktop"
+msgstr ""
+
+#: panels_kde.cpp:965
+msgid "History"
+msgstr ""
+
+#: panels_kde.cpp:966
+msgid "Show Recent Searches"
+msgstr ""
+
+#: panels_kde.cpp:966
+msgid "Suggest Completions"
+msgstr ""
+
+#: panels_kde.cpp:986
+msgid "Order of the physical buttons"
+msgstr ""
+
+#: panels_kde.cpp:989
+msgid "Clicking Files and Folders"
+msgstr ""
+
+#: panels_kde.cpp:990
+msgid "Opens Them"
+msgstr ""
+
+#: panels_kde.cpp:990
+msgid "Selects Them"
+msgstr ""
+
+#: panels_kde.cpp:992
+msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
+msgstr ""
+
+#: panels_kde.cpp:1001
+msgid "Scrolling Speed"
+msgstr ""
+
+#: panels_kde.cpp:1038
+msgid "Open Shortcut Settings…"
+msgstr ""
+
+#: panels_kde.cpp:1042
+msgid "Plasma's System Settings isn't installed"
+msgstr ""
+
+#: panels_kde.cpp:1042
+msgid "Shortcuts are edited with systemsettings (kcm_keys)."
+msgstr ""
+
+#: panels_kde.cpp:1047
+msgid "Layout Switching"
+msgstr ""
+
+#: panels_kde.cpp:1048
+msgid "Global"
+msgstr ""
+
+#: panels_kde.cpp:1048
+msgid "Switch Layouts"
+msgstr ""
+
+#: panels_kde.cpp:1049
+msgid "Per App"
+msgstr ""
+
+#: panels_kde.cpp:1049
+msgid "Per Virtual Desktop"
+msgstr ""
+
+#: panels_kde.cpp:1056
+msgid "Repeat Rate"
+msgstr ""
+
+#: panels_kde.cpp:1057
+msgid "Characters per second"
+msgstr ""
+
+#: panels_kde.cpp:1058
+msgid "Num Lock at Login"
+msgstr ""
+
+#: panels_kde.cpp:1059
+msgid "Leave Unchanged"
+msgstr ""
+
+#: panels_kde.cpp:1062
+msgid "Left Meta"
+msgstr ""
+
+#: panels_kde.cpp:1062
+msgid "Right Meta"
+msgstr ""
+
+#: panels_kde.cpp:1072
+msgid "Global shortcuts for Plasma, KWin and apps"
+msgstr ""
+
+#: panels_kde.cpp:1072
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: panels_kde.cpp:1072
+msgid "Shortcuts"
+msgstr ""
+
+#: panels_kde.cpp:1086
+msgid "Reduce Animation"
+msgstr ""
+
+#: panels_kde.cpp:1089
+msgid "Plugins"
+msgstr ""
+
+#: panels_kde.cpp:1089
+msgid "Shake Cursor to Find It"
+msgstr ""
+
+#: panels_kde.cpp:1089
+msgid "The pointer grows while you shake it"
+msgstr ""
+
+#: panels_kde.cpp:1090
+msgid "Enabled"
+msgstr ""
+
+#: panels_kde.cpp:1091
+msgid "Zoom & Colors"
+msgstr ""
+
+#: panels_kde.cpp:1092
+msgid "Meta+= and Meta+- zoom the whole screen"
+msgstr ""
+
+#: panels_kde.cpp:1093
+msgid "A lens follows the pointer"
+msgstr ""
+
+#: panels_kde.cpp:1093
+msgid "Magnifier"
+msgstr ""
+
+#: panels_kde.cpp:1094
+msgid "Meta+Ctrl+I inverts the screen"
+msgstr ""
+
+#: panels_kde.cpp:1095
+msgid "Color Blindness Correction"
+msgstr ""
+
+#: panels_kde.cpp:1098
+msgid "Bell"
+msgstr ""
+
+#: panels_kde.cpp:1098
+msgid "Flash the screen for the system bell"
+msgstr ""
+
+#: panels_kde.cpp:1098
+msgid "Visual Bell"
+msgstr ""
+
+#: panels_kde.cpp:1099
+msgid "Audible Bell"
+msgstr ""
+
+#: panels_kde.cpp:1104
+msgid "Gestures"
+msgstr ""
+
+#: panels_kde.cpp:1105
+msgid "Turn these features on and off with keyboard gestures"
+msgstr ""
+
+#: panels_kde.cpp:1120 panels_system.cpp:33
+msgid "Clear History…"
+msgstr ""
+
+#: panels_kde.cpp:1122
+msgid "Clear History"
+msgstr ""
+
+#: panels_kde.cpp:1122
+msgid "Clear file history?"
+msgstr ""
+
+#: panels_kde.cpp:1122
+msgid "The list of recently used files is emptied for every app."
+msgstr ""
+
+#: panels_kde.cpp:1125
+msgid "RecentDocuments"
+msgstr ""
+
+#: panels_kde.cpp:1132 panels_system.cpp:45
+msgid "Empty Trash…"
+msgstr ""
+
+#: panels_kde.cpp:1134
+msgid "All items in the Trash are permanently deleted."
+msgstr ""
+
+#: panels_kde.cpp:1134
+msgid "Empty the Trash?"
+msgstr ""
+
+#: panels_kde.cpp:1136
+msgid "Couldn't empty the Trash"
+msgstr ""
+
+#: panels_kde.cpp:1141 panels_system.cpp:75
+msgid "Screen Lock"
+msgstr ""
+
+#: panels_kde.cpp:1142
+msgid "After the screen has been idle"
+msgstr ""
+
+#: panels_kde.cpp:1142
+msgid "Lock Automatically"
+msgstr ""
+
+#: panels_kde.cpp:1143
+msgid "Lock After"
+msgstr ""
+
+#: panels_kde.cpp:1143
+msgid "Timeout"
+msgstr ""
+
+#: panels_kde.cpp:1146
+msgid "Lock After Waking From Sleep"
+msgstr ""
+
+#: panels_kde.cpp:1147
+msgid "Unlock Without Password For"
+msgstr ""
+
+#: panels_kde.cpp:1148
+msgid "No Grace Period"
+msgstr ""
+
+#: panels_kde.cpp:1149
+msgid "Right after the screen locks by itself"
+msgstr ""
+
+#: panels_kde.cpp:1150 panels_system.cpp:81 panels_system.cpp:82
+msgid "File History"
+msgstr ""
+
+#: panels_kde.cpp:1151
+msgid "Remember Recent Files"
+msgstr ""
+
+#: panels_kde.cpp:1152
+msgid "Activity Tracking"
+msgstr ""
+
+#: panels_kde.cpp:1155
+msgid "Recent documents and apps in launchers"
+msgstr ""
+
+#: panels_kde.cpp:1155
+msgid "Remember All Apps"
+msgstr ""
+
+#: panels_kde.cpp:1155
+msgid "Remember Nothing"
+msgstr ""
+
+#: panels_kde.cpp:1164
+msgid "Mount Drives When Plugged In"
+msgstr ""
+
+#: panels_kde.cpp:1165
+msgid "Mount Drives at Login"
+msgstr ""
+
+#: panels_kde.cpp:1166
+msgid "Drives that were mounted before"
+msgstr ""
+
+#: panels_kde.cpp:1183
+msgid "Turn Off Screen"
+msgstr ""
+
+#: panels_kde.cpp:1186
+msgid "After this much inactivity"
+msgstr ""
+
+#: panels_kde.cpp:1189
+msgid "When Plugged In"
+msgstr ""
+
+#: panels_kde.cpp:1193
+msgid "On Battery"
+msgstr ""
+
+#: panels_kde.cpp:1196
+msgid "Shut Down"
+msgstr ""
+
+#: panels_kde.cpp:1196
+msgid "Sleep"
+msgstr ""
+
+#: panels_kde.cpp:1197
+msgid "Do Nothing"
+msgstr ""
+
+#: panels_kde.cpp:1197
+msgid "Show Logout Screen"
+msgstr ""
+
+#: panels_kde.cpp:1198
+msgid "Power Button"
+msgstr ""
+
+#: panels_kde.cpp:1200
+msgid "Closing the Lid"
+msgstr ""
+
+#: panels_kde.cpp:1201
+msgid "Buttons"
+msgstr ""
+
+#: panels_kde.cpp:1217
+msgid "Automatic"
+msgstr ""
+
+#: panels_kde.cpp:1217
+msgid "Mode"
+msgstr ""
+
+#: panels_kde.cpp:1221
+msgid "Times"
+msgstr ""
+
+#: panels_kde.cpp:1227
+msgid "Active"
+msgstr ""
+
+#: panels_kde.cpp:1228
+msgid "Always On"
+msgstr ""
+
+#: panels_kde.cpp:1228
+msgid "Constant"
+msgstr ""
+
+#: panels_kde.cpp:1228
+msgid "Custom Times"
+msgstr ""
+
+#: panels_kde.cpp:1238
+msgid "Proxy Settings"
+msgstr ""
+
+#: panels_kde.cpp:1243
+msgid "HTTP Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1243 panels_network.cpp:683
+msgid "Manual Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1244
+msgid "HTTPS Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1245
+msgid "FTP Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1246
+msgid "SOCKS Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1247
+msgid "No Proxy For"
+msgstr ""
+
+#: panels_kde.cpp:1247 panels_network.cpp:675
+msgid "localhost, 127.0.0.0/8"
+msgstr ""
+
+#: panels_kde.cpp:1248
+msgid "Host and port separated by a space, like Plasma writes them."
+msgstr ""
+
+#: panels_kde.cpp:1249 panels_network.cpp:688
+msgid "Automatic Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1249
+msgid "Configuration URL"
+msgstr ""
+
+#: panels_kde.cpp:1249
+msgid "Proxy Config Script"
+msgstr ""
+
+#: panels_kde.cpp:1256 panels_network.cpp:697
+msgid "Network Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1256 panels_network.cpp:697
+msgid "Proxy"
+msgstr ""
+
+#: panels_kde.cpp:1257
+msgid "Automatic (PAC File)"
+msgstr ""
+
+#: panels_kde.cpp:1257
+msgid "Manual"
+msgstr ""
+
+#: panels_kde.cpp:1258
+msgid "Detect Automatically"
+msgstr ""
+
+#: panels_kde.cpp:1258
+msgid "From Environment Variables"
+msgstr ""
+
+#: panels_kde.cpp:1259
+msgid "Used by KDE apps; others read their own settings"
+msgstr ""
+
+#: panels_kde.cpp:1268
+msgid "Volume Feedback"
+msgstr ""
+
+#: panels_kde.cpp:1269
+msgid "Play a sound when the volume changes"
+msgstr ""
+
+#: panels_kwin.cpp:131
+msgid "On All Desktops"
+msgstr ""
+
+#: panels_kwin.cpp:131
+msgid "Window Menu"
+msgstr ""
+
+#: panels_kwin.cpp:134
+msgid "Context Help"
+msgstr ""
+
+#: panels_kwin.cpp:134
+msgid "Keep Below"
+msgstr ""
+
+#: panels_kwin.cpp:135
+msgid "Exclude From Capture"
+msgstr ""
+
+#: panels_kwin.cpp:135
+msgid "Keep Above"
+msgstr ""
+
+#: panels_kwin.cpp:136
+msgid "Spacer"
+msgstr ""
+
+#: panels_kwin.cpp:216
+msgid "No titlebar buttons on this side."
+msgstr ""
+
+#: panels_kwin.cpp:242
+msgid "Search Buttons"
+msgstr ""
+
+#: panels_kwin.cpp:258
+msgid "Unknown button"
+msgstr ""
+
+#: panels_kwin.cpp:262
+msgid "Move Left"
+msgstr ""
+
+#: panels_kwin.cpp:270
+msgid "Move Right"
+msgstr ""
+
+#: panels_kwin.cpp:297
+msgid "Add Button…"
+msgstr ""
+
+#: panels_kwin.cpp:332
+msgid "Select a window decoration to apply"
+msgstr ""
+
+#: panels_kwin.cpp:362
+msgid "Left Buttons"
+msgstr ""
+
+#: panels_kwin.cpp:363
+msgid "Right Buttons"
+msgstr ""
+
+#: panels_kwin.cpp:366
+msgid "Border Size"
+msgstr ""
+
+#: panels_kwin.cpp:367
+msgid "No Borders"
+msgstr ""
+
+#: panels_kwin.cpp:368
+msgid "No Side Borders"
+msgstr ""
+
+#: panels_kwin.cpp:369
+msgid "Tiny"
+msgstr ""
+
+#: panels_kwin.cpp:372
+msgid "Very Large"
+msgstr ""
+
+#: panels_kwin.cpp:373
+msgid "Huge"
+msgstr ""
+
+#: panels_kwin.cpp:374
+msgid "Very Huge"
+msgstr ""
+
+#: panels_kwin.cpp:375
+msgid "Oversized"
+msgstr ""
+
+#: panels_kwin.cpp:376
+msgid "Resizable edges around the window"
+msgstr ""
+
+#: panels_kwin.cpp:385
+msgid "Window Decorations"
+msgstr ""
+
+#: panels_kwin.cpp:386
+msgid "The titlebar layout, border size and decoration plugin KWin draws every window with."
+msgstr ""
+
+#: panels_kwin.cpp:387 panels_kwin.cpp:388
+msgid "Decoration"
+msgstr ""
+
+#: panels_kwin.cpp:388
+msgid "Aurorae themes need the Aurorae plugin"
+msgstr ""
+
+#: panels_kwin.cpp:391
+msgid "Borders"
+msgstr ""
+
+#: panels_kwin.cpp:392
+msgid "Follow the Theme's Recommendation"
+msgstr ""
+
+#: panels_kwin.cpp:393
+msgid "The decoration plugin picks the border size it was designed for"
+msgstr ""
+
+#: panels_kwin.cpp:394
+msgid "Button Tooltips"
+msgstr ""
+
+#: panels_kwin.cpp:395
+msgid "Show a tooltip when hovering a titlebar button"
+msgstr ""
+
+#: panels_kwin.cpp:396
+msgid "Close on Double-Click of the Window Menu"
+msgstr ""
+
+#: panels_kwin.cpp:397
+msgid "Double-clicking the window menu button closes the window"
+msgstr ""
+
+#: panels_kwin.cpp:407
+msgid "Effects marked by the system as required are always on."
+msgstr ""
+
+#: panels_kwin.cpp:409
+msgid "KWin Scripts"
+msgstr ""
+
+#: panels_kwin.cpp:409
+msgid "No KWin scripts are installed."
+msgstr ""
+
+#: panels_kwin.cpp:410
+msgid "Scripts add behaviour to the window manager; they are installed from a file or from store.kde.org."
+msgstr ""
+
+#: panels_kwin.cpp:424
+msgid "Other"
+msgstr ""
+
+#: panels_kwin.cpp:440
+msgid "Install from File…"
+msgstr ""
+
+#: panels_kwin.cpp:443
+msgid "All Files"
+msgstr ""
+
+#: panels_kwin.cpp:448
+msgid "Can't install the script"
+msgstr ""
+
+#: panels_kwin.cpp:448
+msgid "kpackagetool6 isn't installed."
+msgstr ""
+
+#: panels_kwin.cpp:454
+msgid "Couldn't install the script"
+msgstr ""
+
+#: panels_kwin.cpp:467
+msgid "Desktop Effects"
+msgstr ""
+
+#: panels_kwin.cpp:468
+msgid "Compositor effects KWin runs while drawing windows. Turning one off frees GPU time."
+msgstr ""
+
+#: panels_kwin.cpp:567
+msgid "No applications start automatically."
+msgstr ""
+
+#: panels_kwin.cpp:568
+msgid "Applications listed here run when you log in. System entries come from /etc/xdg/autostart."
+msgstr ""
+
+#: panels_kwin.cpp:581
+msgid "It no longer starts when you log in."
+msgstr ""
+
+#: panels_kwin.cpp:581
+msgid "Remove “"
+msgstr ""
+
+#: panels_kwin.cpp:609
+msgid "Add Application…"
+msgstr ""
+
+#: panels_kwin.cpp:620
+msgid "Couldn't add the login item"
+msgstr ""
+
+#: panels_kwin.cpp:631
+msgid "Applications that start when you sign in, from the user and system autostart folders."
+msgstr ""
+
+#: panels_network.cpp:56
+msgid "NetworkManager reported an error."
+msgstr ""
+
+#: panels_network.cpp:137
+msgid "Strength"
+msgstr ""
+
+#: panels_network.cpp:182
+msgid "Network Name"
+msgstr ""
+
+#: panels_network.cpp:183 panels_system.cpp:548
+msgid "Password"
+msgstr ""
+
+#: panels_network.cpp:184
+msgid "WPA/WPA2 Personal"
+msgstr ""
+
+#: panels_network.cpp:184
+msgid "WPA3 Personal"
+msgstr ""
+
+#: panels_network.cpp:185
+msgid "Join"
+msgstr ""
+
+#: panels_network.cpp:187
+msgid "Enter the password for “"
+msgstr ""
+
+#: panels_network.cpp:192
+msgid "Security"
+msgstr ""
+
+#: panels_network.cpp:206
+msgid "Couldn't join “"
+msgstr ""
+
+#: panels_network.cpp:233
+msgid "Signal"
+msgstr ""
+
+#: panels_network.cpp:236
+msgid "IPv4 Address"
+msgstr ""
+
+#: panels_network.cpp:237
+msgid "Router"
+msgstr ""
+
+#: panels_network.cpp:239
+msgid "IPv6 Address"
+msgstr ""
+
+#: panels_network.cpp:240
+msgid "Hardware Address"
+msgstr ""
+
+#: panels_network.cpp:243
+msgid "Connect automatically"
+msgstr ""
+
+#: panels_network.cpp:264
+msgid "Couldn't change Wi-Fi"
+msgstr ""
+
+#: panels_network.cpp:343
+msgid "Airplane Mode"
+msgstr ""
+
+#: panels_network.cpp:343
+msgid "Turns off Wi-Fi, Bluetooth and mobile broadband"
+msgstr ""
+
+#: panels_network.cpp:421
+msgid "Connected"
+msgstr ""
+
+#: panels_network.cpp:425 panels_network.cpp:599
+msgid "Details"
+msgstr ""
+
+#: panels_network.cpp:432
+msgid "Disconnect"
+msgstr ""
+
+#: panels_network.cpp:434
+msgid "Couldn't disconnect"
+msgstr ""
+
+#: panels_network.cpp:440
+msgid "Enterprise network"
+msgstr ""
+
+#: panels_network.cpp:441
+msgid "Networks that need a username and certificate (802.1X) can be set up with nm-connection-editor."
+msgstr ""
+
+#: panels_network.cpp:453
+msgid "Forget"
+msgstr ""
+
+#: panels_network.cpp:455
+msgid "Forget “"
+msgstr ""
+
+#: panels_network.cpp:456
+msgid "Your computer will no longer join this network automatically, and its password is removed."
+msgstr ""
+
+#: panels_network.cpp:459
+msgid "Couldn't forget the network"
+msgstr ""
+
+#: panels_network.cpp:462
+msgid "Auto-Join"
+msgstr ""
+
+#: panels_network.cpp:481
+msgid "No Wi-Fi adapter found"
+msgstr ""
+
+#: panels_network.cpp:483
+msgid "Connected to “"
+msgstr ""
+
+#: panels_network.cpp:485
+msgid "Not connected"
+msgstr ""
+
+#: panels_network.cpp:511
+msgid "Scan"
+msgstr ""
+
+#: panels_network.cpp:512
+msgid "Join a hidden network"
+msgstr ""
+
+#: panels_network.cpp:512
+msgid "Other…"
+msgstr ""
+
+#: panels_network.cpp:513
+msgid "Known Networks"
+msgstr ""
+
+#: panels_network.cpp:513
+msgid "No saved networks are in range."
+msgstr ""
+
+#: panels_network.cpp:514
+msgid "No networks found."
+msgstr ""
+
+#: panels_network.cpp:514
+msgid "Other Networks"
+msgstr ""
+
+#: panels_network.cpp:515
+msgid "No saved Wi-Fi networks."
+msgstr ""
+
+#: panels_network.cpp:515
+msgid "Saved Networks"
+msgstr ""
+
+#: panels_network.cpp:516
+msgid "Networks this computer has joined before. Forgetting one removes its password."
+msgstr ""
+
+#: panels_network.cpp:523
+msgid "NetworkManager Isn't Running"
+msgstr ""
+
+#: panels_network.cpp:524
+msgid "Wi-Fi settings need NetworkManager and its nmcli tool."
+msgstr ""
+
+#: panels_network.cpp:538
+msgid "Cable unplugged"
+msgstr ""
+
+#: panels_network.cpp:540
+msgid "Not managed by NetworkManager"
+msgstr ""
+
+#: panels_network.cpp:558
+msgid "Link Speed"
+msgstr ""
+
+#: panels_network.cpp:570
+msgid "Import VPN Configuration…"
+msgstr ""
+
+#: panels_network.cpp:594
+msgid "Couldn't change the wired connection"
+msgstr ""
+
+#: panels_network.cpp:604
+msgid "Ethernet ("
+msgstr ""
+
+#: panels_network.cpp:618
+msgid "Couldn't change “"
+msgstr ""
+
+#: panels_network.cpp:624
+msgid "The VPN configuration is deleted from this computer."
+msgstr ""
+
+#: panels_network.cpp:627
+msgid "Couldn't remove the VPN"
+msgstr ""
+
+#: panels_network.cpp:642
+msgid "VPN Configurations"
+msgstr ""
+
+#: panels_network.cpp:648
+msgid "Couldn't import the VPN"
+msgstr ""
+
+#: panels_network.cpp:657
+msgid "Host"
+msgstr ""
+
+#: panels_network.cpp:658
+msgid "Port"
+msgstr ""
+
+#: panels_network.cpp:686
+msgid "SOCKS Host"
+msgstr ""
+
+#: panels_network.cpp:687
+msgid "Ignored Hosts"
+msgstr ""
+
+#: panels_network.cpp:707
+msgid "No wired network adapters."
+msgstr ""
+
+#: panels_network.cpp:707
+msgid "Wired"
+msgstr ""
+
+#: panels_network.cpp:708
+msgid "No VPN connections."
+msgstr ""
+
+#: panels_network.cpp:708
+msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
+msgstr ""
+
+#: panels_network.cpp:716
+msgid "Network settings need NetworkManager and its nmcli tool."
+msgstr ""
+
+#: panels_network.cpp:771
+msgid "Bluetooth service not available"
+msgstr ""
+
+#: panels_network.cpp:809
+msgid "Powered"
+msgstr ""
+
+#: panels_network.cpp:810
+msgid "Discovering"
+msgstr ""
+
+#: panels_network.cpp:821
+msgid "Paired"
+msgstr ""
+
+#: panels_network.cpp:842
+msgid "Blocked"
+msgstr ""
+
+#: panels_network.cpp:859
+msgid "Couldn't change Bluetooth"
+msgstr ""
+
+#: panels_network.cpp:884
+msgid "Couldn't remove the device"
+msgstr ""
+
+#: panels_network.cpp:890
+msgid "Not Connected"
+msgstr ""
+
+#: panels_network.cpp:891
+msgid "% battery"
+msgstr ""
+
+#: panels_network.cpp:900 panels_system.cpp:1099 panels_system.cpp:1112
+#: panels_system.cpp:1125
+msgid "Connect"
+msgstr ""
+
+#: panels_network.cpp:900
+msgid "Couldn't connect"
+msgstr ""
+
+#: panels_network.cpp:910
+msgid "Forget This Device…"
+msgstr ""
+
+#: panels_network.cpp:912
+msgid "You'll need to pair it again to use it with this computer."
+msgstr ""
+
+#: panels_network.cpp:919
+msgid "Couldn't pair"
+msgstr ""
+
+#: panels_network.cpp:920
+msgid "Trusted"
+msgstr ""
+
+#: panels_network.cpp:921
+msgid "Paired, but couldn't connect"
+msgstr ""
+
+#: panels_network.cpp:924
+msgid "Pair"
+msgstr ""
+
+#: panels_network.cpp:933
+msgid "No Bluetooth adapter found"
+msgstr ""
+
+#: panels_network.cpp:935
+msgid "Discoverable as “"
+msgstr ""
+
+#: panels_network.cpp:963
+msgid "My Devices"
+msgstr ""
+
+#: panels_network.cpp:963
+msgid "No devices are paired with this computer."
+msgstr ""
+
+#: panels_network.cpp:964
+msgid "Looking for devices…"
+msgstr ""
+
+#: panels_network.cpp:964
+msgid "Nearby Devices"
+msgstr ""
+
+#: panels_network.cpp:965
+msgid "Devices appear here when they are in pairing mode."
+msgstr ""
+
+#: panels_network.cpp:972
+msgid "Bluetooth Isn't Available"
+msgstr ""
+
+#: panels_network.cpp:973
+msgid "The BlueZ service (bluetoothd) isn't installed or running."
+msgstr ""
+
+#: panels_printing.cpp:201
+msgid "Held"
+msgstr ""
+
+#: panels_printing.cpp:202
+msgid "Printing"
+msgstr ""
+
+#: panels_printing.cpp:205
+msgid "Aborted"
+msgstr ""
+
+#: panels_printing.cpp:206
+msgid "Completed"
+msgstr ""
+
+#: panels_printing.cpp:215
+msgid "Paused"
+msgstr ""
+
+#: panels_printing.cpp:215
+msgid "Ready"
+msgstr ""
+
+#: panels_printing.cpp:226
+msgid "Untitled job"
+msgstr ""
+
+#: panels_printing.cpp:229
+msgid "Cancel Job"
+msgstr ""
+
+#: panels_printing.cpp:245
+msgid "Print queues managed by CUPS and the documents waiting in them."
+msgstr ""
+
+#: panels_printing.cpp:265
+msgid "Printers"
+msgstr ""
+
+#: panels_printing.cpp:298 panels_printing.cpp:300 volumes.cpp:115
+msgid "Model"
+msgstr ""
+
+#: panels_printing.cpp:298
+msgid "Unknown printer"
+msgstr ""
+
+#: panels_printing.cpp:301
+msgid "Status"
+msgstr ""
+
+#: panels_printing.cpp:305
+msgid "Current default"
+msgstr ""
+
+#: panels_printing.cpp:305 panels_printing.cpp:313
+msgid "Default Printer"
+msgstr ""
+
+#: panels_printing.cpp:307
+msgid "Make Default"
+msgstr ""
+
+#: panels_printing.cpp:313
+msgid "New jobs go here unless another printer is chosen"
+msgstr ""
+
+#: panels_printing.cpp:317
+msgid "Pause"
+msgstr ""
+
+#: panels_printing.cpp:322
+msgid "Couldn't change the printer"
+msgstr ""
+
+#: panels_printing.cpp:326
+msgid "A paused printer keeps jobs in the queue"
+msgstr ""
+
+#: panels_printing.cpp:326
+msgid "Accept New Jobs"
+msgstr ""
+
+#: panels_printing.cpp:329
+msgid "Cancel All Jobs"
+msgstr ""
+
+#: panels_printing.cpp:331
+msgid "Cancel Jobs"
+msgstr ""
+
+#: panels_printing.cpp:331
+msgid "Cancel all jobs for “"
+msgstr ""
+
+#: panels_printing.cpp:331
+msgid "Queued documents are discarded."
+msgstr ""
+
+#: panels_printing.cpp:347
+msgid "Waiting and printing documents for this printer."
+msgstr ""
+
+#: panels_printing.cpp:353
+msgid "Refresh"
+msgstr ""
+
+#: panels_printing.cpp:354
+msgid "No printers are configured."
+msgstr ""
+
+#: panels_printing.cpp:355
+msgid "Printers added with CUPS or the desktop's printer tool appear here."
+msgstr ""
+
+#: panels_printing.cpp:356
+msgid "No documents are waiting."
+msgstr ""
+
+#: panels_printing.cpp:356
+msgid "Print Jobs"
+msgstr ""
+
+#: panels_printing.cpp:357
+msgid "Jobs appear here while they are queued or printing."
+msgstr ""
+
+#: panels_printing.cpp:365
+msgid "Printing Isn't Available"
+msgstr ""
+
+#: panels_printing.cpp:366
+msgid "Install the CUPS client library (libcups) to manage printers here."
+msgstr ""
+
+#: panels_system.cpp:55
+msgid "Automatic Screen Lock"
+msgstr ""
+
+#: panels_system.cpp:55
+msgid "Locks the screen when it turns off"
+msgstr ""
+
+#: panels_system.cpp:56
+msgid "Lock Delay"
+msgstr ""
+
+#: panels_system.cpp:57
+msgid "When the Screen Turns Off"
+msgstr ""
+
+#: panels_system.cpp:59
+msgid "Blank Screen Delay"
+msgstr ""
+
+#: panels_system.cpp:66
+msgid "Blocks new USB devices while the screen is locked"
+msgstr ""
+
+#: panels_system.cpp:66
+msgid "USB Protection"
+msgstr ""
+
+#: panels_system.cpp:72 panels_system.cpp:542
+msgid "Touch ID & Face ID"
+msgstr ""
+
+#: panels_system.cpp:76
+msgid "Location"
+msgstr ""
+
+#: panels_system.cpp:76
+msgid "Location Services"
+msgstr ""
+
+#: panels_system.cpp:77
+msgid "Apps can determine where you are, with your permission"
+msgstr ""
+
+#: panels_system.cpp:78
+msgid "Camera & Microphone"
+msgstr ""
+
+#: panels_system.cpp:79
+msgid "Apps can use the camera"
+msgstr ""
+
+#: panels_system.cpp:79
+msgid "Camera Access"
+msgstr ""
+
+#: panels_system.cpp:80
+msgid "Apps can use the microphone"
+msgstr ""
+
+#: panels_system.cpp:80
+msgid "Microphone Access"
+msgstr ""
+
+#: panels_system.cpp:82
+msgid "Remember recently used files"
+msgstr ""
+
+#: panels_system.cpp:83
+msgid "Keep History"
+msgstr ""
+
+#: panels_system.cpp:84
+msgid "Forever"
+msgstr ""
+
+#: panels_system.cpp:86
+msgid "Trash & Temporary Files"
+msgstr ""
+
+#: panels_system.cpp:87
+msgid "Automatically Delete Trash Content"
+msgstr ""
+
+#: panels_system.cpp:88
+msgid "Automatically Delete Temporary Files"
+msgstr ""
+
+#: panels_system.cpp:89
+msgid "Delete After"
+msgstr ""
+
+#: panels_system.cpp:93
+msgid "Automatic Problem Reporting"
+msgstr ""
+
+#: panels_system.cpp:93
+msgid "Diagnostics"
+msgstr ""
+
+#: panels_system.cpp:94
+msgid "Send reports of technical problems to the distributor"
+msgstr ""
+
+#: panels_system.cpp:125
+msgid "Screen time and break reminders need GNOME 48 or later."
+msgstr ""
+
+#: panels_system.cpp:125
+msgid "Wellbeing Isn't Available"
+msgstr ""
+
+#: panels_system.cpp:129
+msgid "Every "
+msgstr ""
+
+#: panels_system.cpp:132
+msgid "Healthy screen habits: daily limits and regular breaks."
+msgstr ""
+
+#: panels_system.cpp:132
+msgid "Wellbeing"
+msgstr ""
+
+#: panels_system.cpp:133
+msgid "Screen Time"
+msgstr ""
+
+#: panels_system.cpp:134
+msgid "Record how long the screen is used"
+msgstr ""
+
+#: panels_system.cpp:134
+msgid "Screen Time History"
+msgstr ""
+
+#: panels_system.cpp:135
+msgid "A reminder when the limit is reached"
+msgstr ""
+
+#: panels_system.cpp:135
+msgid "Daily Limit"
+msgstr ""
+
+#: panels_system.cpp:136
+msgid "Limit"
+msgstr ""
+
+#: panels_system.cpp:137
+msgid "Grayscale"
+msgstr ""
+
+#: panels_system.cpp:137
+msgid "Turn the screen gray once the limit is reached"
+msgstr ""
+
+#: panels_system.cpp:138
+msgid "Break Reminders"
+msgstr ""
+
+#: panels_system.cpp:139
+msgid "Eyesight Reminders"
+msgstr ""
+
+#: panels_system.cpp:139
+msgid "Look away from the screen regularly"
+msgstr ""
+
+#: panels_system.cpp:140
+msgid "Eyesight Breaks"
+msgstr ""
+
+#: panels_system.cpp:141
+msgid "Get up and move around"
+msgstr ""
+
+#: panels_system.cpp:141
+msgid "Movement Reminders"
+msgstr ""
+
+#: panels_system.cpp:142
+msgid "Movement Breaks"
+msgstr ""
+
+#: panels_system.cpp:143
+msgid "Play a sound when a break starts"
+msgstr ""
+
+#: panels_system.cpp:246
+msgid "Couldn't change the language"
+msgstr ""
+
+#: panels_system.cpp:249
+msgid "Search Languages"
+msgstr ""
+
+#: panels_system.cpp:258
+msgid "Same as Language"
+msgstr ""
+
+#: panels_system.cpp:266
+msgid "Search Formats"
+msgstr ""
+
+#: panels_system.cpp:291
+msgid "Your Account"
+msgstr ""
+
+#: panels_system.cpp:292 panels_system.cpp:328
+msgid "Language"
+msgstr ""
+
+#: panels_system.cpp:293
+msgid "Takes effect the next time you log in"
+msgstr ""
+
+#: panels_system.cpp:294
+msgid "Formats"
+msgstr ""
+
+#: panels_system.cpp:295
+msgid "Dates, times, numbers and currency"
+msgstr ""
+
+#: panels_system.cpp:301
+msgid "Locale"
+msgstr ""
+
+#: panels_system.cpp:306
+msgid "Use My Settings"
+msgstr ""
+
+#: panels_system.cpp:311
+msgid "Change the system language?"
+msgstr ""
+
+#: panels_system.cpp:312
+msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
+msgstr ""
+
+#: panels_system.cpp:313
+msgid "Change"
+msgstr ""
+
+#: panels_system.cpp:323
+msgid "Couldn't change the system language"
+msgstr ""
+
+#: panels_system.cpp:327
+msgid "Login Screen"
+msgstr ""
+
+#: panels_system.cpp:329
+msgid "Keyboard Layout"
+msgstr ""
+
+#: panels_system.cpp:331
+msgid "Used before anyone logs in and for new users."
+msgstr ""
+
+#: panels_system.cpp:349
+msgid "Couldn't change automatic time"
+msgstr ""
+
+#: panels_system.cpp:367 panels_system.cpp:376
+msgid "Automatic Date & Time"
+msgstr ""
+
+#: panels_system.cpp:367
+msgid "Requires internet access"
+msgstr ""
+
+#: panels_system.cpp:368 panels_system.cpp:379
+msgid "Time Zone"
+msgstr ""
+
+#: panels_system.cpp:370
+msgid "The clock format follows Region & Language; right-click the panel clock for more options."
+msgstr ""
+
+#: panels_system.cpp:377
+msgid "Automatic Time Zone"
+msgstr ""
+
+#: panels_system.cpp:378
+msgid "Requires location services"
+msgstr ""
+
+#: panels_system.cpp:381
+msgid "Clock & Calendar"
+msgstr ""
+
+#: panels_system.cpp:382
+msgid "AM / PM"
+msgstr ""
+
+#: panels_system.cpp:382
+msgid "Time Format"
+msgstr ""
+
+#: panels_system.cpp:383
+msgid "In the top bar clock"
+msgstr ""
+
+#: panels_system.cpp:383
+msgid "Week Day"
+msgstr ""
+
+#: panels_system.cpp:384
+msgid "Date"
+msgstr ""
+
+#: panels_system.cpp:385
+msgid "Seconds"
+msgstr ""
+
+#: panels_system.cpp:386
+msgid "In the calendar"
+msgstr ""
+
+#: panels_system.cpp:386
+msgid "Week Numbers"
+msgstr ""
+
+#: panels_system.cpp:387
+msgid "First Day of the Week"
+msgstr ""
+
+#: panels_system.cpp:388
+msgid "Language Default"
+msgstr ""
+
+#: panels_system.cpp:388
+msgid "Monday"
+msgstr ""
+
+#: panels_system.cpp:388
+msgid "Sunday"
+msgstr ""
+
+#: panels_system.cpp:389
+msgid "Saturday"
+msgstr ""
+
+#: panels_system.cpp:398
+msgid "timedated is not available"
+msgstr ""
+
+#: panels_system.cpp:401
+msgid "Timezone"
+msgstr ""
+
+#: panels_system.cpp:413
+msgid "Couldn't list time zones"
+msgstr ""
+
+#: panels_system.cpp:424
+msgid "Couldn't change the time zone"
+msgstr ""
+
+#: panels_system.cpp:427
+msgid "Search Cities and Regions"
+msgstr ""
+
+#: panels_system.cpp:453
+msgid "Invalid date"
+msgstr ""
+
+#: panels_system.cpp:453
+msgid "Use the form 2025-01-31 18:30."
+msgstr ""
+
+#: panels_system.cpp:461
+msgid "Couldn't set the time"
+msgstr ""
+
+#: panels_system.cpp:474
+msgid "YYYY-MM-DD HH:MM"
+msgstr ""
+
+#: panels_system.cpp:530
+msgid "Couldn't change automatic login"
+msgstr ""
+
+#: panels_system.cpp:545
+msgid "Account & Password"
+msgstr ""
+
+#: panels_system.cpp:547
+msgid "Automatic Login"
+msgstr ""
+
+#: panels_system.cpp:547
+msgid "Log in without a password at startup"
+msgstr ""
+
+#: panels_system.cpp:549
+msgid "Biometrics & Presence"
+msgstr ""
+
+#: panels_system.cpp:566
+msgid " · Administrator"
+msgstr ""
+
+#: panels_system.cpp:566
+msgid " · Standard account"
+msgstr ""
+
+#: panels_system.cpp:572
+msgid "Administrator"
+msgstr ""
+
+#: panels_system.cpp:572
+msgid "Standard"
+msgstr ""
+
+#: panels_system.cpp:608
+msgid "Couldn't change your name"
+msgstr ""
+
+#: panels_system.cpp:619
+msgid "Couldn't change your picture"
+msgstr ""
+
+#: panels_system.cpp:643
+msgid "Full Name"
+msgstr ""
+
+#: panels_system.cpp:645
+msgid "Change Picture…"
+msgstr ""
+
+#: panels_system.cpp:647
+msgid "Account Type"
+msgstr ""
+
+#: panels_system.cpp:649
+msgid "Change Password…"
+msgstr ""
+
+#: panels_system.cpp:651
+msgid "No other users."
+msgstr ""
+
+#: panels_system.cpp:659
+msgid "Accounts Service Isn't Running"
+msgstr ""
+
+#: panels_system.cpp:660
+msgid "User settings need the accountsservice daemon."
+msgstr ""
+
+#: panels_system.cpp:776 panels_system.cpp:828
+msgid "Device Name"
+msgstr ""
+
+#: panels_system.cpp:819
+msgid "Copy System Details"
+msgstr ""
+
+#: panels_system.cpp:829
+msgid "Hardware"
+msgstr ""
+
+#: panels_system.cpp:830
+msgid "Software"
+msgstr ""
+
+#: panels_system.cpp:882
+msgid "Internet & Cloud Accounts"
+msgstr ""
+
+#: panels_system.cpp:883
+msgid "Configure your service accounts and cloud storage to sync your data."
+msgstr ""
+
+#: panels_system.cpp:1042
+msgid "Open in Finder"
+msgstr ""
+
+#: panels_system.cpp:1050
+msgid "Unlink"
+msgstr ""
+
+#: panels_system.cpp:1086
+msgid "No accounts or drives currently linked."
+msgstr ""
+
+#: panels_system.cpp:1095
+msgid "Google"
+msgstr ""
+
+#: panels_system.cpp:1096
+msgid "Mail, Contacts, Calendars and Documents"
+msgstr ""
+
+#: panels_system.cpp:1108
+msgid "Microsoft 365"
+msgstr ""
+
+#: panels_system.cpp:1109
+msgid "OneDrive, Outlook, Calendars and Contacts"
+msgstr ""
+
+#: panels_system.cpp:1121
+msgid "Nextcloud / ownCloud"
+msgstr ""
+
+#: panels_system.cpp:1122
+msgid "Files, Calendars, Contacts and Tasks"
+msgstr ""
+
+#: panels_system.cpp:1134
+msgid "Microsoft Exchange"
+msgstr ""
+
+#: panels_system.cpp:1135
+msgid "Corporate Exchange and Office 365 server"
+msgstr ""
+
+#: panels_system.cpp:1147
+msgid "IMAP and SMTP Mail"
+msgstr ""
+
+#: panels_system.cpp:1148
+msgid "Standard email servers"
+msgstr ""
+
+#: panels_system.cpp:1160
+msgid "Enterprise Login (Kerberos)"
+msgstr ""
+
+#: panels_system.cpp:1161
+msgid "Corporate and institutional networks"
+msgstr ""
+
+#: panels_system.cpp:1164
+msgid "Sign In"
+msgstr ""
+
+#: panels_system.cpp:1183
+msgid "Pulsar Cloud Assistant (70+ Providers)"
+msgstr ""
+
+#: panels_system.cpp:1184
+msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
+msgstr ""
+
+#: panels_system.cpp:1196
+msgid "Google Drive (Pulsar Cloud)"
+msgstr ""
+
+#: panels_system.cpp:1197
+msgid "Mount at ~/Cloud/google-drive via rclone"
+msgstr ""
+
+#: panels_system.cpp:1209
+msgid "Microsoft OneDrive (Pulsar Cloud)"
+msgstr ""
+
+#: panels_system.cpp:1210
+msgid "Mount at ~/Cloud/onedrive via rclone"
+msgstr ""
+
+#: panels_system.cpp:1222
+msgid "Dropbox (Pulsar Cloud)"
+msgstr ""
+
+#: panels_system.cpp:1223
+msgid "Mount at ~/Cloud/dropbox via rclone"
+msgstr ""
+
+#: panels_system.cpp:1235
+msgid "Apple iCloud Drive (Pulsar Cloud)"
+msgstr ""
+
+#: panels_system.cpp:1236
+msgid "Mount at ~/Cloud/icloud via rclone"
+msgstr ""
+
+#: panels_system.cpp:1248
+msgid "Rclone Web Dashboard"
+msgstr ""
+
+#: panels_system.cpp:1249
+msgid "Manage and authorize all drives in web interface"
+msgstr ""
+
+#: panels_system.cpp:1269
+msgid "Linked Accounts & Drives"
+msgstr ""
+
+#: panels_system.cpp:1271
+msgid "Service Accounts (GNOME Online Accounts)"
+msgstr ""
+
+#: panels_system.cpp:1273
+msgid "Cloud Drives (Pulsar Cloud / Rclone)"
+msgstr ""
+
+#: tag_manager.cpp:44
+msgid "Red"
+msgstr ""
+
+#: tag_manager.cpp:45
+msgid "Orange"
+msgstr ""
+
+#: tag_manager.cpp:46
+msgid "Yellow"
+msgstr ""
+
+#: tag_manager.cpp:47
+msgid "Green"
+msgstr ""
+
+#: tag_manager.cpp:48
+msgid "Blue"
+msgstr ""
+
+#: tag_manager.cpp:49
+msgid "Purple"
+msgstr ""
+
+#: tag_manager.cpp:50
+msgid "Gray"
+msgstr ""
+
+#: theme.cpp:176
+msgid "Graphite"
+msgstr ""
+
+#: toolbar.cpp:148
+msgid "More Actions"
+msgstr ""
+
+#: ui.cpp:21
+msgid "Not available on this system"
+msgstr ""
+
+#: ui.cpp:23
+msgid "Locked or not writable"
+msgstr ""
+
+#: ui.cpp:23
+msgid "Read-only mode"
+msgstr ""
+
+#: ui.cpp:471
+msgid "Read-only mode — system settings will not be changed"
+msgstr ""
+
+#: ui.cpp:543
+msgid "No Results"
+msgstr ""
+
+#: views.cpp:737
+msgid "Information"
+msgstr ""
+
+#: views.cpp:744
+msgid "Dimensions"
+msgstr ""
+
+#: volumes.cpp:30
+msgid "Cannot connect to disk service."
+msgstr ""
+
+#: volumes.cpp:49 volumes.cpp:78 volumes.cpp:154
+msgid "The device is disconnected. Please reconnect and try again."
+msgstr ""
+
+#: volumes.cpp:53
+msgid "This disk cannot be safely ejected."
+msgstr ""
+
+#: volumes.cpp:60
+msgid "This device contains a system partition in use and cannot be ejected."
+msgstr ""
+
+#: volumes.cpp:73
+msgid "The device is busy. Please close any files or apps using it and try again."
+msgstr ""
+
+#: volumes.cpp:75
+msgid "Authentication is required to perform this action."
+msgstr ""
+
+#: volumes.cpp:77
+msgid "Disk service is unavailable. Please install and start UDisks2."
+msgstr ""
+
+#: volumes.cpp:79
+msgid "The file system or operation is not supported."
+msgstr ""
+
+#: volumes.cpp:80
+msgid "Disk operation failed. Please check the connection."
+msgstr ""
+
+#: volumes.cpp:116
+msgid "Untitled Disk"
+msgstr ""
+
+#: volumes.cpp:156
+msgid "This partition cannot be mounted."
+msgstr ""
+
+#: widgets.cpp:485
+msgid "Inspect…"
+msgstr ""
+
+#: widgets.cpp:496
+msgid "Copy PID"
+msgstr ""
+
+#: widgets.cpp:499
+msgid "Copy Command"
 msgstr ""

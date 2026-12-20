@@ -345,6 +345,12 @@ build_single_package() {
         fi
     fi
     
+    # Traducciones: compila po/*.po a usr/share/locale (y rellena los .desktop), po/ no viaja en el paquete
+    if [ -f "$source_folder/po/i18n.json" ]; then
+        echo "🌐 Compilando traducciones..."
+        python3 "$PKG_DIR/i18n/pulsar-i18n" build "$(basename "$source_folder")" "$STAGING_DIR/$name"
+    fi
+
     # Hook de preparación
     local prepare_hook="$source_folder/prepare-assets.sh"
     if [ -f "$prepare_hook" ]; then

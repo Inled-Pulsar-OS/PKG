@@ -1,0 +1,17 @@
+name: i18n
+
+on:
+  pull_request:
+    paths: ['**/po/**', 'i18n/**', '**/*.py', '**/*.js', '**/*.cpp', '**/*.hpp', '**/*.rs', '**/*.desktop']
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gettext python3
+      - name: Catalogues valid, templates up to date
+        run: python3 i18n/pulsar-i18n check
+      - name: Status
+        run: python3 i18n/pulsar-i18n status

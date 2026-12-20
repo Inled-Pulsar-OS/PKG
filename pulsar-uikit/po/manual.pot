@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. TRANSLATORS: text that the program builds at run time is translated by matching its START (prefix) or END (suffix).
+
+msgctxt "prefix"
+msgid "Couldn't change “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Couldn't join “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Connected to “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Discoverable as “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Enter the password for “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Forget “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Remove “"
+msgstr ""
+
+msgctxt "prefix"
+msgid "Built-in display · "
+msgstr ""
+
+msgctxt "prefix"
+msgid "Reverting in "
+msgstr ""
+
+msgctxt "prefix"
+msgid "Error: "
+msgstr ""
+
+msgctxt "prefix"
+msgid "Every "
+msgstr ""
+
+msgctxt "prefix"
+msgid "Shortcuts: "
+msgstr ""
+
+msgctxt "prefix"
+msgid "Desktop "
+msgstr ""
+
+msgctxt "suffix"
+msgid " — Settings"
+msgstr ""
+
+msgctxt "suffix"
+msgid " — Recommended"
+msgstr ""
+
+msgctxt "suffix"
+msgid " · Administrator"
+msgstr ""
+
+msgctxt "suffix"
+msgid " · Standard account"
+msgstr ""
+
+msgctxt "suffix"
+msgid " · not available"
+msgstr ""
+
+msgctxt "suffix"
+msgid " remaining"
+msgstr ""
+
+msgctxt "suffix"
+msgid "% battery"
+msgstr ""
+
+msgctxt "suffix"
+msgid " seconds."
+msgstr ""
+
+msgctxt "suffix"
+msgid " seconds"
+msgstr ""
+
+msgctxt "suffix"
+msgid " second"
+msgstr ""
+
+msgctxt "suffix"
+msgid " minutes"
+msgstr ""
+
+msgctxt "suffix"
+msgid " minute"
+msgstr ""
+
+msgctxt "suffix"
+msgid " hours"
+msgstr ""
+
+msgctxt "suffix"
+msgid " hour"
+msgstr ""
+
+msgctxt "suffix"
+msgid " days"
+msgstr ""
+
+msgctxt "suffix"
+msgid " day"
+msgstr ""
+
+msgctxt "suffix"
+msgid " lines"
+msgstr ""
