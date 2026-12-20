@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsar-circle-to-search (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsar-circle-to-search package.
@@ -28,295 +29,295 @@ msgstr "Sayri AI、Google Lens、OCRテキスト抽出で画面コンテンツ�
 
 #: usr/share/applications/pulsar-circle-to-search.desktop:37
 msgid "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr ""
+msgstr "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;サークル;スクリーンショット;"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:538
 msgid "Ask Sayri"
-msgstr ""
+msgstr "Sayriに質問"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:572
 msgid "Search with Google"
-msgstr ""
+msgstr "Googleで検索"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:593
 msgid "Copy Text"
-msgstr ""
+msgstr "テキストをコピー"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:749
 msgid "Opening Sayri with selection..."
-msgstr ""
+msgstr "選択範囲でSayriを開いています…"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:809
 msgid "Uploading screenshot..."
-msgstr ""
+msgstr "スクリーンショットをアップロード中…"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:812
 #, javascript-format
 msgid "Upload failed: %s"
-msgstr ""
+msgstr "アップロードに失敗しました: %s"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:817
 msgid "Failed to prepare screenshot for upload."
-msgstr ""
+msgstr "アップロード用のスクリーンショットを準備できませんでした。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:828
 msgid "Switch to selection mode to scan QR."
-msgstr ""
+msgstr "QRをスキャンするには選択モードに切り替えてください。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:884
 msgid "Content copied to clipboard."
-msgstr ""
+msgstr "内容をクリップボードにコピーしました。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:887
 msgid "No QR code found in selection."
-msgstr ""
+msgstr "選択範囲にQRコードが見つかりません。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:892
 msgid "Failed to prepare selection for scanning."
-msgstr ""
+msgstr "スキャン用の選択範囲を準備できませんでした。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:293
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:309
 msgid "Copy"
-msgstr ""
+msgstr "コピー"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:307
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:315
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:137
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:672
 msgid "No text detected in selection"
-msgstr ""
+msgstr "選択範囲にテキストが検出されませんでした"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:680
 msgid "Text copied to clipboard"
-msgstr ""
+msgstr "テキストをクリップボードにコピーしました"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:704
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/ocr.js:706
 msgid "Copied OCR text"
-msgstr ""
+msgstr "OCRテキストをコピーしました"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:13
 msgid "Fill color"
-msgstr ""
+msgstr "塗りつぶしの色"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:14
 msgid "Border color"
-msgstr ""
+msgstr "枠線の色"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:34
 msgid "Highlighting"
-msgstr ""
+msgstr "ハイライト"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:47
 msgid "Appearance"
-msgstr ""
+msgstr "外観"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:48
 msgid "Controls for OCR highlight styling in the screenshot UI."
-msgstr ""
+msgstr "スクリーンショットUIでのOCRハイライトのスタイルを設定します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:57
 msgid "Box padding"
-msgstr ""
+msgstr "ボックスの余白"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:58
 msgid "Extra room around each detected text box."
-msgstr ""
+msgstr "検出された各テキストボックスの周囲の余白です。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:65
 msgid "Corner radius"
-msgstr ""
+msgstr "角の半径"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:66
 msgid "Roundedness of the highlight shape."
-msgstr ""
+msgstr "ハイライトの形状の丸みです。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:73
 msgid "Border width"
-msgstr ""
+msgstr "枠線の太さ"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:74
 msgid "Outline thickness of each highlight box."
-msgstr ""
+msgstr "各ハイライトボックスの輪郭の太さです。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:83
 msgid "Shadow opacity"
-msgstr ""
+msgstr "影の不透明度"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:84
 msgid "Depth under the highlight boxes."
-msgstr ""
+msgstr "ハイライトボックスの下の奥行きです。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:93
 msgid "OCR"
-msgstr ""
+msgstr "OCR"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:99
 msgid "Recognition"
-msgstr ""
+msgstr "認識"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:100
 msgid "Controls for the single selected-area OCR pass."
-msgstr ""
+msgstr "選択範囲に対する1回のOCR処理を設定します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:105
 msgid "Enable OCR highlighting"
-msgstr ""
+msgstr "OCRハイライトを有効にする"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:106
 msgid "Run OCR on the active screenshot selection and draw text highlights."
-msgstr ""
+msgstr "現在のスクリーンショットの選択範囲にOCRを実行し、テキストをハイライト表示します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:113
 msgid "OCR confidence"
-msgstr ""
+msgstr "OCRの信頼度"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:114
 msgid "Lower values catch more text but increase false positives."
-msgstr ""
+msgstr "値を下げるとより多くのテキストを検出しますが、誤検出が増えます。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:121
 msgid "OCR max edge"
-msgstr ""
+msgstr "OCRの最大辺"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:122
 msgid "Higher values improve selected-area accuracy but cost more CPU."
-msgstr ""
+msgstr "値を上げると選択範囲の精度が向上しますが、CPU負荷が高くなります。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:130
 msgid "Close after copying"
-msgstr ""
+msgstr "コピー後に閉じる"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:131
 msgid "Close the screenshot tool automatically once OCR text is copied."
-msgstr ""
+msgstr "OCRテキストをコピーしたら、スクリーンショットツールを自動的に閉じます。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:143
 msgid "Search Settings"
-msgstr ""
+msgstr "検索設定"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:144
 msgid "Configure how search results are handled."
-msgstr ""
+msgstr "検索結果の扱い方を設定します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:149
 msgid "Search Engine"
-msgstr ""
+msgstr "検索エンジン"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:150
 msgid "Preferred engine for looking up OCR text."
-msgstr ""
+msgstr "OCRテキストの検索に使用するエンジンです。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:167
 msgid "Screenshot Actions"
-msgstr ""
+msgstr "スクリーンショットのアクション"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:168
 msgid "Choose which extra buttons appear in the screenshot UI."
-msgstr ""
+msgstr "スクリーンショットUIに表示する追加ボタンを選択します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:173
 msgid "Show Google Lens button"
-msgstr ""
+msgstr "Google Lensボタンを表示"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:174
 msgid "Display the Google Lens upload button beside the screenshot controls."
-msgstr ""
+msgstr "スクリーンショットのコントロールの横にGoogle Lensのアップロードボタンを表示します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:180
 msgid "Show QR code button"
-msgstr ""
+msgstr "QRコードボタンを表示"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:181
 msgid "Display the QR scanning button in the screenshot controls."
-msgstr ""
+msgstr "スクリーンショットのコントロールにQRスキャンボタンを表示します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:187
 msgid "Shake"
-msgstr ""
+msgstr "シェイク"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:193
 msgid "Shake to search"
-msgstr ""
+msgstr "シェイクして検索"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:194
 msgid "Move the mouse rapidly from side to side to open the search overlay."
-msgstr ""
+msgstr "マウスを左右にすばやく動かすと、検索オーバーレイが開きます。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:199
 msgid "Enable shake detection"
-msgstr ""
+msgstr "シェイク検出を有効にする"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:200
 msgid "Open the overlay when the pointer is shaken quickly."
-msgstr ""
+msgstr "ポインタをすばやく揺らしたときにオーバーレイを開きます。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:206
 msgid "Disable with external mouse"
-msgstr ""
+msgstr "外部マウスでは無効にする"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:207
 msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
-msgstr ""
+msgstr "物理マウスでの誤作動を防ぐため、トラックパッドでのみシェイクを許可します。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:214
 msgid "Sensitivity"
-msgstr ""
+msgstr "感度"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
 msgid "Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard."
-msgstr ""
+msgstr "値を上げると、小さな動きでも反応します。10 = 軽く揺らす、1 = 非常に強く揺らす必要があります。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:251
 msgid "Install to enable OCR highlighting and QR scanning."
-msgstr ""
+msgstr "OCRハイライトとQRスキャンを有効にするには、インストールしてください。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:253
 msgid "Install to enable OCR highlighting."
-msgstr ""
+msgstr "OCRハイライトを有効にするには、インストールしてください。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:255
 msgid "Install to enable QR scanning."
-msgstr ""
+msgstr "QRスキャンを有効にするには、インストールしてください。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:258
 msgid "Runtime Dependencies"
-msgstr ""
+msgstr "実行時の依存関係"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
 msgid "Available"
-msgstr ""
+msgstr "利用可能"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
 msgid "Missing"
-msgstr ""
+msgstr "見つかりません"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:263
 #, javascript-format
 msgid "Optional tool missing: %s"
-msgstr ""
+msgstr "オプションのツールが見つかりません: %s"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:295
 msgid "OCR languages"
-msgstr ""
+msgstr "OCRの言語"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:285
 #, javascript-format
 msgid "No Tesseract language data found in %s."
-msgstr ""
+msgstr "%sにTesseractの言語データが見つかりません。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:337
 msgid "Alpha is supported. Changes apply immediately."
-msgstr ""
+msgstr "アルファ値に対応しています。変更はすぐに反映されます。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:351
 msgid "Reset to default"
-msgstr ""
+msgstr "初期設定に戻す"

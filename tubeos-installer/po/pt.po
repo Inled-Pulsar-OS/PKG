@@ -1,0 +1,506 @@
+# Machine translation: review welcome
+# Translations for tubeos-installer (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the tubeos-installer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: tubeos-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/bin/tubeos-banner:32
+msgid "Web Access URL:"
+msgstr "URL de acesso pela web:"
+
+#: usr/bin/tubeos-banner:35
+msgid "Scan this QR code with your mobile camera:"
+msgstr "Leia este código QR com a câmera do celular:"
+
+#: usr/bin/tubeos-banner:54
+msgid "Management Commands:"
+msgstr "Comandos de gerenciamento:"
+
+#: usr/bin/tubeos-banner:55
+msgid "Tube OS CLI tools"
+msgstr "Ferramentas de linha de comando do Tube OS"
+
+#: usr/bin/tubeos-banner:56
+msgid "Installer logs"
+msgstr "Registros do instalador"
+
+#: usr/share/tubeos-installer/server.py:332
+msgid "Initializing Tube OS Installation"
+msgstr "Iniciando a instalação do Tube OS"
+
+#: usr/share/tubeos-installer/server.py:357
+msgid "Partitioning target storage"
+msgstr "Particionando o armazenamento de destino"
+
+#: usr/share/tubeos-installer/server.py:377
+msgid "Formatting file systems"
+msgstr "Formatando os sistemas de arquivos"
+
+#: usr/share/tubeos-installer/server.py:393
+msgid "Mounting target file system"
+msgstr "Montando o sistema de arquivos de destino"
+
+#: usr/share/tubeos-installer/server.py:460
+msgid "Copying base system files to disk..."
+msgstr "Copiando os arquivos do sistema base para o disco..."
+
+#: usr/share/tubeos-installer/server.py:495
+#, python-brace-format
+msgid "Copying system files to disk ({pct}% · {speed})"
+msgstr "Copiando os arquivos do sistema para o disco ({pct}% · {speed})"
+
+#: usr/share/tubeos-installer/server.py:509
+msgid "Configuring chroot environment"
+msgstr "Configurando o ambiente chroot"
+
+#: usr/share/tubeos-installer/server.py:523
+#, python-brace-format
+msgid "Downloading & installing edition packages: {edition}"
+msgstr "Baixando e instalando os pacotes da edição: {edition}"
+
+#: usr/share/tubeos-installer/server.py:527
+msgid "Configuring user accounts & privileges"
+msgstr "Configurando contas de usuário e privilégios"
+
+#: usr/share/tubeos-installer/server.py:603
+#, python-brace-format
+msgid "Configuring interface for edition: {edition}"
+msgstr "Configurando a interface da edição: {edition}"
+
+#: usr/share/tubeos-installer/server.py:894
+msgid "Configuring system locale, timezone and hostname"
+msgstr "Configurando localidade, fuso horário e nome do host do sistema"
+
+#: usr/share/tubeos-installer/server.py:995
+msgid "Regenerating initramfs for installed storage"
+msgstr "Regenerando o initramfs para o armazenamento instalado"
+
+#: usr/share/tubeos-installer/server.py:1020
+msgid "Installing and generating bootloader configuration"
+msgstr "Instalando e gerando a configuração do gerenciador de boot"
+
+#: usr/share/tubeos-installer/server.py:1126
+msgid "Generating filesystem table (fstab)"
+msgstr "Gerando a tabela de sistemas de arquivos (fstab)"
+
+#: usr/share/tubeos-installer/server.py:1186
+msgid "Cleaning up and synchronizing disk writes"
+msgstr "Limpando e sincronizando as gravações em disco"
+
+#: usr/share/tubeos-installer/server.py:1190
+msgid "Installation Complete"
+msgstr "Instalação Concluída"
+
+#: usr/share/tubeos-installer/server.py:1298
+msgid "Plasma Bigscreen + CasaOS"
+msgstr "Plasma Bigscreen + CasaOS"
+
+#: usr/share/tubeos-installer/server.py:1300
+msgid "KDE Plasma Bigscreen 10-foot TV interface (100% remote/gamepad navigation) alongside background CasaOS Docker, Nextcloud, and NAS services."
+msgstr "Interface de TV KDE Plasma Bigscreen para ver de longe (navegação 100% por controle remoto/gamepad) junto com os serviços CasaOS Docker, Nextcloud e NAS em segundo plano."
+
+#: usr/share/tubeos-installer/server.py:1305
+msgid "Plasma Bigscreen"
+msgstr "Plasma Bigscreen"
+
+#: usr/share/tubeos-installer/server.py:1307
+msgid "KDE Plasma Bigscreen interface designed for big-screen televisions, remotes, gamepads, and media apps."
+msgstr "Interface KDE Plasma Bigscreen criada para televisores de tela grande, controles remotos, gamepads e apps de mídia."
+
+#: usr/share/tubeos-installer/server.py:1312
+msgid "CasaOS Server"
+msgstr "Servidor CasaOS"
+
+#: usr/share/tubeos-installer/server.py:1314
+msgid "Headless home server and personal cloud without a local GUI. Web dashboard on port 80 for Docker containers, Jellyfin, and storage."
+msgstr "Servidor doméstico e nuvem pessoal sem interface gráfica local. Painel web na porta 80 para contêineres Docker, Jellyfin e armazenamento."
+
+#: usr/share/tubeos-installer/server.py:1325
+msgid "Tube OS (TV) + CasaOS (Server)"
+msgstr "Tube OS (TV) + CasaOS (Servidor)"
+
+#: usr/share/tubeos-installer/server.py:1327
+msgid "Complete living room experience: tvOS-style Smart TV interface with TV remote navigation + CasaOS web dashboard on port 80 for Docker, Nextcloud, and NAS."
+msgstr "Experiência completa para a sala: interface de Smart TV no estilo tvOS com navegação por controle remoto + painel web do CasaOS na porta 80 para Docker, Nextcloud e NAS."
+
+#: usr/share/tubeos-installer/server.py:1332
+msgid "Tube OS (Standalone Smart TV)"
+msgstr "Tube OS (Smart TV Independente)"
+
+#: usr/share/tubeos-installer/server.py:1334
+msgid "Fast and lightweight 10-foot media center interface: live IPTV channels worldwide, IMDb movie & series catalog, app launcher, and virtual keyboard."
+msgstr "Interface de central de mídia rápida e leve para ver de longe: canais IPTV ao vivo do mundo todo, catálogo de filmes e séries do IMDb, inicializador de apps e teclado virtual."
+
+#: usr/share/tubeos-installer/server.py:1339
+msgid "CasaOS Server (Headless / Cloud)"
+msgstr "Servidor CasaOS (Sem Interface / Nuvem)"
+
+#: usr/share/tubeos-installer/server.py:1341
+msgid "Dedicated headless home server. Web dashboard on port 80 to manage Docker containers, disks, and backups without a local desktop interface."
+msgstr "Servidor doméstico dedicado, sem interface gráfica. Painel web na porta 80 para gerenciar contêineres Docker, discos e backups sem uma interface de desktop local."
+
+#: usr/share/tubeos-installer/server.py:1455
+msgid "Installation already in progress"
+msgstr "Instalação já em andamento"
+
+#: usr/share/tubeos-installer/static/app.js:59
+msgid "Configuration"
+msgstr "Configuração"
+
+#: usr/share/tubeos-installer/static/app.js:59
+msgid "Destination Disk"
+msgstr "Disco de Destino"
+
+#: usr/share/tubeos-installer/static/app.js:59
+#: usr/share/tubeos-installer/static/app.js:653
+msgid "Edition"
+msgstr "Edição"
+
+#: usr/share/tubeos-installer/static/app.js:59
+msgid "Installer"
+msgstr "Instalador"
+
+#: usr/share/tubeos-installer/static/app.js:59
+msgid "Network"
+msgstr "Rede"
+
+#: usr/share/tubeos-installer/static/app.js:59
+msgid "Summary"
+msgstr "Resumo"
+
+#: usr/share/tubeos-installer/static/app.js:60
+msgid "Checking network connectivity..."
+msgstr "Verificando a conectividade de rede..."
+
+#: usr/share/tubeos-installer/static/app.js:60
+msgid "Network Connection"
+msgstr "Conexão de Rede"
+
+#: usr/share/tubeos-installer/static/app.js:60
+msgid "Verify network and package mirror connectivity."
+msgstr "Verifique a conectividade com a rede e com os espelhos de pacotes."
+
+#: usr/share/tubeos-installer/static/app.js:61
+msgid "Available Wi-Fi Networks"
+msgstr "Redes Wi-Fi Disponíveis"
+
+#: usr/share/tubeos-installer/static/app.js:61
+msgid "Join"
+msgstr "Conectar"
+
+#: usr/share/tubeos-installer/static/app.js:61
+msgid "Password"
+msgstr "Senha"
+
+#: usr/share/tubeos-installer/static/app.js:62
+msgid "Partitioning Method"
+msgstr "Método de Particionamento"
+
+#: usr/share/tubeos-installer/static/app.js:62
+msgid "Scanning storage drives..."
+msgstr "Procurando unidades de armazenamento..."
+
+#: usr/share/tubeos-installer/static/app.js:62
+msgid "Select target storage drive and partitioning scheme."
+msgstr "Selecione a unidade de armazenamento de destino e o esquema de particionamento."
+
+#: usr/share/tubeos-installer/static/app.js:63
+msgid "Create GPT layout with automated ESP and Root partitions."
+msgstr "Cria um layout GPT com partições ESP e raiz automáticas."
+
+#: usr/share/tubeos-installer/static/app.js:63
+msgid "Erase Disk & Clean Install"
+msgstr "Apagar Disco e Fazer Instalação Limpa"
+
+#: usr/share/tubeos-installer/static/app.js:64
+msgid "Install onto a specific partition while preserving other operating systems."
+msgstr "Instala em uma partição específica, preservando os outros sistemas operacionais."
+
+#: usr/share/tubeos-installer/static/app.js:64
+msgid "Manual / Existing Partition"
+msgstr "Partição Manual / Existente"
+
+#: usr/share/tubeos-installer/static/app.js:65
+msgid "Btrfs (ZSTD Compression)"
+msgstr "Btrfs (Compressão ZSTD)"
+
+#: usr/share/tubeos-installer/static/app.js:65
+msgid "Ext4 (Standard)"
+msgstr "Ext4 (Padrão)"
+
+#: usr/share/tubeos-installer/static/app.js:65
+#: usr/share/tubeos-installer/static/app.js:649
+msgid "Filesystem"
+msgstr "Sistema de Arquivos"
+
+#: usr/share/tubeos-installer/static/app.js:65
+msgid "Target Partition"
+msgstr "Partição de Destino"
+
+#: usr/share/tubeos-installer/static/app.js:66
+msgid "Choose your living room TV interface and CasaOS home server configuration profile."
+msgstr "Escolha a interface de TV da sua sala e o perfil de configuração do servidor doméstico CasaOS."
+
+#: usr/share/tubeos-installer/static/app.js:66
+msgid "Select Interface & Edition"
+msgstr "Selecionar Interface e Edição"
+
+#: usr/share/tubeos-installer/static/app.js:67
+msgid "Loading editions..."
+msgstr "Carregando edições..."
+
+#: usr/share/tubeos-installer/static/app.js:67
+msgid "User & System Configuration"
+msgstr "Configuração do Usuário e do Sistema"
+
+#: usr/share/tubeos-installer/static/app.js:68
+msgid "Configure administrative user account, device name, and locale settings."
+msgstr "Configure a conta de usuário administrador, o nome do dispositivo e os ajustes de localidade."
+
+#: usr/share/tubeos-installer/static/app.js:69
+msgid "Device Name (Hostname)"
+msgstr "Nome do Dispositivo (Hostname)"
+
+#: usr/share/tubeos-installer/static/app.js:69
+msgid "Keyboard Layout"
+msgstr "Layout do Teclado"
+
+#: usr/share/tubeos-installer/static/app.js:69
+msgid "System Language & Region"
+msgstr "Idioma e Região do Sistema"
+
+#: usr/share/tubeos-installer/static/app.js:69
+msgid "Timezone"
+msgstr "Fuso Horário"
+
+#: usr/share/tubeos-installer/static/app.js:69
+msgid "Username"
+msgstr "Nome de Usuário"
+
+#: usr/share/tubeos-installer/static/app.js:70
+msgid "Installation Summary"
+msgstr "Resumo da Instalação"
+
+#: usr/share/tubeos-installer/static/app.js:70
+msgid "Installing Tube OS"
+msgstr "Instalando o Tube OS"
+
+#: usr/share/tubeos-installer/static/app.js:70
+msgid "Review the configuration before writing to disk."
+msgstr "Revise a configuração antes de gravar no disco."
+
+#: usr/share/tubeos-installer/static/app.js:71
+msgid "Executing tasks"
+msgstr "Executando tarefas"
+
+#: usr/share/tubeos-installer/static/app.js:71
+msgid "Initializing environment..."
+msgstr "Iniciando o ambiente..."
+
+#. TRANSLATORS: HTML, keep the <strong> tags and write "&amp;" for an ampersand
+#: usr/share/tubeos-installer/static/app.js:73
+msgid "Tube OS has been installed. Upon restarting, your system boots into KDE Plasma Bigscreen on TV and serves the welcome wizard &amp; CasaOS at <strong>http://tubeos.local</strong>."
+msgstr "O Tube OS foi instalado. Após reiniciar, o sistema inicia no KDE Plasma Bigscreen na TV e disponibiliza o assistente de boas-vindas e o CasaOS em <strong>http://tubeos.local</strong>."
+
+#: usr/share/tubeos-installer/static/app.js:74
+msgid "Restart Device"
+msgstr "Reiniciar Dispositivo"
+
+#: usr/share/tubeos-installer/static/app.js:74
+msgid "Welcome to Tube OS"
+msgstr "Bem-vindo ao Tube OS"
+
+#: usr/share/tubeos-installer/static/app.js:75
+msgid "Your home server, CasaOS app ecosystem, and Plasma Bigscreen TV interface are ready."
+msgstr "Seu servidor doméstico, o ecossistema de apps do CasaOS e a interface de TV Plasma Bigscreen estão prontos."
+
+#: usr/share/tubeos-installer/static/app.js:76
+msgid "Re-import your Docker containers, databases, and compose projects."
+msgstr "Reimporte seus contêineres Docker, bancos de dados e projetos compose."
+
+#: usr/share/tubeos-installer/static/app.js:76
+msgid "Restore Containers & Data with DockerMigrate"
+msgstr "Restaurar Contêineres e Dados com o DockerMigrate"
+
+#: usr/share/tubeos-installer/static/app.js:77
+msgid "Ready on :8070"
+msgstr "Pronto em :8070"
+
+#. TRANSLATORS: HTML, keep the <strong> tags
+#: usr/share/tubeos-installer/static/app.js:79
+msgid "Did you migrate from another machine or create a backup before installing? <strong>DockerMigrate</strong> is running and ready to import your container archives, volume snapshots, and stacks into this Tube OS system."
+msgstr "Você migrou de outra máquina ou criou um backup antes de instalar? O <strong>DockerMigrate</strong> está em execução e pronto para importar seus arquivos de contêineres, instantâneos de volumes e stacks para este sistema Tube OS."
+
+#: usr/share/tubeos-installer/static/app.js:80
+msgid "Open DockerMigrate (Port 8070)"
+msgstr "Abrir o DockerMigrate (Porta 8070)"
+
+#: usr/share/tubeos-installer/static/app.js:80
+msgid "Ready to explore your dashboard?"
+msgstr "Pronto para explorar seu painel?"
+
+#: usr/share/tubeos-installer/static/app.js:80
+msgid "View Migration Instructions"
+msgstr "Ver Instruções de Migração"
+
+#: usr/share/tubeos-installer/static/app.js:81
+msgid "Launch CasaOS to manage applications, explore the App Store, configure network storage, and monitor system resources."
+msgstr "Abra o CasaOS para gerenciar aplicativos, explorar a App Store, configurar o armazenamento em rede e monitorar os recursos do sistema."
+
+#: usr/share/tubeos-installer/static/app.js:82
+msgid "Back"
+msgstr "Voltar"
+
+#: usr/share/tubeos-installer/static/app.js:82
+#: usr/share/tubeos-installer/static/app.js:322
+msgid "Continue"
+msgstr "Continuar"
+
+#: usr/share/tubeos-installer/static/app.js:82
+msgid "Open CasaOS Dashboard"
+msgstr "Abrir o Painel do CasaOS"
+
+#: usr/share/tubeos-installer/static/app.js:164
+msgid "Welcome Wizard"
+msgstr "Assistente de Boas-Vindas"
+
+#: usr/share/tubeos-installer/static/app.js:172
+msgid "Welcome"
+msgstr "Boas-vindas"
+
+#: usr/share/tubeos-installer/static/app.js:203
+msgid "Launching Tube OS / CasaOS Dashboard..."
+msgstr "Abrindo o painel do Tube OS / CasaOS..."
+
+#: usr/share/tubeos-installer/static/app.js:204
+msgid "Starting services and opening dashboard..."
+msgstr "Iniciando os serviços e abrindo o painel..."
+
+#: usr/share/tubeos-installer/static/app.js:319
+msgid "Install Tube OS"
+msgstr "Instalar o Tube OS"
+
+#: usr/share/tubeos-installer/static/app.js:337
+msgid "{distro} Base"
+msgstr "Base {distro}"
+
+#: usr/share/tubeos-installer/static/app.js:341
+msgid "Web UI: {url}"
+msgstr "Interface web: {url}"
+
+#: usr/share/tubeos-installer/static/app.js:363
+msgid "Connected to Internet"
+msgstr "Conectado à Internet"
+
+#: usr/share/tubeos-installer/static/app.js:363
+msgid "Host Address: {ip} (tubeos.local)"
+msgstr "Endereço do host: {ip} (tubeos.local)"
+
+#: usr/share/tubeos-installer/static/app.js:363
+msgid "Repositories are accessible. Ready for installation."
+msgstr "Os repositórios estão acessíveis. Pronto para instalar."
+
+#: usr/share/tubeos-installer/static/app.js:368
+msgid "Network Connected"
+msgstr "Rede Conectada"
+
+#: usr/share/tubeos-installer/static/app.js:368
+msgid "Verifying repository mirrors..."
+msgstr "Verificando os espelhos dos repositórios..."
+
+#: usr/share/tubeos-installer/static/app.js:373
+msgid "An active internet connection is required to install components. Connect to Wi-Fi below or plug in an Ethernet cable."
+msgstr "É necessária uma conexão ativa com a internet para instalar os componentes. Conecte-se a uma rede Wi-Fi abaixo ou ligue um cabo Ethernet."
+
+#: usr/share/tubeos-installer/static/app.js:373
+msgid "No Internet Connection"
+msgstr "Sem Conexão com a Internet"
+
+#: usr/share/tubeos-installer/static/app.js:389
+msgid "No Wi-Fi networks found. Connect an Ethernet cable."
+msgstr "Nenhuma rede Wi-Fi encontrada. Conecte um cabo Ethernet."
+
+#: usr/share/tubeos-installer/static/app.js:437
+msgid "No installable storage drives found."
+msgstr "Nenhuma unidade de armazenamento instalável encontrada."
+
+#: usr/share/tubeos-installer/static/app.js:485
+msgid "No partitions found on this drive"
+msgstr "Nenhuma partição encontrada nesta unidade"
+
+#: usr/share/tubeos-installer/static/app.js:578
+msgid "Global / UTC"
+msgstr "Global / UTC"
+
+#: usr/share/tubeos-installer/static/app.js:645
+msgid "Target Drive"
+msgstr "Unidade de Destino"
+
+#: usr/share/tubeos-installer/static/app.js:646
+msgid "Erase & Clean GPT"
+msgstr "Apagar e Criar GPT Limpa"
+
+#: usr/share/tubeos-installer/static/app.js:646
+msgid "Partition {name}"
+msgstr "Partição {name}"
+
+#: usr/share/tubeos-installer/static/app.js:657
+msgid "Hostname"
+msgstr "Nome do host"
+
+#: usr/share/tubeos-installer/static/app.js:661
+msgid "Admin User"
+msgstr "Usuário Administrador"
+
+#: usr/share/tubeos-installer/static/app.js:665
+msgid "Language & Region"
+msgstr "Idioma e Região"
+
+#: usr/share/tubeos-installer/static/app.js:669
+msgid "Timezone & Layout"
+msgstr "Fuso Horário e Layout"
+
+#: usr/share/tubeos-installer/static/app.js:691
+msgid "Installation failed to start: {error}"
+msgstr "Falha ao iniciar a instalação: {error}"
+
+#: usr/share/tubeos-installer/static/app.js:691
+msgid "Unknown error"
+msgstr "Erro desconhecido"
+
+#: usr/share/tubeos-installer/static/app.js:707
+msgid "Processing..."
+msgstr "Processando..."
+
+#: usr/share/tubeos-installer/static/app.js:722
+msgid "Error: {error}"
+msgstr "Erro: {error}"
+
+#: usr/share/tubeos-installer/static/app.js:739
+msgid "Restarting Tube OS..."
+msgstr "Reiniciando o Tube OS..."
+
+#: usr/share/tubeos-installer/static/app.js:741
+msgid "Your system is restarting. Waiting for the system and CasaOS services to come online..."
+msgstr "Seu sistema está reiniciando. Aguardando o sistema e os serviços do CasaOS ficarem online..."
+
+#: usr/share/tubeos-installer/static/app.js:744
+msgid "Open Dashboard"
+msgstr "Abrir Painel"
+
+#: usr/share/tubeos-installer/static/app.js:779
+#: usr/share/tubeos-installer/static/app.js:793
+msgid "Tube OS is online! Loading CasaOS..."
+msgstr "O Tube OS está online! Carregando o CasaOS..."

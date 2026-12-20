@@ -1,0 +1,130 @@
+# Machine translation: review welcome
+# Translations for pulsaros-airpods (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-airpods package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-airpods\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: gnome-shell-extension/indicator.js:58
+msgid "Off"
+msgstr "Désactivé"
+
+#: gnome-shell-extension/indicator.js:59
+msgid "Noise Cancellation"
+msgstr "Réduction du bruit active"
+
+#: gnome-shell-extension/indicator.js:60
+msgid "Transparency"
+msgstr "Transparence"
+
+#: gnome-shell-extension/indicator.js:61
+msgid "Adaptive"
+msgstr "Adaptatif"
+
+#: gnome-shell-extension/indicator.js:130
+#: gnome-shell-extension/indicator.js:277
+msgid "Left"
+msgstr "Gauche"
+
+#: gnome-shell-extension/indicator.js:131
+#: gnome-shell-extension/indicator.js:277
+msgid "Right"
+msgstr "Droit"
+
+#: gnome-shell-extension/indicator.js:132
+#: gnome-shell-extension/indicator.js:277
+msgid "Case"
+msgstr "Boîtier"
+
+#: gnome-shell-extension/indicator.js:133
+#: gnome-shell-extension/indicator.js:277
+msgid "Battery"
+msgstr "Batterie"
+
+#: gnome-shell-extension/indicator.js:160
+msgid "Noise level"
+msgstr "Niveau de bruit"
+
+#: gnome-shell-extension/indicator.js:169
+msgid "Conversation Awareness"
+msgstr "Détection des conversations"
+
+#: gnome-shell-extension/indicator.js:176
+msgid "One-Bud ANC"
+msgstr "Réduction du bruit avec un seul écouteur"
+
+#: gnome-shell-extension/indicator.js:183
+msgid "Ear detection"
+msgstr "Détection d’oreille"
+
+#: gnome-shell-extension/indicator.js:185
+msgid "Pause when one earbud is removed"
+msgstr "Mettre en pause quand un écouteur est retiré"
+
+#: gnome-shell-extension/indicator.js:186
+msgid "Pause when both earbuds are removed"
+msgstr "Mettre en pause quand les deux écouteurs sont retirés"
+
+#: gnome-shell-extension/indicator.js:187
+msgid "Never pause"
+msgstr "Ne jamais mettre en pause"
+
+#: gnome-shell-extension/indicator.js:206
+msgid "Could not reach the AirPods daemon."
+msgstr "Impossible de joindre le démon AirPods."
+
+#: gnome-shell-extension/indicator.js:282
+#: gnome-shell-extension/indicator.js:332
+msgid "Battery level not available yet."
+msgstr "Niveau de batterie pas encore disponible."
+
+#: gnome-shell-extension/indicator.js:282
+msgid "{name} connected"
+msgstr "{name} connecté"
+
+#: gnome-shell-extension/indicator.js:289
+msgid "Left AirPod"
+msgstr "AirPod gauche"
+
+#: gnome-shell-extension/indicator.js:290
+msgid "Right AirPod"
+msgstr "AirPod droit"
+
+#: gnome-shell-extension/indicator.js:291
+msgid "AirPods case"
+msgstr "Boîtier des AirPods"
+
+#: gnome-shell-extension/indicator.js:295
+msgid "{name} battery low"
+msgstr "Batterie de {name} faible"
+
+#: gnome-shell-extension/indicator.js:296
+msgid "{level}% remaining. Charge soon."
+msgstr "{level} % restant. Pensez à recharger."
+
+#: gnome-shell-extension/indicator.js:346
+msgid "Charging"
+msgstr "En charge"
+
+#: gnome-shell-extension/indicator.js:347
+msgid "In ear"
+msgstr "Dans l’oreille"
+
+#: gnome-shell-extension/indicator.js:352
+msgid "Open"
+msgstr "Ouvert"
+
+#: gnome-shell-extension/indicator.js:353
+msgid "Closed"
+msgstr "Fermé"

@@ -1,0 +1,553 @@
+# Machine translation: review welcome
+# Translations for pulsar-store (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-store package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-store\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/share/applications/es.inled.PulsarStore.desktop:2
+#: usr/share/applications/pulsar-store.desktop:2
+msgid "Pulsar Store"
+msgstr "Pulsar Store"
+
+#: usr/share/applications/es.inled.PulsarStore.desktop:3
+#: usr/share/applications/pulsar-store.desktop:3
+msgid "Discover and install apps, GNOME extensions, and Sayri AI plugins"
+msgstr "Descubra e instale apps, extensões do GNOME e plugins do Sayri AI"
+
+#: usr/share/applications/es.inled.PulsarStore.desktop:11
+#: usr/share/applications/pulsar-store.desktop:11
+msgid "Software;App;Store;Install;Package;Flatpak;Extension;Sayri;"
+msgstr "Software;App;Loja;Instalar;Pacote;Flatpak;Extensão;Sayri;"
+
+#: usr/share/applications/pulsar-store-handler.desktop:2
+msgid "Pulsar Store URL Handler"
+msgstr "Manipulador de URLs da Pulsar Store"
+
+#: usr/share/applications/pulsar-store-handler.desktop:3
+msgid "Handles pulsar:// installation URLs"
+msgstr "Trata URLs de instalação pulsar://"
+
+#: usr/share/pulsar-store/backends/system_backend.py:51
+#, python-brace-format
+msgid "Command failed: {command}"
+msgstr "Falha no comando: {command}"
+
+#: usr/share/pulsar-store/backends/system_backend.py:171
+msgid "A .deb package cannot be installed on this Arch system (no dpkg available)."
+msgstr "Um pacote .deb não pode ser instalado neste sistema Arch (dpkg indisponível)."
+
+#: usr/share/pulsar-store/backends/system_backend.py:243
+#, python-brace-format
+msgid "Could not install dependency “{name}”:"
+msgstr "Não foi possível instalar a dependência “{name}”:"
+
+#: usr/share/pulsar-store/main.py:36
+msgid "Store"
+msgstr "Loja"
+
+#: usr/share/pulsar-store/main.py:133
+msgid "Back"
+msgstr "Voltar"
+
+#: usr/share/pulsar-store/main.py:139
+msgid "Search apps, extensions, Sayri AI…"
+msgstr "Buscar apps, extensões, Sayri AI…"
+
+#: usr/share/pulsar-store/main.py:148
+msgid "Refresh Store"
+msgstr "Atualizar Loja"
+
+#: usr/share/pulsar-store/main.py:157
+msgid "Categories"
+msgstr "Categorias"
+
+#: usr/share/pulsar-store/main.py:173
+msgid "Discover"
+msgstr "Descobrir"
+
+#: usr/share/pulsar-store/main.py:174 usr/share/pulsar-store/main.py:415
+msgid "Applications"
+msgstr "Aplicativos"
+
+#: usr/share/pulsar-store/main.py:175
+msgid "Extensions"
+msgstr "Extensões"
+
+#: usr/share/pulsar-store/main.py:176
+msgid "Sayri AI"
+msgstr "Sayri AI"
+
+#. TRANSLATORS: sidebar category listing everything that is installed
+#: usr/share/pulsar-store/main.py:178
+msgctxt "sidebar"
+msgid "Installed"
+msgstr "Instalados"
+
+#: usr/share/pulsar-store/main.py:179 usr/share/pulsar-store/main.py:1016
+msgid "Updates"
+msgstr "Atualizações"
+
+#: usr/share/pulsar-store/main.py:209
+msgid "Store Content"
+msgstr "Conteúdo da Loja"
+
+#: usr/share/pulsar-store/main.py:266
+msgid "Installing…"
+msgstr "Instalando…"
+
+#: usr/share/pulsar-store/main.py:267
+msgid "Removing…"
+msgstr "Removendo…"
+
+#: usr/share/pulsar-store/main.py:268 usr/share/pulsar-store/main.py:1058
+msgid "Updating…"
+msgstr "Atualizando…"
+
+#: usr/share/pulsar-store/main.py:269
+msgid "Working…"
+msgstr "Processando…"
+
+#: usr/share/pulsar-store/main.py:271
+#, python-brace-format
+msgid "Installing {name}…"
+msgstr "Instalando {name}…"
+
+#: usr/share/pulsar-store/main.py:272
+#, python-brace-format
+msgid "Removing {name}…"
+msgstr "Removendo {name}…"
+
+#: usr/share/pulsar-store/main.py:273
+#, python-brace-format
+msgid "Updating {name}…"
+msgstr "Atualizando {name}…"
+
+#: usr/share/pulsar-store/main.py:274
+#, python-brace-format
+msgid "Working on {name}…"
+msgstr "Processando {name}…"
+
+#: usr/share/pulsar-store/main.py:279
+#, python-brace-format
+msgid "Could not install {name}."
+msgstr "Não foi possível instalar {name}."
+
+#: usr/share/pulsar-store/main.py:280
+#, python-brace-format
+msgid "Could not remove {name}."
+msgstr "Não foi possível remover {name}."
+
+#: usr/share/pulsar-store/main.py:281
+#, python-brace-format
+msgid "Could not update {name}."
+msgstr "Não foi possível atualizar {name}."
+
+#: usr/share/pulsar-store/main.py:282
+#, python-brace-format
+msgid "The operation on {name} failed."
+msgstr "A operação em {name} falhou."
+
+#: usr/share/pulsar-store/main.py:291
+msgid "Package"
+msgstr "Pacote"
+
+#: usr/share/pulsar-store/main.py:293
+#, python-brace-format
+msgid "Installed: {name}"
+msgstr "Instalado: {name}"
+
+#: usr/share/pulsar-store/main.py:293
+#, python-brace-format
+msgid "{name} has been installed successfully."
+msgstr "{name} foi instalado com sucesso."
+
+#: usr/share/pulsar-store/main.py:294
+#, python-brace-format
+msgid "Removed: {name}"
+msgstr "Removido: {name}"
+
+#: usr/share/pulsar-store/main.py:294
+#, python-brace-format
+msgid "{name} has been removed from your system."
+msgstr "{name} foi removido do seu sistema."
+
+#: usr/share/pulsar-store/main.py:295
+#, python-brace-format
+msgid "Updated: {name}"
+msgstr "Atualizado: {name}"
+
+#: usr/share/pulsar-store/main.py:295
+#, python-brace-format
+msgid "{name} has been updated to the latest version."
+msgstr "{name} foi atualizado para a versão mais recente."
+
+#: usr/share/pulsar-store/main.py:297
+#, python-brace-format
+msgid "Completed: {name}"
+msgstr "Concluído: {name}"
+
+#: usr/share/pulsar-store/main.py:297
+#, python-brace-format
+msgid "{name}: the operation has completed."
+msgstr "{name}: a operação foi concluída."
+
+#: usr/share/pulsar-store/main.py:304
+msgid "Done"
+msgstr "Concluído"
+
+#: usr/share/pulsar-store/main.py:331
+msgid "Refreshing store catalog…"
+msgstr "Atualizando o catálogo da loja…"
+
+#: usr/share/pulsar-store/main.py:342
+msgid "Catalog updated from repository."
+msgstr "Catálogo atualizado a partir do repositório."
+
+#: usr/share/pulsar-store/main.py:414
+msgid "Discover & Highlights"
+msgstr "Descobrir e Destaques"
+
+#: usr/share/pulsar-store/main.py:416
+msgid "GNOME Shell Extensions"
+msgstr "Extensões do GNOME Shell"
+
+#: usr/share/pulsar-store/main.py:417
+msgid "Sayri AI Ecosystem"
+msgstr "Ecossistema Sayri AI"
+
+#: usr/share/pulsar-store/main.py:418
+msgid "Installed Components"
+msgstr "Componentes Instalados"
+
+#: usr/share/pulsar-store/main.py:430
+msgid "No packages available"
+msgstr "Nenhum pacote disponível"
+
+#: usr/share/pulsar-store/main.py:431
+msgid "No items found in this section from the official repository."
+msgstr "Nenhum item encontrado nesta seção do repositório oficial."
+
+#: usr/share/pulsar-store/main.py:470
+msgid "Publish your App"
+msgstr "Publique seu App"
+
+#: usr/share/pulsar-store/main.py:482
+msgid "Publish"
+msgstr "Publicar"
+
+#: usr/share/pulsar-store/main.py:495
+#, python-brace-format
+msgid "Results for “{query}”"
+msgstr "Resultados para “{query}”"
+
+#: usr/share/pulsar-store/main.py:504
+msgid "No results found"
+msgstr "Nenhum resultado encontrado"
+
+#: usr/share/pulsar-store/main.py:505
+#, python-brace-format
+msgid "No packages found matching “{query}”."
+msgstr "Nenhum pacote encontrado para “{query}”."
+
+#: usr/share/pulsar-store/main.py:548 usr/share/pulsar-store/main.py:607
+#: usr/share/pulsar-store/main.py:689
+msgid "Unnamed"
+msgstr "Sem nome"
+
+#: usr/share/pulsar-store/main.py:572 usr/share/pulsar-store/main.py:654
+#: usr/share/pulsar-store/main.py:768 usr/share/pulsar-store/main.py:798
+msgid "Installed"
+msgstr "Instalado"
+
+#. TRANSLATORS: button that downloads and installs an app, like "Get" in an app store
+#: usr/share/pulsar-store/main.py:577 usr/share/pulsar-store/main.py:659
+#: usr/share/pulsar-store/main.py:722
+msgid "GET"
+msgstr "OBTER"
+
+#: usr/share/pulsar-store/main.py:729
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#: usr/share/pulsar-store/main.py:736
+msgid "Reinstall"
+msgstr "Reinstalar"
+
+#: usr/share/pulsar-store/main.py:752
+msgid "Editions"
+msgstr "Edições"
+
+#: usr/share/pulsar-store/main.py:770
+msgid "Recommended for your system"
+msgstr "Recomendado para o seu sistema"
+
+#: usr/share/pulsar-store/main.py:804
+msgid "Install"
+msgstr "Instalar"
+
+#: usr/share/pulsar-store/main.py:834 usr/share/pulsar-store/main.py:952
+msgid "Version"
+msgstr "Versão"
+
+#: usr/share/pulsar-store/main.py:835 usr/share/pulsar-store/main.py:951
+msgid "Format"
+msgstr "Formato"
+
+#: usr/share/pulsar-store/main.py:836 usr/share/pulsar-store/main.py:953
+msgid "Community"
+msgstr "Comunidade"
+
+#: usr/share/pulsar-store/main.py:836 usr/share/pulsar-store/main.py:953
+msgid "Developer"
+msgstr "Desenvolvedor"
+
+#: usr/share/pulsar-store/main.py:838
+msgid "Security"
+msgstr "Segurança"
+
+#: usr/share/pulsar-store/main.py:841
+msgid "About"
+msgstr "Sobre"
+
+#: usr/share/pulsar-store/main.py:858
+msgid "Security Audit"
+msgstr "Auditoria de Segurança"
+
+#: usr/share/pulsar-store/main.py:861
+msgid "Audit Score"
+msgstr "Pontuação da Auditoria"
+
+#: usr/share/pulsar-store/main.py:868
+msgid "Audited By"
+msgstr "Auditado por"
+
+#. TRANSLATORS: group title, Pango markup: keep "&amp;" for an ampersand
+#: usr/share/pulsar-store/main.py:889
+msgid "Package Files &amp; Destination"
+msgstr "Arquivos do Pacote e Destino"
+
+#: usr/share/pulsar-store/main.py:906
+msgid "Documentation & Preview"
+msgstr "Documentação e Pré-visualização"
+
+#: usr/share/pulsar-store/main.py:928
+msgid "Loading README documentation from repository…"
+msgstr "Carregando a documentação README do repositório…"
+
+#: usr/share/pulsar-store/main.py:937
+#, python-brace-format
+msgid "Could not load README from {url}: {error}"
+msgstr "Não foi possível carregar o README de {url}: {error}"
+
+#: usr/share/pulsar-store/main.py:946
+msgid "Package Details"
+msgstr "Detalhes do Pacote"
+
+#: usr/share/pulsar-store/main.py:950
+msgid "Package ID"
+msgstr "ID do Pacote"
+
+#: usr/share/pulsar-store/main.py:975 usr/share/pulsar-store/main.py:1189
+msgid "Installation already in progress."
+msgstr "Instalação já em andamento."
+
+#: usr/share/pulsar-store/main.py:985
+msgid "Skill system prompt, persona & tool definitions"
+msgstr "Prompt de sistema, persona e definições de ferramentas da skill"
+
+#: usr/share/pulsar-store/main.py:986
+msgid "Security audit parameters & manifest"
+msgstr "Parâmetros e manifesto da auditoria de segurança"
+
+#: usr/share/pulsar-store/main.py:990
+msgid "Plugin sandbox manifest & OTP pairing configuration"
+msgstr "Manifesto do sandbox do plugin e configuração de pareamento OTP"
+
+#: usr/share/pulsar-store/main.py:991
+msgid "Bridge service executable script"
+msgstr "Script executável do serviço de ponte"
+
+#: usr/share/pulsar-store/main.py:992
+msgid "Setup guide and token instructions"
+msgstr "Guia de configuração e instruções do token"
+
+#: usr/share/pulsar-store/main.py:997
+msgid "GNOME Shell UUID metadata definition"
+msgstr "Definição dos metadados UUID do GNOME Shell"
+
+#: usr/share/pulsar-store/main.py:998
+msgid "GNOME JavaScript (GJS) extension code"
+msgstr "Código da extensão em GNOME JavaScript (GJS)"
+
+#: usr/share/pulsar-store/main.py:999
+msgid "Extension visual stylesheet"
+msgstr "Folha de estilo visual da extensão"
+
+#: usr/share/pulsar-store/main.py:1000
+msgid "GSettings configuration schemas"
+msgstr "Esquemas de configuração do GSettings"
+
+#: usr/share/pulsar-store/main.py:1004
+msgid "Sandboxed OSTree runtime &amp; application binaries"
+msgstr "Ambiente de execução OSTree em sandbox e binários do aplicativo"
+
+#: usr/share/pulsar-store/main.py:1005
+msgid "Desktop launch entry"
+msgstr "Entrada de inicialização do desktop"
+
+#: usr/share/pulsar-store/main.py:1006
+msgid "High-resolution desktop icon"
+msgstr "Ícone do desktop em alta resolução"
+
+#: usr/share/pulsar-store/main.py:1010
+msgid "Application executable binary"
+msgstr "Binário executável do aplicativo"
+
+#: usr/share/pulsar-store/main.py:1011
+msgid "Desktop integration entry"
+msgstr "Entrada de integração com o desktop"
+
+#: usr/share/pulsar-store/main.py:1022
+msgid "Update All"
+msgstr "Atualizar Tudo"
+
+#: usr/share/pulsar-store/main.py:1036
+msgid "Up to Date"
+msgstr "Atualizado"
+
+#: usr/share/pulsar-store/main.py:1037
+msgid "All packages, extensions, and AI plugins are up to date."
+msgstr "Todos os pacotes, extensões e plugins de IA estão atualizados."
+
+#: usr/share/pulsar-store/main.py:1047
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: usr/share/pulsar-store/main.py:1064
+msgid "Update"
+msgstr "Atualizar"
+
+#: usr/share/pulsar-store/main.py:1076
+msgid "Operation already in progress for this item."
+msgstr "Já há uma operação em andamento para este item."
+
+#: usr/share/pulsar-store/main.py:1111
+#, python-brace-format
+msgid "{name} completed."
+msgstr "{name} concluído."
+
+#: usr/share/pulsar-store/main.py:1128
+msgid "Updating all components…"
+msgstr "Atualizando todos os componentes…"
+
+#: usr/share/pulsar-store/main.py:1143
+msgid "All updates applied."
+msgstr "Todas as atualizações foram aplicadas."
+
+#: usr/share/pulsar-store/main.py:1156
+#, python-brace-format
+msgid "Package “{id}” not found"
+msgstr "Pacote “{id}” não encontrado"
+
+#: usr/share/pulsar-store/main.py:1157
+msgid "The requested package is not present in the Pulsar Store catalog."
+msgstr "O pacote solicitado não está no catálogo da Pulsar Store."
+
+#: usr/share/pulsar-store/main.py:1168
+msgid "Loading store catalog…"
+msgstr "Carregando o catálogo da loja…"
+
+#: usr/share/pulsar-store/main.py:1202
+#, python-brace-format
+msgid "Installing {name}"
+msgstr "Instalando {name}"
+
+#: usr/share/pulsar-store/main.py:1203
+msgid "Close"
+msgstr "Fechar"
+
+#: usr/share/pulsar-store/main.py:1224
+msgid "Connecting to Pulsar Store…"
+msgstr "Conectando à Pulsar Store…"
+
+#: usr/share/pulsar-store/main.py:1245
+msgid "Copy Error"
+msgstr "Copiar Erro"
+
+#: usr/share/pulsar-store/main.py:1265
+msgid "Copied!"
+msgstr "Copiado!"
+
+#: usr/share/pulsar-store/main.py:1282
+msgid "Downloading & configuring package files…"
+msgstr "Baixando e configurando os arquivos do pacote…"
+
+#: usr/share/pulsar-store/main.py:1301
+msgid "Done."
+msgstr "Concluído."
+
+#: usr/share/pulsar-store/main.py:1310
+#, python-brace-format
+msgid "Pulsar Store could not install “{name}”."
+msgstr "A Pulsar Store não conseguiu instalar “{name}”."
+
+#: usr/share/pulsar-store/main.py:1312
+#, python-brace-format
+msgid "Pulsar Store could not install “{name}”. Check that Flatpak, the package manager and dependencies are available."
+msgstr "A Pulsar Store não conseguiu instalar “{name}”. Verifique se o Flatpak, o gerenciador de pacotes e as dependências estão disponíveis."
+
+#: usr/share/pulsar-store/main.py:1319
+msgid "Installation failed."
+msgstr "Falha na instalação."
+
+#: usr/share/pulsar-store/main.py:1331
+msgid "OK"
+msgstr "OK"
+
+#: usr/share/pulsar-store/store_core.py:385
+msgid "Debian Edition"
+msgstr "Edição Debian"
+
+#: usr/share/pulsar-store/store_core.py:386
+msgid "Native .deb package (Pulsar OS Debian, Ubuntu)"
+msgstr "Pacote nativo .deb (Pulsar OS Debian, Ubuntu)"
+
+#: usr/share/pulsar-store/store_core.py:396
+msgid "Arch Edition"
+msgstr "Edição Arch"
+
+#: usr/share/pulsar-store/store_core.py:397
+msgid "Native .pkg.tar.zst package (Pulsar OS Arch, Manjaro)"
+msgstr "Pacote nativo .pkg.tar.zst (Pulsar OS Arch, Manjaro)"
+
+#: usr/share/pulsar-store/store_core.py:406
+msgid "Universal sandboxed container"
+msgstr "Contêiner universal em sandbox"
+
+#: usr/share/pulsar-store/store_core.py:443
+msgid "This package does not provide an Arch Linux edition."
+msgstr "Este pacote não oferece uma edição para Arch Linux."
+
+#: usr/share/pulsar-store/store_core.py:455
+msgid "This package does not provide a Debian edition."
+msgstr "Este pacote não oferece uma edição para Debian."
+
+#: usr/share/pulsar-store/store_core.py:472
+msgid "The selected Flatpak edition requires the Flatpak CLI, which is not installed."
+msgstr "A edição Flatpak selecionada requer a CLI do Flatpak, que não está instalada."
+
+#: usr/share/pulsar-store/store_core.py:511
+msgid "Could not determine the native package name to remove."
+msgstr "Não foi possível determinar o nome do pacote nativo a remover."

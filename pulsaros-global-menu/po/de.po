@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-global-menu (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-global-menu package.
@@ -18,1155 +19,1155 @@ msgstr ""
 # Regenerate by hand if the mapping files change; app-specific labels stay in English.
 #. shortcuts/apps/*.json
 msgid "Add Bookmark"
-msgstr ""
+msgstr "Lesezeichen hinzufügen"
 
 #. shortcuts/apps/*.json
 msgid "Archive"
-msgstr ""
+msgstr "Archivieren"
 
 #. shortcuts/apps/*.json
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #. shortcuts/apps/*.json
 msgid "Bold"
-msgstr ""
+msgstr "Fett"
 
 #. shortcuts/apps/*.json
 msgid "Bookmark Current Page"
-msgstr ""
+msgstr "Lesezeichen für aktuelle Seite setzen"
 
 #. shortcuts/apps/*.json
 msgid "Bookmarks"
-msgstr ""
+msgstr "Lesezeichen"
 
 #. shortcuts/apps/*.json
 msgid "Bulleted List"
-msgstr ""
+msgstr "Aufzählungsliste"
 
 #. shortcuts/apps/*.json
 msgid "Call"
-msgstr ""
+msgstr "Anrufen"
 
 #. shortcuts/apps/*.json
 msgid "Clear Browsing Data"
-msgstr ""
+msgstr "Browserdaten löschen"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Editor Tab"
-msgstr ""
+msgstr "Aktiven Editor-Tab schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Tab"
-msgstr ""
+msgstr "Aktiven Tab schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Aktuellen Tab schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Window"
-msgstr ""
+msgstr "Aktuelles Fenster schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Document"
-msgstr ""
+msgstr "Dokument schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Project"
-msgstr ""
+msgstr "Projekt schließen"
 
 #. shortcuts/apps/*.json
 msgid "Close Tab"
-msgstr ""
+msgstr "Tab schließen"
 
 #. shortcuts/apps/*.json
 msgid "Code"
-msgstr ""
+msgstr "Code"
 
 #. shortcuts/apps/*.json
 msgid "Colors"
-msgstr ""
+msgstr "Farben"
 
 #. shortcuts/apps/*.json
 msgid "Command Palette"
-msgstr ""
+msgstr "Befehlspalette"
 
 #. shortcuts/apps/*.json
 msgid "Compact View"
-msgstr ""
+msgstr "Kompakte Ansicht"
 
 #. shortcuts/apps/*.json
 msgid "Configure Shortcuts"
-msgstr ""
+msgstr "Tastenkurzbefehle konfigurieren"
 
 #. shortcuts/apps/*.json
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "In die Zwischenablage kopieren"
 
 #. shortcuts/apps/*.json
 msgid "Create New Tab"
-msgstr ""
+msgstr "Neuen Tab erstellen"
 
 #. shortcuts/apps/*.json
 msgid "Cycle Audio Tracks"
-msgstr ""
+msgstr "Audiospuren durchschalten"
 
 #. shortcuts/apps/*.json
 msgid "Decrease Font Size"
-msgstr ""
+msgstr "Schriftgröße verkleinern"
 
 #. shortcuts/apps/*.json
 msgid "Delete Line"
-msgstr ""
+msgstr "Zeile löschen"
 
 #. shortcuts/apps/*.json
 msgid "Delete Message"
-msgstr ""
+msgstr "Nachricht löschen"
 
 #. shortcuts/apps/*.json
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Endgültig löschen"
 
 #. shortcuts/apps/*.json
 msgid "Deselect"
-msgstr ""
+msgstr "Auswahl aufheben"
 
 #. shortcuts/apps/*.json
 msgid "Deselect All"
-msgstr ""
+msgstr "Gesamte Auswahl aufheben"
 
 #. shortcuts/apps/*.json
 msgid "Developer Tools"
-msgstr ""
+msgstr "Entwicklerwerkzeuge"
 
 #. shortcuts/apps/*.json
 msgid "Document Properties"
-msgstr ""
+msgstr "Dokumenteigenschaften"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplizieren"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Layer"
-msgstr ""
+msgstr "Ebene duplizieren"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Line"
-msgstr ""
+msgstr "Zeile duplizieren"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Selection"
-msgstr ""
+msgstr "Auswahl duplizieren"
 
 #. shortcuts/apps/*.json
 msgid "Edit Last Message"
-msgstr ""
+msgstr "Letzte Nachricht bearbeiten"
 
 #. shortcuts/apps/*.json
 msgid "Eraser Tool"
-msgstr ""
+msgstr "Radierer"
 
 #. shortcuts/apps/*.json
 msgid "Exit / Quit"
-msgstr ""
+msgstr "Beenden"
 
 #. shortcuts/apps/*.json
 msgid "Exit LibreOffice"
-msgstr ""
+msgstr "LibreOffice beenden"
 
 #. shortcuts/apps/*.json
 msgid "Export"
-msgstr ""
+msgstr "Exportieren"
 
 #. shortcuts/apps/*.json
 msgid "File Properties"
-msgstr ""
+msgstr "Dateieigenschaften"
 
 #. shortcuts/apps/*.json
 msgid "Find"
-msgstr ""
+msgstr "Suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find / Search"
-msgstr ""
+msgstr "Suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find Action"
-msgstr ""
+msgstr "Aktion suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find Next Match"
-msgstr ""
+msgstr "Nächsten Treffer suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find Previous Match"
-msgstr ""
+msgstr "Vorherigen Treffer suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find and Replace"
-msgstr ""
+msgstr "Suchen und Ersetzen"
 
 #. shortcuts/apps/*.json
 msgid "Find in Buffer"
-msgstr ""
+msgstr "Im Puffer suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find in Current File"
-msgstr ""
+msgstr "In aktueller Datei suchen"
 
 #. shortcuts/apps/*.json
 msgid "Find in Files (Global Search)"
-msgstr ""
+msgstr "In Dateien suchen (globale Suche)"
 
 #. shortcuts/apps/*.json
 msgid "Find in Page"
-msgstr ""
+msgstr "Auf der Seite suchen"
 
 #. shortcuts/apps/*.json
 msgid "Focus Address Bar"
-msgstr ""
+msgstr "Adressleiste fokussieren"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search"
-msgstr ""
+msgstr "Suche fokussieren"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search Bar"
-msgstr ""
+msgstr "Suchleiste fokussieren"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload"
-msgstr ""
+msgstr "Neuladen erzwingen"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload (Bypass Cache)"
-msgstr ""
+msgstr "Neuladen erzwingen (Cache umgehen)"
 
 #. shortcuts/apps/*.json
 msgid "Format"
-msgstr ""
+msgstr "Format"
 
 #. shortcuts/apps/*.json
 msgid "Format Bold"
-msgstr ""
+msgstr "Fett formatieren"
 
 #. shortcuts/apps/*.json
 msgid "Format Document"
-msgstr ""
+msgstr "Dokument formatieren"
 
 #. shortcuts/apps/*.json
 msgid "Format Italic"
-msgstr ""
+msgstr "Kursiv formatieren"
 
 #. shortcuts/apps/*.json
 msgid "Fullscreen"
-msgstr ""
+msgstr "Vollbild"
 
 #. shortcuts/apps/*.json
 msgid "Go Back"
-msgstr ""
+msgstr "Zurück"
 
 #. shortcuts/apps/*.json
 msgid "Go Forward"
-msgstr ""
+msgstr "Vorwärts"
 
 #. shortcuts/apps/*.json
 msgid "Go Home"
-msgstr ""
+msgstr "Zur Startseite"
 
 #. shortcuts/apps/*.json
 msgid "Go to Definition"
-msgstr ""
+msgstr "Zur Definition springen"
 
 #. shortcuts/apps/*.json
 msgid "Go to File"
-msgstr ""
+msgstr "Zu Datei springen"
 
 #. shortcuts/apps/*.json
 msgid "Go to Line"
-msgstr ""
+msgstr "Zu Zeile springen"
 
 #. shortcuts/apps/*.json
 msgid "Help Contents"
-msgstr ""
+msgstr "Hilfeinhalt"
 
 #. shortcuts/apps/*.json
 msgid "Help Handbook"
-msgstr ""
+msgstr "Hilfehandbuch"
 
 #. shortcuts/apps/*.json
 msgid "Hide All Tool Windows / Maximize Editor"
-msgstr ""
+msgstr "Alle Werkzeugfenster ausblenden / Editor maximieren"
 
 #. shortcuts/apps/*.json
 msgid "History"
-msgstr ""
+msgstr "Verlauf"
 
 #. shortcuts/apps/*.json
 msgid "Home"
-msgstr ""
+msgstr "Home"
 
 #. shortcuts/apps/*.json
 msgid "Icon View"
-msgstr ""
+msgstr "Symbolansicht"
 
 #. shortcuts/apps/*.json
 msgid "Image"
-msgstr ""
+msgstr "Bild"
 
 #. shortcuts/apps/*.json
 msgid "Import"
-msgstr ""
+msgstr "Importieren"
 
 #. shortcuts/apps/*.json
 msgid "Increase Font Size"
-msgstr ""
+msgstr "Schriftgröße vergrößern"
 
 #. shortcuts/apps/*.json
 msgid "Indent"
-msgstr ""
+msgstr "Einrücken"
 
 #. shortcuts/apps/*.json
 msgid "Inline Code"
-msgstr ""
+msgstr "Inline-Code"
 
 #. shortcuts/apps/*.json
 msgid "Insert"
-msgstr ""
+msgstr "Einfügen"
 
 #. shortcuts/apps/*.json
 msgid "Insert Emoji"
-msgstr ""
+msgstr "Emoji einfügen"
 
 #. shortcuts/apps/*.json
 msgid "Insert Link"
-msgstr ""
+msgstr "Link einfügen"
 
 #. shortcuts/apps/*.json
 msgid "Inspect Element"
-msgstr ""
+msgstr "Element untersuchen"
 
 #. shortcuts/apps/*.json
 msgid "Invert Selection"
-msgstr ""
+msgstr "Auswahl umkehren"
 
 #. shortcuts/apps/*.json
 msgid "Italic"
-msgstr ""
+msgstr "Kursiv"
 
 #. shortcuts/apps/*.json
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Tastenkurzbefehle"
 
 #. shortcuts/apps/*.json
 msgid "Layer"
-msgstr ""
+msgstr "Ebene"
 
 #. shortcuts/apps/*.json
 msgid "Leave Fullscreen"
-msgstr ""
+msgstr "Vollbild beenden"
 
 #. shortcuts/apps/*.json
 msgid "Library"
-msgstr ""
+msgstr "Bibliothek"
 
 #. shortcuts/apps/*.json
 msgid "List View"
-msgstr ""
+msgstr "Listenansicht"
 
 #. shortcuts/apps/*.json
 msgid "Manage Styles"
-msgstr ""
+msgstr "Stile verwalten"
 
 #. shortcuts/apps/*.json
 msgid "Mark as Junk"
-msgstr ""
+msgstr "Als Junk markieren"
 
 #. shortcuts/apps/*.json
 msgid "Message"
-msgstr ""
+msgstr "Nachricht"
 
 #. shortcuts/apps/*.json
 msgid "Minimize Window"
-msgstr ""
+msgstr "Fenster im Dock ablegen"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Down"
-msgstr ""
+msgstr "Zeile nach unten verschieben"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Up"
-msgstr ""
+msgstr "Zeile nach oben verschieben"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Tab nach links verschieben"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Tab nach rechts verschieben"
 
 #. shortcuts/apps/*.json
 msgid "Move to Trash"
-msgstr ""
+msgstr "In den Papierkorb legen"
 
 #. shortcuts/apps/*.json
 msgid "Navigate"
-msgstr ""
+msgstr "Navigieren"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Back"
-msgstr ""
+msgstr "Zurück navigieren"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Forward"
-msgstr ""
+msgstr "Vorwärts navigieren"
 
 #. shortcuts/apps/*.json
 msgid "New Document"
-msgstr ""
+msgstr "Neues Dokument"
 
 #. shortcuts/apps/*.json
 msgid "New File"
-msgstr ""
+msgstr "Neue Datei"
 
 #. shortcuts/apps/*.json
 msgid "New Incognito Window"
-msgstr ""
+msgstr "Neues Inkognito-Fenster"
 
 #. shortcuts/apps/*.json
 msgid "New Note"
-msgstr ""
+msgstr "Neue Notiz"
 
 #. shortcuts/apps/*.json
 msgid "New Private Window"
-msgstr ""
+msgstr "Neues privates Fenster"
 
 #. shortcuts/apps/*.json
 msgid "New Project"
-msgstr ""
+msgstr "Neues Projekt"
 
 #. shortcuts/apps/*.json
 msgid "Next Channel"
-msgstr ""
+msgstr "Nächster Kanal"
 
 #. shortcuts/apps/*.json
 msgid "Next Editor Tab"
-msgstr ""
+msgstr "Nächster Editor-Tab"
 
 #. shortcuts/apps/*.json
 msgid "Next Image"
-msgstr ""
+msgstr "Nächstes Bild"
 
 #. shortcuts/apps/*.json
 msgid "Next Page"
-msgstr ""
+msgstr "Nächste Seite"
 
 #. shortcuts/apps/*.json
 msgid "Next Search Match"
-msgstr ""
+msgstr "Nächster Suchtreffer"
 
 #. shortcuts/apps/*.json
 msgid "Next Tab"
-msgstr ""
+msgstr "Nächster Tab"
 
 #. shortcuts/apps/*.json
 msgid "Next Track"
-msgstr ""
+msgstr "Nächster Titel"
 
 #. shortcuts/apps/*.json
 msgid "Normal Size"
-msgstr ""
+msgstr "Normale Größe"
 
 #. shortcuts/apps/*.json
 msgid "Open Developer Tools"
-msgstr ""
+msgstr "Entwicklerwerkzeuge öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Document"
-msgstr ""
+msgstr "Dokument öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Downloads"
-msgstr ""
+msgstr "Downloads öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open File"
-msgstr ""
+msgstr "Datei öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Folder"
-msgstr ""
+msgstr "Ordner öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open History"
-msgstr ""
+msgstr "Verlauf öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Image"
-msgstr ""
+msgstr "Bild öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts"
-msgstr ""
+msgstr "Tastenkurzbefehle öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts Cheat Sheet"
-msgstr ""
+msgstr "Übersicht der Tastenkurzbefehle öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Location"
-msgstr ""
+msgstr "Ort öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Main Menu"
-msgstr ""
+msgstr "Hauptmenü öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Menu"
-msgstr ""
+msgstr "Menü öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open New Tab"
-msgstr ""
+msgstr "Neuen Tab öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open New Window"
-msgstr ""
+msgstr "Neues Fenster öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Preferences"
-msgstr ""
+msgstr "Einstellungen öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Project"
-msgstr ""
+msgstr "Projekt öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Files"
-msgstr ""
+msgstr "Zuletzt benutzte Dateien öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Locations"
-msgstr ""
+msgstr "Zuletzt benutzte Orte öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings"
-msgstr ""
+msgstr "Einstellungen öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings (Preferences)"
-msgstr ""
+msgstr "Einstellungen öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings / Preferences"
-msgstr ""
+msgstr "Einstellungen öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Open in New Tab"
-msgstr ""
+msgstr "In neuem Tab öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Optimize Imports"
-msgstr ""
+msgstr "Importe optimieren"
 
 #. shortcuts/apps/*.json
 msgid "Options / Preferences"
-msgstr ""
+msgstr "Optionen / Einstellungen"
 
 #. shortcuts/apps/*.json
 msgid "Pan Down"
-msgstr ""
+msgstr "Nach unten schwenken"
 
 #. shortcuts/apps/*.json
 msgid "Pan Left"
-msgstr ""
+msgstr "Nach links schwenken"
 
 #. shortcuts/apps/*.json
 msgid "Pan Right"
-msgstr ""
+msgstr "Nach rechts schwenken"
 
 #. shortcuts/apps/*.json
 msgid "Pan Up"
-msgstr ""
+msgstr "Nach oben schwenken"
 
 #. shortcuts/apps/*.json
 msgid "Paste Special"
-msgstr ""
+msgstr "Inhalte einsetzen"
 
 #. shortcuts/apps/*.json
 msgid "Paste Unformatted Text"
-msgstr ""
+msgstr "Text ohne Formatierung einsetzen"
 
 #. shortcuts/apps/*.json
 msgid "Paste as Plain Text"
-msgstr ""
+msgstr "Als reinen Text einsetzen"
 
 #. shortcuts/apps/*.json
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Aus der Zwischenablage einsetzen"
 
 #. shortcuts/apps/*.json
 msgid "Play / Pause"
-msgstr ""
+msgstr "Wiedergabe / Pause"
 
 #. shortcuts/apps/*.json
 msgid "Playback"
-msgstr ""
+msgstr "Wiedergabe"
 
 #. shortcuts/apps/*.json
 msgid "Preferences"
-msgstr ""
+msgstr "Einstellungen"
 
 #. shortcuts/apps/*.json
 msgid "Presentation Mode"
-msgstr ""
+msgstr "Präsentationsmodus"
 
 #. shortcuts/apps/*.json
 msgid "Previous Channel"
-msgstr ""
+msgstr "Vorheriger Kanal"
 
 #. shortcuts/apps/*.json
 msgid "Previous Editor Tab"
-msgstr ""
+msgstr "Vorheriger Editor-Tab"
 
 #. shortcuts/apps/*.json
 msgid "Previous Image"
-msgstr ""
+msgstr "Vorheriges Bild"
 
 #. shortcuts/apps/*.json
 msgid "Previous Page"
-msgstr ""
+msgstr "Vorherige Seite"
 
 #. shortcuts/apps/*.json
 msgid "Previous Search Match"
-msgstr ""
+msgstr "Vorheriger Suchtreffer"
 
 #. shortcuts/apps/*.json
 msgid "Previous Tab"
-msgstr ""
+msgstr "Vorheriger Tab"
 
 #. shortcuts/apps/*.json
 msgid "Previous Track"
-msgstr ""
+msgstr "Vorheriger Titel"
 
 #. shortcuts/apps/*.json
 msgid "Print"
-msgstr ""
+msgstr "Drucken"
 
 #. shortcuts/apps/*.json
 msgid "Print Document"
-msgstr ""
+msgstr "Dokument drucken"
 
 #. shortcuts/apps/*.json
 msgid "Print Page"
-msgstr ""
+msgstr "Seite drucken"
 
 #. shortcuts/apps/*.json
 msgid "Print Preview"
-msgstr ""
+msgstr "Seitenvorschau"
 
 #. shortcuts/apps/*.json
 msgid "Quit"
-msgstr ""
+msgstr "Beenden"
 
 #. shortcuts/apps/*.json
 msgid "Quote"
-msgstr ""
+msgstr "Zitat"
 
 #. shortcuts/apps/*.json
 msgid "Reformat Code"
-msgstr ""
+msgstr "Code neu formatieren"
 
 #. shortcuts/apps/*.json
 msgid "Refresh"
-msgstr ""
+msgstr "Aktualisieren"
 
 #. shortcuts/apps/*.json
 msgid "Reload"
-msgstr ""
+msgstr "Neu laden"
 
 #. shortcuts/apps/*.json
 msgid "Reload / Refresh"
-msgstr ""
+msgstr "Neu laden / Aktualisieren"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page"
-msgstr ""
+msgstr "Seite neu laden"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page (Skip Cache)"
-msgstr ""
+msgstr "Seite neu laden (Cache überspringen)"
 
 #. shortcuts/apps/*.json
 msgid "Rename"
-msgstr ""
+msgstr "Umbenennen"
 
 #. shortcuts/apps/*.json
 msgid "Rename File"
-msgstr ""
+msgstr "Datei umbenennen"
 
 #. shortcuts/apps/*.json
 msgid "Rename Symbol"
-msgstr ""
+msgstr "Symbol umbenennen"
 
 #. shortcuts/apps/*.json
 msgid "Reopen Closed Tab"
-msgstr ""
+msgstr "Geschlossenen Tab wieder öffnen"
 
 #. shortcuts/apps/*.json
 msgid "Replace"
-msgstr ""
+msgstr "Ersetzen"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Buffer"
-msgstr ""
+msgstr "Im Puffer ersetzen"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Current File"
-msgstr ""
+msgstr "In aktueller Datei ersetzen"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Files"
-msgstr ""
+msgstr "In Dateien ersetzen"
 
 #. shortcuts/apps/*.json
 msgid "Reply to All"
-msgstr ""
+msgstr "Allen antworten"
 
 #. shortcuts/apps/*.json
 msgid "Reply to Sender"
-msgstr ""
+msgstr "Dem Absender antworten"
 
 #. shortcuts/apps/*.json
 msgid "Reset"
-msgstr ""
+msgstr "Zurücksetzen"
 
 #. shortcuts/apps/*.json
 msgid "Reset Font Size"
-msgstr ""
+msgstr "Schriftgröße zurücksetzen"
 
 #. shortcuts/apps/*.json
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Zoom zurücksetzen"
 
 #. shortcuts/apps/*.json
 msgid "Restore Closed Tab"
-msgstr ""
+msgstr "Geschlossenen Tab wiederherstellen"
 
 #. shortcuts/apps/*.json
 msgid "Rotate Clockwise"
-msgstr ""
+msgstr "Im Uhrzeigersinn drehen"
 
 #. shortcuts/apps/*.json
 msgid "Run"
-msgstr ""
+msgstr "Ausführen"
 
 #. shortcuts/apps/*.json
 msgid "Save All"
-msgstr ""
+msgstr "Alles sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save All Files"
-msgstr ""
+msgstr "Alle Dateien sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save As"
-msgstr ""
+msgstr "Sichern unter"
 
 #. shortcuts/apps/*.json
 msgid "Save Document"
-msgstr ""
+msgstr "Dokument sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save Document As"
-msgstr ""
+msgstr "Dokument sichern unter"
 
 #. shortcuts/apps/*.json
 msgid "Save File"
-msgstr ""
+msgstr "Datei sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save File As"
-msgstr ""
+msgstr "Datei sichern unter"
 
 #. shortcuts/apps/*.json
 msgid "Save Page"
-msgstr ""
+msgstr "Seite sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save Page As"
-msgstr ""
+msgstr "Seite sichern unter"
 
 #. shortcuts/apps/*.json
 msgid "Save Project"
-msgstr ""
+msgstr "Projekt sichern"
 
 #. shortcuts/apps/*.json
 msgid "Save Project As"
-msgstr ""
+msgstr "Projekt sichern unter"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Down"
-msgstr ""
+msgstr "Nach unten scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Down"
-msgstr ""
+msgstr "Seitenweise nach unten scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Up"
-msgstr ""
+msgstr "Seitenweise nach oben scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Up"
-msgstr ""
+msgstr "Nach oben scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Bottom"
-msgstr ""
+msgstr "Zum Ende scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Top"
-msgstr ""
+msgstr "Zum Anfang scrollen"
 
 #. shortcuts/apps/*.json
 msgid "Search"
-msgstr ""
+msgstr "Suchen"
 
 #. shortcuts/apps/*.json
 msgid "Search / Find"
-msgstr ""
+msgstr "Suchen"
 
 #. shortcuts/apps/*.json
 msgid "Search Backward"
-msgstr ""
+msgstr "Rückwärts suchen"
 
 #. shortcuts/apps/*.json
 msgid "Search Everywhere"
-msgstr ""
+msgstr "Überall suchen"
 
 #. shortcuts/apps/*.json
 msgid "Search Forward"
-msgstr ""
+msgstr "Vorwärts suchen"
 
 #. shortcuts/apps/*.json
 msgid "Seek Forward"
-msgstr ""
+msgstr "Vorspulen"
 
 #. shortcuts/apps/*.json
 msgid "Select"
-msgstr ""
+msgstr "Auswählen"
 
 #. shortcuts/apps/*.json
 msgid "Select Items Matching"
-msgstr ""
+msgstr "Passende Objekte auswählen"
 
 #. shortcuts/apps/*.json
 msgid "Select Last Tab"
-msgstr ""
+msgstr "Letzten Tab auswählen"
 
 #. shortcuts/apps/*.json
 msgid "Select None"
-msgstr ""
+msgstr "Nichts auswählen"
 
 #. shortcuts/apps/*.json
 msgid "Selection"
-msgstr ""
+msgstr "Auswahl"
 
 #. shortcuts/apps/*.json
 msgid "Show Help"
-msgstr ""
+msgstr "Hilfe anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "Verborgene Dateien anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Show Keyboard Shortcuts"
-msgstr ""
+msgstr "Tastenkurzbefehle anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Show Preferences"
-msgstr ""
+msgstr "Einstellungen anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Kurzbefehle anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Split Editor Right"
-msgstr ""
+msgstr "Editor rechts teilen"
 
 #. shortcuts/apps/*.json
 msgid "Step Into"
-msgstr ""
+msgstr "Einzelschritt hinein"
 
 #. shortcuts/apps/*.json
 msgid "Step Over"
-msgstr ""
+msgstr "Einzelschritt über"
 
 #. shortcuts/apps/*.json
 msgid "Stop"
-msgstr ""
+msgstr "Stoppen"
 
 #. shortcuts/apps/*.json
 msgid "Stop Loading"
-msgstr ""
+msgstr "Laden stoppen"
 
 #. shortcuts/apps/*.json
 msgid "Strikethrough"
-msgstr ""
+msgstr "Durchgestrichen"
 
 #. shortcuts/apps/*.json
 msgid "Subscript"
-msgstr ""
+msgstr "Tiefgestellt"
 
 #. shortcuts/apps/*.json
 msgid "Subtitles"
-msgstr ""
+msgstr "Untertitel"
 
 #. shortcuts/apps/*.json
 msgid "Superscript"
-msgstr ""
+msgstr "Hochgestellt"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Last Tab"
-msgstr ""
+msgstr "Zum letzten Tab wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Next Tab"
-msgstr ""
+msgstr "Zum nächsten Tab wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Previous Tab"
-msgstr ""
+msgstr "Zum vorherigen Tab wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 1"
-msgstr ""
+msgstr "Zu Tab 1 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 10"
-msgstr ""
+msgstr "Zu Tab 10 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 2"
-msgstr ""
+msgstr "Zu Tab 2 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 3"
-msgstr ""
+msgstr "Zu Tab 3 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 4"
-msgstr ""
+msgstr "Zu Tab 4 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 5"
-msgstr ""
+msgstr "Zu Tab 5 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 6"
-msgstr ""
+msgstr "Zu Tab 6 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 7"
-msgstr ""
+msgstr "Zu Tab 7 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 8"
-msgstr ""
+msgstr "Zu Tab 8 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 9"
-msgstr ""
+msgstr "Zu Tab 9 wechseln"
 
 #. shortcuts/apps/*.json
 msgid "Tab 1"
-msgstr ""
+msgstr "Tab 1"
 
 #. shortcuts/apps/*.json
 msgid "Tab 2"
-msgstr ""
+msgstr "Tab 2"
 
 #. shortcuts/apps/*.json
 msgid "Tab 3"
-msgstr ""
+msgstr "Tab 3"
 
 #. shortcuts/apps/*.json
 msgid "Tab 4"
-msgstr ""
+msgstr "Tab 4"
 
 #. shortcuts/apps/*.json
 msgid "Tab 5"
-msgstr ""
+msgstr "Tab 5"
 
 #. shortcuts/apps/*.json
 msgid "Tab 6"
-msgstr ""
+msgstr "Tab 6"
 
 #. shortcuts/apps/*.json
 msgid "Tab 7"
-msgstr ""
+msgstr "Tab 7"
 
 #. shortcuts/apps/*.json
 msgid "Tab 8"
-msgstr ""
+msgstr "Tab 8"
 
 #. shortcuts/apps/*.json
 msgid "Tabs"
-msgstr ""
+msgstr "Tabs"
 
 #. shortcuts/apps/*.json
 msgid "Take Snapshot"
-msgstr ""
+msgstr "Schnappschuss aufnehmen"
 
 #. shortcuts/apps/*.json
 msgid "Terminal"
-msgstr ""
+msgstr "Terminal"
 
 #. shortcuts/apps/*.json
 msgid "Text Tool"
-msgstr ""
+msgstr "Textwerkzeug"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Block Comment"
-msgstr ""
+msgstr "Blockkommentar umschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Bookmarks Bar"
-msgstr ""
+msgstr "Lesezeichenleiste ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Caret Browsing"
-msgstr ""
+msgstr "Textcursor-Navigation umschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Command Palette"
-msgstr ""
+msgstr "Befehlspalette ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Comment"
-msgstr ""
+msgstr "Kommentar umschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Developer Tools"
-msgstr ""
+msgstr "Entwicklerwerkzeuge ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Vollbild ein-/ausschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Fullscreen"
-msgstr ""
+msgstr "Vollbild ein-/ausschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Grid"
-msgstr ""
+msgstr "Raster ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "Inspektor ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Integrated Terminal"
-msgstr ""
+msgstr "Integriertes Terminal ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Left Panel"
-msgstr ""
+msgstr "Linkes Bedienfeld ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Line Comment"
-msgstr ""
+msgstr "Zeilenkommentar umschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Menubar"
-msgstr ""
+msgstr "Menüleiste ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Microphone Mute"
-msgstr ""
+msgstr "Mikrofon stummschalten/aktivieren"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Mute"
-msgstr ""
+msgstr "Stummschaltung umschalten"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Navigator"
-msgstr ""
+msgstr "Navigator ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Project Tool Window"
-msgstr ""
+msgstr "Projekt-Werkzeugfenster ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Rulers"
-msgstr ""
+msgstr "Lineale ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Sidebar"
-msgstr ""
+msgstr "Seitenleiste ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Statusbar"
-msgstr ""
+msgstr "Statusleiste ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Subtitles"
-msgstr ""
+msgstr "Untertitel ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Terminal Tool Window"
-msgstr ""
+msgstr "Terminal-Werkzeugfenster ein-/ausblenden"
 
 #. shortcuts/apps/*.json
 msgid "Tools"
-msgstr ""
+msgstr "Werkzeuge"
 
 #. shortcuts/apps/*.json
 msgid "Torrent"
-msgstr ""
+msgstr "Torrent"
 
 #. shortcuts/apps/*.json
 msgid "Underline"
-msgstr ""
+msgstr "Unterstrichen"
 
 #. shortcuts/apps/*.json
 msgid "Undo Close Tab"
-msgstr ""
+msgstr "Schließen des Tabs widerrufen"
 
 #. shortcuts/apps/*.json
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #. shortcuts/apps/*.json
 msgid "View Page Source"
-msgstr ""
+msgstr "Seitenquelltext anzeigen"
 
 #. shortcuts/apps/*.json
 msgid "Volume Down"
-msgstr ""
+msgstr "Leiser"
 
 #. shortcuts/apps/*.json
 msgid "Volume Up"
-msgstr ""
+msgstr "Lauter"
 
 #. shortcuts/apps/*.json
 msgid "Zoom 100%"
-msgstr ""
+msgstr "Zoom 100 %"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to 100%"
-msgstr ""
+msgstr "Auf 100 % zoomen"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to Selection"
-msgstr ""
+msgstr "Auf Auswahl zoomen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:139
@@ -1175,287 +1176,287 @@ msgstr "Schließen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Maximize"
-msgstr ""
+msgstr "Maximieren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:228
 msgid "Minimize"
-msgstr ""
+msgstr "Im Dock ablegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Move"
-msgstr ""
+msgstr "Bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Resize"
-msgstr ""
+msgstr "Größe ändern"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Unmaximize"
-msgstr ""
+msgstr "Maximierung aufheben"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Top"
-msgstr ""
+msgstr "Immer im Vordergrund"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Visible Workspace"
-msgstr ""
+msgstr "Immer auf sichtbarer Arbeitsfläche"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Left"
-msgstr ""
+msgstr "Auf linke Arbeitsfläche bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Right"
-msgstr ""
+msgstr "Auf rechte Arbeitsfläche bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Down"
-msgstr ""
+msgstr "Auf untere Arbeitsfläche bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Up"
-msgstr ""
+msgstr "Auf obere Arbeitsfläche bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Down"
-msgstr ""
+msgstr "Auf unteren Monitor bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Up"
-msgstr ""
+msgstr "Auf oberen Monitor bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Left"
-msgstr ""
+msgstr "Auf linken Monitor bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Right"
-msgstr ""
+msgstr "Auf rechten Monitor bewegen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:206
 msgid "No Window"
-msgstr ""
+msgstr "Kein Fenster"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:213
 msgid "Snap Window Left"
-msgstr ""
+msgstr "Fenster links einrasten"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:214
 msgid "Snap Window Right"
-msgstr ""
+msgstr "Fenster rechts einrasten"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:216
 msgid "Switch Between Windows"
-msgstr ""
+msgstr "Zwischen Fenstern wechseln"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:217
 msgid "Cycle Through Windows"
-msgstr ""
+msgstr "Fenster durchschalten"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:218
 msgid "Switch Windows of Same App"
-msgstr ""
+msgstr "Zwischen Fenstern derselben App wechseln"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:219
 msgid "Window Menu"
-msgstr ""
+msgstr "Fenstermenü"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:237
 msgid "Open Files"
-msgstr ""
+msgstr "Dateien öffnen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:238
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:240
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:314
 msgid "Empty Trash"
-msgstr ""
+msgstr "Papierkorb entleeren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:244
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:187
 msgid "File"
-msgstr ""
+msgstr "Ablage"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:246
 msgid "New Window"
-msgstr ""
+msgstr "Neues Fenster"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:247
 msgid "New Folder on Desktop"
-msgstr ""
+msgstr "Neuer Ordner auf dem Schreibtisch"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:248
 msgid "New Tab"
-msgstr ""
+msgstr "Neuer Tab"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:249
 msgid "Open"
-msgstr ""
+msgstr "Öffnen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:251
 msgid "Properties"
-msgstr ""
+msgstr "Eigenschaften"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:253
 msgid "Show Desktop"
-msgstr ""
+msgstr "Schreibtisch anzeigen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:255
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:192
 msgid "Close Window"
-msgstr ""
+msgstr "Fenster schließen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:259
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:200
 msgid "Edit"
-msgstr ""
+msgstr "Bearbeiten"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:261
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:202
 msgid "Undo"
-msgstr ""
+msgstr "Widerrufen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:262
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:203
 msgid "Redo"
-msgstr ""
+msgstr "Wiederholen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:264
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:205
 msgid "Cut"
-msgstr ""
+msgstr "Ausschneiden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:265
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:206
 msgid "Copy"
-msgstr ""
+msgstr "Kopieren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:266
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:207
 msgid "Paste"
-msgstr ""
+msgstr "Einsetzen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:267
 msgid "Delete"
-msgstr ""
+msgstr "Löschen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:269
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:208
 msgid "Select All"
-msgstr ""
+msgstr "Alles auswählen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:271
 msgid "Take Screenshot"
-msgstr ""
+msgstr "Bildschirmfoto aufnehmen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:272
 msgid "Screenshot of Window"
-msgstr ""
+msgstr "Bildschirmfoto eines Fensters"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:273
 msgid "Screenshot of Area"
-msgstr ""
+msgstr "Bildschirmfoto eines Bereichs"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:277
 msgid "Go"
-msgstr ""
+msgstr "Gehe zu"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:279
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:280
 msgid "Forward"
-msgstr ""
+msgstr "Vorwärts"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:282
 msgid "Next Workspace"
-msgstr ""
+msgstr "Nächste Arbeitsfläche"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:283
 msgid "Previous Workspace"
-msgstr ""
+msgstr "Vorherige Arbeitsfläche"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:284
 msgid "First Workspace"
-msgstr ""
+msgstr "Erste Arbeitsfläche"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:288
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:226
 msgid "Window"
-msgstr ""
+msgstr "Fenster"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:310
 msgid "About Finder"
-msgstr ""
+msgstr "Über den Finder"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:312
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:329
 msgid "Settings…"
-msgstr ""
+msgstr "Einstellungen …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:319
 #, javascript-format
 msgid "About %s"
-msgstr ""
+msgstr "Über %s"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:339
 #, javascript-format
 msgid "Hide %s"
-msgstr ""
+msgstr "%s ausblenden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:342
 msgid "Hide Others"
-msgstr ""
+msgstr "Andere ausblenden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:349
 msgid "Show All"
-msgstr ""
+msgstr "Alle einblenden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:357
 #, javascript-format
 msgid "Quit %s"
-msgstr ""
+msgstr "%s beenden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:15
 msgid "General"
-msgstr ""
+msgstr "Allgemein"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:16
 msgid "Menus"
-msgstr ""
+msgstr "Menüs"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:20
 msgid "Fallback menu"
-msgstr ""
+msgstr "Ersatzmenü"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:21
 msgid "Show a generic app name, File, Edit, Go and Window menu for apps that have none of their own"
-msgstr ""
+msgstr "Für Apps ohne eigene Menüs einen allgemeinen App-Namen sowie die Menüs „Ablage“, „Bearbeiten“, „Gehe zu“ und „Fenster“ anzeigen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:27
 msgid "Shortcut menus"
-msgstr ""
+msgstr "Kurzbefehlmenüs"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:28
 msgid "For supported apps without a menu of their own, show curated menus that send the app's real keyboard shortcuts"
-msgstr ""
+msgstr "Für unterstützte Apps ohne eigenes Menü kuratierte Menüs anzeigen, die die echten Tastenkurzbefehle der App senden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:33
 msgid "Development"
-msgstr ""
+msgstr "Entwicklung"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:37
 msgid "Debug shortcut menus"
-msgstr ""
+msgstr "Kurzbefehlmenüs debuggen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:38
 msgid "Log shortcut-menu resolution and key synthesis to the journal"
-msgstr ""
+msgstr "Auflösung der Kurzbefehlmenüs und Tastensynthese im Journal protokollieren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:64
 msgid "Version"
@@ -1483,7 +1484,7 @@ msgstr "Festplatte:"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:106
 msgid "View Logs"
-msgstr ""
+msgstr "Protokolle anzeigen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:124
 msgid "Copy Info"
@@ -1526,48 +1527,48 @@ msgstr "Ausschalten"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Restarting…"
-msgstr ""
+msgstr "Neustart …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Shutting down…"
-msgstr ""
+msgstr "Wird ausgeschaltet …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:356
 msgid "Saving session state to disk…"
-msgstr ""
+msgstr "Sitzungszustand wird auf die Festplatte gesichert …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:381
 msgid "Preparing memory and application snapshot…"
-msgstr ""
+msgstr "Snapshot von Speicher und Apps wird vorbereitet …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:389
 msgid "The computer will restart automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "Der Computer wird automatisch neu gestartet. Ihre Sitzung wird beim nächsten Start wiederhergestellt."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:390
 msgid "The computer will power off automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "Der Computer wird automatisch ausgeschaltet. Ihre Sitzung wird beim nächsten Start wiederhergestellt."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:410
 msgid "Syncing system state and VRAM to disk…"
-msgstr ""
+msgstr "Systemzustand und VRAM werden auf die Festplatte synchronisiert …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:412
 msgid "Writing memory snapshot to SSD…"
-msgstr ""
+msgstr "Speicher-Snapshot wird auf die SSD geschrieben …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:473
 msgid "Appearance Changed"
-msgstr ""
+msgstr "Erscheinungsbild geändert"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:481
 #, javascript-format
 msgid "Logging out in %d seconds to apply the new appearance completely."
-msgstr ""
+msgstr "Abmeldung in %d Sekunden, um das neue Erscheinungsbild vollständig anzuwenden."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:507
 msgid "Log Out Now"
-msgstr ""
+msgstr "Jetzt abmelden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:594
 msgid "About Pulsar OS"
@@ -1606,115 +1607,115 @@ msgstr "Ausschalten..."
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1003
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1179
 msgid "Enter Password"
-msgstr ""
+msgstr "Passwort eingeben"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1406
 msgid "Incorrect Password"
-msgstr ""
+msgstr "Falsches Passwort"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1592
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1810
 msgid "Looking for face..."
-msgstr ""
+msgstr "Gesicht wird gesucht …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1630
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1801
 msgid "Click to activate Face ID or use fingerprint"
-msgstr ""
+msgstr "Klicken, um Face ID zu aktivieren, oder Fingerabdruck verwenden"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1803
 msgid "Click to activate Face ID"
-msgstr ""
+msgstr "Klicken, um Face ID zu aktivieren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1808
 msgid "Waiting for face or fingerprint..."
-msgstr ""
+msgstr "Warten auf Gesicht oder Fingerabdruck …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1812
 msgid "Waiting for fingerprint..."
-msgstr ""
+msgstr "Warten auf Fingerabdruck …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1849
 msgid "Face verified!"
-msgstr ""
+msgstr "Gesicht bestätigt!"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1853
 msgid "Fingerprint verified!"
-msgstr ""
+msgstr "Fingerabdruck bestätigt!"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1876
 msgid "Face not recognized"
-msgstr ""
+msgstr "Gesicht nicht erkannt"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1893
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "Fingerabdruck nicht erkannt"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:189
 msgid "New"
-msgstr ""
+msgstr "Neu"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:190
 msgid "Open…"
-msgstr ""
+msgstr "Öffnen …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:193
 msgid "Save"
-msgstr ""
+msgstr "Sichern"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:194
 msgid "Save As…"
-msgstr ""
+msgstr "Sichern unter …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:196
 msgid "Print…"
-msgstr ""
+msgstr "Drucken …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:210
 msgid "Find…"
-msgstr ""
+msgstr "Suchen …"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:211
 msgid "Find Next"
-msgstr ""
+msgstr "Weitersuchen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:212
 msgid "Find Previous"
-msgstr ""
+msgstr "Vorherigen suchen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:216
 msgid "View"
-msgstr ""
+msgstr "Darstellung"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:218
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Vollbildmodus aktivieren"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:220
 msgid "Zoom In"
-msgstr ""
+msgstr "Vergrößern"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:221
 msgid "Zoom Out"
-msgstr ""
+msgstr "Verkleinern"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:222
 msgid "Actual Size"
-msgstr ""
+msgstr "Originalgröße"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:229
 msgid "Zoom"
-msgstr ""
+msgstr "Zoomen"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:231
 msgid "Bring All to Front"
-msgstr ""
+msgstr "Alle in den Vordergrund"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:235
 msgid "Help"
-msgstr ""
+msgstr "Hilfe"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:237
 #, javascript-format
 msgid "%s Help"
-msgstr ""
+msgstr "%s-Hilfe"

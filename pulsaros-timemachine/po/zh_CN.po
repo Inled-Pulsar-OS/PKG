@@ -1,0 +1,180 @@
+# Machine translation: review welcome
+# Translations for pulsaros-timemachine (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-timemachine package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-timemachine\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:2
+msgid "Time Machine"
+msgstr "时间机器"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:3
+msgid "System Snapshots"
+msgstr "系统快照"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:4
+msgid "See, create, restore and delete system snapshots"
+msgstr "查看、创建、恢复和删除系统快照"
+
+#: usr/share/applications/pulsaros-timemachine.desktop:10
+msgid "backup;restore;timemachine;btrfs;snapshot;"
+msgstr "备份;还原;时间机器;btrfs;快照;"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:38
+#: usr/share/pulsaros-timemachine/ui/app.py:39
+msgid "Before a system update"
+msgstr "系统更新前"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:40
+msgid "Created by hand"
+msgstr "手动创建"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:41
+msgid "Before a restore"
+msgstr "恢复前"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:45
+msgid "It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it.\n\nThe previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or cloud have not been touched: you can still open them with restic."
+msgstr "它不再创建 restic 备份：备份耗时太长，占用空间也太多。现在它改为管理系统快照，快照可即时创建，几乎不占用空间。您可以在这里查看、创建、保留、恢复或删除快照。\n\n之前的定时备份已关闭。您已保存在外置磁盘、NAS 或云端的副本不受影响，仍可使用 restic 打开。"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:80
+msgid "Create snapshot now"
+msgstr "立即创建快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:99
+msgid "Back to how the system was before an update. Your files in /home are never touched."
+msgstr "恢复到更新之前的系统状态。/home 中的文件不会受到影响。"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:107
+msgid "Space"
+msgstr "空间"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:108
+msgid "System disk"
+msgstr "系统磁盘"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:112
+msgid "Automatic snapshots before updates"
+msgstr "更新前自动创建快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:115
+msgid "Limits"
+msgstr "限制"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:120
+msgid "Snapshots"
+msgstr "快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:134
+msgid "Time Machine has changed"
+msgstr "时间机器已更改"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:136
+msgid "Got it"
+msgstr "好"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:163
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "共 {total}，可用 {free}"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:174
+#, python-brace-format
+msgid "Keeps the last {keep}, at most {days} days old, and leaves at least {gb} GB free"
+msgstr "保留最近 {keep} 个，最长保留 {days} 天，并至少保持 {gb} GB 可用空间"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:180
+msgid "Could not read the snapshots"
+msgstr "无法读取快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:180
+msgid "No permission"
+msgstr "没有权限"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:186
+msgid "No snapshots yet"
+msgstr "尚无快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:187
+msgid "One is created automatically before the next update."
+msgstr "下次更新前会自动创建一个。"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:195
+msgid "Snapshot"
+msgstr "快照"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:200
+msgid "In use"
+msgstr "使用中"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:205
+msgid "Keep (never deleted automatically)"
+msgstr "保留（不会被自动删除）"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:208
+msgid "Restore"
+msgstr "恢复"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:214
+#: usr/share/pulsaros-timemachine/ui/app.py:265
+msgid "Delete"
+msgstr "删除"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:242
+#, python-brace-format
+msgid "Could not: {err}"
+msgstr "无法完成：{err}"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:242
+msgid "error"
+msgstr "错误"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:248
+msgid "Snapshot created"
+msgstr "快照已创建"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:255
+msgid "Cancel"
+msgstr "取消"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:263
+msgid "Delete this snapshot?"
+msgstr "要删除此快照吗？"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:264
+#, python-brace-format
+msgid "The snapshot of {date} is deleted and the space it used is freed. This cannot be undone."
+msgstr "{date} 的快照将被删除，其占用的空间会被释放。此操作无法撤销。"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:265
+msgid "Snapshot deleted"
+msgstr "快照已删除"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:268
+msgid "Restore this snapshot?"
+msgstr "要恢复此快照吗？"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:269
+#, python-brace-format
+msgid "The system goes back to how it was on {date} and the computer restarts. The current state is kept as a snapshot, and your files in /home do not change."
+msgstr "系统将恢复到 {date} 的状态，电脑将重新启动。当前状态会保存为快照，/home 中的文件不会改变。"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:270
+msgid "Restore and restart"
+msgstr "恢复并重新启动"
+
+#: usr/share/pulsaros-timemachine/ui/app.py:271
+msgid "Restarting…"
+msgstr "正在重新启动…"

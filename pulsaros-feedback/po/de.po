@@ -1,0 +1,242 @@
+# Machine translation: review welcome
+# Translations for pulsaros-feedback (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-feedback package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-feedback\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/lib/pulsaros-feedback/feedback.py:77
+msgid "System"
+msgstr "System"
+
+#: usr/lib/pulsaros-feedback/feedback.py:81
+msgid "Kernel"
+msgstr "Kernel"
+
+#: usr/lib/pulsaros-feedback/feedback.py:86
+msgid "Desktop Environment"
+msgstr "Desktop-Umgebung"
+
+#: usr/lib/pulsaros-feedback/feedback.py:94
+msgid "Uptime"
+msgstr "Laufzeit"
+
+#: usr/lib/pulsaros-feedback/feedback.py:103
+msgid "RAM Memory"
+msgstr "Arbeitsspeicher (RAM)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:114
+msgid "Processor"
+msgstr "Prozessor"
+
+#: usr/lib/pulsaros-feedback/feedback.py:129
+msgid "Graphics"
+msgstr "Grafik"
+
+#: usr/lib/pulsaros-feedback/feedback.py:149
+#, python-brace-format
+msgid "Error reading logs: {error}"
+msgstr "Fehler beim Lesen der Protokolle: {error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:151
+#, python-brace-format
+msgid "Error executing journalctl: {error}"
+msgstr "Fehler beim Ausführen von journalctl: {error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:152
+msgid "Could not retrieve journalctl logs."
+msgstr "journalctl-Protokolle konnten nicht abgerufen werden."
+
+#: usr/lib/pulsaros-feedback/feedback.py:169
+msgid "No critical errors detected in journalctl."
+msgstr "Keine kritischen Fehler in journalctl gefunden."
+
+#: usr/lib/pulsaros-feedback/feedback.py:174
+msgid "Feedback & Diagnostics - Pulsar OS"
+msgstr "Feedback und Diagnose – Pulsar OS"
+
+#: usr/lib/pulsaros-feedback/feedback.py:254
+msgid "Pulsar OS Feedback"
+msgstr "Pulsar OS Feedback"
+
+#: usr/lib/pulsaros-feedback/feedback.py:259
+msgid "Submit your feedback, suggestions, or bug reports. System specifications and boot logs will be automatically included."
+msgstr "Feedback, Vorschläge oder Fehlerberichte senden. Systemdaten und Startprotokolle werden automatisch beigefügt."
+
+#: usr/lib/pulsaros-feedback/feedback.py:270
+msgid "Subject (optional)"
+msgstr "Betreff (optional)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:272
+msgid "Report title"
+msgstr "Titel des Berichts"
+
+#: usr/lib/pulsaros-feedback/feedback.py:274
+msgid "E.g.: Issue connecting Bluetooth, suggestion..."
+msgstr "Z. B.: Problem beim Verbinden per Bluetooth, Vorschlag …"
+
+#: usr/lib/pulsaros-feedback/feedback.py:280
+msgid "Description"
+msgstr "Beschreibung"
+
+#: usr/lib/pulsaros-feedback/feedback.py:281
+msgid "Enter your message, feedback, or what you were doing when the issue occurred:"
+msgstr "Nachricht, Feedback oder was Sie beim Auftreten des Problems getan haben:"
+
+#: usr/lib/pulsaros-feedback/feedback.py:305
+msgid "Data to be submitted"
+msgstr "Zu sendende Daten"
+
+#: usr/lib/pulsaros-feedback/feedback.py:308
+msgid "📋 View all data to be submitted"
+msgstr "📋 Alle zu sendenden Daten anzeigen"
+
+#: usr/lib/pulsaros-feedback/feedback.py:309
+msgid "System specifications and logs since PC boot"
+msgstr "Systemdaten und Protokolle seit dem Start des Computers"
+
+#: usr/lib/pulsaros-feedback/feedback.py:322
+msgid "Loading system logs since boot..."
+msgstr "Systemprotokolle seit dem Start werden geladen …"
+
+#: usr/lib/pulsaros-feedback/feedback.py:345
+msgid "Gathering journalctl logs..."
+msgstr "journalctl-Protokolle werden gesammelt …"
+
+#: usr/lib/pulsaros-feedback/feedback.py:355
+msgid "Copy all to clipboard"
+msgstr "Alles in die Zwischenablage kopieren"
+
+#: usr/lib/pulsaros-feedback/feedback.py:377
+msgid "Submit Feedback to GitHub"
+msgstr "Feedback an GitHub senden"
+
+#: usr/lib/pulsaros-feedback/feedback.py:390
+msgid "A GitHub account is required to publish the issue in the PKG repository."
+msgstr "Zum Veröffentlichen des Issues im PKG-Repository ist ein GitHub-Account erforderlich."
+
+#: usr/lib/pulsaros-feedback/feedback.py:426
+msgid "Issue opened on GitHub!"
+msgstr "Issue auf GitHub geöffnet!"
+
+#: usr/lib/pulsaros-feedback/feedback.py:431
+msgid "GitHub limits issue text to 6,000 characters. To include the full system logs, please attach the generated logs file."
+msgstr "GitHub begrenzt den Text eines Issues auf 6.000 Zeichen. Um die vollständigen Systemprotokolle beizufügen, hängen Sie bitte die erzeugte Protokolldatei an."
+
+#: usr/lib/pulsaros-feedback/feedback.py:479
+msgid "💡 How to attach it to GitHub:"
+msgstr "💡 So hängen Sie sie an GitHub an:"
+
+#: usr/lib/pulsaros-feedback/feedback.py:484
+msgid "1. Click 'Show file in Nautilus' below."
+msgstr "1. Unten auf „Datei in Nautilus zeigen“ klicken."
+
+#: usr/lib/pulsaros-feedback/feedback.py:489
+msgid "2. Drag and drop the selected file into the GitHub issue box in your browser (or click 'Attach files' at the bottom left)."
+msgstr "2. Die markierte Datei in Ihrem Browser in das GitHub-Issue-Feld ziehen (oder unten links auf „Attach files“ klicken)."
+
+#: usr/lib/pulsaros-feedback/feedback.py:509
+msgid "Show file in Nautilus"
+msgstr "Datei in Nautilus zeigen"
+
+#: usr/lib/pulsaros-feedback/feedback.py:515
+msgid "Back to form"
+msgstr "Zurück zum Formular"
+
+#: usr/lib/pulsaros-feedback/feedback.py:559
+#: usr/lib/pulsaros-feedback/feedback.py:590
+#: usr/lib/pulsaros-feedback/feedback.py:609
+msgid "System Information"
+msgstr "Systeminformationen"
+
+#: usr/lib/pulsaros-feedback/feedback.py:561
+#: usr/lib/pulsaros-feedback/feedback.py:593
+msgid "Detected Boot Errors"
+msgstr "Erkannte Startfehler"
+
+#: usr/lib/pulsaros-feedback/feedback.py:563
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Full Boot Logs (journalctl -b)"
+msgstr "Vollständige Startprotokolle (journalctl -b)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:571
+#, python-brace-format
+msgid "✓ Boot logs gathered ({lines} line)."
+msgid_plural "✓ Boot logs gathered ({lines} lines)."
+msgstr[0] "✓ Startprotokolle gesammelt ({lines} Zeile)."
+msgstr[1] "✓ Startprotokolle gesammelt ({lines} Zeilen)."
+
+#: usr/lib/pulsaros-feedback/feedback.py:573
+#, python-brace-format
+msgid "Full log file: {path}"
+msgstr "Vollständige Protokolldatei: {path}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:578
+#, python-brace-format
+msgid "{path} ({size} MB - {lines} line)"
+msgid_plural "{path} ({size} MB - {lines} lines)"
+msgstr[0] "{path} ({size} MB – {lines} Zeile)"
+msgstr[1] "{path} ({size} MB – {lines} Zeilen)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:587
+#: usr/lib/pulsaros-feedback/feedback.py:606
+msgid "User Description"
+msgstr "Beschreibung des Benutzers"
+
+#: usr/lib/pulsaros-feedback/feedback.py:588
+#: usr/lib/pulsaros-feedback/feedback.py:607
+msgid "_No description provided._"
+msgstr "_Keine Beschreibung angegeben._"
+
+#: usr/lib/pulsaros-feedback/feedback.py:599
+#, python-brace-format
+msgid "> 📄 Full system log generated at: `{path}`"
+msgstr "> 📄 Vollständiges Systemprotokoll erstellt unter: `{path}`"
+
+#: usr/lib/pulsaros-feedback/feedback.py:612
+#, python-brace-format
+msgid "> 📎 **Logs file:** Attaching `{filename}` to this report."
+msgstr "> 📎 **Protokolldatei:** `{filename}` wird diesem Bericht angehängt."
+
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Click to expand boot logs"
+msgstr "Zum Aufklappen der Startprotokolle klicken"
+
+#: usr/lib/pulsaros-feedback/feedback.py:628
+msgid "📋 Full report and logs copied to clipboard"
+msgstr "📋 Vollständiger Bericht und Protokolle in die Zwischenablage kopiert"
+
+#: usr/lib/pulsaros-feedback/feedback.py:661
+msgid "Feedback / Diagnostic Report"
+msgstr "Feedback / Diagnosebericht"
+
+#: usr/lib/pulsaros-feedback/feedback.py:697
+msgid "🚀 Issue opened on GitHub! Please attach the logs file."
+msgstr "🚀 Issue auf GitHub geöffnet! Bitte die Protokolldatei anhängen."
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:3
+msgid "Pulsar Feedback"
+msgstr "Pulsar Feedback"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:4
+msgid "System Feedback & Bug Report"
+msgstr "Systemfeedback und Fehlerbericht"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:5
+msgid "Send feedback and system logs to the Pulsar OS PKG repository"
+msgstr "Feedback und Systemprotokolle an das PKG-Repository von Pulsar OS senden"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:10
+msgid "feedback;logs;report;bug;issue;pulsaros;system;journalctl;"
+msgstr "Feedback;Rückmeldung;Protokolle;Logs;Bericht;Fehler;Bug;Issue;pulsaros;System;journalctl;"

@@ -1,0 +1,526 @@
+# Machine translation: review welcome
+# Translations for pulsaros-reims-vgpu (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-reims-vgpu package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-reims-vgpu\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_common.py:30
+msgid "broken"
+msgstr "故障"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_common.py:30
+msgid "running"
+msgstr "実行中"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_common.py:30
+msgid "stopped"
+msgstr "停止中"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_common.py:138
+#: usr/lib/pulsaros-reims-vgpu/macvm_common.py:152
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:696
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1033
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:43
+msgid "reims-vgpu on the host's Vulkan driver, accelerated"
+msgstr "ホストのVulkanドライバ上の reims-vgpu、アクセラレーション有効"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:45
+msgid "QEMU's VMware SVGA: no acceleration on this computer, whose QEMU does not carry reims-vgpu's GPU device"
+msgstr "QEMUのVMware SVGA: このコンピューターのQEMUには reims-vgpu のGPUデバイスが含まれていないため、アクセラレーションは無効です"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:58
+msgid "macOS decides it: with no driver for VMware SVGA the guest keeps the size it boots with"
+msgstr "macOSが決定します: VMware SVGA用のドライバがないため、ゲストは起動時のサイズのままになります"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:61
+msgid "the size the window opens at; the guest follows the window"
+msgstr "ウインドウを開くときのサイズです。ゲストはウインドウに合わせます"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:66
+msgid "borderless fills the whole screen, with no title bar or borders (Ctrl+Alt+F leaves it)"
+msgstr "ボーダーレスはタイトルバーや枠のない全画面表示です（Ctrl+Alt+Fで解除）"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:71
+msgid "the guest keeps its own size, so fullscreen scales the picture and may leave black bars"
+msgstr "ゲストは独自のサイズを保つため、全画面では映像が拡大縮小され、黒い帯が表示されることがあります"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:79
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:104
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1080
+msgid "MacOS"
+msgstr "MacOS"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:107
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:324
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:361
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:621
+msgid "Settings"
+msgstr "設定"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:112
+msgid "New VM"
+msgstr "新規VM"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:148
+msgid "The diagnosis found problems"
+msgstr "診断で問題が見つかりました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:151
+msgid "See details"
+msgstr "詳細を表示"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:171
+msgid "A newer reims engine is available"
+msgstr "新しいreimsエンジンが利用可能です"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:174
+msgid "The engine in use is out of date compared with the official reims-vgpu repository."
+msgstr "使用中のエンジンは、公式の reims-vgpu リポジトリのものより古くなっています。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:182
+msgid "Later"
+msgstr "後で"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:186
+msgid "Update engine"
+msgstr "エンジンをアップデート"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:211
+#, python-format
+msgid "Updating needs git, cargo and patch (missing: %s)"
+msgstr "アップデートには git、cargo、patch が必要です（不足: %s）"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:215
+msgid "Updating the engine…"
+msgstr "エンジンをアップデート中…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:227
+msgid "Engine updated. New VM starts use it."
+msgstr "エンジンをアップデートしました。以降のVM起動から使用されます。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:229
+msgid "Engine update failed; the current engine was kept"
+msgstr "エンジンのアップデートに失敗しました。現在のエンジンはそのまま維持されます"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:239
+msgid "No virtual machines yet"
+msgstr "仮想マシンはまだありません"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:240
+msgid "Create a macOS virtual machine to get started."
+msgstr "macOSの仮想マシンを作成して始めましょう。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:242
+msgid "Create a virtual machine"
+msgstr "仮想マシンを作成"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:254
+msgid "Virtual machines"
+msgstr "仮想マシン"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:255
+msgid "started and configured through reims-ctl"
+msgstr "reims-ctl を通じて起動および設定されます"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:259
+msgid "Refresh"
+msgstr "更新"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:303
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:799
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1003
+msgid "Borderless fullscreen"
+msgstr "ボーダーレス全画面"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:305
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:799
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1003
+msgid "Normal window"
+msgstr "通常のウインドウ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:317
+msgid "Start"
+msgstr "開始"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:317
+msgid "Stop"
+msgstr "停止"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:332
+msgid "More"
+msgstr "その他"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:358
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:445
+msgid "QEMU log"
+msgstr "QEMUログ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:359
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:445
+msgid "Serial console"
+msgstr "シリアルコンソール"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:360
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:462
+msgid "QEMU command"
+msgstr "QEMUコマンド"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:363
+msgid "Power off now"
+msgstr "今すぐ電源を切る"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:364
+msgid "Delete…"
+msgstr "削除…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:374
+#, python-format
+msgid "Starting %s…"
+msgstr "%sを起動中…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:380
+#, python-format
+msgid "%s started"
+msgstr "%sを起動しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:387
+#, python-format
+msgid "Stopping %s…"
+msgstr "%sを停止中…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:393
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:406
+#, python-format
+msgid "%s stopped"
+msgstr "%sを停止しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:413
+msgid "Power off now?"
+msgstr "今すぐ電源を切りますか？"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:415
+msgid "The guest is powered off at once, as if the cable were pulled. Unsaved work in macOS is lost."
+msgstr "ゲストは、電源ケーブルを抜いたときのように、直ちに電源が切られます。macOSで保存していない作業内容は失われます。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:418
+msgid "Power off"
+msgstr "電源を切る"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:430
+#, python-format
+msgid "%s deleted"
+msgstr "%sを削除しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:437
+#, python-format
+msgid "Delete “%s”?"
+msgstr "“%s”を削除しますか？"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:438
+msgid "Its disk and settings are deleted too. This cannot be undone."
+msgstr "ディスクと設定も削除されます。この操作は取り消せません。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:439
+msgid "Delete"
+msgstr "削除"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:480
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:512
+msgid "reims-ctl is not installed"
+msgstr "reims-ctl がインストールされていません"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:524
+msgid "Diagnosis finished"
+msgstr "診断が完了しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:533
+msgid "bundled with the app (updated with Pulsar OS)"
+msgstr "アプリに同梱されています（Pulsar OS とともにアップデートされます）"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:546
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:643
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:646
+msgid "Running diagnosis…"
+msgstr "診断を実行中…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:548
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:592
+msgid "Diagnosis not run yet"
+msgstr "診断はまだ実行されていません"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:550
+msgid "Everything is ready: this computer can run macOS VMs."
+msgstr "準備は万端です。このコンピューターでmacOSのVMを実行できます。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:552
+#, python-format
+msgid "%d check failed."
+msgid_plural "%d checks failed."
+msgstr[0] "%d件のチェックに失敗しました。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:553
+msgid "The diagnosis reported problems."
+msgstr "診断で問題が報告されました。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:565
+msgid "The built-in reims-ctl is missing"
+msgstr "内蔵の reims-ctl がありません"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:567
+msgid "reims-ctl and reims-util come inside this package, so nothing is downloaded at run time. If they do not appear, the installation is incomplete: reinstall MacOS from Pulsar Store."
+msgstr "reims-ctl と reims-util はこのパッケージに含まれているため、実行時にダウンロードされるものはありません。表示されない場合はインストールが不完全です。Pulsar Store から MacOS を再インストールしてください。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:577
+msgid "Search again"
+msgstr "もう一度検索"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:586
+msgid "System diagnosis"
+msgstr "システム診断"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:588
+msgid "Checks that this computer can run macOS with graphics acceleration: KVM, Vulkan, the GPU, udmabuf, QEMU and reims-util."
+msgstr "このコンピューターがグラフィックスアクセラレーション付きでmacOSを実行できるかを確認します: KVM、Vulkan、GPU、udmabuf、QEMU、reims-util。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:592
+msgid "Status"
+msgstr "状態"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:595
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:650
+msgid "Run diagnosis"
+msgstr "診断を実行"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:603
+msgid "Output"
+msgstr "出力"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:613
+msgid "Engine"
+msgstr "エンジン"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:616
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:787
+msgid "Graphics"
+msgstr "グラフィックス"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:637
+msgid "reims-ctl found"
+msgstr "reims-ctl が見つかりました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:695
+msgid "New virtual machine"
+msgstr "新規仮想マシン"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:738
+msgid "macOS"
+msgstr "macOS"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:739
+msgid "reims-ctl downloads the installer from Apple and installs it."
+msgstr "reims-ctl がAppleからインストーラをダウンロードしてインストールします。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:742
+msgid "Version"
+msgstr "バージョン"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:743
+msgid "the macOS that reims-ctl downloads from Apple and installs"
+msgstr "reims-ctl がAppleからダウンロードしてインストールするmacOSです"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:750
+msgid "Offline installer"
+msgstr "オフラインインストーラ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:751
+msgid "one whole release (13 to 20 GB) that installs without a network"
+msgstr "ネットワークなしでインストールできる完全版のリリース（13〜20 GB）です"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:755
+msgid "Name"
+msgstr "名前"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:757
+msgid "letters, digits, - _ and . ; empty names it after the macOS version"
+msgstr "英字、数字、- _ . が使えます。空欄の場合はmacOSのバージョン名が付けられます"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:766
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:973
+msgid "Resources"
+msgstr "リソース"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:768
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:975
+msgid "CPU cores"
+msgstr "CPUコア"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:772
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:979
+msgid "Memory"
+msgstr "メモリ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:773
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:980
+#, python-format
+msgid "in GB; this host has %d GB"
+msgstr "GB単位。このホストには%d GBあります"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:781
+msgid "Disk size"
+msgstr "ディスクサイズ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:781
+msgid "in GB; it only takes what the guest writes"
+msgstr "GB単位。ゲストが書き込んだ分だけ使用します"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:786
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:993
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:791
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:995
+msgid "Resolution"
+msgstr "解像度"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:797
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1001
+msgid "Window mode"
+msgstr "ウインドウモード"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:805
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1009
+msgid "Devices"
+msgstr "デバイス"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:807
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1011
+msgid "Audio"
+msgstr "オーディオ"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:807
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1011
+msgid "Sound and microphone in the guest"
+msgstr "ゲストのサウンドとマイク"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:812
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1016
+msgid "Network"
+msgstr "ネットワーク"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:812
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1016
+msgid "user-mode networking (NAT)"
+msgstr "ユーザモードネットワーク（NAT）"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:816
+msgid "Start it once created"
+msgstr "作成後すぐに起動"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:826
+msgid "Create virtual machine"
+msgstr "仮想マシンを作成"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:838
+msgid "Progress"
+msgstr "進行状況"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:858
+msgid "Details"
+msgstr "詳細"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:863
+msgid "Back"
+msgstr "戻る"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:901
+msgid "Name is required."
+msgstr "名前は必須です。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:904
+msgid "The name can only hold letters, digits, - _ and ."
+msgstr "名前には英字、数字、- _ . のみ使用できます"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:907
+msgid "A VM with that name already exists."
+msgstr "同じ名前のVMがすでに存在します。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:928
+#, python-format
+msgid "Creating %s…"
+msgstr "%sを作成中…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:930
+msgid "The installer is downloaded from Apple: this can take a while."
+msgstr "インストーラをAppleからダウンロードします。しばらく時間がかかることがあります。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:941
+msgid "VM created"
+msgstr "VMを作成しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:945
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:946
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1072
+msgid "reims-ctl failed"
+msgstr "reims-ctl が失敗しました"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1023
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1065
+msgid "Saved. They apply at the next start."
+msgstr "保存しました。次回の起動時に適用されます。"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1030
+#, python-format
+msgid "Settings of %s"
+msgstr "%sの設定"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1036
+msgid "Save"
+msgstr "保存"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:240
+msgid "reims-ctl list failed"
+msgstr "reims-ctl list が失敗しました"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:244
+#, python-format
+msgid "unexpected output from reims-ctl list: %s"
+msgstr "reims-ctl list から予期しない出力がありました: %s"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:317
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:366
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:405
+msgid "reims-ctl not found"
+msgstr "reims-ctl が見つかりません"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:320
+#, python-format
+msgid "reims-ctl %s failed"
+msgstr "reims-ctl %s が失敗しました"
+
+#: usr/share/applications/es.pulsaros.MacVM.desktop:3
+msgid "macOS Virtual Machines"
+msgstr "macOS仮想マシン"
+
+#: usr/share/applications/es.pulsaros.MacVM.desktop:4
+msgid "Create and run macOS virtual machines with graphics acceleration"
+msgstr "グラフィックスアクセラレーション付きのmacOS仮想マシンを作成して実行します"
+
+#: usr/share/applications/es.pulsaros.MacVM.desktop:10
+msgid "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;virtual machine;"
+msgstr "Mac;VM;仮想;QEMU;reims;vgpu;Vulkan;Apple;仮想マシン;"

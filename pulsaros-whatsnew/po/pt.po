@@ -1,0 +1,139 @@
+# Machine translation: review welcome
+# Translations for pulsaros-whatsnew (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-whatsnew package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-whatsnew\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: etc/xdg/autostart/pulsaros-whatsnew.desktop:3
+msgid "Pulsar OS What's New watcher"
+msgstr "Monitor de Novidades do Pulsar OS"
+
+#: etc/xdg/autostart/pulsaros-whatsnew.desktop:4
+msgid "Shows the Pulsar OS release notes after an update"
+msgstr "Exibe as notas de versão do Pulsar OS após uma atualização"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:39
+msgid "Important"
+msgstr "Importante"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:40
+msgid "The people behind Pulsar OS"
+msgstr "As pessoas por trás do Pulsar OS"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:42
+msgid "When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!"
+msgstr "Quando você contribui com o Pulsar OS, de qualquer forma, seu trabalho é reconhecido. Junte-se à nossa comunidade!"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:44
+msgid "Could not read the release notes."
+msgstr "Não foi possível ler as notas de versão."
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:46
+msgid "Main Developer and Founder"
+msgstr "Desenvolvedor Principal e Fundador"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:47
+msgid "App Dev"
+msgstr "Desenvolvedor de Apps"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:48
+msgid "Desktop Dev"
+msgstr "Desenvolvedor do Desktop"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:49
+msgid "Expert UI Dev"
+msgstr "Desenvolvedor Especialista em UI"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:50
+msgid "New collaborator, UI improvement"
+msgstr "Novo colaborador, melhoria da UI"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:190
+#: usr/lib/pulsaros-whatsnew/viewer.py:199
+#: usr/lib/pulsaros-whatsnew/viewer.py:310
+msgid "What's New in Pulsar OS"
+msgstr "Novidades do Pulsar OS"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:213
+msgid "Version history"
+msgstr "Histórico de versões"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:242
+msgid "Simplified view"
+msgstr "Visualização simplificada"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:248
+msgid "Got it"
+msgstr "Entendi"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:261
+msgid "Accumulated changes"
+msgstr "Alterações acumuladas"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:278
+msgid "Disable automatic notifications"
+msgstr "Desativar notificações automáticas"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:279
+msgid "About"
+msgstr "Sobre"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:284
+msgid "Menu"
+msgstr "Menu"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:313
+msgid "Pulsar OS changelog & community."
+msgstr "Registro de alterações e comunidade do Pulsar OS."
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:413
+msgid "Pulsar OS What's New viewer"
+msgstr "Visualizador de Novidades do Pulsar OS"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:414
+msgid "Comma-separated note ids to show"
+msgstr "IDs das notas a exibir, separados por vírgula"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:415
+msgid "Show the whole history"
+msgstr "Mostrar todo o histórico"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:416
+msgid "List installed note ids"
+msgstr "Listar os IDs das notas instaladas"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:417
+msgid "Launched from session autostart"
+msgstr "Iniciado pela inicialização automática da sessão"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:418
+msgid "Force launch"
+msgstr "Forçar abertura"
+
+#: usr/lib/pulsaros-whatsnew/viewer.py:447
+msgid "no release notes available."
+msgstr "nenhuma nota de versão disponível."
+
+#: usr/share/applications/es.inled.PulsarWhatsNew.desktop:4
+msgid "Changelog"
+msgstr "Registro de alterações"
+
+#: usr/share/applications/es.inled.PulsarWhatsNew.desktop:5
+msgid "Browse the release notes and changelog of Pulsar OS"
+msgstr "Consulte as notas de versão e o registro de alterações do Pulsar OS"
+
+#: usr/share/applications/es.inled.PulsarWhatsNew.desktop:10
+msgid "whatsnew;changelog;history;updates;release notes;pulsaros;"
+msgstr "novidades;registro de alterações;histórico;atualizações;notas de versão;pulsaros;"

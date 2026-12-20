@@ -1,0 +1,61 @@
+# Machine translation: review welcome
+# Translations for pulsaros-idle-guard (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-idle-guard package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-idle-guard\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:12
+msgid "Idle Guard"
+msgstr "Proteção de Inatividade"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:17
+msgid "Keep the screen awake while it changes"
+msgstr "Manter a tela ativa enquanto ela muda"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:18
+msgid "Pulsar OS suspends the machine when it is idle. This guard holds an idle + suspend inhibitor only while the display is actively changing (video, animation, remote desktop, games), then releases it so the machine can sleep again when the screen goes static."
+msgstr "O Pulsar OS suspende o computador quando ele fica inativo. Esta proteção mantém um bloqueio de inatividade e suspensão somente enquanto a tela está mudando ativamente (vídeo, animação, área de trabalho remota, jogos) e o libera em seguida, para que o computador possa voltar a repousar quando a tela ficar estática."
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:26
+msgid "Enable the activity guard"
+msgstr "Ativar a proteção de atividade"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:27
+msgid "Turn off to restore plain GNOME idle behaviour"
+msgstr "Desative para restaurar o comportamento de inatividade padrão do GNOME"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:33
+msgid "Activity threshold"
+msgstr "Limite de atividade"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:34
+msgid "Painted frames per second that count as “the screen is changing”"
+msgstr "Quadros desenhados por segundo que contam como “a tela está mudando”"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:46
+msgid "Grace period"
+msgstr "Período de tolerância"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:47
+msgid "Seconds the guard keeps inhibiting after the last change"
+msgstr "Segundos que a proteção continua bloqueando após a última alteração"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:59
+msgid "Debug logging"
+msgstr "Registro de depuração"
+
+#: usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es/prefs.js:60
+msgid "Log the frame rate and inhibitor transitions to the journal"
+msgstr "Registrar no diário a taxa de quadros e as transições do bloqueio"

@@ -1,0 +1,242 @@
+# Machine translation: review welcome
+# Translations for pulsaros-feedback (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-feedback package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-feedback\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/lib/pulsaros-feedback/feedback.py:77
+msgid "System"
+msgstr "Système"
+
+#: usr/lib/pulsaros-feedback/feedback.py:81
+msgid "Kernel"
+msgstr "Noyau"
+
+#: usr/lib/pulsaros-feedback/feedback.py:86
+msgid "Desktop Environment"
+msgstr "Environnement de bureau"
+
+#: usr/lib/pulsaros-feedback/feedback.py:94
+msgid "Uptime"
+msgstr "Durée de fonctionnement"
+
+#: usr/lib/pulsaros-feedback/feedback.py:103
+msgid "RAM Memory"
+msgstr "Mémoire RAM"
+
+#: usr/lib/pulsaros-feedback/feedback.py:114
+msgid "Processor"
+msgstr "Processeur"
+
+#: usr/lib/pulsaros-feedback/feedback.py:129
+msgid "Graphics"
+msgstr "Graphisme"
+
+#: usr/lib/pulsaros-feedback/feedback.py:149
+#, python-brace-format
+msgid "Error reading logs: {error}"
+msgstr "Erreur de lecture des journaux : {error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:151
+#, python-brace-format
+msgid "Error executing journalctl: {error}"
+msgstr "Erreur d’exécution de journalctl : {error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:152
+msgid "Could not retrieve journalctl logs."
+msgstr "Impossible de récupérer les journaux journalctl."
+
+#: usr/lib/pulsaros-feedback/feedback.py:169
+msgid "No critical errors detected in journalctl."
+msgstr "Aucune erreur critique détectée dans journalctl."
+
+#: usr/lib/pulsaros-feedback/feedback.py:174
+msgid "Feedback & Diagnostics - Pulsar OS"
+msgstr "Retour d’expérience et diagnostics - Pulsar OS"
+
+#: usr/lib/pulsaros-feedback/feedback.py:254
+msgid "Pulsar OS Feedback"
+msgstr "Retour d’expérience Pulsar OS"
+
+#: usr/lib/pulsaros-feedback/feedback.py:259
+msgid "Submit your feedback, suggestions, or bug reports. System specifications and boot logs will be automatically included."
+msgstr "Envoyez vos commentaires, suggestions ou rapports de bogue. Les caractéristiques du système et les journaux de démarrage seront joints automatiquement."
+
+#: usr/lib/pulsaros-feedback/feedback.py:270
+msgid "Subject (optional)"
+msgstr "Objet (facultatif)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:272
+msgid "Report title"
+msgstr "Titre du rapport"
+
+#: usr/lib/pulsaros-feedback/feedback.py:274
+msgid "E.g.: Issue connecting Bluetooth, suggestion..."
+msgstr "Ex. : problème de connexion Bluetooth, suggestion…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:280
+msgid "Description"
+msgstr "Description"
+
+#: usr/lib/pulsaros-feedback/feedback.py:281
+msgid "Enter your message, feedback, or what you were doing when the issue occurred:"
+msgstr "Saisissez votre message, votre commentaire ou ce que vous faisiez lorsque le problème est survenu :"
+
+#: usr/lib/pulsaros-feedback/feedback.py:305
+msgid "Data to be submitted"
+msgstr "Données à envoyer"
+
+#: usr/lib/pulsaros-feedback/feedback.py:308
+msgid "📋 View all data to be submitted"
+msgstr "📋 Afficher toutes les données à envoyer"
+
+#: usr/lib/pulsaros-feedback/feedback.py:309
+msgid "System specifications and logs since PC boot"
+msgstr "Caractéristiques du système et journaux depuis le démarrage de l’ordinateur"
+
+#: usr/lib/pulsaros-feedback/feedback.py:322
+msgid "Loading system logs since boot..."
+msgstr "Chargement des journaux système depuis le démarrage…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:345
+msgid "Gathering journalctl logs..."
+msgstr "Collecte des journaux journalctl…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:355
+msgid "Copy all to clipboard"
+msgstr "Tout copier dans le presse-papiers"
+
+#: usr/lib/pulsaros-feedback/feedback.py:377
+msgid "Submit Feedback to GitHub"
+msgstr "Envoyer le retour sur GitHub"
+
+#: usr/lib/pulsaros-feedback/feedback.py:390
+msgid "A GitHub account is required to publish the issue in the PKG repository."
+msgstr "Un compte GitHub est requis pour publier le ticket dans le dépôt PKG."
+
+#: usr/lib/pulsaros-feedback/feedback.py:426
+msgid "Issue opened on GitHub!"
+msgstr "Ticket ouvert sur GitHub !"
+
+#: usr/lib/pulsaros-feedback/feedback.py:431
+msgid "GitHub limits issue text to 6,000 characters. To include the full system logs, please attach the generated logs file."
+msgstr "GitHub limite le texte d’un ticket à 6 000 caractères. Pour inclure les journaux système complets, joignez le fichier de journaux généré."
+
+#: usr/lib/pulsaros-feedback/feedback.py:479
+msgid "💡 How to attach it to GitHub:"
+msgstr "💡 Comment le joindre sur GitHub :"
+
+#: usr/lib/pulsaros-feedback/feedback.py:484
+msgid "1. Click 'Show file in Nautilus' below."
+msgstr "1. Cliquez sur « Afficher le fichier dans Nautilus » ci-dessous."
+
+#: usr/lib/pulsaros-feedback/feedback.py:489
+msgid "2. Drag and drop the selected file into the GitHub issue box in your browser (or click 'Attach files' at the bottom left)."
+msgstr "2. Faites glisser le fichier sélectionné dans la zone du ticket GitHub de votre navigateur (ou cliquez sur « Joindre des fichiers » en bas à gauche)."
+
+#: usr/lib/pulsaros-feedback/feedback.py:509
+msgid "Show file in Nautilus"
+msgstr "Afficher le fichier dans Nautilus"
+
+#: usr/lib/pulsaros-feedback/feedback.py:515
+msgid "Back to form"
+msgstr "Retour au formulaire"
+
+#: usr/lib/pulsaros-feedback/feedback.py:559
+#: usr/lib/pulsaros-feedback/feedback.py:590
+#: usr/lib/pulsaros-feedback/feedback.py:609
+msgid "System Information"
+msgstr "Informations système"
+
+#: usr/lib/pulsaros-feedback/feedback.py:561
+#: usr/lib/pulsaros-feedback/feedback.py:593
+msgid "Detected Boot Errors"
+msgstr "Erreurs de démarrage détectées"
+
+#: usr/lib/pulsaros-feedback/feedback.py:563
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Full Boot Logs (journalctl -b)"
+msgstr "Journaux de démarrage complets (journalctl -b)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:571
+#, python-brace-format
+msgid "✓ Boot logs gathered ({lines} line)."
+msgid_plural "✓ Boot logs gathered ({lines} lines)."
+msgstr[0] "✓ Journaux de démarrage collectés ({lines} ligne)."
+msgstr[1] "✓ Journaux de démarrage collectés ({lines} lignes)."
+
+#: usr/lib/pulsaros-feedback/feedback.py:573
+#, python-brace-format
+msgid "Full log file: {path}"
+msgstr "Fichier de journal complet : {path}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:578
+#, python-brace-format
+msgid "{path} ({size} MB - {lines} line)"
+msgid_plural "{path} ({size} MB - {lines} lines)"
+msgstr[0] "{path} ({size} Mo - {lines} ligne)"
+msgstr[1] "{path} ({size} Mo - {lines} lignes)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:587
+#: usr/lib/pulsaros-feedback/feedback.py:606
+msgid "User Description"
+msgstr "Description de l’utilisateur"
+
+#: usr/lib/pulsaros-feedback/feedback.py:588
+#: usr/lib/pulsaros-feedback/feedback.py:607
+msgid "_No description provided._"
+msgstr "_Aucune description fournie._"
+
+#: usr/lib/pulsaros-feedback/feedback.py:599
+#, python-brace-format
+msgid "> 📄 Full system log generated at: `{path}`"
+msgstr "> 📄 Journal système complet généré dans : `{path}`"
+
+#: usr/lib/pulsaros-feedback/feedback.py:612
+#, python-brace-format
+msgid "> 📎 **Logs file:** Attaching `{filename}` to this report."
+msgstr "> 📎 **Fichier de journaux :** `{filename}` est joint à ce rapport."
+
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Click to expand boot logs"
+msgstr "Cliquez pour développer les journaux de démarrage"
+
+#: usr/lib/pulsaros-feedback/feedback.py:628
+msgid "📋 Full report and logs copied to clipboard"
+msgstr "📋 Rapport complet et journaux copiés dans le presse-papiers"
+
+#: usr/lib/pulsaros-feedback/feedback.py:661
+msgid "Feedback / Diagnostic Report"
+msgstr "Rapport de retour / diagnostic"
+
+#: usr/lib/pulsaros-feedback/feedback.py:697
+msgid "🚀 Issue opened on GitHub! Please attach the logs file."
+msgstr "🚀 Ticket ouvert sur GitHub ! Veuillez joindre le fichier de journaux."
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:3
+msgid "Pulsar Feedback"
+msgstr "Pulsar Feedback"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:4
+msgid "System Feedback & Bug Report"
+msgstr "Retour système et rapport de bogue"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:5
+msgid "Send feedback and system logs to the Pulsar OS PKG repository"
+msgstr "Envoyer un retour et les journaux système au dépôt PKG de Pulsar OS"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:10
+msgid "feedback;logs;report;bug;issue;pulsaros;system;journalctl;"
+msgstr "retour;feedback;journaux;rapport;bogue;bug;ticket;pulsaros;système;journalctl;"

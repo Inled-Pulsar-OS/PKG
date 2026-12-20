@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-spotlight (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-spotlight package.
@@ -21,1287 +22,1295 @@ msgstr "Поиск файлов, приложений, вычислений и �
 
 #: data/pulsaros-spotlight.desktop:39
 msgid "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr ""
+msgstr "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;найти;приложения;"
 
 #: src/calculator/dates.rs:249
 #, rust-format
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} день"
+msgstr[1] "{n} дня"
+msgstr[2] "{n} дней"
 
 #: src/calculator/dates.rs:250
 #, rust-format
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} неделя"
+msgstr[1] "{n} недели"
+msgstr[2] "{n} недель"
 
 #: src/calculator/dates.rs:251
 #, rust-format
 msgid "{n} month"
 msgid_plural "{n} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} месяц"
+msgstr[1] "{n} месяца"
+msgstr[2] "{n} месяцев"
 
 #: src/calculator/dates.rs:252
 #, rust-format
 msgid "{n} year"
 msgid_plural "{n} years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} год"
+msgstr[1] "{n} года"
+msgstr[2] "{n} лет"
 
 #: src/calculator/dates.rs:253
 #, rust-format
 msgid "{n} hour"
 msgid_plural "{n} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} час"
+msgstr[1] "{n} часа"
+msgstr[2] "{n} часов"
 
 #: src/calculator/dates.rs:254
 #, rust-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} минута"
+msgstr[1] "{n} минуты"
+msgstr[2] "{n} минут"
 
 #: src/calculator/dates.rs:255
 #, rust-format
 msgid "{n} second"
 msgid_plural "{n} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} секунда"
+msgstr[1] "{n} секунды"
+msgstr[2] "{n} секунд"
 
 #: src/calculator/dates.rs:256
 #, rust-format
 msgid "{n} work day"
 msgid_plural "{n} work days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} рабочий день"
+msgstr[1] "{n} рабочих дня"
+msgstr[2] "{n} рабочих дней"
 
 #: src/calculator/dates.rs:297 src/calculator/dates.rs:298
 #: src/calculator/dates.rs:345 src/calculator/dates.rs:402
 #: src/calculator/dates.rs:410
 msgid "Date"
-msgstr ""
+msgstr "Дата"
 
 #: src/calculator/dates.rs:323
 #, rust-format
 msgid "From {date}"
-msgstr ""
+msgstr "С {date}"
 
 #: src/calculator/dates.rs:324
 msgid "Before today"
-msgstr ""
+msgstr "До сегодняшнего дня"
 
 #: src/calculator/dates.rs:325
 msgid "From today"
-msgstr ""
+msgstr "Начиная с сегодняшнего дня"
 
 #: src/calculator/dates.rs:332
 msgid "Date and time"
-msgstr ""
+msgstr "Дата и время"
 
 #: src/calculator/dates.rs:336
 msgid "Work days"
-msgstr ""
+msgstr "Рабочие дни"
 
 #: src/calculator/dates.rs:357
 msgid "Since"
-msgstr ""
+msgstr "С"
 
 #: src/calculator/dates.rs:357
 msgid "Until"
-msgstr ""
+msgstr "До"
 
 #: src/calculator/dates.rs:384
 msgid "Between"
-msgstr ""
+msgstr "Между"
 
 #: src/calculator/dates.rs:384
 #, rust-format
 msgid "{start} and {end}"
-msgstr ""
+msgstr "{start} и {end}"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "In {duration}"
-msgstr ""
+msgstr "Через {duration}"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "{duration} ago"
-msgstr ""
+msgstr "{duration} назад"
 
 #: src/calculator/dates.rs:431 src/calculator/dates.rs:438
 msgid "Unix time"
-msgstr ""
+msgstr "Время Unix"
 
 #: src/calculator/dates.rs:432
 #, rust-format
 msgid "Local {datetime}"
-msgstr ""
+msgstr "Местное время {datetime}"
 
 #: src/calculator/dates.rs:454
 msgid "Now"
-msgstr ""
+msgstr "Сейчас"
 
 #: src/calculator/dates.rs:460
 msgid "Local midnight"
-msgstr ""
+msgstr "Местная полночь"
 
 #: src/calculator/mod.rs:534
 msgid "Number"
-msgstr ""
+msgstr "Число"
 
 #: src/calculator/mod.rs:537
 msgid "Hexadecimal"
-msgstr ""
+msgstr "Шестнадцатеричное"
 
 #: src/calculator/mod.rs:538
 msgid "Binary"
-msgstr ""
+msgstr "Двоичное"
 
 #: src/calculator/mod.rs:539
 msgid "Octal"
-msgstr ""
+msgstr "Восьмеричное"
 
 #: src/calculator/mod.rs:540
 msgid "Decimal"
-msgstr ""
+msgstr "Десятичное"
 
 #: src/calculator/mod.rs:555 src/calculator/mod.rs:562
 #: src/calculator/mod.rs:1208
 msgid "Percent"
-msgstr ""
+msgstr "Проценты"
 
 #: src/calculator/mod.rs:1205
 msgid "Expression"
-msgstr ""
+msgstr "Выражение"
 
 #: src/calculator/mod.rs:1214
 msgid "Result"
-msgstr ""
+msgstr "Результат"
 
 #: src/category.rs:69
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: src/category.rs:70
 msgid "Apps"
-msgstr ""
+msgstr "Приложения"
 
 #: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
 #: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
 msgid "Files"
-msgstr ""
+msgstr "Файлы"
 
 #: src/category.rs:72
 msgid "Docs"
-msgstr ""
+msgstr "Документы"
 
 #: src/category.rs:73 src/category.rs:117
 msgid "Images"
-msgstr ""
+msgstr "Изображения"
 
 #: src/category.rs:74 src/category.rs:118
 msgid "Music"
-msgstr ""
+msgstr "Музыка"
 
 #: src/category.rs:75 src/category.rs:119
 msgid "Videos"
-msgstr ""
+msgstr "Видео"
 
 #: src/category.rs:76
 msgid "Clip"
-msgstr ""
+msgstr "Буфер"
 
 #: src/category.rs:77 src/ui/window/chrome.rs:15
 msgid "Actions"
-msgstr ""
+msgstr "Действия"
 
 #: src/category.rs:78 src/core/windows.rs:70 src/ui/window/views.rs:266
 msgid "Windows"
-msgstr ""
+msgstr "Окна"
 
 #: src/category.rs:79 src/ui/window/snippets.rs:26 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:258
 msgid "Snippets"
-msgstr ""
+msgstr "Сниппеты"
 
 #: src/category.rs:80
 msgid "Calc"
-msgstr ""
+msgstr "Калькулятор"
 
 #: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
 #: src/ui/window/search.rs:211
 msgid "Web"
-msgstr ""
+msgstr "Веб"
 
 #: src/category.rs:97
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Поиск Spotlight..."
 
 #: src/category.rs:98
 msgid "Search Applications..."
-msgstr ""
+msgstr "Поиск приложений..."
 
 #: src/category.rs:99
 msgid "Search Files..."
-msgstr ""
+msgstr "Поиск файлов..."
 
 #: src/category.rs:100
 msgid "Search Documents..."
-msgstr ""
+msgstr "Поиск документов..."
 
 #: src/category.rs:101
 msgid "Search Images..."
-msgstr ""
+msgstr "Поиск изображений..."
 
 #: src/category.rs:102
 msgid "Search Music..."
-msgstr ""
+msgstr "Поиск музыки..."
 
 #: src/category.rs:103
 msgid "Search Videos..."
-msgstr ""
+msgstr "Поиск видео..."
 
 #: src/category.rs:104
 msgid "Search Clipboard..."
-msgstr ""
+msgstr "Поиск в буфере обмена..."
 
 #: src/category.rs:105
 msgid "Search Commands & Settings..."
-msgstr ""
+msgstr "Поиск команд и настроек..."
 
 #: src/category.rs:106
 msgid "Filter Open Windows..."
-msgstr ""
+msgstr "Фильтр открытых окон..."
 
 #: src/category.rs:107
 msgid "Search Snippets..."
-msgstr ""
+msgstr "Поиск сниппетов..."
 
 #: src/category.rs:108
 msgid "Calculate (e.g. 24*15, $50 in EUR)..."
-msgstr ""
+msgstr "Вычислить (например, 24*15, $50 в EUR)..."
 
 #: src/category.rs:109
 msgid "Search the Web..."
-msgstr ""
+msgstr "Поиск в интернете..."
 
 #: src/category.rs:116
 msgid "Documents"
-msgstr ""
+msgstr "Документы"
 
 #: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
 #: src/ui/window/views.rs:295 src/ui/window/views.rs:298
 msgid "Results"
-msgstr ""
+msgstr "Результаты"
 
 #: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
 #: src/ui/window/search.rs:198
 msgid "Calculator"
-msgstr ""
+msgstr "Калькулятор"
 
 #: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
 #: src/ui/window/search.rs:137
 msgid "Calculator History"
-msgstr ""
+msgstr "История вычислений"
 
 #: src/core/commands.rs:66 src/core/commands.rs:126
 msgid "Settings"
-msgstr ""
+msgstr "Настройки"
 
 #: src/core/commands.rs:81 src/core/commands.rs:182
 msgid "Accessibility"
-msgstr ""
+msgstr "Универсальный доступ"
 
 #: src/core/commands.rs:82
 msgid "Airplane Mode"
-msgstr ""
+msgstr "Режим полёта"
 
 #: src/core/commands.rs:83
 msgid "Animations"
-msgstr ""
+msgstr "Анимации"
 
 #: src/core/commands.rs:84 src/core/commands.rs:168
 msgid "Appearance"
-msgstr ""
+msgstr "Оформление"
 
 #: src/core/commands.rs:85
 msgid "Area"
-msgstr ""
+msgstr "Область"
 
 #: src/core/commands.rs:86
 msgid "Auto-hide"
-msgstr ""
+msgstr "Автоскрытие"
 
 #: src/core/commands.rs:87
 msgid "Battery Percentage"
-msgstr ""
+msgstr "Заряд аккумулятора в процентах"
 
 #: src/core/commands.rs:88 src/core/commands.rs:164
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: src/core/commands.rs:89
 msgid "Clock"
-msgstr ""
+msgstr "Часы"
 
 #: src/core/commands.rs:90 src/core/commands.rs:192
 msgid "Dark Style"
-msgstr ""
+msgstr "Тёмный стиль"
 
 #: src/core/commands.rs:91 src/core/commands.rs:184
 msgid "Date & Time"
-msgstr ""
+msgstr "Дата и время"
 
 #: src/core/commands.rs:92 src/core/commands.rs:262
 msgid "Disks"
-msgstr ""
+msgstr "Диски"
 
 #: src/core/commands.rs:93 src/core/commands.rs:165
 msgid "Displays"
-msgstr ""
+msgstr "Дисплеи"
 
 #: src/core/commands.rs:94
 msgid "Do Not Disturb"
-msgstr ""
+msgstr "Не беспокоить"
 
 #: src/core/commands.rs:95
 msgid "Dock"
-msgstr ""
+msgstr "Dock"
 
 #: src/core/commands.rs:96
 msgid "Downloads"
-msgstr ""
+msgstr "Загрузки"
 
 #: src/core/commands.rs:97
 msgid "Empty"
-msgstr ""
+msgstr "Очистить"
 
 #: src/core/commands.rs:98 src/core/commands.rs:258
 msgid "Extensions"
-msgstr ""
+msgstr "Расширения"
 
 #: src/core/commands.rs:100 src/core/commands.rs:235
 msgid "Hibernate"
-msgstr ""
+msgstr "Гибернация"
 
 #: src/core/commands.rs:101
 msgid "Home"
-msgstr ""
+msgstr "Домашняя папка"
 
 #: src/core/commands.rs:102
 msgid "Hot Corner"
-msgstr ""
+msgstr "Активный угол"
 
 #: src/core/commands.rs:103
 msgid "Input"
-msgstr ""
+msgstr "Ввод"
 
 #: src/core/commands.rs:104
 msgid "Interactive"
-msgstr ""
+msgstr "Интерактивный"
 
 #: src/core/commands.rs:105 src/core/commands.rs:193
 msgid "Light Style"
-msgstr ""
+msgstr "Светлый стиль"
 
 #: src/core/commands.rs:106 src/core/commands.rs:233
 msgid "Lock Screen"
-msgstr ""
+msgstr "Заблокировать экран"
 
 #: src/core/commands.rs:107 src/core/commands.rs:241
 msgid "Log Out"
-msgstr ""
+msgstr "Завершить сеанс"
 
 #: src/core/commands.rs:108 src/core/commands.rs:263
 msgid "Logs"
-msgstr ""
+msgstr "Журналы"
 
 #: src/core/commands.rs:109 src/core/commands.rs:176
 msgid "Mouse & Touchpad"
-msgstr ""
+msgstr "Мышь и трекпад"
 
 #: src/core/commands.rs:110 src/core/commands.rs:171
 msgid "Multitasking"
-msgstr ""
+msgstr "Многозадачность"
 
 #: src/core/commands.rs:111
 msgid "Mute"
-msgstr ""
+msgstr "Выключить звук"
 
 #: src/core/commands.rs:112
 msgid "Natural Scrolling"
-msgstr ""
+msgstr "Естественная прокрутка"
 
 #: src/core/commands.rs:113 src/core/commands.rs:163
 msgid "Network"
-msgstr ""
+msgstr "Сеть"
 
 #: src/core/commands.rs:114
 msgid "Night Light"
-msgstr ""
+msgstr "Night Shift"
 
 #: src/core/commands.rs:115 src/core/commands.rs:169
 msgid "Notifications"
-msgstr ""
+msgstr "Уведомления"
 
 #: src/core/commands.rs:116
 msgid "Off"
-msgstr ""
+msgstr "Выкл."
 
 #: src/core/commands.rs:117
 msgid "On"
-msgstr ""
+msgstr "Вкл."
 
 #: src/core/commands.rs:118
 msgid "Output"
-msgstr ""
+msgstr "Вывод"
 
 #: src/core/commands.rs:119
 msgid "Overview"
-msgstr ""
+msgstr "Обзор"
 
 #: src/core/commands.rs:120 src/core/commands.rs:167
 msgid "Power"
-msgstr ""
+msgstr "Питание"
 
 #: src/core/commands.rs:121 src/core/commands.rs:237
 msgid "Restart"
-msgstr ""
+msgstr "Перезагрузить"
 
 #: src/core/commands.rs:122 src/core/commands.rs:264
 msgid "Restart Files"
-msgstr ""
+msgstr "Перезапустить «Файлы»"
 
 #: src/core/commands.rs:123
 msgid "Screen"
-msgstr ""
+msgstr "Экран"
 
 #: src/core/commands.rs:124
 msgid "Screenshot"
-msgstr ""
+msgstr "Снимок экрана"
 
 #: src/core/commands.rs:125
 msgid "Seconds"
-msgstr ""
+msgstr "Секунды"
 
 #: src/core/commands.rs:127
 msgid "Shell"
-msgstr ""
+msgstr "Оболочка"
 
 #: src/core/commands.rs:128 src/core/commands.rs:239
 msgid "Shut Down"
-msgstr ""
+msgstr "Выключить"
 
 #: src/core/commands.rs:129 src/core/commands.rs:234
 msgid "Sleep"
-msgstr ""
+msgstr "Сон"
 
 #: src/core/commands.rs:130 src/core/commands.rs:261
 msgid "Software"
-msgstr ""
+msgstr "Программы"
 
 #: src/core/commands.rs:131 src/core/commands.rs:166
 msgid "Sound"
-msgstr ""
+msgstr "Звук"
 
 #: src/core/commands.rs:132 src/core/commands.rs:243
 msgid "Switch User"
-msgstr ""
+msgstr "Сменить пользователя"
 
 #: src/core/commands.rs:133
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: src/core/commands.rs:134 src/core/commands.rs:257
 msgid "System Monitor"
-msgstr ""
+msgstr "Мониторинг системы"
 
 #: src/core/commands.rs:135
 msgid "Tap to Click"
-msgstr ""
+msgstr "Касание для клика"
 
 #: src/core/commands.rs:136
 msgid "Terminal"
-msgstr ""
+msgstr "Терминал"
 
 #: src/core/commands.rs:137
 msgid "Tools"
-msgstr ""
+msgstr "Инструменты"
 
 #: src/core/commands.rs:138
 msgid "Trash"
-msgstr ""
+msgstr "Корзина"
 
 #: src/core/commands.rs:139 src/core/commands.rs:259
 msgid "Tweaks"
-msgstr ""
+msgstr "Тонкая настройка"
 
 #: src/core/commands.rs:140
 msgid "Unmute"
-msgstr ""
+msgstr "Включить звук"
 
 #: src/core/commands.rs:141 src/core/commands.rs:230
 msgid "Volume Down"
-msgstr ""
+msgstr "Тише"
 
 #: src/core/commands.rs:142 src/core/commands.rs:229
 msgid "Volume Up"
-msgstr ""
+msgstr "Громче"
 
 #: src/core/commands.rs:143
 msgid "Weekday"
-msgstr ""
+msgstr "День недели"
 
 #: src/core/commands.rs:144 src/core/commands.rs:162
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/core/commands.rs:145
 msgid "Window"
-msgstr ""
+msgstr "Окно"
 
 #: src/core/commands.rs:170
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #: src/core/commands.rs:172 src/core/root_search.rs:217
 #: src/ui/window/chrome.rs:15
 msgid "Applications"
-msgstr ""
+msgstr "Приложения"
 
 #: src/core/commands.rs:173
 msgid "Privacy"
-msgstr ""
+msgstr "Конфиденциальность"
 
 #: src/core/commands.rs:174
 msgid "Online Accounts"
-msgstr ""
+msgstr "Учётные записи в интернете"
 
 #: src/core/commands.rs:175
 msgid "Sharing"
-msgstr ""
+msgstr "Общий доступ"
 
 #: src/core/commands.rs:177
 msgid "Keyboard"
-msgstr ""
+msgstr "Клавиатура"
 
 #: src/core/commands.rs:178
 msgid "Printers"
-msgstr ""
+msgstr "Принтеры"
 
 #: src/core/commands.rs:179
 msgid "Removable Media"
-msgstr ""
+msgstr "Съёмные носители"
 
 #: src/core/commands.rs:180
 msgid "Color"
-msgstr ""
+msgstr "Цвет"
 
 #: src/core/commands.rs:181
 msgid "Region & Language"
-msgstr ""
+msgstr "Регион и язык"
 
 #: src/core/commands.rs:183
 msgid "Users"
-msgstr ""
+msgstr "Пользователи"
 
 #: src/core/commands.rs:185
 msgid "About"
-msgstr ""
+msgstr "О системе"
 
 #: src/core/commands.rs:186
 msgid "Wacom Tablet"
-msgstr ""
+msgstr "Планшет Wacom"
 
 #: src/core/commands.rs:194
 msgid "Turn On Night Light"
-msgstr ""
+msgstr "Включить Night Shift"
 
 #: src/core/commands.rs:195
 msgid "Turn Off Night Light"
-msgstr ""
+msgstr "Выключить Night Shift"
 
 #: src/core/commands.rs:196
 msgid "Turn On Do Not Disturb"
-msgstr ""
+msgstr "Включить «Не беспокоить»"
 
 #: src/core/commands.rs:197
 msgid "Turn Off Do Not Disturb"
-msgstr ""
+msgstr "Выключить «Не беспокоить»"
 
 #: src/core/commands.rs:198
 msgid "Enable Animations"
-msgstr ""
+msgstr "Включить анимации"
 
 #: src/core/commands.rs:199
 msgid "Disable Animations"
-msgstr ""
+msgstr "Выключить анимации"
 
 #: src/core/commands.rs:200
 msgid "Show Clock Seconds"
-msgstr ""
+msgstr "Показывать секунды на часах"
 
 #: src/core/commands.rs:201
 msgid "Show Clock Weekday"
-msgstr ""
+msgstr "Показывать день недели на часах"
 
 #: src/core/commands.rs:202
 msgid "Show Battery Percentage"
-msgstr ""
+msgstr "Показывать заряд в процентах"
 
 #: src/core/commands.rs:203
 msgid "Enable Hot Corner"
-msgstr ""
+msgstr "Включить активный угол"
 
 #: src/core/commands.rs:204
 msgid "Disable Hot Corner"
-msgstr ""
+msgstr "Выключить активный угол"
 
 #: src/core/commands.rs:205
 msgid "Enable Tap to Click"
-msgstr ""
+msgstr "Включить касание для клика"
 
 #: src/core/commands.rs:206
 msgid "Disable Tap to Click"
-msgstr ""
+msgstr "Выключить касание для клика"
 
 #: src/core/commands.rs:207
 msgid "Enable Natural Scrolling"
-msgstr ""
+msgstr "Включить естественную прокрутку"
 
 #: src/core/commands.rs:208
 msgid "Disable Natural Scrolling"
-msgstr ""
+msgstr "Выключить естественную прокрутку"
 
 #: src/core/commands.rs:209
 msgid "Enable Dock Auto-hide"
-msgstr ""
+msgstr "Включить автоскрытие Dock"
 
 #: src/core/commands.rs:210
 msgid "Disable Dock Auto-hide"
-msgstr ""
+msgstr "Выключить автоскрытие Dock"
 
 #: src/core/commands.rs:213
 msgid "Turn On Wi-Fi"
-msgstr ""
+msgstr "Включить Wi-Fi"
 
 #: src/core/commands.rs:215
 msgid "Turn Off Wi-Fi"
-msgstr ""
+msgstr "Выключить Wi-Fi"
 
 #: src/core/commands.rs:217
 msgid "Turn On Bluetooth"
-msgstr ""
+msgstr "Включить Bluetooth"
 
 #: src/core/commands.rs:219
 msgid "Turn Off Bluetooth"
-msgstr ""
+msgstr "Выключить Bluetooth"
 
 #: src/core/commands.rs:221
 msgid "Turn On Airplane Mode"
-msgstr ""
+msgstr "Включить режим полёта"
 
 #: src/core/commands.rs:222
 msgid "Turn Off Airplane Mode"
-msgstr ""
+msgstr "Выключить режим полёта"
 
 #: src/core/commands.rs:225
 msgid "Mute Volume"
-msgstr ""
+msgstr "Выключить звук"
 
 #: src/core/commands.rs:226
 msgid "Unmute Volume"
-msgstr ""
+msgstr "Включить звук"
 
 #: src/core/commands.rs:227
 msgid "Mute Microphone"
-msgstr ""
+msgstr "Выключить микрофон"
 
 #: src/core/commands.rs:228
 msgid "Unmute Microphone"
-msgstr ""
+msgstr "Включить микрофон"
 
 #: src/core/commands.rs:246
 msgid "Empty Trash"
-msgstr ""
+msgstr "Очистить Корзину"
 
 #: src/core/commands.rs:248
 msgid "Open Trash"
-msgstr ""
+msgstr "Открыть Корзину"
 
 #: src/core/commands.rs:249
 msgid "Open Home Folder"
-msgstr ""
+msgstr "Открыть домашнюю папку"
 
 #: src/core/commands.rs:250
 msgid "Open Downloads"
-msgstr ""
+msgstr "Открыть «Загрузки»"
 
 #: src/core/commands.rs:251
 msgid "Take Screenshot"
-msgstr ""
+msgstr "Сделать снимок экрана"
 
 #: src/core/commands.rs:252
 msgid "Screenshot Entire Screen"
-msgstr ""
+msgstr "Снимок всего экрана"
 
 #: src/core/commands.rs:253
 msgid "Screenshot Window"
-msgstr ""
+msgstr "Снимок окна"
 
 #: src/core/commands.rs:254
 msgid "Screenshot Area"
-msgstr ""
+msgstr "Снимок области"
 
 #: src/core/commands.rs:260
 msgid "Open Terminal"
-msgstr ""
+msgstr "Открыть Терминал"
 
 #: src/core/commands.rs:265
 msgid "Show Overview"
-msgstr ""
+msgstr "Показать обзор"
 
 #: src/core/quicklinks.rs:42
 msgid "The alias must be a single word"
-msgstr ""
+msgstr "Псевдоним должен состоять из одного слова"
 
 #: src/core/quicklinks.rs:45
 msgid "The URL is empty"
-msgstr ""
+msgstr "URL не указан"
 
 #: src/core/quicklinks.rs:48
 #, rust-format
 msgid "Alias \"{alias}\" already exists"
-msgstr ""
+msgstr "Псевдоним «{alias}» уже существует"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}"
-msgstr ""
+msgstr "Открыть {name}"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}: {query}"
-msgstr ""
+msgstr "Открыть {name}: {query}"
 
 #: src/core/root_search.rs:64 src/core/root_search.rs:139
 #: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
 msgid "Open"
-msgstr ""
+msgstr "Открыть"
 
 #: src/core/root_search.rs:118
 msgid "Add to Favorites"
-msgstr ""
+msgstr "Добавить в избранное"
 
 #: src/core/root_search.rs:118
 msgid "Remove from Favorites"
-msgstr ""
+msgstr "Удалить из избранного"
 
 #: src/core/root_search.rs:122
 msgid "Set Alias"
-msgstr ""
+msgstr "Задать псевдоним"
 
 #: src/core/root_search.rs:123
 msgid "Disable"
-msgstr ""
+msgstr "Отключить"
 
 #: src/core/root_search.rs:158 src/ui/window/actions.rs:163
 #: src/ui/window/panel.rs:55
 msgid "Run"
-msgstr ""
+msgstr "Запустить"
 
 #: src/core/root_search.rs:204 src/ui/window/search.rs:185
 msgid "Favorites"
-msgstr ""
+msgstr "Избранное"
 
 #: src/core/root_search.rs:205 src/ui/window/search.rs:185
 msgid "Suggestions"
-msgstr ""
+msgstr "Предложения"
 
 #: src/core/root_search.rs:207
 msgid "Commands"
-msgstr ""
+msgstr "Команды"
 
 #: src/core/root_search.rs:242 src/ui/window/search.rs:170
 msgid "Search the web"
-msgstr ""
+msgstr "Поиск в интернете"
 
 #: src/core/root_search.rs:249
 #, rust-format
 msgid "Use \"{query}\" with {engine}"
-msgstr ""
+msgstr "Искать «{query}» в {engine}"
 
 #: src/core/root_search.rs:250
 #, rust-format
 msgid "Search {engine}"
-msgstr ""
+msgstr "Поиск в {engine}"
 
 #: src/core/script_commands.rs:178
 msgid "Script Commands"
-msgstr ""
+msgstr "Команды скриптов"
 
 #: src/core/script_commands.rs:272
 msgid "timed out"
-msgstr ""
+msgstr "время ожидания истекло"
 
 #: src/core/script_commands.rs:276
 #, rust-format
 msgid "exit code {code}"
-msgstr ""
+msgstr "код завершения {code}"
 
 #: src/core/script_commands.rs:291
 msgid "missing required argument"
-msgstr ""
+msgstr "отсутствует обязательный аргумент"
 
 #: src/core/settings.rs:88
 #, rust-format
 msgid "Alias \"{alias}\" is already used by {owner}"
-msgstr ""
+msgstr "Псевдоним «{alias}» уже используется: {owner}"
 
 #: src/core/snippets.rs:61
 msgid "Name and text are required"
-msgstr ""
+msgstr "Необходимо указать имя и текст"
 
 #: src/core/snippets.rs:66
 #, rust-format
 msgid "Keyword \"{keyword}\" is already used"
-msgstr ""
+msgstr "Ключевое слово «{keyword}» уже используется"
 
 #: src/core/windows.rs:60
 #, rust-format
 msgid "{app} - Workspace {number}"
-msgstr ""
+msgstr "{app} — рабочий стол {number}"
 
 #: src/core/windows.rs:72 src/ui/window/panel.rs:48 src/ui/window/views.rs:320
 msgid "Switch to Window"
-msgstr ""
+msgstr "Перейти к окну"
 
 #: src/core/windows.rs:73 src/ui/window/views.rs:321
 msgid "Close Window"
-msgstr ""
+msgstr "Закрыть окно"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Open Google search for '{query}'"
-msgstr ""
+msgstr "Открыть поиск Google по запросу «{query}»"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Search '{query}' on the Web"
-msgstr ""
+msgstr "Искать «{query}» в интернете"
 
 #: src/ui/dmenu.rs:88 src/ui/window/panel.rs:48
 msgid "Select"
-msgstr ""
+msgstr "Выбрать"
 
 #: src/ui/results/model.rs:47
 msgid "Application"
-msgstr ""
+msgstr "Приложение"
 
 #: src/ui/results/model.rs:48
 msgid "Command"
-msgstr ""
+msgstr "Команда"
 
 #: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
 #: src/ui/window/search.rs:191
 msgid "Clipboard"
-msgstr ""
+msgstr "Буфер обмена"
 
 #: src/ui/results/model.rs:54
 msgid "Folder"
-msgstr ""
+msgstr "Папка"
 
 #: src/ui/results/model.rs:55
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 #: src/ui/window.rs:162
 #, rust-format
 msgid "Cannot remove {app}: required by other system packages"
-msgstr ""
+msgstr "Невозможно удалить {app}: он нужен другим системным пакетам"
 
 #: src/ui/window.rs:569
 #, rust-format
 msgid "Could not save settings: {error}"
-msgstr ""
+msgstr "Не удалось сохранить настройки: {error}"
 
 #: src/ui/window.rs:764 src/ui/window/panel.rs:162
 msgid "Filter open windows…"
-msgstr ""
+msgstr "Фильтр открытых окон…"
 
 #: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
 msgid "Search snippets…"
-msgstr ""
+msgstr "Поиск сниппетов…"
 
 #: src/ui/window.rs:832
 msgid ".. (Parent directory)"
-msgstr ""
+msgstr ".. (родительская папка)"
 
 #: src/ui/window/actions.rs:28 src/ui/window/panel.rs:57
 msgid "Copy Answer"
-msgstr ""
+msgstr "Скопировать ответ"
 
 #: src/ui/window/actions.rs:29
 msgid "Paste Answer"
-msgstr ""
+msgstr "Вставить ответ"
 
 #: src/ui/window/actions.rs:30
 msgid "Copy Question = Answer"
-msgstr ""
+msgstr "Скопировать «вопрос = ответ»"
 
 #: src/ui/window/actions.rs:32
 msgid "Delete Entry"
-msgstr ""
+msgstr "Удалить запись"
 
 #: src/ui/window/actions.rs:33
 msgid "Delete All History"
-msgstr ""
+msgstr "Удалить всю историю"
 
 #: src/ui/window/actions.rs:53
 msgid "Copy Name"
-msgstr ""
+msgstr "Скопировать имя"
 
 #: src/ui/window/actions.rs:56
 msgid "Copy Path"
-msgstr ""
+msgstr "Скопировать путь"
 
 #: src/ui/window/actions.rs:58
 msgid "Open Containing Folder"
-msgstr ""
+msgstr "Открыть содержащую папку"
 
 #: src/ui/window/actions.rs:62
 msgid "Copy Text"
-msgstr ""
+msgstr "Скопировать текст"
 
 #: src/ui/window/actions.rs:77
 msgid "Pin to Dock"
-msgstr ""
+msgstr "Закрепить в Dock"
 
 #: src/ui/window/actions.rs:77
 msgid "Unpin from Dock"
-msgstr ""
+msgstr "Открепить из Dock"
 
 #: src/ui/window/actions.rs:78 src/ui/window/actions.rs:266
 msgid "Uninstall"
-msgstr ""
+msgstr "Удалить"
 
 #: src/ui/window/actions.rs:130
 msgid "Deleted from history"
-msgstr ""
+msgstr "Удалено из истории"
 
 #: src/ui/window/actions.rs:137
 msgid "Delete all calculator history?"
-msgstr ""
+msgstr "Удалить всю историю вычислений?"
 
 #: src/ui/window/actions.rs:138
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Это действие нельзя отменить."
 
 #: src/ui/window/actions.rs:140
 msgid "Delete All"
-msgstr ""
+msgstr "Удалить всё"
 
 #: src/ui/window/actions.rs:144
 msgid "History cleared"
-msgstr ""
+msgstr "История очищена"
 
 #: src/ui/window/actions.rs:160
 #, rust-format
 msgid "{title}?"
-msgstr ""
+msgstr "{title}?"
 
 #: src/ui/window/actions.rs:161
 msgid "This action can interrupt your session. Continue?"
-msgstr ""
+msgstr "Это действие может прервать ваш сеанс. Продолжить?"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Added to Favorites: {title}"
-msgstr ""
+msgstr "Добавлено в избранное: {title}"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Removed from Favorites: {title}"
-msgstr ""
+msgstr "Удалено из избранного: {title}"
 
 #: src/ui/window/actions.rs:190
 #, rust-format
 msgid "Alias for {title}"
-msgstr ""
+msgstr "Псевдоним для {title}"
 
 #: src/ui/window/actions.rs:191
 msgid "Type the alias to put this item first. Leave empty to remove it."
-msgstr ""
+msgstr "Введите псевдоним, чтобы этот объект был первым в результатах. Оставьте пустым, чтобы удалить его."
 
 #: src/ui/window/actions.rs:193 src/ui/window/snippets.rs:82
 #: src/ui/window/snippets.rs:105
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: src/ui/window/actions.rs:200
 msgid "Alias saved"
-msgstr ""
+msgstr "Псевдоним сохранён"
 
 #: src/ui/window/actions.rs:214
 #, rust-format
 msgid "Disabled {title}"
-msgstr ""
+msgstr "Отключено: {title}"
 
 #: src/ui/window/actions.rs:230
 msgid "Copied"
-msgstr ""
+msgstr "Скопировано"
 
 #: src/ui/window/actions.rs:235
 msgid "Copied path"
-msgstr ""
+msgstr "Путь скопирован"
 
 #: src/ui/window/actions.rs:251
 msgid "Unpinned from dock"
-msgstr ""
+msgstr "Откреплено из Dock"
 
 #: src/ui/window/actions.rs:254
 msgid "Pinned to dock"
-msgstr ""
+msgstr "Закреплено в Dock"
 
 #: src/ui/window/actions.rs:263
 #, rust-format
 msgid "Uninstall {name}?"
-msgstr ""
+msgstr "Удалить {name}?"
 
 #: src/ui/window/actions.rs:264
 msgid "The package will be removed from the system."
-msgstr ""
+msgstr "Пакет будет удалён из системы."
 
 #: src/ui/window/actions.rs:300
 #, rust-format
 msgid "Could not run {command}: {error}"
-msgstr ""
+msgstr "Не удалось выполнить {command}: {error}"
 
 #: src/ui/window/actions.rs:315
 #, rust-format
 msgid "Could not open {title}"
-msgstr ""
+msgstr "Не удалось открыть {title}"
 
 #: src/ui/window/actions.rs:349 src/ui/window/keys.rs:94
 #, rust-format
 msgid "Browsing: {path}"
-msgstr ""
+msgstr "Просмотр: {path}"
 
 #: src/ui/window/actions.rs:366
 #, rust-format
 msgid "Uninstalling {name}..."
-msgstr ""
+msgstr "Удаление {name}..."
 
 #: src/ui/window/actions.rs:376
 #, rust-format
 msgid "✓ {name} uninstalled successfully"
-msgstr ""
+msgstr "✓ {name} успешно удалено"
 
 #: src/ui/window/args.rs:33
 msgid "Argument"
-msgstr ""
+msgstr "Аргумент"
 
 #: src/ui/window/args.rs:83
 #, rust-format
 msgid "{name} (optional)"
-msgstr ""
+msgstr "{name} (необязательно)"
 
 #: src/ui/window/dialog.rs:31
 msgid "Cancel"
-msgstr ""
+msgstr "Отменить"
 
 #: src/ui/window/dialog.rs:33
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: src/ui/window/emoji.rs:111
 #, rust-format
 msgid "Paste {emoji}"
-msgstr ""
+msgstr "Вставить {emoji}"
 
 #: src/ui/window/emoji.rs:112
 #, rust-format
 msgid "Copy {emoji}"
-msgstr ""
+msgstr "Скопировать {emoji}"
 
 #: src/ui/window/emoji.rs:115
 #, rust-format
 msgid "Paste {emoji}  skin tone"
-msgstr ""
+msgstr "Вставить {emoji}  оттенок кожи"
 
 #: src/ui/window/header.rs:37
 msgid "Toggle Grid / List View"
-msgstr ""
+msgstr "Переключить вид: сетка / список"
 
 #: src/ui/window/header.rs:48
 msgid "Actions (Ctrl+K)"
-msgstr ""
+msgstr "Действия (Ctrl+K)"
 
 #: src/ui/window/header.rs:126
 msgid "Undo"
-msgstr ""
+msgstr "Отменить действие"
 
 #: src/ui/window/panel.rs:27
 msgid "Search for actions…"
-msgstr ""
+msgstr "Поиск действий…"
 
 #: src/ui/window/panel.rs:48 src/ui/window/snippets.rs:27
 #: src/ui/window/views.rs:313
 msgid "Paste Snippet"
-msgstr ""
+msgstr "Вставить сниппет"
 
 #: src/ui/window/panel.rs:48
 msgid "Run Script"
-msgstr ""
+msgstr "Запустить скрипт"
 
 #: src/ui/window/panel.rs:54
 msgid "Open Application"
-msgstr ""
+msgstr "Открыть приложение"
 
 #: src/ui/window/panel.rs:56
 msgid "Paste"
-msgstr ""
+msgstr "Вставить"
 
 #: src/ui/window/panel.rs:59
 msgid "Open Folder"
-msgstr ""
+msgstr "Открыть папку"
 
 #: src/ui/window/panel.rs:60
 msgid "Open in Browser"
-msgstr ""
+msgstr "Открыть в браузере"
 
 #: src/ui/window/panel.rs:65
 msgid "Search Again"
-msgstr ""
+msgstr "Искать снова"
 
 #: src/ui/window/scripts.rs:12
 msgid "Script not found"
-msgstr ""
+msgstr "Скрипт не найден"
 
 #: src/ui/window/scripts.rs:40
 #, rust-format
 msgid "{title}: done"
-msgstr ""
+msgstr "{title}: готово"
 
 #: src/ui/window/scripts.rs:51
 #, rust-format
 msgid "{title} failed: {error}"
-msgstr ""
+msgstr "{title}: сбой: {error}"
 
 #: src/ui/window/search.rs:266
 msgid "Recent searches"
-msgstr ""
+msgstr "Недавние запросы"
 
 #: src/ui/window/search.rs:273
 msgid "Search calculator history…"
-msgstr ""
+msgstr "Поиск по истории вычислений…"
 
 #: src/ui/window/snippets.rs:68
 #, rust-format
 msgid "Could not save snippets: {error}"
-msgstr ""
+msgstr "Не удалось сохранить сниппеты: {error}"
 
 #: src/ui/window/snippets.rs:71
 msgid "Snippet deleted"
-msgstr ""
+msgstr "Сниппет удалён"
 
 #: src/ui/window/snippets.rs:79 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:256
 msgid "Create Snippet"
-msgstr ""
+msgstr "Создать сниппет"
 
 #: src/ui/window/snippets.rs:80
 msgid "Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
-msgstr ""
+msgstr "Заполнители: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
 
 #: src/ui/window/snippets.rs:81
 msgid "Keyword (optional)"
-msgstr ""
+msgstr "Ключевое слово (необязательно)"
 
 #: src/ui/window/snippets.rs:81
 msgid "Name"
-msgstr ""
+msgstr "Имя"
 
 #: src/ui/window/snippets.rs:81
 msgid "Text"
-msgstr ""
+msgstr "Текст"
 
 #: src/ui/window/snippets.rs:87
 msgid "Snippet saved"
-msgstr ""
+msgstr "Сниппет сохранён"
 
 #: src/ui/window/snippets.rs:88 src/ui/window/snippets.rs:111
 #, rust-format
 msgid "Could not save: {error}"
-msgstr ""
+msgstr "Не удалось сохранить: {error}"
 
 #: src/ui/window/snippets.rs:102
 msgid "Create Quicklink"
-msgstr ""
+msgstr "Создать быструю ссылку"
 
 #: src/ui/window/snippets.rs:103
 #, rust-format
 msgid "Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query."
-msgstr ""
+msgstr "Используйте {query} (и, при желании, {clipboard}) в URL. Введите псевдоним, затем запрос."
 
 #: src/ui/window/snippets.rs:104
 msgid "Alias, e.g. gh"
-msgstr ""
+msgstr "Псевдоним, например gh"
 
 #: src/ui/window/snippets.rs:104
 msgid "Name, e.g. GitHub search"
-msgstr ""
+msgstr "Имя, например «Поиск GitHub»"
 
 #: src/ui/window/snippets.rs:104
 #, rust-format
 msgid "URL, e.g. {example}"
-msgstr ""
+msgstr "URL, например {example}"
 
 #: src/ui/window/snippets.rs:110
 msgid "Quicklink saved"
-msgstr ""
+msgstr "Быстрая ссылка сохранена"
 
 #: src/ui/window/snippets.rs:129
 msgid "Manage Quicklinks"
-msgstr ""
+msgstr "Управление быстрыми ссылками"
 
 #: src/ui/window/snippets.rs:129
 msgid "No quicklinks yet. Use Create Quicklink."
-msgstr ""
+msgstr "Быстрых ссылок пока нет. Воспользуйтесь «Создать быструю ссылку»."
 
 #: src/ui/window/snippets.rs:186
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: src/ui/window/snippets.rs:191
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
 #: src/ui/window/views.rs:281
 msgid "Open Link"
-msgstr ""
+msgstr "Открыть ссылку"
 
 #: src/ui/window/views.rs:314
 msgid "Copy Snippet"
-msgstr ""
+msgstr "Скопировать сниппет"
 
 #: src/ui/window/views.rs:315
 msgid "Delete Snippet"
-msgstr ""
+msgstr "Удалить сниппет"
 
 #: src/ui/window/views.rs:342
 msgid "Search emoji…"
-msgstr ""
+msgstr "Поиск эмодзи…"
 
 #: src/ui/window/views.rs:343
 msgid "Switch window…"
-msgstr ""
+msgstr "Переключить окно…"
 
 #: src/ui/window/views.rs:383
 msgid "Closing window"
-msgstr ""
+msgstr "Закрытие окна"

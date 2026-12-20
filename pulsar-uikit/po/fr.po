@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Pulsar OS - uikit and stock application strings (fr).
 msgid ""
 msgstr ""

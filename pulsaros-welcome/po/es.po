@@ -144,7 +144,7 @@ msgstr "Configura y descubre las características de Pulsar OS"
 
 #: etc/xdg/autostart/pulsaros-welcome.desktop:37
 msgid "welcome;setup;guide;tour;first;bienvenida;configuracion;guia;inicio;bienvenue;willkommen;欢迎;ようこそ;добро;ترحيب;"
-msgstr ""
+msgstr "welcome;setup;guide;tour;first;bienvenida;configuracion;guia;inicio;bienvenue;willkommen;欢迎;ようこそ;добро;ترحيب;"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:23
 msgid "Windows apps as native windows. Real Windows instance underneath, no Wine, no activation."

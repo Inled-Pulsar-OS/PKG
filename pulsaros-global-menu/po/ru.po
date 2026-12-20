@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-global-menu (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-global-menu package.
@@ -18,1155 +19,1155 @@ msgstr ""
 # Regenerate by hand if the mapping files change; app-specific labels stay in English.
 #. shortcuts/apps/*.json
 msgid "Add Bookmark"
-msgstr ""
+msgstr "Добавить закладку"
 
 #. shortcuts/apps/*.json
 msgid "Archive"
-msgstr ""
+msgstr "Архивировать"
 
 #. shortcuts/apps/*.json
 msgid "Audio"
-msgstr ""
+msgstr "Звук"
 
 #. shortcuts/apps/*.json
 msgid "Bold"
-msgstr ""
+msgstr "Жирный"
 
 #. shortcuts/apps/*.json
 msgid "Bookmark Current Page"
-msgstr ""
+msgstr "Добавить текущую страницу в закладки"
 
 #. shortcuts/apps/*.json
 msgid "Bookmarks"
-msgstr ""
+msgstr "Закладки"
 
 #. shortcuts/apps/*.json
 msgid "Bulleted List"
-msgstr ""
+msgstr "Маркированный список"
 
 #. shortcuts/apps/*.json
 msgid "Call"
-msgstr ""
+msgstr "Позвонить"
 
 #. shortcuts/apps/*.json
 msgid "Clear Browsing Data"
-msgstr ""
+msgstr "Очистить данные просмотра"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Editor Tab"
-msgstr ""
+msgstr "Закрыть активную вкладку редактора"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Tab"
-msgstr ""
+msgstr "Закрыть активную вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Tab"
-msgstr ""
+msgstr "Закрыть текущую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Window"
-msgstr ""
+msgstr "Закрыть текущее окно"
 
 #. shortcuts/apps/*.json
 msgid "Close Document"
-msgstr ""
+msgstr "Закрыть документ"
 
 #. shortcuts/apps/*.json
 msgid "Close Project"
-msgstr ""
+msgstr "Закрыть проект"
 
 #. shortcuts/apps/*.json
 msgid "Close Tab"
-msgstr ""
+msgstr "Закрыть вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Code"
-msgstr ""
+msgstr "Код"
 
 #. shortcuts/apps/*.json
 msgid "Colors"
-msgstr ""
+msgstr "Цвета"
 
 #. shortcuts/apps/*.json
 msgid "Command Palette"
-msgstr ""
+msgstr "Палитра команд"
 
 #. shortcuts/apps/*.json
 msgid "Compact View"
-msgstr ""
+msgstr "Компактный вид"
 
 #. shortcuts/apps/*.json
 msgid "Configure Shortcuts"
-msgstr ""
+msgstr "Настроить сочетания клавиш"
 
 #. shortcuts/apps/*.json
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "Скопировать в буфер обмена"
 
 #. shortcuts/apps/*.json
 msgid "Create New Tab"
-msgstr ""
+msgstr "Создать новую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Cycle Audio Tracks"
-msgstr ""
+msgstr "Переключить звуковые дорожки"
 
 #. shortcuts/apps/*.json
 msgid "Decrease Font Size"
-msgstr ""
+msgstr "Уменьшить размер шрифта"
 
 #. shortcuts/apps/*.json
 msgid "Delete Line"
-msgstr ""
+msgstr "Удалить строку"
 
 #. shortcuts/apps/*.json
 msgid "Delete Message"
-msgstr ""
+msgstr "Удалить сообщение"
 
 #. shortcuts/apps/*.json
 msgid "Delete Permanently"
-msgstr ""
+msgstr "Удалить навсегда"
 
 #. shortcuts/apps/*.json
 msgid "Deselect"
-msgstr ""
+msgstr "Снять выделение"
 
 #. shortcuts/apps/*.json
 msgid "Deselect All"
-msgstr ""
+msgstr "Снять выделение со всего"
 
 #. shortcuts/apps/*.json
 msgid "Developer Tools"
-msgstr ""
+msgstr "Инструменты разработчика"
 
 #. shortcuts/apps/*.json
 msgid "Document Properties"
-msgstr ""
+msgstr "Свойства документа"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate"
-msgstr ""
+msgstr "Дублировать"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Layer"
-msgstr ""
+msgstr "Дублировать слой"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Line"
-msgstr ""
+msgstr "Дублировать строку"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Selection"
-msgstr ""
+msgstr "Дублировать выделенное"
 
 #. shortcuts/apps/*.json
 msgid "Edit Last Message"
-msgstr ""
+msgstr "Изменить последнее сообщение"
 
 #. shortcuts/apps/*.json
 msgid "Eraser Tool"
-msgstr ""
+msgstr "Инструмент «Ластик»"
 
 #. shortcuts/apps/*.json
 msgid "Exit / Quit"
-msgstr ""
+msgstr "Выход / завершить"
 
 #. shortcuts/apps/*.json
 msgid "Exit LibreOffice"
-msgstr ""
+msgstr "Выйти из LibreOffice"
 
 #. shortcuts/apps/*.json
 msgid "Export"
-msgstr ""
+msgstr "Экспортировать"
 
 #. shortcuts/apps/*.json
 msgid "File Properties"
-msgstr ""
+msgstr "Свойства файла"
 
 #. shortcuts/apps/*.json
 msgid "Find"
-msgstr ""
+msgstr "Найти"
 
 #. shortcuts/apps/*.json
 msgid "Find / Search"
-msgstr ""
+msgstr "Найти / поиск"
 
 #. shortcuts/apps/*.json
 msgid "Find Action"
-msgstr ""
+msgstr "Найти действие"
 
 #. shortcuts/apps/*.json
 msgid "Find Next Match"
-msgstr ""
+msgstr "Найти следующее совпадение"
 
 #. shortcuts/apps/*.json
 msgid "Find Previous Match"
-msgstr ""
+msgstr "Найти предыдущее совпадение"
 
 #. shortcuts/apps/*.json
 msgid "Find and Replace"
-msgstr ""
+msgstr "Найти и заменить"
 
 #. shortcuts/apps/*.json
 msgid "Find in Buffer"
-msgstr ""
+msgstr "Найти в буфере"
 
 #. shortcuts/apps/*.json
 msgid "Find in Current File"
-msgstr ""
+msgstr "Найти в текущем файле"
 
 #. shortcuts/apps/*.json
 msgid "Find in Files (Global Search)"
-msgstr ""
+msgstr "Найти в файлах (глобальный поиск)"
 
 #. shortcuts/apps/*.json
 msgid "Find in Page"
-msgstr ""
+msgstr "Найти на странице"
 
 #. shortcuts/apps/*.json
 msgid "Focus Address Bar"
-msgstr ""
+msgstr "Перейти в адресную строку"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search"
-msgstr ""
+msgstr "Перейти к поиску"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search Bar"
-msgstr ""
+msgstr "Перейти в строку поиска"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload"
-msgstr ""
+msgstr "Принудительно перезагрузить"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload (Bypass Cache)"
-msgstr ""
+msgstr "Принудительно перезагрузить (без кэша)"
 
 #. shortcuts/apps/*.json
 msgid "Format"
-msgstr ""
+msgstr "Формат"
 
 #. shortcuts/apps/*.json
 msgid "Format Bold"
-msgstr ""
+msgstr "Полужирный шрифт"
 
 #. shortcuts/apps/*.json
 msgid "Format Document"
-msgstr ""
+msgstr "Форматировать документ"
 
 #. shortcuts/apps/*.json
 msgid "Format Italic"
-msgstr ""
+msgstr "Курсив"
 
 #. shortcuts/apps/*.json
 msgid "Fullscreen"
-msgstr ""
+msgstr "Полный экран"
 
 #. shortcuts/apps/*.json
 msgid "Go Back"
-msgstr ""
+msgstr "Назад"
 
 #. shortcuts/apps/*.json
 msgid "Go Forward"
-msgstr ""
+msgstr "Вперёд"
 
 #. shortcuts/apps/*.json
 msgid "Go Home"
-msgstr ""
+msgstr "Перейти на главную"
 
 #. shortcuts/apps/*.json
 msgid "Go to Definition"
-msgstr ""
+msgstr "Перейти к определению"
 
 #. shortcuts/apps/*.json
 msgid "Go to File"
-msgstr ""
+msgstr "Перейти к файлу"
 
 #. shortcuts/apps/*.json
 msgid "Go to Line"
-msgstr ""
+msgstr "Перейти к строке"
 
 #. shortcuts/apps/*.json
 msgid "Help Contents"
-msgstr ""
+msgstr "Содержание справки"
 
 #. shortcuts/apps/*.json
 msgid "Help Handbook"
-msgstr ""
+msgstr "Справочное руководство"
 
 #. shortcuts/apps/*.json
 msgid "Hide All Tool Windows / Maximize Editor"
-msgstr ""
+msgstr "Скрыть все окна инструментов / развернуть редактор"
 
 #. shortcuts/apps/*.json
 msgid "History"
-msgstr ""
+msgstr "История"
 
 #. shortcuts/apps/*.json
 msgid "Home"
-msgstr ""
+msgstr "Домой"
 
 #. shortcuts/apps/*.json
 msgid "Icon View"
-msgstr ""
+msgstr "Вид значков"
 
 #. shortcuts/apps/*.json
 msgid "Image"
-msgstr ""
+msgstr "Изображение"
 
 #. shortcuts/apps/*.json
 msgid "Import"
-msgstr ""
+msgstr "Импортировать"
 
 #. shortcuts/apps/*.json
 msgid "Increase Font Size"
-msgstr ""
+msgstr "Увеличить размер шрифта"
 
 #. shortcuts/apps/*.json
 msgid "Indent"
-msgstr ""
+msgstr "Увеличить отступ"
 
 #. shortcuts/apps/*.json
 msgid "Inline Code"
-msgstr ""
+msgstr "Встроенный код"
 
 #. shortcuts/apps/*.json
 msgid "Insert"
-msgstr ""
+msgstr "Вставка"
 
 #. shortcuts/apps/*.json
 msgid "Insert Emoji"
-msgstr ""
+msgstr "Вставить эмодзи"
 
 #. shortcuts/apps/*.json
 msgid "Insert Link"
-msgstr ""
+msgstr "Вставить ссылку"
 
 #. shortcuts/apps/*.json
 msgid "Inspect Element"
-msgstr ""
+msgstr "Проверить элемент"
 
 #. shortcuts/apps/*.json
 msgid "Invert Selection"
-msgstr ""
+msgstr "Инвертировать выделение"
 
 #. shortcuts/apps/*.json
 msgid "Italic"
-msgstr ""
+msgstr "Курсив"
 
 #. shortcuts/apps/*.json
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Сочетания клавиш"
 
 #. shortcuts/apps/*.json
 msgid "Layer"
-msgstr ""
+msgstr "Слой"
 
 #. shortcuts/apps/*.json
 msgid "Leave Fullscreen"
-msgstr ""
+msgstr "Выйти из полноэкранного режима"
 
 #. shortcuts/apps/*.json
 msgid "Library"
-msgstr ""
+msgstr "Медиатека"
 
 #. shortcuts/apps/*.json
 msgid "List View"
-msgstr ""
+msgstr "Вид списка"
 
 #. shortcuts/apps/*.json
 msgid "Manage Styles"
-msgstr ""
+msgstr "Управление стилями"
 
 #. shortcuts/apps/*.json
 msgid "Mark as Junk"
-msgstr ""
+msgstr "Отметить как нежелательное"
 
 #. shortcuts/apps/*.json
 msgid "Message"
-msgstr ""
+msgstr "Сообщение"
 
 #. shortcuts/apps/*.json
 msgid "Minimize Window"
-msgstr ""
+msgstr "Свернуть окно"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Down"
-msgstr ""
+msgstr "Переместить строку вниз"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Up"
-msgstr ""
+msgstr "Переместить строку вверх"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Left"
-msgstr ""
+msgstr "Переместить вкладку влево"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Right"
-msgstr ""
+msgstr "Переместить вкладку вправо"
 
 #. shortcuts/apps/*.json
 msgid "Move to Trash"
-msgstr ""
+msgstr "Переместить в Корзину"
 
 #. shortcuts/apps/*.json
 msgid "Navigate"
-msgstr ""
+msgstr "Навигация"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Back"
-msgstr ""
+msgstr "Перейти назад"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Forward"
-msgstr ""
+msgstr "Перейти вперёд"
 
 #. shortcuts/apps/*.json
 msgid "New Document"
-msgstr ""
+msgstr "Новый документ"
 
 #. shortcuts/apps/*.json
 msgid "New File"
-msgstr ""
+msgstr "Новый файл"
 
 #. shortcuts/apps/*.json
 msgid "New Incognito Window"
-msgstr ""
+msgstr "Новое окно в режиме инкогнито"
 
 #. shortcuts/apps/*.json
 msgid "New Note"
-msgstr ""
+msgstr "Новая заметка"
 
 #. shortcuts/apps/*.json
 msgid "New Private Window"
-msgstr ""
+msgstr "Новое приватное окно"
 
 #. shortcuts/apps/*.json
 msgid "New Project"
-msgstr ""
+msgstr "Новый проект"
 
 #. shortcuts/apps/*.json
 msgid "Next Channel"
-msgstr ""
+msgstr "Следующий канал"
 
 #. shortcuts/apps/*.json
 msgid "Next Editor Tab"
-msgstr ""
+msgstr "Следующая вкладка редактора"
 
 #. shortcuts/apps/*.json
 msgid "Next Image"
-msgstr ""
+msgstr "Следующее изображение"
 
 #. shortcuts/apps/*.json
 msgid "Next Page"
-msgstr ""
+msgstr "Следующая страница"
 
 #. shortcuts/apps/*.json
 msgid "Next Search Match"
-msgstr ""
+msgstr "Следующее совпадение"
 
 #. shortcuts/apps/*.json
 msgid "Next Tab"
-msgstr ""
+msgstr "Следующая вкладка"
 
 #. shortcuts/apps/*.json
 msgid "Next Track"
-msgstr ""
+msgstr "Следующий трек"
 
 #. shortcuts/apps/*.json
 msgid "Normal Size"
-msgstr ""
+msgstr "Обычный размер"
 
 #. shortcuts/apps/*.json
 msgid "Open Developer Tools"
-msgstr ""
+msgstr "Открыть инструменты разработчика"
 
 #. shortcuts/apps/*.json
 msgid "Open Document"
-msgstr ""
+msgstr "Открыть документ"
 
 #. shortcuts/apps/*.json
 msgid "Open Downloads"
-msgstr ""
+msgstr "Открыть «Загрузки»"
 
 #. shortcuts/apps/*.json
 msgid "Open File"
-msgstr ""
+msgstr "Открыть файл"
 
 #. shortcuts/apps/*.json
 msgid "Open Folder"
-msgstr ""
+msgstr "Открыть папку"
 
 #. shortcuts/apps/*.json
 msgid "Open History"
-msgstr ""
+msgstr "Открыть историю"
 
 #. shortcuts/apps/*.json
 msgid "Open Image"
-msgstr ""
+msgstr "Открыть изображение"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts"
-msgstr ""
+msgstr "Открыть сочетания клавиш"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts Cheat Sheet"
-msgstr ""
+msgstr "Открыть шпаргалку по сочетаниям клавиш"
 
 #. shortcuts/apps/*.json
 msgid "Open Location"
-msgstr ""
+msgstr "Открыть адрес"
 
 #. shortcuts/apps/*.json
 msgid "Open Main Menu"
-msgstr ""
+msgstr "Открыть главное меню"
 
 #. shortcuts/apps/*.json
 msgid "Open Menu"
-msgstr ""
+msgstr "Открыть меню"
 
 #. shortcuts/apps/*.json
 msgid "Open New Tab"
-msgstr ""
+msgstr "Открыть новую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Open New Window"
-msgstr ""
+msgstr "Открыть новое окно"
 
 #. shortcuts/apps/*.json
 msgid "Open Preferences"
-msgstr ""
+msgstr "Открыть настройки"
 
 #. shortcuts/apps/*.json
 msgid "Open Project"
-msgstr ""
+msgstr "Открыть проект"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Files"
-msgstr ""
+msgstr "Открыть недавние файлы"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Locations"
-msgstr ""
+msgstr "Открыть недавние расположения"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings"
-msgstr ""
+msgstr "Открыть настройки"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings (Preferences)"
-msgstr ""
+msgstr "Открыть настройки"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings / Preferences"
-msgstr ""
+msgstr "Открыть настройки"
 
 #. shortcuts/apps/*.json
 msgid "Open in New Tab"
-msgstr ""
+msgstr "Открыть в новой вкладке"
 
 #. shortcuts/apps/*.json
 msgid "Optimize Imports"
-msgstr ""
+msgstr "Оптимизировать импорт"
 
 #. shortcuts/apps/*.json
 msgid "Options / Preferences"
-msgstr ""
+msgstr "Параметры / настройки"
 
 #. shortcuts/apps/*.json
 msgid "Pan Down"
-msgstr ""
+msgstr "Сдвинуть вниз"
 
 #. shortcuts/apps/*.json
 msgid "Pan Left"
-msgstr ""
+msgstr "Сдвинуть влево"
 
 #. shortcuts/apps/*.json
 msgid "Pan Right"
-msgstr ""
+msgstr "Сдвинуть вправо"
 
 #. shortcuts/apps/*.json
 msgid "Pan Up"
-msgstr ""
+msgstr "Сдвинуть вверх"
 
 #. shortcuts/apps/*.json
 msgid "Paste Special"
-msgstr ""
+msgstr "Специальная вставка"
 
 #. shortcuts/apps/*.json
 msgid "Paste Unformatted Text"
-msgstr ""
+msgstr "Вставить текст без форматирования"
 
 #. shortcuts/apps/*.json
 msgid "Paste as Plain Text"
-msgstr ""
+msgstr "Вставить как обычный текст"
 
 #. shortcuts/apps/*.json
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "Вставить из буфера обмена"
 
 #. shortcuts/apps/*.json
 msgid "Play / Pause"
-msgstr ""
+msgstr "Воспроизвести / пауза"
 
 #. shortcuts/apps/*.json
 msgid "Playback"
-msgstr ""
+msgstr "Воспроизведение"
 
 #. shortcuts/apps/*.json
 msgid "Preferences"
-msgstr ""
+msgstr "Настройки"
 
 #. shortcuts/apps/*.json
 msgid "Presentation Mode"
-msgstr ""
+msgstr "Режим презентации"
 
 #. shortcuts/apps/*.json
 msgid "Previous Channel"
-msgstr ""
+msgstr "Предыдущий канал"
 
 #. shortcuts/apps/*.json
 msgid "Previous Editor Tab"
-msgstr ""
+msgstr "Предыдущая вкладка редактора"
 
 #. shortcuts/apps/*.json
 msgid "Previous Image"
-msgstr ""
+msgstr "Предыдущее изображение"
 
 #. shortcuts/apps/*.json
 msgid "Previous Page"
-msgstr ""
+msgstr "Предыдущая страница"
 
 #. shortcuts/apps/*.json
 msgid "Previous Search Match"
-msgstr ""
+msgstr "Предыдущее совпадение"
 
 #. shortcuts/apps/*.json
 msgid "Previous Tab"
-msgstr ""
+msgstr "Предыдущая вкладка"
 
 #. shortcuts/apps/*.json
 msgid "Previous Track"
-msgstr ""
+msgstr "Предыдущий трек"
 
 #. shortcuts/apps/*.json
 msgid "Print"
-msgstr ""
+msgstr "Напечатать"
 
 #. shortcuts/apps/*.json
 msgid "Print Document"
-msgstr ""
+msgstr "Напечатать документ"
 
 #. shortcuts/apps/*.json
 msgid "Print Page"
-msgstr ""
+msgstr "Напечатать страницу"
 
 #. shortcuts/apps/*.json
 msgid "Print Preview"
-msgstr ""
+msgstr "Предварительный просмотр печати"
 
 #. shortcuts/apps/*.json
 msgid "Quit"
-msgstr ""
+msgstr "Завершить"
 
 #. shortcuts/apps/*.json
 msgid "Quote"
-msgstr ""
+msgstr "Цитата"
 
 #. shortcuts/apps/*.json
 msgid "Reformat Code"
-msgstr ""
+msgstr "Переформатировать код"
 
 #. shortcuts/apps/*.json
 msgid "Refresh"
-msgstr ""
+msgstr "Обновить"
 
 #. shortcuts/apps/*.json
 msgid "Reload"
-msgstr ""
+msgstr "Перезагрузить"
 
 #. shortcuts/apps/*.json
 msgid "Reload / Refresh"
-msgstr ""
+msgstr "Перезагрузить / обновить"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page"
-msgstr ""
+msgstr "Перезагрузить страницу"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page (Skip Cache)"
-msgstr ""
+msgstr "Перезагрузить страницу (без кэша)"
 
 #. shortcuts/apps/*.json
 msgid "Rename"
-msgstr ""
+msgstr "Переименовать"
 
 #. shortcuts/apps/*.json
 msgid "Rename File"
-msgstr ""
+msgstr "Переименовать файл"
 
 #. shortcuts/apps/*.json
 msgid "Rename Symbol"
-msgstr ""
+msgstr "Переименовать символ"
 
 #. shortcuts/apps/*.json
 msgid "Reopen Closed Tab"
-msgstr ""
+msgstr "Снова открыть закрытую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Replace"
-msgstr ""
+msgstr "Заменить"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Buffer"
-msgstr ""
+msgstr "Заменить в буфере"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Current File"
-msgstr ""
+msgstr "Заменить в текущем файле"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Files"
-msgstr ""
+msgstr "Заменить в файлах"
 
 #. shortcuts/apps/*.json
 msgid "Reply to All"
-msgstr ""
+msgstr "Ответить всем"
 
 #. shortcuts/apps/*.json
 msgid "Reply to Sender"
-msgstr ""
+msgstr "Ответить отправителю"
 
 #. shortcuts/apps/*.json
 msgid "Reset"
-msgstr ""
+msgstr "Сбросить"
 
 #. shortcuts/apps/*.json
 msgid "Reset Font Size"
-msgstr ""
+msgstr "Сбросить размер шрифта"
 
 #. shortcuts/apps/*.json
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Сбросить масштаб"
 
 #. shortcuts/apps/*.json
 msgid "Restore Closed Tab"
-msgstr ""
+msgstr "Восстановить закрытую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Rotate Clockwise"
-msgstr ""
+msgstr "Повернуть по часовой стрелке"
 
 #. shortcuts/apps/*.json
 msgid "Run"
-msgstr ""
+msgstr "Запустить"
 
 #. shortcuts/apps/*.json
 msgid "Save All"
-msgstr ""
+msgstr "Сохранить всё"
 
 #. shortcuts/apps/*.json
 msgid "Save All Files"
-msgstr ""
+msgstr "Сохранить все файлы"
 
 #. shortcuts/apps/*.json
 msgid "Save As"
-msgstr ""
+msgstr "Сохранить как"
 
 #. shortcuts/apps/*.json
 msgid "Save Document"
-msgstr ""
+msgstr "Сохранить документ"
 
 #. shortcuts/apps/*.json
 msgid "Save Document As"
-msgstr ""
+msgstr "Сохранить документ как"
 
 #. shortcuts/apps/*.json
 msgid "Save File"
-msgstr ""
+msgstr "Сохранить файл"
 
 #. shortcuts/apps/*.json
 msgid "Save File As"
-msgstr ""
+msgstr "Сохранить файл как"
 
 #. shortcuts/apps/*.json
 msgid "Save Page"
-msgstr ""
+msgstr "Сохранить страницу"
 
 #. shortcuts/apps/*.json
 msgid "Save Page As"
-msgstr ""
+msgstr "Сохранить страницу как"
 
 #. shortcuts/apps/*.json
 msgid "Save Project"
-msgstr ""
+msgstr "Сохранить проект"
 
 #. shortcuts/apps/*.json
 msgid "Save Project As"
-msgstr ""
+msgstr "Сохранить проект как"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Down"
-msgstr ""
+msgstr "Прокрутить вниз"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Down"
-msgstr ""
+msgstr "Прокрутить страницу вниз"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Up"
-msgstr ""
+msgstr "Прокрутить страницу вверх"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Up"
-msgstr ""
+msgstr "Прокрутить вверх"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Bottom"
-msgstr ""
+msgstr "Прокрутить в конец"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Top"
-msgstr ""
+msgstr "Прокрутить в начало"
 
 #. shortcuts/apps/*.json
 msgid "Search"
-msgstr ""
+msgstr "Поиск"
 
 #. shortcuts/apps/*.json
 msgid "Search / Find"
-msgstr ""
+msgstr "Поиск / найти"
 
 #. shortcuts/apps/*.json
 msgid "Search Backward"
-msgstr ""
+msgstr "Искать назад"
 
 #. shortcuts/apps/*.json
 msgid "Search Everywhere"
-msgstr ""
+msgstr "Искать везде"
 
 #. shortcuts/apps/*.json
 msgid "Search Forward"
-msgstr ""
+msgstr "Искать вперёд"
 
 #. shortcuts/apps/*.json
 msgid "Seek Forward"
-msgstr ""
+msgstr "Перемотать вперёд"
 
 #. shortcuts/apps/*.json
 msgid "Select"
-msgstr ""
+msgstr "Выбрать"
 
 #. shortcuts/apps/*.json
 msgid "Select Items Matching"
-msgstr ""
+msgstr "Выбрать подходящие объекты"
 
 #. shortcuts/apps/*.json
 msgid "Select Last Tab"
-msgstr ""
+msgstr "Выбрать последнюю вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Select None"
-msgstr ""
+msgstr "Снять выделение"
 
 #. shortcuts/apps/*.json
 msgid "Selection"
-msgstr ""
+msgstr "Выделение"
 
 #. shortcuts/apps/*.json
 msgid "Show Help"
-msgstr ""
+msgstr "Показать справку"
 
 #. shortcuts/apps/*.json
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "Показать скрытые файлы"
 
 #. shortcuts/apps/*.json
 msgid "Show Keyboard Shortcuts"
-msgstr ""
+msgstr "Показать сочетания клавиш"
 
 #. shortcuts/apps/*.json
 msgid "Show Preferences"
-msgstr ""
+msgstr "Показать настройки"
 
 #. shortcuts/apps/*.json
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "Показать сочетания"
 
 #. shortcuts/apps/*.json
 msgid "Split Editor Right"
-msgstr ""
+msgstr "Разделить редактор вправо"
 
 #. shortcuts/apps/*.json
 msgid "Step Into"
-msgstr ""
+msgstr "Шаг с заходом"
 
 #. shortcuts/apps/*.json
 msgid "Step Over"
-msgstr ""
+msgstr "Шаг с обходом"
 
 #. shortcuts/apps/*.json
 msgid "Stop"
-msgstr ""
+msgstr "Остановить"
 
 #. shortcuts/apps/*.json
 msgid "Stop Loading"
-msgstr ""
+msgstr "Остановить загрузку"
 
 #. shortcuts/apps/*.json
 msgid "Strikethrough"
-msgstr ""
+msgstr "Зачёркнутый"
 
 #. shortcuts/apps/*.json
 msgid "Subscript"
-msgstr ""
+msgstr "Подстрочный"
 
 #. shortcuts/apps/*.json
 msgid "Subtitles"
-msgstr ""
+msgstr "Субтитры"
 
 #. shortcuts/apps/*.json
 msgid "Superscript"
-msgstr ""
+msgstr "Надстрочный"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Last Tab"
-msgstr ""
+msgstr "Перейти на последнюю вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Next Tab"
-msgstr ""
+msgstr "Перейти на следующую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Previous Tab"
-msgstr ""
+msgstr "Перейти на предыдущую вкладку"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 1"
-msgstr ""
+msgstr "Перейти на вкладку 1"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 10"
-msgstr ""
+msgstr "Перейти на вкладку 10"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 2"
-msgstr ""
+msgstr "Перейти на вкладку 2"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 3"
-msgstr ""
+msgstr "Перейти на вкладку 3"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 4"
-msgstr ""
+msgstr "Перейти на вкладку 4"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 5"
-msgstr ""
+msgstr "Перейти на вкладку 5"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 6"
-msgstr ""
+msgstr "Перейти на вкладку 6"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 7"
-msgstr ""
+msgstr "Перейти на вкладку 7"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 8"
-msgstr ""
+msgstr "Перейти на вкладку 8"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 9"
-msgstr ""
+msgstr "Перейти на вкладку 9"
 
 #. shortcuts/apps/*.json
 msgid "Tab 1"
-msgstr ""
+msgstr "Вкладка 1"
 
 #. shortcuts/apps/*.json
 msgid "Tab 2"
-msgstr ""
+msgstr "Вкладка 2"
 
 #. shortcuts/apps/*.json
 msgid "Tab 3"
-msgstr ""
+msgstr "Вкладка 3"
 
 #. shortcuts/apps/*.json
 msgid "Tab 4"
-msgstr ""
+msgstr "Вкладка 4"
 
 #. shortcuts/apps/*.json
 msgid "Tab 5"
-msgstr ""
+msgstr "Вкладка 5"
 
 #. shortcuts/apps/*.json
 msgid "Tab 6"
-msgstr ""
+msgstr "Вкладка 6"
 
 #. shortcuts/apps/*.json
 msgid "Tab 7"
-msgstr ""
+msgstr "Вкладка 7"
 
 #. shortcuts/apps/*.json
 msgid "Tab 8"
-msgstr ""
+msgstr "Вкладка 8"
 
 #. shortcuts/apps/*.json
 msgid "Tabs"
-msgstr ""
+msgstr "Вкладки"
 
 #. shortcuts/apps/*.json
 msgid "Take Snapshot"
-msgstr ""
+msgstr "Сделать снимок"
 
 #. shortcuts/apps/*.json
 msgid "Terminal"
-msgstr ""
+msgstr "Терминал"
 
 #. shortcuts/apps/*.json
 msgid "Text Tool"
-msgstr ""
+msgstr "Инструмент «Текст»"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Block Comment"
-msgstr ""
+msgstr "Переключить блочный комментарий"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Bookmarks Bar"
-msgstr ""
+msgstr "Показать/скрыть панель закладок"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Caret Browsing"
-msgstr ""
+msgstr "Переключить просмотр с курсором"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Command Palette"
-msgstr ""
+msgstr "Показать/скрыть палитру команд"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Comment"
-msgstr ""
+msgstr "Переключить комментарий"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Developer Tools"
-msgstr ""
+msgstr "Показать/скрыть инструменты разработчика"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "Переключить полноэкранный режим"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Fullscreen"
-msgstr ""
+msgstr "Переключить полноэкранный режим"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Grid"
-msgstr ""
+msgstr "Показать/скрыть сетку"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "Показать/скрыть инспектор"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Integrated Terminal"
-msgstr ""
+msgstr "Показать/скрыть встроенный терминал"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Left Panel"
-msgstr ""
+msgstr "Показать/скрыть левую панель"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Line Comment"
-msgstr ""
+msgstr "Переключить комментарий строки"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Menubar"
-msgstr ""
+msgstr "Показать/скрыть строку меню"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Microphone Mute"
-msgstr ""
+msgstr "Включить/выключить микрофон"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Mute"
-msgstr ""
+msgstr "Включить/выключить звук"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Navigator"
-msgstr ""
+msgstr "Показать/скрыть навигатор"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Project Tool Window"
-msgstr ""
+msgstr "Показать/скрыть окно проекта"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Rulers"
-msgstr ""
+msgstr "Показать/скрыть линейки"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Sidebar"
-msgstr ""
+msgstr "Показать/скрыть боковое меню"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Statusbar"
-msgstr ""
+msgstr "Показать/скрыть строку состояния"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Subtitles"
-msgstr ""
+msgstr "Включить/выключить субтитры"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Terminal Tool Window"
-msgstr ""
+msgstr "Показать/скрыть окно терминала"
 
 #. shortcuts/apps/*.json
 msgid "Tools"
-msgstr ""
+msgstr "Инструменты"
 
 #. shortcuts/apps/*.json
 msgid "Torrent"
-msgstr ""
+msgstr "Торрент"
 
 #. shortcuts/apps/*.json
 msgid "Underline"
-msgstr ""
+msgstr "Подчёркнутый"
 
 #. shortcuts/apps/*.json
 msgid "Undo Close Tab"
-msgstr ""
+msgstr "Отменить закрытие вкладки"
 
 #. shortcuts/apps/*.json
 msgid "Video"
-msgstr ""
+msgstr "Видео"
 
 #. shortcuts/apps/*.json
 msgid "View Page Source"
-msgstr ""
+msgstr "Показать исходный код страницы"
 
 #. shortcuts/apps/*.json
 msgid "Volume Down"
-msgstr ""
+msgstr "Тише"
 
 #. shortcuts/apps/*.json
 msgid "Volume Up"
-msgstr ""
+msgstr "Громче"
 
 #. shortcuts/apps/*.json
 msgid "Zoom 100%"
-msgstr ""
+msgstr "Масштаб 100%"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to 100%"
-msgstr ""
+msgstr "Масштаб до 100%"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to Selection"
-msgstr ""
+msgstr "Масштаб по выделенному"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:139
@@ -1175,287 +1176,287 @@ msgstr "Закрыть"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Maximize"
-msgstr ""
+msgstr "Развернуть"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:228
 msgid "Minimize"
-msgstr ""
+msgstr "Свернуть"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Move"
-msgstr ""
+msgstr "Переместить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Resize"
-msgstr ""
+msgstr "Изменить размер"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Unmaximize"
-msgstr ""
+msgstr "Восстановить размер"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Top"
-msgstr ""
+msgstr "Поверх всех окон"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Visible Workspace"
-msgstr ""
+msgstr "Всегда на видимом рабочем столе"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Left"
-msgstr ""
+msgstr "Переместить на рабочий стол слева"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Right"
-msgstr ""
+msgstr "Переместить на рабочий стол справа"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Down"
-msgstr ""
+msgstr "Переместить на рабочий стол ниже"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Up"
-msgstr ""
+msgstr "Переместить на рабочий стол выше"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Down"
-msgstr ""
+msgstr "Переместить на монитор ниже"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Up"
-msgstr ""
+msgstr "Переместить на монитор выше"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Left"
-msgstr ""
+msgstr "Переместить на монитор слева"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Right"
-msgstr ""
+msgstr "Переместить на монитор справа"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:206
 msgid "No Window"
-msgstr ""
+msgstr "Нет окон"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:213
 msgid "Snap Window Left"
-msgstr ""
+msgstr "Прикрепить окно слева"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:214
 msgid "Snap Window Right"
-msgstr ""
+msgstr "Прикрепить окно справа"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:216
 msgid "Switch Between Windows"
-msgstr ""
+msgstr "Переключение между окнами"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:217
 msgid "Cycle Through Windows"
-msgstr ""
+msgstr "Перебор окон"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:218
 msgid "Switch Windows of Same App"
-msgstr ""
+msgstr "Переключение окон одного приложения"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:219
 msgid "Window Menu"
-msgstr ""
+msgstr "Меню окна"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:237
 msgid "Open Files"
-msgstr ""
+msgstr "Открыть файлы"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:238
 msgid "Settings"
-msgstr ""
+msgstr "Настройки"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:240
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:314
 msgid "Empty Trash"
-msgstr ""
+msgstr "Очистить Корзину"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:244
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:187
 msgid "File"
-msgstr ""
+msgstr "Файл"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:246
 msgid "New Window"
-msgstr ""
+msgstr "Новое окно"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:247
 msgid "New Folder on Desktop"
-msgstr ""
+msgstr "Новая папка на рабочем столе"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:248
 msgid "New Tab"
-msgstr ""
+msgstr "Новая вкладка"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:249
 msgid "Open"
-msgstr ""
+msgstr "Открыть"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:251
 msgid "Properties"
-msgstr ""
+msgstr "Свойства"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:253
 msgid "Show Desktop"
-msgstr ""
+msgstr "Показать рабочий стол"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:255
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:192
 msgid "Close Window"
-msgstr ""
+msgstr "Закрыть окно"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:259
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:200
 msgid "Edit"
-msgstr ""
+msgstr "Правка"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:261
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:202
 msgid "Undo"
-msgstr ""
+msgstr "Отменить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:262
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:203
 msgid "Redo"
-msgstr ""
+msgstr "Повторить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:264
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:205
 msgid "Cut"
-msgstr ""
+msgstr "Вырезать"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:265
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:206
 msgid "Copy"
-msgstr ""
+msgstr "Скопировать"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:266
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:207
 msgid "Paste"
-msgstr ""
+msgstr "Вставить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:267
 msgid "Delete"
-msgstr ""
+msgstr "Удалить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:269
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:208
 msgid "Select All"
-msgstr ""
+msgstr "Выбрать все"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:271
 msgid "Take Screenshot"
-msgstr ""
+msgstr "Сделать снимок экрана"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:272
 msgid "Screenshot of Window"
-msgstr ""
+msgstr "Снимок окна"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:273
 msgid "Screenshot of Area"
-msgstr ""
+msgstr "Снимок области"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:277
 msgid "Go"
-msgstr ""
+msgstr "Переход"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:279
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:280
 msgid "Forward"
-msgstr ""
+msgstr "Вперёд"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:282
 msgid "Next Workspace"
-msgstr ""
+msgstr "Следующий рабочий стол"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:283
 msgid "Previous Workspace"
-msgstr ""
+msgstr "Предыдущий рабочий стол"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:284
 msgid "First Workspace"
-msgstr ""
+msgstr "Первый рабочий стол"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:288
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:226
 msgid "Window"
-msgstr ""
+msgstr "Окно"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:310
 msgid "About Finder"
-msgstr ""
+msgstr "О Finder"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:312
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:329
 msgid "Settings…"
-msgstr ""
+msgstr "Настройки…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:319
 #, javascript-format
 msgid "About %s"
-msgstr ""
+msgstr "О приложении «%s»"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:339
 #, javascript-format
 msgid "Hide %s"
-msgstr ""
+msgstr "Скрыть %s"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:342
 msgid "Hide Others"
-msgstr ""
+msgstr "Скрыть остальные"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:349
 msgid "Show All"
-msgstr ""
+msgstr "Показать все"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:357
 #, javascript-format
 msgid "Quit %s"
-msgstr ""
+msgstr "Завершить %s"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:15
 msgid "General"
-msgstr ""
+msgstr "Основные"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:16
 msgid "Menus"
-msgstr ""
+msgstr "Меню"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:20
 msgid "Fallback menu"
-msgstr ""
+msgstr "Резервное меню"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:21
 msgid "Show a generic app name, File, Edit, Go and Window menu for apps that have none of their own"
-msgstr ""
+msgstr "Показывать общее меню с названием приложения, «Файл», «Правка», «Переход» и «Окно» для приложений, у которых нет собственного меню"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:27
 msgid "Shortcut menus"
-msgstr ""
+msgstr "Меню сочетаний клавиш"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:28
 msgid "For supported apps without a menu of their own, show curated menus that send the app's real keyboard shortcuts"
-msgstr ""
+msgstr "Для поддерживаемых приложений без собственного меню показывать подготовленные меню, которые отправляют настоящие сочетания клавиш приложения"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:33
 msgid "Development"
-msgstr ""
+msgstr "Разработка"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:37
 msgid "Debug shortcut menus"
-msgstr ""
+msgstr "Отладка меню сочетаний клавиш"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:38
 msgid "Log shortcut-menu resolution and key synthesis to the journal"
-msgstr ""
+msgstr "Записывать в журнал определение меню сочетаний и синтез нажатий клавиш"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:64
 msgid "Version"
@@ -1483,7 +1484,7 @@ msgstr "Хранилище:"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:106
 msgid "View Logs"
-msgstr ""
+msgstr "Показать журналы"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:124
 msgid "Copy Info"
@@ -1526,48 +1527,48 @@ msgstr "Выключить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Restarting…"
-msgstr ""
+msgstr "Перезагрузка…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Shutting down…"
-msgstr ""
+msgstr "Выключение…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:356
 msgid "Saving session state to disk…"
-msgstr ""
+msgstr "Сохранение состояния сеанса на диск…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:381
 msgid "Preparing memory and application snapshot…"
-msgstr ""
+msgstr "Подготовка снимка памяти и приложений…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:389
 msgid "The computer will restart automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "Компьютер перезагрузится автоматически. Ваш сеанс будет восстановлен при следующей загрузке."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:390
 msgid "The computer will power off automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "Компьютер выключится автоматически. Ваш сеанс будет восстановлен при следующей загрузке."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:410
 msgid "Syncing system state and VRAM to disk…"
-msgstr ""
+msgstr "Синхронизация состояния системы и видеопамяти с диском…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:412
 msgid "Writing memory snapshot to SSD…"
-msgstr ""
+msgstr "Запись снимка памяти на SSD…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:473
 msgid "Appearance Changed"
-msgstr ""
+msgstr "Оформление изменено"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:481
 #, javascript-format
 msgid "Logging out in %d seconds to apply the new appearance completely."
-msgstr ""
+msgstr "Выход из системы через %d с для полного применения нового оформления."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:507
 msgid "Log Out Now"
-msgstr ""
+msgstr "Выйти сейчас"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:594
 msgid "About Pulsar OS"
@@ -1606,115 +1607,115 @@ msgstr "Выключить..."
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1003
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1179
 msgid "Enter Password"
-msgstr ""
+msgstr "Введите пароль"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1406
 msgid "Incorrect Password"
-msgstr ""
+msgstr "Неверный пароль"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1592
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1810
 msgid "Looking for face..."
-msgstr ""
+msgstr "Поиск лица..."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1630
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1801
 msgid "Click to activate Face ID or use fingerprint"
-msgstr ""
+msgstr "Нажмите, чтобы включить Face ID, или используйте отпечаток пальца"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1803
 msgid "Click to activate Face ID"
-msgstr ""
+msgstr "Нажмите, чтобы включить Face ID"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1808
 msgid "Waiting for face or fingerprint..."
-msgstr ""
+msgstr "Ожидание лица или отпечатка пальца..."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1812
 msgid "Waiting for fingerprint..."
-msgstr ""
+msgstr "Ожидание отпечатка пальца..."
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1849
 msgid "Face verified!"
-msgstr ""
+msgstr "Лицо подтверждено!"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1853
 msgid "Fingerprint verified!"
-msgstr ""
+msgstr "Отпечаток пальца подтверждён!"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1876
 msgid "Face not recognized"
-msgstr ""
+msgstr "Лицо не распознано"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1893
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "Отпечаток пальца не распознан"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:189
 msgid "New"
-msgstr ""
+msgstr "Новый"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:190
 msgid "Open…"
-msgstr ""
+msgstr "Открыть…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:193
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:194
 msgid "Save As…"
-msgstr ""
+msgstr "Сохранить как…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:196
 msgid "Print…"
-msgstr ""
+msgstr "Напечатать…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:210
 msgid "Find…"
-msgstr ""
+msgstr "Найти…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:211
 msgid "Find Next"
-msgstr ""
+msgstr "Найти далее"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:212
 msgid "Find Previous"
-msgstr ""
+msgstr "Найти ранее"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:216
 msgid "View"
-msgstr ""
+msgstr "Вид"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:218
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "Войти в полноэкранный режим"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:220
 msgid "Zoom In"
-msgstr ""
+msgstr "Увеличить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:221
 msgid "Zoom Out"
-msgstr ""
+msgstr "Уменьшить"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:222
 msgid "Actual Size"
-msgstr ""
+msgstr "Фактический размер"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:229
 msgid "Zoom"
-msgstr ""
+msgstr "Масштаб"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:231
 msgid "Bring All to Front"
-msgstr ""
+msgstr "Все — на передний план"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:235
 msgid "Help"
-msgstr ""
+msgstr "Справка"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:237
 #, javascript-format
 msgid "%s Help"
-msgstr ""
+msgstr "Справка %s"

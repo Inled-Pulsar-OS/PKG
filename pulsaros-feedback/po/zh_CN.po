@@ -1,0 +1,240 @@
+# Machine translation: review welcome
+# Translations for pulsaros-feedback (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-feedback package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-feedback\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/lib/pulsaros-feedback/feedback.py:77
+msgid "System"
+msgstr "系统"
+
+#: usr/lib/pulsaros-feedback/feedback.py:81
+msgid "Kernel"
+msgstr "内核"
+
+#: usr/lib/pulsaros-feedback/feedback.py:86
+msgid "Desktop Environment"
+msgstr "桌面环境"
+
+#: usr/lib/pulsaros-feedback/feedback.py:94
+msgid "Uptime"
+msgstr "运行时间"
+
+#: usr/lib/pulsaros-feedback/feedback.py:103
+msgid "RAM Memory"
+msgstr "内存"
+
+#: usr/lib/pulsaros-feedback/feedback.py:114
+msgid "Processor"
+msgstr "处理器"
+
+#: usr/lib/pulsaros-feedback/feedback.py:129
+msgid "Graphics"
+msgstr "显卡"
+
+#: usr/lib/pulsaros-feedback/feedback.py:149
+#, python-brace-format
+msgid "Error reading logs: {error}"
+msgstr "读取日志出错：{error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:151
+#, python-brace-format
+msgid "Error executing journalctl: {error}"
+msgstr "执行 journalctl 出错：{error}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:152
+msgid "Could not retrieve journalctl logs."
+msgstr "无法获取 journalctl 日志。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:169
+msgid "No critical errors detected in journalctl."
+msgstr "journalctl 中未检测到严重错误。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:174
+msgid "Feedback & Diagnostics - Pulsar OS"
+msgstr "反馈与诊断 - Pulsar OS"
+
+#: usr/lib/pulsaros-feedback/feedback.py:254
+msgid "Pulsar OS Feedback"
+msgstr "Pulsar OS 反馈"
+
+#: usr/lib/pulsaros-feedback/feedback.py:259
+msgid "Submit your feedback, suggestions, or bug reports. System specifications and boot logs will be automatically included."
+msgstr "提交您的反馈、建议或错误报告。系统规格和启动日志将自动附上。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:270
+msgid "Subject (optional)"
+msgstr "主题（可选）"
+
+#: usr/lib/pulsaros-feedback/feedback.py:272
+msgid "Report title"
+msgstr "报告标题"
+
+#: usr/lib/pulsaros-feedback/feedback.py:274
+msgid "E.g.: Issue connecting Bluetooth, suggestion..."
+msgstr "例如：蓝牙连接问题、建议…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:280
+msgid "Description"
+msgstr "描述"
+
+#: usr/lib/pulsaros-feedback/feedback.py:281
+msgid "Enter your message, feedback, or what you were doing when the issue occurred:"
+msgstr "请输入您的留言、反馈，或问题发生时您正在进行的操作："
+
+#: usr/lib/pulsaros-feedback/feedback.py:305
+msgid "Data to be submitted"
+msgstr "将提交的数据"
+
+#: usr/lib/pulsaros-feedback/feedback.py:308
+msgid "📋 View all data to be submitted"
+msgstr "📋 查看所有将提交的数据"
+
+#: usr/lib/pulsaros-feedback/feedback.py:309
+msgid "System specifications and logs since PC boot"
+msgstr "系统规格及自电脑启动以来的日志"
+
+#: usr/lib/pulsaros-feedback/feedback.py:322
+msgid "Loading system logs since boot..."
+msgstr "正在载入自启动以来的系统日志…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:345
+msgid "Gathering journalctl logs..."
+msgstr "正在收集 journalctl 日志…"
+
+#: usr/lib/pulsaros-feedback/feedback.py:355
+msgid "Copy all to clipboard"
+msgstr "全部拷贝到剪贴板"
+
+#: usr/lib/pulsaros-feedback/feedback.py:377
+msgid "Submit Feedback to GitHub"
+msgstr "提交反馈到 GitHub"
+
+#: usr/lib/pulsaros-feedback/feedback.py:390
+msgid "A GitHub account is required to publish the issue in the PKG repository."
+msgstr "需要 GitHub 账户才能在 PKG 仓库中发布此问题。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:426
+msgid "Issue opened on GitHub!"
+msgstr "已在 GitHub 上创建问题！"
+
+#: usr/lib/pulsaros-feedback/feedback.py:431
+msgid "GitHub limits issue text to 6,000 characters. To include the full system logs, please attach the generated logs file."
+msgstr "GitHub 将问题文本限制为 6,000 个字符。若要包含完整的系统日志，请附上生成的日志文件。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:479
+msgid "💡 How to attach it to GitHub:"
+msgstr "💡 如何附加到 GitHub："
+
+#: usr/lib/pulsaros-feedback/feedback.py:484
+msgid "1. Click 'Show file in Nautilus' below."
+msgstr "1. 点按下方的“在 Nautilus 中显示文件”。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:489
+msgid "2. Drag and drop the selected file into the GitHub issue box in your browser (or click 'Attach files' at the bottom left)."
+msgstr "2. 将所选文件拖到浏览器中的 GitHub 问题输入框内（或点按左下角的“Attach files”）。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:509
+msgid "Show file in Nautilus"
+msgstr "在 Nautilus 中显示文件"
+
+#: usr/lib/pulsaros-feedback/feedback.py:515
+msgid "Back to form"
+msgstr "返回表单"
+
+#: usr/lib/pulsaros-feedback/feedback.py:559
+#: usr/lib/pulsaros-feedback/feedback.py:590
+#: usr/lib/pulsaros-feedback/feedback.py:609
+msgid "System Information"
+msgstr "系统信息"
+
+#: usr/lib/pulsaros-feedback/feedback.py:561
+#: usr/lib/pulsaros-feedback/feedback.py:593
+msgid "Detected Boot Errors"
+msgstr "检测到的启动错误"
+
+#: usr/lib/pulsaros-feedback/feedback.py:563
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Full Boot Logs (journalctl -b)"
+msgstr "完整启动日志 (journalctl -b)"
+
+#: usr/lib/pulsaros-feedback/feedback.py:571
+#, python-brace-format
+msgid "✓ Boot logs gathered ({lines} line)."
+msgid_plural "✓ Boot logs gathered ({lines} lines)."
+msgstr[0] "✓ 已收集启动日志（{lines} 行）。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:573
+#, python-brace-format
+msgid "Full log file: {path}"
+msgstr "完整日志文件：{path}"
+
+#: usr/lib/pulsaros-feedback/feedback.py:578
+#, python-brace-format
+msgid "{path} ({size} MB - {lines} line)"
+msgid_plural "{path} ({size} MB - {lines} lines)"
+msgstr[0] "{path}（{size} MB - {lines} 行）"
+
+#: usr/lib/pulsaros-feedback/feedback.py:587
+#: usr/lib/pulsaros-feedback/feedback.py:606
+msgid "User Description"
+msgstr "用户描述"
+
+#: usr/lib/pulsaros-feedback/feedback.py:588
+#: usr/lib/pulsaros-feedback/feedback.py:607
+msgid "_No description provided._"
+msgstr "_未提供描述。_"
+
+#: usr/lib/pulsaros-feedback/feedback.py:599
+#, python-brace-format
+msgid "> 📄 Full system log generated at: `{path}`"
+msgstr "> 📄 完整系统日志已生成于：`{path}`"
+
+#: usr/lib/pulsaros-feedback/feedback.py:612
+#, python-brace-format
+msgid "> 📎 **Logs file:** Attaching `{filename}` to this report."
+msgstr "> 📎 **日志文件：**已将 `{filename}` 附加到此报告。"
+
+#: usr/lib/pulsaros-feedback/feedback.py:621
+msgid "Click to expand boot logs"
+msgstr "点按以展开启动日志"
+
+#: usr/lib/pulsaros-feedback/feedback.py:628
+msgid "📋 Full report and logs copied to clipboard"
+msgstr "📋 完整报告和日志已拷贝到剪贴板"
+
+#: usr/lib/pulsaros-feedback/feedback.py:661
+msgid "Feedback / Diagnostic Report"
+msgstr "反馈 / 诊断报告"
+
+#: usr/lib/pulsaros-feedback/feedback.py:697
+msgid "🚀 Issue opened on GitHub! Please attach the logs file."
+msgstr "🚀 已在 GitHub 上创建问题！请附上日志文件。"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:3
+msgid "Pulsar Feedback"
+msgstr "Pulsar 反馈"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:4
+msgid "System Feedback & Bug Report"
+msgstr "系统反馈与错误报告"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:5
+msgid "Send feedback and system logs to the Pulsar OS PKG repository"
+msgstr "将反馈和系统日志发送到 Pulsar OS PKG 仓库"
+
+#: usr/share/applications/es.inled.PulsarFeedback.desktop:10
+msgid "feedback;logs;report;bug;issue;pulsaros;system;journalctl;"
+msgstr "反馈;日志;报告;错误;问题;pulsaros;系统;journalctl;"

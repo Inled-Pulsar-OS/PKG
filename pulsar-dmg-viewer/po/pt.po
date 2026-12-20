@@ -1,0 +1,240 @@
+# Machine translation: review welcome
+# Translations for pulsar-dmg-viewer (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-dmg-viewer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-dmg-viewer\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/bin/pulsar-apps-viewer:101 usr/bin/pulsar-apps-viewer:154
+#: usr/bin/pulsar-dmg-viewer:467
+msgid "Applications"
+msgstr "Aplicativos"
+
+#: usr/bin/pulsar-apps-viewer:157
+msgid "Install a new application (.dmg / .app)…"
+msgstr "Instalar um novo aplicativo (.dmg / .app)…"
+
+#: usr/bin/pulsar-apps-viewer:175
+msgid "Search applications…"
+msgstr "Buscar aplicativos…"
+
+#: usr/bin/pulsar-apps-viewer:316
+msgid "Open application"
+msgstr "Abrir aplicativo"
+
+#: usr/bin/pulsar-apps-viewer:328
+msgid "Show in Files"
+msgstr "Mostrar em Arquivos"
+
+#: usr/bin/pulsar-apps-viewer:344
+msgid "Uninstall…"
+msgstr "Desinstalar…"
+
+#: usr/bin/pulsar-apps-viewer:363
+#, python-brace-format
+msgid "Uninstall “{name}”?"
+msgstr "Desinstalar “{name}”?"
+
+#: usr/bin/pulsar-apps-viewer:364
+#, python-brace-format
+msgid "This will completely remove the application from {path}."
+msgstr "Isso removerá completamente o aplicativo de {path}."
+
+#: usr/bin/pulsar-apps-viewer:366 usr/bin/pulsar-runtime-downloader:149
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: usr/bin/pulsar-apps-viewer:367
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#: usr/bin/pulsar-apps-viewer:413
+#, python-brace-format
+msgid "“{name}” has been uninstalled."
+msgstr "“{name}” foi desinstalado."
+
+#: usr/bin/pulsar-apps-viewer:417
+#, python-brace-format
+msgid "Could not uninstall: {error}"
+msgstr "Não foi possível desinstalar: {error}"
+
+#: usr/bin/pulsar-apps-viewer:417
+msgid "Permission denied"
+msgstr "Permissão negada"
+
+#: usr/bin/pulsar-apps-viewer:424
+msgid "Select an installer (.dmg or .app)"
+msgstr "Selecione um instalador (.dmg ou .app)"
+
+#: usr/bin/pulsar-apps-viewer:426
+msgid "macOS files (*.dmg, *.app)"
+msgstr "Arquivos do macOS (*.dmg, *.app)"
+
+#: usr/bin/pulsar-dmg-viewer:346
+msgid "Eject disk image"
+msgstr "Ejetar imagem de disco"
+
+#: usr/bin/pulsar-dmg-viewer:510
+msgid "Drag to Applications"
+msgstr "Arraste para Aplicativos"
+
+#: usr/bin/pulsar-dmg-viewer:535
+msgid "Application installed"
+msgstr "Aplicativo instalado"
+
+#: usr/bin/pulsar-dmg-viewer:536
+#, python-brace-format
+msgid "“{name}” has been installed in Applications."
+msgstr "“{name}” foi instalado em Aplicativos."
+
+#: usr/bin/pulsar-dmg-viewer:557
+msgid "Open disk image (.dmg)"
+msgstr "Abrir imagem de disco (.dmg)"
+
+#: usr/bin/pulsar-dmg-viewer:559
+msgid "macOS disk images (*.dmg)"
+msgstr "Imagens de disco do macOS (*.dmg)"
+
+#: usr/bin/pulsar-runtime-downloader:24
+msgid "<b>Third-Party Software Notice &amp; Legal Disclaimer</b>"
+msgstr "<b>Aviso sobre Software de Terceiros e Isenção de Responsabilidade Legal</b>"
+
+#: usr/bin/pulsar-runtime-downloader:26
+msgid "• <b>Runtime Component:</b> Reef (macOS Application Compatibility Layer)\n• <b>Developer:</b> Cutefish OS Team\n• <b>License / Nature:</b> Proprietary &amp; closed-source third-party software\n• <b>Download Source:</b> Official Cutefish OS repositories (https://download.cutefish.org/reef)"
+msgstr "• <b>Componente de execução:</b> Reef (camada de compatibilidade de aplicativos do macOS)\n• <b>Desenvolvedor:</b> Equipe do Cutefish OS\n• <b>Licença / Natureza:</b> Software de terceiros proprietário e de código fechado\n• <b>Origem do download:</b> Repositórios oficiais do Cutefish OS (https://download.cutefish.org/reef)"
+
+#: usr/bin/pulsar-runtime-downloader:32
+msgid "<b>Repository Configuration:</b>\nInstalling this component configures official Cutefish OS repositories on your system to ensure the compatibility layer receives future updates."
+msgstr "<b>Configuração de repositório:</b>\nA instalação deste componente configura os repositórios oficiais do Cutefish OS no seu sistema para garantir que a camada de compatibilidade receba atualizações futuras."
+
+#: usr/bin/pulsar-runtime-downloader:37
+msgid "<b>Legal Waiver of Liability:</b>\nPulsar OS and Inled Group do NOT develop, host, mirror, or distribute Reef or any macOS proprietary libraries. All components are retrieved directly from official Cutefish OS servers."
+msgstr "<b>Isenção legal de responsabilidade:</b>\nO Pulsar OS e o Inled Group NÃO desenvolvem, hospedam, espelham nem distribuem o Reef ou quaisquer bibliotecas proprietárias do macOS. Todos os componentes são obtidos diretamente dos servidores oficiais do Cutefish OS."
+
+#: usr/bin/pulsar-runtime-downloader:42
+msgid "Any intellectual property, copyright, or licensing questions or claims must be directed strictly to the upstream developers (Cutefish OS). By proceeding, you acknowledge that you install and use this third-party runtime at your own discretion and sole risk, and you agree to release, hold harmless, and indemnify Pulsar OS, Inled Group, and their contributors from any legal claims, damages, or liabilities arising from the use of this software."
+msgstr "Quaisquer dúvidas ou reivindicações sobre propriedade intelectual, direitos autorais ou licenciamento devem ser dirigidas exclusivamente aos desenvolvedores originais (Cutefish OS). Ao prosseguir, você reconhece que instala e usa este componente de terceiros por sua própria conta e risco, e concorda em isentar, manter indenes e indenizar o Pulsar OS, o Inled Group e seus colaboradores de quaisquer reivindicações legais, danos ou responsabilidades decorrentes do uso deste software."
+
+#: usr/bin/pulsar-runtime-downloader:53
+msgid "macOS Compatibility Layer (Reef)"
+msgstr "Camada de Compatibilidade do macOS (Reef)"
+
+#: usr/bin/pulsar-runtime-downloader:80
+msgid "macOS Compatibility Runtime"
+msgstr "Ambiente de Execução de Compatibilidade do macOS"
+
+#: usr/bin/pulsar-runtime-downloader:85
+msgid "Third-party Cutefish Reef runtime is required to run macOS apps."
+msgstr "O ambiente de execução Cutefish Reef, de terceiros, é necessário para executar apps do macOS."
+
+#: usr/bin/pulsar-runtime-downloader:135
+msgid "I accept the third-party disclaimer, repository addition, and legal terms."
+msgstr "Aceito o aviso sobre software de terceiros, a adição do repositório e os termos legais."
+
+#: usr/bin/pulsar-runtime-downloader:154
+msgid "Download & Install"
+msgstr "Baixar e Instalar"
+
+#: usr/bin/pulsar-runtime-downloader:169
+msgid "Connecting to official Cutefish OS repository…"
+msgstr "Conectando ao repositório oficial do Cutefish OS…"
+
+#: usr/bin/pulsar-runtime-downloader:190
+msgid "Connecting to Cutefish OS repository…"
+msgstr "Conectando ao repositório do Cutefish OS…"
+
+#: usr/bin/pulsar-runtime-downloader:199
+msgid "Querying official Cutefish OS servers…"
+msgstr "Consultando os servidores oficiais do Cutefish OS…"
+
+#: usr/bin/pulsar-runtime-downloader:273
+msgid "Installation complete!"
+msgstr "Instalação concluída!"
+
+#: usr/bin/pulsar-runtime-downloader:276
+msgid "Installation failed."
+msgstr "Falha na instalação."
+
+#: usr/bin/pulsar-runtime-downloader:279
+msgid "Close"
+msgstr "Fechar"
+
+#: usr/share/applications/pulsar-appexec.desktop:3
+msgid "Pulsar AppExec"
+msgstr "Pulsar AppExec"
+
+#: usr/share/applications/pulsar-appexec.desktop:4
+msgid "macOS Application Runner"
+msgstr "Executor de Aplicativos do macOS"
+
+#: usr/share/applications/pulsar-appexec.desktop:5
+msgid "Run macOS applications natively on Pulsar OS"
+msgstr "Execute aplicativos do macOS nativamente no Pulsar OS"
+
+#: usr/share/applications/pulsar-apps-viewer.desktop:4
+msgid "macOS Applications Viewer"
+msgstr "Visualizador de Aplicativos do macOS"
+
+#: usr/share/applications/pulsar-apps-viewer.desktop:5
+msgid "View the applications installed on Pulsar OS"
+msgstr "Veja os aplicativos instalados no Pulsar OS"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:3
+msgid "Pulsar DMG Viewer"
+msgstr "Pulsar DMG Viewer"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:4
+msgid "macOS Disk Image Viewer"
+msgstr "Visualizador de Imagens de Disco do macOS"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:5
+msgid "Open and view macOS .dmg disk images on Pulsar OS"
+msgstr "Abra e visualize imagens de disco .dmg do macOS no Pulsar OS"
+
+#: usr/share/applications/pulsar-runtime-downloader.desktop:2
+msgid "macOS Application Support"
+msgstr "Suporte a Aplicativos do macOS"
+
+#: usr/share/applications/pulsar-runtime-downloader.desktop:3
+msgid "Download and manage the macOS compatibility runtime"
+msgstr "Baixe e gerencie o ambiente de compatibilidade do macOS"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:41
+msgid "Open with Pulsar DMG Viewer"
+msgstr "Abrir com o Pulsar DMG Viewer"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:42
+msgid "View and mount disk image with Pulsar DMG Viewer"
+msgstr "Visualizar e montar a imagem de disco com o Pulsar DMG Viewer"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:54
+msgid "Run application (AppExec)"
+msgstr "Executar aplicativo (AppExec)"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:55
+msgid "Run with Pulsar AppExec engine"
+msgstr "Executar com o motor Pulsar AppExec"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:67
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:90
+msgid "Open in Applications Viewer"
+msgstr "Abrir no Visualizador de Aplicativos"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:68
+msgid "Open Pulsar native applications view"
+msgstr "Abrir a visualização de aplicativos nativos do Pulsar"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:91
+msgid "View applications in native grid view"
+msgstr "Ver aplicativos na grade nativa"

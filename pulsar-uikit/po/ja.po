@@ -1,0 +1,6692 @@
+# Machine translation: review welcome
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-uikit\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "suffix"
+msgid " day"
+msgstr "日"
+
+msgctxt "suffix"
+msgid " days"
+msgstr "日"
+
+msgctxt "suffix"
+msgid " hour"
+msgstr "時間"
+
+msgctxt "suffix"
+msgid " hours"
+msgstr "時間"
+
+msgctxt "suffix"
+msgid " lines"
+msgstr "行"
+
+msgctxt "suffix"
+msgid " minute"
+msgstr "分"
+
+msgctxt "suffix"
+msgid " minutes"
+msgstr "分"
+
+msgctxt "suffix"
+msgid " remaining"
+msgstr " 残り"
+
+msgctxt "suffix"
+msgid " second"
+msgstr "秒"
+
+msgctxt "suffix"
+msgid " seconds"
+msgstr "秒"
+
+msgctxt "suffix"
+msgid " seconds."
+msgstr "秒。"
+
+msgctxt "suffix"
+msgid " · Administrator"
+msgstr " · 管理者"
+
+msgctxt "suffix"
+msgid " · Standard account"
+msgstr " · 標準アカウント"
+
+msgctxt "suffix"
+msgid " · not available"
+msgstr " · 利用できません"
+
+msgctxt "suffix"
+msgid " — Recommended"
+msgstr " — 推奨"
+
+msgctxt "suffix"
+msgid " — Settings"
+msgstr " — 設定"
+
+msgctxt "suffix"
+msgid "% battery"
+msgstr "%（バッテリー）"
+
+msgctxt "prefix"
+msgid "Built-in display · "
+msgstr "内蔵ディスプレイ · "
+
+msgctxt "prefix"
+msgid "Connected to “"
+msgstr "接続先: “"
+
+#. TRANSLATORS: text that the program builds at run time is translated by matching its START (prefix) or END (suffix).
+msgctxt "prefix"
+msgid "Couldn't change “"
+msgstr "変更できませんでした: “"
+
+msgctxt "prefix"
+msgid "Couldn't join “"
+msgstr "参加できませんでした: “"
+
+msgctxt "prefix"
+msgid "Desktop "
+msgstr "デスクトップ "
+
+msgctxt "prefix"
+msgid "Discoverable as “"
+msgstr "検出可能な名前: “"
+
+msgctxt "prefix"
+msgid "Enter the password for “"
+msgstr "パスワードを入力: “"
+
+msgctxt "prefix"
+msgid "Error: "
+msgstr "エラー: "
+
+msgctxt "prefix"
+msgid "Every "
+msgstr "毎回 "
+
+msgctxt "prefix"
+msgid "Forget “"
+msgstr "削除: “"
+
+msgctxt "prefix"
+msgid "Remove “"
+msgstr "削除: “"
+
+msgctxt "prefix"
+msgid "Reverting in "
+msgstr "元に戻るまで: "
+
+msgctxt "prefix"
+msgid "Shortcuts: "
+msgstr "ショートカット: "
+
+#: ../calculator/data/es.inled.pulsar.Calculator.desktop:7
+msgid "Perform arithmetic and scientific calculations"
+msgstr "四則演算や関数計算を行います"
+
+#: ../calculator/data/es.inled.pulsar.Calculator.desktop:15
+msgid "calculation;arithmetic;scientific;math;calculadora;"
+msgstr "計算;電卓;計算機;関数;数学;calculadora;"
+
+#: ../finder/data/es.inled.pulsar.Finder.desktop:7
+msgid "File Manager"
+msgstr "ファイルマネージャ"
+
+#: ../finder/data/es.inled.pulsar.Finder.desktop:11
+msgid "Browse and manage files"
+msgstr "ファイルを参照して管理します"
+
+#: ../finder/data/es.inled.pulsar.Finder.desktop:21
+msgid "files;folders;browser;trash;archivos;carpetas;"
+msgstr "ファイル;フォルダ;ブラウザ;ゴミ箱;archivos;carpetas;"
+
+#: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:12
+msgid "See processes and CPU, memory, disk and network activity"
+msgstr "プロセスと、CPU、メモリ、ディスク、ネットワークのアクティビティを表示します"
+
+#: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:22
+msgid "process;cpu;memory;network;activity;monitor;kill;"
+msgstr "プロセス;cpu;メモリ;ネットワーク;アクティビティ;モニタ;強制終了;"
+
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:3
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:7
+msgid "System Settings (New)"
+msgstr "システム設定（新）"
+
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:11
+msgid "Change your desktop, network, display, sound and other settings"
+msgstr "デスクトップ、ネットワーク、ディスプレイ、サウンドなどの設定を変更します"
+
+#: ../system-settings/data/es.inled.pulsar.Settings.desktop:21
+msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
+msgstr "設定;環境設定;wifi;bluetooth;ディスプレイ;サウンド;電源;キーボード;マウス;"
+
+#: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
+msgid "Play movies and media files"
+msgstr "ムービーやメディアファイルを再生します"
+
+#: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
+msgid "video;movie;media;player;reproductor;video;quicktime;"
+msgstr "ビデオ;ムービー;メディア;プレーヤー;reproductor;quicktime;"
+
+#: appearance_settings.cpp:18
+msgid "Auto"
+msgstr "自動"
+
+#: appearance_settings.cpp:212
+msgid "Multicolor"
+msgstr "マルチカラー"
+
+#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:28
+msgid "Appearance"
+msgstr "外観"
+
+#: appearance_settings.cpp:269 panels_desktop.cpp:143
+msgid "Accent Color"
+msgstr "アクセントカラー"
+
+#: applications.cpp:179 file_panels.cpp:813
+msgid "Type"
+msgstr "種類"
+
+#: applications.cpp:185 main.cpp:2153 panels_input.cpp:457
+#: panels_system.cpp:546
+msgid "Name"
+msgstr "名前"
+
+#: applications.cpp:187
+msgid "Icon"
+msgstr "アイコン"
+
+#: applications.cpp:904
+msgid "No terminal emulator found to run terminal programs."
+msgstr "ターミナルプログラムを実行するためのターミナルエミュレータが見つかりません。"
+
+#: applications.cpp:910
+msgid "(Empty)"
+msgstr "（空）"
+
+#: applications.cpp:947
+msgid "GIF Image"
+msgstr "GIF画像"
+
+#: applications.cpp:947
+msgid "JPEG Image"
+msgstr "JPEG画像"
+
+#: applications.cpp:947
+msgid "PNG Image"
+msgstr "PNG画像"
+
+#: applications.cpp:948
+msgid "BMP Image"
+msgstr "BMP画像"
+
+#: applications.cpp:948
+msgid "TIFF Image"
+msgstr "TIFF画像"
+
+#: applications.cpp:948
+msgid "WebP Image"
+msgstr "WebP画像"
+
+#: applications.cpp:949
+msgid "AVIF Image"
+msgstr "AVIF画像"
+
+#: applications.cpp:949
+msgid "HEIC Image"
+msgstr "HEIC画像"
+
+#: applications.cpp:949
+msgid "SVG Image"
+msgstr "SVG画像"
+
+#: applications.cpp:950
+msgid "MPEG-4 Video"
+msgstr "MPEG-4ムービー"
+
+#: applications.cpp:950
+msgid "Matroska Video"
+msgstr "Matroskaビデオ"
+
+#: applications.cpp:950
+msgid "WebM Video"
+msgstr "WebMビデオ"
+
+#: applications.cpp:951
+msgid "AVI Video"
+msgstr "AVIムービー"
+
+#: applications.cpp:951
+msgid "MPEG Video"
+msgstr "MPEGムービー"
+
+#: applications.cpp:951
+msgid "QuickTime Video"
+msgstr "QuickTimeムービー"
+
+#: applications.cpp:952
+msgid "FLAC Audio"
+msgstr "FLACオーディオ"
+
+#: applications.cpp:952
+msgid "MP3 Audio"
+msgstr "MP3オーディオ"
+
+#: applications.cpp:952
+msgid "WAV Audio"
+msgstr "WAVオーディオ"
+
+#: applications.cpp:953
+msgid "MPEG-4 Audio"
+msgstr "MPEG-4オーディオ"
+
+#: applications.cpp:953
+msgid "Ogg Audio"
+msgstr "Oggオーディオ"
+
+#: applications.cpp:953 file_model.cpp:724
+msgid "PDF Document"
+msgstr "PDF書類"
+
+#: applications.cpp:954
+msgid "HTML Document"
+msgstr "HTML書類"
+
+#: applications.cpp:954
+msgid "Markdown Document"
+msgstr "Markdown書類"
+
+#: applications.cpp:954 file_model.cpp:725
+msgid "Plain Text"
+msgstr "プレーンテキスト"
+
+#: applications.cpp:955
+msgid "JSON Document"
+msgstr "JSON書類"
+
+#: applications.cpp:955
+msgid "XML Document"
+msgstr "XML書類"
+
+#: applications.cpp:955
+msgid "ZIP Archive"
+msgstr "ZIPアーカイブ"
+
+#: applications.cpp:956
+msgid "Gzip Archive"
+msgstr "Gzipアーカイブ"
+
+#: applications.cpp:956
+msgid "TAR Archive"
+msgstr "TARアーカイブ"
+
+#: applications.cpp:956 applications.cpp:957
+msgid "XZ Archive"
+msgstr "XZアーカイブ"
+
+#: applications.cpp:957
+msgid "7-Zip Archive"
+msgstr "7-Zipアーカイブ"
+
+#: applications.cpp:958 file_model.cpp:720
+msgid "Folder"
+msgstr "フォルダ"
+
+#: applications.cpp:974
+msgid "is not installed."
+msgstr "はインストールされていません。"
+
+#: applications.cpp:976
+msgid "Cannot set application as default for folders."
+msgstr "アプリケーションをフォルダの既定に設定できません。"
+
+#: applications.cpp:981
+msgid "cannot handle this file type."
+msgstr "はこのファイルタイプを扱えません。"
+
+#: applications.cpp:1091
+msgid "Cannot find desktop file for"
+msgstr "次のデスクトップファイルが見つかりません:"
+
+#: applications.cpp:1097
+msgid "desktop file has no Exec line."
+msgstr "のデスクトップファイルにExec行がありません。"
+
+#: applications.cpp:1104
+msgid "Cannot parse Exec line of"
+msgstr "次のExec行を解析できません:"
+
+#: applications.cpp:1163 applications.cpp:1180
+msgid "Program not found:"
+msgstr "プログラムが見つかりません:"
+
+#: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:815 main.cpp:1398
+msgid "Open With"
+msgstr "このアプリケーションで開く"
+
+#: applications.hpp:5 main.cpp:2240 main.cpp:2308 main.cpp:2412
+msgid "Properties"
+msgstr "プロパティ"
+
+#: applications.hpp:41 file_panels.cpp:280
+msgid "Other Applications"
+msgstr "その他のアプリケーション"
+
+#: archives.cpp:27
+msgid "Please select files or folders outside the trash."
+msgstr "ゴミ箱の外にあるファイルまたはフォルダを選択してください。"
+
+#: archives.cpp:44
+msgid "Failed to compress:"
+msgstr "圧縮に失敗しました:"
+
+#: archives.cpp:85
+msgid "Please select an archive outside the trash."
+msgstr "ゴミ箱の外にあるアーカイブを選択してください。"
+
+#: archives.cpp:95
+msgid "Destination directory does not exist or cannot be accessed."
+msgstr "保存先のディレクトリが存在しないか、アクセスできません。"
+
+#: archives.cpp:101
+msgid "Failed to extract:"
+msgstr "展開に失敗しました:"
+
+#: browser.cpp:473
+msgid "Back"
+msgstr "戻る"
+
+#: file_icons.cpp:211 main.cpp:579 main.cpp:2359
+msgid "Downloads"
+msgstr "ダウンロード"
+
+#: file_icons.cpp:212 main.cpp:578 main.cpp:2358
+msgid "Documents"
+msgstr "書類"
+
+#: file_icons.cpp:213 main.cpp:577 main.cpp:2357
+msgid "Desktop"
+msgstr "デスクトップ"
+
+#: file_icons.cpp:214 main.cpp:580
+msgid "Pictures"
+msgstr "ピクチャ"
+
+#: file_icons.cpp:215 main.cpp:581
+msgid "Music"
+msgstr "ミュージック"
+
+#: file_icons.cpp:216 main.cpp:581
+msgid "Videos"
+msgstr "ビデオ"
+
+#: file_icons.cpp:217
+msgid "Public"
+msgstr "パブリック"
+
+#: file_model.cpp:73 main.cpp:1112
+msgid "Subtitles"
+msgstr "字幕"
+
+#: file_model.cpp:479 main.cpp:2506
+msgid "tag:"
+msgstr "タグ:"
+
+#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+msgid "Recents"
+msgstr "最近の項目"
+
+#: file_model.cpp:481 main.cpp:2459
+msgid "Computer"
+msgstr "コンピューター"
+
+#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+msgid "Home"
+msgstr "ホーム"
+
+#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+msgid "Trash"
+msgstr "ゴミ箱"
+
+#: file_model.cpp:718
+msgid "Symbolic Link"
+msgstr "シンボリックリンク"
+
+#: file_model.cpp:721
+msgid "Image"
+msgstr "イメージ"
+
+#: file_model.cpp:722
+msgid "Video"
+msgstr "ビデオ"
+
+#: file_model.cpp:723
+msgid "Audio"
+msgstr "オーディオ"
+
+#: file_model.cpp:726
+msgid "Source Code"
+msgstr "ソースコード"
+
+#: file_model.cpp:727
+msgid "Archive"
+msgstr "アーカイブ"
+
+#: file_model.cpp:728
+msgid "Unix Executable"
+msgstr "UNIX実行ファイル"
+
+#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+msgid "Document"
+msgstr "書類"
+
+#: file_model.cpp:730
+msgid "Spreadsheet"
+msgstr "スプレッドシート"
+
+#: file_model.cpp:731
+msgid "Presentation"
+msgstr "プレゼンテーション"
+
+#: file_model.cpp:732
+msgid "Disk Image"
+msgstr "ディスクイメージ"
+
+#: file_model.cpp:733
+msgid "Font"
+msgstr "フォント"
+
+#: file_model.cpp:734
+msgid "Web Page"
+msgstr "Webページ"
+
+#: file_model.cpp:754
+msgid "Item not found:"
+msgstr "項目が見つかりません:"
+
+#: file_model.cpp:757
+msgid "Only the owner can add execute permission."
+msgstr "実行権限を追加できるのは所有者のみです。"
+
+#: file_model.cpp:758 file_panels.cpp:198
+msgid "Cannot change permissions:"
+msgstr "アクセス権を変更できません:"
+
+#: file_model.cpp:767
+msgid "Cannot find this item. It may have been moved or deleted."
+msgstr "この項目が見つかりません。移動または削除された可能性があります。"
+
+#: file_model.cpp:792
+msgid "Cannot run"
+msgstr "実行できません:"
+
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
+msgid "items"
+msgstr "項目"
+
+#: file_ops.cpp:56 file_ops.cpp:90
+msgid "Cancelling; waiting for safe completion…"
+msgstr "キャンセル中です。安全に完了するまでお待ちください…"
+
+#: file_ops.cpp:113
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
+#: file_ops.cpp:137
+msgid "more errors"
+msgstr "件のエラー"
+
+#: file_ops.cpp:156
+msgid "Copying"
+msgstr "コピー中"
+
+#: file_ops.cpp:156 file_ops.cpp:196
+msgid "Moving"
+msgstr "移動中"
+
+#: file_ops.cpp:161
+msgid "Undo Copy"
+msgstr "コピーを取り消す"
+
+#: file_ops.cpp:161
+msgid "Undo Move"
+msgstr "移動を取り消す"
+
+#: file_ops.cpp:161 file_ops.cpp:551
+msgid "Undo Replace"
+msgstr "置き換えを取り消す"
+
+#: file_ops.cpp:186
+msgid "Failed to complete"
+msgstr "完了できませんでした"
+
+#: file_ops.cpp:196
+msgid "to Trash…"
+msgstr "をゴミ箱に入れています…"
+
+#: file_ops.cpp:199
+msgid "Undo Move to Trash"
+msgstr "ゴミ箱に入れる操作を取り消す"
+
+#: file_ops.cpp:208
+msgid "Failed to move to Trash:"
+msgstr "ゴミ箱に入れられませんでした:"
+
+#: file_ops.cpp:217
+msgid "Restoring"
+msgstr "復元中"
+
+#: file_ops.cpp:220
+msgid "Undo Restore"
+msgstr "復元を取り消す"
+
+#: file_ops.cpp:225
+msgid "Cannot determine original location:"
+msgstr "元の場所を特定できません:"
+
+#: file_ops.cpp:237
+msgid "Failed to restore:"
+msgstr "復元に失敗しました:"
+
+#: file_ops.cpp:247
+msgid "Emptying Trash…"
+msgstr "ゴミ箱を空にしています…"
+
+#: file_ops.cpp:282
+msgid "Deleting"
+msgstr "削除中"
+
+#: file_ops.cpp:288
+msgid "Permanent deletion is only allowed for items in the Trash"
+msgstr "完全な削除は、ゴミ箱内の項目に対してのみ許可されています"
+
+#: file_ops.cpp:296
+msgid "Failed to delete:"
+msgstr "削除に失敗しました:"
+
+#: file_ops.cpp:324
+msgid "Compressing…"
+msgstr "圧縮中…"
+
+#: file_ops.cpp:348
+msgid "Failed to compress: archive tool returned error"
+msgstr "圧縮に失敗しました: アーカイブツールがエラーを返しました"
+
+#: file_ops.cpp:442
+msgid "Extracting…"
+msgstr "展開中…"
+
+#: file_ops.cpp:466
+msgid "Failed to extract: "
+msgstr "展開に失敗しました: "
+
+#: file_ops.cpp:476 file_ops.cpp:498
+msgid "Please wait for the current file operation to complete."
+msgstr "現在のファイル操作が完了するまでお待ちください。"
+
+#: file_ops.cpp:481
+msgid "Name cannot be empty, '.' or '..', and cannot contain '/' or null characters."
+msgstr "名前を空にしたり、「.」や「..」にしたりすることはできません。また、「/」やnull文字を含めることもできません。"
+
+#: file_ops.cpp:488
+msgid "Undo Rename"
+msgstr "名前の変更を取り消す"
+
+#: file_ops.cpp:490
+msgid "Failed to rename:"
+msgstr "名前の変更に失敗しました:"
+
+#: file_ops.cpp:501
+msgid "Untitled Folder"
+msgstr "名称未設定フォルダ"
+
+#: file_ops.cpp:504
+msgid "Failed to create folder:"
+msgstr "フォルダの作成に失敗しました:"
+
+#: file_ops.cpp:504
+msgid "Name already in use"
+msgstr "この名前はすでに使用されています"
+
+#: file_ops.cpp:510
+msgid "Undo New Folder"
+msgstr "新規フォルダの作成を取り消す"
+
+#: file_ops.cpp:515
+msgid "Calculating folder size…"
+msgstr "フォルダのサイズを計算中…"
+
+#: file_ops.cpp:533
+msgid "Undo"
+msgstr "取り消す"
+
+#: file_ops.cpp:538
+msgid "Undoing…"
+msgstr "取り消し中…"
+
+#: file_ops.cpp:547
+msgid "Failed to undo:"
+msgstr "取り消しに失敗しました:"
+
+#: file_panels.cpp:194
+msgid "Only the owner can change permissions of this item."
+msgstr "この項目のアクセス権を変更できるのは所有者のみです。"
+
+#: file_panels.cpp:195 file_panels.cpp:231
+msgid "This volume is read-only, permissions cannot be changed."
+msgstr "このボリュームは読み出し専用のため、アクセス権を変更できません。"
+
+#: file_panels.cpp:196
+msgid "The item no longer exists."
+msgstr "この項目は存在しません。"
+
+#: file_panels.cpp:197
+msgid "Permission denied to change permissions."
+msgstr "アクセス権を変更する権限がありません。"
+
+#: file_panels.cpp:203 main.cpp:976
+msgid "Cannot complete this operation."
+msgstr "この操作を完了できません。"
+
+#: file_panels.cpp:204 main.cpp:977 main.cpp:1271 main.cpp:1388
+msgid "OK"
+msgstr "OK"
+
+#: file_panels.cpp:237
+msgid "is in the Trash. Please restore it first."
+msgstr "はゴミ箱に入っています。先に復元してください。"
+
+#: file_panels.cpp:240
+msgid "Cannot start"
+msgstr "起動できません:"
+
+#: file_panels.cpp:246 file_panels.cpp:251
+msgid "Items in Trash cannot be set as default."
+msgstr "ゴミ箱内の項目は既定に設定できません。"
+
+#: file_panels.cpp:252
+msgid "Cannot write choice to mimeapps.list."
+msgstr "選択内容を mimeapps.list に書き込めません。"
+
+#: file_panels.cpp:280
+msgid "Recommended Applications"
+msgstr "おすすめのアプリケーション"
+
+#: file_panels.cpp:281 main.cpp:2448
+msgid "Applications"
+msgstr "アプリケーション"
+
+#: file_panels.cpp:305 file_panels.cpp:403
+msgid "Always open with this application"
+msgstr "常にこのアプリケーションで開く"
+
+#: file_panels.cpp:363
+msgid "No application found to open this item."
+msgstr "この項目を開くアプリケーションが見つかりません。"
+
+#: file_panels.cpp:408 file_panels.cpp:720 main.cpp:1407 main.cpp:1443
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: file_panels.cpp:412 file_panels.cpp:415 main.cpp:912 main.cpp:2264
+msgid "Open"
+msgstr "開く"
+
+#: file_panels.cpp:554 file_panels.cpp:804
+msgid "Group"
+msgstr "グループ"
+
+#: file_panels.cpp:554
+msgid "Others"
+msgstr "その他"
+
+#: file_panels.cpp:554 file_panels.cpp:803
+msgid "Owner"
+msgstr "所有者"
+
+#: file_panels.cpp:558
+msgid "Read & Write"
+msgstr "読み/書き"
+
+#: file_panels.cpp:559
+msgid "Read Only"
+msgstr "読み出しのみ"
+
+#: file_panels.cpp:560
+msgid "No Access"
+msgstr "アクセス不可"
+
+#: file_panels.cpp:598
+msgid "Allow executing file as program"
+msgstr "ファイルをプログラムとして実行することを許可"
+
+#: file_panels.cpp:601
+msgid "Allowed (click to disable)"
+msgstr "許可（クリックで無効）"
+
+#: file_panels.cpp:601
+msgid "Not allowed (click to enable)"
+msgstr "許可されていません（クリックで有効）"
+
+#: file_panels.cpp:609
+msgid "Cannot read file permissions."
+msgstr "ファイルのアクセス権を読み込めません。"
+
+#: file_panels.cpp:721 file_panels.cpp:722 file_panels.cpp:769 main.cpp:2309
+msgid "Rename"
+msgstr "名前を変更"
+
+#: file_panels.cpp:788 main.cpp:2153
+msgid "Kind"
+msgstr "種類"
+
+#: file_panels.cpp:789
+msgid "Where"
+msgstr "場所"
+
+#: file_panels.cpp:793
+msgid "(Unreadable)"
+msgstr "（読み込み不可）"
+
+#: file_panels.cpp:793
+msgid "Original Item"
+msgstr "元の項目"
+
+#: file_panels.cpp:797
+msgid "Restore Location"
+msgstr "復元先"
+
+#: file_panels.cpp:799 views.cpp:741
+msgid "Created"
+msgstr "作成日"
+
+#: file_panels.cpp:800 views.cpp:742
+msgid "Modified"
+msgstr "変更日"
+
+#: file_panels.cpp:811
+msgid "Special Permissions"
+msgstr "特殊なアクセス権"
+
+#: file_panels.cpp:815
+msgid "None"
+msgstr "なし"
+
+#: file_panels.cpp:817
+msgid "Calculating…"
+msgstr "計算中…"
+
+#: file_panels.cpp:818 main.cpp:1114 main.cpp:2153
+msgid "Size"
+msgstr "サイズ"
+
+#: file_panels.cpp:825 file_panels.cpp:831
+msgid "Permissions:"
+msgstr "アクセス権:"
+
+#: file_panels.cpp:832 views.cpp:747
+msgid "Permissions"
+msgstr "アクセス権"
+
+#: file_panels.cpp:834
+msgid "Done"
+msgstr "完了"
+
+#: gallery.cpp:208
+msgid " left"
+msgstr " 残り"
+
+#: gallery.cpp:209
+msgid "Can't be played"
+msgstr "再生できません"
+
+#: glib_support.cpp:48
+msgid "Unknown error"
+msgstr "不明なエラー"
+
+#: glib_support.cpp:144
+msgid "The message bus is not available."
+msgstr "メッセージバスを利用できません。"
+
+#: glib_support.cpp:419
+msgid "A settings change is still pending"
+msgstr "設定の変更が保留中です"
+
+#: glib_support.cpp:435
+msgid "This setting is not available on this system"
+msgstr "この設定はこのシステムでは利用できません"
+
+#: glib_support.cpp:441
+msgid "Settings are read-only"
+msgstr "設定は読み出し専用です"
+
+#: glib_support.cpp:441
+msgid "This setting is locked or not writable"
+msgstr "この設定はロックされているか、書き込みできません"
+
+#: glib_support.cpp:466
+msgid "No value was supplied"
+msgstr "値が指定されていません"
+
+#: glib_support.cpp:743 panels_system.cpp:475
+msgid "Set"
+msgstr "設定"
+
+#: glib_support.cpp:874
+msgid "No settings tool was supplied"
+msgstr "設定ツールが指定されていません"
+
+#: glib_support.hpp:209
+msgid "Files"
+msgstr "ファイル"
+
+#: i18n.hpp:24
+msgctxt "menu"
+msgid "Open"
+msgstr "開く"
+
+#: kconfig.cpp:426
+msgid "Cannot write configuration file"
+msgstr "設定ファイルに書き込めません"
+
+#: main.cpp:73
+msgid "Back (Alt+←)"
+msgstr "戻る（Alt+←）"
+
+#: main.cpp:75
+msgid "Forward (Alt+→)"
+msgstr "進む（Alt+→）"
+
+#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+msgid "Search"
+msgstr "検索"
+
+#: main.cpp:87 main.cpp:2312
+msgid "Copy"
+msgstr "コピー"
+
+#: main.cpp:88 main.cpp:2229
+msgid "Paste"
+msgstr "ペースト"
+
+#: main.cpp:110
+msgid "Internet Accounts"
+msgstr "インターネットアカウント"
+
+#: main.cpp:120
+msgid "Calculator"
+msgstr "計算機"
+
+#: main.cpp:120
+msgid "Thousands separators"
+msgstr "桁区切り"
+
+#: main.cpp:121
+msgid "Angles"
+msgstr "角度"
+
+#: main.cpp:148
+msgid "Running"
+msgstr "実行中"
+
+#: main.cpp:149
+msgid "Sleeping"
+msgstr "スリープ中"
+
+#: main.cpp:150
+msgid "Waiting"
+msgstr "待機中"
+
+#: main.cpp:151
+msgid "Zombie"
+msgstr "ゾンビ"
+
+#: main.cpp:152
+msgid "Stopped"
+msgstr "停止"
+
+#: main.cpp:153
+msgid "Traced"
+msgstr "トレース中"
+
+#: main.cpp:154
+msgid "Idle"
+msgstr "アイドル"
+
+#: main.cpp:155
+msgid "Dead"
+msgstr "終了"
+
+#: main.cpp:156
+msgid "Unknown"
+msgstr "不明"
+
+#: main.cpp:165
+msgid "Settings"
+msgstr "設定"
+
+#: main.cpp:168
+msgid "Process Name"
+msgstr "プロセス名"
+
+#: main.cpp:171
+msgid "User"
+msgstr "ユーザ"
+
+#: main.cpp:172
+msgid "Threads"
+msgstr "スレッド"
+
+#: main.cpp:185
+msgid "CPU Time"
+msgstr "CPU時間"
+
+#: main.cpp:188
+msgid "State"
+msgstr "状態"
+
+#: main.cpp:188
+msgid "Subtitle delay +0.2 s"
+msgstr "字幕の遅延 +0.2秒"
+
+#: main.cpp:192
+msgid "Memory"
+msgstr "メモリ"
+
+#: main.cpp:194
+msgid "% Memory"
+msgstr "メモリ %"
+
+#: main.cpp:201
+msgid "Virtual"
+msgstr "仮想"
+
+#: main.cpp:206
+msgid "Read/s"
+msgstr "読み出し/秒"
+
+#: main.cpp:208
+msgid "Write/s"
+msgstr "書き込み/秒"
+
+#: main.cpp:210
+msgid "Bytes Read"
+msgstr "読み出しバイト数"
+
+#: main.cpp:210
+msgid "Unable to change setting"
+msgstr "設定を変更できません"
+
+#: main.cpp:213
+msgid "Bytes Written"
+msgstr "書き込みバイト数"
+
+#: main.cpp:219
+msgid "Sockets"
+msgstr "ソケット"
+
+#: main.cpp:232
+msgid "System Monitor"
+msgstr "システムモニタ"
+
+#: main.cpp:277
+msgid "System"
+msgstr "システム"
+
+#: main.cpp:280
+msgid "Frequency"
+msgstr "周波数"
+
+#: main.cpp:281
+msgid "Temperature"
+msgstr "温度"
+
+#: main.cpp:287
+msgid "Processes"
+msgstr "プロセス"
+
+#: main.cpp:289
+msgid "Load Average"
+msgstr "平均負荷"
+
+#: main.cpp:290
+msgid "Uptime"
+msgstr "稼働時間"
+
+#: main.cpp:292
+msgid "CPU"
+msgstr "CPU"
+
+#: main.cpp:293
+msgid "CPU LOAD"
+msgstr "CPU負荷"
+
+#: main.cpp:294
+msgid "CORES"
+msgstr "コア"
+
+#: main.cpp:309
+msgid "Physical Memory"
+msgstr "物理メモリ"
+
+#: main.cpp:310
+msgid "Memory Used"
+msgstr "使用メモリ"
+
+#: main.cpp:311
+msgid "Cached Files"
+msgstr "キャッシュされたファイル"
+
+#: main.cpp:312
+msgid "Available"
+msgstr "利用可能"
+
+#: main.cpp:313
+msgid "Swap Used"
+msgstr "使用中のスワップ"
+
+#: main.cpp:314
+msgid "Swap Activity"
+msgstr "スワップのアクティビティ"
+
+#: main.cpp:317
+msgid "Memory Pressure"
+msgstr "メモリプレッシャー"
+
+#: main.cpp:318
+msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
+msgstr "直近10秒のうち、少なくとも1つのタスクがメモリを待っていた時間の割合です（PSI some avg10）。メモリ使用量ではありません。"
+
+#: main.cpp:319
+msgid "In use (total − available)"
+msgstr "使用中（合計 − 利用可能）"
+
+#: main.cpp:320
+msgid "Available cache (estimate)"
+msgstr "利用可能なキャッシュ（推定）"
+
+#: main.cpp:321
+msgid "Other available"
+msgstr "その他の利用可能"
+
+#: main.cpp:322
+msgid "In use"
+msgstr "使用中"
+
+#: main.cpp:325
+msgid "MEMORY PRESSURE (PSI · 10s)"
+msgstr "メモリプレッシャー（PSI · 10秒）"
+
+#: main.cpp:326
+msgid "MEMORY"
+msgstr "メモリ"
+
+#: main.cpp:330
+msgid "MEMORY USAGE"
+msgstr "メモリ使用量"
+
+#: main.cpp:331
+msgid "SWAP"
+msgstr "スワップ"
+
+#: main.cpp:333
+msgid "Enter a path, e.g. ~/Documents"
+msgstr "パスを入力してください。例: ~/Documents"
+
+#: main.cpp:338
+msgid "Data read/s"
+msgstr "データ読み出し/秒"
+
+#: main.cpp:339
+msgid "Data written/s"
+msgstr "データ書き込み/秒"
+
+#: main.cpp:340
+msgid "Go"
+msgstr "移動"
+
+#: main.cpp:340
+msgid "Reads/s"
+msgstr "読み出し回数/秒"
+
+#: main.cpp:341
+msgid "Writes/s"
+msgstr "書き込み回数/秒"
+
+#: main.cpp:342
+msgid "Total read"
+msgstr "読み出し合計"
+
+#: main.cpp:343
+msgid "Total written"
+msgstr "書き込み合計"
+
+#: main.cpp:346
+msgid "Go to Folder"
+msgstr "フォルダへ移動"
+
+#: main.cpp:350
+msgid "DISK ACTIVITY"
+msgstr "ディスクのアクティビティ"
+
+#: main.cpp:351
+msgid "READ ↑ · WRITTEN ↓"
+msgstr "読み出し ↑ · 書き込み ↓"
+
+#: main.cpp:352
+msgid "VOLUMES"
+msgstr "ボリューム"
+
+#: main.cpp:356
+msgid "Received/s"
+msgstr "受信/秒"
+
+#: main.cpp:357
+msgid "Sent/s"
+msgstr "送信/秒"
+
+#: main.cpp:358
+msgid "Packets in/s"
+msgstr "受信パケット/秒"
+
+#: main.cpp:359
+msgid "Packets out/s"
+msgstr "送信パケット/秒"
+
+#: main.cpp:360
+msgid "Total received"
+msgstr "受信合計"
+
+#: main.cpp:361
+msgid "Total sent"
+msgstr "送信合計"
+
+#: main.cpp:368
+msgid "NETWORK"
+msgstr "ネットワーク"
+
+#: main.cpp:369
+msgid "RECEIVED ↑ · SENT ↓"
+msgstr "受信 ↑ · 送信 ↓"
+
+#: main.cpp:370
+msgid "INTERFACES"
+msgstr "インターフェイス"
+
+#: main.cpp:403
+msgid "Normal"
+msgstr "通常"
+
+#: main.cpp:404
+msgid "Elevated"
+msgstr "高め"
+
+#: main.cpp:405
+msgid "Critical"
+msgstr "危険"
+
+#: main.cpp:407
+msgid "Unavailable (PSI cannot be read)"
+msgstr "利用できません（PSIを読み込めません）"
+
+#: main.cpp:412
+msgid "QuickTime Player"
+msgstr "QuickTime Player"
+
+#: main.cpp:421
+msgid "Swap in"
+msgstr "スワップイン"
+
+#: main.cpp:421
+msgid "Swap out"
+msgstr "スワップアウト"
+
+#: main.cpp:436
+msgid "No swap"
+msgstr "スワップなし"
+
+#: main.cpp:466 main.cpp:1019
+msgid "available"
+msgstr "利用可能"
+
+#: main.cpp:470
+msgid "used"
+msgstr "使用中"
+
+#: main.cpp:493
+msgid "Subtitles (C)"
+msgstr "字幕（C）"
+
+#: main.cpp:506
+msgid "Disconnected"
+msgstr "切断済み"
+
+#: main.cpp:506
+msgid "No IPv4 address"
+msgstr "IPv4アドレスなし"
+
+#: main.cpp:511 main.cpp:773 main.cpp:1115
+msgid "Library"
+msgstr "ライブラリ"
+
+#: main.cpp:512
+msgid "This file can't be played"
+msgstr "このファイルは再生できません"
+
+#: main.cpp:514
+msgid "Finder"
+msgstr "Finder"
+
+#: main.cpp:521
+msgid "Quit Process (Delete)"
+msgstr "プロセスを終了（Delete）"
+
+#: main.cpp:522
+msgid "Inspect Process (Enter)"
+msgstr "プロセスを調べる（Enter）"
+
+#: main.cpp:527
+msgid "Parent"
+msgstr "親"
+
+#: main.cpp:527
+msgid "Virtual Memory"
+msgstr "仮想メモリ"
+
+#: main.cpp:528
+msgid "Disk Read"
+msgstr "ディスク読み出し"
+
+#: main.cpp:528
+msgid "Disk Written"
+msgstr "ディスク書き込み"
+
+#: main.cpp:528
+msgid "Running For"
+msgstr "実行時間"
+
+#: main.cpp:529
+msgid "No Videos"
+msgstr "ビデオがありません"
+
+#: main.cpp:531
+msgid "Open Video…"
+msgstr "ビデオを開く…"
+
+#: main.cpp:532 main.cpp:1115
+msgid "Add Folder…"
+msgstr "フォルダを追加…"
+
+#: main.cpp:536
+msgid "COMMAND"
+msgstr "コマンド"
+
+#: main.cpp:550
+msgid " (Exited)"
+msgstr "（終了済み）"
+
+#: main.cpp:550
+msgid "Add Folder to Library…"
+msgstr "ライブラリにフォルダを追加…"
+
+#: main.cpp:551
+msgid "Open Video… (Ctrl+O)"
+msgstr "ビデオを開く…（Ctrl+O）"
+
+#: main.cpp:554
+msgid "Library (Esc)"
+msgstr "ライブラリ（Esc）"
+
+#: main.cpp:568
+msgid "Not permitted"
+msgstr "許可されていません"
+
+#: main.cpp:576
+msgid "Kernel thread"
+msgstr "カーネルスレッド"
+
+#: main.cpp:589 widgets.cpp:492
+msgid "Force Quit"
+msgstr "強制終了"
+
+#: main.cpp:590 widgets.cpp:489
+msgid "Quit"
+msgstr "終了"
+
+#: main.cpp:594
+msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately "
+msgstr "「終了」はプロセスに終了を要求します（SIGTERM）。「強制終了」はプロセスを直ちに停止します "
+
+#: main.cpp:608
+msgid "Subtitles: "
+msgstr "字幕: "
+
+#: main.cpp:612
+msgid "The target process has exited; no signal was sent."
+msgstr "対象のプロセスはすでに終了しています。シグナルは送信されませんでした。"
+
+#: main.cpp:614
+msgid "Subtitle delay %+.1f s"
+msgstr "字幕の遅延 %+.1f秒"
+
+#: main.cpp:614
+msgid "The process identity changed (PID reused); no signal was sent. Select it again."
+msgstr "プロセスの識別情報が変わりました（PIDが再利用されました）。シグナルは送信されませんでした。もう一度選択してください。"
+
+#: main.cpp:617
+msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
+msgstr "カーネルが安全な pidfd 操作に対応していないため、終了を拒否しました。PIDによる代替処理は行いません。"
+
+#: main.cpp:619
+msgid "No permission to bind or quit this process safely."
+msgstr "このプロセスを安全に関連付けまたは終了する権限がありません。"
+
+#: main.cpp:620
+msgid "No verified process binding; confirm again."
+msgstr "検証済みのプロセスの関連付けがありません。もう一度確認してください。"
+
+#: main.cpp:622
+msgid "Could not safely operate on the target process; no signal was sent"
+msgstr "対象のプロセスを安全に操作できませんでした。シグナルは送信されませんでした"
+
+#: main.cpp:624 panels_devices.cpp:283 panels_network.cpp:482
+#: panels_network.cpp:934
+msgid "Off"
+msgstr "オフ"
+
+#: main.cpp:628
+msgid "Add Subtitle File…"
+msgstr "字幕ファイルを追加…"
+
+#: main.cpp:630
+msgid "Show Earlier"
+msgstr "早く表示"
+
+#: main.cpp:631
+msgid "Show Later"
+msgstr "遅く表示"
+
+#: main.cpp:632
+msgid "Reset Delay"
+msgstr "遅延をリセット"
+
+#: main.cpp:637
+msgid "Do you want to force quit “{name}”?"
+msgstr "“{name}”を強制終了しますか？"
+
+#: main.cpp:637
+msgid "Do you want to quit “{name}”?"
+msgstr "“{name}”を終了しますか？"
+
+#: main.cpp:681
+msgid "Active Processes"
+msgstr "アクティブなプロセス"
+
+#: main.cpp:681
+msgid "All Processes"
+msgstr "すべてのプロセス"
+
+#: main.cpp:681
+msgid "My Processes"
+msgstr "自分のプロセス"
+
+#: main.cpp:681
+msgid "Other Users"
+msgstr "ほかのユーザ"
+
+#: main.cpp:686
+msgid "All Videos"
+msgstr "すべてのビデオ"
+
+#: main.cpp:687
+msgid "Recently Played"
+msgstr "最近再生した項目"
+
+#: main.cpp:689
+msgid "View"
+msgstr "表示"
+
+#: main.cpp:701
+msgid "Update Every 2 Seconds"
+msgstr "2秒ごとに更新"
+
+#: main.cpp:701
+msgid "Update Every Second"
+msgstr "1秒ごとに更新"
+
+#: main.cpp:702
+msgid "Update Every 5 Seconds"
+msgstr "5秒ごとに更新"
+
+#: main.cpp:703
+msgid "Show Kernel Threads"
+msgstr "カーネルスレッドを表示"
+
+#: main.cpp:713 main.cpp:2410
+msgid "Settings…"
+msgstr "設定…"
+
+#: main.cpp:717
+msgid "Disk"
+msgstr "ディスク"
+
+#: main.cpp:717
+msgid "Network"
+msgstr "ネットワーク"
+
+#: main.cpp:725
+msgid " Result"
+msgstr "件の結果"
+
+#: main.cpp:725
+msgid " Results"
+msgstr "件の結果"
+
+#: main.cpp:739
+msgid "Continue Watching"
+msgstr "続きを見る"
+
+#: main.cpp:740
+msgid "Recently Added"
+msgstr "最近追加した項目"
+
+#: main.cpp:765
+msgid "Looking for Videos…"
+msgstr "ビデオを探しています…"
+
+#: main.cpp:766
+msgid "Nothing in your library matches “"
+msgstr "ライブラリに一致する項目がありません: “"
+
+#: main.cpp:767
+msgid "Videos you play appear here."
+msgstr "再生したビデオがここに表示されます。"
+
+#: main.cpp:768
+msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
+msgstr "ビデオが入ったフォルダを追加するか、ファイルを開いてください。「ビデオ」フォルダは自動的に含まれます。"
+
+#: main.cpp:774 main.cpp:2104
+msgid "home"
+msgstr "ホーム"
+
+#: main.cpp:775
+msgid "System Monitor Settings"
+msgstr "システムモニタの設定"
+
+#: main.cpp:775
+msgid "all"
+msgstr "すべて"
+
+#: main.cpp:776
+msgid "recent"
+msgstr "最近"
+
+#: main.cpp:778
+msgid "Folders"
+msgstr "フォルダ"
+
+#: main.cpp:781
+msgid "Every 2 Seconds"
+msgstr "2秒ごと"
+
+#: main.cpp:781
+msgid "Every 5 Seconds"
+msgstr "5秒ごと"
+
+#: main.cpp:781
+msgid "Every Second"
+msgstr "1秒ごと"
+
+#: main.cpp:782
+msgid "folder:"
+msgstr "フォルダ:"
+
+#: main.cpp:794
+msgid "Monitoring"
+msgstr "モニタリング"
+
+#: main.cpp:794
+msgid "Sampling more often costs a little CPU"
+msgstr "サンプリングの頻度を上げると、CPUをわずかに消費します"
+
+#: main.cpp:794
+msgid "Update frequency"
+msgstr "更新頻度"
+
+#: main.cpp:795
+msgid "Show kernel threads"
+msgstr "カーネルスレッドを表示"
+
+#: main.cpp:810
+msgid "Menu"
+msgstr "メニュー"
+
+#: main.cpp:839 main.cpp:862
+msgid "Video Player"
+msgstr "ビデオプレーヤー"
+
+#: main.cpp:849
+msgid "Cancel queued tasks and safely stop operation"
+msgstr "待機中のタスクをキャンセルして、操作を安全に停止します"
+
+#: main.cpp:852
+msgid "Icon size (Ctrl+scroll)"
+msgstr "アイコンのサイズ（Ctrl+スクロール）"
+
+#: main.cpp:860 main.cpp:919
+msgid "File name:"
+msgstr "ファイル名:"
+
+#: main.cpp:875
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr "“%1”はすでに存在します。置き換えますか？"
+
+#: main.cpp:880
+msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
+msgstr "この場所には同じ名前のファイルがすでに存在します。置き換えると、現在の内容が上書きされます。"
+
+#: main.cpp:883 main.cpp:1627
+msgid "Replace"
+msgstr "置き換える"
+
+#: main.cpp:906
+msgid "Movies & audio"
+msgstr "ムービーとオーディオ"
+
+#: main.cpp:908
+msgid "All files"
+msgstr "すべてのファイル"
+
+#: main.cpp:912 panels_system.cpp:644
+msgid "Save"
+msgstr "保存"
+
+#: main.cpp:921 panels_input.cpp:290
+msgid "Play"
+msgstr "再生"
+
+#: main.cpp:923
+msgid "Play from Beginning"
+msgstr "最初から再生"
+
+#: main.cpp:930
+msgid "Show in Files"
+msgstr "ファイルで表示"
+
+#: main.cpp:934
+msgid "Remove from Recently Played"
+msgstr "最近再生した項目から削除"
+
+#: main.cpp:956
+msgid "Back (Alt+Left)"
+msgstr "戻る（Alt+Left）"
+
+#: main.cpp:957
+msgid "Forward (Alt+Right)"
+msgstr "進む（Alt+Right）"
+
+#: main.cpp:961
+msgid "View (Ctrl+1, Ctrl+2, Ctrl+3)"
+msgstr "表示（Ctrl+1、Ctrl+2、Ctrl+3）"
+
+#: main.cpp:962
+msgid "Actions"
+msgstr "アクション"
+
+#: main.cpp:964 views.cpp:685
+msgid "Empty"
+msgstr "空にする"
+
+#: main.cpp:964
+msgid "Empty Trash (Ctrl+Shift+Delete)"
+msgstr "ゴミ箱を空にする（Ctrl+Shift+Delete）"
+
+#: main.cpp:965 sidebar.cpp:361
+msgid "Eject"
+msgstr "取り出す"
+
+#: main.cpp:965
+msgid "Eject device (Ctrl+E)"
+msgstr "デバイスを取り出す（Ctrl+E）"
+
+#: main.cpp:1004
+msgid " dropped frames"
+msgstr " ドロップしたフレーム"
+
+#: main.cpp:1006
+msgid " lines"
+msgstr "行"
+
+#: main.cpp:1007
+msgid "No subtitles"
+msgstr "字幕なし"
+
+#: main.cpp:1010
+msgid "result"
+msgstr "件の結果"
+
+#: main.cpp:1010
+msgid "results"
+msgstr "件の結果"
+
+#: main.cpp:1012
+msgid "items selected"
+msgstr "項目を選択中"
+
+#: main.cpp:1042
+msgid "Preparing "
+msgstr "準備中 "
+
+#: main.cpp:1043
+msgid "Copying "
+msgstr "コピー中 "
+
+#: main.cpp:1044
+msgid "Committing "
+msgstr "確定中 "
+
+#: main.cpp:1045
+msgid "Removing source "
+msgstr "元の項目を削除中 "
+
+#: main.cpp:1046
+msgid "Restoring "
+msgstr "復元中 "
+
+#: main.cpp:1047
+msgid "Processing "
+msgstr "処理中 "
+
+#: main.cpp:1049
+msgid "Safely finishing "
+msgstr "安全に完了中 "
+
+#: main.cpp:1061
+msgid "Video Player Settings"
+msgstr "ビデオプレーヤーの設定"
+
+#: main.cpp:1072 main.cpp:1328 main.cpp:1919
+msgid "Searching for "
+msgstr "検索中: "
+
+#: main.cpp:1079
+msgid "Extra Large"
+msgstr "特大"
+
+#: main.cpp:1093
+msgid "Remove from Library"
+msgstr "ライブラリから削除"
+
+#: main.cpp:1104
+msgid "No folders"
+msgstr "フォルダなし"
+
+#: main.cpp:1109
+msgid "Playback"
+msgstr "再生"
+
+#: main.cpp:1110
+msgid "Reopened videos continue from the last position"
+msgstr "開き直したビデオは、前回の位置から再生を続けます"
+
+#: main.cpp:1110
+msgid "Resume where you left off"
+msgstr "前回の続きから再生"
+
+#: main.cpp:1111
+msgid "Hardware decoding"
+msgstr "ハードウェアデコード"
+
+#: main.cpp:1111
+msgid "Takes effect with the next video"
+msgstr "次のビデオから有効になります"
+
+#: main.cpp:1113
+msgid "Load automatically"
+msgstr "自動的に読み込む"
+
+#: main.cpp:1113
+msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
+msgstr "ビデオと同じ名前の字幕ファイル（Movie.srt、Movie.en.srt）"
+
+#: main.cpp:1114
+msgid "A dark box behind each line"
+msgstr "各行の背後に暗いボックスを表示します"
+
+#: main.cpp:1114 panels_desktop.cpp:464
+msgid "Background"
+msgstr "背景"
+
+#: main.cpp:1114 panels_network.cpp:484
+msgid "Connecting…"
+msgstr "接続中…"
+
+#: main.cpp:1115
+msgid "Waiting for the cloud mount to respond."
+msgstr "クラウドのマウントからの応答を待っています。"
+
+#: main.cpp:1116
+msgid "Folders are searched for videos, four levels deep."
+msgstr "フォルダ内のビデオを、4階層の深さまで検索します。"
+
+#: main.cpp:1117 main.cpp:1411 main.cpp:1447 main.cpp:1460
+msgid "Cannot open"
+msgstr "開けません:"
+
+#: main.cpp:1118
+msgid "You may not have permission to view its contents."
+msgstr "内容を表示する権限がない可能性があります。"
+
+#: main.cpp:1120
+msgid "No results found"
+msgstr "結果が見つかりません"
+
+#: main.cpp:1121
+msgid "No matches found for "
+msgstr "一致する項目が見つかりません: "
+
+#: main.cpp:1121
+msgid "in"
+msgstr "内"
+
+#: main.cpp:1123
+msgid "No recent files"
+msgstr "最近使ったファイルはありません"
+
+#: main.cpp:1124
+msgid "Files opened in other applications will appear here."
+msgstr "ほかのアプリケーションで開いたファイルがここに表示されます。"
+
+#: main.cpp:1126
+msgid "Trash is empty"
+msgstr "ゴミ箱は空です"
+
+#: main.cpp:1173
+msgid "No subtitles — drop an .srt file here"
+msgstr "字幕なし — ここに .srt ファイルをドロップしてください"
+
+#: main.cpp:1177
+msgid "Subtitles off"
+msgstr "字幕オフ"
+
+#: main.cpp:1193
+msgid "File operations in progress"
+msgstr "ファイル操作を実行中です"
+
+#: main.cpp:1193
+msgid "Waiting for safe completion before closing."
+msgstr "閉じる前に、安全に完了するのを待っています。"
+
+#: main.cpp:1194
+msgid "Keep Window Open"
+msgstr "ウインドウを開いたままにする"
+
+#: main.cpp:1195
+msgid "Cancel and Close"
+msgstr "キャンセルして閉じる"
+
+#: main.cpp:1270
+msgid "Folder not found."
+msgstr "フォルダが見つかりません。"
+
+#: main.cpp:1270
+msgid "does not exist."
+msgstr "は存在しません。"
+
+#: main.cpp:1405 main.cpp:1441
+msgid "is executable, but lacks execute permissions."
+msgstr "は実行可能ですが、実行権限がありません。"
+
+#: main.cpp:1406 main.cpp:1442
+msgid "For security reasons, Finder will not run executable files without execute permissions."
+msgstr "セキュリティ上の理由により、Finderは実行権限のない実行ファイルを実行しません。"
+
+#: main.cpp:1408 main.cpp:1444
+msgid "Make Executable and Open"
+msgstr "実行可能にして開く"
+
+#: main.cpp:1483
+msgid "To use this item, please drag it out of the Trash or select Put Back."
+msgstr "この項目を使用するには、ゴミ箱から外にドラッグするか、「元に戻す」を選択してください。"
+
+#: main.cpp:1483
+msgid "is in the Trash."
+msgstr "はゴミ箱に入っています。"
+
+#: main.cpp:1520
+msgid "Permanently delete "
+msgstr "完全に削除しますか: "
+
+#: main.cpp:1523 main.cpp:1571
+msgid "This action cannot be undone."
+msgstr "この操作は取り消せません。"
+
+#: main.cpp:1525
+msgid "Delete"
+msgstr "削除"
+
+#: main.cpp:1571
+msgid "Are you sure you want to permanently delete items in the Trash?"
+msgstr "ゴミ箱内の項目を完全に削除しますか？"
+
+#: main.cpp:1573 main.cpp:2222 main.cpp:2422
+msgid "Empty Trash"
+msgstr "ゴミ箱を空にする"
+
+#: main.cpp:1581
+msgid "Cannot copy files"
+msgstr "ファイルをコピーできません"
+
+#: main.cpp:1581
+msgid "Failed to write to clipboard, please try again."
+msgstr "クリップボードへの書き込みに失敗しました。もう一度お試しください。"
+
+#: main.cpp:1623
+msgid "Already exists:"
+msgstr "すでに存在します:"
+
+#: main.cpp:1624
+msgid "An item with the same name already exists in this location."
+msgstr "この場所には同じ名前の項目がすでに存在します。"
+
+#: main.cpp:1625
+msgid "Apply to all duplicate items."
+msgstr "重複するすべての項目に適用"
+
+#: main.cpp:1626
+msgid "Keep Both"
+msgstr "両方を残す"
+
+#: main.cpp:1635 main.cpp:1644
+msgid "Cannot paste"
+msgstr "ペーストできません"
+
+#: main.cpp:1635
+msgid "Clipboard contains no files or folders to paste."
+msgstr "クリップボードに、ペーストできるファイルやフォルダがありません。"
+
+#: main.cpp:1644
+msgid "Source item no longer exists or cannot be accessed: "
+msgstr "元の項目が存在しないか、アクセスできません: "
+
+#: main.cpp:1664
+msgid "Cannot update clipboard"
+msgstr "クリップボードを更新できません"
+
+#: main.cpp:1664
+msgid "File operation finished, but clipboard could not be updated."
+msgstr "ファイル操作は完了しましたが、クリップボードを更新できませんでした。"
+
+#: main.cpp:1760 panels_system.cpp:240 panels_system.cpp:262
+#: panels_system.cpp:473
+msgid "Change…"
+msgstr "変更…"
+
+#: main.cpp:2078
+msgid "Cannot open terminal."
+msgstr "ターミナルを開けません。"
+
+#: main.cpp:2103
+msgid "Finder Settings"
+msgstr "Finder設定"
+
+#: main.cpp:2105
+msgid "Last Visited Folder"
+msgstr "最後に開いたフォルダ"
+
+#: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
+msgid "General"
+msgstr "一般"
+
+#: main.cpp:2123
+msgid "New window opens:"
+msgstr "新規ウインドウで開く項目:"
+
+#: main.cpp:2123 main.cpp:2246 main.cpp:2429
+msgid "Show Hidden Files"
+msgstr "隠しファイルを表示"
+
+#: main.cpp:2124
+msgid "Keep folders on top"
+msgstr "フォルダを常に上に表示"
+
+#: main.cpp:2125
+msgid "Show Path Bar"
+msgstr "パスバーを表示"
+
+#: main.cpp:2125
+msgid "Show Status Bar"
+msgstr "ステータスバーを表示"
+
+#: main.cpp:2125
+msgid "Window"
+msgstr "ウインドウ"
+
+#: main.cpp:2126
+msgid "Settings saved in "
+msgstr "設定の保存先: "
+
+#: main.cpp:2153
+msgid "Date Modified"
+msgstr "変更日"
+
+#: main.cpp:2155
+msgid "Sort By: "
+msgstr "並べ替え: "
+
+#: main.cpp:2162
+msgid "Keep Folders on Top"
+msgstr "フォルダを常に上に表示"
+
+#: main.cpp:2172
+msgid "Columns"
+msgstr "カラム"
+
+#: main.cpp:2172 panels_desktop.cpp:563 panels_kde.cpp:697
+msgid "Icons"
+msgstr "アイコン"
+
+#: main.cpp:2172
+msgid "List"
+msgstr "リスト"
+
+#: main.cpp:2175
+msgid "View: "
+msgstr "表示: "
+
+#: main.cpp:2198 panels_printing.cpp:286
+msgid "Default"
+msgstr "デフォルト"
+
+#: main.cpp:2201
+msgid "Other Application…"
+msgstr "その他のアプリケーション…"
+
+#: main.cpp:2203
+msgid "Always Open With"
+msgstr "常にこのアプリケーションで開く"
+
+#: main.cpp:2225 main.cpp:2401
+msgid "New Tab"
+msgstr "新規タブ"
+
+#: main.cpp:2226 main.cpp:2408
+msgid "New Folder"
+msgstr "新規フォルダ"
+
+#: main.cpp:2229 main.cpp:2314
+msgid "Paste Item"
+msgstr "項目をペースト"
+
+#: main.cpp:2233 main.cpp:2375 main.cpp:2413
+msgid "Open in Terminal"
+msgstr "ターミナルで開く"
+
+#: main.cpp:2234 main.cpp:2315
+msgid "Copy Path"
+msgstr "パスをコピー"
+
+#: main.cpp:2236 main.cpp:2373
+msgid "Add to Sidebar"
+msgstr "サイドバーに追加"
+
+#: main.cpp:2239 main.cpp:2307 main.cpp:2411
+msgid "Get Info"
+msgstr "情報を見る"
+
+#: main.cpp:2253 main.cpp:2368
+msgid "Scripts"
+msgstr "スクリプト"
+
+#: main.cpp:2271
+msgid "Compress…"
+msgstr "圧縮…"
+
+#: main.cpp:2277
+msgid "Extract Here"
+msgstr "ここに展開"
+
+#: main.cpp:2281
+msgid "Extract to…"
+msgstr "展開先を選択…"
+
+#: main.cpp:2302
+msgid "Put Back"
+msgstr "元に戻す"
+
+#: main.cpp:2304
+msgid "Quick Look"
+msgstr "クイックルック"
+
+#: main.cpp:2310
+msgid "Duplicate"
+msgstr "複製"
+
+#: main.cpp:2313
+msgid "Cut"
+msgstr "カット"
+
+#: main.cpp:2326 main.cpp:2503
+msgid "Tags"
+msgstr "タグ"
+
+#: main.cpp:2327
+msgid "Share with Flydrop"
+msgstr "Flydropで共有"
+
+#: main.cpp:2355
+msgid "Choose Location…"
+msgstr "場所を選択…"
+
+#: main.cpp:2361
+msgid "Move To"
+msgstr "移動先"
+
+#: main.cpp:2371
+msgid "Show in Enclosing Folder"
+msgstr "含まれているフォルダで表示"
+
+#: main.cpp:2374
+msgid "Open in New Tab"
+msgstr "新規タブで開く"
+
+#: main.cpp:2378
+msgid "Delete Immediately…"
+msgstr "すぐに削除…"
+
+#: main.cpp:2378
+msgid "Move to Trash"
+msgstr "ゴミ箱に入れる"
+
+#: main.cpp:2402
+msgid "Close Tab"
+msgstr "タブを閉じる"
+
+#: main.cpp:2403
+msgid "Hide Tab Bar"
+msgstr "タブバーを非表示"
+
+#: main.cpp:2403
+msgid "Show Tab Bar"
+msgstr "タブバーを表示"
+
+#: main.cpp:2409
+msgid "Go to Folder…"
+msgstr "フォルダへ移動…"
+
+#: main.cpp:2417
+msgid "Eject "
+msgstr "取り出し: "
+
+#: main.cpp:2446
+msgid "Favorites"
+msgstr "お気に入り"
+
+#: main.cpp:2448
+msgid "applications://pulsar"
+msgstr "applications://pulsar"
+
+#: main.cpp:2457
+msgid "Locations"
+msgstr "場所"
+
+#: main.cpp:2479
+msgid "Ejecting…"
+msgstr "取り出し中…"
+
+#: main.cpp:2479 panels_system.cpp:1200 panels_system.cpp:1213
+#: panels_system.cpp:1226
+msgid "Mount"
+msgstr "マウント"
+
+#: main.cpp:2479
+msgid "Mounting…"
+msgstr "マウント中…"
+
+#: main.cpp:2479
+msgid "Not mounted"
+msgstr "マウントされていません"
+
+#: main.cpp:2480
+msgid "Mounted"
+msgstr "マウント済み"
+
+#: main.cpp:2480
+msgid "Mounted (Read-Only)"
+msgstr "マウント済み（読み出し専用）"
+
+#: main.cpp:2486
+msgid "External Devices"
+msgstr "外部デバイス"
+
+#: main.cpp:2490
+msgid "Cloud"
+msgstr "クラウド"
+
+#: main.cpp:2501
+msgid "Add Cloud Account…"
+msgstr "クラウドアカウントを追加…"
+
+#: main.cpp:2501
+msgid "pulsar-cloud://choose"
+msgstr "pulsar-cloud://choose"
+
+#: main.cpp:2564
+msgid "Device disconnected, returned to home"
+msgstr "デバイスが切断されたため、ホームに戻りました"
+
+#: main.cpp:2568
+msgid "Device is in use"
+msgstr "デバイスは使用中です"
+
+#: main.cpp:2568
+msgid "Please wait for file operations to complete before ejecting."
+msgstr "取り出す前に、ファイル操作が完了するまでお待ちください。"
+
+#: main.cpp:2583
+msgid "Ejecting "
+msgstr "取り出し中: "
+
+#: main.cpp:2590
+msgid "Eject failed"
+msgstr "取り出しに失敗しました"
+
+#: main.cpp:2590
+msgid "was safely ejected and can be removed."
+msgstr "は安全に取り出されました。取り外せます。"
+
+#: main.cpp:2590
+msgid "was unmounted and can be removed."
+msgstr "はマウント解除されました。取り外せます。"
+
+#: main.cpp:2591
+msgid "Cannot eject"
+msgstr "取り出せません:"
+
+#: main.cpp:2638
+msgid "Remove Account “%1”?"
+msgstr "アカウント“%1”を削除しますか？"
+
+#: main.cpp:2641
+msgid "Unmount"
+msgstr "マウント解除"
+
+#: main.cpp:2643
+msgid "Remove Account…"
+msgstr "アカウントを削除…"
+
+#: main.cpp:2647
+msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
+msgstr "アカウントと保存されている認証情報は、このコンピューターから削除されます。クラウドに保存されているファイルは削除されません。"
+
+#: main.cpp:2650 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
+msgid "Remove"
+msgstr "削除"
+
+#: main.cpp:2671 sidebar.cpp:362
+msgid "Remove from Sidebar"
+msgstr "サイドバーから削除"
+
+#: main.cpp:2719
+msgid "Mounting "
+msgstr "マウント中: "
+
+#: main.cpp:2727
+msgid "Mount failed"
+msgstr "マウントに失敗しました"
+
+#: main.cpp:2728
+msgid "Cannot mount"
+msgstr "マウントできません:"
+
+#: main.cpp:2734
+msgid "mounted"
+msgstr "マウント済み"
+
+#: main.cpp:3049
+msgid "Cannot change permissions."
+msgstr "アクセス権を変更できません。"
+
+#: panels.cpp:18 panels_network.cpp:273
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: panels.cpp:19 panels_network.cpp:760
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: panels.cpp:23
+msgid "Notifications"
+msgstr "通知"
+
+#: panels.cpp:24
+msgid "Sound"
+msgstr "サウンド"
+
+#: panels.cpp:29
+msgid "Accessibility"
+msgstr "アクセシビリティ"
+
+#: panels.cpp:31
+msgid "Displays"
+msgstr "ディスプレイ"
+
+#: panels.cpp:32 panels_devices.cpp:1516
+msgid "Battery"
+msgstr "バッテリー"
+
+#: panels.cpp:33
+msgid "Privacy & Security"
+msgstr "プライバシーとセキュリティ"
+
+#: panels.cpp:36
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: panels.cpp:37
+msgid "Mouse & Touchpad"
+msgstr "マウスとトラックパッド"
+
+#: panels.cpp:41 panels_desktop.cpp:968
+msgid "Sayri"
+msgstr "Sayri"
+
+#: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
+msgid "Date & Time"
+msgstr "日付と時刻"
+
+#: panels.cpp:45
+msgid "Default Apps"
+msgstr "デフォルトのアプリ"
+
+#: panels.cpp:46
+msgid "Inled Account"
+msgstr "Inledアカウント"
+
+#: panels.cpp:47
+msgid "Login Items"
+msgstr "ログイン項目"
+
+#: panels_desktop.cpp:85
+msgid "Teal"
+msgstr "ティール"
+
+#: panels_desktop.cpp:88
+msgid "Pink"
+msgstr "ピンク"
+
+#: panels_desktop.cpp:89
+msgid "Slate"
+msgstr "スレート"
+
+#: panels_desktop.cpp:111
+msgid "Dark"
+msgstr "ダーク"
+
+#: panels_desktop.cpp:192
+msgid "Icon & widget style"
+msgstr "アイコンとウィジェットのスタイル"
+
+#: panels_desktop.cpp:195 panels_kde.cpp:474
+msgid "Style"
+msgstr "スタイル"
+
+#: panels_desktop.cpp:368 panels_kde.cpp:590
+msgid "Add Picture…"
+msgstr "写真を追加…"
+
+#: panels_desktop.cpp:370
+msgid "Images"
+msgstr "イメージ"
+
+#: panels_desktop.cpp:397
+msgid "Picture Position"
+msgstr "画像の位置"
+
+#: panels_desktop.cpp:398
+msgid "Centered"
+msgstr "中央に配置"
+
+#: panels_desktop.cpp:398
+msgid "Scaled"
+msgstr "拡大/縮小して配置"
+
+#: panels_desktop.cpp:398 panels_input.cpp:695 panels_kde.cpp:1092
+msgid "Zoom"
+msgstr "ズーム"
+
+#: panels_desktop.cpp:399
+msgid "Spanned"
+msgstr "スパン"
+
+#: panels_desktop.cpp:399
+msgid "Stretched"
+msgstr "引き伸ばし"
+
+#: panels_desktop.cpp:399 panels_kde.cpp:616
+msgid "Wallpaper"
+msgstr "壁紙"
+
+#: panels_desktop.cpp:401
+msgid "Choose Video…"
+msgstr "ビデオを選択…"
+
+#: panels_desktop.cpp:405
+msgid "Stop"
+msgstr "停止"
+
+#: panels_desktop.cpp:409
+msgid "Animated & Video Wallpaper"
+msgstr "アニメーションとビデオの壁紙"
+
+#: panels_desktop.cpp:410
+msgid "Video wallpapers for desktop and lockscreen"
+msgstr "デスクトップとロック画面のビデオ壁紙"
+
+#: panels_desktop.cpp:411
+msgid "Stop Live Wallpaper"
+msgstr "ライブ壁紙を停止"
+
+#: panels_desktop.cpp:412
+msgid "Restore static picture wallpaper"
+msgstr "静止画の壁紙に戻す"
+
+#: panels_desktop.cpp:414
+msgid "Download Collection…"
+msgstr "コレクションをダウンロード…"
+
+#: panels_desktop.cpp:421
+msgid "Starting download…"
+msgstr "ダウンロードを開始中…"
+
+#: panels_desktop.cpp:427
+msgid "Failed to start downloader"
+msgstr "ダウンローダを起動できませんでした"
+
+#: panels_desktop.cpp:454
+msgid "Download completed!"
+msgstr "ダウンロードが完了しました。"
+
+#: panels_desktop.cpp:460
+msgid "macOS Wallpaper Collection"
+msgstr "macOS壁紙コレクション"
+
+#: panels_desktop.cpp:461
+msgid "Official dynamic Apple 5K/6K wallpapers"
+msgstr "Apple公式のダイナミック5K/6K壁紙"
+
+#: panels_desktop.cpp:503
+msgid "Search Fonts"
+msgstr "フォントを検索"
+
+#: panels_desktop.cpp:539 panels_kde.cpp:664
+msgid "Fonts"
+msgstr "フォント"
+
+#: panels_desktop.cpp:540
+msgid "Interface Text"
+msgstr "インターフェイスのテキスト"
+
+#: panels_desktop.cpp:541
+msgid "Document Text"
+msgstr "書類のテキスト"
+
+#: panels_desktop.cpp:542
+msgid "Monospace Text"
+msgstr "等幅テキスト"
+
+#: panels_desktop.cpp:543
+msgid "Scaling Factor"
+msgstr "拡大/縮小率"
+
+#: panels_desktop.cpp:544 panels_kde.cpp:672
+msgid "Hinting"
+msgstr "ヒンティング"
+
+#: panels_desktop.cpp:545
+msgid "Full"
+msgstr "フル"
+
+#: panels_desktop.cpp:545
+msgid "Medium"
+msgstr "中"
+
+#: panels_desktop.cpp:545
+msgid "Slight"
+msgstr "弱"
+
+#: panels_desktop.cpp:546
+msgid "Antialiasing"
+msgstr "アンチエイリアス"
+
+#: panels_desktop.cpp:547
+msgid "Standard (Grayscale)"
+msgstr "標準（グレースケール）"
+
+#: panels_desktop.cpp:547
+msgid "Subpixel (LCD screens)"
+msgstr "サブピクセル（LCD画面）"
+
+#: panels_desktop.cpp:559 panels_kde.cpp:705
+msgid "Cursor"
+msgstr "カーソル"
+
+#: panels_desktop.cpp:560 panels_input.cpp:59 panels_input.cpp:689
+#: panels_kde.cpp:1087
+msgid "Cursor Size"
+msgstr "カーソルのサイズ"
+
+#: panels_desktop.cpp:561
+msgid "Default (24)"
+msgstr "デフォルト（24）"
+
+#: panels_desktop.cpp:561
+msgid "Large (48)"
+msgstr "大（48）"
+
+#: panels_desktop.cpp:561
+msgid "Larger (64)"
+msgstr "より大きい（64）"
+
+#: panels_desktop.cpp:561
+msgid "Medium (32)"
+msgstr "中（32）"
+
+#: panels_desktop.cpp:562
+msgid "Largest (96)"
+msgstr "最大（96）"
+
+#: panels_desktop.cpp:568
+msgid "Legacy Applications"
+msgstr "レガシーアプリケーション"
+
+#: panels_desktop.cpp:569
+msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
+msgstr "GTK 3のテーマです。GTK 4のアプリは常にAdwaitaを使用します"
+
+#: panels_desktop.cpp:570 panels_kde.cpp:732
+msgid "Themes"
+msgstr "テーマ"
+
+#: panels_desktop.cpp:600
+msgid "macOS Keyboard Remap (Cmd as Ctrl)"
+msgstr "macOSのキーボード再割り当て（CmdをCtrlとして使用）"
+
+#: panels_desktop.cpp:601
+msgid "Swap Control and Command for standard macOS shortcuts"
+msgstr "macOS標準のショートカットのために、ControlとCommandを入れ替えます"
+
+#: panels_desktop.cpp:605
+msgid "macOS Fullscreen Spaces"
+msgstr "macOSのフルスクリーンスペース"
+
+#: panels_desktop.cpp:606
+msgid "Move maximized apps to dedicated workspaces"
+msgstr "最大化したアプリを専用のワークスペースに移動します"
+
+#: panels_desktop.cpp:619 panels_desktop.cpp:665 panels_system.cpp:68
+#: panels_system.cpp:650
+msgid "Configure…"
+msgstr "設定…"
+
+#: panels_desktop.cpp:623
+msgid "Notch Dynamic Island"
+msgstr "ノッチ ダイナミックアイランド"
+
+#: panels_desktop.cpp:624
+msgid "Dynamic island and drop shelf in top bar"
+msgstr "トップバーのダイナミックアイランドとドロップ用シェルフ"
+
+#: panels_desktop.cpp:625
+msgid "Notch Preferences"
+msgstr "ノッチの設定"
+
+#: panels_desktop.cpp:626
+msgid "Configure size, media controls and behavior"
+msgstr "サイズ、メディアコントロール、動作を設定します"
+
+#: panels_desktop.cpp:660
+msgid "Classic (Frosted)"
+msgstr "クラシック（すりガラス）"
+
+#: panels_desktop.cpp:660
+msgid "Vibrant (Tahoe)"
+msgstr "バイブラント（Tahoe）"
+
+#: panels_desktop.cpp:669
+msgid "Liquid Glass Desktop Effects"
+msgstr "Liquid Glass デスクトップエフェクト"
+
+#: panels_desktop.cpp:670
+msgid "Translucent frosted blur for desktop elements"
+msgstr "デスクトップの要素に半透明のすりガラスのぼかしを適用します"
+
+#: panels_desktop.cpp:671
+msgid "Liquid Glass Style"
+msgstr "Liquid Glass スタイル"
+
+#: panels_desktop.cpp:672
+msgid "Choose between Tahoe vibrancy and classic frosted blur"
+msgstr "Tahoeのバイブランシーとクラシックなすりガラスのぼかしから選択します"
+
+#: panels_desktop.cpp:673
+msgid "Liquid Glass Preferences"
+msgstr "Liquid Glass 設定"
+
+#: panels_desktop.cpp:674
+msgid "Adjust opacity, corner radius and shadows"
+msgstr "不透明度、角の半径、影を調整します"
+
+#: panels_desktop.cpp:679
+msgid "Adwaita (GNOME)"
+msgstr "Adwaita（GNOME）"
+
+#: panels_desktop.cpp:679
+msgid "Tahoe (macOS)"
+msgstr "Tahoe（macOS）"
+
+#: panels_desktop.cpp:684
+msgid "Mouse & Trackpad Cursors"
+msgstr "マウスとトラックパッドのカーソル"
+
+#: panels_desktop.cpp:685
+msgid "Tahoe cursor with drop shadow or classic Adwaita"
+msgstr "ドロップシャドウ付きのTahoeカーソル、またはクラシックなAdwaita"
+
+#: panels_desktop.cpp:693
+msgid "macOS 26 Tahoe (Default)"
+msgstr "macOS 26 Tahoe（デフォルト）"
+
+#: panels_desktop.cpp:693
+msgid "macOS 27 Golden Gate"
+msgstr "macOS 27 Golden Gate"
+
+#: panels_desktop.cpp:705
+msgid "Icon Theme"
+msgstr "アイコンテーマ"
+
+#: panels_desktop.cpp:706
+msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
+msgstr "macOS 26 Tahoe（デフォルト）とmacOS 27 Golden Gateから選択します"
+
+#: panels_desktop.cpp:710
+msgid "Smooth Cursor Glide"
+msgstr "滑らかなカーソルの移動"
+
+#: panels_desktop.cpp:720
+msgid "Separate Menu Bar Icons"
+msgstr "メニューバーのアイコンを分離"
+
+#: panels_desktop.cpp:721
+msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
+msgstr "Wi-Fi、Bluetooth、コントロールセンターのアイコンを個別に表示します"
+
+#: panels_desktop.cpp:724
+msgid "Restore Layout"
+msgstr "レイアウトを復元"
+
+#: panels_desktop.cpp:728
+msgid "Shell Layout & Desktop"
+msgstr "シェルのレイアウトとデスクトップ"
+
+#: panels_desktop.cpp:729
+msgid "Reset top bar, clock and desktop layout to defaults"
+msgstr "トップバー、時計、デスクトップのレイアウトを初期設定に戻します"
+
+#: panels_desktop.cpp:731
+msgid "Desktop Experience & macOS Style"
+msgstr "デスクトップ体験とmacOSスタイル"
+
+#: panels_desktop.cpp:771 panels_kde.cpp:817
+msgid "Hot Corner"
+msgstr "ホットコーナー"
+
+#: panels_desktop.cpp:772
+msgid "Touch the top-left corner to open the Activities Overview"
+msgstr "左上の角にポインタを移動すると、アクティビティの概要が開きます"
+
+#: panels_desktop.cpp:773
+msgid "Active Screen Edges"
+msgstr "アクティブスクリーンエッジ"
+
+#: panels_desktop.cpp:774
+msgid "Drag windows against the top, left, and right screen edges to resize them"
+msgstr "ウインドウを画面の上端、左端、右端にドラッグして、サイズを変更します"
+
+#: panels_desktop.cpp:775 panels_desktop.cpp:776
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+#: panels_desktop.cpp:776
+msgid "Dynamic"
+msgstr "ダイナミック"
+
+#: panels_desktop.cpp:776
+msgid "Fixed Number"
+msgstr "固定数"
+
+#: panels_desktop.cpp:777
+msgid "Dynamic workspaces are removed when empty"
+msgstr "ダイナミックなワークスペースは、空になると削除されます"
+
+#: panels_desktop.cpp:778
+msgid "Number of Workspaces"
+msgstr "ワークスペースの数"
+
+#: panels_desktop.cpp:779
+msgid "Multi-Monitor"
+msgstr "複数のモニタ"
+
+#: panels_desktop.cpp:780
+msgid "All Displays"
+msgstr "すべてのディスプレイ"
+
+#: panels_desktop.cpp:780
+msgid "Primary Display Only"
+msgstr "メインディスプレイのみ"
+
+#: panels_desktop.cpp:781
+msgid "Where workspaces switch"
+msgstr "ワークスペースを切り替える範囲"
+
+#: panels_desktop.cpp:782
+msgid "App Switching"
+msgstr "アプリの切り替え"
+
+#: panels_desktop.cpp:783 panels_kde.cpp:829
+msgid "Switch Between"
+msgstr "切り替える対象"
+
+#: panels_desktop.cpp:784
+msgid "Apps on All Workspaces"
+msgstr "すべてのワークスペースのアプリ"
+
+#: panels_desktop.cpp:784
+msgid "Apps on the Current Workspace"
+msgstr "現在のワークスペースのアプリ"
+
+#: panels_desktop.cpp:785 panels_kde.cpp:833
+msgid "Windows"
+msgstr "ウインドウ"
+
+#: panels_desktop.cpp:786 panels_kde.cpp:834
+msgid "Titlebar Buttons"
+msgstr "タイトルバーのボタン"
+
+#: panels_desktop.cpp:787
+msgid "Close"
+msgstr "閉じる"
+
+#: panels_desktop.cpp:788
+msgid "Minimize, Close"
+msgstr "しまう、閉じる"
+
+#: panels_desktop.cpp:789
+msgid "Minimize, Maximize, Close"
+msgstr "しまう、最大化、閉じる"
+
+#: panels_desktop.cpp:790
+msgid "Close on the Left"
+msgstr "閉じるを左に配置"
+
+#: panels_desktop.cpp:791
+msgid "All on the Left"
+msgstr "すべて左に配置"
+
+#: panels_desktop.cpp:792 panels_kde.cpp:837
+msgid "Double-Click Titlebar"
+msgstr "タイトルバーをダブルクリック"
+
+#: panels_desktop.cpp:793
+msgid "Lower"
+msgstr "背面へ"
+
+#: panels_desktop.cpp:793
+msgid "Maximize"
+msgstr "最大化"
+
+#: panels_desktop.cpp:793
+msgid "Minimize"
+msgstr "しまう"
+
+#: panels_desktop.cpp:794
+msgid "Nothing"
+msgstr "何もしない"
+
+#: panels_desktop.cpp:795 panels_kde.cpp:840
+msgid "Window Focus"
+msgstr "ウインドウのフォーカス"
+
+#: panels_desktop.cpp:796
+msgid "Click to Focus"
+msgstr "クリックでフォーカス"
+
+#: panels_desktop.cpp:796
+msgid "Focus on Hover"
+msgstr "ポインタを合わせるとフォーカス"
+
+#: panels_desktop.cpp:797
+msgid "Focus Follows Mouse"
+msgstr "フォーカスがマウスに追従"
+
+#: panels_desktop.cpp:798
+msgid "Center New Windows"
+msgstr "新規ウインドウを中央に配置"
+
+#: panels_desktop.cpp:799
+msgid "Attach Modal Dialogs"
+msgstr "モーダルダイアログを親に固定"
+
+#: panels_desktop.cpp:800
+msgid "Dialogs move with their parent window"
+msgstr "ダイアログは親ウインドウとともに移動します"
+
+#: panels_desktop.cpp:818
+msgid "App Notifications"
+msgstr "アプリの通知"
+
+#: panels_desktop.cpp:818
+msgid "No apps have sent notifications yet."
+msgstr "通知を送信したアプリはまだありません。"
+
+#: panels_desktop.cpp:841
+msgid "Sound Alerts"
+msgstr "サウンドによる通知"
+
+#: panels_desktop.cpp:842
+msgid "Notification Popups"
+msgstr "通知ポップアップ"
+
+#: panels_desktop.cpp:843 panels_desktop.cpp:859 panels_system.cpp:62
+msgid "Lock Screen Notifications"
+msgstr "ロック画面の通知"
+
+#: panels_desktop.cpp:844
+msgid "Show Message Content on Lock Screen"
+msgstr "ロック画面にメッセージの内容を表示"
+
+#: panels_desktop.cpp:857 panels_kde.cpp:915
+msgid "Do Not Disturb"
+msgstr "おやすみモード"
+
+#: panels_desktop.cpp:858
+msgid "Notification popups are hidden; they still appear in the message tray"
+msgstr "通知ポップアップは非表示になりますが、メッセージトレイには表示されます"
+
+#: panels_desktop.cpp:885
+msgid "Shell Search Provider"
+msgstr "シェル検索プロバイダ"
+
+#: panels_desktop.cpp:953
+msgid "Open Sayri"
+msgstr "Sayriを開く"
+
+#: panels_desktop.cpp:956
+msgid "Test Voice"
+msgstr "音声をテスト"
+
+#: panels_desktop.cpp:959
+msgid "Restart Daemon"
+msgstr "デーモンを再起動"
+
+#: panels_desktop.cpp:976 panels_desktop.cpp:983
+msgid "Install"
+msgstr "インストール"
+
+#: panels_desktop.cpp:979
+msgid "Error: "
+msgstr "エラー: "
+
+#: panels_desktop.cpp:990 panels_desktop.cpp:997
+msgid "Download"
+msgstr "ダウンロード"
+
+#: panels_desktop.cpp:1004
+msgid "Check Status"
+msgstr "状態を確認"
+
+#: panels_desktop.cpp:1013
+msgid "Whisper CLI (STT Binary)"
+msgstr "Whisper CLI（STTバイナリ）"
+
+#: panels_desktop.cpp:1014
+msgid "Piper TTS (TTS Binary)"
+msgstr "Piper TTS（TTSバイナリ）"
+
+#: panels_desktop.cpp:1015
+msgid "Speech Model (STT)"
+msgstr "音声認識モデル（STT）"
+
+#: panels_desktop.cpp:1016
+msgid "Neural Voice (TTS)"
+msgstr "ニューラル音声（TTS）"
+
+#: panels_desktop.cpp:1017
+msgid "Component Status"
+msgstr "コンポーネントの状態"
+
+#: panels_desktop.cpp:1020
+msgid "Generate PIN"
+msgstr "PINを生成"
+
+#: panels_desktop.cpp:1030
+msgid "View Status"
+msgstr "状態を表示"
+
+#: panels_desktop.cpp:1039
+msgid "Enable Remote API Server"
+msgstr "リモートAPIサーバを有効にする"
+
+#: panels_desktop.cpp:1042
+msgid "Gateway Host Mode"
+msgstr "ゲートウェイのホストモード"
+
+#: panels_desktop.cpp:1044
+msgid "Mobile Pairing (OTP)"
+msgstr "モバイルのペアリング（OTP）"
+
+#: panels_desktop.cpp:1045
+msgid "Gateways Overview"
+msgstr "ゲートウェイの概要"
+
+#: panels_desktop.cpp:1049
+msgid "Enable Sayri Voice Assistant"
+msgstr "Sayri音声アシスタントを有効にする"
+
+#: panels_desktop.cpp:1050
+msgid "Voice interaction and intelligent assistant capabilities"
+msgstr "音声による対話とインテリジェントなアシスタント機能"
+
+#: panels_desktop.cpp:1051
+msgid "Listening Mode"
+msgstr "聞き取りモード"
+
+#: panels_desktop.cpp:1052
+msgid "Wakeword (Hey Sayri)"
+msgstr "ウェイクワード（Hey Sayri）"
+
+#: panels_desktop.cpp:1053
+msgid "Always Listening"
+msgstr "常に聞き取る"
+
+#: panels_desktop.cpp:1054
+msgid "Manual (Push-to-Talk)"
+msgstr "手動（プッシュトゥトーク）"
+
+#: panels_desktop.cpp:1055
+msgid "Disabled"
+msgstr "無効"
+
+#: panels_desktop.cpp:1056
+msgid "How Sayri listens for voice input"
+msgstr "Sayriが音声入力を聞き取る方法"
+
+#: panels_desktop.cpp:1057
+msgid "Phrase to trigger Sayri"
+msgstr "Sayriを呼び出すフレーズ"
+
+#: panels_desktop.cpp:1057
+msgid "Wake Word"
+msgstr "ウェイクワード"
+
+#: panels_desktop.cpp:1058
+msgid "Live Transcript"
+msgstr "リアルタイムの文字起こし"
+
+#: panels_desktop.cpp:1060
+msgid "Assistant Voice"
+msgstr "アシスタントの声"
+
+#: panels_desktop.cpp:1069
+msgid "Text-to-speech voice model"
+msgstr "音声合成の音声モデル"
+
+#: panels_desktop.cpp:1070
+msgid "Voice Quality"
+msgstr "音声の品質"
+
+#: panels_desktop.cpp:1074
+msgid "Speech Speed"
+msgstr "話す速さ"
+
+#: panels_desktop.cpp:1079
+msgid "Recognition Model (STT)"
+msgstr "認識モデル（STT）"
+
+#: panels_desktop.cpp:1085
+msgid "Whisper speech recognition model size"
+msgstr "Whisper音声認識モデルのサイズ"
+
+#: panels_desktop.cpp:1086
+msgid "Recognition Language"
+msgstr "認識する言語"
+
+#: panels_desktop.cpp:1096
+msgid "Spoken language for speech-to-text"
+msgstr "音声認識で使用する話し言葉"
+
+#: panels_desktop.cpp:1100
+msgid "AI Model"
+msgstr "AIモデル"
+
+#: panels_desktop.cpp:1101
+msgid "API Base URL"
+msgstr "APIのベースURL"
+
+#: panels_desktop.cpp:1101
+msgid "OpenAI-compatible server URL"
+msgstr "OpenAI互換サーバのURL"
+
+#: panels_desktop.cpp:1102
+msgid "API Key"
+msgstr "APIキー"
+
+#: panels_desktop.cpp:1102
+msgid "Leave blank for local servers"
+msgstr "ローカルサーバの場合は空欄にしてください"
+
+#: panels_desktop.cpp:1103
+msgid "Agent & System Tools"
+msgstr "エージェントとシステムツール"
+
+#: panels_desktop.cpp:1112
+msgid "Interface Style"
+msgstr "インターフェイスのスタイル"
+
+#: panels_desktop.cpp:1113
+msgid "Liquid Glass (macOS / iOS 27)"
+msgstr "Liquid Glass（macOS / iOS 27）"
+
+#: panels_desktop.cpp:1115
+msgid "Floating Orb"
+msgstr "フローティングオーブ"
+
+#: panels_desktop.cpp:1116
+msgid "Visual interface overlay style"
+msgstr "ビジュアルインターフェイスのオーバーレイのスタイル"
+
+#: panels_desktop.cpp:1117
+msgid "Startup Behavior"
+msgstr "起動時の動作"
+
+#: panels_desktop.cpp:1118
+msgid "Start Liquid Glass UI & Daemon at login"
+msgstr "ログイン時にLiquid Glass UIとデーモンを起動"
+
+#: panels_desktop.cpp:1119
+msgid "Start background daemon only"
+msgstr "バックグラウンドのデーモンのみ起動"
+
+#: panels_desktop.cpp:1120
+msgid "Do not start automatically"
+msgstr "自動的に起動しない"
+
+#: panels_desktop.cpp:1121
+msgid "When Sayri automatically launches"
+msgstr "Sayriを自動的に起動するタイミング"
+
+#: panels_desktop.cpp:1122
+msgid "Always on Top"
+msgstr "常に手前に表示"
+
+#: panels_desktop.cpp:1124
+msgid "Dismiss on Click Outside"
+msgstr "外側をクリックして閉じる"
+
+#: panels_desktop.cpp:1130
+msgid "Sayri Gateways & Connect"
+msgstr "Sayriのゲートウェイと接続"
+
+#: panels_desktop.cpp:1131
+msgid "Sayri Downloads & Models"
+msgstr "Sayriのダウンロードとモデル"
+
+#: panels_desktop.cpp:1132
+msgid "Sayri Voice & Interaction"
+msgstr "Sayriの音声と対話"
+
+#: panels_desktop.cpp:1133
+msgid "Language Model (LLM Provider)"
+msgstr "言語モデル（LLMプロバイダ）"
+
+#: panels_desktop.cpp:1134
+msgid "Interface & Behavior"
+msgstr "インターフェイスと動作"
+
+#: panels_desktop.cpp:1152
+msgid "Web"
+msgstr "Web"
+
+#: panels_desktop.cpp:1153
+msgid "Mail"
+msgstr "メール"
+
+#: panels_desktop.cpp:1154
+msgid "Calendar"
+msgstr "カレンダー"
+
+#: panels_desktop.cpp:1157
+msgid "Photos"
+msgstr "写真"
+
+#: panels_desktop.cpp:1159
+msgid "Text Editor"
+msgstr "テキストエディタ"
+
+#: panels_desktop.cpp:1193
+msgid "Couldn't change the default app"
+msgstr "デフォルトのアプリを変更できませんでした"
+
+#: panels_desktop.cpp:1212
+msgid "No apps are installed."
+msgstr "インストールされているアプリはありません。"
+
+#: panels_desktop.cpp:1246 panels_kde.cpp:1163
+msgid "Removable Media"
+msgstr "リムーバブルメディア"
+
+#: panels_desktop.cpp:1247
+msgid "Automatically Open Media"
+msgstr "メディアを自動的に開く"
+
+#: panels_desktop.cpp:1248
+msgid "Ask what to do when a disc or camera is connected"
+msgstr "ディスクやカメラが接続されたときに、どうするかを確認します"
+
+#: panels_desktop.cpp:1249
+msgid "Mount Drives Automatically"
+msgstr "ドライブを自動的にマウント"
+
+#: panels_desktop.cpp:1274
+msgid "Templates"
+msgstr "テンプレート"
+
+#: panels_desktop.cpp:1323
+msgid "No folders are configured."
+msgstr "設定されているフォルダはありません。"
+
+#: panels_desktop.cpp:1323
+msgid "Personal Folders"
+msgstr "個人用フォルダ"
+
+#: panels_desktop.cpp:1324
+msgid "Applications use these folders for documents, music and pictures."
+msgstr "アプリケーションは、書類、ミュージック、ピクチャにこれらのフォルダを使用します。"
+
+#: panels_desktop.cpp:1332
+msgid "Not set"
+msgstr "未設定"
+
+#: panels_desktop.cpp:1333
+msgid "Choose…"
+msgstr "選択…"
+
+#: panels_desktop.cpp:1341
+msgid "Reset"
+msgstr "リセット"
+
+#: panels_desktop.cpp:1341
+msgid "Use the default folder"
+msgstr "デフォルトのフォルダを使用"
+
+#: panels_devices.cpp:199
+msgid "Built-in Display"
+msgstr "内蔵ディスプレイ"
+
+#: panels_devices.cpp:302
+msgid "Invalid suspend timeout"
+msgstr "スリープまでの時間が正しくありません"
+
+#: panels_devices.cpp:341
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr "ディスプレイ設定にはKScreen（kscreen-doctor）が必要です。"
+
+#: panels_devices.cpp:342
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr "ディスプレイ設定にはGNOMEのコンポジタ（Mutter）が必要です。"
+
+#: panels_devices.cpp:464
+msgid "The display configuration service went away."
+msgstr "ディスプレイ設定サービスが停止しました。"
+
+#: panels_devices.cpp:493
+msgid "Couldn't apply the display settings"
+msgstr "ディスプレイ設定を適用できませんでした"
+
+#: panels_devices.cpp:509
+msgid "Keep Changes"
+msgstr "変更を保持"
+
+#: panels_devices.cpp:510
+msgid "Revert Settings"
+msgstr "設定を元に戻す"
+
+#: panels_devices.cpp:511
+msgid "Keep these display settings?"
+msgstr "このディスプレイ設定を保持しますか？"
+
+#: panels_devices.cpp:524
+msgid " seconds."
+msgstr "秒。"
+
+#: panels_devices.cpp:524
+msgid "Reverting in "
+msgstr "元に戻るまで: "
+
+#: panels_devices.cpp:533
+msgid "Couldn't restore the display settings"
+msgstr "ディスプレイ設定を復元できませんでした"
+
+#: panels_devices.cpp:620
+msgid "No displays are turned on."
+msgstr "オンになっているディスプレイはありません。"
+
+#: panels_devices.cpp:635
+msgid "Primary Display"
+msgstr "メインディスプレイ"
+
+#: panels_devices.cpp:644 panels_system.cpp:1151
+msgid "Configure"
+msgstr "設定"
+
+#: panels_devices.cpp:648
+msgid "Arrangement"
+msgstr "配置"
+
+#: panels_devices.cpp:648
+msgid "Displays are arranged side by side in the order shown."
+msgstr "ディスプレイは、表示されている順に横に並べて配置されます。"
+
+#: panels_devices.cpp:672
+msgid " — Recommended"
+msgstr " — 推奨"
+
+#: panels_devices.cpp:736
+msgid "Landscape"
+msgstr "横向き"
+
+#: panels_devices.cpp:736
+msgid "Landscape (Flipped)"
+msgstr "横向き（反転）"
+
+#: panels_devices.cpp:736
+msgid "Portrait Left"
+msgstr "縦向き（左）"
+
+#: panels_devices.cpp:736
+msgid "Portrait Right"
+msgstr "縦向き（右）"
+
+#: panels_devices.cpp:742
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+#: panels_devices.cpp:742
+msgid "Resolution"
+msgstr "解像度"
+
+#: panels_devices.cpp:744
+msgid "Variable Refresh Rate"
+msgstr "可変リフレッシュレート"
+
+#: panels_devices.cpp:747
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "ディスプレイがゲームやビデオのフレームレートに追従するようにします"
+
+#: panels_devices.cpp:749
+msgid "Scale"
+msgstr "スケール"
+
+#: panels_devices.cpp:750
+msgid "Orientation"
+msgstr "向き"
+
+#: panels_devices.cpp:752
+msgid "Revert"
+msgstr "元に戻す"
+
+#: panels_devices.cpp:757
+msgid "Apply"
+msgstr "適用"
+
+#: panels_devices.cpp:758
+msgid "Changes are kept only if you confirm them."
+msgstr "変更は、確認した場合にのみ保持されます。"
+
+#: panels_devices.cpp:764
+msgid "Built-in display · "
+msgstr "内蔵ディスプレイ · "
+
+#: panels_devices.cpp:765
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: panels_devices.cpp:801 panels_devices.cpp:810
+msgid "Brightness"
+msgstr "輝度"
+
+#: panels_devices.cpp:809
+msgid "Adjusts to the light around you"
+msgstr "周囲の明るさに合わせて調整します"
+
+#: panels_devices.cpp:809
+msgid "Automatic Brightness"
+msgstr "輝度を自動調整"
+
+#: panels_devices.cpp:824 panels_kde.cpp:1218
+msgid "From"
+msgstr "開始"
+
+#: panels_devices.cpp:825 panels_kde.cpp:1219
+msgid "To"
+msgstr "終了"
+
+#: panels_devices.cpp:832 panels_devices.cpp:833 panels_kde.cpp:1226
+#: panels_kde.cpp:1227
+msgid "Night Light"
+msgstr "Night Shift"
+
+#: panels_devices.cpp:834
+msgid "Makes the screen warmer to reduce eye strain at night"
+msgstr "夜間に画面の色を暖かくして、目の疲れを軽減します"
+
+#: panels_devices.cpp:835
+msgid "Manual Schedule"
+msgstr "手動のスケジュール"
+
+#: panels_devices.cpp:835 panels_kde.cpp:1228
+msgid "Schedule"
+msgstr "スケジュール"
+
+#: panels_devices.cpp:835
+msgid "Sunset to Sunrise"
+msgstr "日の入りから日の出まで"
+
+#: panels_devices.cpp:837 panels_kde.cpp:1230
+msgid "Color Temperature"
+msgstr "色温度"
+
+#: panels_devices.cpp:838
+msgid "Left is warmer"
+msgstr "左ほど暖かくなります"
+
+#: panels_devices.cpp:843
+msgid "Screen Sleep & Energy Saving"
+msgstr "画面のスリープと省エネルギー"
+
+#: panels_devices.cpp:844
+msgid "Turn display off after"
+msgstr "ディスプレイをオフにするまでの時間"
+
+#: panels_devices.cpp:847
+msgid "Never"
+msgstr "しない"
+
+#: panels_devices.cpp:848
+msgid "Turns off the display to save power when not in use"
+msgstr "使用していないときにディスプレイをオフにして、電力を節約します"
+
+#: panels_devices.cpp:849
+msgid "Dim screen when inactive"
+msgstr "操作がないときに画面を暗くする"
+
+#: panels_devices.cpp:850
+msgid "Slightly dims brightness before turning the screen off"
+msgstr "画面をオフにする前に、輝度を少し下げます"
+
+#: panels_devices.cpp:851
+msgid "Automatic Suspend When Inactive"
+msgstr "操作がないときに自動でスリープ"
+
+#: panels_devices.cpp:858
+msgid "Reverting in 20 seconds."
+msgstr "20秒後に元に戻ります。"
+
+#: panels_devices.cpp:933
+msgid "not available"
+msgstr "利用できません"
+
+#: panels_devices.cpp:1013
+msgid "Unknown App"
+msgstr "不明なアプリ"
+
+#: panels_devices.cpp:1088
+msgid "Mute"
+msgstr "ミュート"
+
+#: panels_devices.cpp:1116
+msgid "Recording..."
+msgstr "録音中…"
+
+#: panels_devices.cpp:1123
+msgid "Playing..."
+msgstr "再生中…"
+
+#: panels_devices.cpp:1128 panels_devices.cpp:1362
+msgid "Test Microphone"
+msgstr "マイクをテスト"
+
+#: panels_devices.cpp:1149
+msgid "Output"
+msgstr "出力"
+
+#: panels_devices.cpp:1149
+msgid "Output Device"
+msgstr "出力デバイス"
+
+#: panels_devices.cpp:1149 panels_devices.cpp:1151
+msgid "Volume"
+msgstr "音量"
+
+#: panels_devices.cpp:1150
+msgid "Sound Test"
+msgstr "サウンドのテスト"
+
+#: panels_devices.cpp:1151
+msgid "Input"
+msgstr "入力"
+
+#: panels_devices.cpp:1151
+msgid "Input Device"
+msgstr "入力デバイス"
+
+#: panels_devices.cpp:1152
+msgid "Microphone Test"
+msgstr "マイクのテスト"
+
+#: panels_devices.cpp:1155
+msgid "Alert Sounds"
+msgstr "警告音"
+
+#: panels_devices.cpp:1155 panels_kde.cpp:1268 panels_system.cpp:143
+msgid "Sounds"
+msgstr "サウンド"
+
+#: panels_devices.cpp:1156
+msgid "Input Feedback Sounds"
+msgstr "入力時のフィードバック音"
+
+#: panels_devices.cpp:1157 panels_kde.cpp:1097 panels_kde.cpp:1270
+msgid "Over-Amplification"
+msgstr "過増幅"
+
+#: panels_devices.cpp:1158
+msgid "Allows raising the volume above 100%; may distort the sound"
+msgstr "音量を100%より上げられるようにします。音が歪むことがあります"
+
+#: panels_devices.cpp:1258
+msgid "No Devices"
+msgstr "デバイスなし"
+
+#: panels_devices.cpp:1339
+msgid "Output Port"
+msgstr "出力ポート"
+
+#: panels_devices.cpp:1340
+msgid "Input Port"
+msgstr "入力ポート"
+
+#: panels_devices.cpp:1360
+msgid "Balance"
+msgstr "バランス"
+
+#: panels_devices.cpp:1361
+msgid "Test Speakers"
+msgstr "スピーカーをテスト"
+
+#: panels_devices.cpp:1364
+msgid "Apps"
+msgstr "アプリ"
+
+#: panels_devices.cpp:1364
+msgid "No apps are playing sound."
+msgstr "サウンドを再生しているアプリはありません。"
+
+#: panels_devices.cpp:1371
+msgid "Sound Settings Aren't Available"
+msgstr "サウンド設定を利用できません"
+
+#: panels_devices.cpp:1372
+msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
+msgstr "オーディオデバイスを操作するには、pactl（pulseaudio-utils または pipewire-pulse）をインストールしてください。"
+
+#: panels_devices.cpp:1394
+msgid "Charging"
+msgstr "充電中"
+
+#: panels_devices.cpp:1395
+msgid "Discharging"
+msgstr "放電中"
+
+#: panels_devices.cpp:1397
+msgid "Fully charged"
+msgstr "充電完了"
+
+#: panels_devices.cpp:1398
+msgid "Not charging"
+msgstr "充電していません"
+
+#: panels_devices.cpp:1432
+msgid "Power Saving"
+msgstr "省電力"
+
+#: panels_devices.cpp:1433
+msgid "Dim Screen"
+msgstr "画面を暗くする"
+
+#: panels_devices.cpp:1433
+msgid "Reduces brightness after a short time of inactivity"
+msgstr "しばらく操作がないと、輝度を下げます"
+
+#: panels_devices.cpp:1434
+msgid "Screen Blank"
+msgstr "画面オフ"
+
+#: panels_devices.cpp:1438
+msgid "Turns the screen off after this much inactivity"
+msgstr "この時間操作がないと、画面をオフにします"
+
+#: panels_devices.cpp:1439
+msgid "Automatic Power Saver"
+msgstr "自動の低電力モード"
+
+#: panels_devices.cpp:1440
+msgid "Turns on power saver mode when the battery is low"
+msgstr "バッテリー残量が少なくなると、低電力モードをオンにします"
+
+#: panels_devices.cpp:1441
+msgid "Suspend & Power Button"
+msgstr "スリープと電源ボタン"
+
+#: panels_devices.cpp:1442
+msgid "Automatic Suspend on Battery"
+msgstr "バッテリー駆動時の自動スリープ"
+
+#: panels_devices.cpp:1443
+msgid "Automatic Suspend When Plugged In"
+msgstr "電源接続時の自動スリープ"
+
+#: panels_devices.cpp:1444
+msgid "Power Button Behavior"
+msgstr "電源ボタンの動作"
+
+#: panels_devices.cpp:1445
+msgid "Hibernate"
+msgstr "休止状態"
+
+#: panels_devices.cpp:1445
+msgid "Power Off"
+msgstr "電源を切る"
+
+#: panels_devices.cpp:1445
+msgid "Suspend"
+msgstr "スリープ"
+
+#: panels_devices.cpp:1447
+msgid "Show Battery Percentage"
+msgstr "バッテリー残量の割合を表示"
+
+#: panels_devices.cpp:1448
+msgid "In the top bar"
+msgstr "トップバーに表示"
+
+#: panels_devices.cpp:1468
+msgid "This computer runs on external power."
+msgstr "このコンピューターは外部電源で動作しています。"
+
+#: panels_devices.cpp:1473
+msgid "Percentage"
+msgstr "割合"
+
+#: panels_devices.cpp:1477
+msgid " remaining"
+msgstr " 残り"
+
+#: panels_devices.cpp:1501
+msgid "Battery Health"
+msgstr "バッテリーの状態"
+
+#: panels_devices.cpp:1503
+msgid "Charge Cycles"
+msgstr "充放電回数"
+
+#: panels_devices.cpp:1506
+msgid "Preserve Battery Health"
+msgstr "バッテリーの状態を維持"
+
+#: panels_devices.cpp:1511
+msgid "Stops charging before full to slow battery wear"
+msgstr "満充電になる前に充電を止めて、バッテリーの劣化を遅らせます"
+
+#: panels_devices.cpp:1552
+msgid "Profiles"
+msgstr "プロファイル"
+
+#: panels_devices.cpp:1560
+msgid "Profile"
+msgstr "プロファイル"
+
+#: panels_devices.cpp:1573
+msgid "Balanced"
+msgstr "バランス"
+
+#: panels_devices.cpp:1573
+msgid "Performance"
+msgstr "パフォーマンス"
+
+#: panels_devices.cpp:1573
+msgid "Power Saver"
+msgstr "低電力"
+
+#: panels_devices.cpp:1574
+msgid "Reduced performance and power usage"
+msgstr "パフォーマンスと消費電力を抑えます"
+
+#: panels_devices.cpp:1575
+msgid "Standard performance and power usage"
+msgstr "標準のパフォーマンスと消費電力です"
+
+#: panels_devices.cpp:1576
+msgid "High performance and power usage"
+msgstr "高いパフォーマンスと消費電力です"
+
+#: panels_devices.cpp:1582
+msgid "Couldn't change the power mode"
+msgstr "電源モードを変更できませんでした"
+
+#: panels_devices.cpp:1600
+msgid "No power modes available."
+msgstr "利用できる電源モードはありません。"
+
+#: panels_devices.cpp:1600
+msgid "Power Mode"
+msgstr "電源モード"
+
+#: panels_devices.cpp:1602
+msgid "Devices"
+msgstr "デバイス"
+
+#: panels_input.cpp:29
+msgid "Faster movements travel further"
+msgstr "速く動かすほど、遠くまで移動します"
+
+#: panels_input.cpp:57
+msgid "Left"
+msgstr "左"
+
+#: panels_input.cpp:57 panels_kde.cpp:985
+msgid "Primary Button"
+msgstr "メインボタン"
+
+#: panels_input.cpp:57
+msgid "Right"
+msgstr "右"
+
+#: panels_input.cpp:58
+msgid "Order of the physical buttons on mice and touchpads"
+msgstr "マウスとトラックパッドの物理ボタンの順序です"
+
+#: panels_input.cpp:60
+msgid "Default (24px)"
+msgstr "デフォルト（24px）"
+
+#: panels_input.cpp:60
+msgid "Large (48px)"
+msgstr "大（48px）"
+
+#: panels_input.cpp:60
+msgid "Largest (64px)"
+msgstr "最大（64px）"
+
+#: panels_input.cpp:60
+msgid "Medium (32px)"
+msgstr "中（32px）"
+
+#: panels_input.cpp:61
+msgid "Double-Click Delay"
+msgstr "ダブルクリックの間隔"
+
+#: panels_input.cpp:62 panels_kde.cpp:996
+msgid "Mouse"
+msgstr "マウス"
+
+#: panels_input.cpp:62 panels_input.cpp:78 panels_kde.cpp:998
+#: panels_kde.cpp:1010
+msgid "Pointer Speed"
+msgstr "ポインタの速度"
+
+#: panels_input.cpp:62
+msgid "Slow to fast"
+msgstr "遅い〜速い"
+
+#: panels_input.cpp:63
+msgid "Mouse Acceleration"
+msgstr "マウスの加速"
+
+#: panels_input.cpp:64
+msgid "Adaptive (Smooth macOS)"
+msgstr "アダプティブ（滑らかなmacOS式）"
+
+#: panels_input.cpp:64
+msgid "Flat (Linear)"
+msgstr "フラット（リニア）"
+
+#: panels_input.cpp:65
+msgid "Smooth Cursor Motion"
+msgstr "滑らかなカーソルの動き"
+
+#: panels_input.cpp:66
+msgid "Apple-like fluid cursor glide physics"
+msgstr "Appleのような、流れるようなカーソルの動きを再現します"
+
+#: panels_input.cpp:67 panels_input.cpp:95 panels_kde.cpp:1000
+#: panels_kde.cpp:1025
+msgid "Natural Scrolling"
+msgstr "ナチュラルなスクロール"
+
+#: panels_input.cpp:67
+msgid "Scrolling moves the content, not the view"
+msgstr "スクロールすると、表示ではなくコンテンツが動きます"
+
+#: panels_input.cpp:68 panels_kde.cpp:1002
+msgid "Middle Click Emulation"
+msgstr "中ボタンクリックのエミュレーション"
+
+#: panels_input.cpp:69
+msgid "Pressing both buttons together pastes"
+msgstr "両方のボタンを同時に押すと、ペーストします"
+
+#: panels_input.cpp:73 panels_input.cpp:75 panels_kde.cpp:1006
+#: panels_kde.cpp:1008
+msgid "Touchpad"
+msgstr "トラックパッド"
+
+#: panels_input.cpp:76
+msgid "Off With a Mouse"
+msgstr "マウス使用時はオフ"
+
+#: panels_input.cpp:76
+msgid "On"
+msgstr "オン"
+
+#: panels_input.cpp:77 panels_kde.cpp:1009
+msgid "Disable While Typing"
+msgstr "入力中は無効にする"
+
+#: panels_input.cpp:79
+msgid "Touchpad Acceleration"
+msgstr "トラックパッドの加速"
+
+#: panels_input.cpp:82 panels_kde.cpp:1012
+msgid "Clicking"
+msgstr "クリック"
+
+#: panels_input.cpp:84 panels_kde.cpp:1014
+msgid "Secondary Click"
+msgstr "副ボタンのクリック"
+
+#: panels_input.cpp:85
+msgid "Corner Push"
+msgstr "角を押す"
+
+#: panels_input.cpp:85
+msgid "Hardware Default"
+msgstr "ハードウェアの初期設定"
+
+#: panels_input.cpp:85
+msgid "Two Finger Push"
+msgstr "2本指で押す"
+
+#: panels_input.cpp:86
+msgid "Quickly touch the touchpad to click"
+msgstr "トラックパッドをすばやくタッチして、クリックします"
+
+#: panels_input.cpp:86 panels_kde.cpp:1016
+msgid "Tap to Click"
+msgstr "タップでクリック"
+
+#: panels_input.cpp:87
+msgid "Double-tap and hold to drag"
+msgstr "ダブルタップして押さえたままにすると、ドラッグします"
+
+#: panels_input.cpp:87 panels_kde.cpp:1017
+msgid "Tap and Drag"
+msgstr "タップしてドラッグ"
+
+#: panels_input.cpp:88 panels_kde.cpp:1018
+msgid "Drag Lock"
+msgstr "ドラッグロック"
+
+#: panels_input.cpp:88
+msgid "Lifting the finger briefly doesn't end a drag"
+msgstr "指を一瞬離しても、ドラッグは終了しません"
+
+#: panels_input.cpp:89 panels_kde.cpp:1019
+msgid "Tap Buttons"
+msgstr "タップボタン"
+
+#: panels_input.cpp:90
+msgid "Two Fingers Middle, Three Right"
+msgstr "2本指で中、3本指で右"
+
+#: panels_input.cpp:90
+msgid "Two Fingers Right, Three Middle"
+msgstr "2本指で右、3本指で中"
+
+#: panels_input.cpp:91 panels_kde.cpp:1021
+msgid "Scrolling"
+msgstr "スクロール"
+
+#: panels_input.cpp:93 panels_kde.cpp:1023
+msgid "Two-Finger Scrolling"
+msgstr "2本指でスクロール"
+
+#: panels_input.cpp:94 panels_kde.cpp:1024
+msgid "Edge Scrolling"
+msgstr "端でスクロール"
+
+#: panels_input.cpp:94
+msgid "Scroll along the right edge"
+msgstr "右端に沿ってスクロールします"
+
+#: panels_input.cpp:220
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: panels_input.cpp:220
+msgid "Show the Overview"
+msgstr "概要を表示"
+
+#: panels_input.cpp:221
+msgid "Show All Apps"
+msgstr "すべてのアプリを表示"
+
+#: panels_input.cpp:222
+msgid "Switch Applications"
+msgstr "アプリケーションを切り替える"
+
+#: panels_input.cpp:223
+msgid "Switch Windows"
+msgstr "ウインドウを切り替える"
+
+#: panels_input.cpp:224
+msgid "Switch Windows of an Application"
+msgstr "アプリケーションのウインドウを切り替える"
+
+#: panels_input.cpp:225
+msgid "Switch to Workspace on the Left"
+msgstr "左のワークスペースに切り替える"
+
+#: panels_input.cpp:226
+msgid "Switch to Workspace on the Right"
+msgstr "右のワークスペースに切り替える"
+
+#: panels_input.cpp:227
+msgid "Move Window One Workspace to the Left"
+msgstr "ウインドウを1つ左のワークスペースに移動"
+
+#: panels_input.cpp:228
+msgid "Move Window One Workspace to the Right"
+msgstr "ウインドウを1つ右のワークスペースに移動"
+
+#: panels_input.cpp:229
+msgid "Switch to Next Input Source"
+msgstr "次の入力ソースに切り替える"
+
+#: panels_input.cpp:230
+msgid "Close Window"
+msgstr "ウインドウを閉じる"
+
+#: panels_input.cpp:231
+msgid "Hide Window"
+msgstr "ウインドウを隠す"
+
+#: panels_input.cpp:232
+msgid "Toggle Maximization"
+msgstr "最大化を切り替える"
+
+#: panels_input.cpp:233
+msgid "Toggle Fullscreen"
+msgstr "フルスクリーンを切り替える"
+
+#: panels_input.cpp:234
+msgid "View Split on Left"
+msgstr "左に分割表示"
+
+#: panels_input.cpp:235
+msgid "View Split on Right"
+msgstr "右に分割表示"
+
+#: panels_input.cpp:236
+msgid "Move Window"
+msgstr "ウインドウを移動"
+
+#: panels_input.cpp:237
+msgid "Resize Window"
+msgstr "ウインドウのサイズを変更"
+
+#: panels_input.cpp:238
+msgid "Lock Screen"
+msgstr "画面をロック"
+
+#: panels_input.cpp:239
+msgid "Log Out"
+msgstr "ログアウト"
+
+#: panels_input.cpp:240
+msgid "Show the Notification List"
+msgstr "通知の一覧を表示"
+
+#: panels_input.cpp:241
+msgid "Open the Quick Settings Menu"
+msgstr "クイック設定メニューを開く"
+
+#: panels_input.cpp:243
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+#: panels_input.cpp:243
+msgid "Take a Screenshot Interactively"
+msgstr "対話式でスクリーンショットを撮る"
+
+#: panels_input.cpp:244
+msgid "Take a Screenshot"
+msgstr "スクリーンショットを撮る"
+
+#: panels_input.cpp:245
+msgid "Take a Screenshot of a Window"
+msgstr "ウインドウのスクリーンショットを撮る"
+
+#: panels_input.cpp:246
+msgid "Record a Screencast Interactively"
+msgstr "対話式で画面を収録"
+
+#: panels_input.cpp:247
+msgid "Home Folder"
+msgstr "ホームフォルダ"
+
+#: panels_input.cpp:247
+msgid "Launchers"
+msgstr "ランチャー"
+
+#: panels_input.cpp:248
+msgid "Launch Web Browser"
+msgstr "Webブラウザを起動"
+
+#: panels_input.cpp:249
+msgid "Launch Terminal"
+msgstr "ターミナルを起動"
+
+#: panels_input.cpp:251
+msgid "Sound and Media"
+msgstr "サウンドとメディア"
+
+#: panels_input.cpp:251
+msgid "Volume Up"
+msgstr "音量を上げる"
+
+#: panels_input.cpp:252
+msgid "Volume Down"
+msgstr "音量を下げる"
+
+#: panels_input.cpp:253
+msgid "Volume Mute"
+msgstr "音量をミュート"
+
+#: panels_input.cpp:254
+msgid "Play (or Play/Pause)"
+msgstr "再生（または再生/一時停止）"
+
+#: panels_input.cpp:255
+msgid "Next Track"
+msgstr "次のトラック"
+
+#: panels_input.cpp:256
+msgid "Previous Track"
+msgstr "前のトラック"
+
+#: panels_input.cpp:281
+msgid "Primary"
+msgstr "メイン"
+
+#: panels_input.cpp:287
+msgid "Down"
+msgstr "下"
+
+#: panels_input.cpp:287
+msgid "Page Down"
+msgstr "Page Down"
+
+#: panels_input.cpp:287
+msgid "Page Up"
+msgstr "Page Up"
+
+#: panels_input.cpp:287
+msgid "Up"
+msgstr "上"
+
+#: panels_input.cpp:288
+msgid "Backspace"
+msgstr "Backspace"
+
+#: panels_input.cpp:288
+msgid "Print Screen"
+msgstr "Print Screen"
+
+#: panels_input.cpp:290
+msgid "Next"
+msgstr "次へ"
+
+#: panels_input.cpp:290
+msgid "Previous"
+msgstr "前へ"
+
+#: panels_input.cpp:291
+msgid "Screensaver"
+msgstr "スクリーンセーバ"
+
+#: panels_input.cpp:291
+msgid "Tools"
+msgstr "ツール"
+
+#: panels_input.cpp:355
+msgid "Use a modifier: Super, Ctrl or Alt"
+msgstr "修飾キーを使用してください: Super、Ctrl、またはAlt"
+
+#: panels_input.cpp:369
+msgid "Press a shortcut · Esc cancels · Backspace disables"
+msgstr "ショートカットを押してください · Escでキャンセル · Backspaceで無効化"
+
+#: panels_input.cpp:375
+msgid "Set Shortcut"
+msgstr "ショートカットを設定"
+
+#: panels_input.cpp:389
+msgid "Reset to Default"
+msgstr "デフォルトに戻す"
+
+#: panels_input.cpp:412
+msgid "Add Shortcut…"
+msgstr "ショートカットを追加…"
+
+#: panels_input.cpp:427
+msgid "Edit"
+msgstr "編集"
+
+#: panels_input.cpp:458
+msgid "Command"
+msgstr "コマンド"
+
+#: panels_input.cpp:464
+msgid "Custom shortcut"
+msgstr "カスタムショートカット"
+
+#: panels_input.cpp:469
+msgid "Add"
+msgstr "追加"
+
+#: panels_input.cpp:471
+msgid "Add Custom Shortcut"
+msgstr "カスタムショートカットを追加"
+
+#: panels_input.cpp:471
+msgid "Edit Shortcut"
+msgstr "ショートカットを編集"
+
+#: panels_input.cpp:472
+msgid "Shortcut"
+msgstr "ショートカット"
+
+#: panels_input.cpp:497
+msgid "Custom Shortcuts"
+msgstr "カスタムショートカット"
+
+#: panels_input.cpp:497
+msgid "No custom shortcuts."
+msgstr "カスタムショートカットはありません。"
+
+#: panels_input.cpp:497
+msgid "Run any command with a key combination."
+msgstr "キーの組み合わせで、任意のコマンドを実行します。"
+
+#: panels_input.cpp:517
+msgid "Search Languages and Layouts"
+msgstr "言語とレイアウトを検索"
+
+#: panels_input.cpp:527 panels_kde.cpp:264
+msgid "Move Up"
+msgstr "上へ移動"
+
+#: panels_input.cpp:553
+msgid "Add Input Source…"
+msgstr "入力ソースを追加…"
+
+#: panels_input.cpp:554
+msgid "Input Sources"
+msgstr "入力ソース"
+
+#: panels_input.cpp:554
+msgid "No input sources."
+msgstr "入力ソースはありません。"
+
+#: panels_input.cpp:554
+msgid "The first source is the default. Switch with Super+Space."
+msgstr "最初のソースがデフォルトです。Super+Spaceで切り替えます。"
+
+#: panels_input.cpp:580
+msgid "Input Source Switching"
+msgstr "入力ソースの切り替え"
+
+#: panels_input.cpp:581
+msgid "Switch Sources"
+msgstr "ソースを切り替える"
+
+#: panels_input.cpp:582
+msgid "For All Windows"
+msgstr "すべてのウインドウで共通"
+
+#: panels_input.cpp:582
+msgid "Per Window"
+msgstr "ウインドウごと"
+
+#: panels_input.cpp:583 panels_input.cpp:707 panels_kde.cpp:1051
+#: panels_kde.cpp:1100
+msgid "Typing"
+msgstr "入力"
+
+#: panels_input.cpp:584
+msgid "Holding a key repeats its character"
+msgstr "キーを押し続けると、その文字が繰り返されます"
+
+#: panels_input.cpp:584 panels_kde.cpp:1052
+msgid "Key Repeat"
+msgstr "キーのリピート"
+
+#: panels_input.cpp:585
+msgid "Delay Until Repeat"
+msgstr "リピート入力認識までの時間"
+
+#: panels_input.cpp:586
+msgid "Repeat Interval"
+msgstr "キーのリピート速度"
+
+#: panels_input.cpp:586
+msgid "Shorter is faster"
+msgstr "短いほど速くなります"
+
+#: panels_input.cpp:587
+msgid "Remember Num Lock"
+msgstr "Num Lockを記憶"
+
+#: panels_input.cpp:588 panels_kde.cpp:1060
+msgid "Special Keys"
+msgstr "特殊キー"
+
+#: panels_input.cpp:589
+msgid "Compose Key"
+msgstr "コンポーズキー"
+
+#: panels_input.cpp:590
+msgid "Left Super"
+msgstr "左Super"
+
+#: panels_input.cpp:590
+msgid "Right Alt"
+msgstr "右Alt"
+
+#: panels_input.cpp:590
+msgid "Right Super"
+msgstr "右Super"
+
+#: panels_input.cpp:591
+msgid "Caps Lock"
+msgstr "Caps Lock"
+
+#: panels_input.cpp:591
+msgid "Right Ctrl"
+msgstr "右Ctrl"
+
+#: panels_input.cpp:592
+msgid "Scroll Lock"
+msgstr "Scroll Lock"
+
+#: panels_input.cpp:593
+msgid "Type special characters as sequences, e.g. Compose, ', e → é"
+msgstr "特殊な文字を連続したキー入力で入力します。例: Compose、'、e → é"
+
+#: panels_input.cpp:594
+msgid "Alternate Characters Key"
+msgstr "代替文字キー"
+
+#: panels_input.cpp:595
+msgid "Layout Default"
+msgstr "レイアウトのデフォルト"
+
+#: panels_input.cpp:595
+msgid "Left Alt"
+msgstr "左Alt"
+
+#: panels_input.cpp:598
+msgid "Swap with Ctrl"
+msgstr "Ctrlと入れ替える"
+
+#: panels_input.cpp:611
+msgid "Shortcuts: "
+msgstr "ショートカット: "
+
+#: panels_input.cpp:623 panels_input.cpp:679
+msgid "Accessibility Notice"
+msgstr "アクセシビリティに関するお知らせ"
+
+#: panels_input.cpp:624 panels_input.cpp:680
+msgid "Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality."
+msgstr "Pulsar OS は、ウインドウマネージャとデスクトップシェルを大幅にカスタマイズしています。一部のアクセシビリティ機能では、表示の乱れや機能の制限が発生する場合があります。"
+
+#: panels_input.cpp:641
+msgid "Large Text"
+msgstr "大きな文字"
+
+#: panels_input.cpp:648
+msgid "Makes text 25% bigger"
+msgstr "テキストを25%大きくします"
+
+#: panels_input.cpp:683
+msgid "Accessibility Menu"
+msgstr "アクセシビリティメニュー"
+
+#: panels_input.cpp:684
+msgid "Always show the accessibility menu in the top bar"
+msgstr "アクセシビリティメニューを常にトップバーに表示します"
+
+#: panels_input.cpp:686 panels_kde.cpp:1085
+msgid "Seeing"
+msgstr "視覚"
+
+#: panels_input.cpp:687
+msgid "High Contrast"
+msgstr "ハイコントラスト"
+
+#: panels_input.cpp:687
+msgid "Stronger borders and text"
+msgstr "枠線とテキストを強調します"
+
+#: panels_input.cpp:690
+msgid "Large"
+msgstr "大"
+
+#: panels_input.cpp:690
+msgid "Larger"
+msgstr "より大きい"
+
+#: panels_input.cpp:690
+msgid "Largest"
+msgstr "最大"
+
+#: panels_input.cpp:691
+msgid "Always Show Scrollbars"
+msgstr "スクロールバーを常に表示"
+
+#: panels_input.cpp:692
+msgid "Shapes in addition to colours for status indicators"
+msgstr "状態インジケータに、色に加えて形状を使用します"
+
+#: panels_input.cpp:692
+msgid "Status Shapes"
+msgstr "状態の形状"
+
+#: panels_input.cpp:693
+msgid "Locate Pointer"
+msgstr "ポインタを見つける"
+
+#: panels_input.cpp:693
+msgid "Press Ctrl to highlight the pointer"
+msgstr "Ctrlキーを押すと、ポインタを強調表示します"
+
+#: panels_input.cpp:694
+msgid "Reads the screen aloud (Orca)"
+msgstr "画面の内容を読み上げます（Orca）"
+
+#: panels_input.cpp:694 panels_kde.cpp:1090
+msgid "Screen Reader"
+msgstr "スクリーンリーダー"
+
+#: panels_input.cpp:696
+msgid "Desktop Zoom"
+msgstr "デスクトップのズーム"
+
+#: panels_input.cpp:697
+msgid "Magnification"
+msgstr "拡大率"
+
+#: panels_input.cpp:698
+msgid "Magnifier Position"
+msgstr "拡大鏡の位置"
+
+#: panels_input.cpp:699
+msgid "Bottom Half"
+msgstr "下半分"
+
+#: panels_input.cpp:699
+msgid "Full Screen"
+msgstr "全画面"
+
+#: panels_input.cpp:699
+msgid "Top Half"
+msgstr "上半分"
+
+#: panels_input.cpp:700
+msgid "Left Half"
+msgstr "左半分"
+
+#: panels_input.cpp:700
+msgid "Right Half"
+msgstr "右半分"
+
+#: panels_input.cpp:701 panels_kde.cpp:1094
+msgid "Invert Colors"
+msgstr "色を反転"
+
+#: panels_input.cpp:702 panels_kde.cpp:1096
+msgid "Hearing"
+msgstr "聴覚"
+
+#: panels_input.cpp:703
+msgid "Overamplification"
+msgstr "過増幅"
+
+#: panels_input.cpp:704
+msgid "Flash the screen for alert sounds"
+msgstr "警告音の代わりに画面を点滅させます"
+
+#: panels_input.cpp:704
+msgid "Visual Alerts"
+msgstr "視覚による通知"
+
+#: panels_input.cpp:705
+msgid "Flash Area"
+msgstr "点滅させる領域"
+
+#: panels_input.cpp:706
+msgid "Entire Screen"
+msgstr "画面全体"
+
+#: panels_input.cpp:706
+msgid "Window Title"
+msgstr "ウインドウのタイトル"
+
+#: panels_input.cpp:708
+msgid "Screen Keyboard"
+msgstr "スクリーンキーボード"
+
+#: panels_input.cpp:709
+msgid "Press modifier keys one after another"
+msgstr "修飾キーを1つずつ順番に押します"
+
+#: panels_input.cpp:709 panels_kde.cpp:1101
+msgid "Sticky Keys"
+msgstr "スティッキーキー"
+
+#: panels_input.cpp:710
+msgid "Keys must be held before they register"
+msgstr "キーを一定時間押し続けないと入力されません"
+
+#: panels_input.cpp:710 panels_kde.cpp:1102
+msgid "Slow Keys"
+msgstr "スローキー"
+
+#: panels_input.cpp:711 panels_kde.cpp:1103
+msgid "Bounce Keys"
+msgstr "バウンスキー"
+
+#: panels_input.cpp:711
+msgid "Ignore fast repeated presses of the same key"
+msgstr "同じキーの素早い連続した押下を無視します"
+
+#: panels_input.cpp:712 panels_kde.cpp:1104
+msgid "Enable by Keyboard"
+msgstr "キーボードで有効にする"
+
+#: panels_input.cpp:712
+msgid "Turn these features on and off with the keyboard"
+msgstr "キーボードでこれらの機能のオン/オフを切り替えます"
+
+#: panels_input.cpp:713
+msgid "Cursor Blinking"
+msgstr "カーソルの点滅"
+
+#: panels_input.cpp:713
+msgid "In text fields"
+msgstr "テキストフィールド内"
+
+#: panels_input.cpp:714 panels_kde.cpp:1106
+msgid "Pointing & Clicking"
+msgstr "ポインティングとクリック"
+
+#: panels_input.cpp:715
+msgid "Control the pointer with the keypad"
+msgstr "テンキーでポインタを操作します"
+
+#: panels_input.cpp:715 panels_kde.cpp:1107
+msgid "Mouse Keys"
+msgstr "マウスキー"
+
+#: panels_input.cpp:716
+msgid "Simulated Secondary Click"
+msgstr "副ボタンのクリックをシミュレート"
+
+#: panels_input.cpp:717
+msgid "Hold the primary button to right-click"
+msgstr "メインボタンを押し続けると、右クリックになります"
+
+#: panels_input.cpp:718
+msgid "Secondary Click Delay"
+msgstr "副ボタンのクリックまでの時間"
+
+#: panels_input.cpp:719
+msgid "Click by resting the pointer"
+msgstr "ポインタを止めておくとクリックします"
+
+#: panels_input.cpp:719
+msgid "Hover Click"
+msgstr "ホバークリック"
+
+#: panels_input.cpp:720
+msgid "Hover Delay"
+msgstr "ホバーまでの時間"
+
+#: panels_kde.cpp:77
+msgid "Required Plasma settings tool is not installed"
+msgstr "必要なPlasma設定ツールがインストールされていません"
+
+#: panels_kde.cpp:115
+msgid "Invalid timeout"
+msgstr "タイムアウトの値が正しくありません"
+
+#: panels_kde.cpp:125
+msgid " seconds"
+msgstr "秒"
+
+#: panels_kde.cpp:183
+msgid "This device property cannot be reset"
+msgstr "このデバイスのプロパティはリセットできません"
+
+#: panels_kde.cpp:228
+msgid "Search Layouts"
+msgstr "レイアウトを検索"
+
+#: panels_kde.cpp:254
+msgid "Layout"
+msgstr "レイアウト"
+
+#: panels_kde.cpp:254
+msgid "Use"
+msgstr "使用"
+
+#: panels_kde.cpp:293
+msgid "Add Layout…"
+msgstr "レイアウトを追加…"
+
+#: panels_kde.cpp:294
+msgid "Keyboard Layouts"
+msgstr "キーボードレイアウト"
+
+#: panels_kde.cpp:294
+msgid "No layouts configured: the system default is used."
+msgstr "レイアウトが設定されていないため、システムのデフォルトが使用されます。"
+
+#: panels_kde.cpp:295
+msgid "The first layout is the default. Switch with Meta+Alt+K."
+msgstr "最初のレイアウトがデフォルトです。Meta+Alt+Kで切り替えます。"
+
+#: panels_kde.cpp:301
+msgid "Options"
+msgstr "オプション"
+
+#: panels_kde.cpp:370
+msgid "Violet"
+msgstr "バイオレット"
+
+#: panels_kde.cpp:424
+msgid "Light"
+msgstr "ライト"
+
+#: panels_kde.cpp:445
+msgid "From Color Scheme"
+msgstr "カラースキームから"
+
+#: panels_kde.cpp:460
+msgid "Color Scheme"
+msgstr "カラースキーム"
+
+#: panels_kde.cpp:466
+msgid "Global Theme"
+msgstr "グローバルテーマ"
+
+#: panels_kde.cpp:472
+msgid "Applies colours, icons, Plasma style and cursors together"
+msgstr "カラー、アイコン、Plasmaスタイル、カーソルをまとめて適用します"
+
+#: panels_kde.cpp:617
+msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
+msgstr "すべてのデスクトップに適用されます。Plasmaのロック画面は独自の壁紙のままです。"
+
+#: panels_kde.cpp:666
+msgid "Fixed Width"
+msgstr "等幅"
+
+#: panels_kde.cpp:667
+msgid "Small"
+msgstr "小"
+
+#: panels_kde.cpp:668
+msgid "Toolbar"
+msgstr "ツールバー"
+
+#: panels_kde.cpp:671
+msgid "Anti-Aliasing"
+msgstr "アンチエイリアス"
+
+#: panels_kde.cpp:674
+msgid "Sub-Pixel Rendering"
+msgstr "サブピクセルレンダリング"
+
+#: panels_kde.cpp:675
+msgid "Vertical BGR"
+msgstr "垂直BGR"
+
+#: panels_kde.cpp:675
+msgid "Vertical RGB"
+msgstr "垂直RGB"
+
+#: panels_kde.cpp:676
+msgid "Applications pick up font changes when they start."
+msgstr "フォントの変更は、アプリケーションの起動時に反映されます。"
+
+#: panels_kde.cpp:698
+msgid "Theme"
+msgstr "テーマ"
+
+#: panels_kde.cpp:720
+msgid "Application Style"
+msgstr "アプリケーションのスタイル"
+
+#: panels_kde.cpp:721
+msgid "Qt widget style; restart apps to see it everywhere"
+msgstr "Qtウィジェットのスタイルです。すべてに反映するには、アプリを再起動してください"
+
+#: panels_kde.cpp:724
+msgid "Plasma Style"
+msgstr "Plasmaスタイル"
+
+#: panels_kde.cpp:730
+msgid "Panels and widgets"
+msgstr "パネルとウィジェット"
+
+#: panels_kde.cpp:772
+msgid "Number of Desktops"
+msgstr "デスクトップの数"
+
+#: panels_kde.cpp:792
+msgid "Desktop "
+msgstr "デスクトップ "
+
+#: panels_kde.cpp:816
+msgid "Screen Edges"
+msgstr "スクリーンエッジ"
+
+#: panels_kde.cpp:818
+msgid "Touch the top-left corner to open the Overview"
+msgstr "左上の角にポインタを移動すると、概要が開きます"
+
+#: panels_kde.cpp:819
+msgid "Maximize at the Top Edge"
+msgstr "上端で最大化"
+
+#: panels_kde.cpp:820
+msgid "Drag a window against the top edge to maximize it"
+msgstr "ウインドウを画面の上端にドラッグすると、最大化します"
+
+#: panels_kde.cpp:821
+msgid "Tile at the Side Edges"
+msgstr "左右の端でタイル表示"
+
+#: panels_kde.cpp:822
+msgid "Drag a window against the left or right edge to fill that half"
+msgstr "ウインドウを画面の左端または右端にドラッグすると、その半分を占めるように表示します"
+
+#: panels_kde.cpp:823
+msgid "Virtual Desktops"
+msgstr "仮想デスクトップ"
+
+#: panels_kde.cpp:825
+msgid "Desktops"
+msgstr "デスクトップ"
+
+#: panels_kde.cpp:825
+msgid "Rows"
+msgstr "行"
+
+#: panels_kde.cpp:827
+msgid "Navigation Wraps Around"
+msgstr "ナビゲーションを循環させる"
+
+#: panels_kde.cpp:828
+msgid "Task Switcher"
+msgstr "タスクスイッチャ"
+
+#: panels_kde.cpp:830
+msgid "Windows on All Desktops"
+msgstr "すべてのデスクトップのウインドウ"
+
+#: panels_kde.cpp:830
+msgid "Windows on the Current Desktop"
+msgstr "現在のデスクトップのウインドウ"
+
+#: panels_kde.cpp:831
+msgid "Show Windows From"
+msgstr "表示するウインドウ"
+
+#: panels_kde.cpp:832
+msgid "All Screens"
+msgstr "すべての画面"
+
+#: panels_kde.cpp:832
+msgid "The Current Screen"
+msgstr "現在の画面"
+
+#: panels_kde.cpp:836
+msgid "Help, Minimize, Maximize, Close"
+msgstr "ヘルプ、しまう、最大化、閉じる"
+
+#: panels_kde.cpp:838
+msgid "Shade"
+msgstr "シェード"
+
+#: panels_kde.cpp:842
+msgid "Focus Strictly Under Mouse"
+msgstr "マウス直下のみにフォーカス"
+
+#: panels_kde.cpp:842
+msgid "Focus Under Mouse"
+msgstr "マウス下にフォーカス"
+
+#: panels_kde.cpp:843
+msgid "New Window Placement"
+msgstr "新規ウインドウの配置"
+
+#: panels_kde.cpp:843
+msgid "Placement"
+msgstr "配置"
+
+#: panels_kde.cpp:844
+msgid "Maximized"
+msgstr "最大化"
+
+#: panels_kde.cpp:844
+msgid "Maximizing"
+msgstr "最大化"
+
+#: panels_kde.cpp:844
+msgid "Minimal Overlapping"
+msgstr "重なりを最小に"
+
+#: panels_kde.cpp:844
+msgid "Smart"
+msgstr "スマート"
+
+#: panels_kde.cpp:845
+msgid "Random"
+msgstr "ランダム"
+
+#: panels_kde.cpp:845
+msgid "Top-Left Corner"
+msgstr "左上の角"
+
+#: panels_kde.cpp:845
+msgid "Under the Pointer"
+msgstr "ポインタの下"
+
+#: panels_kde.cpp:846
+msgid "Separate Screen Focus"
+msgstr "画面ごとに別々のフォーカス"
+
+#: panels_kde.cpp:847
+msgid "Each screen keeps its own focused window"
+msgstr "各画面が、それぞれフォーカスされたウインドウを保持します"
+
+#: panels_kde.cpp:861
+msgid "Until"
+msgstr "終了時刻"
+
+#: panels_kde.cpp:903
+msgid "Show Popups"
+msgstr "ポップアップを表示"
+
+#: panels_kde.cpp:904
+msgid "Show in Do Not Disturb"
+msgstr "おやすみモード中も表示"
+
+#: panels_kde.cpp:905
+msgid "Keep in History"
+msgstr "履歴に保存"
+
+#: panels_kde.cpp:906
+msgid "Show Badges"
+msgstr "バッジを表示"
+
+#: panels_kde.cpp:906
+msgid "Unread counts on the app's task"
+msgstr "アプリのタスクに未読数を表示します"
+
+#: panels_kde.cpp:915
+msgid "Notification popups are hidden until you turn this off"
+msgstr "これをオフにするまで、通知ポップアップは非表示になります"
+
+#: panels_kde.cpp:916
+msgid "Critical Notifications in Do Not Disturb"
+msgstr "おやすみモード中の重要な通知"
+
+#: panels_kde.cpp:917
+msgid "Do Not Disturb While Screens Are Mirrored"
+msgstr "画面のミラーリング中はおやすみモード"
+
+#: panels_kde.cpp:918
+msgid "Useful for presentations"
+msgstr "プレゼンテーションに便利です"
+
+#: panels_kde.cpp:919
+msgid "Popups"
+msgstr "ポップアップ"
+
+#: panels_kde.cpp:920 panels_kde.cpp:962
+msgid "Position"
+msgstr "位置"
+
+#: panels_kde.cpp:921
+msgid "Near the Notification Icon"
+msgstr "通知アイコンの近く"
+
+#: panels_kde.cpp:921
+msgid "Top Center"
+msgstr "上中央"
+
+#: panels_kde.cpp:921
+msgid "Top Left"
+msgstr "左上"
+
+#: panels_kde.cpp:922
+msgid "Bottom Center"
+msgstr "下中央"
+
+#: panels_kde.cpp:922
+msgid "Bottom Left"
+msgstr "左下"
+
+#: panels_kde.cpp:922
+msgid "Top Right"
+msgstr "右上"
+
+#: panels_kde.cpp:923
+msgid "Bottom Right"
+msgstr "右下"
+
+#: panels_kde.cpp:924
+msgid "Hide After"
+msgstr "非表示にするまでの時間"
+
+#: panels_kde.cpp:927
+msgid "Low Priority Popups"
+msgstr "優先度の低いポップアップ"
+
+#: panels_kde.cpp:928
+msgid "Application Progress"
+msgstr "アプリケーションの進行状況"
+
+#: panels_kde.cpp:928 panels_printing.cpp:347
+msgid "Jobs"
+msgstr "ジョブ"
+
+#: panels_kde.cpp:929
+msgid "Copying files and downloads show their progress"
+msgstr "ファイルのコピーとダウンロードの進行状況を表示します"
+
+#: panels_kde.cpp:930
+msgid "Badges"
+msgstr "バッジ"
+
+#: panels_kde.cpp:930
+msgid "Badges in the Task Manager"
+msgstr "タスクマネージャのバッジ"
+
+#: panels_kde.cpp:942
+msgid "Basic Settings"
+msgstr "基本設定"
+
+#: panels_kde.cpp:956
+msgid "File Search"
+msgstr "ファイル検索"
+
+#: panels_kde.cpp:957
+msgid "File Indexing"
+msgstr "ファイルのインデックス作成"
+
+#: panels_kde.cpp:957
+msgid "Find files by name in KRunner and Dolphin"
+msgstr "KRunnerとDolphinで、名前からファイルを検索します"
+
+#: panels_kde.cpp:958
+msgid "Index File Content"
+msgstr "ファイルの内容のインデックスを作成"
+
+#: panels_kde.cpp:959
+msgid "Search inside documents, not just names"
+msgstr "名前だけでなく、書類の中身も検索します"
+
+#: panels_kde.cpp:960
+msgid "Index Hidden Files"
+msgstr "隠しファイルのインデックスを作成"
+
+#: panels_kde.cpp:961
+msgid "KRunner"
+msgstr "KRunner"
+
+#: panels_kde.cpp:963
+msgid "Center"
+msgstr "中央"
+
+#: panels_kde.cpp:963
+msgid "Top of the Screen"
+msgstr "画面の上部"
+
+#: panels_kde.cpp:964
+msgid "Search When Typing on the Desktop"
+msgstr "デスクトップで入力したときに検索"
+
+#: panels_kde.cpp:965
+msgid "History"
+msgstr "履歴"
+
+#: panels_kde.cpp:966
+msgid "Show Recent Searches"
+msgstr "最近の検索を表示"
+
+#: panels_kde.cpp:966
+msgid "Suggest Completions"
+msgstr "入力候補を提案"
+
+#: panels_kde.cpp:986
+msgid "Order of the physical buttons"
+msgstr "物理ボタンの順序"
+
+#: panels_kde.cpp:989
+msgid "Clicking Files and Folders"
+msgstr "ファイルとフォルダのクリック"
+
+#: panels_kde.cpp:990
+msgid "Opens Them"
+msgstr "開く"
+
+#: panels_kde.cpp:990
+msgid "Selects Them"
+msgstr "選択する"
+
+#: panels_kde.cpp:992
+msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
+msgstr "Waylandでは、ポインティングデバイスはKWin経由で設定されますが、利用できません。"
+
+#: panels_kde.cpp:1001
+msgid "Scrolling Speed"
+msgstr "スクロールの速度"
+
+#: panels_kde.cpp:1038
+msgid "Open Shortcut Settings…"
+msgstr "ショートカット設定を開く…"
+
+#: panels_kde.cpp:1042
+msgid "Plasma's System Settings isn't installed"
+msgstr "Plasmaのシステム設定がインストールされていません"
+
+#: panels_kde.cpp:1042
+msgid "Shortcuts are edited with systemsettings (kcm_keys)."
+msgstr "ショートカットは systemsettings（kcm_keys）で編集します。"
+
+#: panels_kde.cpp:1047
+msgid "Layout Switching"
+msgstr "レイアウトの切り替え"
+
+#: panels_kde.cpp:1048
+msgid "Global"
+msgstr "グローバル"
+
+#: panels_kde.cpp:1048
+msgid "Switch Layouts"
+msgstr "レイアウトを切り替える"
+
+#: panels_kde.cpp:1049
+msgid "Per App"
+msgstr "アプリごと"
+
+#: panels_kde.cpp:1049
+msgid "Per Virtual Desktop"
+msgstr "仮想デスクトップごと"
+
+#: panels_kde.cpp:1056
+msgid "Repeat Rate"
+msgstr "リピート速度"
+
+#: panels_kde.cpp:1057
+msgid "Characters per second"
+msgstr "1秒あたりの文字数"
+
+#: panels_kde.cpp:1058
+msgid "Num Lock at Login"
+msgstr "ログイン時のNum Lock"
+
+#: panels_kde.cpp:1059
+msgid "Leave Unchanged"
+msgstr "変更しない"
+
+#: panels_kde.cpp:1062
+msgid "Left Meta"
+msgstr "左Meta"
+
+#: panels_kde.cpp:1062
+msgid "Right Meta"
+msgstr "右Meta"
+
+#: panels_kde.cpp:1072
+msgid "Global shortcuts for Plasma, KWin and apps"
+msgstr "Plasma、KWin、アプリのグローバルショートカット"
+
+#: panels_kde.cpp:1072
+msgid "Keyboard Shortcuts"
+msgstr "キーボードショートカット"
+
+#: panels_kde.cpp:1072
+msgid "Shortcuts"
+msgstr "ショートカット"
+
+#: panels_kde.cpp:1086
+msgid "Reduce Animation"
+msgstr "アニメーションを減らす"
+
+#: panels_kde.cpp:1089
+msgid "Plugins"
+msgstr "プラグイン"
+
+#: panels_kde.cpp:1089
+msgid "Shake Cursor to Find It"
+msgstr "カーソルを揺らして見つける"
+
+#: panels_kde.cpp:1089
+msgid "The pointer grows while you shake it"
+msgstr "ポインタを揺らすと、大きくなります"
+
+#: panels_kde.cpp:1090
+msgid "Enabled"
+msgstr "有効"
+
+#: panels_kde.cpp:1091
+msgid "Zoom & Colors"
+msgstr "ズームとカラー"
+
+#: panels_kde.cpp:1092
+msgid "Meta+= and Meta+- zoom the whole screen"
+msgstr "Meta+= と Meta+- で、画面全体を拡大/縮小します"
+
+#: panels_kde.cpp:1093
+msgid "A lens follows the pointer"
+msgstr "ポインタに合わせてレンズが動きます"
+
+#: panels_kde.cpp:1093
+msgid "Magnifier"
+msgstr "拡大鏡"
+
+#: panels_kde.cpp:1094
+msgid "Meta+Ctrl+I inverts the screen"
+msgstr "Meta+Ctrl+I で、画面の色を反転します"
+
+#: panels_kde.cpp:1095
+msgid "Color Blindness Correction"
+msgstr "色覚補正"
+
+#: panels_kde.cpp:1098
+msgid "Bell"
+msgstr "ベル"
+
+#: panels_kde.cpp:1098
+msgid "Flash the screen for the system bell"
+msgstr "システムのベルの代わりに画面を点滅させます"
+
+#: panels_kde.cpp:1098
+msgid "Visual Bell"
+msgstr "視覚ベル"
+
+#: panels_kde.cpp:1099
+msgid "Audible Bell"
+msgstr "サウンドベル"
+
+#: panels_kde.cpp:1104
+msgid "Gestures"
+msgstr "ジェスチャ"
+
+#: panels_kde.cpp:1105
+msgid "Turn these features on and off with keyboard gestures"
+msgstr "キーボードのジェスチャで、これらの機能のオン/オフを切り替えます"
+
+#: panels_kde.cpp:1120 panels_system.cpp:33
+msgid "Clear History…"
+msgstr "履歴を消去…"
+
+#: panels_kde.cpp:1122
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: panels_kde.cpp:1122
+msgid "Clear file history?"
+msgstr "ファイルの履歴を消去しますか？"
+
+#: panels_kde.cpp:1122
+msgid "The list of recently used files is emptied for every app."
+msgstr "すべてのアプリで、最近使用したファイルの一覧が空になります。"
+
+#: panels_kde.cpp:1125
+msgid "RecentDocuments"
+msgstr "RecentDocuments"
+
+#: panels_kde.cpp:1132 panels_system.cpp:45
+msgid "Empty Trash…"
+msgstr "ゴミ箱を空にする…"
+
+#: panels_kde.cpp:1134
+msgid "All items in the Trash are permanently deleted."
+msgstr "ゴミ箱内のすべての項目が完全に削除されます。"
+
+#: panels_kde.cpp:1134
+msgid "Empty the Trash?"
+msgstr "ゴミ箱を空にしますか？"
+
+#: panels_kde.cpp:1136
+msgid "Couldn't empty the Trash"
+msgstr "ゴミ箱を空にできませんでした"
+
+#: panels_kde.cpp:1141 panels_system.cpp:75
+msgid "Screen Lock"
+msgstr "画面のロック"
+
+#: panels_kde.cpp:1142
+msgid "After the screen has been idle"
+msgstr "画面が操作されなくなってから"
+
+#: panels_kde.cpp:1142
+msgid "Lock Automatically"
+msgstr "自動的にロック"
+
+#: panels_kde.cpp:1143
+msgid "Lock After"
+msgstr "ロックするまでの時間"
+
+#: panels_kde.cpp:1143
+msgid "Timeout"
+msgstr "タイムアウト"
+
+#: panels_kde.cpp:1146
+msgid "Lock After Waking From Sleep"
+msgstr "スリープ解除後にロック"
+
+#: panels_kde.cpp:1147
+msgid "Unlock Without Password For"
+msgstr "パスワードなしでロック解除できる時間"
+
+#: panels_kde.cpp:1148
+msgid "No Grace Period"
+msgstr "猶予時間なし"
+
+#: panels_kde.cpp:1149
+msgid "Right after the screen locks by itself"
+msgstr "画面が自動的にロックされた直後"
+
+#: panels_kde.cpp:1150 panels_system.cpp:81 panels_system.cpp:82
+msgid "File History"
+msgstr "ファイルの履歴"
+
+#: panels_kde.cpp:1151
+msgid "Remember Recent Files"
+msgstr "最近使ったファイルを記憶"
+
+#: panels_kde.cpp:1152
+msgid "Activity Tracking"
+msgstr "アクティビティの追跡"
+
+#: panels_kde.cpp:1155
+msgid "Recent documents and apps in launchers"
+msgstr "ランチャーでの最近の書類とアプリ"
+
+#: panels_kde.cpp:1155
+msgid "Remember All Apps"
+msgstr "すべてのアプリを記憶"
+
+#: panels_kde.cpp:1155
+msgid "Remember Nothing"
+msgstr "何も記憶しない"
+
+#: panels_kde.cpp:1164
+msgid "Mount Drives When Plugged In"
+msgstr "接続時にドライブをマウント"
+
+#: panels_kde.cpp:1165
+msgid "Mount Drives at Login"
+msgstr "ログイン時にドライブをマウント"
+
+#: panels_kde.cpp:1166
+msgid "Drives that were mounted before"
+msgstr "以前にマウントされていたドライブ"
+
+#: panels_kde.cpp:1183
+msgid "Turn Off Screen"
+msgstr "画面をオフにする"
+
+#: panels_kde.cpp:1186
+msgid "After this much inactivity"
+msgstr "この時間操作がないと"
+
+#: panels_kde.cpp:1189
+msgid "When Plugged In"
+msgstr "電源接続時"
+
+#: panels_kde.cpp:1193
+msgid "On Battery"
+msgstr "バッテリー駆動時"
+
+#: panels_kde.cpp:1196
+msgid "Shut Down"
+msgstr "システム終了"
+
+#: panels_kde.cpp:1196
+msgid "Sleep"
+msgstr "スリープ"
+
+#: panels_kde.cpp:1197
+msgid "Do Nothing"
+msgstr "何もしない"
+
+#: panels_kde.cpp:1197
+msgid "Show Logout Screen"
+msgstr "ログアウト画面を表示"
+
+#: panels_kde.cpp:1198
+msgid "Power Button"
+msgstr "電源ボタン"
+
+#: panels_kde.cpp:1200
+msgid "Closing the Lid"
+msgstr "蓋を閉じたとき"
+
+#: panels_kde.cpp:1201
+msgid "Buttons"
+msgstr "ボタン"
+
+#: panels_kde.cpp:1217
+msgid "Automatic"
+msgstr "自動"
+
+#: panels_kde.cpp:1217
+msgid "Mode"
+msgstr "モード"
+
+#: panels_kde.cpp:1221
+msgid "Times"
+msgstr "時刻"
+
+#: panels_kde.cpp:1227
+msgid "Active"
+msgstr "アクティブ"
+
+#: panels_kde.cpp:1228
+msgid "Always On"
+msgstr "常にオン"
+
+#: panels_kde.cpp:1228
+msgid "Constant"
+msgstr "一定"
+
+#: panels_kde.cpp:1228
+msgid "Custom Times"
+msgstr "カスタム時刻"
+
+#: panels_kde.cpp:1238
+msgid "Proxy Settings"
+msgstr "プロキシ設定"
+
+#: panels_kde.cpp:1243
+msgid "HTTP Proxy"
+msgstr "HTTPプロキシ"
+
+#: panels_kde.cpp:1243 panels_network.cpp:683
+msgid "Manual Proxy"
+msgstr "手動プロキシ"
+
+#: panels_kde.cpp:1244
+msgid "HTTPS Proxy"
+msgstr "HTTPSプロキシ"
+
+#: panels_kde.cpp:1245
+msgid "FTP Proxy"
+msgstr "FTPプロキシ"
+
+#: panels_kde.cpp:1246
+msgid "SOCKS Proxy"
+msgstr "SOCKSプロキシ"
+
+#: panels_kde.cpp:1247
+msgid "No Proxy For"
+msgstr "プロキシを使用しない対象"
+
+#: panels_kde.cpp:1247 panels_network.cpp:675
+msgid "localhost, 127.0.0.0/8"
+msgstr "localhost, 127.0.0.0/8"
+
+#: panels_kde.cpp:1248
+msgid "Host and port separated by a space, like Plasma writes them."
+msgstr "Plasmaの記述と同様に、ホストとポートをスペースで区切ります。"
+
+#: panels_kde.cpp:1249 panels_network.cpp:688
+msgid "Automatic Proxy"
+msgstr "自動プロキシ"
+
+#: panels_kde.cpp:1249
+msgid "Configuration URL"
+msgstr "設定のURL"
+
+#: panels_kde.cpp:1249
+msgid "Proxy Config Script"
+msgstr "プロキシ設定スクリプト"
+
+#: panels_kde.cpp:1256 panels_network.cpp:697
+msgid "Network Proxy"
+msgstr "ネットワークプロキシ"
+
+#: panels_kde.cpp:1256 panels_network.cpp:697
+msgid "Proxy"
+msgstr "プロキシ"
+
+#: panels_kde.cpp:1257
+msgid "Automatic (PAC File)"
+msgstr "自動（PACファイル）"
+
+#: panels_kde.cpp:1257
+msgid "Manual"
+msgstr "手動"
+
+#: panels_kde.cpp:1258
+msgid "Detect Automatically"
+msgstr "自動的に検出"
+
+#: panels_kde.cpp:1258
+msgid "From Environment Variables"
+msgstr "環境変数から"
+
+#: panels_kde.cpp:1259
+msgid "Used by KDE apps; others read their own settings"
+msgstr "KDEアプリで使用されます。ほかのアプリは独自の設定を読み込みます"
+
+#: panels_kde.cpp:1268
+msgid "Volume Feedback"
+msgstr "音量のフィードバック"
+
+#: panels_kde.cpp:1269
+msgid "Play a sound when the volume changes"
+msgstr "音量を変更したときにサウンドを再生します"
+
+#: panels_kwin.cpp:131
+msgid "On All Desktops"
+msgstr "すべてのデスクトップに表示"
+
+#: panels_kwin.cpp:131
+msgid "Window Menu"
+msgstr "ウインドウメニュー"
+
+#: panels_kwin.cpp:134
+msgid "Context Help"
+msgstr "状況に応じたヘルプ"
+
+#: panels_kwin.cpp:134
+msgid "Keep Below"
+msgstr "常に背面に表示"
+
+#: panels_kwin.cpp:135
+msgid "Exclude From Capture"
+msgstr "キャプチャから除外"
+
+#: panels_kwin.cpp:135
+msgid "Keep Above"
+msgstr "常に手前に表示"
+
+#: panels_kwin.cpp:136
+msgid "Spacer"
+msgstr "スペーサー"
+
+#: panels_kwin.cpp:216
+msgid "No titlebar buttons on this side."
+msgstr "この側にタイトルバーのボタンはありません。"
+
+#: panels_kwin.cpp:242
+msgid "Search Buttons"
+msgstr "ボタンを検索"
+
+#: panels_kwin.cpp:258
+msgid "Unknown button"
+msgstr "不明なボタン"
+
+#: panels_kwin.cpp:262
+msgid "Move Left"
+msgstr "左へ移動"
+
+#: panels_kwin.cpp:270
+msgid "Move Right"
+msgstr "右へ移動"
+
+#: panels_kwin.cpp:297
+msgid "Add Button…"
+msgstr "ボタンを追加…"
+
+#: panels_kwin.cpp:332
+msgid "Select a window decoration to apply"
+msgstr "適用するウインドウの装飾を選択してください"
+
+#: panels_kwin.cpp:362
+msgid "Left Buttons"
+msgstr "左側のボタン"
+
+#: panels_kwin.cpp:363
+msgid "Right Buttons"
+msgstr "右側のボタン"
+
+#: panels_kwin.cpp:366
+msgid "Border Size"
+msgstr "枠のサイズ"
+
+#: panels_kwin.cpp:367
+msgid "No Borders"
+msgstr "枠なし"
+
+#: panels_kwin.cpp:368
+msgid "No Side Borders"
+msgstr "側面の枠なし"
+
+#: panels_kwin.cpp:369
+msgid "Tiny"
+msgstr "極小"
+
+#: panels_kwin.cpp:372
+msgid "Very Large"
+msgstr "非常に大きい"
+
+#: panels_kwin.cpp:373
+msgid "Huge"
+msgstr "巨大"
+
+#: panels_kwin.cpp:374
+msgid "Very Huge"
+msgstr "非常に巨大"
+
+#: panels_kwin.cpp:375
+msgid "Oversized"
+msgstr "特大サイズ"
+
+#: panels_kwin.cpp:376
+msgid "Resizable edges around the window"
+msgstr "ウインドウの周囲にあるサイズ変更可能な端"
+
+#: panels_kwin.cpp:385
+msgid "Window Decorations"
+msgstr "ウインドウの装飾"
+
+#: panels_kwin.cpp:386
+msgid "The titlebar layout, border size and decoration plugin KWin draws every window with."
+msgstr "KWinがすべてのウインドウの描画に使用する、タイトルバーのレイアウト、枠のサイズ、装飾プラグインです。"
+
+#: panels_kwin.cpp:387 panels_kwin.cpp:388
+msgid "Decoration"
+msgstr "装飾"
+
+#: panels_kwin.cpp:388
+msgid "Aurorae themes need the Aurorae plugin"
+msgstr "AuroraeテーマにはAuroraeプラグインが必要です"
+
+#: panels_kwin.cpp:391
+msgid "Borders"
+msgstr "枠"
+
+#: panels_kwin.cpp:392
+msgid "Follow the Theme's Recommendation"
+msgstr "テーマの推奨に従う"
+
+#: panels_kwin.cpp:393
+msgid "The decoration plugin picks the border size it was designed for"
+msgstr "装飾プラグインが、設計された枠のサイズを選択します"
+
+#: panels_kwin.cpp:394
+msgid "Button Tooltips"
+msgstr "ボタンのツールチップ"
+
+#: panels_kwin.cpp:395
+msgid "Show a tooltip when hovering a titlebar button"
+msgstr "タイトルバーのボタンにポインタを合わせると、ツールチップを表示します"
+
+#: panels_kwin.cpp:396
+msgid "Close on Double-Click of the Window Menu"
+msgstr "ウインドウメニューのダブルクリックで閉じる"
+
+#: panels_kwin.cpp:397
+msgid "Double-clicking the window menu button closes the window"
+msgstr "ウインドウメニューのボタンをダブルクリックすると、ウインドウを閉じます"
+
+#: panels_kwin.cpp:407
+msgid "Effects marked by the system as required are always on."
+msgstr "システムで必須とされているエフェクトは、常にオンです。"
+
+#: panels_kwin.cpp:409
+msgid "KWin Scripts"
+msgstr "KWinスクリプト"
+
+#: panels_kwin.cpp:409
+msgid "No KWin scripts are installed."
+msgstr "インストールされているKWinスクリプトはありません。"
+
+#: panels_kwin.cpp:410
+msgid "Scripts add behaviour to the window manager; they are installed from a file or from store.kde.org."
+msgstr "スクリプトはウインドウマネージャに動作を追加します。ファイルまたは store.kde.org からインストールします。"
+
+#: panels_kwin.cpp:424
+msgid "Other"
+msgstr "その他"
+
+#: panels_kwin.cpp:440
+msgid "Install from File…"
+msgstr "ファイルからインストール…"
+
+#: panels_kwin.cpp:443
+msgid "All Files"
+msgstr "すべてのファイル"
+
+#: panels_kwin.cpp:448
+msgid "Can't install the script"
+msgstr "スクリプトをインストールできません"
+
+#: panels_kwin.cpp:448
+msgid "kpackagetool6 isn't installed."
+msgstr "kpackagetool6 がインストールされていません。"
+
+#: panels_kwin.cpp:454
+msgid "Couldn't install the script"
+msgstr "スクリプトをインストールできませんでした"
+
+#: panels_kwin.cpp:467
+msgid "Desktop Effects"
+msgstr "デスクトップエフェクト"
+
+#: panels_kwin.cpp:468
+msgid "Compositor effects KWin runs while drawing windows. Turning one off frees GPU time."
+msgstr "KWinがウインドウの描画時に実行するコンポジタのエフェクトです。オフにすると、GPUの負荷が下がります。"
+
+#: panels_kwin.cpp:567
+msgid "No applications start automatically."
+msgstr "自動的に起動するアプリケーションはありません。"
+
+#: panels_kwin.cpp:568
+msgid "Applications listed here run when you log in. System entries come from /etc/xdg/autostart."
+msgstr "ここに表示されているアプリケーションは、ログイン時に実行されます。システムの項目は /etc/xdg/autostart から読み込まれます。"
+
+#: panels_kwin.cpp:581
+msgid "It no longer starts when you log in."
+msgstr "ログイン時に起動しなくなります。"
+
+#: panels_kwin.cpp:581
+msgid "Remove “"
+msgstr "削除: “"
+
+#: panels_kwin.cpp:609
+msgid "Add Application…"
+msgstr "アプリケーションを追加…"
+
+#: panels_kwin.cpp:620
+msgid "Couldn't add the login item"
+msgstr "ログイン項目を追加できませんでした"
+
+#: panels_kwin.cpp:631
+msgid "Applications that start when you sign in, from the user and system autostart folders."
+msgstr "サインイン時に起動するアプリケーションです。ユーザとシステムの自動起動フォルダから読み込まれます。"
+
+#: panels_network.cpp:56
+msgid "NetworkManager reported an error."
+msgstr "NetworkManagerがエラーを報告しました。"
+
+#: panels_network.cpp:137
+msgid "Strength"
+msgstr "強度"
+
+#: panels_network.cpp:182
+msgid "Network Name"
+msgstr "ネットワーク名"
+
+#: panels_network.cpp:183 panels_system.cpp:548
+msgid "Password"
+msgstr "パスワード"
+
+#: panels_network.cpp:184
+msgid "WPA/WPA2 Personal"
+msgstr "WPA/WPA2パーソナル"
+
+#: panels_network.cpp:184
+msgid "WPA3 Personal"
+msgstr "WPA3パーソナル"
+
+#: panels_network.cpp:185
+msgid "Join"
+msgstr "接続"
+
+#: panels_network.cpp:187
+msgid "Enter the password for “"
+msgstr "パスワードを入力: “"
+
+#: panels_network.cpp:192
+msgid "Security"
+msgstr "セキュリティ"
+
+#: panels_network.cpp:206
+msgid "Couldn't join “"
+msgstr "参加できませんでした: “"
+
+#: panels_network.cpp:233
+msgid "Signal"
+msgstr "信号"
+
+#: panels_network.cpp:236
+msgid "IPv4 Address"
+msgstr "IPv4アドレス"
+
+#: panels_network.cpp:237
+msgid "Router"
+msgstr "ルータ"
+
+#: panels_network.cpp:239
+msgid "IPv6 Address"
+msgstr "IPv6アドレス"
+
+#: panels_network.cpp:240
+msgid "Hardware Address"
+msgstr "ハードウェアアドレス"
+
+#: panels_network.cpp:243
+msgid "Connect automatically"
+msgstr "自動的に接続"
+
+#: panels_network.cpp:264
+msgid "Couldn't change Wi-Fi"
+msgstr "Wi-Fiを変更できませんでした"
+
+#: panels_network.cpp:343
+msgid "Airplane Mode"
+msgstr "機内モード"
+
+#: panels_network.cpp:343
+msgid "Turns off Wi-Fi, Bluetooth and mobile broadband"
+msgstr "Wi-Fi、Bluetooth、モバイルブロードバンドをオフにします"
+
+#: panels_network.cpp:421
+msgid "Connected"
+msgstr "接続済み"
+
+#: panels_network.cpp:425 panels_network.cpp:599
+msgid "Details"
+msgstr "詳細"
+
+#: panels_network.cpp:432
+msgid "Disconnect"
+msgstr "切断"
+
+#: panels_network.cpp:434
+msgid "Couldn't disconnect"
+msgstr "切断できませんでした"
+
+#: panels_network.cpp:440
+msgid "Enterprise network"
+msgstr "エンタープライズネットワーク"
+
+#: panels_network.cpp:441
+msgid "Networks that need a username and certificate (802.1X) can be set up with nm-connection-editor."
+msgstr "ユーザ名と証明書が必要なネットワーク（802.1X）は、nm-connection-editor で設定できます。"
+
+#: panels_network.cpp:453
+msgid "Forget"
+msgstr "削除"
+
+#: panels_network.cpp:455
+msgid "Forget “"
+msgstr "削除: “"
+
+#: panels_network.cpp:456
+msgid "Your computer will no longer join this network automatically, and its password is removed."
+msgstr "このコンピューターはこのネットワークに自動的に接続しなくなり、パスワードも削除されます。"
+
+#: panels_network.cpp:459
+msgid "Couldn't forget the network"
+msgstr "ネットワークを削除できませんでした"
+
+#: panels_network.cpp:462
+msgid "Auto-Join"
+msgstr "自動接続"
+
+#: panels_network.cpp:481
+msgid "No Wi-Fi adapter found"
+msgstr "Wi-Fiアダプタが見つかりません"
+
+#: panels_network.cpp:483
+msgid "Connected to “"
+msgstr "接続先: “"
+
+#: panels_network.cpp:485
+msgid "Not connected"
+msgstr "未接続"
+
+#: panels_network.cpp:511
+msgid "Scan"
+msgstr "スキャン"
+
+#: panels_network.cpp:512
+msgid "Join a hidden network"
+msgstr "非公開のネットワークに接続"
+
+#: panels_network.cpp:512
+msgid "Other…"
+msgstr "その他…"
+
+#: panels_network.cpp:513
+msgid "Known Networks"
+msgstr "既知のネットワーク"
+
+#: panels_network.cpp:513
+msgid "No saved networks are in range."
+msgstr "保存済みのネットワークは圏内にありません。"
+
+#: panels_network.cpp:514
+msgid "No networks found."
+msgstr "ネットワークが見つかりません。"
+
+#: panels_network.cpp:514
+msgid "Other Networks"
+msgstr "その他のネットワーク"
+
+#: panels_network.cpp:515
+msgid "No saved Wi-Fi networks."
+msgstr "保存済みのWi-Fiネットワークはありません。"
+
+#: panels_network.cpp:515
+msgid "Saved Networks"
+msgstr "保存済みのネットワーク"
+
+#: panels_network.cpp:516
+msgid "Networks this computer has joined before. Forgetting one removes its password."
+msgstr "このコンピューターが以前に接続したネットワークです。削除すると、そのパスワードも削除されます。"
+
+#: panels_network.cpp:523
+msgid "NetworkManager Isn't Running"
+msgstr "NetworkManagerが実行されていません"
+
+#: panels_network.cpp:524
+msgid "Wi-Fi settings need NetworkManager and its nmcli tool."
+msgstr "Wi-Fi設定にはNetworkManagerとnmcliツールが必要です。"
+
+#: panels_network.cpp:538
+msgid "Cable unplugged"
+msgstr "ケーブルが接続されていません"
+
+#: panels_network.cpp:540
+msgid "Not managed by NetworkManager"
+msgstr "NetworkManagerで管理されていません"
+
+#: panels_network.cpp:558
+msgid "Link Speed"
+msgstr "リンク速度"
+
+#: panels_network.cpp:570
+msgid "Import VPN Configuration…"
+msgstr "VPN設定を読み込む…"
+
+#: panels_network.cpp:594
+msgid "Couldn't change the wired connection"
+msgstr "有線接続を変更できませんでした"
+
+#: panels_network.cpp:604
+msgid "Ethernet ("
+msgstr "Ethernet ("
+
+#: panels_network.cpp:618
+msgid "Couldn't change “"
+msgstr "変更できませんでした: “"
+
+#: panels_network.cpp:624
+msgid "The VPN configuration is deleted from this computer."
+msgstr "VPN設定がこのコンピューターから削除されます。"
+
+#: panels_network.cpp:627
+msgid "Couldn't remove the VPN"
+msgstr "VPNを削除できませんでした"
+
+#: panels_network.cpp:642
+msgid "VPN Configurations"
+msgstr "VPN設定"
+
+#: panels_network.cpp:648
+msgid "Couldn't import the VPN"
+msgstr "VPNを読み込めませんでした"
+
+#: panels_network.cpp:657
+msgid "Host"
+msgstr "ホスト"
+
+#: panels_network.cpp:658
+msgid "Port"
+msgstr "ポート"
+
+#: panels_network.cpp:686
+msgid "SOCKS Host"
+msgstr "SOCKSホスト"
+
+#: panels_network.cpp:687
+msgid "Ignored Hosts"
+msgstr "除外するホスト"
+
+#: panels_network.cpp:707
+msgid "No wired network adapters."
+msgstr "有線ネットワークアダプタはありません。"
+
+#: panels_network.cpp:707
+msgid "Wired"
+msgstr "有線"
+
+#: panels_network.cpp:708
+msgid "No VPN connections."
+msgstr "VPN接続はありません。"
+
+#: panels_network.cpp:708
+msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
+msgstr "OpenVPN（.ovpn）とWireGuard（.conf）のファイルを読み込めます。"
+
+#: panels_network.cpp:716
+msgid "Network settings need NetworkManager and its nmcli tool."
+msgstr "ネットワーク設定にはNetworkManagerとnmcliツールが必要です。"
+
+#: panels_network.cpp:771
+msgid "Bluetooth service not available"
+msgstr "Bluetoothサービスを利用できません"
+
+#: panels_network.cpp:809
+msgid "Powered"
+msgstr "電源オン"
+
+#: panels_network.cpp:810
+msgid "Discovering"
+msgstr "検出中"
+
+#: panels_network.cpp:821
+msgid "Paired"
+msgstr "ペアリング済み"
+
+#: panels_network.cpp:842
+msgid "Blocked"
+msgstr "ブロック済み"
+
+#: panels_network.cpp:859
+msgid "Couldn't change Bluetooth"
+msgstr "Bluetoothを変更できませんでした"
+
+#: panels_network.cpp:884
+msgid "Couldn't remove the device"
+msgstr "デバイスを削除できませんでした"
+
+#: panels_network.cpp:890
+msgid "Not Connected"
+msgstr "未接続"
+
+#: panels_network.cpp:891
+msgid "% battery"
+msgstr "% バッテリー"
+
+#: panels_network.cpp:900 panels_system.cpp:1099 panels_system.cpp:1112
+#: panels_system.cpp:1125
+msgid "Connect"
+msgstr "接続"
+
+#: panels_network.cpp:900
+msgid "Couldn't connect"
+msgstr "接続できませんでした"
+
+#: panels_network.cpp:910
+msgid "Forget This Device…"
+msgstr "このデバイスを削除…"
+
+#: panels_network.cpp:912
+msgid "You'll need to pair it again to use it with this computer."
+msgstr "このコンピューターで使用するには、もう一度ペアリングが必要です。"
+
+#: panels_network.cpp:919
+msgid "Couldn't pair"
+msgstr "ペアリングできませんでした"
+
+#: panels_network.cpp:920
+msgid "Trusted"
+msgstr "信頼済み"
+
+#: panels_network.cpp:921
+msgid "Paired, but couldn't connect"
+msgstr "ペアリングしましたが、接続できませんでした"
+
+#: panels_network.cpp:924
+msgid "Pair"
+msgstr "ペアリング"
+
+#: panels_network.cpp:933
+msgid "No Bluetooth adapter found"
+msgstr "Bluetoothアダプタが見つかりません"
+
+#: panels_network.cpp:935
+msgid "Discoverable as “"
+msgstr "検出可能な名前: “"
+
+#: panels_network.cpp:963
+msgid "My Devices"
+msgstr "自分のデバイス"
+
+#: panels_network.cpp:963
+msgid "No devices are paired with this computer."
+msgstr "このコンピューターとペアリングされているデバイスはありません。"
+
+#: panels_network.cpp:964
+msgid "Looking for devices…"
+msgstr "デバイスを探しています…"
+
+#: panels_network.cpp:964
+msgid "Nearby Devices"
+msgstr "近くのデバイス"
+
+#: panels_network.cpp:965
+msgid "Devices appear here when they are in pairing mode."
+msgstr "デバイスがペアリングモードになると、ここに表示されます。"
+
+#: panels_network.cpp:972
+msgid "Bluetooth Isn't Available"
+msgstr "Bluetoothを利用できません"
+
+#: panels_network.cpp:973
+msgid "The BlueZ service (bluetoothd) isn't installed or running."
+msgstr "BlueZサービス（bluetoothd）がインストールされていないか、実行されていません。"
+
+#: panels_printing.cpp:201
+msgid "Held"
+msgstr "保留中"
+
+#: panels_printing.cpp:202
+msgid "Printing"
+msgstr "プリント中"
+
+#: panels_printing.cpp:205
+msgid "Aborted"
+msgstr "中止"
+
+#: panels_printing.cpp:206
+msgid "Completed"
+msgstr "完了"
+
+#: panels_printing.cpp:215
+msgid "Paused"
+msgstr "一時停止中"
+
+#: panels_printing.cpp:215
+msgid "Ready"
+msgstr "準備完了"
+
+#: panels_printing.cpp:226
+msgid "Untitled job"
+msgstr "名称未設定のジョブ"
+
+#: panels_printing.cpp:229
+msgid "Cancel Job"
+msgstr "ジョブをキャンセル"
+
+#: panels_printing.cpp:245
+msgid "Print queues managed by CUPS and the documents waiting in them."
+msgstr "CUPSで管理されているプリントキューと、そこで待機している書類です。"
+
+#: panels_printing.cpp:265
+msgid "Printers"
+msgstr "プリンタ"
+
+#: panels_printing.cpp:298 panels_printing.cpp:300 volumes.cpp:115
+msgid "Model"
+msgstr "モデル"
+
+#: panels_printing.cpp:298
+msgid "Unknown printer"
+msgstr "不明なプリンタ"
+
+#: panels_printing.cpp:301
+msgid "Status"
+msgstr "状態"
+
+#: panels_printing.cpp:305
+msgid "Current default"
+msgstr "現在のデフォルト"
+
+#: panels_printing.cpp:305 panels_printing.cpp:313
+msgid "Default Printer"
+msgstr "デフォルトのプリンタ"
+
+#: panels_printing.cpp:307
+msgid "Make Default"
+msgstr "デフォルトにする"
+
+#: panels_printing.cpp:313
+msgid "New jobs go here unless another printer is chosen"
+msgstr "別のプリンタを選択しない限り、新しいジョブはここに送られます"
+
+#: panels_printing.cpp:317
+msgid "Pause"
+msgstr "一時停止"
+
+#: panels_printing.cpp:322
+msgid "Couldn't change the printer"
+msgstr "プリンタを変更できませんでした"
+
+#: panels_printing.cpp:326
+msgid "A paused printer keeps jobs in the queue"
+msgstr "一時停止中のプリンタは、ジョブをキューに保持します"
+
+#: panels_printing.cpp:326
+msgid "Accept New Jobs"
+msgstr "新しいジョブを受け付ける"
+
+#: panels_printing.cpp:329
+msgid "Cancel All Jobs"
+msgstr "すべてのジョブをキャンセル"
+
+#: panels_printing.cpp:331
+msgid "Cancel Jobs"
+msgstr "ジョブをキャンセル"
+
+#: panels_printing.cpp:331
+msgid "Cancel all jobs for “"
+msgstr "すべてのジョブをキャンセル: “"
+
+#: panels_printing.cpp:331
+msgid "Queued documents are discarded."
+msgstr "キューにある書類は破棄されます。"
+
+#: panels_printing.cpp:347
+msgid "Waiting and printing documents for this printer."
+msgstr "このプリンタで待機中およびプリント中の書類です。"
+
+#: panels_printing.cpp:353
+msgid "Refresh"
+msgstr "更新"
+
+#: panels_printing.cpp:354
+msgid "No printers are configured."
+msgstr "設定されているプリンタはありません。"
+
+#: panels_printing.cpp:355
+msgid "Printers added with CUPS or the desktop's printer tool appear here."
+msgstr "CUPSまたはデスクトップのプリンタツールで追加したプリンタが、ここに表示されます。"
+
+#: panels_printing.cpp:356
+msgid "No documents are waiting."
+msgstr "待機中の書類はありません。"
+
+#: panels_printing.cpp:356
+msgid "Print Jobs"
+msgstr "プリントジョブ"
+
+#: panels_printing.cpp:357
+msgid "Jobs appear here while they are queued or printing."
+msgstr "ジョブは、キューにある間またはプリント中に、ここに表示されます。"
+
+#: panels_printing.cpp:365
+msgid "Printing Isn't Available"
+msgstr "プリントを利用できません"
+
+#: panels_printing.cpp:366
+msgid "Install the CUPS client library (libcups) to manage printers here."
+msgstr "ここでプリンタを管理するには、CUPSクライアントライブラリ（libcups）をインストールしてください。"
+
+#: panels_system.cpp:55
+msgid "Automatic Screen Lock"
+msgstr "画面の自動ロック"
+
+#: panels_system.cpp:55
+msgid "Locks the screen when it turns off"
+msgstr "画面がオフになると、画面をロックします"
+
+#: panels_system.cpp:56
+msgid "Lock Delay"
+msgstr "ロックまでの時間"
+
+#: panels_system.cpp:57
+msgid "When the Screen Turns Off"
+msgstr "画面がオフになったとき"
+
+#: panels_system.cpp:59
+msgid "Blank Screen Delay"
+msgstr "画面オフまでの時間"
+
+#: panels_system.cpp:66
+msgid "Blocks new USB devices while the screen is locked"
+msgstr "画面のロック中は、新しいUSBデバイスをブロックします"
+
+#: panels_system.cpp:66
+msgid "USB Protection"
+msgstr "USB保護"
+
+#: panels_system.cpp:72 panels_system.cpp:542
+msgid "Touch ID & Face ID"
+msgstr "Touch IDとFace ID"
+
+#: panels_system.cpp:76
+msgid "Location"
+msgstr "場所"
+
+#: panels_system.cpp:76
+msgid "Location Services"
+msgstr "位置情報サービス"
+
+#: panels_system.cpp:77
+msgid "Apps can determine where you are, with your permission"
+msgstr "許可した場合に限り、アプリがあなたの現在地を特定できます"
+
+#: panels_system.cpp:78
+msgid "Camera & Microphone"
+msgstr "カメラとマイク"
+
+#: panels_system.cpp:79
+msgid "Apps can use the camera"
+msgstr "アプリがカメラを使用できます"
+
+#: panels_system.cpp:79
+msgid "Camera Access"
+msgstr "カメラへのアクセス"
+
+#: panels_system.cpp:80
+msgid "Apps can use the microphone"
+msgstr "アプリがマイクを使用できます"
+
+#: panels_system.cpp:80
+msgid "Microphone Access"
+msgstr "マイクへのアクセス"
+
+#: panels_system.cpp:82
+msgid "Remember recently used files"
+msgstr "最近使ったファイルを記憶"
+
+#: panels_system.cpp:83
+msgid "Keep History"
+msgstr "履歴を保持"
+
+#: panels_system.cpp:84
+msgid "Forever"
+msgstr "無期限"
+
+#: panels_system.cpp:86
+msgid "Trash & Temporary Files"
+msgstr "ゴミ箱と一時ファイル"
+
+#: panels_system.cpp:87
+msgid "Automatically Delete Trash Content"
+msgstr "ゴミ箱の内容を自動的に削除"
+
+#: panels_system.cpp:88
+msgid "Automatically Delete Temporary Files"
+msgstr "一時ファイルを自動的に削除"
+
+#: panels_system.cpp:89
+msgid "Delete After"
+msgstr "削除するまでの期間"
+
+#: panels_system.cpp:93
+msgid "Automatic Problem Reporting"
+msgstr "問題の自動報告"
+
+#: panels_system.cpp:93
+msgid "Diagnostics"
+msgstr "診断"
+
+#: panels_system.cpp:94
+msgid "Send reports of technical problems to the distributor"
+msgstr "技術的な問題の報告をディストリビュータに送信します"
+
+#: panels_system.cpp:125
+msgid "Screen time and break reminders need GNOME 48 or later."
+msgstr "スクリーンタイムと休憩のリマインダーには、GNOME 48以降が必要です。"
+
+#: panels_system.cpp:125
+msgid "Wellbeing Isn't Available"
+msgstr "ウェルビーイングを利用できません"
+
+#: panels_system.cpp:129
+msgid "Every "
+msgstr "間隔: "
+
+#: panels_system.cpp:132
+msgid "Healthy screen habits: daily limits and regular breaks."
+msgstr "健全な画面の使い方のために、1日の制限と定期的な休憩を設定します。"
+
+#: panels_system.cpp:132
+msgid "Wellbeing"
+msgstr "ウェルビーイング"
+
+#: panels_system.cpp:133
+msgid "Screen Time"
+msgstr "スクリーンタイム"
+
+#: panels_system.cpp:134
+msgid "Record how long the screen is used"
+msgstr "画面を使用した時間を記録します"
+
+#: panels_system.cpp:134
+msgid "Screen Time History"
+msgstr "スクリーンタイムの履歴"
+
+#: panels_system.cpp:135
+msgid "A reminder when the limit is reached"
+msgstr "制限に達したときにリマインドします"
+
+#: panels_system.cpp:135
+msgid "Daily Limit"
+msgstr "1日の制限"
+
+#: panels_system.cpp:136
+msgid "Limit"
+msgstr "制限"
+
+#: panels_system.cpp:137
+msgid "Grayscale"
+msgstr "グレースケール"
+
+#: panels_system.cpp:137
+msgid "Turn the screen gray once the limit is reached"
+msgstr "制限に達すると、画面をグレーにします"
+
+#: panels_system.cpp:138
+msgid "Break Reminders"
+msgstr "休憩のリマインダー"
+
+#: panels_system.cpp:139
+msgid "Eyesight Reminders"
+msgstr "目の休憩のリマインダー"
+
+#: panels_system.cpp:139
+msgid "Look away from the screen regularly"
+msgstr "定期的に画面から目を離します"
+
+#: panels_system.cpp:140
+msgid "Eyesight Breaks"
+msgstr "目の休憩"
+
+#: panels_system.cpp:141
+msgid "Get up and move around"
+msgstr "立ち上がって体を動かします"
+
+#: panels_system.cpp:141
+msgid "Movement Reminders"
+msgstr "運動のリマインダー"
+
+#: panels_system.cpp:142
+msgid "Movement Breaks"
+msgstr "運動の休憩"
+
+#: panels_system.cpp:143
+msgid "Play a sound when a break starts"
+msgstr "休憩が始まるときにサウンドを再生します"
+
+#: panels_system.cpp:246
+msgid "Couldn't change the language"
+msgstr "言語を変更できませんでした"
+
+#: panels_system.cpp:249
+msgid "Search Languages"
+msgstr "言語を検索"
+
+#: panels_system.cpp:258
+msgid "Same as Language"
+msgstr "言語に合わせる"
+
+#: panels_system.cpp:266
+msgid "Search Formats"
+msgstr "形式を検索"
+
+#: panels_system.cpp:291
+msgid "Your Account"
+msgstr "あなたのアカウント"
+
+#: panels_system.cpp:292 panels_system.cpp:328
+msgid "Language"
+msgstr "言語"
+
+#: panels_system.cpp:293
+msgid "Takes effect the next time you log in"
+msgstr "次回のログイン時に有効になります"
+
+#: panels_system.cpp:294
+msgid "Formats"
+msgstr "形式"
+
+#: panels_system.cpp:295
+msgid "Dates, times, numbers and currency"
+msgstr "日付、時刻、数値、通貨"
+
+#: panels_system.cpp:301
+msgid "Locale"
+msgstr "ロケール"
+
+#: panels_system.cpp:306
+msgid "Use My Settings"
+msgstr "自分の設定を使用"
+
+#: panels_system.cpp:311
+msgid "Change the system language?"
+msgstr "システムの言語を変更しますか？"
+
+#: panels_system.cpp:312
+msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
+msgstr "ログイン画面と新しいアカウントで、あなたの言語と形式が使用されます。この操作には管理者権限が必要です。"
+
+#: panels_system.cpp:313
+msgid "Change"
+msgstr "変更"
+
+#: panels_system.cpp:323
+msgid "Couldn't change the system language"
+msgstr "システムの言語を変更できませんでした"
+
+#: panels_system.cpp:327
+msgid "Login Screen"
+msgstr "ログイン画面"
+
+#: panels_system.cpp:329
+msgid "Keyboard Layout"
+msgstr "キーボードレイアウト"
+
+#: panels_system.cpp:331
+msgid "Used before anyone logs in and for new users."
+msgstr "誰かがログインする前と、新しいユーザに使用されます。"
+
+#: panels_system.cpp:349
+msgid "Couldn't change automatic time"
+msgstr "時刻の自動設定を変更できませんでした"
+
+#: panels_system.cpp:367 panels_system.cpp:376
+msgid "Automatic Date & Time"
+msgstr "日付と時刻を自動設定"
+
+#: panels_system.cpp:367
+msgid "Requires internet access"
+msgstr "インターネットへのアクセスが必要です"
+
+#: panels_system.cpp:368 panels_system.cpp:379
+msgid "Time Zone"
+msgstr "タイムゾーン"
+
+#: panels_system.cpp:370
+msgid "The clock format follows Region & Language; right-click the panel clock for more options."
+msgstr "時計の形式は「地域と言語」に従います。パネルの時計を右クリックすると、その他のオプションが表示されます。"
+
+#: panels_system.cpp:377
+msgid "Automatic Time Zone"
+msgstr "タイムゾーンを自動設定"
+
+#: panels_system.cpp:378
+msgid "Requires location services"
+msgstr "位置情報サービスが必要です"
+
+#: panels_system.cpp:381
+msgid "Clock & Calendar"
+msgstr "時計とカレンダー"
+
+#: panels_system.cpp:382
+msgid "AM / PM"
+msgstr "午前 / 午後"
+
+#: panels_system.cpp:382
+msgid "Time Format"
+msgstr "時刻の形式"
+
+#: panels_system.cpp:383
+msgid "In the top bar clock"
+msgstr "トップバーの時計"
+
+#: panels_system.cpp:383
+msgid "Week Day"
+msgstr "曜日"
+
+#: panels_system.cpp:384
+msgid "Date"
+msgstr "日付"
+
+#: panels_system.cpp:385
+msgid "Seconds"
+msgstr "秒"
+
+#: panels_system.cpp:386
+msgid "In the calendar"
+msgstr "カレンダー内"
+
+#: panels_system.cpp:386
+msgid "Week Numbers"
+msgstr "週番号"
+
+#: panels_system.cpp:387
+msgid "First Day of the Week"
+msgstr "週の始まりの曜日"
+
+#: panels_system.cpp:388
+msgid "Language Default"
+msgstr "言語のデフォルト"
+
+#: panels_system.cpp:388
+msgid "Monday"
+msgstr "月曜日"
+
+#: panels_system.cpp:388
+msgid "Sunday"
+msgstr "日曜日"
+
+#: panels_system.cpp:389
+msgid "Saturday"
+msgstr "土曜日"
+
+#: panels_system.cpp:398
+msgid "timedated is not available"
+msgstr "timedated を利用できません"
+
+#: panels_system.cpp:401
+msgid "Timezone"
+msgstr "タイムゾーン"
+
+#: panels_system.cpp:413
+msgid "Couldn't list time zones"
+msgstr "タイムゾーンの一覧を取得できませんでした"
+
+#: panels_system.cpp:424
+msgid "Couldn't change the time zone"
+msgstr "タイムゾーンを変更できませんでした"
+
+#: panels_system.cpp:427
+msgid "Search Cities and Regions"
+msgstr "都市と地域を検索"
+
+#: panels_system.cpp:453
+msgid "Invalid date"
+msgstr "日付が正しくありません"
+
+#: panels_system.cpp:453
+msgid "Use the form 2025-01-31 18:30."
+msgstr "2025-01-31 18:30 の形式で入力してください。"
+
+#: panels_system.cpp:461
+msgid "Couldn't set the time"
+msgstr "時刻を設定できませんでした"
+
+#: panels_system.cpp:474
+msgid "YYYY-MM-DD HH:MM"
+msgstr "YYYY-MM-DD HH:MM"
+
+#: panels_system.cpp:530
+msgid "Couldn't change automatic login"
+msgstr "自動ログインを変更できませんでした"
+
+#: panels_system.cpp:545
+msgid "Account & Password"
+msgstr "アカウントとパスワード"
+
+#: panels_system.cpp:547
+msgid "Automatic Login"
+msgstr "自動ログイン"
+
+#: panels_system.cpp:547
+msgid "Log in without a password at startup"
+msgstr "起動時にパスワードなしでログインします"
+
+#: panels_system.cpp:549
+msgid "Biometrics & Presence"
+msgstr "生体認証と在席検出"
+
+#: panels_system.cpp:566
+msgid " · Administrator"
+msgstr " · 管理者"
+
+#: panels_system.cpp:566
+msgid " · Standard account"
+msgstr " · 標準アカウント"
+
+#: panels_system.cpp:572
+msgid "Administrator"
+msgstr "管理者"
+
+#: panels_system.cpp:572
+msgid "Standard"
+msgstr "標準"
+
+#: panels_system.cpp:608
+msgid "Couldn't change your name"
+msgstr "名前を変更できませんでした"
+
+#: panels_system.cpp:619
+msgid "Couldn't change your picture"
+msgstr "写真を変更できませんでした"
+
+#: panels_system.cpp:643
+msgid "Full Name"
+msgstr "フルネーム"
+
+#: panels_system.cpp:645
+msgid "Change Picture…"
+msgstr "写真を変更…"
+
+#: panels_system.cpp:647
+msgid "Account Type"
+msgstr "アカウントの種類"
+
+#: panels_system.cpp:649
+msgid "Change Password…"
+msgstr "パスワードを変更…"
+
+#: panels_system.cpp:651
+msgid "No other users."
+msgstr "ほかのユーザはいません。"
+
+#: panels_system.cpp:659
+msgid "Accounts Service Isn't Running"
+msgstr "アカウントサービスが実行されていません"
+
+#: panels_system.cpp:660
+msgid "User settings need the accountsservice daemon."
+msgstr "ユーザ設定にはaccountsserviceデーモンが必要です。"
+
+#: panels_system.cpp:776 panels_system.cpp:828
+msgid "Device Name"
+msgstr "デバイス名"
+
+#: panels_system.cpp:819
+msgid "Copy System Details"
+msgstr "システムの詳細をコピー"
+
+#: panels_system.cpp:829
+msgid "Hardware"
+msgstr "ハードウェア"
+
+#: panels_system.cpp:830
+msgid "Software"
+msgstr "ソフトウェア"
+
+#: panels_system.cpp:882
+msgid "Internet & Cloud Accounts"
+msgstr "インターネットとクラウドのアカウント"
+
+#: panels_system.cpp:883
+msgid "Configure your service accounts and cloud storage to sync your data."
+msgstr "データを同期するために、サービスのアカウントとクラウドストレージを設定します。"
+
+#: panels_system.cpp:1042
+msgid "Open in Finder"
+msgstr "Finderで開く"
+
+#: panels_system.cpp:1050
+msgid "Unlink"
+msgstr "リンク解除"
+
+#: panels_system.cpp:1086
+msgid "No accounts or drives currently linked."
+msgstr "現在リンクされているアカウントやドライブはありません。"
+
+#: panels_system.cpp:1095
+msgid "Google"
+msgstr "Google"
+
+#: panels_system.cpp:1096
+msgid "Mail, Contacts, Calendars and Documents"
+msgstr "メール、連絡先、カレンダー、書類"
+
+#: panels_system.cpp:1108
+msgid "Microsoft 365"
+msgstr "Microsoft 365"
+
+#: panels_system.cpp:1109
+msgid "OneDrive, Outlook, Calendars and Contacts"
+msgstr "OneDrive、Outlook、カレンダー、連絡先"
+
+#: panels_system.cpp:1121
+msgid "Nextcloud / ownCloud"
+msgstr "Nextcloud / ownCloud"
+
+#: panels_system.cpp:1122
+msgid "Files, Calendars, Contacts and Tasks"
+msgstr "ファイル、カレンダー、連絡先、タスク"
+
+#: panels_system.cpp:1134
+msgid "Microsoft Exchange"
+msgstr "Microsoft Exchange"
+
+#: panels_system.cpp:1135
+msgid "Corporate Exchange and Office 365 server"
+msgstr "企業のExchangeおよびOffice 365サーバ"
+
+#: panels_system.cpp:1147
+msgid "IMAP and SMTP Mail"
+msgstr "IMAPおよびSMTPメール"
+
+#: panels_system.cpp:1148
+msgid "Standard email servers"
+msgstr "標準的なメールサーバ"
+
+#: panels_system.cpp:1160
+msgid "Enterprise Login (Kerberos)"
+msgstr "エンタープライズログイン（Kerberos）"
+
+#: panels_system.cpp:1161
+msgid "Corporate and institutional networks"
+msgstr "企業や団体のネットワーク"
+
+#: panels_system.cpp:1164
+msgid "Sign In"
+msgstr "サインイン"
+
+#: panels_system.cpp:1183
+msgid "Pulsar Cloud Assistant (70+ Providers)"
+msgstr "Pulsar Cloudアシスタント（70以上のプロバイダ）"
+
+#: panels_system.cpp:1184
+msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
+msgstr "ターミナル不要の、Liquid Glassインターフェイスによるダイナミックなビジュアル設定ツール"
+
+#: panels_system.cpp:1196
+msgid "Google Drive (Pulsar Cloud)"
+msgstr "Google Drive（Pulsar Cloud）"
+
+#: panels_system.cpp:1197
+msgid "Mount at ~/Cloud/google-drive via rclone"
+msgstr "rclone経由で ~/Cloud/google-drive にマウントします"
+
+#: panels_system.cpp:1209
+msgid "Microsoft OneDrive (Pulsar Cloud)"
+msgstr "Microsoft OneDrive（Pulsar Cloud）"
+
+#: panels_system.cpp:1210
+msgid "Mount at ~/Cloud/onedrive via rclone"
+msgstr "rclone経由で ~/Cloud/onedrive にマウントします"
+
+#: panels_system.cpp:1222
+msgid "Dropbox (Pulsar Cloud)"
+msgstr "Dropbox（Pulsar Cloud）"
+
+#: panels_system.cpp:1223
+msgid "Mount at ~/Cloud/dropbox via rclone"
+msgstr "rclone経由で ~/Cloud/dropbox にマウントします"
+
+#: panels_system.cpp:1235
+msgid "Apple iCloud Drive (Pulsar Cloud)"
+msgstr "Apple iCloud Drive（Pulsar Cloud）"
+
+#: panels_system.cpp:1236
+msgid "Mount at ~/Cloud/icloud via rclone"
+msgstr "rclone経由で ~/Cloud/icloud にマウントします"
+
+#: panels_system.cpp:1248
+msgid "Rclone Web Dashboard"
+msgstr "Rclone Webダッシュボード"
+
+#: panels_system.cpp:1249
+msgid "Manage and authorize all drives in web interface"
+msgstr "Webインターフェイスで、すべてのドライブを管理して認証します"
+
+#: panels_system.cpp:1269
+msgid "Linked Accounts & Drives"
+msgstr "リンクされたアカウントとドライブ"
+
+#: panels_system.cpp:1271
+msgid "Service Accounts (GNOME Online Accounts)"
+msgstr "サービスアカウント（GNOMEオンラインアカウント）"
+
+#: panels_system.cpp:1273
+msgid "Cloud Drives (Pulsar Cloud / Rclone)"
+msgstr "クラウドドライブ（Pulsar Cloud / Rclone）"
+
+#: tag_manager.cpp:44
+msgid "Red"
+msgstr "レッド"
+
+#: tag_manager.cpp:45
+msgid "Orange"
+msgstr "オレンジ"
+
+#: tag_manager.cpp:46
+msgid "Yellow"
+msgstr "イエロー"
+
+#: tag_manager.cpp:47
+msgid "Green"
+msgstr "グリーン"
+
+#: tag_manager.cpp:48
+msgid "Blue"
+msgstr "ブルー"
+
+#: tag_manager.cpp:49
+msgid "Purple"
+msgstr "パープル"
+
+#: tag_manager.cpp:50
+msgid "Gray"
+msgstr "グレー"
+
+#: theme.cpp:176
+msgid "Graphite"
+msgstr "グラファイト"
+
+#: toolbar.cpp:148
+msgid "More Actions"
+msgstr "その他のアクション"
+
+#: ui.cpp:21
+msgid "Not available on this system"
+msgstr "このシステムでは利用できません"
+
+#: ui.cpp:23
+msgid "Locked or not writable"
+msgstr "ロックされているか、書き込みできません"
+
+#: ui.cpp:23
+msgid "Read-only mode"
+msgstr "読み出し専用モード"
+
+#: ui.cpp:471
+msgid "Read-only mode — system settings will not be changed"
+msgstr "読み出し専用モード — システム設定は変更されません"
+
+#: ui.cpp:543
+msgid "No Results"
+msgstr "結果なし"
+
+#: views.cpp:737
+msgid "Information"
+msgstr "情報"
+
+#: views.cpp:744
+msgid "Dimensions"
+msgstr "寸法"
+
+#: volumes.cpp:30
+msgid "Cannot connect to disk service."
+msgstr "ディスクサービスに接続できません。"
+
+#: volumes.cpp:49 volumes.cpp:78 volumes.cpp:154
+msgid "The device is disconnected. Please reconnect and try again."
+msgstr "デバイスが切断されています。再接続してから、もう一度お試しください。"
+
+#: volumes.cpp:53
+msgid "This disk cannot be safely ejected."
+msgstr "このディスクは安全に取り出せません。"
+
+#: volumes.cpp:60
+msgid "This device contains a system partition in use and cannot be ejected."
+msgstr "このデバイスには使用中のシステムパーティションが含まれているため、取り出せません。"
+
+#: volumes.cpp:73
+msgid "The device is busy. Please close any files or apps using it and try again."
+msgstr "デバイスは使用中です。使用しているファイルやアプリを閉じてから、もう一度お試しください。"
+
+#: volumes.cpp:75
+msgid "Authentication is required to perform this action."
+msgstr "この操作を実行するには、認証が必要です。"
+
+#: volumes.cpp:77
+msgid "Disk service is unavailable. Please install and start UDisks2."
+msgstr "ディスクサービスを利用できません。UDisks2をインストールして起動してください。"
+
+#: volumes.cpp:79
+msgid "The file system or operation is not supported."
+msgstr "このファイルシステムまたは操作はサポートされていません。"
+
+#: volumes.cpp:80
+msgid "Disk operation failed. Please check the connection."
+msgstr "ディスク操作に失敗しました。接続を確認してください。"
+
+#: volumes.cpp:116
+msgid "Untitled Disk"
+msgstr "名称未設定ディスク"
+
+#: volumes.cpp:156
+msgid "This partition cannot be mounted."
+msgstr "このパーティションはマウントできません。"
+
+#: widgets.cpp:485
+msgid "Inspect…"
+msgstr "調べる…"
+
+#: widgets.cpp:496
+msgid "Copy PID"
+msgstr "PIDをコピー"
+
+#: widgets.cpp:499
+msgid "Copy Command"
+msgstr "コマンドをコピー"

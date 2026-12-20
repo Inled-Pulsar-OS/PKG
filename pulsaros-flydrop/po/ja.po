@@ -1,0 +1,516 @@
+# Machine translation: review welcome
+# Translations for flydrop (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the flydrop package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: flydrop\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/flydrop:62
+msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
+msgstr "FlyDrop - Pulsar OS 向けの LocalSend と AirDrop"
+
+#: usr/bin/flydrop:66
+msgid "Send files or clipboard"
+msgstr "ファイルまたはクリップボードを送信"
+
+#: usr/bin/flydrop:67
+msgid "Paths of the files to send (optional)"
+msgstr "送信するファイルのパス（任意）"
+
+#: usr/bin/flydrop:68 usr/bin/flydrop:73
+msgid "IP or ID of the recipient (optional)"
+msgstr "受信者のIPまたはID（任意）"
+
+#: usr/bin/flydrop:71
+msgid "Send text"
+msgstr "テキストを送信"
+
+#: usr/bin/flydrop:72
+msgid "Text to send"
+msgstr "送信するテキスト"
+
+#: usr/bin/flydrop:76
+msgid "Open the settings window"
+msgstr "設定ウインドウを開く"
+
+#: usr/bin/flydrop:79
+msgid "List detected devices"
+msgstr "検出されたデバイスを一覧表示"
+
+#: usr/bin/flydrop:82
+msgid "Scan the local network"
+msgstr "ローカルネットワークをスキャン"
+
+#: usr/bin/flydrop:85
+msgid "Run the daemon in the foreground"
+msgstr "デーモンをフォアグラウンドで実行"
+
+#: usr/bin/flydrop:138
+msgid "Error: none of the specified files exist."
+msgstr "エラー: 指定されたファイルはどれも存在しません。"
+
+#: usr/bin/flydrop:159
+#, python-brace-format
+msgid "Sending {count} file to {target}..."
+msgid_plural "Sending {count} files to {target}..."
+msgstr[0] "{target}に{count}個のファイルを送信中…"
+
+#: usr/bin/flydrop:171
+#, python-brace-format
+msgid "Sending text to {target}..."
+msgstr "{target}にテキストを送信中…"
+
+#: usr/bin/flydrop:186
+#, python-brace-format
+msgid "--- FlyDrop / LocalSend device detected ({count}) ---"
+msgid_plural "--- FlyDrop / LocalSend devices detected ({count}) ---"
+msgstr[0] "--- 検出された FlyDrop / LocalSend デバイス（{count}台）---"
+
+#: usr/bin/flydrop:197
+msgid "Network scan started via UDP multicast..."
+msgstr "UDPマルチキャストによるネットワークスキャンを開始しました…"
+
+#: usr/share/applications/es.pulsaros.FlyDrop.desktop:2
+msgid "FlyDrop"
+msgstr "FlyDrop"
+
+#: usr/share/applications/es.pulsaros.FlyDrop.desktop:3
+msgid "File Transfer"
+msgstr "ファイル転送"
+
+#: usr/share/applications/es.pulsaros.FlyDrop.desktop:4
+msgid "Send and receive files seamlessly across devices with AirDrop & LocalSend protocol"
+msgstr "AirDrop と LocalSend のプロトコルで、デバイス間でファイルをシームレスに送受信します"
+
+#: usr/share/applications/es.pulsaros.FlyDrop.desktop:10
+msgid "airdrop;localsend;share;files;transfer;flydrop;send;receive;"
+msgstr "airdrop;localsend;共有;ファイル;転送;flydrop;送信;受信;"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:62
+#: usr/share/flydrop/ui/transfer_window.py:331
+msgid "no data"
+msgstr "データなし"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:63
+msgid "No data from the device. Is the phone screen on?"
+msgstr "デバイスからデータがありません。スマートフォンの画面はオンになっていますか？"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:317
+#: usr/share/flydrop/ui/send_dialog.py:60
+#: usr/share/flydrop/ui/send_dialog.py:77
+msgid "Send..."
+msgstr "送信…"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:324
+msgid "Receive without asking"
+msgstr "確認せずに受信"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:333
+msgid "Open Downloads"
+msgstr "ダウンロードを開く"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:338
+msgid "Settings..."
+msgstr "設定…"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:346
+msgid "Quit"
+msgstr "終了"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:414
+msgid "LocalSend device"
+msgstr "LocalSend デバイス"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:416
+msgid "File"
+msgstr "ファイル"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:473
+#: usr/share/flydrop/daemon/flydrop_daemon.py:610
+#: usr/share/flydrop/daemon/flydrop_daemon.py:699
+#: usr/share/flydrop/ui/send_dialog.py:288
+#: usr/share/flydrop/ui/settings_dialog.py:205
+#: usr/share/flydrop/ui/transfer_window.py:424
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:71
+msgid "Device"
+msgstr "デバイス"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:473
+msgid "Remote device"
+msgstr "リモートデバイス"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:474
+msgid "Receiving files..."
+msgstr "ファイルを受信中…"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:611
+#, python-brace-format
+msgid "{count} file"
+msgid_plural "{count} files"
+msgstr[0] "{count}個のファイル"
+
+#: usr/share/flydrop/daemon/flydrop_daemon.py:700
+#, python-brace-format
+msgid "Text ({count} character)"
+msgid_plural "Text ({count} characters)"
+msgstr[0] "テキスト（{count}文字）"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:586
+msgid "Transfer completed"
+msgstr "転送が完了しました"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:599
+#, python-brace-format
+msgid "No data from the device for {seconds} s. Is the phone screen on?"
+msgstr "デバイスから{seconds}秒間データがありません。スマートフォンの画面はオンになっていますか？"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:621
+msgid "Transfer cancelled"
+msgstr "転送がキャンセルされました"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:676
+msgid "There are no valid files to send"
+msgstr "送信できる有効なファイルがありません"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:766
+#: usr/share/flydrop/daemon/localsend_protocol.py:939
+msgid "The recipient declined the transfer"
+msgstr "受信者が転送を拒否しました"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:776
+#: usr/share/flydrop/daemon/localsend_protocol.py:947
+#, python-brace-format
+msgid "Could not connect to {address}"
+msgstr "{address}に接続できませんでした"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:843
+msgid "All files were sent successfully"
+msgstr "すべてのファイルを送信しました"
+
+#: usr/share/flydrop/daemon/localsend_protocol.py:981
+msgid "Text sent successfully"
+msgstr "テキストを送信しました"
+
+#: usr/share/flydrop/ui/prompt_dialog.py:47
+#, python-brace-format
+msgid "{sender} wants to send you"
+msgstr "{sender}があなたに送信しようとしています"
+
+#: usr/share/flydrop/ui/prompt_dialog.py:63
+msgid "Decline"
+msgstr "拒否"
+
+#: usr/share/flydrop/ui/prompt_dialog.py:68
+msgid "Accept"
+msgstr "受け入れる"
+
+#: usr/share/flydrop/ui/send_dialog.py:80
+#: usr/share/flydrop/ui/settings_dialog.py:90
+msgid "LocalSend & FlyDrop devices detected on Wi-Fi"
+msgstr "Wi-Fi上でLocalSendとFlyDropのデバイスが検出されました"
+
+#: usr/share/flydrop/ui/send_dialog.py:90
+msgid "Clipboard"
+msgstr "クリップボード"
+
+#: usr/share/flydrop/ui/send_dialog.py:94
+#: usr/share/flydrop/ui/send_dialog.py:127
+msgid "Files"
+msgstr "ファイル"
+
+#: usr/share/flydrop/ui/send_dialog.py:107
+msgid "Clipboard Content"
+msgstr "クリップボードの内容"
+
+#: usr/share/flydrop/ui/send_dialog.py:115
+msgid "Refresh"
+msgstr "更新"
+
+#: usr/share/flydrop/ui/send_dialog.py:134
+msgid "Choose files..."
+msgstr "ファイルを選択…"
+
+#: usr/share/flydrop/ui/send_dialog.py:148
+#: usr/share/flydrop/ui/settings_dialog.py:89
+msgid "Nearby Devices"
+msgstr "近くのデバイス"
+
+#: usr/share/flydrop/ui/send_dialog.py:167
+#: usr/share/flydrop/ui/send_dialog.py:281
+#: usr/share/flydrop/ui/settings_dialog.py:199
+msgid "Scanning local network..."
+msgstr "ローカルネットワークをスキャン中…"
+
+#: usr/share/flydrop/ui/send_dialog.py:235
+#, python-brace-format
+msgid "{count} character"
+msgid_plural "{count} characters"
+msgstr[0] "{count}文字"
+
+#: usr/share/flydrop/ui/send_dialog.py:237
+#: usr/share/flydrop/ui/send_dialog.py:342
+msgid "Clipboard is empty"
+msgstr "クリップボードは空です"
+
+#: usr/share/flydrop/ui/send_dialog.py:238
+msgid "Copy any text on your computer to send it"
+msgstr "送信するには、コンピューター上でテキストをコピーしてください"
+
+#: usr/share/flydrop/ui/send_dialog.py:244
+#, python-brace-format
+msgid "{name} (+{count} more file)"
+msgid_plural "{name} (+{count} more files)"
+msgstr[0] "{name}（他{count}個のファイル）"
+
+#: usr/share/flydrop/ui/send_dialog.py:246
+#, python-brace-format
+msgid "{count} file selected"
+msgid_plural "{count} files selected"
+msgstr[0] "{count}個のファイルを選択中"
+
+#: usr/share/flydrop/ui/send_dialog.py:248
+msgid "No files selected"
+msgstr "ファイルが選択されていません"
+
+#: usr/share/flydrop/ui/send_dialog.py:249
+msgid "Click 'Choose files' to select from your system"
+msgstr "「ファイルを選択」をクリックして、システムから選択してください"
+
+#: usr/share/flydrop/ui/send_dialog.py:280
+#: usr/share/flydrop/ui/settings_dialog.py:198
+msgid "No devices found nearby"
+msgstr "近くにデバイスが見つかりません"
+
+#: usr/share/flydrop/ui/send_dialog.py:306
+msgid "Add files"
+msgstr "ファイルを追加"
+
+#: usr/share/flydrop/ui/send_dialog.py:342
+msgid "Copy text to clipboard or switch to the Files tab."
+msgstr "テキストをクリップボードにコピーするか、「ファイル」タブに切り替えてください。"
+
+#: usr/share/flydrop/ui/send_dialog.py:343
+msgid "Understood"
+msgstr "了解"
+
+#: usr/share/flydrop/ui/settings_dialog.py:34
+msgid "FlyDrop Settings"
+msgstr "FlyDrop 設定"
+
+#: usr/share/flydrop/ui/settings_dialog.py:43
+msgid "General"
+msgstr "一般"
+
+#: usr/share/flydrop/ui/settings_dialog.py:48
+msgid "Device Name"
+msgstr "デバイス名"
+
+#: usr/share/flydrop/ui/settings_dialog.py:56
+msgid "Receiving"
+msgstr "受信"
+
+#: usr/share/flydrop/ui/settings_dialog.py:61
+msgid "Receive automatically"
+msgstr "自動的に受信"
+
+#: usr/share/flydrop/ui/settings_dialog.py:62
+msgid "Accept incoming files without asking for confirmation"
+msgstr "確認なしで受信ファイルを受け入れます"
+
+#: usr/share/flydrop/ui/settings_dialog.py:69
+msgid "Open automatically"
+msgstr "自動的に開く"
+
+#: usr/share/flydrop/ui/settings_dialog.py:70
+msgid "Open received files once the transfer finishes"
+msgstr "転送が完了したら、受信したファイルを開きます"
+
+#: usr/share/flydrop/ui/settings_dialog.py:77
+#: usr/share/flydrop/ui/settings_dialog.py:159
+msgid "Save destination"
+msgstr "保存先"
+
+#: usr/share/flydrop/ui/settings_dialog.py:81
+msgid "Change..."
+msgstr "変更…"
+
+#: usr/share/flydrop/ui/settings_dialog.py:214
+msgid "Send File"
+msgstr "ファイルを送信"
+
+#: usr/share/flydrop/ui/settings_dialog.py:224
+#, python-brace-format
+msgid "Send File to {device}"
+msgstr "{device}にファイルを送信"
+
+#: usr/share/flydrop/ui/text_dialog.py:81
+#, python-brace-format
+msgid "Text received from {sender}"
+msgstr "{sender}から受信したテキスト"
+
+#: usr/share/flydrop/ui/text_dialog.py:100
+msgid "Text Received"
+msgstr "テキストを受信しました"
+
+#: usr/share/flydrop/ui/text_dialog.py:109
+msgid "Copy to clipboard"
+msgstr "クリップボードにコピー"
+
+#: usr/share/flydrop/ui/text_dialog.py:115
+msgid "Save as file"
+msgstr "ファイルとして保存"
+
+#: usr/share/flydrop/ui/text_dialog.py:151
+msgid "Reply..."
+msgstr "返信…"
+
+#: usr/share/flydrop/ui/text_dialog.py:158
+msgid "Send"
+msgstr "送信"
+
+#: usr/share/flydrop/ui/text_dialog.py:189
+#: usr/share/flydrop/ui/text_dialog.py:327
+msgid "Copied!"
+msgstr "コピーしました。"
+
+#: usr/share/flydrop/ui/text_dialog.py:207
+msgid "Click to copy"
+msgstr "クリックしてコピー"
+
+#: usr/share/flydrop/ui/text_dialog.py:227
+msgid "Resend"
+msgstr "再送信"
+
+#: usr/share/flydrop/ui/text_dialog.py:257
+msgid "You"
+msgstr "あなた"
+
+#: usr/share/flydrop/ui/text_dialog.py:307
+#: usr/share/flydrop/ui/text_dialog.py:318
+#, python-brace-format
+msgid "Error: {error}"
+msgstr "エラー: {error}"
+
+#: usr/share/flydrop/ui/text_dialog.py:333
+msgid "File saved"
+msgstr "ファイルを保存しました"
+
+#. TRANSLATORS: {peer} is the name of the device sending files to this computer.
+#: usr/share/flydrop/ui/transfer_window.py:242
+#, python-brace-format
+msgid "Receiving from {peer}"
+msgstr "{peer}から受信中"
+
+#. TRANSLATORS: {peer} is the name of the device receiving the files.
+#: usr/share/flydrop/ui/transfer_window.py:245
+#, python-brace-format
+msgid "Sending to {peer}"
+msgstr "{peer}に送信中"
+
+#: usr/share/flydrop/ui/transfer_window.py:266
+#: usr/share/flydrop/ui/transfer_window.py:401
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: usr/share/flydrop/ui/transfer_window.py:326
+msgid "Error"
+msgstr "エラー"
+
+#: usr/share/flydrop/ui/transfer_window.py:332
+msgid "No data from the device"
+msgstr "デバイスからデータがありません"
+
+#: usr/share/flydrop/ui/transfer_window.py:396
+msgid "Completed"
+msgstr "完了"
+
+#: usr/share/flydrop/ui/transfer_window.py:400
+#, python-brace-format
+msgid "Transfer failed: {message}"
+msgstr "転送に失敗しました: {message}"
+
+#: usr/share/flydrop/ui/transfer_window.py:425
+msgid "Transferring..."
+msgstr "転送中…"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:107
+msgid "Drop here to hold"
+msgstr "ここにドロップして保持"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:244
+msgid "Saved item"
+msgstr "保存した項目"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:57
+msgid "FlyDrop: Active"
+msgstr "FlyDrop: 有効"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:62
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:166
+msgid "Visible as: {name}"
+msgstr "表示名: {name}"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:71
+msgid "Accept direct downloads"
+msgstr "直接のダウンロードを受け入れる"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:82
+msgid "Change device name..."
+msgstr "デバイス名を変更…"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:89
+msgid "Send files..."
+msgstr "ファイルを送信…"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:96
+msgid "Open Downloads folder"
+msgstr "ダウンロードフォルダを開く"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:105
+msgid "Searching for devices..."
+msgstr "デバイスを検索中…"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:195
+msgid "No nearby devices"
+msgstr "近くにデバイスはありません"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:197
+msgid "1 device: {name}"
+msgstr "1台のデバイス: {name}"
+
+#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:199
+msgid "{count} device detected"
+msgid_plural "{count} devices detected"
+msgstr[0] "{count}台のデバイスを検出しました"
+
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:43
+msgid "Share with FlyDrop"
+msgstr "FlyDropで共有"
+
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:44
+msgid "Send files via FlyDrop / LocalSend"
+msgstr "FlyDrop / LocalSend でファイルを送信"
+
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:77
+#, python-brace-format
+msgid "Send to {device}"
+msgstr "{device}に送信"
+
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:89
+msgid "Search devices..."
+msgstr "デバイスを検索…"
+
+#: usr/share/nautilus-python/extensions/flydrop_nautilus.py:90
+msgid "Open FlyDrop device selector"
+msgstr "FlyDropのデバイス選択を開く"

@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-welcome (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-welcome package.
@@ -8,127 +9,127 @@ msgid ""
 msgstr "Project-Id-Version: pulsaros-welcome\nReport-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ru\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 msgid "A gorgeous, translucent material design that flows across the UI. Depth, light, and refinement in every surface. Made by our contributor Angelo, expert in UI"
-msgstr ""
+msgstr "Великолепный полупрозрачный материал, который перетекает по всему интерфейсу. Глубина, свет и изысканность в каждой поверхности. Создано нашим участником Angelo, экспертом по интерфейсам"
 
 msgid "App Dev"
-msgstr ""
+msgstr "Разработчик приложений"
 
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
-msgstr ""
+msgstr "Вам ближе мир Mac или вы привыкли к сочетаниям клавиш Linux и Windows? Не проблема: переключайте все сочетания с Mac на Linux и обратно."
 
 msgid "Circle to Search"
-msgstr ""
+msgstr "Circle to Search"
 
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
-msgstr ""
+msgstr "Копии всей вашей системы, которые можно хранить где угодно: на сетевом сервере, у одного из 50 облачных провайдеров или на USB-накопителе. Если компьютер выйдет из строя, вы сможете вернуть всё на место."
 
 msgid "Desktop Dev"
-msgstr ""
+msgstr "Разработчик рабочего стола"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
-msgstr ""
+msgstr "Зашифруйте диск и защитите свои данные: если компьютер украдут, самое важное — его содержимое — не достанется злоумышленникам."
 
 msgid "Expert UI Dev"
-msgstr ""
+msgstr "Эксперт по разработке интерфейса"
 
 msgid "File vault (encryption)"
-msgstr ""
+msgstr "Защита диска (шифрование)"
 
 msgid "Finder, Rebuilt"
-msgstr ""
+msgstr "Finder, созданный заново"
 
 msgid "Forget the headache of Wireguard: Pulsar OS comes with a simple interface for Tailscale, just log in and go"
-msgstr ""
+msgstr "Забудьте о сложностях Wireguard: в Pulsar OS есть простой интерфейс для Tailscale — просто войдите и пользуйтесь"
 
 msgid "Install any package (pkg, deb, aur, gnome extension, pulsar store), ask AI for security of an app and ask it what is the best app you need."
-msgstr ""
+msgstr "Устанавливайте любые пакеты (pkg, deb, aur, расширения GNOME, Pulsar Store), спрашивайте ИИ о безопасности приложения и о том, какое приложение вам лучше всего подойдёт."
 
 msgid "Keyboard Remap"
-msgstr ""
+msgstr "Переназначение клавиш"
 
 msgid "Live Wallpapers"
-msgstr ""
+msgstr "Живые обои"
 
 msgid "Live wallpapers on the desktop and login screen. Lock screen support in progress."
-msgstr ""
+msgstr "Живые обои на рабочем столе и экране входа. Поддержка экрана блокировки в разработке."
 
 msgid "Main Developer and Founder"
-msgstr ""
+msgstr "Главный разработчик и основатель"
 
 msgid "New collaborator, UI improvement"
-msgstr ""
+msgstr "Новый участник, улучшение интерфейса"
 
 msgid "No Linux distro has this on GNOME. A true global menu bar at the top of the screen, just like macOS, for every app."
-msgstr ""
+msgstr "Ни в одном дистрибутиве Linux с GNOME этого нет. Настоящая глобальная строка меню вверху экрана, как в macOS, для каждого приложения."
 
 msgid "Notch"
-msgstr ""
+msgstr "Вырез"
 
 msgid "Pulsar Firewall"
-msgstr ""
+msgstr "Брандмауэр Pulsar"
 
 msgid "Pulsar VPN"
-msgstr ""
+msgstr "Pulsar VPN"
 
 msgid "Pulsar Windows"
-msgstr ""
+msgstr "Pulsar Windows"
 
 msgid "Pulsaros has UFW by default. The only firewall interfaze that's actually easy to configure. When an app tries to listen on a port, Pulsar asks you so you dont have to fight with firewall settings"
-msgstr ""
+msgstr "В Pulsar OS по умолчанию есть UFW. Единственный интерфейс брандмауэра, который действительно легко настроить. Когда приложение пытается слушать порт, Pulsar спрашивает вас, так что бороться с настройками брандмауэра не придётся"
 
 msgid "Real Global Menu"
-msgstr ""
+msgstr "Настоящее глобальное меню"
 
 msgid "Reboot or power on, and every app, window, and document reopens on its own. Pick up right where you left off. No Linux distro does this"
-msgstr ""
+msgstr "Перезагрузите или включите компьютер — все приложения, окна и документы откроются сами. Продолжайте с того места, где остановились. Ни один дистрибутив Linux этого не умеет"
 
 msgid "Recovery, Built In"
-msgstr ""
+msgstr "Встроенное восстановление"
 
 msgid "Say goodbye to the shitty spotlight that Apple created for the latest macOS. This spotlight is smart and can do a lot more things than the macOS one."
-msgstr ""
+msgstr "Попрощайтесь с неудачным Spotlight, который Apple сделала для новейшей macOS. Этот Spotlight умный и умеет гораздо больше, чем в macOS."
 
 msgid "Sayri AI Assistant"
-msgstr ""
+msgstr "ИИ-ассистент Sayri"
 
 msgid "Session Restore"
-msgstr ""
+msgstr "Восстановление сеанса"
 
 msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr ""
+msgstr "Встряхните курсор, обведите что угодно на экране и найдите это в Google, спросите о нём Sayri или скопируйте текст с помощью OCR."
 
 msgid "Split view, Mission Control gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
-msgstr ""
+msgstr "Split View, жесты Mission Control, полноэкранный режим на динамических рабочих столах и плавная привязка окон — для опытных пользователей."
 
 msgid "The Best Spotlight"
-msgstr ""
+msgstr "Лучший Spotlight"
 
 msgid "The file manager you already know: Mac-style navigation, previews, tags, and Google Drive, Dropbox, OneDrive, Nextcloud and 50+ cloud providers right where your files live."
-msgstr ""
+msgstr "Привычный файловый менеджер: навигация в стиле Mac, просмотр, теги, а также Google Drive, Dropbox, OneDrive, Nextcloud и более 50 облачных провайдеров прямо там, где находятся ваши файлы."
 
 msgid "The only Linux distribution with an isolated recovery system, specifically designed for the most extreme cases, so you can recover your computer, your data and your system without losing files"
-msgstr ""
+msgstr "Единственный дистрибутив Linux с изолированной системой восстановления, созданной для самых тяжёлых случаев: вы сможете восстановить компьютер, данные и систему без потери файлов"
 
 msgid "The safe, less expensive and functional alternative to Openclaw! try it now"
-msgstr ""
+msgstr "Безопасная, более доступная и функциональная альтернатива Openclaw! Попробуйте прямо сейчас"
 
 msgid "Time Machine"
-msgstr ""
+msgstr "Time Machine"
 
 msgid "Touch & Face ID"
-msgstr ""
+msgstr "Touch ID и Face ID"
 
 msgid "Touch ID and Face ID, with protection against identity theft"
-msgstr ""
+msgstr "Touch ID и Face ID с защитой от кражи личных данных"
 
 msgid "What you always wanted from the notch on your MacOS, and you had to install a thousand plugins, here it is all in one."
-msgstr ""
+msgstr "Всё, чего вы всегда хотели от выреза в macOS и ради чего приходилось ставить тысячу плагинов, — теперь в одном решении."
 
 msgid "Window Management"
-msgstr ""
+msgstr "Управление окнами"
 
 msgid "Windows apps as native apps on desktop. Below, a real Windows consuming as little as possible. You don't need to activate Windows to use it."
-msgstr ""
+msgstr "Приложения Windows как нативные на рабочем столе. Внутри — настоящая Windows, потребляющая минимум ресурсов. Для её использования активация Windows не нужна."
 
 #: etc/xdg/autostart/pulsaros-welcome.desktop:3
 msgid "Welcome Guide"
@@ -144,704 +145,704 @@ msgstr "Настройка и знакомство с возможностями
 
 #: etc/xdg/autostart/pulsaros-welcome.desktop:37
 msgid "welcome;setup;guide;tour;first;bienvenida;configuracion;guia;inicio;bienvenue;willkommen;欢迎;ようこそ;добро;ترحيب;"
-msgstr ""
+msgstr "welcome;setup;guide;tour;first;bienvenida;configuracion;guia;inicio;bienvenue;willkommen;欢迎;ようこそ;добро;ترحيب;добро пожаловать;настройка;"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:23
 msgid "Windows apps as native windows. Real Windows instance underneath, no Wine, no activation."
-msgstr ""
+msgstr "Приложения Windows в нативных окнах. Внутри настоящая Windows, без Wine и без активации."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:31
 msgid "Seamlessly connect your Android phone. Stream screens, run mobile apps on PC and sync notifications."
-msgstr ""
+msgstr "Бесшовно подключите телефон Android. Транслируйте экран, запускайте мобильные приложения на ПК и синхронизируйте уведомления."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:35
 msgid "Get the Android app"
-msgstr ""
+msgstr "Получить приложение для Android"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:41
 msgid "Your intelligent native assistant with voice, vision and deep system integration. Sayri Mobile runs it on your phone."
-msgstr ""
+msgstr "Ваш умный нативный ассистент с голосом, зрением и глубокой интеграцией с системой. Sayri Mobile запускает его на телефоне."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/constants.ts:45
 msgid "Get Sayri for Android"
-msgstr ""
+msgstr "Получить Sayri для Android"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:13
 #: usr/share/pulsaros-welcome/ui/html-strings.js:52
 msgid "On your phone, install an F-Droid client: Droidify, F-Droid or IzzyOnDroid."
-msgstr ""
+msgstr "На телефоне установите клиент F-Droid: Droidify, F-Droid или IzzyOnDroid."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:14
 msgid "In the client, open Repositories and add the official Inled repository:"
-msgstr ""
+msgstr "В клиенте откройте «Репозитории» и добавьте официальный репозиторий Inled:"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:15
 msgid "Search for Pulsar Phone and Sayri Mobile, then install them."
-msgstr ""
+msgstr "Найдите Pulsar Phone и Sayri Mobile и установите их."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:16
 msgid "Back on your PC use “Configure Pulsar Phone” to pair both devices."
-msgstr ""
+msgstr "Вернувшись к ПК, используйте «Настроить Pulsar Phone», чтобы связать оба устройства."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:30
 msgid "Ecosystem & Native Integration"
-msgstr ""
+msgstr "Экосистема и нативная интеграция"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:33
 msgid "Pulsar OS unifies your phone, your Windows apps, and intelligent AI directly into one seamless desktop experience."
-msgstr ""
+msgstr "Pulsar OS объединяет ваш телефон, приложения Windows и умный ИИ в единую бесшовную работу на рабочем столе."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:61
 msgid "Open in Pulsar OS"
-msgstr ""
+msgstr "Открыть в Pulsar OS"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:68
 msgid "Learn more"
-msgstr ""
+msgstr "Подробнее"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:84
 msgid "Connect your phone with Pulsar Phone"
-msgstr ""
+msgstr "Подключите телефон с помощью Pulsar Phone"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:87
 msgid "Stream your screen with zero audio lag, launch mobile apps directly on your PC, share your clipboard, and prevent sleep for 24/7 remote access."
-msgstr ""
+msgstr "Транслируйте экран без задержки звука, запускайте мобильные приложения прямо на ПК, делитесь буфером обмена и не давайте устройству засыпать для круглосуточного удалённого доступа."
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:94
 msgid "Configure Pulsar Phone"
-msgstr ""
+msgstr "Настроить Pulsar Phone"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:100
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:124
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:130
 #: usr/share/pulsaros-welcome/ui/html-strings.js:21
 msgid "Get the Android apps"
-msgstr ""
+msgstr "Получить приложения для Android"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:133
 msgid "Official Inled F-Droid repository — install F-Droid or Droidify on your phone and add this address:"
-msgstr ""
+msgstr "Официальный репозиторий Inled F-Droid — установите F-Droid или Droidify на телефон и добавьте этот адрес:"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:141
 #: usr/share/pulsaros-welcome/ui/html-strings.js:51
 msgid "Close"
-msgstr ""
+msgstr "Закрыть"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:160
 #: usr/share/pulsaros-welcome/ui/html-strings.js:53
 msgid "Inled F-Droid repository"
-msgstr ""
+msgstr "Репозиторий Inled F-Droid"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:166
 #: usr/share/pulsaros-welcome/ui/html-strings.js:54
 msgid "Open in browser"
-msgstr ""
+msgstr "Открыть в браузере"
 
 #: usr/share/pulsaros-welcome/src/modules/compatibility/pages/index.tsx:169
 #: usr/share/pulsaros-welcome/ui/html-strings.js:55
 msgid "Done"
-msgstr ""
+msgstr "Готово"
 
 #: usr/share/pulsaros-welcome/src/modules/done/pages/index.tsx:38
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:493
 #: usr/share/pulsaros-welcome/ui/html-strings.js:50
 msgid "Get Started"
-msgstr ""
+msgstr "Начать"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:417
 msgid "The people behind Pulsar OS"
-msgstr ""
+msgstr "Люди, создающие Pulsar OS"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:421
 msgid "When you contribute to Pulsar OS, no matter how, you get recognized. Join our community!"
-msgstr ""
+msgstr "Если вы вносите вклад в Pulsar OS, в любой форме, о вас узнают. Присоединяйтесь к нашему сообществу!"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:433
 msgid "Slide {n}"
-msgstr ""
+msgstr "Слайд {n}"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:455
 msgid "Previous slide"
-msgstr ""
+msgstr "Предыдущий слайд"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:476
 msgid "Next slide"
-msgstr ""
+msgstr "Следующий слайд"
 
 #: usr/share/pulsaros-welcome/src/modules/features/pages/index.tsx:487
 msgid "Previous"
-msgstr ""
+msgstr "Назад"
 
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:19
 msgid "Install Pulsar OS"
-msgstr ""
+msgstr "Установить Pulsar OS"
 
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:22
 msgid "Now it's time to install the operating system on your computer. There are already more than a thousand users who have downloaded Pulsar OS thanks to its reliability and high features. The installer does not require professional technical knowledge and does not need a terminal! If you have any questions during the process, ask us through our Discord and Telegram channels."
-msgstr ""
+msgstr "Пора установить операционную систему на ваш компьютер. Pulsar OS уже скачали более тысячи пользователей благодаря её надёжности и богатым возможностям. Для работы с установщиком не нужны профессиональные технические знания и не требуется терминал! Если в процессе возникнут вопросы, задайте их в наших каналах Discord и Telegram."
 
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:32
 msgid "Open Installer"
-msgstr ""
+msgstr "Открыть установщик"
 
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:35
 msgid "This will open the Pulsar OS setup and recovery utilities."
-msgstr ""
+msgstr "Откроются утилиты установки и восстановления Pulsar OS."
 
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:50
 msgid "Continue without installing"
-msgstr ""
+msgstr "Продолжить без установки"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:40
 msgid "Sayri, your Personal AI Assistant"
-msgstr ""
+msgstr "Sayri, ваш персональный ИИ-ассистент"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:43
 msgid "Sayri brings intelligent natural language workflows, multi-modal reasoning, and system task automation directly into Pulsar OS. Choose any model, execute skills safely, and stay in total control."
-msgstr ""
+msgstr "Sayri привносит в Pulsar OS умные сценарии на естественном языке, мультимодальные рассуждения и автоматизацию системных задач. Выбирайте любую модель, безопасно выполняйте навыки и сохраняйте полный контроль."
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:50
 #: usr/share/pulsaros-welcome/ui/html-strings.js:38
 msgid "Skills & Agents"
-msgstr ""
+msgstr "Навыки и агенты"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:53
 msgid "Natural command agents that automate system workflows safely."
-msgstr ""
+msgstr "Агенты с командами на естественном языке, безопасно автоматизирующие системные задачи."
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:59
 msgid "Permissions & Control"
-msgstr ""
+msgstr "Разрешения и контроль"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:62
 msgid "Every action is sandboxed with explicit security authorization."
-msgstr ""
+msgstr "Каждое действие изолировано и требует явного подтверждения безопасности."
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:68
 msgid "Model Choice"
-msgstr ""
+msgstr "Выбор модели"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:71
 msgid "Use local offline neural models or cloud AI providers of your choice."
-msgstr ""
+msgstr "Используйте локальные автономные нейросетевые модели или облачных ИИ-провайдеров на ваш выбор."
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:82
 msgid "Launch Sayri"
-msgstr ""
+msgstr "Запустить Sayri"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:89
 msgid "Configure AI"
-msgstr ""
+msgstr "Настроить ИИ"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:31
 msgid "AppInstall"
-msgstr ""
+msgstr "AppInstall"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:32
 msgid "Unified App Center for apps, packages & extensions."
-msgstr ""
+msgstr "Единый центр приложений, пакетов и расширений."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:38
 msgid "Driver Manager"
-msgstr ""
+msgstr "Менеджер драйверов"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:39
 msgid "Install, switch or remove GPU drivers."
-msgstr ""
+msgstr "Установка, смена и удаление драйверов GPU."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:45
 msgid "Display"
-msgstr ""
+msgstr "Дисплей"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:46
 msgid "Resolution, scaling and monitors."
-msgstr ""
+msgstr "Разрешение, масштабирование и мониторы."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:53
 msgid "Wallpapers, themes and accent colors."
-msgstr ""
+msgstr "Обои, темы и цвета выделения."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:59
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:60
 msgid "Connect to networks and manage connections."
-msgstr ""
+msgstr "Подключение к сетям и управление соединениями."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:66
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/constants.ts:67
 msgid "Pair headphones, keyboards and mice."
-msgstr ""
+msgstr "Подключение наушников, клавиатур и мышей."
 
 #: usr/share/pulsaros-welcome/src/modules/settings/pages/index.tsx:45
 #: usr/share/pulsaros-welcome/ui/html-strings.js:22
 msgid "Settings you might like"
-msgstr ""
+msgstr "Настройки, которые могут вам понравиться"
 
 #: usr/share/pulsaros-welcome/src/modules/settings/pages/index.tsx:48
 msgid "Quick access to the most useful settings in Pulsar OS."
-msgstr ""
+msgstr "Быстрый доступ к самым полезным настройкам Pulsar OS."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/loading.tsx:7
 msgid "Scanning networks..."
-msgstr ""
+msgstr "Поиск сетей..."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-detail-panel.tsx:36
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-detail-panel.tsx:99
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-list.tsx:38
 msgid "Connected"
-msgstr ""
+msgstr "Подключено"
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-detail-panel.tsx:51
 msgid "Up to {rate}"
-msgstr ""
+msgstr "До {rate}"
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-detail-panel.tsx:94
 msgid "Joining..."
-msgstr ""
+msgstr "Подключение..."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/network-detail-panel.tsx:102
 msgid "Join"
-msgstr ""
+msgstr "Подключиться"
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/not-network.tsx:9
 msgid "No networks found."
-msgstr ""
+msgstr "Сети не найдены."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/components/not-network.tsx:14
 #: usr/share/pulsaros-welcome/src/modules/wifi/pages/index.tsx:122
 msgid "Scan again"
-msgstr ""
+msgstr "Искать снова"
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/pages/index.tsx:58
 msgid "Connection failed."
-msgstr ""
+msgstr "Не удалось подключиться."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/pages/index.tsx:73
 msgid "Select Your Wi-Fi Network"
-msgstr ""
+msgstr "Выберите сеть Wi-Fi"
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/pages/index.tsx:74
 msgid "Choose a network to connect to the internet."
-msgstr ""
+msgstr "Выберите сеть для подключения к интернету."
 
 #: usr/share/pulsaros-welcome/src/modules/wifi/pages/index.tsx:81
 msgid "Skip"
-msgstr ""
+msgstr "Пропустить"
 
 #: usr/share/pulsaros-welcome/ui/app.js:100
 #: usr/share/pulsaros-welcome/ui/html-strings.js:10
 msgid "Intelligent Window Snapping"
-msgstr ""
+msgstr "Умная привязка окон"
 
 #: usr/share/pulsaros-welcome/ui/app.js:101
 #: usr/share/pulsaros-welcome/ui/html-strings.js:11
 msgid "Organize your workflow effortlessly with magnetic window tiling, intuitive edge-snapping, and smooth keyboard shortcuts."
-msgstr ""
+msgstr "Легко организуйте работу с помощью магнитной мозаики окон, интуитивной привязки к краям и удобных сочетаний клавиш."
 
 #: usr/share/pulsaros-welcome/ui/app.js:105
 msgid "Native AI Integrations"
-msgstr ""
+msgstr "Нативная интеграция с ИИ"
 
 #: usr/share/pulsaros-welcome/ui/app.js:106
 msgid "Work with leading artificial intelligence models directly from your desktop. Integrated with Claude, ChatGPT, DeepSeek, Gemini, Perplexity, and OpenClaw."
-msgstr ""
+msgstr "Работайте с ведущими моделями искусственного интеллекта прямо с рабочего стола. Интеграция с Claude, ChatGPT, DeepSeek, Gemini, Perplexity и OpenClaw."
 
 #: usr/share/pulsaros-welcome/ui/app.js:117
 msgid "Universal Desktop Search"
-msgstr ""
+msgstr "Универсальный поиск на рабочем столе"
 
 #: usr/share/pulsaros-welcome/ui/app.js:118
 msgid "Find apps, documents, cloud files, settings, and web answers instantly with Spotlight search."
-msgstr ""
+msgstr "Мгновенно находите приложения, документы, файлы в облаке, настройки и ответы из интернета с помощью Spotlight."
 
 #: usr/share/pulsaros-welcome/ui/app.js:122
 msgid "Session Restore & Live Wallpaper"
-msgstr ""
+msgstr "Восстановление сеанса и живые обои"
 
 #: usr/share/pulsaros-welcome/ui/app.js:123
 msgid "Pick up right where you left off with intelligent workspace restoration and dynamic interactive backgrounds."
-msgstr ""
+msgstr "Продолжайте с того места, где остановились, благодаря умному восстановлению рабочих областей и динамичному интерактивному фону."
 
 #: usr/share/pulsaros-welcome/ui/app.js:127
 msgid "System-wide Adblocker"
-msgstr ""
+msgstr "Блокировка рекламы во всей системе"
 
 #: usr/share/pulsaros-welcome/ui/app.js:128
 msgid "Native DNS-level protection against ads, trackers, and malicious domains across all apps and browsers. Can be enabled or disabled at any time from System Settings."
-msgstr ""
+msgstr "Нативная защита на уровне DNS от рекламы, трекеров и вредоносных доменов во всех приложениях и браузерах. Можно включить или отключить в любой момент в Системных настройках."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:4
 msgid "Official Inled F-Droid repository — install F-Droid or Droidify on your phone and add <code>https://fdroid.inled.es/repo</code>"
-msgstr ""
+msgstr "Официальный репозиторий Inled F-Droid — установите F-Droid или Droidify на телефон и добавьте <code>https://fdroid.inled.es/repo</code>"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:5
 msgid "In the client open <b>Repositories</b> and add <code>https://fdroid.inled.es/repo</code>."
-msgstr ""
+msgstr "В клиенте откройте <b>Репозитории</b> и добавьте <code>https://fdroid.inled.es/repo</code>."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:6
 msgid "Search for <b>Pulsar Phone</b> and <b>Sayri Mobile</b> and install them."
-msgstr ""
+msgstr "Найдите <b>Pulsar Phone</b> и <b>Sayri Mobile</b> и установите их."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:7
 msgid "Back on your PC use <b>Configure Pulsar Phone</b> to pair both devices."
-msgstr ""
+msgstr "Вернувшись к ПК, используйте <b>Настроить Pulsar Phone</b>, чтобы связать оба устройства."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:13
 msgid "Connected everywhere"
-msgstr ""
+msgstr "Подключено везде"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:14
 msgid "Your other devices aren't islands. Pulsar OS bridges macOS, Windows, and Android natively."
-msgstr ""
+msgstr "Ваши другие устройства — не острова. Pulsar OS нативно связывает macOS, Windows и Android."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:15
 msgid "Run macOS on high-performance KVM with accelerated graphics."
-msgstr ""
+msgstr "Запускайте macOS на высокопроизводительной KVM с ускоренной графикой."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:16
 msgid "Run Windows applications natively with seamless DirectX and container acceleration."
-msgstr ""
+msgstr "Запускайте приложения Windows нативно с бесшовным ускорением DirectX и контейнеров."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:17
 msgid "Open Pulsar Windows"
-msgstr ""
+msgstr "Открыть Pulsar Windows"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:18
 msgid "Pulsar Phone & Sayri"
-msgstr ""
+msgstr "Pulsar Phone и Sayri"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:19
 msgid "Pair your Android phone to stream your screen with zero audio delay, run phone apps natively on desktop, and control Sayri AI. The Android apps are available in the official Inled F-Droid repository."
-msgstr ""
+msgstr "Свяжите телефон Android, чтобы транслировать экран без задержки звука, запускать приложения телефона нативно на рабочем столе и управлять Sayri AI. Приложения для Android доступны в официальном репозитории Inled F-Droid."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:20
 msgid "Open Pulsar Phone"
-msgstr ""
+msgstr "Открыть Pulsar Phone"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:23
 msgid "Quick access to the most useful settings and system configurations in Pulsar OS."
-msgstr ""
+msgstr "Быстрый доступ к самым полезным настройкам и конфигурациям системы Pulsar OS."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:24
 msgid "Wi-Fi & Networks"
-msgstr ""
+msgstr "Wi-Fi и сети"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:25
 msgid "Connect to Wi-Fi networks and view network status."
-msgstr ""
+msgstr "Подключение к сетям Wi-Fi и просмотр состояния сети."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:26
 msgid "Hardware & Drivers"
-msgstr ""
+msgstr "Оборудование и драйверы"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:27
 msgid "Manage proprietary graphics and hardware drivers."
-msgstr ""
+msgstr "Управление проприетарными графическими и аппаратными драйверами."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:28
 msgid "Display & Resolution"
-msgstr ""
+msgstr "Дисплей и разрешение"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:29
 msgid "Change resolution, refresh rates, and multi-monitor layout."
-msgstr ""
+msgstr "Изменение разрешения, частоты обновления и расположения нескольких мониторов."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:30
 msgid "Appearance & Wallpapers"
-msgstr ""
+msgstr "Оформление и обои"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:31
 msgid "Customize desktop themes, dark mode, and wallpapers."
-msgstr ""
+msgstr "Настройка тем рабочего стола, тёмного режима и обоев."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:32
 msgid "Bluetooth Devices"
-msgstr ""
+msgstr "Устройства Bluetooth"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:33
 msgid "Pair wireless headphones, keyboards, and accessories."
-msgstr ""
+msgstr "Подключение беспроводных наушников, клавиатур и аксессуаров."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:34
 msgid "App Store"
-msgstr ""
+msgstr "App Store"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:35
 msgid "Discover and install thousands of curated applications."
-msgstr ""
+msgstr "Находите и устанавливайте тысячи отобранных приложений."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:36
 msgid "Meet Sayri & Pulsar Store"
-msgstr ""
+msgstr "Знакомьтесь: Sayri и Pulsar Store"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:37
 msgid "Your AI assistant and software ecosystem, built directly into Pulsar OS. Sayri executes complex tasks safely with permissions control, while the Pulsar Store brings you apps, skills, plugins, and extensions."
-msgstr ""
+msgstr "Ваш ИИ-ассистент и экосистема программ, встроенные прямо в Pulsar OS. Sayri безопасно выполняет сложные задачи с контролем разрешений, а Pulsar Store предлагает приложения, навыки, плагины и расширения."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:39
 msgid "Execute complex multi-step tasks safely."
-msgstr ""
+msgstr "Безопасно выполняйте сложные многошаговые задачи."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:40
 msgid "Permissions"
-msgstr ""
+msgstr "Разрешения"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:41
 msgid "Every action is sandboxed under your control."
-msgstr ""
+msgstr "Каждое действие изолировано и находится под вашим контролем."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:42
 msgid "Apps, skills, plugins, and extensions."
-msgstr ""
+msgstr "Приложения, навыки, плагины и расширения."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:43
 msgid "Open Pulsar Store"
-msgstr ""
+msgstr "Открыть Pulsar Store"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:44
 msgid "Explore Online"
-msgstr ""
+msgstr "Изучить онлайн"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:45
 msgid "Recovery & Installation"
-msgstr ""
+msgstr "Восстановление и установка"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:46
 msgid "You are running the Pulsar OS live environment. Repair, reset or roll back the system, restore a snapshot, or install Pulsar OS to your drive."
-msgstr ""
+msgstr "Вы запустили live-среду Pulsar OS. Исправьте, сбросьте или откатите систему, восстановите снимок или установите Pulsar OS на диск."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:47
 msgid "Open Pulsar Recovery"
-msgstr ""
+msgstr "Открыть Pulsar Recovery"
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:48
 msgid "This will open the Pulsar OS installer and system recovery utilities."
-msgstr ""
+msgstr "Откроются установщик Pulsar OS и утилиты восстановления системы."
 
 #: usr/share/pulsaros-welcome/ui/html-strings.js:49
 msgid "Finish"
-msgstr ""
+msgstr "Готово"
 
 #: usr/share/pulsaros-welcome/welcome.py:140
 msgid "Pulsar OS Welcome"
-msgstr ""
+msgstr "Приветствие Pulsar OS"
 
 #: usr/share/pulsaros/welcome_ootb.py:962
 msgid "Pulsar OS Setup Assistant"
-msgstr ""
+msgstr "Ассистент настройки Pulsar OS"
 
 #: usr/share/pulsaros/welcome_ootb.py:1310
 #: usr/share/pulsaros/welcome_ootb.py:1371
 msgid "Express Setup"
-msgstr ""
+msgstr "Быстрая настройка"
 
 #: usr/share/pulsaros/welcome_ootb.py:1314
 #: usr/share/pulsaros/welcome_ootb.py:1373
 msgid "Pulsar OS has configured these settings based on your location:"
-msgstr ""
+msgstr "Pulsar OS настроила эти параметры на основе вашего местоположения:"
 
 #: usr/share/pulsaros/welcome_ootb.py:1335
 msgid "Edit"
-msgstr ""
+msgstr "Изменить"
 
 #: usr/share/pulsaros/welcome_ootb.py:1348
 #: usr/share/pulsaros/welcome_ootb.py:1377
 msgid "Country / Region:"
-msgstr ""
+msgstr "Страна или регион:"
 
 #: usr/share/pulsaros/welcome_ootb.py:1349
 #: usr/share/pulsaros/welcome_ootb.py:1379
 #: usr/share/pulsaros/welcome_ootb_beta.py:230
 msgid "Language:"
-msgstr ""
+msgstr "Язык:"
 
 #: usr/share/pulsaros/welcome_ootb.py:1350
 #: usr/share/pulsaros/welcome_ootb.py:1381
 #: usr/share/pulsaros/welcome_ootb_beta.py:234
 msgid "Keyboard:"
-msgstr ""
+msgstr "Клавиатура:"
 
 #: usr/share/pulsaros/welcome_ootb.py:1351
 #: usr/share/pulsaros/welcome_ootb.py:1383
 msgid "Time Zone:"
-msgstr ""
+msgstr "Часовой пояс:"
 
 #: usr/share/pulsaros/welcome_ootb.py:1360
 #: usr/share/pulsaros/welcome_ootb.py:1375
 msgid "Customize Settings"
-msgstr ""
+msgstr "Настроить параметры"
 
 #: usr/share/pulsaros/welcome_ootb.py:1415
 msgid "Select Your Country or Region"
-msgstr ""
+msgstr "Выберите страну или регион"
 
 #: usr/share/pulsaros/welcome_ootb.py:1420
 msgid "Search..."
-msgstr ""
+msgstr "Поиск..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1463
 msgid "Select System Language"
-msgstr ""
+msgstr "Выберите язык системы"
 
 #: usr/share/pulsaros/welcome_ootb.py:1468
 msgid "Search language..."
-msgstr ""
+msgstr "Поиск языка..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1571
 msgid "Wi-Fi Connection"
-msgstr ""
+msgstr "Подключение к Wi-Fi"
 
 #: usr/share/pulsaros/welcome_ootb.py:1575
 msgid "Connect to the internet to download language packages and system components."
-msgstr ""
+msgstr "Подключитесь к интернету, чтобы загрузить языковые пакеты и компоненты системы."
 
 #: usr/share/pulsaros/welcome_ootb.py:1583
 msgid "Checking network status..."
-msgstr ""
+msgstr "Проверка состояния сети..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1596
 msgid "Open Wi-Fi Settings"
-msgstr ""
+msgstr "Открыть настройки Wi-Fi"
 
 #: usr/share/pulsaros/welcome_ootb.py:1607
 msgid "Check connection status"
-msgstr ""
+msgstr "Проверить состояние подключения"
 
 #: usr/share/pulsaros/welcome_ootb.py:1614
 msgid "Configure your network in GNOME Settings and click Continue."
-msgstr ""
+msgstr "Настройте сеть в настройках GNOME и нажмите «Продолжить»."
 
 #: usr/share/pulsaros/welcome_ootb.py:1643
 msgid "Ethernet"
-msgstr ""
+msgstr "Ethernet"
 
 #: usr/share/pulsaros/welcome_ootb.py:1645
 #, python-brace-format
 msgid "✓ Connected to {name} ({connection_type})"
-msgstr ""
+msgstr "✓ Подключено к {name} ({connection_type})"
 
 #: usr/share/pulsaros/welcome_ootb.py:1649
 msgid "Not connected — You can connect via Settings or skip"
-msgstr ""
+msgstr "Не подключено — можно подключиться в настройках или пропустить"
 
 #: usr/share/pulsaros/welcome_ootb.py:1665
 msgid "Keyboard Layout"
-msgstr ""
+msgstr "Раскладка клавиатуры"
 
 #: usr/share/pulsaros/welcome_ootb.py:1670
 msgid "Search keyboard..."
-msgstr ""
+msgstr "Поиск клавиатуры..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1735
 msgid "Time Zone"
-msgstr ""
+msgstr "Часовой пояс"
 
 #: usr/share/pulsaros/welcome_ootb.py:1740
 msgid "Search timezone..."
-msgstr ""
+msgstr "Поиск часового пояса..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1807
 msgid "Create a Pulsar Account"
-msgstr ""
+msgstr "Создайте учётную запись Pulsar"
 
 #: usr/share/pulsaros/welcome_ootb.py:1811
 msgid "The password you create here will be used to log in to this computer."
-msgstr ""
+msgstr "Пароль, который вы создадите здесь, будет использоваться для входа на этот компьютер."
 
 #: usr/share/pulsaros/welcome_ootb.py:1872
 msgid "Full name"
-msgstr ""
+msgstr "Полное имя"
 
 #: usr/share/pulsaros/welcome_ootb.py:1876
 msgid "Account name"
-msgstr ""
+msgstr "Имя учётной записи"
 
 #: usr/share/pulsaros/welcome_ootb.py:1876
 msgid "This will be the name of your home folder."
-msgstr ""
+msgstr "Так будет называться ваша домашняя папка."
 
 #: usr/share/pulsaros/welcome_ootb.py:1880
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
 #: usr/share/pulsaros/welcome_ootb.py:1884
 msgid "Verify"
-msgstr ""
+msgstr "Подтвердите"
 
 #: usr/share/pulsaros/welcome_ootb.py:1894
 msgid "Hint"
-msgstr ""
+msgstr "Подсказка"
 
 #: usr/share/pulsaros/welcome_ootb.py:1914
 msgid "Passwords do not match"
-msgstr ""
+msgstr "Пароли не совпадают"
 
 #: usr/share/pulsaros/welcome_ootb.py:1916
 msgid "Password must be at least 4 characters"
-msgstr ""
+msgstr "Пароль должен содержать не менее 4 символов"
 
 #: usr/share/pulsaros/welcome_ootb.py:1918
 msgid "Passwords match"
-msgstr ""
+msgstr "Пароли совпадают"
 
 #: usr/share/pulsaros/welcome_ootb.py:1954
 msgid "Touch ID"
-msgstr ""
+msgstr "Touch ID"
 
 #: usr/share/pulsaros/welcome_ootb.py:1958
 msgid "Use your fingerprint to unlock your device and authorize system tasks quickly and securely."
-msgstr ""
+msgstr "Используйте отпечаток пальца, чтобы быстро и безопасно разблокировать устройство и подтверждать системные действия."
 
 #: usr/share/pulsaros/welcome_ootb.py:1978
 msgid "Place your finger on the sensor when you start setup."
-msgstr ""
+msgstr "Приложите палец к датчику, когда начнётся настройка."
 
 #: usr/share/pulsaros/welcome_ootb.py:1994
 msgid "Set Up Touch ID"
-msgstr ""
+msgstr "Настроить Touch ID"
 
 #: usr/share/pulsaros/welcome_ootb.py:1999
 #: usr/share/pulsaros/welcome_ootb.py:2228
 msgid "Set Up Later"
-msgstr ""
+msgstr "Настроить позже"
 
 #: usr/share/pulsaros/welcome_ootb.py:2014
 #: usr/share/pulsaros/welcome_ootb.py:2054
 msgid "Place your finger on the sensor..."
-msgstr ""
+msgstr "Приложите палец к датчику..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2034
 msgid "Lift your finger and place it again..."
-msgstr ""
+msgstr "Поднимите палец и приложите снова..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2058
 msgid "Lift and place your finger again"
-msgstr ""
+msgstr "Поднимите палец и приложите снова"
 
 #: usr/share/pulsaros/welcome_ootb.py:2070
 msgid "Reposition your finger firmly..."
-msgstr ""
+msgstr "Плотно приложите палец в другом положении..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2080
 msgid "Keep your finger longer on the sensor..."
-msgstr ""
+msgstr "Держите палец на датчике дольше..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2090
 msgid "Center your finger on the sensor..."
-msgstr ""
+msgstr "Расположите палец по центру датчика..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2101
 msgid "Touch ID configured successfully!"
-msgstr ""
+msgstr "Touch ID успешно настроен!"
 
 #: usr/share/pulsaros/welcome_ootb.py:2129
 msgid "Touch ID configured successfully"
-msgstr ""
+msgstr "Touch ID успешно настроен"
 
 #: usr/share/pulsaros/welcome_ootb.py:2131
 #: usr/share/pulsaros/welcome_ootb.py:2278
@@ -851,331 +852,331 @@ msgstr ""
 #: usr/share/pulsaros/welcome_ootb_beta.py:302
 #: usr/share/pulsaros/welcome_ootb_beta.py:333
 msgid "Continue"
-msgstr ""
+msgstr "Продолжить"
 
 #: usr/share/pulsaros/welcome_ootb.py:2146
 msgid "Could not complete fingerprint registration. You can retry or set up later."
-msgstr ""
+msgstr "Не удалось завершить регистрацию отпечатка пальца. Можно повторить попытку или настроить позже."
 
 #: usr/share/pulsaros/welcome_ootb.py:2183
 msgid "Face ID"
-msgstr ""
+msgstr "Face ID"
 
 #: usr/share/pulsaros/welcome_ootb.py:2187
 msgid "Log in and unlock your Pulsar OS instantly just by looking at the screen."
-msgstr ""
+msgstr "Входите в Pulsar OS и разблокируйте её мгновенно, просто взглянув на экран."
 
 #: usr/share/pulsaros/welcome_ootb.py:2207
 msgid "Center your face in front of the screen with good lighting."
-msgstr ""
+msgstr "Расположите лицо по центру перед экраном при хорошем освещении."
 
 #: usr/share/pulsaros/welcome_ootb.py:2223
 msgid "Set Up Face ID"
-msgstr ""
+msgstr "Настроить Face ID"
 
 #: usr/share/pulsaros/welcome_ootb.py:2244
 msgid "Looking at camera. Keep your face centered..."
-msgstr ""
+msgstr "Смотрите в камеру. Держите лицо по центру..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2253
 msgid "Analyzing facial features..."
-msgstr ""
+msgstr "Анализ черт лица..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2276
 msgid "Face ID configured successfully"
-msgstr ""
+msgstr "Face ID успешно настроен"
 
 #: usr/share/pulsaros/welcome_ootb.py:2285
 msgid "Could not detect face clearly. Try with better lighting."
-msgstr ""
+msgstr "Не удалось чётко распознать лицо. Попробуйте при лучшем освещении."
 
 #: usr/share/pulsaros/welcome_ootb.py:2305
 msgid "Presence Detection"
-msgstr ""
+msgstr "Определение присутствия"
 
 #: usr/share/pulsaros/welcome_ootb.py:2309
 msgid "Protect your privacy by automatically locking your computer when you walk away from the screen."
-msgstr ""
+msgstr "Защитите конфиденциальность: компьютер будет автоматически блокироваться, когда вы отойдёте от экрана."
 
 #: usr/share/pulsaros/welcome_ootb.py:2321
 msgid "Auto-lock on absence"
-msgstr ""
+msgstr "Автоблокировка при отсутствии"
 
 #: usr/share/pulsaros/welcome_ootb.py:2322
 msgid "Lock screen when not in front of the computer"
-msgstr ""
+msgstr "Блокировать экран, когда вы не перед компьютером"
 
 #: usr/share/pulsaros/welcome_ootb.py:2327
 msgid "Lock timeout"
-msgstr ""
+msgstr "Время до блокировки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2328
 msgid "Time of absence before locking"
-msgstr ""
+msgstr "Время отсутствия до блокировки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2330
 msgid "15 seconds (High security)"
-msgstr ""
+msgstr "15 секунд (высокая безопасность)"
 
 #: usr/share/pulsaros/welcome_ootb.py:2331
 msgid "30 seconds (Recommended)"
-msgstr ""
+msgstr "30 секунд (рекомендуется)"
 
 #: usr/share/pulsaros/welcome_ootb.py:2332
 msgid "1 minute"
-msgstr ""
+msgstr "1 минута"
 
 #: usr/share/pulsaros/welcome_ootb.py:2333
 msgid "2 minutes"
-msgstr ""
+msgstr "2 минуты"
 
 #: usr/share/pulsaros/welcome_ootb.py:2342
 msgid "Processing is 100% on-device and private. You can change this later in Settings."
-msgstr ""
+msgstr "Обработка выполняется полностью на устройстве и остаётся конфиденциальной. Это можно изменить позже в настройках."
 
 #: usr/share/pulsaros/welcome_ootb.py:2380
 msgid "Choose Your Look"
-msgstr ""
+msgstr "Выберите оформление"
 
 #: usr/share/pulsaros/welcome_ootb.py:2384
 msgid "Select an appearance style for Pulsar OS."
-msgstr ""
+msgstr "Выберите стиль оформления Pulsar OS."
 
 #: usr/share/pulsaros/welcome_ootb.py:2405
 msgid "Dark"
-msgstr ""
+msgstr "Тёмное"
 
 #: usr/share/pulsaros/welcome_ootb.py:2409
 msgid "(Recommended)"
-msgstr ""
+msgstr "(рекомендуется)"
 
 #: usr/share/pulsaros/welcome_ootb.py:2428
 msgid "Liquid Glass"
-msgstr ""
+msgstr "Liquid Glass"
 
 #: usr/share/pulsaros/welcome_ootb.py:2432
 msgid "(Dark + Glass)"
-msgstr ""
+msgstr "(тёмное + стекло)"
 
 #: usr/share/pulsaros/welcome_ootb.py:2451
 msgid "Light"
-msgstr ""
+msgstr "Светлое"
 
 #: usr/share/pulsaros/welcome_ootb.py:2602
 msgid "Configuring your system..."
-msgstr ""
+msgstr "Настройка системы..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2607
 msgid "Please wait while Pulsar OS sets up your user account and system files."
-msgstr ""
+msgstr "Подождите, пока Pulsar OS настраивает вашу учётную запись и системные файлы."
 
 #: usr/share/pulsaros/welcome_ootb.py:2623
 #: usr/share/pulsaros/welcome_ootb.py:3116
 msgid "Starting configuration..."
-msgstr ""
+msgstr "Запуск настройки..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2633
 #: usr/share/pulsaros/welcome_ootb.py:2670
 msgid "Show Configuration Log"
-msgstr ""
+msgstr "Показать журнал настройки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2670
 msgid "Hide Configuration Log"
-msgstr ""
+msgstr "Скрыть журнал настройки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2705
 msgid "All Set"
-msgstr ""
+msgstr "Всё готово"
 
 #: usr/share/pulsaros/welcome_ootb.py:2709
 msgid "Your computer is ready to use."
-msgstr ""
+msgstr "Ваш компьютер готов к работе."
 
 #: usr/share/pulsaros/welcome_ootb.py:2714
 msgid "Restart Now"
-msgstr ""
+msgstr "Перезагрузить сейчас"
 
 #: usr/share/pulsaros/welcome_ootb.py:2731
 #: usr/share/pulsaros/welcome_ootb.py:2833
 #: usr/share/pulsaros/welcome_ootb.py:2836
 msgid "Copy Setup Log"
-msgstr ""
+msgstr "Скопировать журнал настройки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2736
 #: usr/share/pulsaros/welcome_ootb.py:2799
 msgid "Optimize Drivers"
-msgstr ""
+msgstr "Оптимизировать драйверы"
 
 #: usr/share/pulsaros/welcome_ootb.py:2737
 msgid "Remove unused GPU drivers and CPU microcode to free disk space"
-msgstr ""
+msgstr "Удалить неиспользуемые драйверы GPU и микрокод CPU, чтобы освободить место на диске"
 
 #: usr/share/pulsaros/welcome_ootb.py:2748
 msgid "Optimizing..."
-msgstr ""
+msgstr "Оптимизация..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2797
 msgid "✓ Drivers optimized"
-msgstr ""
+msgstr "✓ Драйверы оптимизированы"
 
 #: usr/share/pulsaros/welcome_ootb.py:2832
 msgid "Copied!"
-msgstr ""
+msgstr "Скопировано!"
 
 #: usr/share/pulsaros/welcome_ootb.py:2835
 msgid "No logs found"
-msgstr ""
+msgstr "Журналы не найдены"
 
 #: usr/share/pulsaros/welcome_ootb.py:2848
 #, python-brace-format
 msgid "Error reading log: {error}"
-msgstr ""
+msgstr "Ошибка чтения журнала: {error}"
 
 #: usr/share/pulsaros/welcome_ootb.py:2850
 msgid "Log file not found."
-msgstr ""
+msgstr "Файл журнала не найден."
 
 #: usr/share/pulsaros/welcome_ootb.py:2933
 msgid "Setup Error"
-msgstr ""
+msgstr "Ошибка настройки"
 
 #: usr/share/pulsaros/welcome_ootb.py:2936
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: usr/share/pulsaros/welcome_ootb.py:2937
 msgid "View Log"
-msgstr ""
+msgstr "Показать журнал"
 
 #: usr/share/pulsaros/welcome_ootb.py:3057
 msgid "All fields are required."
-msgstr ""
+msgstr "Все поля обязательны для заполнения."
 
 #: usr/share/pulsaros/welcome_ootb.py:3060
 msgid "Passwords do not match."
-msgstr ""
+msgstr "Пароли не совпадают."
 
 #: usr/share/pulsaros/welcome_ootb.py:3063
 msgid "Account name must be 3-16 characters and alphanumeric."
-msgstr ""
+msgstr "Имя учётной записи должно состоять из 3–16 букв и цифр."
 
 #: usr/share/pulsaros/welcome_ootb.py:3749
 msgid "Configuration complete!"
-msgstr ""
+msgstr "Настройка завершена!"
 
 #: usr/share/pulsaros/welcome_ootb.py:3761
 #, python-brace-format
 msgid "Error: {error}"
-msgstr ""
+msgstr "Ошибка: {error}"
 
 #: usr/share/pulsaros/welcome_ootb.py:3871
 #: usr/share/pulsaros/welcome_ootb.py:3875
 #, python-brace-format
 msgid "Error during cleanup:\n{error}"
-msgstr ""
+msgstr "Ошибка при очистке:\n{error}"
 
 #: usr/share/pulsaros/welcome_ootb.py:3903
 msgid "Initialization Error"
-msgstr ""
+msgstr "Ошибка инициализации"
 
 #: usr/share/pulsaros/welcome_ootb.py:3904
 #, python-brace-format
 msgid "Failed to start Pulsar OS Setup Assistant:\n\n{error}\n\nThis setup cannot continue."
-msgstr ""
+msgstr "Не удалось запустить Ассистент настройки Pulsar OS:\n\n{error}\n\nНастройка не может быть продолжена."
 
 #: usr/share/pulsaros/welcome_ootb.py:3906
 msgid "Exit"
-msgstr ""
+msgstr "Выход"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:210
 #: usr/share/pulsaros/welcome_ootb_beta.py:216
 msgid "Setup Assistant"
-msgstr ""
+msgstr "Ассистент настройки"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:217
 msgid "Welcome to Pulsar OS"
-msgstr ""
+msgstr "Добро пожаловать в Pulsar OS"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:221
 msgid "Recommended settings for your computer"
-msgstr ""
+msgstr "Рекомендуемые настройки для вашего компьютера"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:222
 msgid "We automatically detected your location and set the best language for you."
-msgstr ""
+msgstr "Мы автоматически определили ваше местоположение и выбрали наиболее подходящий язык."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:226
 msgid "Region:"
-msgstr ""
+msgstr "Регион:"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:248
 msgid "Searching for available networks..."
-msgstr ""
+msgstr "Поиск доступных сетей..."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:248
 msgid "You are connected to the Internet via Ethernet/Wi-Fi."
-msgstr ""
+msgstr "Вы подключены к интернету по Ethernet или Wi-Fi."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:251
 msgid "Network Connection"
-msgstr ""
+msgstr "Подключение к сети"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:252
 msgid "Pulsar OS uses the Internet to sync the time and keep your system protected."
-msgstr ""
+msgstr "Pulsar OS использует интернет для синхронизации времени и защиты системы."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:258
 msgid "Network status:"
-msgstr ""
+msgstr "Состояние сети:"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:266
 #: usr/share/pulsaros/welcome_ootb_beta.py:300
 #: usr/share/pulsaros/welcome_ootb_beta.py:331
 msgid "Back"
-msgstr ""
+msgstr "Назад"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:276
 msgid "Create a Computer Account"
-msgstr ""
+msgstr "Создайте учётную запись компьютера"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:277
 msgid "This account lets you sign in and manage your computer."
-msgstr ""
+msgstr "Эта учётная запись позволяет входить в систему и управлять компьютером."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:310
 msgid "Appearance"
-msgstr ""
+msgstr "Оформление"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:311
 msgid "Choose how you want the Pulsar OS interface to look."
-msgstr ""
+msgstr "Выберите внешний вид интерфейса Pulsar OS."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:341
 msgid "All Set!"
-msgstr ""
+msgstr "Всё готово!"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:342
 msgid "Your computer is ready to use. Enjoy the Pulsar OS experience."
-msgstr ""
+msgstr "Ваш компьютер готов к работе. Наслаждайтесь Pulsar OS."
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:347
 msgid "Setup Summary"
-msgstr ""
+msgstr "Сводка настройки"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:349
 #, python-brace-format
 msgid "• Language and region: {language} ({country})"
-msgstr ""
+msgstr "• Язык и регион: {language} ({country})"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:350
 #, python-brace-format
 msgid "• Keyboard layout: {layout}"
-msgstr ""
+msgstr "• Раскладка клавиатуры: {layout}"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:351
 msgid "• Protection and privacy are on"
-msgstr ""
+msgstr "• Защита и конфиденциальность включены"
 
 #: usr/share/pulsaros/welcome_ootb_beta.py:357
 msgid "Start Using Pulsar OS"
-msgstr ""
+msgstr "Начать работу с Pulsar OS"

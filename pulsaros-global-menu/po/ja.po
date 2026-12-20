@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-global-menu (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-global-menu package.
@@ -18,1155 +19,1155 @@ msgstr ""
 # Regenerate by hand if the mapping files change; app-specific labels stay in English.
 #. shortcuts/apps/*.json
 msgid "Add Bookmark"
-msgstr ""
+msgstr "ブックマークを追加"
 
 #. shortcuts/apps/*.json
 msgid "Archive"
-msgstr ""
+msgstr "アーカイブ"
 
 #. shortcuts/apps/*.json
 msgid "Audio"
-msgstr ""
+msgstr "オーディオ"
 
 #. shortcuts/apps/*.json
 msgid "Bold"
-msgstr ""
+msgstr "太字"
 
 #. shortcuts/apps/*.json
 msgid "Bookmark Current Page"
-msgstr ""
+msgstr "現在のページをブックマーク"
 
 #. shortcuts/apps/*.json
 msgid "Bookmarks"
-msgstr ""
+msgstr "ブックマーク"
 
 #. shortcuts/apps/*.json
 msgid "Bulleted List"
-msgstr ""
+msgstr "箇条書きリスト"
 
 #. shortcuts/apps/*.json
 msgid "Call"
-msgstr ""
+msgstr "通話"
 
 #. shortcuts/apps/*.json
 msgid "Clear Browsing Data"
-msgstr ""
+msgstr "閲覧データを消去"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Editor Tab"
-msgstr ""
+msgstr "アクティブなエディタタブを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Active Tab"
-msgstr ""
+msgstr "アクティブなタブを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Tab"
-msgstr ""
+msgstr "現在のタブを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Current Window"
-msgstr ""
+msgstr "現在のウインドウを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Document"
-msgstr ""
+msgstr "書類を閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Project"
-msgstr ""
+msgstr "プロジェクトを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Close Tab"
-msgstr ""
+msgstr "タブを閉じる"
 
 #. shortcuts/apps/*.json
 msgid "Code"
-msgstr ""
+msgstr "コード"
 
 #. shortcuts/apps/*.json
 msgid "Colors"
-msgstr ""
+msgstr "カラー"
 
 #. shortcuts/apps/*.json
 msgid "Command Palette"
-msgstr ""
+msgstr "コマンドパレット"
 
 #. shortcuts/apps/*.json
 msgid "Compact View"
-msgstr ""
+msgstr "コンパクト表示"
 
 #. shortcuts/apps/*.json
 msgid "Configure Shortcuts"
-msgstr ""
+msgstr "ショートカットを設定"
 
 #. shortcuts/apps/*.json
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "クリップボードにコピー"
 
 #. shortcuts/apps/*.json
 msgid "Create New Tab"
-msgstr ""
+msgstr "新規タブを作成"
 
 #. shortcuts/apps/*.json
 msgid "Cycle Audio Tracks"
-msgstr ""
+msgstr "オーディオトラックを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Decrease Font Size"
-msgstr ""
+msgstr "フォントサイズを小さくする"
 
 #. shortcuts/apps/*.json
 msgid "Delete Line"
-msgstr ""
+msgstr "行を削除"
 
 #. shortcuts/apps/*.json
 msgid "Delete Message"
-msgstr ""
+msgstr "メッセージを削除"
 
 #. shortcuts/apps/*.json
 msgid "Delete Permanently"
-msgstr ""
+msgstr "完全に削除"
 
 #. shortcuts/apps/*.json
 msgid "Deselect"
-msgstr ""
+msgstr "選択解除"
 
 #. shortcuts/apps/*.json
 msgid "Deselect All"
-msgstr ""
+msgstr "すべての選択を解除"
 
 #. shortcuts/apps/*.json
 msgid "Developer Tools"
-msgstr ""
+msgstr "開発者ツール"
 
 #. shortcuts/apps/*.json
 msgid "Document Properties"
-msgstr ""
+msgstr "書類のプロパティ"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate"
-msgstr ""
+msgstr "複製"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Layer"
-msgstr ""
+msgstr "レイヤーを複製"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Line"
-msgstr ""
+msgstr "行を複製"
 
 #. shortcuts/apps/*.json
 msgid "Duplicate Selection"
-msgstr ""
+msgstr "選択範囲を複製"
 
 #. shortcuts/apps/*.json
 msgid "Edit Last Message"
-msgstr ""
+msgstr "最後のメッセージを編集"
 
 #. shortcuts/apps/*.json
 msgid "Eraser Tool"
-msgstr ""
+msgstr "消しゴムツール"
 
 #. shortcuts/apps/*.json
 msgid "Exit / Quit"
-msgstr ""
+msgstr "終了"
 
 #. shortcuts/apps/*.json
 msgid "Exit LibreOffice"
-msgstr ""
+msgstr "LibreOfficeを終了"
 
 #. shortcuts/apps/*.json
 msgid "Export"
-msgstr ""
+msgstr "書き出す"
 
 #. shortcuts/apps/*.json
 msgid "File Properties"
-msgstr ""
+msgstr "ファイルのプロパティ"
 
 #. shortcuts/apps/*.json
 msgid "Find"
-msgstr ""
+msgstr "検索"
 
 #. shortcuts/apps/*.json
 msgid "Find / Search"
-msgstr ""
+msgstr "検索"
 
 #. shortcuts/apps/*.json
 msgid "Find Action"
-msgstr ""
+msgstr "アクションを検索"
 
 #. shortcuts/apps/*.json
 msgid "Find Next Match"
-msgstr ""
+msgstr "次を検索"
 
 #. shortcuts/apps/*.json
 msgid "Find Previous Match"
-msgstr ""
+msgstr "前を検索"
 
 #. shortcuts/apps/*.json
 msgid "Find and Replace"
-msgstr ""
+msgstr "検索と置換"
 
 #. shortcuts/apps/*.json
 msgid "Find in Buffer"
-msgstr ""
+msgstr "バッファ内を検索"
 
 #. shortcuts/apps/*.json
 msgid "Find in Current File"
-msgstr ""
+msgstr "現在のファイル内を検索"
 
 #. shortcuts/apps/*.json
 msgid "Find in Files (Global Search)"
-msgstr ""
+msgstr "ファイル内を検索（全体検索）"
 
 #. shortcuts/apps/*.json
 msgid "Find in Page"
-msgstr ""
+msgstr "ページ内を検索"
 
 #. shortcuts/apps/*.json
 msgid "Focus Address Bar"
-msgstr ""
+msgstr "アドレスバーにフォーカス"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search"
-msgstr ""
+msgstr "検索にフォーカス"
 
 #. shortcuts/apps/*.json
 msgid "Focus Search Bar"
-msgstr ""
+msgstr "検索バーにフォーカス"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload"
-msgstr ""
+msgstr "強制的に再読み込み"
 
 #. shortcuts/apps/*.json
 msgid "Force Reload (Bypass Cache)"
-msgstr ""
+msgstr "強制的に再読み込み（キャッシュを無視）"
 
 #. shortcuts/apps/*.json
 msgid "Format"
-msgstr ""
+msgstr "フォーマット"
 
 #. shortcuts/apps/*.json
 msgid "Format Bold"
-msgstr ""
+msgstr "太字にする"
 
 #. shortcuts/apps/*.json
 msgid "Format Document"
-msgstr ""
+msgstr "書類を整形"
 
 #. shortcuts/apps/*.json
 msgid "Format Italic"
-msgstr ""
+msgstr "斜体にする"
 
 #. shortcuts/apps/*.json
 msgid "Fullscreen"
-msgstr ""
+msgstr "フルスクリーン"
 
 #. shortcuts/apps/*.json
 msgid "Go Back"
-msgstr ""
+msgstr "戻る"
 
 #. shortcuts/apps/*.json
 msgid "Go Forward"
-msgstr ""
+msgstr "進む"
 
 #. shortcuts/apps/*.json
 msgid "Go Home"
-msgstr ""
+msgstr "ホームへ移動"
 
 #. shortcuts/apps/*.json
 msgid "Go to Definition"
-msgstr ""
+msgstr "定義へ移動"
 
 #. shortcuts/apps/*.json
 msgid "Go to File"
-msgstr ""
+msgstr "ファイルへ移動"
 
 #. shortcuts/apps/*.json
 msgid "Go to Line"
-msgstr ""
+msgstr "行へ移動"
 
 #. shortcuts/apps/*.json
 msgid "Help Contents"
-msgstr ""
+msgstr "ヘルプの目次"
 
 #. shortcuts/apps/*.json
 msgid "Help Handbook"
-msgstr ""
+msgstr "ヘルプハンドブック"
 
 #. shortcuts/apps/*.json
 msgid "Hide All Tool Windows / Maximize Editor"
-msgstr ""
+msgstr "すべてのツールウインドウを隠す / エディタを最大化"
 
 #. shortcuts/apps/*.json
 msgid "History"
-msgstr ""
+msgstr "履歴"
 
 #. shortcuts/apps/*.json
 msgid "Home"
-msgstr ""
+msgstr "ホーム"
 
 #. shortcuts/apps/*.json
 msgid "Icon View"
-msgstr ""
+msgstr "アイコン表示"
 
 #. shortcuts/apps/*.json
 msgid "Image"
-msgstr ""
+msgstr "画像"
 
 #. shortcuts/apps/*.json
 msgid "Import"
-msgstr ""
+msgstr "読み込む"
 
 #. shortcuts/apps/*.json
 msgid "Increase Font Size"
-msgstr ""
+msgstr "フォントサイズを大きくする"
 
 #. shortcuts/apps/*.json
 msgid "Indent"
-msgstr ""
+msgstr "インデント"
 
 #. shortcuts/apps/*.json
 msgid "Inline Code"
-msgstr ""
+msgstr "インラインコード"
 
 #. shortcuts/apps/*.json
 msgid "Insert"
-msgstr ""
+msgstr "挿入"
 
 #. shortcuts/apps/*.json
 msgid "Insert Emoji"
-msgstr ""
+msgstr "絵文字を挿入"
 
 #. shortcuts/apps/*.json
 msgid "Insert Link"
-msgstr ""
+msgstr "リンクを挿入"
 
 #. shortcuts/apps/*.json
 msgid "Inspect Element"
-msgstr ""
+msgstr "要素を検証"
 
 #. shortcuts/apps/*.json
 msgid "Invert Selection"
-msgstr ""
+msgstr "選択を反転"
 
 #. shortcuts/apps/*.json
 msgid "Italic"
-msgstr ""
+msgstr "斜体"
 
 #. shortcuts/apps/*.json
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "キーボードショートカット"
 
 #. shortcuts/apps/*.json
 msgid "Layer"
-msgstr ""
+msgstr "レイヤー"
 
 #. shortcuts/apps/*.json
 msgid "Leave Fullscreen"
-msgstr ""
+msgstr "フルスクリーンを終了"
 
 #. shortcuts/apps/*.json
 msgid "Library"
-msgstr ""
+msgstr "ライブラリ"
 
 #. shortcuts/apps/*.json
 msgid "List View"
-msgstr ""
+msgstr "リスト表示"
 
 #. shortcuts/apps/*.json
 msgid "Manage Styles"
-msgstr ""
+msgstr "スタイルを管理"
 
 #. shortcuts/apps/*.json
 msgid "Mark as Junk"
-msgstr ""
+msgstr "迷惑メールとしてマーク"
 
 #. shortcuts/apps/*.json
 msgid "Message"
-msgstr ""
+msgstr "メッセージ"
 
 #. shortcuts/apps/*.json
 msgid "Minimize Window"
-msgstr ""
+msgstr "ウインドウをしまう"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Down"
-msgstr ""
+msgstr "行を下に移動"
 
 #. shortcuts/apps/*.json
 msgid "Move Line Up"
-msgstr ""
+msgstr "行を上に移動"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Left"
-msgstr ""
+msgstr "タブを左に移動"
 
 #. shortcuts/apps/*.json
 msgid "Move Tab Right"
-msgstr ""
+msgstr "タブを右に移動"
 
 #. shortcuts/apps/*.json
 msgid "Move to Trash"
-msgstr ""
+msgstr "ゴミ箱に入れる"
 
 #. shortcuts/apps/*.json
 msgid "Navigate"
-msgstr ""
+msgstr "移動"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Back"
-msgstr ""
+msgstr "前に戻る"
 
 #. shortcuts/apps/*.json
 msgid "Navigate Forward"
-msgstr ""
+msgstr "次へ進む"
 
 #. shortcuts/apps/*.json
 msgid "New Document"
-msgstr ""
+msgstr "新規書類"
 
 #. shortcuts/apps/*.json
 msgid "New File"
-msgstr ""
+msgstr "新規ファイル"
 
 #. shortcuts/apps/*.json
 msgid "New Incognito Window"
-msgstr ""
+msgstr "新規シークレットウインドウ"
 
 #. shortcuts/apps/*.json
 msgid "New Note"
-msgstr ""
+msgstr "新規メモ"
 
 #. shortcuts/apps/*.json
 msgid "New Private Window"
-msgstr ""
+msgstr "新規プライベートウインドウ"
 
 #. shortcuts/apps/*.json
 msgid "New Project"
-msgstr ""
+msgstr "新規プロジェクト"
 
 #. shortcuts/apps/*.json
 msgid "Next Channel"
-msgstr ""
+msgstr "次のチャンネル"
 
 #. shortcuts/apps/*.json
 msgid "Next Editor Tab"
-msgstr ""
+msgstr "次のエディタタブ"
 
 #. shortcuts/apps/*.json
 msgid "Next Image"
-msgstr ""
+msgstr "次の画像"
 
 #. shortcuts/apps/*.json
 msgid "Next Page"
-msgstr ""
+msgstr "次のページ"
 
 #. shortcuts/apps/*.json
 msgid "Next Search Match"
-msgstr ""
+msgstr "次の検索結果"
 
 #. shortcuts/apps/*.json
 msgid "Next Tab"
-msgstr ""
+msgstr "次のタブ"
 
 #. shortcuts/apps/*.json
 msgid "Next Track"
-msgstr ""
+msgstr "次のトラック"
 
 #. shortcuts/apps/*.json
 msgid "Normal Size"
-msgstr ""
+msgstr "通常サイズ"
 
 #. shortcuts/apps/*.json
 msgid "Open Developer Tools"
-msgstr ""
+msgstr "開発者ツールを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Document"
-msgstr ""
+msgstr "書類を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Downloads"
-msgstr ""
+msgstr "ダウンロードを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open File"
-msgstr ""
+msgstr "ファイルを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Folder"
-msgstr ""
+msgstr "フォルダを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open History"
-msgstr ""
+msgstr "履歴を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Image"
-msgstr ""
+msgstr "画像を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts"
-msgstr ""
+msgstr "キーボードショートカットを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Keyboard Shortcuts Cheat Sheet"
-msgstr ""
+msgstr "キーボードショートカット一覧を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Location"
-msgstr ""
+msgstr "場所を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Main Menu"
-msgstr ""
+msgstr "メインメニューを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Menu"
-msgstr ""
+msgstr "メニューを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open New Tab"
-msgstr ""
+msgstr "新規タブを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open New Window"
-msgstr ""
+msgstr "新規ウインドウを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Preferences"
-msgstr ""
+msgstr "設定を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Project"
-msgstr ""
+msgstr "プロジェクトを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Files"
-msgstr ""
+msgstr "最近使ったファイルを開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Recent Locations"
-msgstr ""
+msgstr "最近使った場所を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings"
-msgstr ""
+msgstr "設定を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings (Preferences)"
-msgstr ""
+msgstr "設定を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open Settings / Preferences"
-msgstr ""
+msgstr "設定を開く"
 
 #. shortcuts/apps/*.json
 msgid "Open in New Tab"
-msgstr ""
+msgstr "新規タブで開く"
 
 #. shortcuts/apps/*.json
 msgid "Optimize Imports"
-msgstr ""
+msgstr "インポートを最適化"
 
 #. shortcuts/apps/*.json
 msgid "Options / Preferences"
-msgstr ""
+msgstr "オプション / 設定"
 
 #. shortcuts/apps/*.json
 msgid "Pan Down"
-msgstr ""
+msgstr "下にパン"
 
 #. shortcuts/apps/*.json
 msgid "Pan Left"
-msgstr ""
+msgstr "左にパン"
 
 #. shortcuts/apps/*.json
 msgid "Pan Right"
-msgstr ""
+msgstr "右にパン"
 
 #. shortcuts/apps/*.json
 msgid "Pan Up"
-msgstr ""
+msgstr "上にパン"
 
 #. shortcuts/apps/*.json
 msgid "Paste Special"
-msgstr ""
+msgstr "形式を選択してペースト"
 
 #. shortcuts/apps/*.json
 msgid "Paste Unformatted Text"
-msgstr ""
+msgstr "書式なしテキストとしてペースト"
 
 #. shortcuts/apps/*.json
 msgid "Paste as Plain Text"
-msgstr ""
+msgstr "プレーンテキストとしてペースト"
 
 #. shortcuts/apps/*.json
 msgid "Paste from Clipboard"
-msgstr ""
+msgstr "クリップボードからペースト"
 
 #. shortcuts/apps/*.json
 msgid "Play / Pause"
-msgstr ""
+msgstr "再生 / 一時停止"
 
 #. shortcuts/apps/*.json
 msgid "Playback"
-msgstr ""
+msgstr "再生"
 
 #. shortcuts/apps/*.json
 msgid "Preferences"
-msgstr ""
+msgstr "設定"
 
 #. shortcuts/apps/*.json
 msgid "Presentation Mode"
-msgstr ""
+msgstr "プレゼンテーションモード"
 
 #. shortcuts/apps/*.json
 msgid "Previous Channel"
-msgstr ""
+msgstr "前のチャンネル"
 
 #. shortcuts/apps/*.json
 msgid "Previous Editor Tab"
-msgstr ""
+msgstr "前のエディタタブ"
 
 #. shortcuts/apps/*.json
 msgid "Previous Image"
-msgstr ""
+msgstr "前の画像"
 
 #. shortcuts/apps/*.json
 msgid "Previous Page"
-msgstr ""
+msgstr "前のページ"
 
 #. shortcuts/apps/*.json
 msgid "Previous Search Match"
-msgstr ""
+msgstr "前の検索結果"
 
 #. shortcuts/apps/*.json
 msgid "Previous Tab"
-msgstr ""
+msgstr "前のタブ"
 
 #. shortcuts/apps/*.json
 msgid "Previous Track"
-msgstr ""
+msgstr "前のトラック"
 
 #. shortcuts/apps/*.json
 msgid "Print"
-msgstr ""
+msgstr "プリント"
 
 #. shortcuts/apps/*.json
 msgid "Print Document"
-msgstr ""
+msgstr "書類をプリント"
 
 #. shortcuts/apps/*.json
 msgid "Print Page"
-msgstr ""
+msgstr "ページをプリント"
 
 #. shortcuts/apps/*.json
 msgid "Print Preview"
-msgstr ""
+msgstr "プリントプレビュー"
 
 #. shortcuts/apps/*.json
 msgid "Quit"
-msgstr ""
+msgstr "終了"
 
 #. shortcuts/apps/*.json
 msgid "Quote"
-msgstr ""
+msgstr "引用"
 
 #. shortcuts/apps/*.json
 msgid "Reformat Code"
-msgstr ""
+msgstr "コードを整形"
 
 #. shortcuts/apps/*.json
 msgid "Refresh"
-msgstr ""
+msgstr "更新"
 
 #. shortcuts/apps/*.json
 msgid "Reload"
-msgstr ""
+msgstr "再読み込み"
 
 #. shortcuts/apps/*.json
 msgid "Reload / Refresh"
-msgstr ""
+msgstr "再読み込み / 更新"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page"
-msgstr ""
+msgstr "ページを再読み込み"
 
 #. shortcuts/apps/*.json
 msgid "Reload Page (Skip Cache)"
-msgstr ""
+msgstr "ページを再読み込み（キャッシュを無視）"
 
 #. shortcuts/apps/*.json
 msgid "Rename"
-msgstr ""
+msgstr "名前を変更"
 
 #. shortcuts/apps/*.json
 msgid "Rename File"
-msgstr ""
+msgstr "ファイル名を変更"
 
 #. shortcuts/apps/*.json
 msgid "Rename Symbol"
-msgstr ""
+msgstr "シンボル名を変更"
 
 #. shortcuts/apps/*.json
 msgid "Reopen Closed Tab"
-msgstr ""
+msgstr "閉じたタブを開き直す"
 
 #. shortcuts/apps/*.json
 msgid "Replace"
-msgstr ""
+msgstr "置換"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Buffer"
-msgstr ""
+msgstr "バッファ内を置換"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Current File"
-msgstr ""
+msgstr "現在のファイル内を置換"
 
 #. shortcuts/apps/*.json
 msgid "Replace in Files"
-msgstr ""
+msgstr "ファイル内を置換"
 
 #. shortcuts/apps/*.json
 msgid "Reply to All"
-msgstr ""
+msgstr "全員に返信"
 
 #. shortcuts/apps/*.json
 msgid "Reply to Sender"
-msgstr ""
+msgstr "送信者に返信"
 
 #. shortcuts/apps/*.json
 msgid "Reset"
-msgstr ""
+msgstr "リセット"
 
 #. shortcuts/apps/*.json
 msgid "Reset Font Size"
-msgstr ""
+msgstr "フォントサイズをリセット"
 
 #. shortcuts/apps/*.json
 msgid "Reset Zoom"
-msgstr ""
+msgstr "ズームをリセット"
 
 #. shortcuts/apps/*.json
 msgid "Restore Closed Tab"
-msgstr ""
+msgstr "閉じたタブを復元"
 
 #. shortcuts/apps/*.json
 msgid "Rotate Clockwise"
-msgstr ""
+msgstr "右に回転"
 
 #. shortcuts/apps/*.json
 msgid "Run"
-msgstr ""
+msgstr "実行"
 
 #. shortcuts/apps/*.json
 msgid "Save All"
-msgstr ""
+msgstr "すべて保存"
 
 #. shortcuts/apps/*.json
 msgid "Save All Files"
-msgstr ""
+msgstr "すべてのファイルを保存"
 
 #. shortcuts/apps/*.json
 msgid "Save As"
-msgstr ""
+msgstr "別名で保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Document"
-msgstr ""
+msgstr "書類を保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Document As"
-msgstr ""
+msgstr "書類を別名で保存"
 
 #. shortcuts/apps/*.json
 msgid "Save File"
-msgstr ""
+msgstr "ファイルを保存"
 
 #. shortcuts/apps/*.json
 msgid "Save File As"
-msgstr ""
+msgstr "ファイルを別名で保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Page"
-msgstr ""
+msgstr "ページを保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Page As"
-msgstr ""
+msgstr "ページを別名で保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Project"
-msgstr ""
+msgstr "プロジェクトを保存"
 
 #. shortcuts/apps/*.json
 msgid "Save Project As"
-msgstr ""
+msgstr "プロジェクトを別名で保存"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Down"
-msgstr ""
+msgstr "下にスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Down"
-msgstr ""
+msgstr "1ページ下にスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Page Up"
-msgstr ""
+msgstr "1ページ上にスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Scroll Up"
-msgstr ""
+msgstr "上にスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Bottom"
-msgstr ""
+msgstr "一番下までスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Scroll to Top"
-msgstr ""
+msgstr "一番上までスクロール"
 
 #. shortcuts/apps/*.json
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #. shortcuts/apps/*.json
 msgid "Search / Find"
-msgstr ""
+msgstr "検索"
 
 #. shortcuts/apps/*.json
 msgid "Search Backward"
-msgstr ""
+msgstr "前方検索"
 
 #. shortcuts/apps/*.json
 msgid "Search Everywhere"
-msgstr ""
+msgstr "すべてを検索"
 
 #. shortcuts/apps/*.json
 msgid "Search Forward"
-msgstr ""
+msgstr "後方検索"
 
 #. shortcuts/apps/*.json
 msgid "Seek Forward"
-msgstr ""
+msgstr "早送り"
 
 #. shortcuts/apps/*.json
 msgid "Select"
-msgstr ""
+msgstr "選択"
 
 #. shortcuts/apps/*.json
 msgid "Select Items Matching"
-msgstr ""
+msgstr "一致する項目を選択"
 
 #. shortcuts/apps/*.json
 msgid "Select Last Tab"
-msgstr ""
+msgstr "最後のタブを選択"
 
 #. shortcuts/apps/*.json
 msgid "Select None"
-msgstr ""
+msgstr "選択を解除"
 
 #. shortcuts/apps/*.json
 msgid "Selection"
-msgstr ""
+msgstr "選択範囲"
 
 #. shortcuts/apps/*.json
 msgid "Show Help"
-msgstr ""
+msgstr "ヘルプを表示"
 
 #. shortcuts/apps/*.json
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "隠しファイルを表示"
 
 #. shortcuts/apps/*.json
 msgid "Show Keyboard Shortcuts"
-msgstr ""
+msgstr "キーボードショートカットを表示"
 
 #. shortcuts/apps/*.json
 msgid "Show Preferences"
-msgstr ""
+msgstr "設定を表示"
 
 #. shortcuts/apps/*.json
 msgid "Show Shortcuts"
-msgstr ""
+msgstr "ショートカットを表示"
 
 #. shortcuts/apps/*.json
 msgid "Split Editor Right"
-msgstr ""
+msgstr "エディタを右に分割"
 
 #. shortcuts/apps/*.json
 msgid "Step Into"
-msgstr ""
+msgstr "ステップイン"
 
 #. shortcuts/apps/*.json
 msgid "Step Over"
-msgstr ""
+msgstr "ステップオーバー"
 
 #. shortcuts/apps/*.json
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #. shortcuts/apps/*.json
 msgid "Stop Loading"
-msgstr ""
+msgstr "読み込みを中止"
 
 #. shortcuts/apps/*.json
 msgid "Strikethrough"
-msgstr ""
+msgstr "取り消し線"
 
 #. shortcuts/apps/*.json
 msgid "Subscript"
-msgstr ""
+msgstr "下付き"
 
 #. shortcuts/apps/*.json
 msgid "Subtitles"
-msgstr ""
+msgstr "字幕"
 
 #. shortcuts/apps/*.json
 msgid "Superscript"
-msgstr ""
+msgstr "上付き"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Last Tab"
-msgstr ""
+msgstr "最後のタブに切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Next Tab"
-msgstr ""
+msgstr "次のタブに切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Previous Tab"
-msgstr ""
+msgstr "前のタブに切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 1"
-msgstr ""
+msgstr "タブ1に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 10"
-msgstr ""
+msgstr "タブ10に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 2"
-msgstr ""
+msgstr "タブ2に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 3"
-msgstr ""
+msgstr "タブ3に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 4"
-msgstr ""
+msgstr "タブ4に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 5"
-msgstr ""
+msgstr "タブ5に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 6"
-msgstr ""
+msgstr "タブ6に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 7"
-msgstr ""
+msgstr "タブ7に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 8"
-msgstr ""
+msgstr "タブ8に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Switch to Tab 9"
-msgstr ""
+msgstr "タブ9に切り替える"
 
 #. shortcuts/apps/*.json
 msgid "Tab 1"
-msgstr ""
+msgstr "タブ1"
 
 #. shortcuts/apps/*.json
 msgid "Tab 2"
-msgstr ""
+msgstr "タブ2"
 
 #. shortcuts/apps/*.json
 msgid "Tab 3"
-msgstr ""
+msgstr "タブ3"
 
 #. shortcuts/apps/*.json
 msgid "Tab 4"
-msgstr ""
+msgstr "タブ4"
 
 #. shortcuts/apps/*.json
 msgid "Tab 5"
-msgstr ""
+msgstr "タブ5"
 
 #. shortcuts/apps/*.json
 msgid "Tab 6"
-msgstr ""
+msgstr "タブ6"
 
 #. shortcuts/apps/*.json
 msgid "Tab 7"
-msgstr ""
+msgstr "タブ7"
 
 #. shortcuts/apps/*.json
 msgid "Tab 8"
-msgstr ""
+msgstr "タブ8"
 
 #. shortcuts/apps/*.json
 msgid "Tabs"
-msgstr ""
+msgstr "タブ"
 
 #. shortcuts/apps/*.json
 msgid "Take Snapshot"
-msgstr ""
+msgstr "スナップショットを撮る"
 
 #. shortcuts/apps/*.json
 msgid "Terminal"
-msgstr ""
+msgstr "ターミナル"
 
 #. shortcuts/apps/*.json
 msgid "Text Tool"
-msgstr ""
+msgstr "テキストツール"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Block Comment"
-msgstr ""
+msgstr "ブロックコメントを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Bookmarks Bar"
-msgstr ""
+msgstr "ブックマークバーの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Caret Browsing"
-msgstr ""
+msgstr "キャレットブラウズを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Command Palette"
-msgstr ""
+msgstr "コマンドパレットの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Comment"
-msgstr ""
+msgstr "コメントを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Developer Tools"
-msgstr ""
+msgstr "開発者ツールの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Full Screen"
-msgstr ""
+msgstr "フルスクリーンを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Fullscreen"
-msgstr ""
+msgstr "フルスクリーンを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Grid"
-msgstr ""
+msgstr "グリッドの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Inspector"
-msgstr ""
+msgstr "インスペクタの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Integrated Terminal"
-msgstr ""
+msgstr "統合ターミナルの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Left Panel"
-msgstr ""
+msgstr "左パネルの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Line Comment"
-msgstr ""
+msgstr "行コメントを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Menubar"
-msgstr ""
+msgstr "メニューバーの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Microphone Mute"
-msgstr ""
+msgstr "マイクのミュートを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Mute"
-msgstr ""
+msgstr "ミュートを切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Navigator"
-msgstr ""
+msgstr "ナビゲータの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Project Tool Window"
-msgstr ""
+msgstr "プロジェクトツールウインドウの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Rulers"
-msgstr ""
+msgstr "ルーラの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Sidebar"
-msgstr ""
+msgstr "サイドバーの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Statusbar"
-msgstr ""
+msgstr "ステータスバーの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Subtitles"
-msgstr ""
+msgstr "字幕の表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Toggle Terminal Tool Window"
-msgstr ""
+msgstr "ターミナルツールウインドウの表示を切り替え"
 
 #. shortcuts/apps/*.json
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 #. shortcuts/apps/*.json
 msgid "Torrent"
-msgstr ""
+msgstr "トレント"
 
 #. shortcuts/apps/*.json
 msgid "Underline"
-msgstr ""
+msgstr "下線"
 
 #. shortcuts/apps/*.json
 msgid "Undo Close Tab"
-msgstr ""
+msgstr "タブを閉じる操作を取り消す"
 
 #. shortcuts/apps/*.json
 msgid "Video"
-msgstr ""
+msgstr "ビデオ"
 
 #. shortcuts/apps/*.json
 msgid "View Page Source"
-msgstr ""
+msgstr "ページのソースを表示"
 
 #. shortcuts/apps/*.json
 msgid "Volume Down"
-msgstr ""
+msgstr "音量を下げる"
 
 #. shortcuts/apps/*.json
 msgid "Volume Up"
-msgstr ""
+msgstr "音量を上げる"
 
 #. shortcuts/apps/*.json
 msgid "Zoom 100%"
-msgstr ""
+msgstr "ズーム 100%"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to 100%"
-msgstr ""
+msgstr "100%にズーム"
 
 #. shortcuts/apps/*.json
 msgid "Zoom to Selection"
-msgstr ""
+msgstr "選択範囲にズーム"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:139
@@ -1175,287 +1176,287 @@ msgstr "閉じる"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Maximize"
-msgstr ""
+msgstr "最大化"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:228
 msgid "Minimize"
-msgstr ""
+msgstr "しまう"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Move"
-msgstr ""
+msgstr "移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Resize"
-msgstr ""
+msgstr "サイズを変更"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:27
 msgid "Unmaximize"
-msgstr ""
+msgstr "最大化を解除"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Top"
-msgstr ""
+msgstr "常に手前に表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:28
 msgid "Always on Visible Workspace"
-msgstr ""
+msgstr "常に表示中のワークスペースに表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Left"
-msgstr ""
+msgstr "左のワークスペースに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:29
 msgid "Move to Workspace Right"
-msgstr ""
+msgstr "右のワークスペースに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Down"
-msgstr ""
+msgstr "下のワークスペースに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:30
 msgid "Move to Workspace Up"
-msgstr ""
+msgstr "上のワークスペースに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Down"
-msgstr ""
+msgstr "下のモニタに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:31
 msgid "Move to Monitor Up"
-msgstr ""
+msgstr "上のモニタに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Left"
-msgstr ""
+msgstr "左のモニタに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:32
 msgid "Move to Monitor Right"
-msgstr ""
+msgstr "右のモニタに移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:206
 msgid "No Window"
-msgstr ""
+msgstr "ウインドウなし"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:213
 msgid "Snap Window Left"
-msgstr ""
+msgstr "ウインドウを左にスナップ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:214
 msgid "Snap Window Right"
-msgstr ""
+msgstr "ウインドウを右にスナップ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:216
 msgid "Switch Between Windows"
-msgstr ""
+msgstr "ウインドウを切り替える"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:217
 msgid "Cycle Through Windows"
-msgstr ""
+msgstr "ウインドウを順に切り替える"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:218
 msgid "Switch Windows of Same App"
-msgstr ""
+msgstr "同じアプリのウインドウを切り替える"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:219
 msgid "Window Menu"
-msgstr ""
+msgstr "ウインドウメニュー"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:237
 msgid "Open Files"
-msgstr ""
+msgstr "ファイルを開く"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:238
 msgid "Settings"
-msgstr ""
+msgstr "設定"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:240
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:314
 msgid "Empty Trash"
-msgstr ""
+msgstr "ゴミ箱を空にする"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:244
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:187
 msgid "File"
-msgstr ""
+msgstr "ファイル"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:246
 msgid "New Window"
-msgstr ""
+msgstr "新規ウインドウ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:247
 msgid "New Folder on Desktop"
-msgstr ""
+msgstr "デスクトップに新規フォルダ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:248
 msgid "New Tab"
-msgstr ""
+msgstr "新規タブ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:249
 msgid "Open"
-msgstr ""
+msgstr "開く"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:251
 msgid "Properties"
-msgstr ""
+msgstr "プロパティ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:253
 msgid "Show Desktop"
-msgstr ""
+msgstr "デスクトップを表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:255
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:192
 msgid "Close Window"
-msgstr ""
+msgstr "ウインドウを閉じる"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:259
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:200
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:261
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:202
 msgid "Undo"
-msgstr ""
+msgstr "取り消す"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:262
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:203
 msgid "Redo"
-msgstr ""
+msgstr "やり直す"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:264
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:205
 msgid "Cut"
-msgstr ""
+msgstr "カット"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:265
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:206
 msgid "Copy"
-msgstr ""
+msgstr "コピー"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:266
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:207
 msgid "Paste"
-msgstr ""
+msgstr "ペースト"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:267
 msgid "Delete"
-msgstr ""
+msgstr "削除"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:269
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:208
 msgid "Select All"
-msgstr ""
+msgstr "すべてを選択"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:271
 msgid "Take Screenshot"
-msgstr ""
+msgstr "スクリーンショットを撮る"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:272
 msgid "Screenshot of Window"
-msgstr ""
+msgstr "ウインドウのスクリーンショット"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:273
 msgid "Screenshot of Area"
-msgstr ""
+msgstr "選択範囲のスクリーンショット"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:277
 msgid "Go"
-msgstr ""
+msgstr "移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:279
 msgid "Back"
-msgstr ""
+msgstr "戻る"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:280
 msgid "Forward"
-msgstr ""
+msgstr "進む"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:282
 msgid "Next Workspace"
-msgstr ""
+msgstr "次のワークスペース"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:283
 msgid "Previous Workspace"
-msgstr ""
+msgstr "前のワークスペース"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:284
 msgid "First Workspace"
-msgstr ""
+msgstr "最初のワークスペース"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:288
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:226
 msgid "Window"
-msgstr ""
+msgstr "ウインドウ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:310
 msgid "About Finder"
-msgstr ""
+msgstr "Finderについて"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:312
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:329
 msgid "Settings…"
-msgstr ""
+msgstr "設定…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:319
 #, javascript-format
 msgid "About %s"
-msgstr ""
+msgstr "%sについて"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:339
 #, javascript-format
 msgid "Hide %s"
-msgstr ""
+msgstr "%sを隠す"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:342
 msgid "Hide Others"
-msgstr ""
+msgstr "ほかを隠す"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:349
 msgid "Show All"
-msgstr ""
+msgstr "すべてを表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:357
 #, javascript-format
 msgid "Quit %s"
-msgstr ""
+msgstr "%sを終了"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:15
 msgid "General"
-msgstr ""
+msgstr "一般"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:16
 msgid "Menus"
-msgstr ""
+msgstr "メニュー"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:20
 msgid "Fallback menu"
-msgstr ""
+msgstr "代替メニュー"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:21
 msgid "Show a generic app name, File, Edit, Go and Window menu for apps that have none of their own"
-msgstr ""
+msgstr "独自のメニューを持たないアプリに、汎用のアプリ名、ファイル、編集、移動、ウインドウのメニューを表示します"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:27
 msgid "Shortcut menus"
-msgstr ""
+msgstr "ショートカットメニュー"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:28
 msgid "For supported apps without a menu of their own, show curated menus that send the app's real keyboard shortcuts"
-msgstr ""
+msgstr "独自のメニューを持たない対応アプリに、そのアプリの実際のキーボードショートカットを送信する専用メニューを表示します"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:33
 msgid "Development"
-msgstr ""
+msgstr "開発"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:37
 msgid "Debug shortcut menus"
-msgstr ""
+msgstr "ショートカットメニューのデバッグ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/prefs.js:38
 msgid "Log shortcut-menu resolution and key synthesis to the journal"
-msgstr ""
+msgstr "ショートカットメニューの解決とキーの合成をジャーナルに記録します"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:64
 msgid "Version"
@@ -1483,7 +1484,7 @@ msgstr "ストレージ:"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:106
 msgid "View Logs"
-msgstr ""
+msgstr "ログを表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:124
 msgid "Copy Info"
@@ -1526,48 +1527,48 @@ msgstr "システム終了"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Restarting…"
-msgstr ""
+msgstr "再起動中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:355
 msgid "Shutting down…"
-msgstr ""
+msgstr "システム終了中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:356
 msgid "Saving session state to disk…"
-msgstr ""
+msgstr "セッションの状態をディスクに保存中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:381
 msgid "Preparing memory and application snapshot…"
-msgstr ""
+msgstr "メモリとアプリケーションのスナップショットを準備中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:389
 msgid "The computer will restart automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "コンピューターは自動的に再起動します。セッションは次回の起動時に復元されます。"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:390
 msgid "The computer will power off automatically. Your session will be restored on next boot."
-msgstr ""
+msgstr "コンピューターは自動的に電源が切れます。セッションは次回の起動時に復元されます。"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:410
 msgid "Syncing system state and VRAM to disk…"
-msgstr ""
+msgstr "システムの状態とVRAMをディスクに同期中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:412
 msgid "Writing memory snapshot to SSD…"
-msgstr ""
+msgstr "メモリのスナップショットをSSDに書き込み中…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:473
 msgid "Appearance Changed"
-msgstr ""
+msgstr "外観が変更されました"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:481
 #, javascript-format
 msgid "Logging out in %d seconds to apply the new appearance completely."
-msgstr ""
+msgstr "新しい外観を完全に適用するため、%d秒後にログアウトします。"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:507
 msgid "Log Out Now"
-msgstr ""
+msgstr "今すぐログアウト"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarAppleMenu.js:594
 msgid "About Pulsar OS"
@@ -1606,115 +1607,115 @@ msgstr "システム終了..."
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1003
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1179
 msgid "Enter Password"
-msgstr ""
+msgstr "パスワードを入力"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1406
 msgid "Incorrect Password"
-msgstr ""
+msgstr "パスワードが違います"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1592
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1810
 msgid "Looking for face..."
-msgstr ""
+msgstr "顔を探しています…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1630
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1801
 msgid "Click to activate Face ID or use fingerprint"
-msgstr ""
+msgstr "クリックしてFace IDを有効にするか、指紋を使用してください"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1803
 msgid "Click to activate Face ID"
-msgstr ""
+msgstr "クリックしてFace IDを有効にしてください"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1808
 msgid "Waiting for face or fingerprint..."
-msgstr ""
+msgstr "顔または指紋を待っています…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1812
 msgid "Waiting for fingerprint..."
-msgstr ""
+msgstr "指紋を待っています…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1849
 msgid "Face verified!"
-msgstr ""
+msgstr "顔を認証しました。"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1853
 msgid "Fingerprint verified!"
-msgstr ""
+msgstr "指紋を認証しました。"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1876
 msgid "Face not recognized"
-msgstr ""
+msgstr "顔を認識できません"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1893
 msgid "Fingerprint not recognized"
-msgstr ""
+msgstr "指紋を認識できません"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:189
 msgid "New"
-msgstr ""
+msgstr "新規"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:190
 msgid "Open…"
-msgstr ""
+msgstr "開く…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:193
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:194
 msgid "Save As…"
-msgstr ""
+msgstr "別名で保存…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:196
 msgid "Print…"
-msgstr ""
+msgstr "プリント…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:210
 msgid "Find…"
-msgstr ""
+msgstr "検索…"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:211
 msgid "Find Next"
-msgstr ""
+msgstr "次を検索"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:212
 msgid "Find Previous"
-msgstr ""
+msgstr "前を検索"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:216
 msgid "View"
-msgstr ""
+msgstr "表示"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:218
 msgid "Enter Full Screen"
-msgstr ""
+msgstr "フルスクリーンにする"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:220
 msgid "Zoom In"
-msgstr ""
+msgstr "拡大"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:221
 msgid "Zoom Out"
-msgstr ""
+msgstr "縮小"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:222
 msgid "Actual Size"
-msgstr ""
+msgstr "実際のサイズ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:229
 msgid "Zoom"
-msgstr ""
+msgstr "ズーム"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:231
 msgid "Bring All to Front"
-msgstr ""
+msgstr "すべてを手前に移動"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:235
 msgid "Help"
-msgstr ""
+msgstr "ヘルプ"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/shortcutStore.js:237
 #, javascript-format
 msgid "%s Help"
-msgstr ""
+msgstr "%sヘルプ"

@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-spotlight (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-spotlight package.
@@ -21,1287 +22,1279 @@ msgstr "ファイル、アプリ、計算、Web をすばやく検索"
 
 #: data/pulsaros-spotlight.desktop:39
 msgid "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr ""
+msgstr "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;ランチャー;アプリ;"
 
 #: src/calculator/dates.rs:249
 #, rust-format
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}日"
 
 #: src/calculator/dates.rs:250
 #, rust-format
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}週間"
 
 #: src/calculator/dates.rs:251
 #, rust-format
 msgid "{n} month"
 msgid_plural "{n} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}か月"
 
 #: src/calculator/dates.rs:252
 #, rust-format
 msgid "{n} year"
 msgid_plural "{n} years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}年"
 
 #: src/calculator/dates.rs:253
 #, rust-format
 msgid "{n} hour"
 msgid_plural "{n} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}時間"
 
 #: src/calculator/dates.rs:254
 #, rust-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}分"
 
 #: src/calculator/dates.rs:255
 #, rust-format
 msgid "{n} second"
 msgid_plural "{n} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}秒"
 
 #: src/calculator/dates.rs:256
 #, rust-format
 msgid "{n} work day"
 msgid_plural "{n} work days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}営業日"
 
 #: src/calculator/dates.rs:297 src/calculator/dates.rs:298
 #: src/calculator/dates.rs:345 src/calculator/dates.rs:402
 #: src/calculator/dates.rs:410
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 #: src/calculator/dates.rs:323
 #, rust-format
 msgid "From {date}"
-msgstr ""
+msgstr "{date}から"
 
 #: src/calculator/dates.rs:324
 msgid "Before today"
-msgstr ""
+msgstr "今日より前"
 
 #: src/calculator/dates.rs:325
 msgid "From today"
-msgstr ""
+msgstr "今日から"
 
 #: src/calculator/dates.rs:332
 msgid "Date and time"
-msgstr ""
+msgstr "日付と時刻"
 
 #: src/calculator/dates.rs:336
 msgid "Work days"
-msgstr ""
+msgstr "営業日"
 
 #: src/calculator/dates.rs:357
 msgid "Since"
-msgstr ""
+msgstr "開始"
 
 #: src/calculator/dates.rs:357
 msgid "Until"
-msgstr ""
+msgstr "終了"
 
 #: src/calculator/dates.rs:384
 msgid "Between"
-msgstr ""
+msgstr "期間"
 
 #: src/calculator/dates.rs:384
 #, rust-format
 msgid "{start} and {end}"
-msgstr ""
+msgstr "{start}から{end}"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "In {duration}"
-msgstr ""
+msgstr "{duration}後"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "{duration} ago"
-msgstr ""
+msgstr "{duration}前"
 
 #: src/calculator/dates.rs:431 src/calculator/dates.rs:438
 msgid "Unix time"
-msgstr ""
+msgstr "UNIX時間"
 
 #: src/calculator/dates.rs:432
 #, rust-format
 msgid "Local {datetime}"
-msgstr ""
+msgstr "ローカル {datetime}"
 
 #: src/calculator/dates.rs:454
 msgid "Now"
-msgstr ""
+msgstr "現在"
 
 #: src/calculator/dates.rs:460
 msgid "Local midnight"
-msgstr ""
+msgstr "ローカルの午前0時"
 
 #: src/calculator/mod.rs:534
 msgid "Number"
-msgstr ""
+msgstr "数値"
 
 #: src/calculator/mod.rs:537
 msgid "Hexadecimal"
-msgstr ""
+msgstr "16進数"
 
 #: src/calculator/mod.rs:538
 msgid "Binary"
-msgstr ""
+msgstr "2進数"
 
 #: src/calculator/mod.rs:539
 msgid "Octal"
-msgstr ""
+msgstr "8進数"
 
 #: src/calculator/mod.rs:540
 msgid "Decimal"
-msgstr ""
+msgstr "10進数"
 
 #: src/calculator/mod.rs:555 src/calculator/mod.rs:562
 #: src/calculator/mod.rs:1208
 msgid "Percent"
-msgstr ""
+msgstr "パーセント"
 
 #: src/calculator/mod.rs:1205
 msgid "Expression"
-msgstr ""
+msgstr "式"
 
 #: src/calculator/mod.rs:1214
 msgid "Result"
-msgstr ""
+msgstr "結果"
 
 #: src/category.rs:69
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: src/category.rs:70
 msgid "Apps"
-msgstr ""
+msgstr "アプリ"
 
 #: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
 #: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
 msgid "Files"
-msgstr ""
+msgstr "ファイル"
 
 #: src/category.rs:72
 msgid "Docs"
-msgstr ""
+msgstr "書類"
 
 #: src/category.rs:73 src/category.rs:117
 msgid "Images"
-msgstr ""
+msgstr "画像"
 
 #: src/category.rs:74 src/category.rs:118
 msgid "Music"
-msgstr ""
+msgstr "ミュージック"
 
 #: src/category.rs:75 src/category.rs:119
 msgid "Videos"
-msgstr ""
+msgstr "ビデオ"
 
 #: src/category.rs:76
 msgid "Clip"
-msgstr ""
+msgstr "クリップ"
 
 #: src/category.rs:77 src/ui/window/chrome.rs:15
 msgid "Actions"
-msgstr ""
+msgstr "アクション"
 
 #: src/category.rs:78 src/core/windows.rs:70 src/ui/window/views.rs:266
 msgid "Windows"
-msgstr ""
+msgstr "ウインドウ"
 
 #: src/category.rs:79 src/ui/window/snippets.rs:26 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:258
 msgid "Snippets"
-msgstr ""
+msgstr "スニペット"
 
 #: src/category.rs:80
 msgid "Calc"
-msgstr ""
+msgstr "計算"
 
 #: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
 #: src/ui/window/search.rs:211
 msgid "Web"
-msgstr ""
+msgstr "Web"
 
 #: src/category.rs:97
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Spotlight検索…"
 
 #: src/category.rs:98
 msgid "Search Applications..."
-msgstr ""
+msgstr "アプリケーションを検索…"
 
 #: src/category.rs:99
 msgid "Search Files..."
-msgstr ""
+msgstr "ファイルを検索…"
 
 #: src/category.rs:100
 msgid "Search Documents..."
-msgstr ""
+msgstr "書類を検索…"
 
 #: src/category.rs:101
 msgid "Search Images..."
-msgstr ""
+msgstr "画像を検索…"
 
 #: src/category.rs:102
 msgid "Search Music..."
-msgstr ""
+msgstr "ミュージックを検索…"
 
 #: src/category.rs:103
 msgid "Search Videos..."
-msgstr ""
+msgstr "ビデオを検索…"
 
 #: src/category.rs:104
 msgid "Search Clipboard..."
-msgstr ""
+msgstr "クリップボードを検索…"
 
 #: src/category.rs:105
 msgid "Search Commands & Settings..."
-msgstr ""
+msgstr "コマンドと設定を検索…"
 
 #: src/category.rs:106
 msgid "Filter Open Windows..."
-msgstr ""
+msgstr "開いているウインドウを絞り込み…"
 
 #: src/category.rs:107
 msgid "Search Snippets..."
-msgstr ""
+msgstr "スニペットを検索…"
 
 #: src/category.rs:108
 msgid "Calculate (e.g. 24*15, $50 in EUR)..."
-msgstr ""
+msgstr "計算（例: 24*15、$50 をEURで）…"
 
 #: src/category.rs:109
 msgid "Search the Web..."
-msgstr ""
+msgstr "Webを検索…"
 
 #: src/category.rs:116
 msgid "Documents"
-msgstr ""
+msgstr "書類"
 
 #: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
 #: src/ui/window/views.rs:295 src/ui/window/views.rs:298
 msgid "Results"
-msgstr ""
+msgstr "結果"
 
 #: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
 #: src/ui/window/search.rs:198
 msgid "Calculator"
-msgstr ""
+msgstr "計算機"
 
 #: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
 #: src/ui/window/search.rs:137
 msgid "Calculator History"
-msgstr ""
+msgstr "計算履歴"
 
 #: src/core/commands.rs:66 src/core/commands.rs:126
 msgid "Settings"
-msgstr ""
+msgstr "設定"
 
 #: src/core/commands.rs:81 src/core/commands.rs:182
 msgid "Accessibility"
-msgstr ""
+msgstr "アクセシビリティ"
 
 #: src/core/commands.rs:82
 msgid "Airplane Mode"
-msgstr ""
+msgstr "機内モード"
 
 #: src/core/commands.rs:83
 msgid "Animations"
-msgstr ""
+msgstr "アニメーション"
 
 #: src/core/commands.rs:84 src/core/commands.rs:168
 msgid "Appearance"
-msgstr ""
+msgstr "外観"
 
 #: src/core/commands.rs:85
 msgid "Area"
-msgstr ""
+msgstr "領域"
 
 #: src/core/commands.rs:86
 msgid "Auto-hide"
-msgstr ""
+msgstr "自動的に隠す"
 
 #: src/core/commands.rs:87
 msgid "Battery Percentage"
-msgstr ""
+msgstr "バッテリー残量の割合"
 
 #: src/core/commands.rs:88 src/core/commands.rs:164
 msgid "Bluetooth"
-msgstr ""
+msgstr "Bluetooth"
 
 #: src/core/commands.rs:89
 msgid "Clock"
-msgstr ""
+msgstr "時計"
 
 #: src/core/commands.rs:90 src/core/commands.rs:192
 msgid "Dark Style"
-msgstr ""
+msgstr "ダークスタイル"
 
 #: src/core/commands.rs:91 src/core/commands.rs:184
 msgid "Date & Time"
-msgstr ""
+msgstr "日付と時刻"
 
 #: src/core/commands.rs:92 src/core/commands.rs:262
 msgid "Disks"
-msgstr ""
+msgstr "ディスク"
 
 #: src/core/commands.rs:93 src/core/commands.rs:165
 msgid "Displays"
-msgstr ""
+msgstr "ディスプレイ"
 
 #: src/core/commands.rs:94
 msgid "Do Not Disturb"
-msgstr ""
+msgstr "おやすみモード"
 
 #: src/core/commands.rs:95
 msgid "Dock"
-msgstr ""
+msgstr "Dock"
 
 #: src/core/commands.rs:96
 msgid "Downloads"
-msgstr ""
+msgstr "ダウンロード"
 
 #: src/core/commands.rs:97
 msgid "Empty"
-msgstr ""
+msgstr "空にする"
 
 #: src/core/commands.rs:98 src/core/commands.rs:258
 msgid "Extensions"
-msgstr ""
+msgstr "拡張機能"
 
 #: src/core/commands.rs:100 src/core/commands.rs:235
 msgid "Hibernate"
-msgstr ""
+msgstr "休止状態"
 
 #: src/core/commands.rs:101
 msgid "Home"
-msgstr ""
+msgstr "ホーム"
 
 #: src/core/commands.rs:102
 msgid "Hot Corner"
-msgstr ""
+msgstr "ホットコーナー"
 
 #: src/core/commands.rs:103
 msgid "Input"
-msgstr ""
+msgstr "入力"
 
 #: src/core/commands.rs:104
 msgid "Interactive"
-msgstr ""
+msgstr "対話式"
 
 #: src/core/commands.rs:105 src/core/commands.rs:193
 msgid "Light Style"
-msgstr ""
+msgstr "ライトスタイル"
 
 #: src/core/commands.rs:106 src/core/commands.rs:233
 msgid "Lock Screen"
-msgstr ""
+msgstr "画面をロック"
 
 #: src/core/commands.rs:107 src/core/commands.rs:241
 msgid "Log Out"
-msgstr ""
+msgstr "ログアウト"
 
 #: src/core/commands.rs:108 src/core/commands.rs:263
 msgid "Logs"
-msgstr ""
+msgstr "ログ"
 
 #: src/core/commands.rs:109 src/core/commands.rs:176
 msgid "Mouse & Touchpad"
-msgstr ""
+msgstr "マウスとトラックパッド"
 
 #: src/core/commands.rs:110 src/core/commands.rs:171
 msgid "Multitasking"
-msgstr ""
+msgstr "マルチタスク"
 
 #: src/core/commands.rs:111
 msgid "Mute"
-msgstr ""
+msgstr "ミュート"
 
 #: src/core/commands.rs:112
 msgid "Natural Scrolling"
-msgstr ""
+msgstr "ナチュラルなスクロール"
 
 #: src/core/commands.rs:113 src/core/commands.rs:163
 msgid "Network"
-msgstr ""
+msgstr "ネットワーク"
 
 #: src/core/commands.rs:114
 msgid "Night Light"
-msgstr ""
+msgstr "Night Shift"
 
 #: src/core/commands.rs:115 src/core/commands.rs:169
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 #: src/core/commands.rs:116
 msgid "Off"
-msgstr ""
+msgstr "オフ"
 
 #: src/core/commands.rs:117
 msgid "On"
-msgstr ""
+msgstr "オン"
 
 #: src/core/commands.rs:118
 msgid "Output"
-msgstr ""
+msgstr "出力"
 
 #: src/core/commands.rs:119
 msgid "Overview"
-msgstr ""
+msgstr "概要"
 
 #: src/core/commands.rs:120 src/core/commands.rs:167
 msgid "Power"
-msgstr ""
+msgstr "電源"
 
 #: src/core/commands.rs:121 src/core/commands.rs:237
 msgid "Restart"
-msgstr ""
+msgstr "再起動"
 
 #: src/core/commands.rs:122 src/core/commands.rs:264
 msgid "Restart Files"
-msgstr ""
+msgstr "ファイルを再起動"
 
 #: src/core/commands.rs:123
 msgid "Screen"
-msgstr ""
+msgstr "画面"
 
 #: src/core/commands.rs:124
 msgid "Screenshot"
-msgstr ""
+msgstr "スクリーンショット"
 
 #: src/core/commands.rs:125
 msgid "Seconds"
-msgstr ""
+msgstr "秒"
 
 #: src/core/commands.rs:127
 msgid "Shell"
-msgstr ""
+msgstr "シェル"
 
 #: src/core/commands.rs:128 src/core/commands.rs:239
 msgid "Shut Down"
-msgstr ""
+msgstr "システム終了"
 
 #: src/core/commands.rs:129 src/core/commands.rs:234
 msgid "Sleep"
-msgstr ""
+msgstr "スリープ"
 
 #: src/core/commands.rs:130 src/core/commands.rs:261
 msgid "Software"
-msgstr ""
+msgstr "ソフトウェア"
 
 #: src/core/commands.rs:131 src/core/commands.rs:166
 msgid "Sound"
-msgstr ""
+msgstr "サウンド"
 
 #: src/core/commands.rs:132 src/core/commands.rs:243
 msgid "Switch User"
-msgstr ""
+msgstr "ユーザを切り替え"
 
 #: src/core/commands.rs:133
 msgid "System"
-msgstr ""
+msgstr "システム"
 
 #: src/core/commands.rs:134 src/core/commands.rs:257
 msgid "System Monitor"
-msgstr ""
+msgstr "システムモニタ"
 
 #: src/core/commands.rs:135
 msgid "Tap to Click"
-msgstr ""
+msgstr "タップでクリック"
 
 #: src/core/commands.rs:136
 msgid "Terminal"
-msgstr ""
+msgstr "ターミナル"
 
 #: src/core/commands.rs:137
 msgid "Tools"
-msgstr ""
+msgstr "ツール"
 
 #: src/core/commands.rs:138
 msgid "Trash"
-msgstr ""
+msgstr "ゴミ箱"
 
 #: src/core/commands.rs:139 src/core/commands.rs:259
 msgid "Tweaks"
-msgstr ""
+msgstr "調整"
 
 #: src/core/commands.rs:140
 msgid "Unmute"
-msgstr ""
+msgstr "ミュート解除"
 
 #: src/core/commands.rs:141 src/core/commands.rs:230
 msgid "Volume Down"
-msgstr ""
+msgstr "音量を下げる"
 
 #: src/core/commands.rs:142 src/core/commands.rs:229
 msgid "Volume Up"
-msgstr ""
+msgstr "音量を上げる"
 
 #: src/core/commands.rs:143
 msgid "Weekday"
-msgstr ""
+msgstr "曜日"
 
 #: src/core/commands.rs:144 src/core/commands.rs:162
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/core/commands.rs:145
 msgid "Window"
-msgstr ""
+msgstr "ウインドウ"
 
 #: src/core/commands.rs:170
 msgid "Search"
-msgstr ""
+msgstr "検索"
 
 #: src/core/commands.rs:172 src/core/root_search.rs:217
 #: src/ui/window/chrome.rs:15
 msgid "Applications"
-msgstr ""
+msgstr "アプリケーション"
 
 #: src/core/commands.rs:173
 msgid "Privacy"
-msgstr ""
+msgstr "プライバシー"
 
 #: src/core/commands.rs:174
 msgid "Online Accounts"
-msgstr ""
+msgstr "オンラインアカウント"
 
 #: src/core/commands.rs:175
 msgid "Sharing"
-msgstr ""
+msgstr "共有"
 
 #: src/core/commands.rs:177
 msgid "Keyboard"
-msgstr ""
+msgstr "キーボード"
 
 #: src/core/commands.rs:178
 msgid "Printers"
-msgstr ""
+msgstr "プリンタ"
 
 #: src/core/commands.rs:179
 msgid "Removable Media"
-msgstr ""
+msgstr "リムーバブルメディア"
 
 #: src/core/commands.rs:180
 msgid "Color"
-msgstr ""
+msgstr "カラー"
 
 #: src/core/commands.rs:181
 msgid "Region & Language"
-msgstr ""
+msgstr "地域と言語"
 
 #: src/core/commands.rs:183
 msgid "Users"
-msgstr ""
+msgstr "ユーザ"
 
 #: src/core/commands.rs:185
 msgid "About"
-msgstr ""
+msgstr "情報"
 
 #: src/core/commands.rs:186
 msgid "Wacom Tablet"
-msgstr ""
+msgstr "Wacomタブレット"
 
 #: src/core/commands.rs:194
 msgid "Turn On Night Light"
-msgstr ""
+msgstr "Night Shiftをオンにする"
 
 #: src/core/commands.rs:195
 msgid "Turn Off Night Light"
-msgstr ""
+msgstr "Night Shiftをオフにする"
 
 #: src/core/commands.rs:196
 msgid "Turn On Do Not Disturb"
-msgstr ""
+msgstr "おやすみモードをオンにする"
 
 #: src/core/commands.rs:197
 msgid "Turn Off Do Not Disturb"
-msgstr ""
+msgstr "おやすみモードをオフにする"
 
 #: src/core/commands.rs:198
 msgid "Enable Animations"
-msgstr ""
+msgstr "アニメーションを有効にする"
 
 #: src/core/commands.rs:199
 msgid "Disable Animations"
-msgstr ""
+msgstr "アニメーションを無効にする"
 
 #: src/core/commands.rs:200
 msgid "Show Clock Seconds"
-msgstr ""
+msgstr "時計に秒を表示"
 
 #: src/core/commands.rs:201
 msgid "Show Clock Weekday"
-msgstr ""
+msgstr "時計に曜日を表示"
 
 #: src/core/commands.rs:202
 msgid "Show Battery Percentage"
-msgstr ""
+msgstr "バッテリー残量の割合を表示"
 
 #: src/core/commands.rs:203
 msgid "Enable Hot Corner"
-msgstr ""
+msgstr "ホットコーナーを有効にする"
 
 #: src/core/commands.rs:204
 msgid "Disable Hot Corner"
-msgstr ""
+msgstr "ホットコーナーを無効にする"
 
 #: src/core/commands.rs:205
 msgid "Enable Tap to Click"
-msgstr ""
+msgstr "タップでクリックを有効にする"
 
 #: src/core/commands.rs:206
 msgid "Disable Tap to Click"
-msgstr ""
+msgstr "タップでクリックを無効にする"
 
 #: src/core/commands.rs:207
 msgid "Enable Natural Scrolling"
-msgstr ""
+msgstr "ナチュラルなスクロールを有効にする"
 
 #: src/core/commands.rs:208
 msgid "Disable Natural Scrolling"
-msgstr ""
+msgstr "ナチュラルなスクロールを無効にする"
 
 #: src/core/commands.rs:209
 msgid "Enable Dock Auto-hide"
-msgstr ""
+msgstr "Dockの自動的に隠す機能を有効にする"
 
 #: src/core/commands.rs:210
 msgid "Disable Dock Auto-hide"
-msgstr ""
+msgstr "Dockの自動的に隠す機能を無効にする"
 
 #: src/core/commands.rs:213
 msgid "Turn On Wi-Fi"
-msgstr ""
+msgstr "Wi-Fiをオンにする"
 
 #: src/core/commands.rs:215
 msgid "Turn Off Wi-Fi"
-msgstr ""
+msgstr "Wi-Fiをオフにする"
 
 #: src/core/commands.rs:217
 msgid "Turn On Bluetooth"
-msgstr ""
+msgstr "Bluetoothをオンにする"
 
 #: src/core/commands.rs:219
 msgid "Turn Off Bluetooth"
-msgstr ""
+msgstr "Bluetoothをオフにする"
 
 #: src/core/commands.rs:221
 msgid "Turn On Airplane Mode"
-msgstr ""
+msgstr "機内モードをオンにする"
 
 #: src/core/commands.rs:222
 msgid "Turn Off Airplane Mode"
-msgstr ""
+msgstr "機内モードをオフにする"
 
 #: src/core/commands.rs:225
 msgid "Mute Volume"
-msgstr ""
+msgstr "音量をミュート"
 
 #: src/core/commands.rs:226
 msgid "Unmute Volume"
-msgstr ""
+msgstr "音量のミュートを解除"
 
 #: src/core/commands.rs:227
 msgid "Mute Microphone"
-msgstr ""
+msgstr "マイクをミュート"
 
 #: src/core/commands.rs:228
 msgid "Unmute Microphone"
-msgstr ""
+msgstr "マイクのミュートを解除"
 
 #: src/core/commands.rs:246
 msgid "Empty Trash"
-msgstr ""
+msgstr "ゴミ箱を空にする"
 
 #: src/core/commands.rs:248
 msgid "Open Trash"
-msgstr ""
+msgstr "ゴミ箱を開く"
 
 #: src/core/commands.rs:249
 msgid "Open Home Folder"
-msgstr ""
+msgstr "ホームフォルダを開く"
 
 #: src/core/commands.rs:250
 msgid "Open Downloads"
-msgstr ""
+msgstr "ダウンロードを開く"
 
 #: src/core/commands.rs:251
 msgid "Take Screenshot"
-msgstr ""
+msgstr "スクリーンショットを撮る"
 
 #: src/core/commands.rs:252
 msgid "Screenshot Entire Screen"
-msgstr ""
+msgstr "画面全体のスクリーンショット"
 
 #: src/core/commands.rs:253
 msgid "Screenshot Window"
-msgstr ""
+msgstr "ウインドウのスクリーンショット"
 
 #: src/core/commands.rs:254
 msgid "Screenshot Area"
-msgstr ""
+msgstr "選択範囲のスクリーンショット"
 
 #: src/core/commands.rs:260
 msgid "Open Terminal"
-msgstr ""
+msgstr "ターミナルを開く"
 
 #: src/core/commands.rs:265
 msgid "Show Overview"
-msgstr ""
+msgstr "概要を表示"
 
 #: src/core/quicklinks.rs:42
 msgid "The alias must be a single word"
-msgstr ""
+msgstr "エイリアスは1つの単語にしてください"
 
 #: src/core/quicklinks.rs:45
 msgid "The URL is empty"
-msgstr ""
+msgstr "URLが空です"
 
 #: src/core/quicklinks.rs:48
 #, rust-format
 msgid "Alias \"{alias}\" already exists"
-msgstr ""
+msgstr "エイリアス「{alias}」はすでに存在します"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}"
-msgstr ""
+msgstr "{name}を開く"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}: {query}"
-msgstr ""
+msgstr "{name}を開く: {query}"
 
 #: src/core/root_search.rs:64 src/core/root_search.rs:139
 #: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
 msgid "Open"
-msgstr ""
+msgstr "開く"
 
 #: src/core/root_search.rs:118
 msgid "Add to Favorites"
-msgstr ""
+msgstr "お気に入りに追加"
 
 #: src/core/root_search.rs:118
 msgid "Remove from Favorites"
-msgstr ""
+msgstr "お気に入りから削除"
 
 #: src/core/root_search.rs:122
 msgid "Set Alias"
-msgstr ""
+msgstr "エイリアスを設定"
 
 #: src/core/root_search.rs:123
 msgid "Disable"
-msgstr ""
+msgstr "無効にする"
 
 #: src/core/root_search.rs:158 src/ui/window/actions.rs:163
 #: src/ui/window/panel.rs:55
 msgid "Run"
-msgstr ""
+msgstr "実行"
 
 #: src/core/root_search.rs:204 src/ui/window/search.rs:185
 msgid "Favorites"
-msgstr ""
+msgstr "お気に入り"
 
 #: src/core/root_search.rs:205 src/ui/window/search.rs:185
 msgid "Suggestions"
-msgstr ""
+msgstr "候補"
 
 #: src/core/root_search.rs:207
 msgid "Commands"
-msgstr ""
+msgstr "コマンド"
 
 #: src/core/root_search.rs:242 src/ui/window/search.rs:170
 msgid "Search the web"
-msgstr ""
+msgstr "Webを検索"
 
 #: src/core/root_search.rs:249
 #, rust-format
 msgid "Use \"{query}\" with {engine}"
-msgstr ""
+msgstr "{engine}で「{query}」を使用"
 
 #: src/core/root_search.rs:250
 #, rust-format
 msgid "Search {engine}"
-msgstr ""
+msgstr "{engine}を検索"
 
 #: src/core/script_commands.rs:178
 msgid "Script Commands"
-msgstr ""
+msgstr "スクリプトコマンド"
 
 #: src/core/script_commands.rs:272
 msgid "timed out"
-msgstr ""
+msgstr "タイムアウトしました"
 
 #: src/core/script_commands.rs:276
 #, rust-format
 msgid "exit code {code}"
-msgstr ""
+msgstr "終了コード {code}"
 
 #: src/core/script_commands.rs:291
 msgid "missing required argument"
-msgstr ""
+msgstr "必須の引数がありません"
 
 #: src/core/settings.rs:88
 #, rust-format
 msgid "Alias \"{alias}\" is already used by {owner}"
-msgstr ""
+msgstr "エイリアス「{alias}」はすでに{owner}で使用されています"
 
 #: src/core/snippets.rs:61
 msgid "Name and text are required"
-msgstr ""
+msgstr "名前とテキストは必須です"
 
 #: src/core/snippets.rs:66
 #, rust-format
 msgid "Keyword \"{keyword}\" is already used"
-msgstr ""
+msgstr "キーワード「{keyword}」はすでに使用されています"
 
 #: src/core/windows.rs:60
 #, rust-format
 msgid "{app} - Workspace {number}"
-msgstr ""
+msgstr "{app} - ワークスペース {number}"
 
 #: src/core/windows.rs:72 src/ui/window/panel.rs:48 src/ui/window/views.rs:320
 msgid "Switch to Window"
-msgstr ""
+msgstr "ウインドウに切り替える"
 
 #: src/core/windows.rs:73 src/ui/window/views.rs:321
 msgid "Close Window"
-msgstr ""
+msgstr "ウインドウを閉じる"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Open Google search for '{query}'"
-msgstr ""
+msgstr "「{query}」のGoogle検索を開く"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Search '{query}' on the Web"
-msgstr ""
+msgstr "Webで「{query}」を検索"
 
 #: src/ui/dmenu.rs:88 src/ui/window/panel.rs:48
 msgid "Select"
-msgstr ""
+msgstr "選択"
 
 #: src/ui/results/model.rs:47
 msgid "Application"
-msgstr ""
+msgstr "アプリケーション"
 
 #: src/ui/results/model.rs:48
 msgid "Command"
-msgstr ""
+msgstr "コマンド"
 
 #: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
 #: src/ui/window/search.rs:191
 msgid "Clipboard"
-msgstr ""
+msgstr "クリップボード"
 
 #: src/ui/results/model.rs:54
 msgid "Folder"
-msgstr ""
+msgstr "フォルダ"
 
 #: src/ui/results/model.rs:55
 msgid "File"
-msgstr ""
+msgstr "ファイル"
 
 #: src/ui/window.rs:162
 #, rust-format
 msgid "Cannot remove {app}: required by other system packages"
-msgstr ""
+msgstr "{app}を削除できません: 他のシステムパッケージが必要としています"
 
 #: src/ui/window.rs:569
 #, rust-format
 msgid "Could not save settings: {error}"
-msgstr ""
+msgstr "設定を保存できませんでした: {error}"
 
 #: src/ui/window.rs:764 src/ui/window/panel.rs:162
 msgid "Filter open windows…"
-msgstr ""
+msgstr "開いているウインドウを絞り込み…"
 
 #: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
 msgid "Search snippets…"
-msgstr ""
+msgstr "スニペットを検索…"
 
 #: src/ui/window.rs:832
 msgid ".. (Parent directory)"
-msgstr ""
+msgstr ".. （親ディレクトリ）"
 
 #: src/ui/window/actions.rs:28 src/ui/window/panel.rs:57
 msgid "Copy Answer"
-msgstr ""
+msgstr "答えをコピー"
 
 #: src/ui/window/actions.rs:29
 msgid "Paste Answer"
-msgstr ""
+msgstr "答えをペースト"
 
 #: src/ui/window/actions.rs:30
 msgid "Copy Question = Answer"
-msgstr ""
+msgstr "式 = 答えをコピー"
 
 #: src/ui/window/actions.rs:32
 msgid "Delete Entry"
-msgstr ""
+msgstr "項目を削除"
 
 #: src/ui/window/actions.rs:33
 msgid "Delete All History"
-msgstr ""
+msgstr "すべての履歴を削除"
 
 #: src/ui/window/actions.rs:53
 msgid "Copy Name"
-msgstr ""
+msgstr "名前をコピー"
 
 #: src/ui/window/actions.rs:56
 msgid "Copy Path"
-msgstr ""
+msgstr "パスをコピー"
 
 #: src/ui/window/actions.rs:58
 msgid "Open Containing Folder"
-msgstr ""
+msgstr "保存先のフォルダを開く"
 
 #: src/ui/window/actions.rs:62
 msgid "Copy Text"
-msgstr ""
+msgstr "テキストをコピー"
 
 #: src/ui/window/actions.rs:77
 msgid "Pin to Dock"
-msgstr ""
+msgstr "Dockに固定"
 
 #: src/ui/window/actions.rs:77
 msgid "Unpin from Dock"
-msgstr ""
+msgstr "Dockから固定解除"
 
 #: src/ui/window/actions.rs:78 src/ui/window/actions.rs:266
 msgid "Uninstall"
-msgstr ""
+msgstr "アンインストール"
 
 #: src/ui/window/actions.rs:130
 msgid "Deleted from history"
-msgstr ""
+msgstr "履歴から削除しました"
 
 #: src/ui/window/actions.rs:137
 msgid "Delete all calculator history?"
-msgstr ""
+msgstr "計算履歴をすべて削除しますか？"
 
 #: src/ui/window/actions.rs:138
 msgid "This cannot be undone."
-msgstr ""
+msgstr "この操作は取り消せません。"
 
 #: src/ui/window/actions.rs:140
 msgid "Delete All"
-msgstr ""
+msgstr "すべて削除"
 
 #: src/ui/window/actions.rs:144
 msgid "History cleared"
-msgstr ""
+msgstr "履歴を消去しました"
 
 #: src/ui/window/actions.rs:160
 #, rust-format
 msgid "{title}?"
-msgstr ""
+msgstr "{title}しますか？"
 
 #: src/ui/window/actions.rs:161
 msgid "This action can interrupt your session. Continue?"
-msgstr ""
+msgstr "この操作によりセッションが中断される可能性があります。続けますか？"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Added to Favorites: {title}"
-msgstr ""
+msgstr "お気に入りに追加しました: {title}"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Removed from Favorites: {title}"
-msgstr ""
+msgstr "お気に入りから削除しました: {title}"
 
 #: src/ui/window/actions.rs:190
 #, rust-format
 msgid "Alias for {title}"
-msgstr ""
+msgstr "{title}のエイリアス"
 
 #: src/ui/window/actions.rs:191
 msgid "Type the alias to put this item first. Leave empty to remove it."
-msgstr ""
+msgstr "この項目を先頭に表示するエイリアスを入力してください。空にすると削除されます。"
 
 #: src/ui/window/actions.rs:193 src/ui/window/snippets.rs:82
 #: src/ui/window/snippets.rs:105
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: src/ui/window/actions.rs:200
 msgid "Alias saved"
-msgstr ""
+msgstr "エイリアスを保存しました"
 
 #: src/ui/window/actions.rs:214
 #, rust-format
 msgid "Disabled {title}"
-msgstr ""
+msgstr "{title}を無効にしました"
 
 #: src/ui/window/actions.rs:230
 msgid "Copied"
-msgstr ""
+msgstr "コピーしました"
 
 #: src/ui/window/actions.rs:235
 msgid "Copied path"
-msgstr ""
+msgstr "パスをコピーしました"
 
 #: src/ui/window/actions.rs:251
 msgid "Unpinned from dock"
-msgstr ""
+msgstr "Dockから固定解除しました"
 
 #: src/ui/window/actions.rs:254
 msgid "Pinned to dock"
-msgstr ""
+msgstr "Dockに固定しました"
 
 #: src/ui/window/actions.rs:263
 #, rust-format
 msgid "Uninstall {name}?"
-msgstr ""
+msgstr "{name}をアンインストールしますか？"
 
 #: src/ui/window/actions.rs:264
 msgid "The package will be removed from the system."
-msgstr ""
+msgstr "パッケージがシステムから削除されます。"
 
 #: src/ui/window/actions.rs:300
 #, rust-format
 msgid "Could not run {command}: {error}"
-msgstr ""
+msgstr "{command}を実行できませんでした: {error}"
 
 #: src/ui/window/actions.rs:315
 #, rust-format
 msgid "Could not open {title}"
-msgstr ""
+msgstr "{title}を開けませんでした"
 
 #: src/ui/window/actions.rs:349 src/ui/window/keys.rs:94
 #, rust-format
 msgid "Browsing: {path}"
-msgstr ""
+msgstr "参照中: {path}"
 
 #: src/ui/window/actions.rs:366
 #, rust-format
 msgid "Uninstalling {name}..."
-msgstr ""
+msgstr "{name}をアンインストール中…"
 
 #: src/ui/window/actions.rs:376
 #, rust-format
 msgid "✓ {name} uninstalled successfully"
-msgstr ""
+msgstr "✓ {name}をアンインストールしました"
 
 #: src/ui/window/args.rs:33
 msgid "Argument"
-msgstr ""
+msgstr "引数"
 
 #: src/ui/window/args.rs:83
 #, rust-format
 msgid "{name} (optional)"
-msgstr ""
+msgstr "{name}（任意）"
 
 #: src/ui/window/dialog.rs:31
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 #: src/ui/window/dialog.rs:33
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: src/ui/window/emoji.rs:111
 #, rust-format
 msgid "Paste {emoji}"
-msgstr ""
+msgstr "{emoji}をペースト"
 
 #: src/ui/window/emoji.rs:112
 #, rust-format
 msgid "Copy {emoji}"
-msgstr ""
+msgstr "{emoji}をコピー"
 
 #: src/ui/window/emoji.rs:115
 #, rust-format
 msgid "Paste {emoji}  skin tone"
-msgstr ""
+msgstr "{emoji}をペースト  肌の色"
 
 #: src/ui/window/header.rs:37
 msgid "Toggle Grid / List View"
-msgstr ""
+msgstr "グリッド / リスト表示を切り替え"
 
 #: src/ui/window/header.rs:48
 msgid "Actions (Ctrl+K)"
-msgstr ""
+msgstr "アクション（Ctrl+K）"
 
 #: src/ui/window/header.rs:126
 msgid "Undo"
-msgstr ""
+msgstr "取り消す"
 
 #: src/ui/window/panel.rs:27
 msgid "Search for actions…"
-msgstr ""
+msgstr "アクションを検索…"
 
 #: src/ui/window/panel.rs:48 src/ui/window/snippets.rs:27
 #: src/ui/window/views.rs:313
 msgid "Paste Snippet"
-msgstr ""
+msgstr "スニペットをペースト"
 
 #: src/ui/window/panel.rs:48
 msgid "Run Script"
-msgstr ""
+msgstr "スクリプトを実行"
 
 #: src/ui/window/panel.rs:54
 msgid "Open Application"
-msgstr ""
+msgstr "アプリケーションを開く"
 
 #: src/ui/window/panel.rs:56
 msgid "Paste"
-msgstr ""
+msgstr "ペースト"
 
 #: src/ui/window/panel.rs:59
 msgid "Open Folder"
-msgstr ""
+msgstr "フォルダを開く"
 
 #: src/ui/window/panel.rs:60
 msgid "Open in Browser"
-msgstr ""
+msgstr "ブラウザで開く"
 
 #: src/ui/window/panel.rs:65
 msgid "Search Again"
-msgstr ""
+msgstr "もう一度検索"
 
 #: src/ui/window/scripts.rs:12
 msgid "Script not found"
-msgstr ""
+msgstr "スクリプトが見つかりません"
 
 #: src/ui/window/scripts.rs:40
 #, rust-format
 msgid "{title}: done"
-msgstr ""
+msgstr "{title}: 完了"
 
 #: src/ui/window/scripts.rs:51
 #, rust-format
 msgid "{title} failed: {error}"
-msgstr ""
+msgstr "{title}に失敗しました: {error}"
 
 #: src/ui/window/search.rs:266
 msgid "Recent searches"
-msgstr ""
+msgstr "最近の検索"
 
 #: src/ui/window/search.rs:273
 msgid "Search calculator history…"
-msgstr ""
+msgstr "計算履歴を検索…"
 
 #: src/ui/window/snippets.rs:68
 #, rust-format
 msgid "Could not save snippets: {error}"
-msgstr ""
+msgstr "スニペットを保存できませんでした: {error}"
 
 #: src/ui/window/snippets.rs:71
 msgid "Snippet deleted"
-msgstr ""
+msgstr "スニペットを削除しました"
 
 #: src/ui/window/snippets.rs:79 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:256
 msgid "Create Snippet"
-msgstr ""
+msgstr "スニペットを作成"
 
 #: src/ui/window/snippets.rs:80
 msgid "Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
-msgstr ""
+msgstr "プレースホルダ: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
 
 #: src/ui/window/snippets.rs:81
 msgid "Keyword (optional)"
-msgstr ""
+msgstr "キーワード（任意）"
 
 #: src/ui/window/snippets.rs:81
 msgid "Name"
-msgstr ""
+msgstr "名前"
 
 #: src/ui/window/snippets.rs:81
 msgid "Text"
-msgstr ""
+msgstr "テキスト"
 
 #: src/ui/window/snippets.rs:87
 msgid "Snippet saved"
-msgstr ""
+msgstr "スニペットを保存しました"
 
 #: src/ui/window/snippets.rs:88 src/ui/window/snippets.rs:111
 #, rust-format
 msgid "Could not save: {error}"
-msgstr ""
+msgstr "保存できませんでした: {error}"
 
 #: src/ui/window/snippets.rs:102
 msgid "Create Quicklink"
-msgstr ""
+msgstr "クイックリンクを作成"
 
 #: src/ui/window/snippets.rs:103
 #, rust-format
 msgid "Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query."
-msgstr ""
+msgstr "URLに {query}（必要に応じて {clipboard}）を使用します。エイリアスを入力してから、検索語を入力してください。"
 
 #: src/ui/window/snippets.rs:104
 msgid "Alias, e.g. gh"
-msgstr ""
+msgstr "エイリアス（例: gh）"
 
 #: src/ui/window/snippets.rs:104
 msgid "Name, e.g. GitHub search"
-msgstr ""
+msgstr "名前（例: GitHub検索）"
 
 #: src/ui/window/snippets.rs:104
 #, rust-format
 msgid "URL, e.g. {example}"
-msgstr ""
+msgstr "URL（例: {example}）"
 
 #: src/ui/window/snippets.rs:110
 msgid "Quicklink saved"
-msgstr ""
+msgstr "クイックリンクを保存しました"
 
 #: src/ui/window/snippets.rs:129
 msgid "Manage Quicklinks"
-msgstr ""
+msgstr "クイックリンクを管理"
 
 #: src/ui/window/snippets.rs:129
 msgid "No quicklinks yet. Use Create Quicklink."
-msgstr ""
+msgstr "クイックリンクはまだありません。「クイックリンクを作成」を使用してください。"
 
 #: src/ui/window/snippets.rs:186
 msgid "Done"
-msgstr ""
+msgstr "完了"
 
 #: src/ui/window/snippets.rs:191
 msgid "Delete"
-msgstr ""
+msgstr "削除"
 
 #: src/ui/window/views.rs:281
 msgid "Open Link"
-msgstr ""
+msgstr "リンクを開く"
 
 #: src/ui/window/views.rs:314
 msgid "Copy Snippet"
-msgstr ""
+msgstr "スニペットをコピー"
 
 #: src/ui/window/views.rs:315
 msgid "Delete Snippet"
-msgstr ""
+msgstr "スニペットを削除"
 
 #: src/ui/window/views.rs:342
 msgid "Search emoji…"
-msgstr ""
+msgstr "絵文字を検索…"
 
 #: src/ui/window/views.rs:343
 msgid "Switch window…"
-msgstr ""
+msgstr "ウインドウを切り替え…"
 
 #: src/ui/window/views.rs:383
 msgid "Closing window"
-msgstr ""
+msgstr "ウインドウを閉じています"

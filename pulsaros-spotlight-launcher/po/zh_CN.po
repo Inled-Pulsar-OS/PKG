@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-spotlight (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-spotlight package.
@@ -21,1287 +22,1279 @@ msgstr "搜索文件、应用程序、计算和网络内容"
 
 #: data/pulsaros-spotlight.desktop:39
 msgid "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr ""
+msgstr "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
 
 #: src/calculator/dates.rs:249
 #, rust-format
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 天"
 
 #: src/calculator/dates.rs:250
 #, rust-format
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 周"
 
 #: src/calculator/dates.rs:251
 #, rust-format
 msgid "{n} month"
 msgid_plural "{n} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 个月"
 
 #: src/calculator/dates.rs:252
 #, rust-format
 msgid "{n} year"
 msgid_plural "{n} years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 年"
 
 #: src/calculator/dates.rs:253
 #, rust-format
 msgid "{n} hour"
 msgid_plural "{n} hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 小时"
 
 #: src/calculator/dates.rs:254
 #, rust-format
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 分钟"
 
 #: src/calculator/dates.rs:255
 #, rust-format
 msgid "{n} second"
 msgid_plural "{n} seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 秒"
 
 #: src/calculator/dates.rs:256
 #, rust-format
 msgid "{n} work day"
 msgid_plural "{n} work days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} 个工作日"
 
 #: src/calculator/dates.rs:297 src/calculator/dates.rs:298
 #: src/calculator/dates.rs:345 src/calculator/dates.rs:402
 #: src/calculator/dates.rs:410
 msgid "Date"
-msgstr ""
+msgstr "日期"
 
 #: src/calculator/dates.rs:323
 #, rust-format
 msgid "From {date}"
-msgstr ""
+msgstr "自 {date} 起"
 
 #: src/calculator/dates.rs:324
 msgid "Before today"
-msgstr ""
+msgstr "今天之前"
 
 #: src/calculator/dates.rs:325
 msgid "From today"
-msgstr ""
+msgstr "今天起"
 
 #: src/calculator/dates.rs:332
 msgid "Date and time"
-msgstr ""
+msgstr "日期和时间"
 
 #: src/calculator/dates.rs:336
 msgid "Work days"
-msgstr ""
+msgstr "工作日"
 
 #: src/calculator/dates.rs:357
 msgid "Since"
-msgstr ""
+msgstr "自从"
 
 #: src/calculator/dates.rs:357
 msgid "Until"
-msgstr ""
+msgstr "直到"
 
 #: src/calculator/dates.rs:384
 msgid "Between"
-msgstr ""
+msgstr "介于"
 
 #: src/calculator/dates.rs:384
 #, rust-format
 msgid "{start} and {end}"
-msgstr ""
+msgstr "{start} 与 {end}"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "In {duration}"
-msgstr ""
+msgstr "{duration}后"
 
 #: src/calculator/dates.rs:410
 #, rust-format
 msgid "{duration} ago"
-msgstr ""
+msgstr "{duration}前"
 
 #: src/calculator/dates.rs:431 src/calculator/dates.rs:438
 msgid "Unix time"
-msgstr ""
+msgstr "Unix 时间"
 
 #: src/calculator/dates.rs:432
 #, rust-format
 msgid "Local {datetime}"
-msgstr ""
+msgstr "本地 {datetime}"
 
 #: src/calculator/dates.rs:454
 msgid "Now"
-msgstr ""
+msgstr "现在"
 
 #: src/calculator/dates.rs:460
 msgid "Local midnight"
-msgstr ""
+msgstr "本地午夜"
 
 #: src/calculator/mod.rs:534
 msgid "Number"
-msgstr ""
+msgstr "数字"
 
 #: src/calculator/mod.rs:537
 msgid "Hexadecimal"
-msgstr ""
+msgstr "十六进制"
 
 #: src/calculator/mod.rs:538
 msgid "Binary"
-msgstr ""
+msgstr "二进制"
 
 #: src/calculator/mod.rs:539
 msgid "Octal"
-msgstr ""
+msgstr "八进制"
 
 #: src/calculator/mod.rs:540
 msgid "Decimal"
-msgstr ""
+msgstr "十进制"
 
 #: src/calculator/mod.rs:555 src/calculator/mod.rs:562
 #: src/calculator/mod.rs:1208
 msgid "Percent"
-msgstr ""
+msgstr "百分比"
 
 #: src/calculator/mod.rs:1205
 msgid "Expression"
-msgstr ""
+msgstr "表达式"
 
 #: src/calculator/mod.rs:1214
 msgid "Result"
-msgstr ""
+msgstr "结果"
 
 #: src/category.rs:69
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/category.rs:70
 msgid "Apps"
-msgstr ""
+msgstr "App"
 
 #: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
 #: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
 msgid "Files"
-msgstr ""
+msgstr "文件"
 
 #: src/category.rs:72
 msgid "Docs"
-msgstr ""
+msgstr "文稿"
 
 #: src/category.rs:73 src/category.rs:117
 msgid "Images"
-msgstr ""
+msgstr "图像"
 
 #: src/category.rs:74 src/category.rs:118
 msgid "Music"
-msgstr ""
+msgstr "音乐"
 
 #: src/category.rs:75 src/category.rs:119
 msgid "Videos"
-msgstr ""
+msgstr "影片"
 
 #: src/category.rs:76
 msgid "Clip"
-msgstr ""
+msgstr "剪贴板"
 
 #: src/category.rs:77 src/ui/window/chrome.rs:15
 msgid "Actions"
-msgstr ""
+msgstr "操作"
 
 #: src/category.rs:78 src/core/windows.rs:70 src/ui/window/views.rs:266
 msgid "Windows"
-msgstr ""
+msgstr "窗口"
 
 #: src/category.rs:79 src/ui/window/snippets.rs:26 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:258
 msgid "Snippets"
-msgstr ""
+msgstr "代码片段"
 
 #: src/category.rs:80
 msgid "Calc"
-msgstr ""
+msgstr "计算"
 
 #: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
 #: src/ui/window/search.rs:211
 msgid "Web"
-msgstr ""
+msgstr "网页"
 
 #: src/category.rs:97
 msgid "Spotlight Search..."
-msgstr ""
+msgstr "Spotlight 搜索…"
 
 #: src/category.rs:98
 msgid "Search Applications..."
-msgstr ""
+msgstr "搜索应用程序…"
 
 #: src/category.rs:99
 msgid "Search Files..."
-msgstr ""
+msgstr "搜索文件…"
 
 #: src/category.rs:100
 msgid "Search Documents..."
-msgstr ""
+msgstr "搜索文稿…"
 
 #: src/category.rs:101
 msgid "Search Images..."
-msgstr ""
+msgstr "搜索图像…"
 
 #: src/category.rs:102
 msgid "Search Music..."
-msgstr ""
+msgstr "搜索音乐…"
 
 #: src/category.rs:103
 msgid "Search Videos..."
-msgstr ""
+msgstr "搜索影片…"
 
 #: src/category.rs:104
 msgid "Search Clipboard..."
-msgstr ""
+msgstr "搜索剪贴板…"
 
 #: src/category.rs:105
 msgid "Search Commands & Settings..."
-msgstr ""
+msgstr "搜索命令和设置…"
 
 #: src/category.rs:106
 msgid "Filter Open Windows..."
-msgstr ""
+msgstr "筛选已打开的窗口…"
 
 #: src/category.rs:107
 msgid "Search Snippets..."
-msgstr ""
+msgstr "搜索代码片段…"
 
 #: src/category.rs:108
 msgid "Calculate (e.g. 24*15, $50 in EUR)..."
-msgstr ""
+msgstr "计算（例如 24*15、$50 换算为 EUR）…"
 
 #: src/category.rs:109
 msgid "Search the Web..."
-msgstr ""
+msgstr "搜索网页…"
 
 #: src/category.rs:116
 msgid "Documents"
-msgstr ""
+msgstr "文稿"
 
 #: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
 #: src/ui/window/views.rs:295 src/ui/window/views.rs:298
 msgid "Results"
-msgstr ""
+msgstr "结果"
 
 #: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
 #: src/ui/window/search.rs:198
 msgid "Calculator"
-msgstr ""
+msgstr "计算器"
 
 #: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
 #: src/ui/window/search.rs:137
 msgid "Calculator History"
-msgstr ""
+msgstr "计算器历史记录"
 
 #: src/core/commands.rs:66 src/core/commands.rs:126
 msgid "Settings"
-msgstr ""
+msgstr "系统设置"
 
 #: src/core/commands.rs:81 src/core/commands.rs:182
 msgid "Accessibility"
-msgstr ""
+msgstr "辅助功能"
 
 #: src/core/commands.rs:82
 msgid "Airplane Mode"
-msgstr ""
+msgstr "飞行模式"
 
 #: src/core/commands.rs:83
 msgid "Animations"
-msgstr ""
+msgstr "动画"
 
 #: src/core/commands.rs:84 src/core/commands.rs:168
 msgid "Appearance"
-msgstr ""
+msgstr "外观"
 
 #: src/core/commands.rs:85
 msgid "Area"
-msgstr ""
+msgstr "区域"
 
 #: src/core/commands.rs:86
 msgid "Auto-hide"
-msgstr ""
+msgstr "自动隐藏"
 
 #: src/core/commands.rs:87
 msgid "Battery Percentage"
-msgstr ""
+msgstr "电池百分比"
 
 #: src/core/commands.rs:88 src/core/commands.rs:164
 msgid "Bluetooth"
-msgstr ""
+msgstr "蓝牙"
 
 #: src/core/commands.rs:89
 msgid "Clock"
-msgstr ""
+msgstr "时钟"
 
 #: src/core/commands.rs:90 src/core/commands.rs:192
 msgid "Dark Style"
-msgstr ""
+msgstr "深色样式"
 
 #: src/core/commands.rs:91 src/core/commands.rs:184
 msgid "Date & Time"
-msgstr ""
+msgstr "日期与时间"
 
 #: src/core/commands.rs:92 src/core/commands.rs:262
 msgid "Disks"
-msgstr ""
+msgstr "磁盘"
 
 #: src/core/commands.rs:93 src/core/commands.rs:165
 msgid "Displays"
-msgstr ""
+msgstr "显示器"
 
 #: src/core/commands.rs:94
 msgid "Do Not Disturb"
-msgstr ""
+msgstr "勿扰模式"
 
 #: src/core/commands.rs:95
 msgid "Dock"
-msgstr ""
+msgstr "程序坞"
 
 #: src/core/commands.rs:96
 msgid "Downloads"
-msgstr ""
+msgstr "下载"
 
 #: src/core/commands.rs:97
 msgid "Empty"
-msgstr ""
+msgstr "清空"
 
 #: src/core/commands.rs:98 src/core/commands.rs:258
 msgid "Extensions"
-msgstr ""
+msgstr "扩展"
 
 #: src/core/commands.rs:100 src/core/commands.rs:235
 msgid "Hibernate"
-msgstr ""
+msgstr "休眠"
 
 #: src/core/commands.rs:101
 msgid "Home"
-msgstr ""
+msgstr "个人文件夹"
 
 #: src/core/commands.rs:102
 msgid "Hot Corner"
-msgstr ""
+msgstr "触发角"
 
 #: src/core/commands.rs:103
 msgid "Input"
-msgstr ""
+msgstr "输入"
 
 #: src/core/commands.rs:104
 msgid "Interactive"
-msgstr ""
+msgstr "交互式"
 
 #: src/core/commands.rs:105 src/core/commands.rs:193
 msgid "Light Style"
-msgstr ""
+msgstr "浅色样式"
 
 #: src/core/commands.rs:106 src/core/commands.rs:233
 msgid "Lock Screen"
-msgstr ""
+msgstr "锁定屏幕"
 
 #: src/core/commands.rs:107 src/core/commands.rs:241
 msgid "Log Out"
-msgstr ""
+msgstr "退出登录"
 
 #: src/core/commands.rs:108 src/core/commands.rs:263
 msgid "Logs"
-msgstr ""
+msgstr "日志"
 
 #: src/core/commands.rs:109 src/core/commands.rs:176
 msgid "Mouse & Touchpad"
-msgstr ""
+msgstr "鼠标与触控板"
 
 #: src/core/commands.rs:110 src/core/commands.rs:171
 msgid "Multitasking"
-msgstr ""
+msgstr "多任务"
 
 #: src/core/commands.rs:111
 msgid "Mute"
-msgstr ""
+msgstr "静音"
 
 #: src/core/commands.rs:112
 msgid "Natural Scrolling"
-msgstr ""
+msgstr "自然滚动"
 
 #: src/core/commands.rs:113 src/core/commands.rs:163
 msgid "Network"
-msgstr ""
+msgstr "网络"
 
 #: src/core/commands.rs:114
 msgid "Night Light"
-msgstr ""
+msgstr "夜览"
 
 #: src/core/commands.rs:115 src/core/commands.rs:169
 msgid "Notifications"
-msgstr ""
+msgstr "通知"
 
 #: src/core/commands.rs:116
 msgid "Off"
-msgstr ""
+msgstr "关闭"
 
 #: src/core/commands.rs:117
 msgid "On"
-msgstr ""
+msgstr "打开"
 
 #: src/core/commands.rs:118
 msgid "Output"
-msgstr ""
+msgstr "输出"
 
 #: src/core/commands.rs:119
 msgid "Overview"
-msgstr ""
+msgstr "概览"
 
 #: src/core/commands.rs:120 src/core/commands.rs:167
 msgid "Power"
-msgstr ""
+msgstr "电源"
 
 #: src/core/commands.rs:121 src/core/commands.rs:237
 msgid "Restart"
-msgstr ""
+msgstr "重新启动"
 
 #: src/core/commands.rs:122 src/core/commands.rs:264
 msgid "Restart Files"
-msgstr ""
+msgstr "重新启动访达"
 
 #: src/core/commands.rs:123
 msgid "Screen"
-msgstr ""
+msgstr "屏幕"
 
 #: src/core/commands.rs:124
 msgid "Screenshot"
-msgstr ""
+msgstr "截屏"
 
 #: src/core/commands.rs:125
 msgid "Seconds"
-msgstr ""
+msgstr "秒"
 
 #: src/core/commands.rs:127
 msgid "Shell"
-msgstr ""
+msgstr "Shell"
 
 #: src/core/commands.rs:128 src/core/commands.rs:239
 msgid "Shut Down"
-msgstr ""
+msgstr "关机"
 
 #: src/core/commands.rs:129 src/core/commands.rs:234
 msgid "Sleep"
-msgstr ""
+msgstr "睡眠"
 
 #: src/core/commands.rs:130 src/core/commands.rs:261
 msgid "Software"
-msgstr ""
+msgstr "软件"
 
 #: src/core/commands.rs:131 src/core/commands.rs:166
 msgid "Sound"
-msgstr ""
+msgstr "声音"
 
 #: src/core/commands.rs:132 src/core/commands.rs:243
 msgid "Switch User"
-msgstr ""
+msgstr "切换用户"
 
 #: src/core/commands.rs:133
 msgid "System"
-msgstr ""
+msgstr "系统"
 
 #: src/core/commands.rs:134 src/core/commands.rs:257
 msgid "System Monitor"
-msgstr ""
+msgstr "活动监视器"
 
 #: src/core/commands.rs:135
 msgid "Tap to Click"
-msgstr ""
+msgstr "轻点来点按"
 
 #: src/core/commands.rs:136
 msgid "Terminal"
-msgstr ""
+msgstr "终端"
 
 #: src/core/commands.rs:137
 msgid "Tools"
-msgstr ""
+msgstr "工具"
 
 #: src/core/commands.rs:138
 msgid "Trash"
-msgstr ""
+msgstr "废纸篓"
 
 #: src/core/commands.rs:139 src/core/commands.rs:259
 msgid "Tweaks"
-msgstr ""
+msgstr "调整"
 
 #: src/core/commands.rs:140
 msgid "Unmute"
-msgstr ""
+msgstr "取消静音"
 
 #: src/core/commands.rs:141 src/core/commands.rs:230
 msgid "Volume Down"
-msgstr ""
+msgstr "调低音量"
 
 #: src/core/commands.rs:142 src/core/commands.rs:229
 msgid "Volume Up"
-msgstr ""
+msgstr "调高音量"
 
 #: src/core/commands.rs:143
 msgid "Weekday"
-msgstr ""
+msgstr "星期"
 
 #: src/core/commands.rs:144 src/core/commands.rs:162
 msgid "Wi-Fi"
-msgstr ""
+msgstr "Wi-Fi"
 
 #: src/core/commands.rs:145
 msgid "Window"
-msgstr ""
+msgstr "窗口"
 
 #: src/core/commands.rs:170
 msgid "Search"
-msgstr ""
+msgstr "搜索"
 
 #: src/core/commands.rs:172 src/core/root_search.rs:217
 #: src/ui/window/chrome.rs:15
 msgid "Applications"
-msgstr ""
+msgstr "应用程序"
 
 #: src/core/commands.rs:173
 msgid "Privacy"
-msgstr ""
+msgstr "隐私"
 
 #: src/core/commands.rs:174
 msgid "Online Accounts"
-msgstr ""
+msgstr "互联网账户"
 
 #: src/core/commands.rs:175
 msgid "Sharing"
-msgstr ""
+msgstr "共享"
 
 #: src/core/commands.rs:177
 msgid "Keyboard"
-msgstr ""
+msgstr "键盘"
 
 #: src/core/commands.rs:178
 msgid "Printers"
-msgstr ""
+msgstr "打印机"
 
 #: src/core/commands.rs:179
 msgid "Removable Media"
-msgstr ""
+msgstr "可移动介质"
 
 #: src/core/commands.rs:180
 msgid "Color"
-msgstr ""
+msgstr "颜色"
 
 #: src/core/commands.rs:181
 msgid "Region & Language"
-msgstr ""
+msgstr "地区与语言"
 
 #: src/core/commands.rs:183
 msgid "Users"
-msgstr ""
+msgstr "用户"
 
 #: src/core/commands.rs:185
 msgid "About"
-msgstr ""
+msgstr "关于"
 
 #: src/core/commands.rs:186
 msgid "Wacom Tablet"
-msgstr ""
+msgstr "Wacom 数位板"
 
 #: src/core/commands.rs:194
 msgid "Turn On Night Light"
-msgstr ""
+msgstr "打开夜览"
 
 #: src/core/commands.rs:195
 msgid "Turn Off Night Light"
-msgstr ""
+msgstr "关闭夜览"
 
 #: src/core/commands.rs:196
 msgid "Turn On Do Not Disturb"
-msgstr ""
+msgstr "打开勿扰模式"
 
 #: src/core/commands.rs:197
 msgid "Turn Off Do Not Disturb"
-msgstr ""
+msgstr "关闭勿扰模式"
 
 #: src/core/commands.rs:198
 msgid "Enable Animations"
-msgstr ""
+msgstr "启用动画"
 
 #: src/core/commands.rs:199
 msgid "Disable Animations"
-msgstr ""
+msgstr "停用动画"
 
 #: src/core/commands.rs:200
 msgid "Show Clock Seconds"
-msgstr ""
+msgstr "显示时钟秒数"
 
 #: src/core/commands.rs:201
 msgid "Show Clock Weekday"
-msgstr ""
+msgstr "显示时钟星期"
 
 #: src/core/commands.rs:202
 msgid "Show Battery Percentage"
-msgstr ""
+msgstr "显示电池百分比"
 
 #: src/core/commands.rs:203
 msgid "Enable Hot Corner"
-msgstr ""
+msgstr "启用触发角"
 
 #: src/core/commands.rs:204
 msgid "Disable Hot Corner"
-msgstr ""
+msgstr "停用触发角"
 
 #: src/core/commands.rs:205
 msgid "Enable Tap to Click"
-msgstr ""
+msgstr "启用轻点来点按"
 
 #: src/core/commands.rs:206
 msgid "Disable Tap to Click"
-msgstr ""
+msgstr "停用轻点来点按"
 
 #: src/core/commands.rs:207
 msgid "Enable Natural Scrolling"
-msgstr ""
+msgstr "启用自然滚动"
 
 #: src/core/commands.rs:208
 msgid "Disable Natural Scrolling"
-msgstr ""
+msgstr "停用自然滚动"
 
 #: src/core/commands.rs:209
 msgid "Enable Dock Auto-hide"
-msgstr ""
+msgstr "启用程序坞自动隐藏"
 
 #: src/core/commands.rs:210
 msgid "Disable Dock Auto-hide"
-msgstr ""
+msgstr "停用程序坞自动隐藏"
 
 #: src/core/commands.rs:213
 msgid "Turn On Wi-Fi"
-msgstr ""
+msgstr "打开 Wi-Fi"
 
 #: src/core/commands.rs:215
 msgid "Turn Off Wi-Fi"
-msgstr ""
+msgstr "关闭 Wi-Fi"
 
 #: src/core/commands.rs:217
 msgid "Turn On Bluetooth"
-msgstr ""
+msgstr "打开蓝牙"
 
 #: src/core/commands.rs:219
 msgid "Turn Off Bluetooth"
-msgstr ""
+msgstr "关闭蓝牙"
 
 #: src/core/commands.rs:221
 msgid "Turn On Airplane Mode"
-msgstr ""
+msgstr "打开飞行模式"
 
 #: src/core/commands.rs:222
 msgid "Turn Off Airplane Mode"
-msgstr ""
+msgstr "关闭飞行模式"
 
 #: src/core/commands.rs:225
 msgid "Mute Volume"
-msgstr ""
+msgstr "静音"
 
 #: src/core/commands.rs:226
 msgid "Unmute Volume"
-msgstr ""
+msgstr "取消静音"
 
 #: src/core/commands.rs:227
 msgid "Mute Microphone"
-msgstr ""
+msgstr "麦克风静音"
 
 #: src/core/commands.rs:228
 msgid "Unmute Microphone"
-msgstr ""
+msgstr "取消麦克风静音"
 
 #: src/core/commands.rs:246
 msgid "Empty Trash"
-msgstr ""
+msgstr "清倒废纸篓"
 
 #: src/core/commands.rs:248
 msgid "Open Trash"
-msgstr ""
+msgstr "打开废纸篓"
 
 #: src/core/commands.rs:249
 msgid "Open Home Folder"
-msgstr ""
+msgstr "打开个人文件夹"
 
 #: src/core/commands.rs:250
 msgid "Open Downloads"
-msgstr ""
+msgstr "打开“下载”"
 
 #: src/core/commands.rs:251
 msgid "Take Screenshot"
-msgstr ""
+msgstr "截取屏幕"
 
 #: src/core/commands.rs:252
 msgid "Screenshot Entire Screen"
-msgstr ""
+msgstr "截取整个屏幕"
 
 #: src/core/commands.rs:253
 msgid "Screenshot Window"
-msgstr ""
+msgstr "截取窗口"
 
 #: src/core/commands.rs:254
 msgid "Screenshot Area"
-msgstr ""
+msgstr "截取区域"
 
 #: src/core/commands.rs:260
 msgid "Open Terminal"
-msgstr ""
+msgstr "打开终端"
 
 #: src/core/commands.rs:265
 msgid "Show Overview"
-msgstr ""
+msgstr "显示概览"
 
 #: src/core/quicklinks.rs:42
 msgid "The alias must be a single word"
-msgstr ""
+msgstr "别名必须是单个词"
 
 #: src/core/quicklinks.rs:45
 msgid "The URL is empty"
-msgstr ""
+msgstr "URL 为空"
 
 #: src/core/quicklinks.rs:48
 #, rust-format
 msgid "Alias \"{alias}\" already exists"
-msgstr ""
+msgstr "别名“{alias}”已存在"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}"
-msgstr ""
+msgstr "打开 {name}"
 
 #: src/core/quicklinks.rs:78
 #, rust-format
 msgid "Open {name}: {query}"
-msgstr ""
+msgstr "打开 {name}：{query}"
 
 #: src/core/root_search.rs:64 src/core/root_search.rs:139
 #: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
 msgid "Open"
-msgstr ""
+msgstr "打开"
 
 #: src/core/root_search.rs:118
 msgid "Add to Favorites"
-msgstr ""
+msgstr "添加到个人收藏"
 
 #: src/core/root_search.rs:118
 msgid "Remove from Favorites"
-msgstr ""
+msgstr "从个人收藏中移除"
 
 #: src/core/root_search.rs:122
 msgid "Set Alias"
-msgstr ""
+msgstr "设置别名"
 
 #: src/core/root_search.rs:123
 msgid "Disable"
-msgstr ""
+msgstr "停用"
 
 #: src/core/root_search.rs:158 src/ui/window/actions.rs:163
 #: src/ui/window/panel.rs:55
 msgid "Run"
-msgstr ""
+msgstr "运行"
 
 #: src/core/root_search.rs:204 src/ui/window/search.rs:185
 msgid "Favorites"
-msgstr ""
+msgstr "个人收藏"
 
 #: src/core/root_search.rs:205 src/ui/window/search.rs:185
 msgid "Suggestions"
-msgstr ""
+msgstr "建议"
 
 #: src/core/root_search.rs:207
 msgid "Commands"
-msgstr ""
+msgstr "命令"
 
 #: src/core/root_search.rs:242 src/ui/window/search.rs:170
 msgid "Search the web"
-msgstr ""
+msgstr "搜索网页"
 
 #: src/core/root_search.rs:249
 #, rust-format
 msgid "Use \"{query}\" with {engine}"
-msgstr ""
+msgstr "使用 {engine} 搜索“{query}”"
 
 #: src/core/root_search.rs:250
 #, rust-format
 msgid "Search {engine}"
-msgstr ""
+msgstr "搜索 {engine}"
 
 #: src/core/script_commands.rs:178
 msgid "Script Commands"
-msgstr ""
+msgstr "脚本命令"
 
 #: src/core/script_commands.rs:272
 msgid "timed out"
-msgstr ""
+msgstr "已超时"
 
 #: src/core/script_commands.rs:276
 #, rust-format
 msgid "exit code {code}"
-msgstr ""
+msgstr "退出代码 {code}"
 
 #: src/core/script_commands.rs:291
 msgid "missing required argument"
-msgstr ""
+msgstr "缺少必需的参数"
 
 #: src/core/settings.rs:88
 #, rust-format
 msgid "Alias \"{alias}\" is already used by {owner}"
-msgstr ""
+msgstr "别名“{alias}”已被 {owner} 使用"
 
 #: src/core/snippets.rs:61
 msgid "Name and text are required"
-msgstr ""
+msgstr "必须填写名称和文本"
 
 #: src/core/snippets.rs:66
 #, rust-format
 msgid "Keyword \"{keyword}\" is already used"
-msgstr ""
+msgstr "关键词“{keyword}”已被使用"
 
 #: src/core/windows.rs:60
 #, rust-format
 msgid "{app} - Workspace {number}"
-msgstr ""
+msgstr "{app} - 工作区 {number}"
 
 #: src/core/windows.rs:72 src/ui/window/panel.rs:48 src/ui/window/views.rs:320
 msgid "Switch to Window"
-msgstr ""
+msgstr "切换到窗口"
 
 #: src/core/windows.rs:73 src/ui/window/views.rs:321
 msgid "Close Window"
-msgstr ""
+msgstr "关闭窗口"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Open Google search for '{query}'"
-msgstr ""
+msgstr "打开 Google 搜索“{query}”"
 
 #: src/search_providers.rs:65
 #, rust-format
 msgid "Search '{query}' on the Web"
-msgstr ""
+msgstr "在网页上搜索“{query}”"
 
 #: src/ui/dmenu.rs:88 src/ui/window/panel.rs:48
 msgid "Select"
-msgstr ""
+msgstr "选择"
 
 #: src/ui/results/model.rs:47
 msgid "Application"
-msgstr ""
+msgstr "应用程序"
 
 #: src/ui/results/model.rs:48
 msgid "Command"
-msgstr ""
+msgstr "命令"
 
 #: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
 #: src/ui/window/search.rs:191
 msgid "Clipboard"
-msgstr ""
+msgstr "剪贴板"
 
 #: src/ui/results/model.rs:54
 msgid "Folder"
-msgstr ""
+msgstr "文件夹"
 
 #: src/ui/results/model.rs:55
 msgid "File"
-msgstr ""
+msgstr "文件"
 
 #: src/ui/window.rs:162
 #, rust-format
 msgid "Cannot remove {app}: required by other system packages"
-msgstr ""
+msgstr "无法移除 {app}：其他系统软件包需要它"
 
 #: src/ui/window.rs:569
 #, rust-format
 msgid "Could not save settings: {error}"
-msgstr ""
+msgstr "无法存储设置：{error}"
 
 #: src/ui/window.rs:764 src/ui/window/panel.rs:162
 msgid "Filter open windows…"
-msgstr ""
+msgstr "筛选已打开的窗口…"
 
 #: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
 msgid "Search snippets…"
-msgstr ""
+msgstr "搜索代码片段…"
 
 #: src/ui/window.rs:832
 msgid ".. (Parent directory)"
-msgstr ""
+msgstr ".. （上级目录）"
 
 #: src/ui/window/actions.rs:28 src/ui/window/panel.rs:57
 msgid "Copy Answer"
-msgstr ""
+msgstr "拷贝答案"
 
 #: src/ui/window/actions.rs:29
 msgid "Paste Answer"
-msgstr ""
+msgstr "粘贴答案"
 
 #: src/ui/window/actions.rs:30
 msgid "Copy Question = Answer"
-msgstr ""
+msgstr "拷贝“问题 = 答案”"
 
 #: src/ui/window/actions.rs:32
 msgid "Delete Entry"
-msgstr ""
+msgstr "删除条目"
 
 #: src/ui/window/actions.rs:33
 msgid "Delete All History"
-msgstr ""
+msgstr "删除所有历史记录"
 
 #: src/ui/window/actions.rs:53
 msgid "Copy Name"
-msgstr ""
+msgstr "拷贝名称"
 
 #: src/ui/window/actions.rs:56
 msgid "Copy Path"
-msgstr ""
+msgstr "拷贝路径"
 
 #: src/ui/window/actions.rs:58
 msgid "Open Containing Folder"
-msgstr ""
+msgstr "打开所在文件夹"
 
 #: src/ui/window/actions.rs:62
 msgid "Copy Text"
-msgstr ""
+msgstr "拷贝文本"
 
 #: src/ui/window/actions.rs:77
 msgid "Pin to Dock"
-msgstr ""
+msgstr "固定到程序坞"
 
 #: src/ui/window/actions.rs:77
 msgid "Unpin from Dock"
-msgstr ""
+msgstr "从程序坞取消固定"
 
 #: src/ui/window/actions.rs:78 src/ui/window/actions.rs:266
 msgid "Uninstall"
-msgstr ""
+msgstr "卸载"
 
 #: src/ui/window/actions.rs:130
 msgid "Deleted from history"
-msgstr ""
+msgstr "已从历史记录中删除"
 
 #: src/ui/window/actions.rs:137
 msgid "Delete all calculator history?"
-msgstr ""
+msgstr "要删除所有计算器历史记录吗？"
 
 #: src/ui/window/actions.rs:138
 msgid "This cannot be undone."
-msgstr ""
+msgstr "此操作无法撤销。"
 
 #: src/ui/window/actions.rs:140
 msgid "Delete All"
-msgstr ""
+msgstr "全部删除"
 
 #: src/ui/window/actions.rs:144
 msgid "History cleared"
-msgstr ""
+msgstr "历史记录已清除"
 
 #: src/ui/window/actions.rs:160
 #, rust-format
 msgid "{title}?"
-msgstr ""
+msgstr "{title}？"
 
 #: src/ui/window/actions.rs:161
 msgid "This action can interrupt your session. Continue?"
-msgstr ""
+msgstr "此操作可能会中断您的会话。要继续吗？"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Added to Favorites: {title}"
-msgstr ""
+msgstr "已添加到个人收藏：{title}"
 
 #: src/ui/window/actions.rs:177
 #, rust-format
 msgid "Removed from Favorites: {title}"
-msgstr ""
+msgstr "已从个人收藏中移除：{title}"
 
 #: src/ui/window/actions.rs:190
 #, rust-format
 msgid "Alias for {title}"
-msgstr ""
+msgstr "{title} 的别名"
 
 #: src/ui/window/actions.rs:191
 msgid "Type the alias to put this item first. Leave empty to remove it."
-msgstr ""
+msgstr "输入别名可将此项目排在最前。留空则移除别名。"
 
 #: src/ui/window/actions.rs:193 src/ui/window/snippets.rs:82
 #: src/ui/window/snippets.rs:105
 msgid "Save"
-msgstr ""
+msgstr "存储"
 
 #: src/ui/window/actions.rs:200
 msgid "Alias saved"
-msgstr ""
+msgstr "别名已存储"
 
 #: src/ui/window/actions.rs:214
 #, rust-format
 msgid "Disabled {title}"
-msgstr ""
+msgstr "已停用 {title}"
 
 #: src/ui/window/actions.rs:230
 msgid "Copied"
-msgstr ""
+msgstr "已拷贝"
 
 #: src/ui/window/actions.rs:235
 msgid "Copied path"
-msgstr ""
+msgstr "路径已拷贝"
 
 #: src/ui/window/actions.rs:251
 msgid "Unpinned from dock"
-msgstr ""
+msgstr "已从程序坞取消固定"
 
 #: src/ui/window/actions.rs:254
 msgid "Pinned to dock"
-msgstr ""
+msgstr "已固定到程序坞"
 
 #: src/ui/window/actions.rs:263
 #, rust-format
 msgid "Uninstall {name}?"
-msgstr ""
+msgstr "要卸载 {name} 吗？"
 
 #: src/ui/window/actions.rs:264
 msgid "The package will be removed from the system."
-msgstr ""
+msgstr "该软件包将从系统中移除。"
 
 #: src/ui/window/actions.rs:300
 #, rust-format
 msgid "Could not run {command}: {error}"
-msgstr ""
+msgstr "无法运行 {command}：{error}"
 
 #: src/ui/window/actions.rs:315
 #, rust-format
 msgid "Could not open {title}"
-msgstr ""
+msgstr "无法打开 {title}"
 
 #: src/ui/window/actions.rs:349 src/ui/window/keys.rs:94
 #, rust-format
 msgid "Browsing: {path}"
-msgstr ""
+msgstr "正在浏览：{path}"
 
 #: src/ui/window/actions.rs:366
 #, rust-format
 msgid "Uninstalling {name}..."
-msgstr ""
+msgstr "正在卸载 {name}…"
 
 #: src/ui/window/actions.rs:376
 #, rust-format
 msgid "✓ {name} uninstalled successfully"
-msgstr ""
+msgstr "✓ {name} 已成功卸载"
 
 #: src/ui/window/args.rs:33
 msgid "Argument"
-msgstr ""
+msgstr "参数"
 
 #: src/ui/window/args.rs:83
 #, rust-format
 msgid "{name} (optional)"
-msgstr ""
+msgstr "{name}（可选）"
 
 #: src/ui/window/dialog.rs:31
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: src/ui/window/dialog.rs:33
 msgid "OK"
-msgstr ""
+msgstr "好"
 
 #: src/ui/window/emoji.rs:111
 #, rust-format
 msgid "Paste {emoji}"
-msgstr ""
+msgstr "粘贴 {emoji}"
 
 #: src/ui/window/emoji.rs:112
 #, rust-format
 msgid "Copy {emoji}"
-msgstr ""
+msgstr "拷贝 {emoji}"
 
 #: src/ui/window/emoji.rs:115
 #, rust-format
 msgid "Paste {emoji}  skin tone"
-msgstr ""
+msgstr "粘贴 {emoji}  肤色"
 
 #: src/ui/window/header.rs:37
 msgid "Toggle Grid / List View"
-msgstr ""
+msgstr "切换网格/列表视图"
 
 #: src/ui/window/header.rs:48
 msgid "Actions (Ctrl+K)"
-msgstr ""
+msgstr "操作 (Ctrl+K)"
 
 #: src/ui/window/header.rs:126
 msgid "Undo"
-msgstr ""
+msgstr "还原"
 
 #: src/ui/window/panel.rs:27
 msgid "Search for actions…"
-msgstr ""
+msgstr "搜索操作…"
 
 #: src/ui/window/panel.rs:48 src/ui/window/snippets.rs:27
 #: src/ui/window/views.rs:313
 msgid "Paste Snippet"
-msgstr ""
+msgstr "粘贴代码片段"
 
 #: src/ui/window/panel.rs:48
 msgid "Run Script"
-msgstr ""
+msgstr "运行脚本"
 
 #: src/ui/window/panel.rs:54
 msgid "Open Application"
-msgstr ""
+msgstr "打开应用程序"
 
 #: src/ui/window/panel.rs:56
 msgid "Paste"
-msgstr ""
+msgstr "粘贴"
 
 #: src/ui/window/panel.rs:59
 msgid "Open Folder"
-msgstr ""
+msgstr "打开文件夹"
 
 #: src/ui/window/panel.rs:60
 msgid "Open in Browser"
-msgstr ""
+msgstr "在浏览器中打开"
 
 #: src/ui/window/panel.rs:65
 msgid "Search Again"
-msgstr ""
+msgstr "重新搜索"
 
 #: src/ui/window/scripts.rs:12
 msgid "Script not found"
-msgstr ""
+msgstr "未找到脚本"
 
 #: src/ui/window/scripts.rs:40
 #, rust-format
 msgid "{title}: done"
-msgstr ""
+msgstr "{title}：完成"
 
 #: src/ui/window/scripts.rs:51
 #, rust-format
 msgid "{title} failed: {error}"
-msgstr ""
+msgstr "{title} 失败：{error}"
 
 #: src/ui/window/search.rs:266
 msgid "Recent searches"
-msgstr ""
+msgstr "最近搜索"
 
 #: src/ui/window/search.rs:273
 msgid "Search calculator history…"
-msgstr ""
+msgstr "搜索计算器历史记录…"
 
 #: src/ui/window/snippets.rs:68
 #, rust-format
 msgid "Could not save snippets: {error}"
-msgstr ""
+msgstr "无法存储代码片段：{error}"
 
 #: src/ui/window/snippets.rs:71
 msgid "Snippet deleted"
-msgstr ""
+msgstr "代码片段已删除"
 
 #: src/ui/window/snippets.rs:79 src/ui/window/views.rs:255
 #: src/ui/window/views.rs:256
 msgid "Create Snippet"
-msgstr ""
+msgstr "创建代码片段"
 
 #: src/ui/window/snippets.rs:80
 msgid "Placeholders: {clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
-msgstr ""
+msgstr "占位符：{clipboard} {date} {time} {uuid} {cursor} {argument name=\"x\"}"
 
 #: src/ui/window/snippets.rs:81
 msgid "Keyword (optional)"
-msgstr ""
+msgstr "关键词（可选）"
 
 #: src/ui/window/snippets.rs:81
 msgid "Name"
-msgstr ""
+msgstr "名称"
 
 #: src/ui/window/snippets.rs:81
 msgid "Text"
-msgstr ""
+msgstr "文本"
 
 #: src/ui/window/snippets.rs:87
 msgid "Snippet saved"
-msgstr ""
+msgstr "代码片段已存储"
 
 #: src/ui/window/snippets.rs:88 src/ui/window/snippets.rs:111
 #, rust-format
 msgid "Could not save: {error}"
-msgstr ""
+msgstr "无法存储：{error}"
 
 #: src/ui/window/snippets.rs:102
 msgid "Create Quicklink"
-msgstr ""
+msgstr "创建快捷链接"
 
 #: src/ui/window/snippets.rs:103
 #, rust-format
 msgid "Use {query} (and optionally {clipboard}) in the URL. Type the alias, then the query."
-msgstr ""
+msgstr "请在 URL 中使用 {query}（也可使用 {clipboard}）。先输入别名，再输入查询内容。"
 
 #: src/ui/window/snippets.rs:104
 msgid "Alias, e.g. gh"
-msgstr ""
+msgstr "别名，例如 gh"
 
 #: src/ui/window/snippets.rs:104
 msgid "Name, e.g. GitHub search"
-msgstr ""
+msgstr "名称，例如 GitHub 搜索"
 
 #: src/ui/window/snippets.rs:104
 #, rust-format
 msgid "URL, e.g. {example}"
-msgstr ""
+msgstr "URL，例如 {example}"
 
 #: src/ui/window/snippets.rs:110
 msgid "Quicklink saved"
-msgstr ""
+msgstr "快捷链接已存储"
 
 #: src/ui/window/snippets.rs:129
 msgid "Manage Quicklinks"
-msgstr ""
+msgstr "管理快捷链接"
 
 #: src/ui/window/snippets.rs:129
 msgid "No quicklinks yet. Use Create Quicklink."
-msgstr ""
+msgstr "尚无快捷链接。请使用“创建快捷链接”。"
 
 #: src/ui/window/snippets.rs:186
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 #: src/ui/window/snippets.rs:191
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 #: src/ui/window/views.rs:281
 msgid "Open Link"
-msgstr ""
+msgstr "打开链接"
 
 #: src/ui/window/views.rs:314
 msgid "Copy Snippet"
-msgstr ""
+msgstr "拷贝代码片段"
 
 #: src/ui/window/views.rs:315
 msgid "Delete Snippet"
-msgstr ""
+msgstr "删除代码片段"
 
 #: src/ui/window/views.rs:342
 msgid "Search emoji…"
-msgstr ""
+msgstr "搜索表情符号…"
 
 #: src/ui/window/views.rs:343
 msgid "Switch window…"
-msgstr ""
+msgstr "切换窗口…"
 
 #: src/ui/window/views.rs:383
 msgid "Closing window"
-msgstr ""
+msgstr "正在关闭窗口"

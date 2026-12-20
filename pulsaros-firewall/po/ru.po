@@ -1,0 +1,291 @@
+# Machine translation: review welcome
+# Translations for pulsar-firewall (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-firewall package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-firewall\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: usr/lib/pulsaros-firewall/core.py:179
+msgid "Network Service"
+msgstr "Сетевая служба"
+
+#: usr/lib/pulsaros-firewall/core.py:207 usr/lib/pulsaros-firewall/gui.py:36
+msgid "Sayri AI Assistant (API)"
+msgstr "ИИ-ассистент Sayri (API)"
+
+#: usr/lib/pulsaros-firewall/core.py:214 usr/lib/pulsaros-firewall/gui.py:45
+msgid "Pulsar Phone & Bridge"
+msgstr "Pulsar Phone и мост"
+
+#: usr/lib/pulsaros-firewall/core.py:221 usr/lib/pulsaros-firewall/gui.py:54
+msgid "Pulsar Broadway Remote Apps"
+msgstr "Удалённые приложения Pulsar Broadway"
+
+#: usr/lib/pulsaros-firewall/core.py:228
+msgid "FlyDrop File Transfer"
+msgstr "Передача файлов FlyDrop"
+
+#: usr/lib/pulsaros-firewall/core.py:235
+msgid "mDNS Network Discovery"
+msgstr "Обнаружение сети mDNS"
+
+#: usr/lib/pulsaros-firewall/core.py:242
+msgid "OpenSSH Server"
+msgstr "Сервер OpenSSH"
+
+#: usr/lib/pulsaros-firewall/gui.py:37
+msgid "OpenAI-compatible local server on port 8765"
+msgstr "Локальный сервер, совместимый с OpenAI, на порту 8765"
+
+#: usr/lib/pulsaros-firewall/gui.py:46
+msgid "Phone pairing and streaming on port 8989"
+msgstr "Подключение телефона и трансляция на порту 8989"
+
+#: usr/lib/pulsaros-firewall/gui.py:55
+msgid "GTK HTML5 application streaming on port 8085"
+msgstr "Трансляция приложений GTK через HTML5 на порту 8085"
+
+#: usr/lib/pulsaros-firewall/gui.py:63
+msgid "Network Discovery (mDNS)"
+msgstr "Обнаружение сети (mDNS)"
+
+#: usr/lib/pulsaros-firewall/gui.py:64
+msgid "Local network auto-discovery on port 5353 (UDP)"
+msgstr "Автообнаружение в локальной сети на порту 5353 (UDP)"
+
+#: usr/lib/pulsaros-firewall/gui.py:72
+msgid "Remote Access (SSH)"
+msgstr "Удалённый доступ (SSH)"
+
+#: usr/lib/pulsaros-firewall/gui.py:73
+msgid "Secure shell terminal access on port 22"
+msgstr "Доступ к терминалу через Secure Shell на порту 22"
+
+#: usr/lib/pulsaros-firewall/gui.py:81
+msgid "File Sharing (Samba)"
+msgstr "Общий доступ к файлам (Samba)"
+
+#: usr/lib/pulsaros-firewall/gui.py:82
+msgid "Windows file and printer sharing on port 445"
+msgstr "Общий доступ к файлам и принтерам Windows на порту 445"
+
+#: usr/lib/pulsaros-firewall/gui.py:96 usr/lib/pulsaros-firewall/gui.py:255
+msgid "Add Rule"
+msgstr "Добавить правило"
+
+#: usr/lib/pulsaros-firewall/gui.py:107
+msgid "Rule Details"
+msgstr "Параметры правила"
+
+#: usr/lib/pulsaros-firewall/gui.py:109
+msgid "Port (1-65535)"
+msgstr "Порт (1–65535)"
+
+#: usr/lib/pulsaros-firewall/gui.py:113
+msgid "Action"
+msgstr "Действие"
+
+#: usr/lib/pulsaros-firewall/gui.py:115
+msgid "ALLOW"
+msgstr "РАЗРЕШИТЬ"
+
+#: usr/lib/pulsaros-firewall/gui.py:116
+msgid "DENY"
+msgstr "ЗАПРЕТИТЬ"
+
+#: usr/lib/pulsaros-firewall/gui.py:117
+msgid "REJECT"
+msgstr "ОТКЛОНИТЬ"
+
+#: usr/lib/pulsaros-firewall/gui.py:124
+msgid "Protocol"
+msgstr "Протокол"
+
+#: usr/lib/pulsaros-firewall/gui.py:126
+msgid "TCP"
+msgstr "TCP"
+
+#: usr/lib/pulsaros-firewall/gui.py:127
+msgid "UDP"
+msgstr "UDP"
+
+#: usr/lib/pulsaros-firewall/gui.py:128
+msgid "TCP/UDP (Any)"
+msgstr "TCP/UDP (любой)"
+
+#: usr/lib/pulsaros-firewall/gui.py:134
+msgid "Description / App Name"
+msgstr "Описание / имя приложения"
+
+#: usr/lib/pulsaros-firewall/gui.py:143
+msgid "Cancel"
+msgstr "Отменить"
+
+#: usr/lib/pulsaros-firewall/gui.py:147
+msgid "Save"
+msgstr "Сохранить"
+
+#: usr/lib/pulsaros-firewall/gui.py:180
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:40
+msgid "Pulsar Firewall"
+msgstr "Брандмауэр Pulsar"
+
+#: usr/lib/pulsaros-firewall/gui.py:195
+msgid "Refresh status"
+msgstr "Обновить состояние"
+
+#: usr/lib/pulsaros-firewall/gui.py:199
+msgid "Reset Defaults"
+msgstr "Сбросить настройки"
+
+#: usr/lib/pulsaros-firewall/gui.py:200
+msgid "Apply recommended Pulsar OS security defaults"
+msgstr "Применить рекомендуемые настройки безопасности Pulsar OS"
+
+#: usr/lib/pulsaros-firewall/gui.py:209
+msgid "Status"
+msgstr "Состояние"
+
+#: usr/lib/pulsaros-firewall/gui.py:212 usr/lib/pulsaros-firewall/gui.py:278
+msgid "Firewall is Active"
+msgstr "Брандмауэр включён"
+
+#: usr/lib/pulsaros-firewall/gui.py:213 usr/lib/pulsaros-firewall/gui.py:279
+msgid "Incoming traffic blocked, outgoing allowed"
+msgstr "Входящий трафик блокируется, исходящий разрешён"
+
+#: usr/lib/pulsaros-firewall/gui.py:219
+msgid "Notify when an app listens on a closed port"
+msgstr "Уведомлять, когда приложение ожидает подключений на закрытом порту"
+
+#: usr/lib/pulsaros-firewall/gui.py:220
+msgid "Shows an interactive prompt to allow or block the application"
+msgstr "Показывает запрос, где можно разрешить или заблокировать приложение"
+
+#: usr/lib/pulsaros-firewall/gui.py:229
+msgid "Pulsar & System Services"
+msgstr "Службы Pulsar и системы"
+
+#: usr/lib/pulsaros-firewall/gui.py:230
+msgid "Quick toggle for official Pulsar OS features and desktop integration"
+msgstr "Быстрое включение функций Pulsar OS и интеграции с рабочим столом"
+
+#: usr/lib/pulsaros-firewall/gui.py:246
+msgid "Active Applications"
+msgstr "Активные приложения"
+
+#: usr/lib/pulsaros-firewall/gui.py:247
+msgid "Applications currently listening on network ports on this computer"
+msgstr "Приложения, которые сейчас ожидают подключений на сетевых портах этого компьютера"
+
+#: usr/lib/pulsaros-firewall/gui.py:252
+msgid "Rules"
+msgstr "Правила"
+
+#: usr/lib/pulsaros-firewall/gui.py:253
+msgid "Custom open ports and inbound firewall rules"
+msgstr "Пользовательские открытые порты и правила входящих подключений"
+
+#: usr/lib/pulsaros-firewall/gui.py:282
+msgid "Firewall is Disabled"
+msgstr "Брандмауэр выключен"
+
+#: usr/lib/pulsaros-firewall/gui.py:283
+msgid "All network traffic is permitted"
+msgstr "Весь сетевой трафик разрешён"
+
+#: usr/lib/pulsaros-firewall/gui.py:319
+msgid "No external listening applications detected"
+msgstr "Внешних приложений, ожидающих подключений, не обнаружено"
+
+#. TRANSLATORS: subtitle of a listening application. {port} is a number, {proto} is TCP or UDP, {address} is a network address.
+#: usr/lib/pulsaros-firewall/gui.py:329
+#, python-brace-format
+msgid "Port: {port}/{proto} • {address}"
+msgstr "Порт: {port}/{proto} • {address}"
+
+#: usr/lib/pulsaros-firewall/gui.py:348
+msgid "No custom rules configured"
+msgstr "Пользовательские правила не настроены"
+
+#: usr/lib/pulsaros-firewall/gui.py:364
+#, python-brace-format
+msgid "Port {port} ({proto})"
+msgstr "Порт {port} ({proto})"
+
+#: usr/lib/pulsaros-firewall/gui.py:367
+#, python-brace-format
+msgid "Action: {action} • Source: {source}"
+msgstr "Действие: {action} • Источник: {source}"
+
+#: usr/lib/pulsaros-firewall/gui.py:373
+msgid "Delete Rule"
+msgstr "Удалить правило"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:62
+msgid "Allow incoming connections?"
+msgstr "Разрешить входящие подключения?"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:77
+#, python-brace-format
+msgid "<b>{app}</b> is attempting to accept incoming connections on port <b>{port} ({proto})</b>."
+msgstr "<b>{app}</b> пытается принимать входящие подключения на порту <b>{port} ({proto})</b>."
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:79
+msgid "If you block this port, devices on your network will not be able to connect to this app."
+msgstr "Если вы заблокируете этот порт, устройства в вашей сети не смогут подключиться к этому приложению."
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:89
+msgid "Technical Details"
+msgstr "Технические сведения"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:92
+msgid "Application"
+msgstr "Приложение"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:98
+msgid "Port"
+msgstr "Порт"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:105
+msgid "Executable"
+msgstr "Исполняемый файл"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:112
+msgid "Process ID"
+msgstr "ID процесса"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:124
+msgid "Allow Always"
+msgstr "Всегда разрешать"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:131
+msgid "Block"
+msgstr "Заблокировать"
+
+#: usr/lib/pulsaros-firewall/prompt_dialog.py:138
+msgid "Only This Session"
+msgstr "Только в этом сеансе"
+
+#: usr/share/applications/es.pulsaros.Firewall.desktop:2
+msgid "Firewall"
+msgstr "Брандмауэр"
+
+#: usr/share/applications/es.pulsaros.Firewall.desktop:3
+msgid "Manage open ports and network security"
+msgstr "Управление открытыми портами и сетевой безопасностью"
+
+#: usr/share/applications/es.pulsaros.Firewall.desktop:9
+msgid "firewall;ufw;ports;security;network;sayri;"
+msgstr "брандмауэр;файрвол;ufw;порты;безопасность;сеть;sayri;firewall;"

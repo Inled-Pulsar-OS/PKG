@@ -1,0 +1,248 @@
+# Machine translation: review welcome
+# Translations for pulsar-menu-bar (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-menu-bar package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-menu-bar\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: pulsar-menu-bar@inled.es/bar.js:1023
+msgid "Active"
+msgstr "Ativo"
+
+#: pulsar-menu-bar@inled.es/bar.js:1024
+msgid "Normal"
+msgstr "Normal"
+
+#: pulsar-menu-bar@inled.es/bar.js:1942
+msgid "Control Center"
+msgstr "Central de Controle"
+
+#: pulsar-menu-bar@inled.es/bar.js:2072 pulsar-menu-bar@inled.es/bar.js:2161
+msgid "No phone connected"
+msgstr "Nenhum celular conectado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2081
+msgid "View phone screen"
+msgstr "Ver a tela do celular"
+
+#: pulsar-menu-bar@inled.es/bar.js:2095
+msgid "Show device name in top bar"
+msgstr "Mostrar o nome do dispositivo na barra superior"
+
+#: pulsar-menu-bar@inled.es/bar.js:2108
+msgid "Disconnect stream"
+msgstr "Desconectar transmissão"
+
+#: pulsar-menu-bar@inled.es/bar.js:2135
+msgid "Phone"
+msgstr "Celular"
+
+#: pulsar-menu-bar@inled.es/bar.js:2139
+msgid "Connected"
+msgstr "Conectado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2183 pulsar-menu-bar@inled.es/bar.js:2189
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: pulsar-menu-bar@inled.es/bar.js:2209
+msgid "Wi-Fi Settings…"
+msgstr "Ajustes de Wi-Fi…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2243
+#, javascript-format
+msgid "Ethernet, connected (%s)"
+msgstr "Ethernet, conectado (%s)"
+
+#: pulsar-menu-bar@inled.es/bar.js:2245
+#, javascript-format
+msgid "Wi-Fi, connected to %s"
+msgstr "Wi-Fi, conectado a %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2246
+msgid "Wi-Fi, not connected"
+msgstr "Wi-Fi, não conectado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2246
+msgid "Wi-Fi, off"
+msgstr "Wi-Fi, desativado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2255 pulsar-menu-bar@inled.es/bar.js:2463
+msgid "Unavailable"
+msgstr "Indisponível"
+
+#: pulsar-menu-bar@inled.es/bar.js:2317
+msgid "Searching for networks…"
+msgstr "Buscando redes…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2323
+msgid "Known Networks"
+msgstr "Redes Conhecidas"
+
+#: pulsar-menu-bar@inled.es/bar.js:2331
+msgid "Other Networks"
+msgstr "Outras Redes"
+
+#: pulsar-menu-bar@inled.es/bar.js:2332
+msgid "Networks"
+msgstr "Redes"
+
+#: pulsar-menu-bar@inled.es/bar.js:2359
+#, javascript-format
+msgid "Disconnect from %s"
+msgstr "Desconectar de %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2360
+#, javascript-format
+msgid "Connect to %s"
+msgstr "Conectar a %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2377 pulsar-menu-bar@inled.es/bar.js:2384
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: pulsar-menu-bar@inled.es/bar.js:2405
+msgid "Bluetooth Settings…"
+msgstr "Ajustes de Bluetooth…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2445
+msgid "Bluetooth, unavailable"
+msgstr "Bluetooth, indisponível"
+
+#: pulsar-menu-bar@inled.es/bar.js:2448
+msgid "Bluetooth, off"
+msgstr "Bluetooth, desativado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2450
+#, javascript-format
+msgid "Bluetooth, connected to %s"
+msgstr "Bluetooth, conectado a %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2453
+msgid "Bluetooth, on"
+msgstr "Bluetooth, ativado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2504
+msgid "Saved Devices"
+msgstr "Dispositivos Salvos"
+
+#: pulsar-menu-bar@inled.es/bar.js:2511
+msgid "Nearby Devices"
+msgstr "Dispositivos Próximos"
+
+#: pulsar-menu-bar@inled.es/bar.js:2517
+msgid "Searching for devices…"
+msgstr "Buscando dispositivos…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2518
+msgid "No devices found"
+msgstr "Nenhum dispositivo encontrado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2543
+#, javascript-format
+msgid "Disconnect %s"
+msgstr "Desconectar %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2544
+#, javascript-format
+msgid "Connect %s"
+msgstr "Conectar %s"
+
+#: pulsar-menu-bar@inled.es/bar.js:2557
+msgid "Battery"
+msgstr "Bateria"
+
+#: pulsar-menu-bar@inled.es/bar.js:2581 pulsar-menu-bar@inled.es/bar.js:2707
+msgid "Fully Charged"
+msgstr "Totalmente Carregada"
+
+#: pulsar-menu-bar@inled.es/bar.js:2619
+msgid "Battery Saver"
+msgstr "Economia de Bateria"
+
+#: pulsar-menu-bar@inled.es/bar.js:2631
+msgid "Pulsar OS Optimizer"
+msgstr "Otimizador do Pulsar OS"
+
+#: pulsar-menu-bar@inled.es/bar.js:2645
+msgid "Open Optimizer Panel…"
+msgstr "Abrir Painel do Otimizador…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2657
+msgid "Power Settings…"
+msgstr "Ajustes de Energia…"
+
+#: pulsar-menu-bar@inled.es/bar.js:2706
+msgid "Charging"
+msgstr "Carregando"
+
+#: pulsar-menu-bar@inled.es/bar.js:2708
+msgid "On Battery"
+msgstr "Na Bateria"
+
+#: pulsar-menu-bar@inled.es/bar.js:2755
+msgid "Optimizer Status & Performance"
+msgstr "Status e Desempenho do Otimizador"
+
+#: pulsar-menu-bar@inled.es/bar.js:2770
+msgid "Active (zero-lag governor)"
+msgstr "Ativo (governador sem latência)"
+
+#: pulsar-menu-bar@inled.es/bar.js:2771
+msgid "Stopped"
+msgstr "Parado"
+
+#: pulsar-menu-bar@inled.es/bar.js:2772
+msgid "Governor"
+msgstr "Governador"
+
+#: pulsar-menu-bar@inled.es/bar.js:2773
+msgid "zRAM Memory Saved"
+msgstr "Memória Economizada pelo zRAM"
+
+#: pulsar-menu-bar@inled.es/bar.js:2774
+msgid "Focused App"
+msgstr "App em Foco"
+
+#: pulsar-menu-bar@inled.es/bar.js:2775
+msgid "CPU Load Avg"
+msgstr "Carga Média da CPU"
+
+#: pulsar-menu-bar@inled.es/controls.js:75
+msgid "Microphone"
+msgstr "Microfone"
+
+#: pulsar-menu-bar@inled.es/controls.js:75
+msgid "Sound"
+msgstr "Som"
+
+#: pulsar-menu-bar@inled.es/controls.js:101
+msgid "Mute"
+msgstr "Silenciar"
+
+#: pulsar-menu-bar@inled.es/controls.js:139
+msgid "Display"
+msgstr "Tela"
+
+#: pulsar-menu-bar@inled.es/controls.js:237
+msgid "Dark Mode"
+msgstr "Modo Escuro"
+
+#: pulsar-menu-bar@inled.es/controls.js:245
+msgid "Night Light"
+msgstr "Night Shift"
+
+#: pulsar-menu-bar@inled.es/controls.js:251
+msgid "Focus"
+msgstr "Foco"

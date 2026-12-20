@@ -51,7 +51,7 @@ PLURALS = {
     "ja": "nplurals=1; plural=0;", "ko": "nplurals=1; plural=0;", "zh_CN": "nplurals=1; plural=0;",
     "zh_TW": "nplurals=1; plural=0;", "vi": "nplurals=1; plural=0;", "th": "nplurals=1; plural=0;",
     "id": "nplurals=1; plural=0;", "tr": "nplurals=2; plural=(n != 1);", "fr": "nplurals=2; plural=(n > 1);",
-    "pt_BR": "nplurals=2; plural=(n > 1);", "hi": "nplurals=2; plural=(n != 1);",
+    "pt": "nplurals=2; plural=(n > 1);", "pt_BR": "nplurals=2; plural=(n > 1);", "hi": "nplurals=2; plural=(n != 1);",
     "ru": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
     "uk": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
     "pl": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
@@ -166,10 +166,42 @@ def extract(pkg):
         text = re.sub(r"^# Copyright \(C\).*$", "# Copyright (C) Inled. Same license as the package.", text, count=1, flags=re.M)
         text = text.replace("charset=CHARSET", "charset=UTF-8")
         pot.write_text(text, encoding="utf-8")
+        ensure_header(pot, "pot")
+        text = pot.read_text(encoding="utf-8")
         n = len(re.findall(r'^msgid "', text, re.M)) - 1
         print(f"  {pkg.name}: {pot.name} ({n} strings)")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def ensure_header(po, lang=None):
+    """Guarantee the header block has the standard fields (Plural-Forms matters at run time)."""
+    text = po.read_text(encoding="utf-8")
+    m = re.search(r'^msgid ""\nmsgstr (?:"[^\n]*"\n)+', text, re.M)
+    if not m:
+        return False
+    head = m.group(0)
+    body = "".join(json.loads(x) for x in re.findall(r'("(?:[^"\\]|\\.)*")', head.split("msgstr", 1)[1]))
+    fields = dict(l.split(": ", 1) for l in body.split("\n") if ": " in l)
+    lang = lang or po.stem
+    want = {"Project-Id-Version": po.parent.parent.name, "MIME-Version": "1.0",
+            "Content-Type": "text/plain; charset=UTF-8", "Content-Transfer-Encoding": "8bit"}
+    if lang != "pot":
+        want["Language"] = lang
+        want["Plural-Forms"] = PLURALS.get(lang, "nplurals=2; plural=(n != 1);")
+    changed = False
+    for k, v in want.items():
+        if k not in fields or (k == "Language" and fields[k] != v):
+            fields[k] = v
+            changed = True
+    if not changed:
+        return False
+    order = ["Project-Id-Version", "Report-Msgid-Bugs-To", "PO-Revision-Date", "Last-Translator", "Language-Team",
+             "Language", "MIME-Version", "Content-Type", "Content-Transfer-Encoding", "Plural-Forms"]
+    keys = [k for k in order if k in fields] + [k for k in fields if k not in order]
+    new = 'msgid ""\nmsgstr ""\n' + "".join(f'"{k}: {fields[k]}\\n"\n' for k in keys)
+    po.write_text(text.replace(head, new, 1), encoding="utf-8")
+    return True
 
 
 def po_files(pkg):
@@ -181,6 +213,7 @@ def update(pkg):
     cfg = config(pkg)
     pot = pkg / "po" / f"{cfg['domain']}.pot"
     for po in po_files(pkg):
+        ensure_header(po)
         run(["msgmerge", "--update", "--backup=none", "--no-wrap", "--quiet", "--previous", str(po), str(pot)])
     print(f"  {pkg.name}: updated {len(po_files(pkg))} language(s)")
 
@@ -401,12 +434,18 @@ def fill(pkg, lang, jsonfile):
                 else:
                     rejected += 1
         out_blocks.append(block)
-    po.write_text("".join(out_blocks), encoding="utf-8")
-    r = subprocess.run(["msgfmt", "-c", "--check-format", "-o", "/dev/null", str(po)], capture_output=True, text=True)
-    print(f"{pkg.name}/{lang}: applied {applied}, rejected {rejected} (placeholder mismatch / already translated)")
-    if r.returncode:
+    new_text = "".join(out_blocks)
+    if not new_text.endswith("\n"):
+        new_text += "\n"
+    tmp = po.with_suffix(".po.new")
+    tmp.write_text(new_text, encoding="utf-8")
+    r = subprocess.run(["msgfmt", "-c", "--check-format", "-o", "/dev/null", str(tmp)], capture_output=True, text=True)
+    if r.returncode:  # never leave a broken catalogue behind: keep the previous file
+        tmp.unlink()
         print(r.stderr)
-        sys.exit(1)
+        die(f"{pkg.name}/{lang}: result does not compile, nothing written")
+    tmp.replace(po)
+    print(f"{pkg.name}/{lang}: applied {applied}, rejected {rejected} (placeholder mismatch / already translated)")
 
 
 def main(argv):

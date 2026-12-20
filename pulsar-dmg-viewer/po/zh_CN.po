@@ -1,0 +1,240 @@
+# Machine translation: review welcome
+# Translations for pulsar-dmg-viewer (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-dmg-viewer package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-dmg-viewer\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/pulsar-apps-viewer:101 usr/bin/pulsar-apps-viewer:154
+#: usr/bin/pulsar-dmg-viewer:467
+msgid "Applications"
+msgstr "应用程序"
+
+#: usr/bin/pulsar-apps-viewer:157
+msgid "Install a new application (.dmg / .app)…"
+msgstr "安装新应用程序（.dmg / .app）…"
+
+#: usr/bin/pulsar-apps-viewer:175
+msgid "Search applications…"
+msgstr "搜索应用程序…"
+
+#: usr/bin/pulsar-apps-viewer:316
+msgid "Open application"
+msgstr "打开应用程序"
+
+#: usr/bin/pulsar-apps-viewer:328
+msgid "Show in Files"
+msgstr "在访达中显示"
+
+#: usr/bin/pulsar-apps-viewer:344
+msgid "Uninstall…"
+msgstr "卸载…"
+
+#: usr/bin/pulsar-apps-viewer:363
+#, python-brace-format
+msgid "Uninstall “{name}”?"
+msgstr "要卸载“{name}”吗？"
+
+#: usr/bin/pulsar-apps-viewer:364
+#, python-brace-format
+msgid "This will completely remove the application from {path}."
+msgstr "这将从 {path} 中彻底移除此应用程序。"
+
+#: usr/bin/pulsar-apps-viewer:366 usr/bin/pulsar-runtime-downloader:149
+msgid "Cancel"
+msgstr "取消"
+
+#: usr/bin/pulsar-apps-viewer:367
+msgid "Uninstall"
+msgstr "卸载"
+
+#: usr/bin/pulsar-apps-viewer:413
+#, python-brace-format
+msgid "“{name}” has been uninstalled."
+msgstr "“{name}”已卸载。"
+
+#: usr/bin/pulsar-apps-viewer:417
+#, python-brace-format
+msgid "Could not uninstall: {error}"
+msgstr "无法卸载：{error}"
+
+#: usr/bin/pulsar-apps-viewer:417
+msgid "Permission denied"
+msgstr "权限被拒绝"
+
+#: usr/bin/pulsar-apps-viewer:424
+msgid "Select an installer (.dmg or .app)"
+msgstr "选择安装程序（.dmg 或 .app）"
+
+#: usr/bin/pulsar-apps-viewer:426
+msgid "macOS files (*.dmg, *.app)"
+msgstr "macOS 文件 (*.dmg, *.app)"
+
+#: usr/bin/pulsar-dmg-viewer:346
+msgid "Eject disk image"
+msgstr "推出磁盘映像"
+
+#: usr/bin/pulsar-dmg-viewer:510
+msgid "Drag to Applications"
+msgstr "拖到“应用程序”"
+
+#: usr/bin/pulsar-dmg-viewer:535
+msgid "Application installed"
+msgstr "应用程序已安装"
+
+#: usr/bin/pulsar-dmg-viewer:536
+#, python-brace-format
+msgid "“{name}” has been installed in Applications."
+msgstr "“{name}”已安装到“应用程序”中。"
+
+#: usr/bin/pulsar-dmg-viewer:557
+msgid "Open disk image (.dmg)"
+msgstr "打开磁盘映像 (.dmg)"
+
+#: usr/bin/pulsar-dmg-viewer:559
+msgid "macOS disk images (*.dmg)"
+msgstr "macOS 磁盘映像 (*.dmg)"
+
+#: usr/bin/pulsar-runtime-downloader:24
+msgid "<b>Third-Party Software Notice &amp; Legal Disclaimer</b>"
+msgstr "<b>第三方软件声明与法律免责声明</b>"
+
+#: usr/bin/pulsar-runtime-downloader:26
+msgid "• <b>Runtime Component:</b> Reef (macOS Application Compatibility Layer)\n• <b>Developer:</b> Cutefish OS Team\n• <b>License / Nature:</b> Proprietary &amp; closed-source third-party software\n• <b>Download Source:</b> Official Cutefish OS repositories (https://download.cutefish.org/reef)"
+msgstr "• <b>运行时组件：</b>Reef（macOS 应用程序兼容层）\n• <b>开发者：</b>Cutefish OS Team\n• <b>许可 / 性质：</b>专有闭源第三方软件\n• <b>下载来源：</b>Cutefish OS 官方软件源 (https://download.cutefish.org/reef)"
+
+#: usr/bin/pulsar-runtime-downloader:32
+msgid "<b>Repository Configuration:</b>\nInstalling this component configures official Cutefish OS repositories on your system to ensure the compatibility layer receives future updates."
+msgstr "<b>软件源配置：</b>\n安装此组件会在您的系统上配置 Cutefish OS 官方软件源，以确保兼容层能够获得后续更新。"
+
+#: usr/bin/pulsar-runtime-downloader:37
+msgid "<b>Legal Waiver of Liability:</b>\nPulsar OS and Inled Group do NOT develop, host, mirror, or distribute Reef or any macOS proprietary libraries. All components are retrieved directly from official Cutefish OS servers."
+msgstr "<b>法律免责声明：</b>\nPulsar OS 和 Inled Group 不开发、托管、镜像或分发 Reef 或任何 macOS 专有库。所有组件均直接从 Cutefish OS 官方服务器获取。"
+
+#: usr/bin/pulsar-runtime-downloader:42
+msgid "Any intellectual property, copyright, or licensing questions or claims must be directed strictly to the upstream developers (Cutefish OS). By proceeding, you acknowledge that you install and use this third-party runtime at your own discretion and sole risk, and you agree to release, hold harmless, and indemnify Pulsar OS, Inled Group, and their contributors from any legal claims, damages, or liabilities arising from the use of this software."
+msgstr "任何知识产权、版权或许可方面的问题或主张，均须仅向上游开发者 (Cutefish OS) 提出。继续操作即表示您确认，安装和使用此第三方运行时由您自行决定并自担风险，并同意免除 Pulsar OS、Inled Group 及其贡献者因使用本软件而产生的任何法律索赔、损害或责任，使其不受损害并予以赔偿。"
+
+#: usr/bin/pulsar-runtime-downloader:53
+msgid "macOS Compatibility Layer (Reef)"
+msgstr "macOS 兼容层 (Reef)"
+
+#: usr/bin/pulsar-runtime-downloader:80
+msgid "macOS Compatibility Runtime"
+msgstr "macOS 兼容运行时"
+
+#: usr/bin/pulsar-runtime-downloader:85
+msgid "Third-party Cutefish Reef runtime is required to run macOS apps."
+msgstr "运行 macOS 应用程序需要第三方 Cutefish Reef 运行时。"
+
+#: usr/bin/pulsar-runtime-downloader:135
+msgid "I accept the third-party disclaimer, repository addition, and legal terms."
+msgstr "我接受第三方免责声明、添加软件源及法律条款。"
+
+#: usr/bin/pulsar-runtime-downloader:154
+msgid "Download & Install"
+msgstr "下载并安装"
+
+#: usr/bin/pulsar-runtime-downloader:169
+msgid "Connecting to official Cutefish OS repository…"
+msgstr "正在连接 Cutefish OS 官方软件源…"
+
+#: usr/bin/pulsar-runtime-downloader:190
+msgid "Connecting to Cutefish OS repository…"
+msgstr "正在连接 Cutefish OS 软件源…"
+
+#: usr/bin/pulsar-runtime-downloader:199
+msgid "Querying official Cutefish OS servers…"
+msgstr "正在查询 Cutefish OS 官方服务器…"
+
+#: usr/bin/pulsar-runtime-downloader:273
+msgid "Installation complete!"
+msgstr "安装完成！"
+
+#: usr/bin/pulsar-runtime-downloader:276
+msgid "Installation failed."
+msgstr "安装失败。"
+
+#: usr/bin/pulsar-runtime-downloader:279
+msgid "Close"
+msgstr "关闭"
+
+#: usr/share/applications/pulsar-appexec.desktop:3
+msgid "Pulsar AppExec"
+msgstr "Pulsar AppExec"
+
+#: usr/share/applications/pulsar-appexec.desktop:4
+msgid "macOS Application Runner"
+msgstr "macOS 应用程序运行器"
+
+#: usr/share/applications/pulsar-appexec.desktop:5
+msgid "Run macOS applications natively on Pulsar OS"
+msgstr "在 Pulsar OS 上原生运行 macOS 应用程序"
+
+#: usr/share/applications/pulsar-apps-viewer.desktop:4
+msgid "macOS Applications Viewer"
+msgstr "macOS 应用程序查看器"
+
+#: usr/share/applications/pulsar-apps-viewer.desktop:5
+msgid "View the applications installed on Pulsar OS"
+msgstr "查看 Pulsar OS 上已安装的应用程序"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:3
+msgid "Pulsar DMG Viewer"
+msgstr "Pulsar DMG Viewer"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:4
+msgid "macOS Disk Image Viewer"
+msgstr "macOS 磁盘映像查看器"
+
+#: usr/share/applications/pulsar-dmg-viewer.desktop:5
+msgid "Open and view macOS .dmg disk images on Pulsar OS"
+msgstr "在 Pulsar OS 上打开并查看 macOS .dmg 磁盘映像"
+
+#: usr/share/applications/pulsar-runtime-downloader.desktop:2
+msgid "macOS Application Support"
+msgstr "macOS 应用程序支持"
+
+#: usr/share/applications/pulsar-runtime-downloader.desktop:3
+msgid "Download and manage the macOS compatibility runtime"
+msgstr "下载并管理 macOS 兼容运行时"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:41
+msgid "Open with Pulsar DMG Viewer"
+msgstr "使用 Pulsar DMG Viewer 打开"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:42
+msgid "View and mount disk image with Pulsar DMG Viewer"
+msgstr "使用 Pulsar DMG Viewer 查看并挂载磁盘映像"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:54
+msgid "Run application (AppExec)"
+msgstr "运行应用程序 (AppExec)"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:55
+msgid "Run with Pulsar AppExec engine"
+msgstr "使用 Pulsar AppExec 引擎运行"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:67
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:90
+msgid "Open in Applications Viewer"
+msgstr "在应用程序查看器中打开"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:68
+msgid "Open Pulsar native applications view"
+msgstr "打开 Pulsar 原生应用程序视图"
+
+#: usr/share/nautilus-python/extensions/pulsar_appexec_nautilus.py:91
+msgid "View applications in native grid view"
+msgstr "以原生网格视图查看应用程序"

@@ -1,3 +1,4 @@
+# Machine translation: review welcome
 # Translations for pulsaros-recovery (Pulsar OS).
 # Copyright (C) Inled. Same license as the package.
 # This file is distributed under the same license as the pulsaros-recovery package.
@@ -28,5 +29,4 @@ msgstr "Установка или восстановление Pulsar OS на в
 
 #: usr/share/applications/pulsaros-recovery.desktop:11
 msgid "install;recovery;installer;setup;backup;restore;"
-
-msgstr "install;recovery;installer;setup;backup;restore;установка;"
+msgstr "установка;восстановление;установщик;настройка;резервная копия;восстановить;"
