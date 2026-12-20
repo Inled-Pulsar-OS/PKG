@@ -28,31 +28,6 @@
 
 using namespace uikit;
 
-static std::string adwaitaSymbolForPanel(std::string_view id) {
-    if (id == "wifi") return "network-wireless-symbolic";
-    if (id == "bluetooth") return "bluetooth-symbolic";
-    if (id == "network") return "network-wired-symbolic";
-    if (id == "notifications") return "preferences-system-notifications-symbolic";
-    if (id == "sound") return "audio-volume-high-symbolic";
-    if (id == "about") return "emblem-system-symbolic";
-    if (id == "appearance") return "preferences-desktop-appearance-symbolic";
-    if (id == "accessibility") return "preferences-desktop-accessibility-symbolic";
-    if (id == "multitasking") return "focus-windows-symbolic";
-    if (id == "displays") return "video-display-symbolic";
-    if (id == "power") return "battery-symbolic";
-    if (id == "privacy") return "preferences-system-privacy-symbolic";
-    if (id == "keyboard") return "input-keyboard-symbolic";
-    if (id == "mouse") return "input-mouse-symbolic";
-    if (id == "printers") return "printer-symbolic";
-    if (id == "search") return "system-search-symbolic";
-    if (id == "users") return "system-users-symbolic";
-    if (id == "datetime") return "preferences-system-time-symbolic";
-    if (id == "region") return "preferences-desktop-locale-symbolic";
-    if (id == "apps") return "view-app-grid-symbolic";
-    if (id == "autostart") return "system-run-symbolic";
-    return "";
-}
-
 int main(int argc, char** argv) {
     std::setlocale(LC_ALL, "");
     uikit::l10n::localizeUi();
@@ -100,7 +75,7 @@ int main(int argc, char** argv) {
             p.drawImage(r, *userFace, radius);
         }).frame(32, 32);
     } else {
-        avatarWidget = ui::tile(Icon::PersonCircle, theme().colors.orange, 32);
+        avatarWidget = ui::tile(Icon::PersonCircleFill, theme().colors.orange, 32);
     }
 
     auto accountRow = ui::ClickRow({
@@ -139,10 +114,6 @@ int main(int argc, char** argv) {
             if (q.empty() && group != -1 && p.group != group) items.push_back(SidebarItem::header(""));
             group = p.group;
             auto item = SidebarItem(p.id, p.icon, uikit::uiText(p.title)).withTile(theme().colors.*p.tint);
-            const std::string sym = adwaitaSymbolForPanel(p.id);
-            if (!sym.empty()) {
-                item.image = uikit::adwaitaIconTinted(sym, 32, 0xFFFFFF);
-            }
             items.push_back(std::move(item));
         }
         sidebar.setItems(std::move(items));

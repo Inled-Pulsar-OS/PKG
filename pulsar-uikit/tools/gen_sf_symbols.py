@@ -31,6 +31,10 @@ ICONS = {  # uikit::Icon enumerator -> SF Symbol name
  'Network':'network','Windows':'macwindow','Hourglass':'hourglass','Shield':'shield','Printer':'printer',
  'Sparkles':'sparkles','Captions':'captions.bubble','Library':'books.vertical','Shuffle':'shuffle',
  'RepeatOne':'repeat.1','Album':'rectangle.stack','UsbDrive':'mediastick',
+ 'GearFill':'gearshape.fill','BellBadgeFill':'bell.badge.fill','SpeakerWave3Fill':'speaker.wave.3.fill',
+ 'AppearanceHalf':'circle.lefthalf.filled','Dock':'dock.rectangle','SunFill':'sun.max.fill','HandFill':'hand.raised.fill',
+ 'KeyboardFill':'keyboard.fill','MouseFill':'computermouse.fill','PrinterFill':'printer.fill','People':'person.2.fill',
+ 'ClockFill':'clock.fill','GridFill':'square.grid.2x2.fill','Power':'power','PersonCircleFill':'person.crop.circle.fill',
  'Multiply':'multiply','Divide':'divide','Equal':'equal','PlusMinus':'plusminus','DeleteLeft':'delete.left','Function':'function',
 }
 src = pathlib.Path(sys.argv[1]); out = pathlib.Path(__file__).resolve().parent.parent / 'src/widgets/sf_symbols_data.inc'

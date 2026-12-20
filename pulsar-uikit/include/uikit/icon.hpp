@@ -19,6 +19,9 @@ enum class Icon : std::uint16_t {
     Mouse, Accessibility, Network, Windows, Hourglass, Shield, Printer, Sparkles, Captions, Library,
     Shuffle, RepeatOne, Album, UsbDrive,
     Multiply, Divide, Equal, PlusMinus, DeleteLeft, Function,
+    // Filled variants, as used by the macOS System Settings sidebar.
+    GearFill, BellBadgeFill, SpeakerWave3Fill, AppearanceHalf, Dock, SunFill, HandFill, KeyboardFill, MouseFill,
+    PrinterFill, People, ClockFill, GridFill, Power, PersonCircleFill,
 };
 
 }  // namespace uikit
