@@ -16,6 +16,8 @@ Commands
     status  [pkg ...]          completion table (languages x packages)
     check   [pkg ...]          fail if a .po is invalid, a .pot is stale or placeholders do not match
     new-lang <code> [pkg ...]  start a new language (copies the template with the right plural rules)
+    todo <pkg> <lang> [offset [limit]]   untranslated strings as JSON (for bulk / machine-assisted translation)
+    fill <pkg> <lang> <file.json>        write {"msgid": "translation"} into the .po (empty entries only, placeholders checked)
 
 Only gettext (xgettext, msgmerge, msgfmt, msginit) and Python 3 are needed.
 """
@@ -280,6 +282,111 @@ def new_lang(code, pkgs):
         print(f"  {p.name}: created po/{code}.po")
 
 
+# --- bulk translation helpers (used for machine-assisted first drafts) ---------------------------------------
+def parse_po(path):
+    """Entries as dicts: {ctx, id, plural, str[list], refs, flags, comment}; header excluded."""
+    text = path.read_text(encoding="utf-8")
+    entries = []
+    for block in re.split(r"\n\s*\n", text):
+        if not re.search(r"^msgid ", block, re.M) or block.lstrip().startswith("#~"):
+            continue
+        def field(name):
+            m = re.search(rf'^{name} ((?:".*"\n?)+)', block, re.M)
+            if not m:
+                return None
+            return json.loads("[" + ",".join(re.findall(r'(".*")', m.group(1))) + "]") and "".join(
+                json.loads(x) for x in re.findall(r'(".*")', m.group(1)))
+        mid = field("msgid")
+        if mid is None:
+            continue
+        e = {"id": mid, "ctx": field("msgctxt"), "plural": field("msgid_plural"),
+             "comment": " ".join(l[3:].strip() for l in block.splitlines() if l.startswith("#.")),
+             "fuzzy": "fuzzy" in block.split("msgid", 1)[0]}
+        if e["plural"] is not None:
+            e["str"] = [ "".join(json.loads(x) for x in re.findall(r'(".*")', m.group(2)))
+                         for m in re.finditer(r'^msgstr\[(\d+)\] ((?:".*"\n?)+)', block, re.M)]
+        else:
+            e["str"] = [field("msgstr") or ""]
+        entries.append(e)
+    return entries
+
+
+def todo(pkg, lang, offset, limit):
+    po = pkg / "po" / f"{lang}.po"
+    if not po.exists():
+        die(f"{po} does not exist (new-lang first)")
+    items = []
+    for e in parse_po(po):
+        if e["id"] == "" or any(e["str"]) and not e["fuzzy"]:
+            continue
+        if e["id"] == "":
+            continue
+        items.append({"id": e["id"], **({"ctx": e["ctx"]} if e["ctx"] else {}),
+                      **({"plural": e["plural"]} if e["plural"] else {}),
+                      **({"note": e["comment"]} if e["comment"] else {})})
+    print(json.dumps({"total_untranslated": len(items), "offset": offset,
+                      "items": items[offset:offset + limit]}, ensure_ascii=False, indent=1))
+
+
+def placeholders(s):
+    return sorted(re.findall(r"\{[A-Za-z0-9_]*\}|%\([A-Za-z0-9_]+\)[sdif]|%[sdif]|%\d\$[sd]|\$\{[^}]*\}", s))
+
+
+def fill(pkg, lang, jsonfile):
+    """jsonfile: {"msgid": "translation"} or {"msgid": ["form0","form1"...]} for plurals;
+    keys may be "ctx\x04msgid" for entries with msgctxt. Only empty entries are filled."""
+    data = json.loads(Path(jsonfile).read_text(encoding="utf-8"))
+    po = pkg / "po" / f"{lang}.po"
+    text = po.read_text(encoding="utf-8")
+    applied = rejected = 0
+    def q(s):
+        return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+    out_blocks = []
+    for block in re.split(r"(\n\s*\n)", text):
+        m = re.search(r'^msgid ((?:".*"\n?)+)', block, re.M)
+        if m and not block.lstrip().startswith("#~"):
+            mid = "".join(json.loads(x) for x in re.findall(r'(".*")', m.group(1)))
+            cm = re.search(r'^msgctxt ((?:".*"\n?)+)', block, re.M)
+            ctx = "".join(json.loads(x) for x in re.findall(r'(".*")', cm.group(1))) if cm else None
+            key = f"{ctx}\x04{mid}" if ctx else mid
+            if mid and key in data:
+                val = data[key]
+                forms = val if isinstance(val, list) else [val]
+                empty = not re.search(r'^msgstr(\[\d+\])? "[^"]', block, re.M) or "#, fuzzy" in block
+                ok = empty and all(isinstance(f, str) and f.strip() for f in forms)
+                if ok and placeholders(mid) != placeholders(forms[0]) and "msgid_plural" not in block:
+                    ok = False
+                if ok and "msgid_plural" in block:
+                    pm = re.search(r'^msgid_plural ((?:".*"\n?)+)', block, re.M)
+                    pl = "".join(json.loads(x) for x in re.findall(r'(".*")', pm.group(1)))
+                    ok = all(set(placeholders(mid)) | set(placeholders(pl)) >= set(placeholders(f)) for f in forms)
+                if ok:
+                    head = "\n".join(l for l in block.splitlines()
+                                     if l.startswith("#") and not l.startswith("#|") and not l.startswith("#, fuzzy"))
+                    lines = [head] if head else []
+                    if ctx:
+                        lines.append(f"msgctxt {q(ctx)}")
+                    lines.append(f"msgid {q(mid)}")
+                    if "msgid_plural" in block:
+                        lines.append(f"msgid_plural {q(pl)}")
+                        nplural = max(len(forms), 1)
+                        for i, f in enumerate(forms):
+                            lines.append(f"msgstr[{i}] {q(f)}")
+                    else:
+                        lines.append(f"msgstr {q(forms[0])}")
+                    block = "\n".join(lines)
+                    applied += 1
+                else:
+                    rejected += 1
+        out_blocks.append(block)
+    po.write_text("".join(out_blocks), encoding="utf-8")
+    r = subprocess.run(["msgfmt", "-c", "--check-format", "-o", "/dev/null", str(po)], capture_output=True, text=True)
+    print(f"{pkg.name}/{lang}: applied {applied}, rejected {rejected} (placeholder mismatch / already translated)")
+    if r.returncode:
+        print(r.stderr)
+        sys.exit(1)
+
+
 def main(argv):
     if len(argv) < 2 or argv[1] in ("-h", "--help", "help"):
         print(__doc__)
@@ -302,6 +409,14 @@ def main(argv):
         status(packages(rest))
     elif cmd == "check":
         return 1 if check(packages(rest)) else 0
+    elif cmd == "todo":
+        if len(rest) < 2:
+            die("usage: todo <package> <lang> [offset] [limit]")
+        todo(packages([rest[0]])[0], rest[1], int(rest[2]) if len(rest) > 2 else 0, int(rest[3]) if len(rest) > 3 else 150)
+    elif cmd == "fill":
+        if len(rest) != 3:
+            die("usage: fill <package> <lang> <translations.json>")
+        fill(packages([rest[0]])[0], rest[1], rest[2])
     elif cmd == "new-lang":
         if not rest:
             die("usage: new-lang <code> [package ...]")
