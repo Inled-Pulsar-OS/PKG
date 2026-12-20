@@ -8,6 +8,7 @@ add_library(uikit ${_uikit_type}
   core/app.cpp
   core/color.cpp
   core/event_dispatcher.cpp
+  core/i18n.cpp
   core/json.cpp
   core/layout.cpp
   core/settings.cpp

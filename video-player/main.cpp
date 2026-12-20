@@ -8,7 +8,6 @@
 //
 // Space / K play-pause · ← → seek 5 s · J L seek 10 s · ↑ ↓ volume · M mute · F full screen · Esc library ·
 // C subtitles on/off · V next subtitle track · G / H subtitle delay −/+ 0.1 s · Ctrl+O open · Ctrl+F search.
-#include <uikit/l10n/zh_cn.hpp>
 #include <uikit/uikit.hpp>
 
 #include <spawn.h>

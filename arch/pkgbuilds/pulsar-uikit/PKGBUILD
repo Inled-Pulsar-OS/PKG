@@ -1,13 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-uikit
-pkgver=0.2.0
-pkgrel=5
+pkgver=0.3.0
+pkgrel=1
 pkgdesc="Pulsar OS UI toolkit (libuikit): Liquid Glass components shared by every Pulsar app"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
 depends=('glibc' 'gcc-libs' 'sdl3' 'freetype2' 'fontconfig' 'dbus' 'wayland' 'ffmpeg' 'glib2' 'gdk-pixbuf2')
-makedepends=('cmake' 'ninja' 'vulkan-headers' 'glslang' 'wayland-protocols')
+makedepends=('gettext' 'cmake' 'ninja' 'vulkan-headers' 'glslang' 'wayland-protocols')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)')
 provides=('libuikit.so')
 options=('!strip' '!debug')

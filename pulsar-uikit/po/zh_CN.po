@@ -1,0 +1,4606 @@
+# Pulsar OS - uikit and stock application strings (zh_CN).
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-uikit 0.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid " (Exited)"
+msgstr ""
+
+msgid " Photo"
+msgstr " 张照片"
+
+msgid " Photos"
+msgstr " 照片"
+
+msgid " Result"
+msgstr " 个结果"
+
+msgid " Results"
+msgstr " 个结果"
+
+msgid " dropped frames"
+msgstr " 丢帧"
+
+msgid " left"
+msgstr " 剩余"
+
+msgid " photos"
+msgstr " 张照片"
+
+msgid " pixels"
+msgstr " 像素"
+
+msgid " seconds"
+msgstr ""
+
+msgid " — Settings"
+msgstr " — 系统设置"
+
+msgid "% Memory"
+msgstr "内存 %"
+
+msgid "1 photo"
+msgstr "1 张照片"
+
+msgid "100%"
+msgstr "100%"
+
+msgid "32-bit"
+msgstr "32 位"
+
+msgid "64-bit"
+msgstr "64 位"
+
+msgid "A dark box behind each line"
+msgstr "每行字幕后面的深色底"
+
+msgid "A lens follows the pointer"
+msgstr "镜头跟随鼠标指针"
+
+msgid "A paused printer keeps jobs in the queue"
+msgstr "暂停的打印机会把任务留在队列中"
+
+msgid "A reminder when the limit is reached"
+msgstr "达到限额时提醒"
+
+msgid "A settings change is still pending"
+msgstr ""
+
+msgid "AI Model"
+msgstr ""
+
+msgid "AM / PM"
+msgstr "上午 / 下午"
+
+msgid "API Base URL"
+msgstr ""
+
+msgid "API Key"
+msgstr ""
+
+msgid "Aborted"
+msgstr "已中止"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Accent Color"
+msgstr "强调色"
+
+msgid "Accept New Jobs"
+msgstr "接受新任务"
+
+msgid "Accessibility"
+msgstr "辅助功能"
+
+msgid "Accessibility Menu"
+msgstr "辅助功能菜单"
+
+msgid "Accessibility Notice"
+msgstr "无障碍功能提示"
+
+msgid "Account"
+msgstr "账户"
+
+msgid "Account Type"
+msgstr "账户类型"
+
+msgid "Accounts Service Isn't Running"
+msgstr "账户服务未运行"
+
+msgid "Active"
+msgstr "活动"
+
+msgid "Active Processes"
+msgstr "活动进程"
+
+msgid "Active Screen Edges"
+msgstr "屏幕边缘触发"
+
+msgid "Active accounts synced on this computer."
+msgstr ""
+
+msgid "Active synchronized accounts on this computer."
+msgstr "在此电脑上同步的有效账户。"
+
+msgid "Activity Tracking"
+msgstr "活动记录"
+
+msgid "Adaptive"
+msgstr "自适应"
+
+msgid "Adaptive (Smooth macOS)"
+msgstr ""
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Add Application…"
+msgstr "添加应用…"
+
+msgid "Add Button…"
+msgstr "添加按钮…"
+
+msgid "Add Custom Shortcut"
+msgstr "添加自定义快捷键"
+
+msgid "Add Folder to Library…"
+msgstr "将文件夹加入资料库…"
+
+msgid "Add Folder…"
+msgstr "添加文件夹…"
+
+msgid "Add Input Source…"
+msgstr "添加输入源…"
+
+msgid "Add Layout…"
+msgstr "添加布局…"
+
+msgid "Add Picture…"
+msgstr "添加图片…"
+
+msgid "Add Shortcut…"
+msgstr "添加快捷键…"
+
+msgid "Add Subtitle File…"
+msgstr "添加字幕文件…"
+
+msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
+msgstr "添加视频文件夹或打开文件，你的“视频”文件夹会自动加入。"
+
+msgid "Adjust opacity, corner radius and shadows"
+msgstr ""
+
+msgid "Adjusts to the light around you"
+msgstr "根据环境光调整"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "Adwaita (GNOME)"
+msgstr ""
+
+msgid "After the screen has been idle"
+msgstr "屏幕空闲达到指定时长后"
+
+msgid "After this much inactivity"
+msgstr "无操作达到此时长后"
+
+msgid "Airplane Mode"
+msgstr "飞行模式"
+
+msgid "Alert Sounds"
+msgstr "提示音"
+
+msgid "All Displays"
+msgstr "所有显示器"
+
+msgid "All Files"
+msgstr ""
+
+msgid "All Processes"
+msgstr "所有进程"
+
+msgid "All Screens"
+msgstr "所有屏幕"
+
+msgid "All Videos"
+msgstr "全部视频"
+
+msgid "All files"
+msgstr "所有文件"
+
+msgid "All items in the Trash are permanently deleted."
+msgstr "回收站中的所有项目都将永久删除。"
+
+msgid "All on the Left"
+msgstr "全部在左侧"
+
+msgid "Allows raising the volume above 100%; may distort the sound"
+msgstr "允许音量超过 100%，可能导致失真"
+
+msgid "Alternate Characters Key"
+msgstr "备用字符键"
+
+msgid "Always Listening"
+msgstr ""
+
+msgid "Always On"
+msgstr "始终开启"
+
+msgid "Always Show Scrollbars"
+msgstr "始终显示滚动条"
+
+msgid "Always show the accessibility menu in the top bar"
+msgstr "始终在顶栏显示辅助功能菜单"
+
+msgid "Animated & Video Wallpaper"
+msgstr ""
+
+msgid "Anti-Aliasing"
+msgstr "抗锯齿"
+
+msgid "App Notifications"
+msgstr "应用通知"
+
+msgid "App Search"
+msgstr "应用搜索"
+
+msgid "App Switching"
+msgstr "应用切换"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Apple iCloud Drive (Pulsar Cloud)"
+msgstr "Apple iCloud Drive (Pulsar 云)"
+
+msgid "Apple-like fluid cursor glide physics"
+msgstr ""
+
+msgid "Application Progress"
+msgstr "应用进度"
+
+msgid "Application Style"
+msgstr "应用程序风格"
+
+msgid "Applications"
+msgstr "应用程序"
+
+msgid "Applications listed here run when you log in. System entries come from /etc/xdg/autostart."
+msgstr "此处的应用会在登录时运行。系统条目来自 /etc/xdg/autostart。"
+
+msgid "Applications pick up font changes when they start."
+msgstr "应用重新启动后使用新字体。"
+
+msgid "Applications that start when you sign in, from the user and system autostart folders."
+msgstr "登录时启动的应用，来自用户和系统的自启动目录。"
+
+msgid "Applications use these folders for documents, music and pictures."
+msgstr "应用会使用这些文件夹存放文档、音乐和图片。"
+
+msgid "Applies colours, icons, Plasma style and cursors together"
+msgstr "同时应用配色、图标、Plasma 风格和光标"
+
+msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
+msgstr "应用到所有桌面；Plasma 锁屏保留独立壁纸。"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Apps"
+msgstr "应用"
+
+msgid "Apps can be turned off individually."
+msgstr "可以单独关闭各应用。"
+
+msgid "Apps can determine where you are, with your permission"
+msgstr "经你允许，应用可以获取你的位置"
+
+msgid "Apps can use the camera"
+msgstr "允许应用使用摄像头"
+
+msgid "Apps can use the microphone"
+msgstr "允许应用使用麦克风"
+
+msgid "Apps on All Workspaces"
+msgstr "所有工作区的应用"
+
+msgid "Apps on the Current Workspace"
+msgstr "当前工作区的应用"
+
+msgid "Arrangement"
+msgstr "排列"
+
+msgid "Ask before closing"
+msgstr "关闭前询问"
+
+msgid "Ask what to do when a disc or camera is connected"
+msgstr "连接光盘或相机时询问操作"
+
+msgid "Assistant Voice"
+msgstr ""
+
+msgid "Attach Modal Dialogs"
+msgstr "附着模态对话框"
+
+msgid "Audible Bell"
+msgstr "声音响铃"
+
+msgid "Aurorae themes need the Aurorae plugin"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Auto-Join"
+msgstr "自动连接"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Automatic (PAC File)"
+msgstr "自动（PAC 文件）"
+
+msgid "Automatic Brightness"
+msgstr "自动亮度"
+
+msgid "Automatic Date & Time"
+msgstr "自动设置日期与时间"
+
+msgid "Automatic Login"
+msgstr "自动登录"
+
+msgid "Automatic Power Saver"
+msgstr "自动省电"
+
+msgid "Automatic Problem Reporting"
+msgstr "自动问题报告"
+
+msgid "Automatic Proxy"
+msgstr "自动代理"
+
+msgid "Automatic Screen Lock"
+msgstr "自动锁屏"
+
+msgid "Automatic Suspend When Inactive"
+msgstr ""
+
+msgid "Automatic Suspend When Plugged In"
+msgstr "接通电源时自动待机"
+
+msgid "Automatic Suspend on Battery"
+msgstr "使用电池时自动待机"
+
+msgid "Automatic Time Zone"
+msgstr "自动设置时区"
+
+msgid "Automatically Delete Temporary Files"
+msgstr "自动删除临时文件"
+
+msgid "Automatically Delete Trash Content"
+msgstr "自动删除回收站内容"
+
+msgid "Automatically Open Media"
+msgstr "自动打开介质"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Available cache (estimate)"
+msgstr ""
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Back (Alt+←)"
+msgstr "后退（Alt+←）"
+
+msgid "Back to Library (Esc)"
+msgstr "返回资料库（Esc）"
+
+msgid "Background"
+msgstr "背景"
+
+msgid "Backspace"
+msgstr "退格"
+
+msgid "Badges"
+msgstr "角标"
+
+msgid "Badges in the Task Manager"
+msgstr "任务管理器角标"
+
+msgid "Balance"
+msgstr "平衡"
+
+msgid "Balanced"
+msgstr "平衡"
+
+msgid "Basic"
+msgstr "基础"
+
+msgid "Basic Settings"
+msgstr "基本设置"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Battery Health"
+msgstr "电池健康"
+
+msgid "Bell"
+msgstr "响铃"
+
+msgid "Blank Screen Delay"
+msgstr "关闭屏幕延迟"
+
+msgid "Blink"
+msgstr "闪烁"
+
+msgid "Block"
+msgstr "方块"
+
+msgid "Blocked"
+msgstr "已屏蔽"
+
+msgid "Blocks new USB devices while the screen is locked"
+msgstr "锁屏时阻止新 USB 设备接入"
+
+msgid "Blue"
+msgstr "蓝色"
+
+msgid "Bluetooth"
+msgstr "蓝牙"
+
+msgid "Bluetooth Isn't Available"
+msgstr "蓝牙不可用"
+
+msgid "Bluetooth service not available"
+msgstr "蓝牙服务不可用"
+
+msgid "Border Size"
+msgstr "边框大小"
+
+msgid "Borders"
+msgstr "边框"
+
+msgid "Bottom Center"
+msgstr "底部中央"
+
+msgid "Bottom Half"
+msgstr "下半屏"
+
+msgid "Bottom Left"
+msgstr "左下角"
+
+msgid "Bottom Right"
+msgstr "右下角"
+
+msgid "Bounce Keys"
+msgstr "回弹键"
+
+msgid "Break Reminders"
+msgstr "休息提醒"
+
+msgid "Breeze, Oxygen and other decoration plugins; Aurorae themes need the Aurorae plugin"
+msgstr "Breeze、Oxygen 等装饰插件；Aurorae 主题需要 Aurorae 插件"
+
+msgid "Brightness"
+msgstr "亮度"
+
+msgid "Built-in Display"
+msgstr "内置显示器"
+
+msgid "Built-in display · "
+msgstr ""
+
+msgid "Button Tooltips"
+msgstr "按钮提示"
+
+msgid "Buttons"
+msgstr "按钮"
+
+msgid "Bytes Read"
+msgstr "已读取"
+
+msgid "Bytes Written"
+msgstr "已写入"
+
+msgid "COMMAND"
+msgstr "命令"
+
+msgid "CORES"
+msgstr "核心"
+
+msgid "CPU LOAD"
+msgstr "CPU 负载"
+
+msgid "CPU Time"
+msgstr "CPU 时间"
+
+msgid "CUPS refused the request."
+msgstr "CUPS 拒绝了该请求。"
+
+msgid "Cable unplugged"
+msgstr "网线未连接"
+
+msgid "Cached"
+msgstr "缓存"
+
+msgid "Cached Files"
+msgstr "缓存文件"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Camera & Microphone"
+msgstr "摄像头与麦克风"
+
+msgid "Camera Access"
+msgstr "摄像头访问权限"
+
+msgid "Can't be played"
+msgstr "无法播放"
+
+msgid "Can't install the script"
+msgstr ""
+
+msgid "Can't open this image"
+msgstr "无法打开这张图片"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cancel All Jobs"
+msgstr "取消全部任务"
+
+msgid "Cancel Job"
+msgstr "取消任务"
+
+msgid "Cancel Jobs"
+msgstr "取消任务"
+
+msgid "Cancel all jobs for “"
+msgstr "取消全部任务：“"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Cannot write configuration file"
+msgstr ""
+
+msgid "Caps Lock"
+msgstr "大写锁定"
+
+msgid "Center"
+msgstr "居中"
+
+msgid "Center New Windows"
+msgstr "新窗口居中"
+
+msgid "Centered"
+msgstr "居中"
+
+msgid "Change"
+msgstr "更改"
+
+msgid "Change Picture…"
+msgstr "更换头像…"
+
+msgid "Change it with “passwd” in a terminal"
+msgstr "在终端运行 passwd 更改"
+
+msgid "Change the system language?"
+msgstr "更改系统语言吗？"
+
+msgid "Changes are kept only if you confirm them."
+msgstr "确认后才会保留更改。"
+
+msgid "Change…"
+msgstr "更改…"
+
+msgid "Characters per second"
+msgstr "每秒字符数"
+
+msgid "Charge Cycles"
+msgstr "充电循环次数"
+
+msgid "Charging"
+msgstr "正在充电"
+
+msgid "Choose Location…"
+msgstr ""
+
+msgid "Choose Video…"
+msgstr ""
+
+msgid "Choose between Tahoe vibrancy and classic frosted blur"
+msgstr ""
+
+msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
+msgstr "在 macOS 26 Tahoe（默认）与 macOS 27 Golden Gate 之间选择"
+
+msgid "Choose…"
+msgstr "选择…"
+
+msgid "Classic (Frosted)"
+msgstr ""
+
+msgid "Clear History"
+msgstr "清除历史"
+
+msgid "Clear History…"
+msgstr "清除历史…"
+
+msgid "Clear Library"
+msgstr "清空资料库"
+
+msgid "Clear Scrollback"
+msgstr "清空回滚历史"
+
+msgid "Clear Tags"
+msgstr ""
+
+msgid "Clear file history?"
+msgstr "清除文件历史吗？"
+
+msgid "Clearing the library never deletes files. Favorites are remembered either way."
+msgstr "清空资料库不会删除文件，收藏也会保留。"
+
+msgid "Click by resting the pointer"
+msgstr "指针停留时自动点击"
+
+msgid "Click to Focus"
+msgstr "点击获取焦点"
+
+msgid "Clicking"
+msgstr "点击"
+
+msgid "Clicking Files and Folders"
+msgstr "点击文件和文件夹"
+
+msgid "Clock & Calendar"
+msgstr "时钟与日历"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Close Window"
+msgstr "关闭窗口"
+
+msgid "Close if the shell exited cleanly"
+msgstr "Shell 正常退出时关闭"
+
+msgid "Close on Double-Click of the Window Menu"
+msgstr "双击窗口菜单时关闭"
+
+msgid "Close on the Left"
+msgstr "关闭按钮在左侧"
+
+msgid "Close the tab"
+msgstr "关闭标签页"
+
+msgid "Closing it will terminate the running processes in it."
+msgstr "关闭后，其中正在运行的进程也会终止。"
+
+msgid "Closing the Lid"
+msgstr "合上笔记本盖时"
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Cloud Drives (Pulsar Cloud / Rclone)"
+msgstr "云存储驱动器 (Pulsar Cloud / Rclone)"
+
+msgid "Cloud Storage"
+msgstr ""
+
+msgid "Color Blindness Correction"
+msgstr "色觉障碍校正"
+
+msgid "Color Scheme"
+msgstr "配色方案"
+
+msgid "Color Temperature"
+msgstr "色温"
+
+msgid "Colors"
+msgstr "配色"
+
+msgid "Command"
+msgstr "命令"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Compose Key"
+msgstr "组合键"
+
+msgid "Compositor effects KWin runs while drawing windows. Turning one off frees GPU time."
+msgstr "KWin 绘制窗口时运行的合成特效。关闭可释放 GPU 时间。"
+
+msgid "Compress"
+msgstr ""
+
+msgid "Compress Selection"
+msgstr ""
+
+msgid "Compressing…"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Configuration URL"
+msgstr "配置地址"
+
+msgid "Configure"
+msgstr "配置"
+
+msgid "Configure size, media controls and behavior"
+msgstr ""
+
+msgid "Configure your service accounts and cloud storage to sync your data."
+msgstr "配置您的服务账户与云存储以同步数据。"
+
+msgid "Configure…"
+msgstr ""
+
+msgid "Connect"
+msgstr "连接"
+
+msgid "Connect automatically"
+msgstr "自动连接"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connected to “"
+msgstr ""
+
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgid "Constant"
+msgstr "恒定"
+
+msgid "Context Help"
+msgstr "上下文帮助"
+
+msgid "Continue Watching"
+msgstr "继续观看"
+
+msgid "Control the pointer with the keypad"
+msgstr "使用数字键盘控制指针"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copy Command"
+msgstr "复制命令"
+
+msgid "Copy Details"
+msgstr "复制详情"
+
+msgid "Copy Link"
+msgstr "复制链接"
+
+msgid "Copy PID"
+msgstr "复制 PID"
+
+msgid "Copy Path"
+msgstr ""
+
+msgid "Copy System Details"
+msgstr "复制系统详情"
+
+msgid "Copying files and downloads show their progress"
+msgstr "显示文件复制和下载进度"
+
+msgid "Copying items…"
+msgstr ""
+
+msgid "Corner Push"
+msgstr "触发角范围"
+
+msgid "Corporate Exchange and Office 365 server"
+msgstr "企业 Exchange 与 Office 365 服务器"
+
+msgid "Corporate and institutional networks"
+msgstr "企业与机构网络"
+
+msgid "Could not safely operate on the target process; no signal was sent"
+msgstr ""
+
+msgid "Couldn't add the login item"
+msgstr "无法添加登录项"
+
+msgid "Couldn't apply the display settings"
+msgstr "无法应用显示设置"
+
+msgid "Couldn't cancel the job"
+msgstr "无法取消任务"
+
+msgid "Couldn't change Bluetooth"
+msgstr "无法更改蓝牙设置"
+
+msgid "Couldn't change Wi-Fi"
+msgstr "无法更改无线网络设置"
+
+msgid "Couldn't change automatic login"
+msgstr "无法更改自动登录"
+
+msgid "Couldn't change automatic time"
+msgstr "无法更改自动时间"
+
+msgid "Couldn't change the default app"
+msgstr "无法更改默认应用"
+
+msgid "Couldn't change the language"
+msgstr "无法更改语言"
+
+msgid "Couldn't change the power mode"
+msgstr "无法更改电源模式"
+
+msgid "Couldn't change the printer"
+msgstr "无法更改打印机"
+
+msgid "Couldn't change the system language"
+msgstr "无法更改系统语言"
+
+msgid "Couldn't change the time zone"
+msgstr "无法更改时区"
+
+msgid "Couldn't change the wired connection"
+msgstr "无法更改有线连接"
+
+msgid "Couldn't change your name"
+msgstr "无法更改姓名"
+
+msgid "Couldn't change your picture"
+msgstr "无法更换头像"
+
+msgid "Couldn't change “"
+msgstr ""
+
+msgid "Couldn't connect"
+msgstr "无法连接"
+
+msgid "Couldn't disconnect"
+msgstr "无法断开连接"
+
+msgid "Couldn't empty the Trash"
+msgstr "无法清空回收站"
+
+msgid "Couldn't forget the network"
+msgstr "无法忘记网络"
+
+msgid "Couldn't import the VPN"
+msgstr "无法导入 VPN"
+
+msgid "Couldn't install the script"
+msgstr ""
+
+msgid "Couldn't list time zones"
+msgstr "无法列出时区"
+
+msgid "Couldn't pair"
+msgstr "无法配对"
+
+msgid "Couldn't remove the VPN"
+msgstr "无法移除 VPN"
+
+msgid "Couldn't remove the device"
+msgstr "无法移除设备"
+
+msgid "Couldn't rename the device"
+msgstr "无法重命名设备"
+
+msgid "Couldn't restore the display settings"
+msgstr "无法还原显示设置"
+
+msgid "Couldn't set the time"
+msgstr "无法设置时间"
+
+msgid "Critical"
+msgstr "严重"
+
+msgid "Critical Notifications in Do Not Disturb"
+msgstr "勿扰模式下显示紧急通知"
+
+msgid "Ctrl+= and Ctrl+- change it too"
+msgstr "也可按 Ctrl+= 和 Ctrl+- 调整"
+
+msgid "Current default"
+msgstr "当前默认"
+
+msgid "Cursor"
+msgstr "光标"
+
+msgid "Cursor Blinking"
+msgstr "光标闪烁"
+
+msgid "Cursor Size"
+msgstr "光标大小"
+
+msgid "Custom Shortcuts"
+msgstr "自定义快捷键"
+
+msgid "Custom Times"
+msgstr "自定义时间"
+
+msgid "Custom shortcut"
+msgstr "自定义快捷键"
+
+msgid "Cut"
+msgstr ""
+
+msgid "DISK ACTIVITY"
+msgstr "磁盘活动"
+
+msgid "Daily Limit"
+msgstr "每日限额"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Data read/s"
+msgstr "读取数据/秒"
+
+msgid "Data written/s"
+msgstr "写入数据/秒"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Date & Time"
+msgstr "日期与时间"
+
+msgid "Date Created"
+msgstr ""
+
+msgid "Date Modified"
+msgstr ""
+
+msgid "Dates, times, numbers and currency"
+msgstr "日期、时间、数字和货币"
+
+msgid "Dead"
+msgstr "已结束"
+
+msgid "Decoration"
+msgstr "装饰"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Default (24)"
+msgstr "默认（24）"
+
+msgid "Default (24px)"
+msgstr ""
+
+msgid "Default (monospace)"
+msgstr "默认（等宽字体）"
+
+msgid "Default Apps"
+msgstr "默认应用"
+
+msgid "Default Printer"
+msgstr "默认打印机"
+
+msgid "Delay Until Repeat"
+msgstr "重复前延迟"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete After"
+msgstr "删除延迟"
+
+msgid "Delete Immediately…"
+msgstr ""
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Desktop Effects"
+msgstr "桌面特效"
+
+msgid "Desktop Experience & macOS Style"
+msgstr ""
+
+msgid "Desktop Folder"
+msgstr "桌面文件夹"
+
+msgid "Desktop Zoom"
+msgstr "桌面缩放"
+
+msgid "Desktops"
+msgstr "桌面"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Detect Automatically"
+msgstr "自动检测"
+
+msgid "Device Name"
+msgstr "设备名称"
+
+msgid "Devices"
+msgstr "设备"
+
+msgid "Devices appear here when they are in pairing mode."
+msgstr "处于配对模式的设备会显示在这里。"
+
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgid "Dialogs move with their parent window"
+msgstr "对话框随父窗口移动"
+
+msgid "Dim Screen"
+msgstr "调暗屏幕"
+
+msgid "Dim screen when inactive"
+msgstr ""
+
+msgid "Disable While Typing"
+msgstr "打字时禁用"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "Discharging"
+msgstr "正在放电"
+
+msgid "Disconnect"
+msgstr "断开连接"
+
+msgid "Disconnected"
+msgstr "已断开"
+
+msgid "Discovering"
+msgstr "正在发现设备"
+
+msgid "Disk"
+msgstr "磁盘"
+
+msgid "Disk Capacity"
+msgstr "磁盘容量"
+
+msgid "Disk Read"
+msgstr "磁盘读取"
+
+msgid "Disk Written"
+msgstr "磁盘写入"
+
+msgid "Display"
+msgstr "显示器"
+
+msgid "Display controller"
+msgstr ""
+
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr "显示设置需要 GNOME 合成器 Mutter。"
+
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr "显示设置需要 KScreen（kscreen-doctor）。"
+
+msgid "Displays"
+msgstr "显示器"
+
+msgid "Displays are arranged side by side in the order shown."
+msgstr "显示器按所示顺序并排排列。"
+
+msgid "Do Not Disturb"
+msgstr "勿扰模式"
+
+msgid "Do Not Disturb While Screens Are Mirrored"
+msgstr "镜像屏幕时开启勿扰模式"
+
+msgid "Do Nothing"
+msgstr "不执行操作"
+
+msgid "Do not start automatically"
+msgstr ""
+
+msgid "Do you want to close this tab?"
+msgstr "确定要关闭此标签页吗？"
+
+msgid "Do you want to close this window?"
+msgstr "确定要关闭此窗口吗？"
+
+msgid "Do you want to force quit “{name}”?"
+msgstr ""
+
+msgid "Do you want to quit “{name}”?"
+msgstr ""
+
+msgid "Document Text"
+msgstr "文档字体"
+
+msgid "Documents"
+msgstr "文稿"
+
+msgid "Don't close the tab"
+msgstr "保留标签页"
+
+msgid "Double-Click Delay"
+msgstr "双击间隔"
+
+msgid "Double-Click Titlebar"
+msgstr "双击标题栏"
+
+msgid "Double-clicking the window menu button closes the window"
+msgstr "双击窗口菜单按钮将关闭窗口"
+
+msgid "Double-tap and hold to drag"
+msgstr "轻触两次并按住以拖动"
+
+msgid "Down"
+msgstr "下"
+
+msgid "Download Collection…"
+msgstr ""
+
+msgid "Download completed!"
+msgstr ""
+
+msgid "Downloads"
+msgstr "下载"
+
+msgid "Drag Lock"
+msgstr "拖动锁定"
+
+msgid "Drag a window against the left or right edge to fill that half"
+msgstr "将窗口拖至左右边缘以占据半个屏幕"
+
+msgid "Drag a window against the top edge to maximize it"
+msgstr "将窗口拖至屏幕顶边以最大化"
+
+msgid "Drag windows against the top, left, and right screen edges to resize them"
+msgstr "将窗口拖至屏幕顶部或两侧以调整大小"
+
+msgid "Drives that were mounted before"
+msgstr "以前挂载过的驱动器"
+
+msgid "Drop images or folders here, or import them."
+msgstr "将图片或文件夹拖到这里，或直接导入。"
+
+msgid "Dropbox (Pulsar Cloud)"
+msgstr "Dropbox (Pulsar 云)"
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Dynamic"
+msgstr "动态"
+
+msgid "Dynamic island and drop shelf in top bar"
+msgstr ""
+
+msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
+msgstr ""
+
+msgid "Dynamic visual setup with Liquid Glass UI without terminal"
+msgstr "Liquid Glass 视觉配置向导，无需终端"
+
+msgid "Dynamic workspaces are removed when empty"
+msgstr "自动移除空工作区"
+
+msgid "Each screen keeps its own focused window"
+msgstr "每个屏幕保留自己的焦点窗口"
+
+msgid "Edge Scrolling"
+msgstr "边缘滚动"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Edit Shortcut"
+msgstr "编辑快捷键"
+
+msgid "Effects marked by the system as required are always on."
+msgstr "系统标记为必需的特效始终开启。"
+
+msgid "Eject"
+msgstr ""
+
+msgid "Elevated"
+msgstr "偏高"
+
+msgid "Empty"
+msgstr "空"
+
+msgid "Empty Trash"
+msgstr "清空回收站"
+
+msgid "Empty Trash…"
+msgstr "清空回收站…"
+
+msgid "Empty the Trash?"
+msgstr "清空回收站吗？"
+
+msgid "Enable Sayri Voice Assistant"
+msgstr ""
+
+msgid "Enable by Keyboard"
+msgstr "通过键盘启用"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid "Enter Fullscreen"
+msgstr ""
+
+msgid "Enter the password for “"
+msgstr ""
+
+msgid "Enterprise Login (Kerberos)"
+msgstr "企业登录 (Kerberos)"
+
+msgid "Enterprise network"
+msgstr "企业网络"
+
+msgid "Entire Screen"
+msgstr "整个屏幕"
+
+msgid "Error: "
+msgstr ""
+
+msgid "Every 2 Seconds"
+msgstr "每 2 秒"
+
+msgid "Every 5 Seconds"
+msgstr "每 5 秒"
+
+msgid "Every Second"
+msgstr "每秒"
+
+msgid "Exclude From Capture"
+msgstr "排除截图"
+
+msgid "Exit Fullscreen"
+msgstr ""
+
+msgid "External Devices"
+msgstr ""
+
+msgid "Extra Large"
+msgstr "特大"
+
+msgid "Extract Here"
+msgstr ""
+
+msgid "Extract to Subfolder"
+msgstr ""
+
+msgid "Extracting…"
+msgstr ""
+
+msgid "Eyesight Breaks"
+msgstr "护眼休息"
+
+msgid "Eyesight Reminders"
+msgstr "护眼提醒"
+
+msgid "FTP Proxy"
+msgstr "FTP 代理"
+
+msgid "Failed to eject"
+msgstr ""
+
+msgid "Failed to start downloader"
+msgstr ""
+
+msgid "Faster movements travel further"
+msgstr "移动越快，指针移动越远"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Favorite (F)"
+msgstr "收藏（F）"
+
+msgid "Favorites"
+msgstr "个人收藏"
+
+msgid "File History"
+msgstr "文件历史"
+
+msgid "File Indexing"
+msgstr "文件索引"
+
+msgid "File Search"
+msgstr "文件搜索"
+
+msgid "File name:"
+msgstr ""
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Files in these folders appear in search results."
+msgstr "这些文件夹中的文件将出现在搜索结果中。"
+
+msgid "Files, Calendars, Contacts and Tasks"
+msgstr "文件、日历、通讯录与任务"
+
+msgid "Find files by name in KRunner and Dolphin"
+msgstr "在 KRunner 和 Dolphin 中按名称查找文件"
+
+msgid "Firmware Version"
+msgstr "固件版本"
+
+msgid "First Day of the Week"
+msgstr "每周第一天"
+
+msgid "Fit"
+msgstr "适合窗口"
+
+msgid "Fixed Number"
+msgstr "固定数量"
+
+msgid "Fixed Width"
+msgstr "固定宽度"
+
+msgid "Flash Area"
+msgstr "闪烁区域"
+
+msgid "Flash the screen for alert sounds"
+msgstr "播放提示音时闪烁屏幕"
+
+msgid "Flash the screen for the system bell"
+msgstr "系统响铃时闪烁屏幕"
+
+msgid "Flat"
+msgstr "平坦"
+
+msgid "Flat (Linear)"
+msgstr ""
+
+msgid "Floating Orb"
+msgstr ""
+
+msgid "Focus"
+msgstr "焦点"
+
+msgid "Focus Follows Mouse"
+msgstr "焦点跟随鼠标"
+
+msgid "Focus Strictly Under Mouse"
+msgstr "焦点严格跟随鼠标"
+
+msgid "Focus Under Mouse"
+msgstr "鼠标下的窗口获取焦点"
+
+msgid "Focus on Hover"
+msgstr "悬停获取焦点"
+
+msgid "Folder not found."
+msgstr ""
+
+msgid "Folders"
+msgstr "文件夹"
+
+msgid "Folders are searched for videos, four levels deep."
+msgstr "查找视频时最多深入四层文件夹。"
+
+msgid "Follow the Theme's Recommendation"
+msgstr "遵循主题推荐"
+
+msgid "Font"
+msgstr "字体"
+
+msgid "Fonts"
+msgstr "字体"
+
+msgid "For All Windows"
+msgstr "所有窗口"
+
+msgid "Force Quit"
+msgstr "强制结束"
+
+msgid "Forever"
+msgstr "永久"
+
+msgid "Forget"
+msgstr "忘记"
+
+msgid "Forget This Device…"
+msgstr "忘记此设备…"
+
+msgid "Formats"
+msgstr "格式"
+
+msgid "Forward (Alt+→)"
+msgstr "前进（Alt+→）"
+
+msgid "Free"
+msgstr "空闲"
+
+msgid "Frequency"
+msgstr "频率"
+
+msgid "From"
+msgstr "从"
+
+msgid "From Color Scheme"
+msgstr "跟随配色方案"
+
+msgid "From Environment Variables"
+msgstr "使用环境变量"
+
+msgid "Full"
+msgstr "完全"
+
+msgid "Full Name"
+msgstr "全名"
+
+msgid "Full Screen"
+msgstr "全屏"
+
+msgid "Fully charged"
+msgstr "已充满"
+
+msgid "GNOME Version"
+msgstr "GNOME 版本"
+
+msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
+msgstr "GTK 3 主题；GTK 4 应用始终使用 Adwaita"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Gestures"
+msgstr "手势"
+
+msgid "Get Info"
+msgstr ""
+
+msgid "Get up and move around"
+msgstr "起身活动"
+
+msgid "Global"
+msgstr "全局"
+
+msgid "Global Theme"
+msgstr "全局主题"
+
+msgid "Global shortcuts for Plasma, KWin and apps"
+msgstr "Plasma、KWin 和应用的全局快捷键"
+
+msgid "Go"
+msgstr ""
+
+msgid "Go to Folder…"
+msgstr ""
+
+msgid "Google Drive (Pulsar Cloud)"
+msgstr "Google Drive (Pulsar 云)"
+
+msgid "Graphics"
+msgstr "显卡"
+
+msgid "Graphite"
+msgstr ""
+
+msgid "Gray"
+msgstr "灰色"
+
+msgid "Grayscale"
+msgstr "灰度"
+
+msgid "Green"
+msgstr "绿色"
+
+msgid "Group"
+msgstr ""
+
+msgid "HTTP Proxy"
+msgstr "HTTP 代理"
+
+msgid "HTTPS Proxy"
+msgstr "HTTPS 代理"
+
+msgid "Hardware"
+msgstr "硬件"
+
+msgid "Hardware Address"
+msgstr "硬件地址"
+
+msgid "Hardware Default"
+msgstr "硬件默认"
+
+msgid "Hardware Model"
+msgstr "硬件型号"
+
+msgid "Hardware decoding"
+msgstr "硬件解码"
+
+msgid "Healthy screen habits: daily limits and regular breaks."
+msgstr "养成健康用屏习惯：每日限时、定期休息。"
+
+msgid "Hearing"
+msgstr "听觉"
+
+msgid "Held"
+msgstr "已保持"
+
+msgid "Help, Minimize, Maximize, Close"
+msgstr "帮助、最小化、最大化、关闭"
+
+msgid "Hibernate"
+msgstr "休眠"
+
+msgid "Hide After"
+msgstr "隐藏延迟"
+
+msgid "Hide Window"
+msgstr "隐藏窗口"
+
+msgid "High Contrast"
+msgstr "高对比度"
+
+msgid "High performance and power usage"
+msgstr "提高性能与耗电量"
+
+msgid "Hinting"
+msgstr "微调"
+
+msgid "History"
+msgstr "历史记录"
+
+msgid "Hold the primary button to right-click"
+msgstr "按住主按钮以模拟右键"
+
+msgid "Holding a key repeats its character"
+msgstr "按住按键时重复输入字符"
+
+msgid "Home"
+msgstr "主目录"
+
+msgid "Home Folder"
+msgstr "主目录"
+
+msgid "Homebrew"
+msgstr "复古绿"
+
+msgid "Host"
+msgstr "主机"
+
+msgid "Host and port separated by a space, like Plasma writes them."
+msgstr "主机和端口以空格分隔，与 Plasma 的格式一致。"
+
+msgid "Hot Corner"
+msgstr "热角"
+
+msgid "Hover Click"
+msgstr "悬停点击"
+
+msgid "Hover Delay"
+msgstr "悬停延迟"
+
+msgid "How Sayri listens for voice input"
+msgstr ""
+
+msgid "Huge"
+msgstr "巨大"
+
+msgid "IMAP and SMTP Mail"
+msgstr "IMAP 与 SMTP 邮件"
+
+msgid "INTERFACES"
+msgstr "网络接口"
+
+msgid "IPv4 Address"
+msgstr "IPv4 地址"
+
+msgid "IPv6 Address"
+msgstr "IPv6 地址"
+
+msgid "Icon"
+msgstr "图标"
+
+msgid "Icon Theme"
+msgstr "图标主题"
+
+msgid "Icons"
+msgstr "图标"
+
+msgid "Idle"
+msgstr "空闲"
+
+msgid "If a program is still running"
+msgstr "程序仍在运行时"
+
+msgid "Ignore fast repeated presses of the same key"
+msgstr "忽略同一按键的快速重复输入"
+
+msgid "Ignored Hosts"
+msgstr "忽略的主机"
+
+msgid "Image"
+msgstr "图像"
+
+msgid "Images"
+msgstr "图像"
+
+msgid "Import"
+msgstr "导入"
+
+msgid "Import VPN Configuration…"
+msgstr "导入 VPN 配置…"
+
+msgid "Imported photos come back next time"
+msgstr "导入的照片下次打开仍在"
+
+msgid "In text fields"
+msgstr "在文本框中"
+
+msgid "In the calendar"
+msgstr "在日历中"
+
+msgid "In the top bar"
+msgstr "在顶栏中"
+
+msgid "In the top bar clock"
+msgstr "在顶栏时钟中"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "In use (total − available)"
+msgstr ""
+
+msgid "Index File Content"
+msgstr "索引文件内容"
+
+msgid "Index Hidden Files"
+msgstr "索引隐藏文件"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Inled Account"
+msgstr "Inled 账户"
+
+msgid "Input"
+msgstr "输入"
+
+msgid "Input Device"
+msgstr "输入设备"
+
+msgid "Input Feedback Sounds"
+msgstr "输入反馈音"
+
+msgid "Input Port"
+msgstr "输入端口"
+
+msgid "Input Source Switching"
+msgstr "输入源切换"
+
+msgid "Input Sources"
+msgstr "输入源"
+
+msgid "Inspect Process (Enter)"
+msgstr "查看进程详情（Enter）"
+
+msgid "Inspect…"
+msgstr "查看详情…"
+
+msgid "Install from File…"
+msgstr "从文件安装…"
+
+msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
+msgstr "安装 pactl（pulseaudio-utils 或 pipewire-pulse）以控制音频设备。"
+
+msgid "Install the CUPS client library (libcups) to manage printers here."
+msgstr "安装 CUPS 客户端库（libcups）后可在此管理打印机。"
+
+msgid "Interface Style"
+msgstr ""
+
+msgid "Interface Text"
+msgstr "界面字体"
+
+msgid "Internet & Cloud Accounts"
+msgstr "互联网与云账户"
+
+msgid "Internet Accounts"
+msgstr "互联网账户"
+
+msgid "Invalid date"
+msgstr "日期无效"
+
+msgid "Invalid suspend timeout"
+msgstr ""
+
+msgid "Invalid timeout"
+msgstr ""
+
+msgid "Invert Colors"
+msgstr "反转颜色"
+
+msgid "It no longer starts when you log in."
+msgstr "登录时将不再启动。"
+
+msgid "Jobs"
+msgstr "任务"
+
+msgid "Jobs appear here while they are queued or printing."
+msgstr "任务在排队或打印期间会显示在这里。"
+
+msgid "Join"
+msgstr "加入"
+
+msgid "Join a hidden network"
+msgstr "加入隐藏网络"
+
+msgid "KDE Plasma Version"
+msgstr "KDE Plasma 版本"
+
+msgid "KWin Scripts"
+msgstr "KWin 脚本"
+
+msgid "Keep Above"
+msgstr "保持在上"
+
+msgid "Keep Below"
+msgstr "保持在下"
+
+msgid "Keep Changes"
+msgstr "保留更改"
+
+msgid "Keep History"
+msgstr "保留历史"
+
+msgid "Keep in History"
+msgstr "保留在历史记录中"
+
+msgid "Keep these display settings?"
+msgstr "保留这些显示设置吗？"
+
+msgid "Kernel"
+msgstr "内核"
+
+msgid "Kernel Version"
+msgstr "内核版本"
+
+msgid "Kernel thread"
+msgstr "内核线程"
+
+msgid "Key Repeat"
+msgstr "按键重复"
+
+msgid "Keyboard"
+msgstr "键盘"
+
+msgid "Keyboard Layout"
+msgstr "键盘布局"
+
+msgid "Keyboard Layouts"
+msgstr "键盘布局"
+
+msgid "Keyboard Shortcuts"
+msgstr "键盘快捷键"
+
+msgid "Keys must be held before they register"
+msgstr "按住按键一段时间后才生效"
+
+msgid "Kind"
+msgstr ""
+
+msgid "Known Networks"
+msgstr "已知网络"
+
+msgid "Landscape"
+msgstr "横向"
+
+msgid "Landscape (Flipped)"
+msgstr "横向（翻转）"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Language Default"
+msgstr "语言默认"
+
+msgid "Language Model (LLM Provider)"
+msgstr ""
+
+msgid "Large"
+msgstr "大"
+
+msgid "Large (48)"
+msgstr "大（48）"
+
+msgid "Large (48px)"
+msgstr ""
+
+msgid "Large Text"
+msgstr "大号文本"
+
+msgid "Larger"
+msgstr "较大"
+
+msgid "Larger (64)"
+msgstr "较大（64）"
+
+msgid "Largest"
+msgstr "最大"
+
+msgid "Largest (64px)"
+msgstr ""
+
+msgid "Largest (96)"
+msgstr "最大（96）"
+
+msgid "Launch Terminal"
+msgstr "启动终端"
+
+msgid "Launch Web Browser"
+msgstr "启动浏览器"
+
+msgid "Launchers"
+msgstr "启动器"
+
+msgid "Layout"
+msgstr "布局"
+
+msgid "Layout Default"
+msgstr "布局默认"
+
+msgid "Layout Switching"
+msgstr "布局切换"
+
+msgid "Leave Unchanged"
+msgstr "保持不变"
+
+msgid "Leave blank for local servers"
+msgstr ""
+
+msgid "Left"
+msgstr "左"
+
+msgid "Left Alt"
+msgstr "左 Alt"
+
+msgid "Left Buttons"
+msgstr "左侧按钮"
+
+msgid "Left Half"
+msgstr "左半屏"
+
+msgid "Left Meta"
+msgstr "左 Meta"
+
+msgid "Left Super"
+msgstr "左 Super"
+
+msgid "Left is warmer"
+msgstr "越靠左色温越暖"
+
+msgid "Legacy Applications"
+msgstr "传统应用"
+
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "让显示器刷新率跟随游戏和视频帧率"
+
+msgid "Library"
+msgstr "资料库"
+
+msgid "Library (Esc)"
+msgstr "资料库（Esc）"
+
+msgid "Lifting the finger briefly doesn't end a drag"
+msgstr "短暂抬起手指不会结束拖动"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Limit"
+msgstr "限额"
+
+msgid "Line spacing"
+msgstr "行距"
+
+msgid "Link Speed"
+msgstr "连接速度"
+
+msgid "Linked Accounts & Drives"
+msgstr "已绑定的账户与驱动器"
+
+msgid "Linked drives are automatically mounted in ~/Cloud and appear in Finder."
+msgstr ""
+
+msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
+msgstr "绑定的驱动器会自动挂载到 ~/Cloud 并在访达中显示。"
+
+msgid "Liquid Glass (macOS / iOS 27)"
+msgstr ""
+
+msgid "Liquid Glass Desktop Effects"
+msgstr ""
+
+msgid "Liquid Glass Preferences"
+msgstr ""
+
+msgid "Liquid Glass Style"
+msgstr ""
+
+msgid "Listening Mode"
+msgstr ""
+
+msgid "Load Average"
+msgstr "平均负载"
+
+msgid "Load automatically"
+msgstr "自动加载"
+
+msgid "Locale"
+msgstr "区域"
+
+msgid "Locate Pointer"
+msgstr "定位指针"
+
+msgid "Location"
+msgstr "位置"
+
+msgid "Location Services"
+msgstr "定位服务"
+
+msgid "Locations"
+msgstr "位置"
+
+msgid "Lock After"
+msgstr "锁屏延迟"
+
+msgid "Lock After Waking From Sleep"
+msgstr "从睡眠唤醒后锁定"
+
+msgid "Lock Automatically"
+msgstr "自动锁屏"
+
+msgid "Lock Delay"
+msgstr "锁屏延迟"
+
+msgid "Lock Screen"
+msgstr "锁定屏幕"
+
+msgid "Lock Screen Notifications"
+msgstr "锁屏通知"
+
+msgid "Locked or not writable"
+msgstr ""
+
+msgid "Locks the screen when it turns off"
+msgstr "屏幕关闭时锁定"
+
+msgid "Log In"
+msgstr "登录"
+
+msgid "Log Out"
+msgstr "注销"
+
+msgid "Log in without a password at startup"
+msgstr "启动时无需密码登录"
+
+msgid "Login Items"
+msgstr "登录项"
+
+msgid "Login Screen"
+msgstr "登录界面"
+
+msgid "Look away from the screen regularly"
+msgstr "定期将视线移开屏幕"
+
+msgid "Looking for Videos…"
+msgstr "正在查找视频…"
+
+msgid "Looking for devices…"
+msgstr "正在查找设备…"
+
+msgid "Low Priority Popups"
+msgstr "低优先级弹窗"
+
+msgid "Lower"
+msgstr "置底"
+
+msgid "MEMORY"
+msgstr "内存"
+
+msgid "MEMORY PRESSURE"
+msgstr "内存压力"
+
+msgid "MEMORY PRESSURE (PSI · 10s)"
+msgstr ""
+
+msgid "MEMORY USAGE"
+msgstr ""
+
+msgid "Magnification"
+msgstr "放大倍数"
+
+msgid "Magnifier"
+msgstr "放大镜"
+
+msgid "Magnifier Position"
+msgstr "放大镜位置"
+
+msgid "Mail"
+msgstr "邮件"
+
+msgid "Mail, Contacts, Calendars and Documents"
+msgstr "邮件、通讯录、日历与文稿"
+
+msgid "Make Default"
+msgstr "设为默认"
+
+msgid "Makes text 25% bigger"
+msgstr "将文本放大 25%"
+
+msgid "Makes the screen warmer to reduce eye strain at night"
+msgstr "夜间使用暖色显示以减轻眼睛疲劳"
+
+msgid "Manage and authorize all drives in a web browser"
+msgstr "在网页浏览器中管理并授权所有驱动器"
+
+msgid "Manage and authorize all drives in web interface"
+msgstr ""
+
+msgid "Manual"
+msgstr "手动"
+
+msgid "Manual (Push-to-Talk)"
+msgstr ""
+
+msgid "Manual Proxy"
+msgstr "手动代理"
+
+msgid "Manual Schedule"
+msgstr "手动计划"
+
+msgid "Mark photos with the heart button or press F."
+msgstr "点爱心按钮或按 F 收藏照片。"
+
+msgid "Maximize"
+msgstr "最大化"
+
+msgid "Maximize Jelly Effect"
+msgstr ""
+
+msgid "Maximize at the Top Edge"
+msgstr "拖至顶边最大化"
+
+msgid "Maximized"
+msgstr "最大化"
+
+msgid "Maximizing"
+msgstr "最大化"
+
+msgid "Medium"
+msgstr "中等"
+
+msgid "Medium (32)"
+msgstr "中等（32）"
+
+msgid "Medium (32px)"
+msgstr ""
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "Memory Pressure"
+msgstr "内存压力"
+
+msgid "Memory Used"
+msgstr "已用内存"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Meta+= and Meta+- zoom the whole screen"
+msgstr "按 Meta+= 和 Meta+- 缩放整个屏幕"
+
+msgid "Meta+Ctrl+I inverts the screen"
+msgstr "按 Meta+Ctrl+I 反转屏幕颜色"
+
+msgid "Microphone Access"
+msgstr "麦克风访问权限"
+
+msgid "Microphone Test"
+msgstr ""
+
+msgid "Microsoft OneDrive (Pulsar Cloud)"
+msgstr "Microsoft OneDrive (Pulsar 云)"
+
+msgid "Middle Click Emulation"
+msgstr "模拟中键点击"
+
+msgid "Minimal Overlapping"
+msgstr "最小重叠"
+
+msgid "Minimize"
+msgstr "最小化"
+
+msgid "Minimize, Close"
+msgstr "最小化、关闭"
+
+msgid "Minimize, Maximize, Close"
+msgstr "最小化、最大化、关闭"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Model name (e.g. qwen3.5:9b, gpt-4o)"
+msgstr ""
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Monitoring"
+msgstr "监控"
+
+msgid "Monospace Text"
+msgstr "等宽字体"
+
+msgid "More Actions"
+msgstr ""
+
+msgid "Mount"
+msgstr "挂载"
+
+msgid "Mount Drives Automatically"
+msgstr "自动挂载驱动器"
+
+msgid "Mount Drives When Plugged In"
+msgstr "插入时挂载驱动器"
+
+msgid "Mount Drives at Login"
+msgstr "登录时挂载驱动器"
+
+msgid "Mount at ~/Cloud/dropbox via rclone"
+msgstr ""
+
+msgid "Mount at ~/Cloud/google-drive via rclone"
+msgstr ""
+
+msgid "Mount at ~/Cloud/icloud via rclone"
+msgstr ""
+
+msgid "Mount at ~/Cloud/onedrive via rclone"
+msgstr ""
+
+msgid "Mount to ~/Cloud/dropbox via rclone"
+msgstr "通过 rclone 挂载至 ~/Cloud/dropbox"
+
+msgid "Mount to ~/Cloud/google-drive via rclone"
+msgstr "通过 rclone 挂载至 ~/Cloud/google-drive"
+
+msgid "Mount to ~/Cloud/icloud via rclone"
+msgstr "通过 rclone 挂载至 ~/Cloud/icloud"
+
+msgid "Mount to ~/Cloud/onedrive via rclone"
+msgstr "通过 rclone 挂载至 ~/Cloud/onedrive"
+
+msgid "Mounted"
+msgstr "已挂载"
+
+msgid "Mouse"
+msgstr "鼠标"
+
+msgid "Mouse & Touchpad"
+msgstr "鼠标与触摸板"
+
+msgid "Mouse & Trackpad Cursors"
+msgstr ""
+
+msgid "Mouse Acceleration"
+msgstr "鼠标加速"
+
+msgid "Mouse Keys"
+msgstr "鼠标键"
+
+msgid "Move Left"
+msgstr "左移"
+
+msgid "Move Right"
+msgstr "右移"
+
+msgid "Move To"
+msgstr ""
+
+msgid "Move To…"
+msgstr ""
+
+msgid "Move Up"
+msgstr "上移"
+
+msgid "Move Window"
+msgstr "移动窗口"
+
+msgid "Move Window One Workspace to the Left"
+msgstr "将窗口左移一个工作区"
+
+msgid "Move Window One Workspace to the Right"
+msgstr "将窗口右移一个工作区"
+
+msgid "Move maximized apps to dedicated workspaces"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Movement Breaks"
+msgstr "活动休息"
+
+msgid "Movement Reminders"
+msgstr "活动提醒"
+
+msgid "Movies & audio"
+msgstr "影片与音频"
+
+msgid "Moving items…"
+msgstr ""
+
+msgid "Multi-Monitor"
+msgstr "多显示器"
+
+msgid "Multicolor"
+msgstr ""
+
+msgid "Multitasking"
+msgstr "多任务"
+
+msgid "Music"
+msgstr "音乐"
+
+msgid "Mute"
+msgstr "静音"
+
+msgid "My Devices"
+msgstr "我的设备"
+
+msgid "My Processes"
+msgstr "我的进程"
+
+msgid "NETWORK"
+msgstr "网络"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Natural Scrolling"
+msgstr "自然滚动"
+
+msgid "Navigation"
+msgstr "导航"
+
+msgid "Navigation Wraps Around"
+msgstr "循环切换"
+
+msgid "Near the Notification Icon"
+msgstr "通知图标附近"
+
+msgid "Nearby Devices"
+msgstr "附近的设备"
+
+msgid "Network"
+msgstr "网络"
+
+msgid "Network Name"
+msgstr "网络名称"
+
+msgid "Network Proxy"
+msgstr "网络代理"
+
+msgid "Network settings need NetworkManager and its nmcli tool."
+msgstr "网络设置需要 NetworkManager 和 nmcli 工具。"
+
+msgid "NetworkManager Isn't Running"
+msgstr "NetworkManager 未运行"
+
+msgid "NetworkManager reported an error."
+msgstr "NetworkManager 报告了错误。"
+
+msgid "Networks that need a username and certificate (802.1X) can be set up with nm-connection-editor."
+msgstr "需要用户名和证书的 802.1X 网络可使用 nm-connection-editor 配置。"
+
+msgid "Networks this computer has joined before. Forgetting one removes its password."
+msgstr "此计算机曾连接过的网络。忘记网络会删除已保存的密码。"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "New Folder"
+msgstr ""
+
+msgid "New Tab"
+msgstr "新建标签页"
+
+msgid "New Window Placement"
+msgstr "新窗口位置"
+
+msgid "New jobs go here unless another printer is chosen"
+msgstr "除非指定其他打印机，新任务会发送到这里"
+
+msgid "Next"
+msgstr "下一个"
+
+msgid "Next (→)"
+msgstr "下一张（→）"
+
+msgid "Next Track"
+msgstr "下一曲"
+
+msgid "Night Light"
+msgstr "夜间模式"
+
+msgid "No Access"
+msgstr ""
+
+msgid "No Bluetooth adapter found"
+msgstr "未找到蓝牙适配器"
+
+msgid "No Borders"
+msgstr "无边框"
+
+msgid "No Devices"
+msgstr "没有设备"
+
+msgid "No Favorites"
+msgstr "没有收藏的照片"
+
+msgid "No Grace Period"
+msgstr "立即"
+
+msgid "No IPv4 address"
+msgstr "无 IPv4 地址"
+
+msgid "No KWin scripts are installed."
+msgstr "未安装 KWin 脚本。"
+
+msgid "No Photos"
+msgstr "没有照片"
+
+msgid "No Proxy For"
+msgstr "不使用代理的地址"
+
+msgid "No Results"
+msgstr "无搜索结果"
+
+msgid "No Side Borders"
+msgstr "无侧边框"
+
+msgid "No VPN connections."
+msgstr "没有 VPN 连接。"
+
+msgid "No Videos"
+msgstr "没有视频"
+
+msgid "No Wi-Fi adapter found"
+msgstr "未找到无线网卡"
+
+msgid "No accounts or drives currently linked."
+msgstr "当前未绑定任何账户或驱动器。"
+
+msgid "No applications start automatically."
+msgstr "没有开机自动启动的应用。"
+
+msgid "No apps are installed."
+msgstr "没有已安装的应用。"
+
+msgid "No apps are playing sound."
+msgstr "没有正在播放声音的应用。"
+
+msgid "No apps have sent notifications yet."
+msgstr "尚无应用发送通知。"
+
+msgid "No custom shortcuts."
+msgstr "没有自定义快捷键。"
+
+msgid "No devices are paired with this computer."
+msgstr "没有与此计算机配对的设备。"
+
+msgid "No displays are turned on."
+msgstr "没有已开启的显示器。"
+
+msgid "No documents are waiting."
+msgstr "没有等待中的文档。"
+
+msgid "No folders"
+msgstr "没有文件夹"
+
+msgid "No folders are configured."
+msgstr "尚未配置文件夹。"
+
+msgid "No folders are searched."
+msgstr "没有参与搜索的文件夹。"
+
+msgid "No input sources."
+msgstr "没有输入源。"
+
+msgid "No layouts configured: the system default is used."
+msgstr "未配置布局，将使用系统默认布局。"
+
+msgid "No networks found."
+msgstr "未找到网络。"
+
+msgid "No other users."
+msgstr "没有其他用户。"
+
+msgid "No permission to bind or quit this process safely."
+msgstr ""
+
+msgid "No photo names contain “"
+msgstr "没有照片名称包含“"
+
+msgid "No power modes available."
+msgstr "没有可用的电源模式。"
+
+msgid "No printers are configured."
+msgstr "尚未配置打印机。"
+
+msgid "No saved Wi-Fi networks."
+msgstr "没有已保存的无线网络。"
+
+msgid "No saved networks are in range."
+msgstr "附近没有已保存的网络。"
+
+msgid "No settings tool was supplied"
+msgstr ""
+
+msgid "No subtitles"
+msgstr "无字幕"
+
+msgid "No subtitles — drop an .srt file here"
+msgstr "没有字幕 —— 把 .srt 文件拖进来"
+
+msgid "No swap"
+msgstr "无交换空间"
+
+msgid "No titlebar buttons on this side."
+msgstr "这一侧没有标题栏按钮。"
+
+msgid "No value was supplied"
+msgstr ""
+
+msgid "No verified process binding; confirm again."
+msgstr ""
+
+msgid "No wired network adapters."
+msgstr "没有有线网卡。"
+
+msgid "None"
+msgstr "无"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Not Connected"
+msgstr "未连接"
+
+msgid "Not available on this system"
+msgstr "此系统不支持"
+
+msgid "Not charging"
+msgstr "未充电"
+
+msgid "Not connected"
+msgstr "未连接"
+
+msgid "Not managed by NetworkManager"
+msgstr "未由 NetworkManager 管理"
+
+msgid "Not permitted"
+msgstr "无权限"
+
+msgid "Not running"
+msgstr "未运行"
+
+msgid "Not set"
+msgstr "未设置"
+
+msgid "Notch Dynamic Island"
+msgstr ""
+
+msgid "Notch Preferences"
+msgstr ""
+
+msgid "Nothing"
+msgstr "无操作"
+
+msgid "Nothing in your library matches “"
+msgstr "资料库中没有匹配“"
+
+msgid "Notification Popups"
+msgstr "通知弹窗"
+
+msgid "Notification popups are hidden until you turn this off"
+msgstr "关闭此选项前隐藏通知弹窗"
+
+msgid "Notification popups are hidden; they still appear in the message tray"
+msgstr "隐藏通知弹窗，但仍保留在消息列表中"
+
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Num Lock at Login"
+msgstr "登录时数字锁定状态"
+
+msgid "Number of Desktops"
+msgstr "桌面数量"
+
+msgid "Number of Workspaces"
+msgstr "工作区数量"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "OS Name"
+msgstr "操作系统名称"
+
+msgid "OS Type"
+msgstr "操作系统类型"
+
+msgid "OS Version"
+msgstr "操作系统版本"
+
+msgid "Ocean"
+msgstr "海洋"
+
+msgid "Off"
+msgstr "关"
+
+msgid "Off With a Mouse"
+msgstr "连接鼠标时关闭"
+
+msgid "Official dynamic Apple 5K/6K wallpapers"
+msgstr ""
+
+msgid "On"
+msgstr "开"
+
+msgid "On All Desktops"
+msgstr "在所有桌面"
+
+msgid "On Battery"
+msgstr "使用电池时"
+
+msgid "OneDrive, Outlook, Calendars and Contacts"
+msgstr "OneDrive、Outlook、日历与通讯录"
+
+msgid "Open"
+msgstr ""
+
+msgid "Open Folder…"
+msgstr "打开文件夹…"
+
+msgid "Open Images…"
+msgstr "打开图片…"
+
+msgid "Open Link"
+msgstr "打开链接"
+
+msgid "Open Sayri"
+msgstr ""
+
+msgid "Open Scripts Folder"
+msgstr ""
+
+msgid "Open Shortcut Settings…"
+msgstr "打开快捷键设置…"
+
+msgid "Open Video…"
+msgstr "打开视频…"
+
+msgid "Open Video… (Ctrl+O)"
+msgstr "打开视频…（Ctrl+O）"
+
+msgid "Open With"
+msgstr ""
+
+msgid "Open With Photos"
+msgstr "用“照片”打开"
+
+msgid "Open With…"
+msgstr ""
+
+msgid "Open in Finder"
+msgstr "在访达中打开"
+
+msgid "Open in Terminal"
+msgstr ""
+
+msgid "Open the Quick Settings Menu"
+msgstr "打开快捷设置菜单"
+
+msgid "OpenAI-compatible server URL"
+msgstr ""
+
+msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
+msgstr "支持导入 OpenVPN（.ovpn）和 WireGuard（.conf）文件。"
+
+msgid "Opens Them"
+msgstr "打开"
+
+msgid "Open…"
+msgstr "打开…"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Order of the physical buttons"
+msgstr "物理按钮顺序"
+
+msgid "Order of the physical buttons on mice and touchpads"
+msgstr "鼠标和触摸板的物理按钮顺序"
+
+msgid "Orientation"
+msgstr "方向"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Other Networks"
+msgstr "其他网络"
+
+msgid "Other Users"
+msgstr "其他用户"
+
+msgid "Other available"
+msgstr ""
+
+msgid "Others"
+msgstr ""
+
+msgid "Other…"
+msgstr "其他…"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Output Device"
+msgstr "输出设备"
+
+msgid "Output Port"
+msgstr "输出端口"
+
+msgid "Over-Amplification"
+msgstr "音量放大"
+
+msgid "Overamplification"
+msgstr "音量放大"
+
+msgid "Oversized"
+msgstr "超大"
+
+msgid "Owner"
+msgstr ""
+
+msgid "Packets in/s"
+msgstr "接收包/秒"
+
+msgid "Packets out/s"
+msgstr "发送包/秒"
+
+msgid "Page Down"
+msgstr ""
+
+msgid "Page Up"
+msgstr ""
+
+msgid "Pair"
+msgstr "配对"
+
+msgid "Paired"
+msgstr "已配对"
+
+msgid "Paired, but couldn't connect"
+msgstr "已配对，但无法连接"
+
+msgid "Panels and widgets"
+msgstr "面板与小部件"
+
+msgid "Parent"
+msgstr "父进程"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Pause"
+msgstr ""
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Per App"
+msgstr "按应用"
+
+msgid "Per Virtual Desktop"
+msgstr "按虚拟桌面"
+
+msgid "Per Window"
+msgstr "按窗口"
+
+msgid "Percentage"
+msgstr "百分比"
+
+msgid "Performance"
+msgstr "性能"
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Personal Folders"
+msgstr "个人文件夹"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "Photos Settings"
+msgstr "照片设置"
+
+msgid "Phrase to trigger Sayri"
+msgstr ""
+
+msgid "Physical Memory"
+msgstr "物理内存"
+
+msgid "Picture Position"
+msgstr "图片位置"
+
+msgid "Pictures"
+msgstr "图片"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Placement"
+msgstr "放置位置"
+
+msgid "Plasma Style"
+msgstr "Plasma 风格"
+
+msgid "Plasma's System Settings isn't installed"
+msgstr "尚未安装 Plasma 系统设置"
+
+msgid "Play"
+msgstr "播放"
+
+msgid "Play (or Play/Pause)"
+msgstr "播放（或播放/暂停）"
+
+msgid "Play a sound when a break starts"
+msgstr "休息开始时播放声音"
+
+msgid "Play a sound when the volume changes"
+msgstr "音量变化时播放声音"
+
+msgid "Play from Beginning"
+msgstr "从头播放"
+
+msgid "Playback"
+msgstr "播放"
+
+msgid "Playing..."
+msgstr ""
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Pointer Speed"
+msgstr "指针速度"
+
+msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
+msgstr "Wayland 下通过 KWin 配置指针设备，但当前不可用。"
+
+msgid "Pointing & Clicking"
+msgstr "指向与点击"
+
+msgid "Popups"
+msgstr "弹窗"
+
+msgid "Port"
+msgstr "端口"
+
+msgid "Portrait Left"
+msgstr "纵向（向左）"
+
+msgid "Portrait Right"
+msgstr "纵向（向右）"
+
+msgid "Position"
+msgstr "位置"
+
+msgid "Power"
+msgstr "电源"
+
+msgid "Power Button"
+msgstr "电源按钮"
+
+msgid "Power Button Behavior"
+msgstr "电源按钮行为"
+
+msgid "Power Mode"
+msgstr "电源模式"
+
+msgid "Power Off"
+msgstr "关机"
+
+msgid "Power Saver"
+msgstr "省电"
+
+msgid "Power Saving"
+msgstr "节能"
+
+msgid "Powered"
+msgstr "已开启"
+
+msgid "Preparing…"
+msgstr ""
+
+msgid "Preserve Battery Health"
+msgstr "保护电池健康"
+
+msgid "Press Ctrl to highlight the pointer"
+msgstr "按 Ctrl 突出显示指针"
+
+msgid "Press a shortcut · Esc cancels · Backspace disables"
+msgstr "按下快捷键 · Esc 取消 · Backspace 禁用"
+
+msgid "Press modifier keys one after another"
+msgstr "允许依次按下修饰键"
+
+msgid "Pressing both buttons together pastes"
+msgstr "同时按下左右键以粘贴"
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "Previous (←)"
+msgstr "上一张（←）"
+
+msgid "Previous Track"
+msgstr "上一曲"
+
+msgid "Primary"
+msgstr "主要"
+
+msgid "Primary Button"
+msgstr "主按钮"
+
+msgid "Primary Display"
+msgstr "主显示器"
+
+msgid "Primary Display Only"
+msgstr "仅主显示器"
+
+msgid "Print Jobs"
+msgstr "打印任务"
+
+msgid "Print Screen"
+msgstr ""
+
+msgid "Print queues managed by CUPS and the documents waiting in them."
+msgstr "由 CUPS 管理的打印队列，以及队列中等待的文档。"
+
+msgid "Printers"
+msgstr "打印机"
+
+msgid "Printers added with CUPS or the desktop's printer tool appear here."
+msgstr "通过 CUPS 或桌面的打印机工具添加的打印机会出现在这里。"
+
+msgid "Printing"
+msgstr "正在打印"
+
+msgid "Printing Isn't Available"
+msgstr "打印功能不可用"
+
+msgid "Privacy & Security"
+msgstr "隐私与安全"
+
+msgid "Pro"
+msgstr "专业"
+
+msgid "Process Name"
+msgstr "进程名称"
+
+msgid "Processes"
+msgstr "进程"
+
+msgid "Processor"
+msgstr "处理器"
+
+msgid "Profile"
+msgstr "配置方案"
+
+msgid "Profiles"
+msgstr "配置方案"
+
+msgid "Proxy"
+msgstr "代理"
+
+msgid "Proxy Config Script"
+msgstr "代理配置脚本"
+
+msgid "Proxy Settings"
+msgstr "代理设置"
+
+msgid "Public"
+msgstr "公共"
+
+msgid "Pulsar Cloud Assistant (70+ Providers)"
+msgstr "Pulsar 云助手 (70+ 提供商)"
+
+msgid "Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality."
+msgstr "Pulsar OS 对桌面环境和窗口管理器进行了深度定制，部分无障碍功能可能会受到限制或无法正常工作。"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Put Back"
+msgstr ""
+
+msgid "Qt widget style; restart apps to see it everywhere"
+msgstr "Qt 控件风格；重启应用后完全生效"
+
+msgid "Queued documents are discarded."
+msgstr "队列中的文档将被丢弃。"
+
+msgid "Quick Look"
+msgstr ""
+
+msgid "Quickly touch the touchpad to click"
+msgstr "轻触触摸板以点击"
+
+msgid "Quit"
+msgstr "结束"
+
+msgid "Quit Process (Delete)"
+msgstr "结束进程（Delete）"
+
+msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately (SIGKILL); unsaved work is lost."
+msgstr "“结束”请求进程退出（SIGTERM）；“强制结束”立即终止进程（SIGKILL），未保存的工作将丢失。"
+
+msgid "READ ↑ · WRITTEN ↓"
+msgstr "读取 ↑ · 写入 ↓"
+
+msgid "RECEIVED ↑ · SENT ↓"
+msgstr "接收 ↑ · 发送 ↓"
+
+msgid "Random"
+msgstr "随机"
+
+msgid "Rclone Web Dashboard"
+msgstr "Rclone Web 控制面板"
+
+msgid "Read & Write"
+msgstr ""
+
+msgid "Read only"
+msgstr ""
+
+msgid "Read-only mode"
+msgstr ""
+
+msgid "Read-only mode — system settings will not be changed"
+msgstr ""
+
+msgid "Read/s"
+msgstr "读取/秒"
+
+msgid "Reads the screen aloud (Orca)"
+msgstr "使用 Orca 朗读屏幕内容"
+
+msgid "Reads/s"
+msgstr "读取次数/秒"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Received/s"
+msgstr "接收/秒"
+
+msgid "Recent documents and apps in launchers"
+msgstr "启动器中的最近文档和应用"
+
+msgid "RecentDocuments"
+msgstr "最近使用的文档"
+
+msgid "Recently Added"
+msgstr "最近添加"
+
+msgid "Recently Played"
+msgstr "最近播放"
+
+msgid "Recents"
+msgstr ""
+
+msgid "Recognition Language"
+msgstr ""
+
+msgid "Recognition Model (STT)"
+msgstr ""
+
+msgid "Record a Screencast Interactively"
+msgstr "交互式录制屏幕"
+
+msgid "Record how long the screen is used"
+msgstr "记录屏幕使用时长"
+
+msgid "Recording..."
+msgstr ""
+
+msgid "Red"
+msgstr "红色"
+
+msgid "Reduce Animation"
+msgstr "减少动画"
+
+msgid "Reduced performance and power usage"
+msgstr "降低性能与耗电量"
+
+msgid "Reduces brightness after a short time of inactivity"
+msgstr "短时间无操作后降低亮度"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "Refresh Rate"
+msgstr "刷新率"
+
+msgid "Region & Language"
+msgstr "区域与语言"
+
+msgid "Remember All Apps"
+msgstr "记住所有应用"
+
+msgid "Remember Nothing"
+msgstr "不记录"
+
+msgid "Remember Num Lock"
+msgstr "记住数字锁定状态"
+
+msgid "Remember Recent Files"
+msgstr "记住最近使用的文件"
+
+msgid "Remember recently used files"
+msgstr "记住最近使用的文件"
+
+msgid "Removable Media"
+msgstr "可移动介质"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Remove Account “%1”?"
+msgstr ""
+
+msgid "Remove Account…"
+msgstr ""
+
+msgid "Remove from Library"
+msgstr "从资料库移除"
+
+msgid "Remove from Recently Played"
+msgstr "从最近播放移除"
+
+msgid "Remove from Sidebar"
+msgstr ""
+
+msgid "Remove “"
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "Reopen library at launch"
+msgstr "启动时恢复上次资料库"
+
+msgid "Reopened videos continue from the last position"
+msgstr "重新打开的视频会接着上次继续"
+
+msgid "Repeat Interval"
+msgstr "重复间隔"
+
+msgid "Repeat Rate"
+msgstr "重复速率"
+
+msgid "Required Plasma settings tool is not installed"
+msgstr ""
+
+msgid "Requires internet access"
+msgstr "需要互联网连接"
+
+msgid "Requires location services"
+msgstr "需要定位服务"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Reset Delay"
+msgstr "重置延迟"
+
+msgid "Reset to Default"
+msgstr "恢复默认"
+
+msgid "Reset top bar, clock and desktop layout to defaults"
+msgstr ""
+
+msgid "Resizable edges around the window"
+msgstr "窗口四周可拖动的边框"
+
+msgid "Resize Window"
+msgstr "调整窗口大小"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Restore Layout"
+msgstr ""
+
+msgid "Restore static picture wallpaper"
+msgstr ""
+
+msgid "Resume where you left off"
+msgstr "从上次位置继续播放"
+
+msgid "Revert"
+msgstr "还原"
+
+msgid "Revert Settings"
+msgstr "还原设置"
+
+msgid "Reverting in "
+msgstr ""
+
+msgid "Reverting in 20 seconds."
+msgstr "将在 20 秒后还原。"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Right Alt"
+msgstr "右 Alt"
+
+msgid "Right Buttons"
+msgstr "右侧按钮"
+
+msgid "Right Ctrl"
+msgstr "右 Ctrl"
+
+msgid "Right Half"
+msgstr "右半屏"
+
+msgid "Right Meta"
+msgstr "右 Meta"
+
+msgid "Right Super"
+msgstr "右 Super"
+
+msgid "Right after the screen locks by itself"
+msgstr "屏幕自动锁定后立即"
+
+msgid "Router"
+msgstr "路由器"
+
+msgid "Rows"
+msgstr "行数"
+
+msgid "Run any command with a key combination."
+msgstr "使用组合键运行命令。"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Running For"
+msgstr "已运行"
+
+msgid "SOCKS Host"
+msgstr "SOCKS 主机"
+
+msgid "SOCKS Proxy"
+msgstr "SOCKS 代理"
+
+msgid "SWAP"
+msgstr "交换空间"
+
+msgid "Safe to remove device"
+msgstr ""
+
+msgid "Same as Language"
+msgstr "与语言相同"
+
+msgid "Sampling more often costs a little CPU"
+msgstr "提高采样频率会增加 CPU 开销"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Saved Networks"
+msgstr "已保存的网络"
+
+msgid "Sayri Voice & Interaction"
+msgstr ""
+
+msgid "Scale"
+msgstr "缩放"
+
+msgid "Scaled"
+msgstr "按比例缩放"
+
+msgid "Scaling Factor"
+msgstr "缩放比例"
+
+msgid "Scan"
+msgstr "扫描"
+
+msgid "Schedule"
+msgstr "计划"
+
+msgid "Screen Blank"
+msgstr "关闭屏幕"
+
+msgid "Screen Edges"
+msgstr "屏幕边缘"
+
+msgid "Screen Keyboard"
+msgstr "屏幕键盘"
+
+msgid "Screen Lock"
+msgstr "屏幕锁定"
+
+msgid "Screen Reader"
+msgstr "屏幕阅读器"
+
+msgid "Screen Sleep & Energy Saving"
+msgstr ""
+
+msgid "Screen Time"
+msgstr "屏幕使用时间"
+
+msgid "Screen Time History"
+msgstr "屏幕使用时间历史"
+
+msgid "Screen time and break reminders need GNOME 48 or later."
+msgstr "屏幕使用时间和休息提醒需要 GNOME 48 或更新版本。"
+
+msgid "Screensaver"
+msgstr "屏幕保护程序"
+
+msgid "Screenshots"
+msgstr "截图"
+
+msgid "Scripts"
+msgstr ""
+
+msgid "Scripts add behaviour to the window manager; they are installed from a file or from store.kde.org."
+msgstr "脚本为窗口管理器增加行为，可从文件或 store.kde.org 安装。"
+
+msgid "Scroll Lock"
+msgstr ""
+
+msgid "Scroll along the right edge"
+msgstr "沿右边缘滚动"
+
+msgid "Scrollback"
+msgstr "回滚历史"
+
+msgid "Scrolling"
+msgstr "滚动"
+
+msgid "Scrolling Speed"
+msgstr "滚动速度"
+
+msgid "Scrolling moves the content, not the view"
+msgstr "滚动方向与内容移动方向一致"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search Buttons"
+msgstr "搜索按钮"
+
+msgid "Search Cities and Regions"
+msgstr "搜索城市和地区"
+
+msgid "Search Fonts"
+msgstr "搜索字体"
+
+msgid "Search Formats"
+msgstr "搜索格式"
+
+msgid "Search Languages"
+msgstr "搜索语言"
+
+msgid "Search Languages and Layouts"
+msgstr "搜索语言和布局"
+
+msgid "Search Layouts"
+msgstr "搜索布局"
+
+msgid "Search Locations"
+msgstr "搜索位置"
+
+msgid "Search Results"
+msgstr "搜索结果"
+
+msgid "Search When Typing on the Desktop"
+msgstr "在桌面打字时搜索"
+
+msgid "Search inside documents, not just names"
+msgstr "搜索文档内容"
+
+msgid "Search results from apps in the Activities Overview"
+msgstr "活动概览中的应用搜索结果"
+
+msgid "Secondary Click"
+msgstr "右键点击"
+
+msgid "Secondary Click Delay"
+msgstr "右键点击延迟"
+
+msgid "Seconds"
+msgstr "秒"
+
+msgid "Security"
+msgstr "安全性"
+
+msgid "Seeing"
+msgstr "视觉"
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Select a provider to sign in or manage linked accounts."
+msgstr "选择提供商以登录或管理关联账户。"
+
+msgid "Select a provider to sign in or manage your linked accounts."
+msgstr ""
+
+msgid "Select a window decoration to apply"
+msgstr ""
+
+msgid "Selects Them"
+msgstr "选中"
+
+msgid "Send reports of technical problems to the distributor"
+msgstr "向发行版提供方发送技术问题报告"
+
+msgid "Sent/s"
+msgstr "发送/秒"
+
+msgid "Separate Menu Bar Icons"
+msgstr ""
+
+msgid "Separate Screen Focus"
+msgstr "各屏幕独立焦点"
+
+msgid "Service Accounts (GNOME Online Accounts)"
+msgstr "服务账户 (GNOME 在线账户)"
+
+msgid "Set"
+msgstr "设置"
+
+msgid "Set Shortcut"
+msgstr "设置快捷键"
+
+msgid "Set the Time"
+msgstr "设置时间"
+
+msgid "Settings"
+msgstr "系统设置"
+
+msgid "Settings (Ctrl+,)"
+msgstr "设置（Ctrl+,）"
+
+msgid "Settings are read-only"
+msgstr ""
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "Shade"
+msgstr "卷起"
+
+msgid "Shake Cursor to Find It"
+msgstr "摇动光标以定位"
+
+msgid "Shape"
+msgstr "形状"
+
+msgid "Shapes in addition to colours for status indicators"
+msgstr "状态指示同时使用形状和颜色"
+
+msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
+msgstr ""
+
+msgid "Share with FlyDrop"
+msgstr ""
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell Layout & Desktop"
+msgstr ""
+
+msgid "Shell Search Provider"
+msgstr "Shell 搜索提供方"
+
+msgid "Shortcut"
+msgstr "快捷键"
+
+msgid "Shortcuts"
+msgstr "快捷键"
+
+msgid "Shortcuts are edited with systemsettings (kcm_keys)."
+msgstr "通过系统设置（kcm_keys）编辑快捷键。"
+
+msgid "Shortcuts: "
+msgstr ""
+
+msgid "Shorter is faster"
+msgstr "越短越快"
+
+msgid "Show All Apps"
+msgstr "显示所有应用"
+
+msgid "Show Badges"
+msgstr "显示角标"
+
+msgid "Show Battery Percentage"
+msgstr "显示电量百分比"
+
+msgid "Show Desktop Animation"
+msgstr "显示桌面动画"
+
+msgid "Show Earlier"
+msgstr "向前显示"
+
+msgid "Show Hidden Files"
+msgstr ""
+
+msgid "Show Kernel Threads"
+msgstr "显示内核线程"
+
+msgid "Show Later"
+msgstr "向后显示"
+
+msgid "Show Logout Screen"
+msgstr "显示注销界面"
+
+msgid "Show Message Content on Lock Screen"
+msgstr "在锁屏上显示消息内容"
+
+msgid "Show Popups"
+msgstr "显示弹窗"
+
+msgid "Show Recent Searches"
+msgstr "显示最近搜索"
+
+msgid "Show Windows From"
+msgstr "显示窗口的范围"
+
+msgid "Show a tooltip when hovering a titlebar button"
+msgstr "悬停标题栏按钮时显示提示"
+
+msgid "Show in Do Not Disturb"
+msgstr "在勿扰模式下显示"
+
+msgid "Show in Enclosing Folder"
+msgstr ""
+
+msgid "Show in Files"
+msgstr "在文件管理器中显示"
+
+msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
+msgstr ""
+
+msgid "Show kernel threads"
+msgstr "显示内核线程"
+
+msgid "Show the Notification List"
+msgstr "显示通知列表"
+
+msgid "Show the Overview"
+msgstr "显示概览"
+
+msgid "Shown to other devices on the network"
+msgstr "显示给网络中的其他设备"
+
+msgid "Shut Down"
+msgstr "关机"
+
+msgid "Sign In"
+msgstr ""
+
+msgid "Signal"
+msgstr "信号"
+
+msgid "Simulated Secondary Click"
+msgstr "模拟右键点击"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Slate"
+msgstr "石板色"
+
+msgid "Sleep"
+msgstr "睡眠"
+
+msgid "Sleeping"
+msgstr "睡眠中"
+
+msgid "Slight"
+msgstr "轻微"
+
+msgid "Slightly dims brightness before turning the screen off"
+msgstr ""
+
+msgid "Slow Keys"
+msgstr "慢速键"
+
+msgid "Slow to fast"
+msgstr "从慢到快"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Smart"
+msgstr "智能"
+
+msgid "Smooth Cursor Motion"
+msgstr ""
+
+msgid "Sockets"
+msgstr "套接字"
+
+msgid "Software"
+msgstr "软件"
+
+msgid "Solarized Dark"
+msgstr "Solarized 深色"
+
+msgid "Solarized Light"
+msgstr "Solarized 浅色"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "Sound Alerts"
+msgstr "声音提示"
+
+msgid "Sound Settings Aren't Available"
+msgstr "声音设置不可用"
+
+msgid "Sound Test"
+msgstr ""
+
+msgid "Sound and Media"
+msgstr "声音与媒体"
+
+msgid "Sounds"
+msgstr "声音"
+
+msgid "Spacer"
+msgstr "占位"
+
+msgid "Spanned"
+msgstr "跨屏显示"
+
+msgid "Special Keys"
+msgstr "特殊按键"
+
+msgid "Spoken language for speech-to-text"
+msgstr ""
+
+msgid "Standard"
+msgstr "标准"
+
+msgid "Standard (Grayscale)"
+msgstr "标准（灰度）"
+
+msgid "Standard email servers"
+msgstr "标准电子邮件服务器"
+
+msgid "Standard performance and power usage"
+msgstr "标准性能与耗电量"
+
+msgid "Start Liquid Glass UI & Daemon at login"
+msgstr ""
+
+msgid "Start background daemon only"
+msgstr ""
+
+msgid "Starting download…"
+msgstr ""
+
+msgid "Startup Behavior"
+msgstr ""
+
+msgid "State"
+msgstr "状态"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Status Shapes"
+msgstr "状态形状"
+
+msgid "Sticky Keys"
+msgstr "粘滞键"
+
+msgid "Stop"
+msgstr ""
+
+msgid "Stop Live Wallpaper"
+msgstr ""
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Stops charging before full to slow battery wear"
+msgstr "充满前停止充电，以减缓电池损耗"
+
+msgid "Strength"
+msgstr "信号强度"
+
+msgid "Stretched"
+msgstr "拉伸"
+
+msgid "Stronger borders and text"
+msgstr "加强边框和文字对比度"
+
+msgid "Style"
+msgstr "风格"
+
+msgid "Sub-Pixel Rendering"
+msgstr "次像素渲染"
+
+msgid "Subpixel (LCD screens)"
+msgstr "次像素（液晶屏）"
+
+msgid "Subtitle delay %+.1f s"
+msgstr "字幕延迟 %+.1f 秒"
+
+msgid "Subtitle delay +0.2 s"
+msgstr "字幕提前 0.2 秒"
+
+msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
+msgstr "与视频同名的字幕文件（Movie.srt、Movie.en.srt）"
+
+msgid "Subtitles"
+msgstr "字幕"
+
+msgid "Subtitles (C)"
+msgstr "字幕（C）"
+
+msgid "Subtitles off"
+msgstr "关闭字幕"
+
+msgid "Subtitles: "
+msgstr "字幕："
+
+msgid "Suggest Completions"
+msgstr "建议补全"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "Sunset to Sunrise"
+msgstr "日落到日出"
+
+msgid "Suspend"
+msgstr "待机"
+
+msgid "Suspend & Power Button"
+msgstr "待机与电源按钮"
+
+msgid "Swap Activity"
+msgstr "交换活动"
+
+msgid "Swap Control and Command for standard macOS shortcuts"
+msgstr ""
+
+msgid "Swap Used"
+msgstr "已用交换空间"
+
+msgid "Swap in"
+msgstr ""
+
+msgid "Swap out"
+msgstr ""
+
+msgid "Swap with Ctrl"
+msgstr "与 Ctrl 交换"
+
+msgid "Switch Applications"
+msgstr "切换应用"
+
+msgid "Switch Between"
+msgstr "切换范围"
+
+msgid "Switch Layouts"
+msgstr "切换布局"
+
+msgid "Switch Sources"
+msgstr "切换输入源"
+
+msgid "Switch Windows"
+msgstr "切换窗口"
+
+msgid "Switch Windows of an Application"
+msgstr "切换同一应用的窗口"
+
+msgid "Switch to Next Input Source"
+msgstr "切换到下一输入源"
+
+msgid "Switch to Workspace on the Left"
+msgstr "切换到左侧工作区"
+
+msgid "Switch to Workspace on the Right"
+msgstr "切换到右侧工作区"
+
+msgid "System"
+msgstr "系统"
+
+msgid "System Monitor"
+msgstr "系统监视器"
+
+msgid "System Monitor Settings"
+msgstr "系统监视器设置"
+
+msgid "Tags"
+msgstr ""
+
+msgid "Tahoe (macOS)"
+msgstr ""
+
+msgid "Tahoe cursor with drop shadow or classic Adwaita"
+msgstr ""
+
+msgid "Take a Screenshot"
+msgstr "截图"
+
+msgid "Take a Screenshot Interactively"
+msgstr "交互式截图"
+
+msgid "Take a Screenshot of a Window"
+msgstr "截取窗口"
+
+msgid "Takes effect the next time you log in"
+msgstr "下次登录时生效"
+
+msgid "Takes effect with the next video"
+msgstr "对下一个视频生效"
+
+msgid "Tap Buttons"
+msgstr "轻触按钮"
+
+msgid "Tap and Drag"
+msgstr "轻触并拖动"
+
+msgid "Tap to Click"
+msgstr "轻触点击"
+
+msgid "Task Manager"
+msgstr ""
+
+msgid "Task Manager Settings"
+msgstr ""
+
+msgid "Task Switcher"
+msgstr "任务切换器"
+
+msgid "Teal"
+msgstr "青绿色"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Templates"
+msgstr "模板"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "Terminal Settings"
+msgstr "终端设置"
+
+msgid "Test Microphone"
+msgstr ""
+
+msgid "Test Speakers"
+msgstr ""
+
+msgid "Test Voice"
+msgstr ""
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Text Editor"
+msgstr "文本编辑器"
+
+msgid "Text-to-speech voice model"
+msgstr ""
+
+msgid "The BlueZ service (bluetoothd) isn't installed or running."
+msgstr "BlueZ 服务（bluetoothd）未安装或未运行。"
+
+msgid "The Current Screen"
+msgstr "当前屏幕"
+
+msgid "The VPN configuration is deleted from this computer."
+msgstr "将从计算机中删除此 VPN 配置。"
+
+msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
+msgstr ""
+
+msgid "The clock format follows Region & Language; right-click the panel clock for more options."
+msgstr "时钟格式跟随区域与语言设置；右键点击面板时钟可查看更多选项。"
+
+msgid "The decoration plugin picks the border size it was designed for"
+msgstr "由装饰插件选择它设计的边框大小"
+
+msgid "The display configuration service went away."
+msgstr "显示配置服务已断开。"
+
+msgid "The first layout is the default. Switch with Meta+Alt+K."
+msgstr "第一个布局为默认布局，按 Meta+Alt+K 切换。"
+
+msgid "The first source is the default. Switch with Super+Space."
+msgstr "第一个输入源为默认输入源，按 Super+Space 切换。"
+
+msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
+msgstr ""
+
+msgid "The list of recently used files is emptied for every app."
+msgstr "将清空所有应用的最近文件列表。"
+
+msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
+msgstr "登录界面和新账户将使用你的语言和格式，需要管理员权限。"
+
+msgid "The message bus is not available."
+msgstr "消息总线不可用。"
+
+msgid "The pointer grows while you shake it"
+msgstr "摇动时放大指针"
+
+msgid "The process identity changed (PID reused); no signal was sent. Select it again."
+msgstr ""
+
+msgid "The target process has exited; no signal was sent."
+msgstr ""
+
+msgid "The titlebar layout, border size and decoration plugin KWin draws every window with."
+msgstr "标题栏布局、边框大小，以及 KWin 绘制窗口所用的装饰插件。"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Themes"
+msgstr "主题"
+
+msgid "This computer runs on external power."
+msgstr "此计算机正在使用外部电源。"
+
+msgid "This device property cannot be reset"
+msgstr ""
+
+msgid "This file can't be played"
+msgstr "无法播放此文件"
+
+msgid "This setting is locked or not writable"
+msgstr ""
+
+msgid "This setting is not available on this system"
+msgstr ""
+
+msgid "Threads"
+msgstr "线程"
+
+msgid "Thumbnail size"
+msgstr "缩略图大小"
+
+msgid "Thumbnail size (or pinch)"
+msgstr "缩略图大小（也可捏合）"
+
+msgid "Tile at the Side Edges"
+msgstr "拖至侧边平铺"
+
+msgid "Time Format"
+msgstr "时间格式"
+
+msgid "Time Zone"
+msgstr "时区"
+
+msgid "Timeout"
+msgstr "超时时间"
+
+msgid "Times"
+msgstr "时间"
+
+msgid "Timezone"
+msgstr "时区"
+
+msgid "Tiny"
+msgstr "极小"
+
+msgid "Titlebar Buttons"
+msgstr "标题栏按钮"
+
+msgid "To"
+msgstr "到"
+
+msgid "Toggle Fullscreen"
+msgstr "切换全屏"
+
+msgid "Toggle Maximization"
+msgstr "切换最大化"
+
+msgid "Toolbar"
+msgstr "工具栏"
+
+msgid "Tools"
+msgstr "工具"
+
+msgid "Top Center"
+msgstr "顶部中央"
+
+msgid "Top Half"
+msgstr "上半屏"
+
+msgid "Top Left"
+msgstr "左上角"
+
+msgid "Top Right"
+msgstr "右上角"
+
+msgid "Top of the Screen"
+msgstr "屏幕顶部"
+
+msgid "Top-Left Corner"
+msgstr "左上角"
+
+msgid "Total read"
+msgstr "累计读取"
+
+msgid "Total received"
+msgstr "累计接收"
+
+msgid "Total sent"
+msgstr "累计发送"
+
+msgid "Total written"
+msgstr "累计写入"
+
+msgid "Touch the top-left corner to open the Activities Overview"
+msgstr "触碰左上角以打开活动概览"
+
+msgid "Touch the top-left corner to open the Overview"
+msgstr "触碰左上角以打开概览"
+
+msgid "Touchpad"
+msgstr "触摸板"
+
+msgid "Touchpad Acceleration"
+msgstr "触摸板加速"
+
+msgid "Traced"
+msgstr "被跟踪"
+
+msgid "Translucent frosted blur for desktop elements"
+msgstr ""
+
+msgid "Trash"
+msgstr "回收站"
+
+msgid "Trash & Temporary Files"
+msgstr "回收站与临时文件"
+
+msgid "Trusted"
+msgstr "已信任"
+
+msgid "Turn Off Screen"
+msgstr "关闭屏幕"
+
+msgid "Turn display off after"
+msgstr ""
+
+msgid "Turn the screen gray once the limit is reached"
+msgstr "达到限额后将屏幕变为灰度"
+
+msgid "Turn these features on and off with keyboard gestures"
+msgstr "通过键盘组合操作开关这些功能"
+
+msgid "Turn these features on and off with the keyboard"
+msgstr "通过键盘开关这些功能"
+
+msgid "Turns off Wi-Fi, Bluetooth and mobile broadband"
+msgstr "关闭无线网络、蓝牙和移动宽带"
+
+msgid "Turns off the display to save power when not in use"
+msgstr ""
+
+msgid "Turns on power saver mode when the battery is low"
+msgstr "电量低时开启省电模式"
+
+msgid "Turns the screen off after this much inactivity"
+msgstr "无操作达到此时长后关闭屏幕"
+
+msgid "Two Finger Push"
+msgstr "双指推动"
+
+msgid "Two Fingers Middle, Three Right"
+msgstr "双指中键、三指右键"
+
+msgid "Two Fingers Right, Three Middle"
+msgstr "双指右键、三指中键"
+
+msgid "Two-Finger Scrolling"
+msgstr "双指滚动"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Type special characters as sequences, e.g. Compose, ', e → é"
+msgstr "通过组合按键输入特殊字符，例如组合键、'、e → é"
+
+msgid "Typing"
+msgstr "打字"
+
+msgid "USAGE"
+msgstr "使用情况"
+
+msgid "USB Protection"
+msgstr "USB 保护"
+
+msgid "Unable to change setting"
+msgstr ""
+
+msgid "Unavailable (PSI cannot be read)"
+msgstr ""
+
+msgid "Under the Pointer"
+msgstr "鼠标指针下"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unknown App"
+msgstr "未知应用"
+
+msgid "Unknown button"
+msgstr "未知按钮"
+
+msgid "Unknown error"
+msgstr "未知错误"
+
+msgid "Unknown printer"
+msgstr "未知打印机"
+
+msgid "Unlink"
+msgstr "解绑"
+
+msgid "Unlock Without Password For"
+msgstr "免密码解锁时长"
+
+msgid "Unmount"
+msgstr ""
+
+msgid "Unmute"
+msgstr ""
+
+msgid "Unread counts on the app's task"
+msgstr "在应用任务上显示未读数量"
+
+msgid "Until"
+msgstr "直到"
+
+msgid "Untitled job"
+msgstr "未命名任务"
+
+msgid "Up"
+msgstr "上"
+
+msgid "Update Every 2 Seconds"
+msgstr "每 2 秒更新"
+
+msgid "Update Every 5 Seconds"
+msgstr "每 5 秒更新"
+
+msgid "Update Every Second"
+msgstr "每秒更新"
+
+msgid "Update frequency"
+msgstr "更新频率"
+
+msgid "Uptime"
+msgstr "运行时间"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "Use My Settings"
+msgstr "使用我的设置"
+
+msgid "Use a modifier: Super, Ctrl or Alt"
+msgstr "请使用 Super、Ctrl 或 Alt 修饰键"
+
+msgid "Use bright colors for bold text"
+msgstr "粗体使用亮色"
+
+msgid "Use the default folder"
+msgstr "使用默认文件夹"
+
+msgid "Use the form 2025-01-31 18:30."
+msgstr "请使用 2025-01-31 18:30 格式。"
+
+msgid "Used"
+msgstr "已用"
+
+msgid "Used before anyone logs in and for new users."
+msgstr "用于登录前和新用户。"
+
+msgid "Used by KDE apps; others read their own settings"
+msgstr "供 KDE 应用使用，其他应用使用各自设置"
+
+msgid "Useful for presentations"
+msgstr "适用于演示"
+
+msgid "User"
+msgstr "用户"
+
+msgid "User settings need the accountsservice daemon."
+msgstr "用户设置需要 accountsservice 服务。"
+
+msgid "Users"
+msgstr "用户"
+
+msgid "VOLUMES"
+msgstr "卷"
+
+msgid "VPN Configurations"
+msgstr "VPN 配置"
+
+msgid "Variable Refresh Rate"
+msgstr "可变刷新率"
+
+msgid "Variant"
+msgstr "变体"
+
+msgid "Vertical BGR"
+msgstr "垂直 BGR"
+
+msgid "Vertical Bar"
+msgstr "竖线"
+
+msgid "Vertical RGB"
+msgstr "垂直 RGB"
+
+msgid "Very Huge"
+msgstr "非常巨大"
+
+msgid "Very Large"
+msgstr "很大"
+
+msgid "Vibrant (Tahoe)"
+msgstr ""
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Video Player"
+msgstr "视频"
+
+msgid "Video Player Settings"
+msgstr "视频设置"
+
+msgid "Video wallpapers for desktop and lockscreen"
+msgstr ""
+
+msgid "Videos"
+msgstr "视频"
+
+msgid "Videos you play appear here."
+msgstr "播放过的视频会出现在这里。"
+
+msgid "View"
+msgstr "视图"
+
+msgid "View Split on Left"
+msgstr "在左侧分屏"
+
+msgid "View Split on Right"
+msgstr "在右侧分屏"
+
+msgid "Violet"
+msgstr "紫罗兰"
+
+msgid "Virtual"
+msgstr "虚拟内存"
+
+msgid "Virtual Desktop Switching Animation"
+msgstr "虚拟桌面切换动画"
+
+msgid "Virtual Desktops"
+msgstr "虚拟桌面"
+
+msgid "Virtual Memory"
+msgstr "虚拟内存"
+
+msgid "Visual Alerts"
+msgstr "视觉提示"
+
+msgid "Visual Bell"
+msgstr "视觉响铃"
+
+msgid "Visual bell"
+msgstr "视觉响铃"
+
+msgid "Visual interface overlay style"
+msgstr ""
+
+msgid "Voice interaction and intelligent assistant capabilities"
+msgstr ""
+
+msgid "Volume"
+msgstr "音量"
+
+msgid "Volume Down"
+msgstr "降低音量"
+
+msgid "Volume Feedback"
+msgstr "音量反馈"
+
+msgid "Volume Mute"
+msgstr "静音"
+
+msgid "Volume Up"
+msgstr "提高音量"
+
+msgid "WPA/WPA2 Personal"
+msgstr "WPA/WPA2 个人"
+
+msgid "WPA3 Personal"
+msgstr "WPA3 个人"
+
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "Waiting and printing documents for this printer."
+msgstr "此打印机正在等待和打印的文档。"
+
+msgid "Waiting for the cloud mount to respond."
+msgstr ""
+
+msgid "Wake Word"
+msgstr ""
+
+msgid "Wakeword (Hey Sayri)"
+msgstr ""
+
+msgid "Wallpaper"
+msgstr "壁纸"
+
+msgid "Web"
+msgstr "网页"
+
+msgid "Week Day"
+msgstr "星期"
+
+msgid "Week Numbers"
+msgstr "周数"
+
+msgid "Wellbeing"
+msgstr "健康使用"
+
+msgid "Wellbeing Isn't Available"
+msgstr "健康使用功能不可用"
+
+msgid "When Plugged In"
+msgstr "接通电源时"
+
+msgid "When Sayri automatically launches"
+msgstr ""
+
+msgid "When the Screen Turns Off"
+msgstr "屏幕关闭时"
+
+msgid "When the shell exits"
+msgstr "Shell 退出时"
+
+msgid "Where"
+msgstr ""
+
+msgid "Where workspaces switch"
+msgstr "工作区切换范围"
+
+msgid "Whisper speech recognition model size"
+msgstr ""
+
+msgid "Wi-Fi"
+msgstr "无线网络"
+
+msgid "Wi-Fi settings need NetworkManager and its nmcli tool."
+msgstr "无线网络设置需要 NetworkManager 和 nmcli 工具。"
+
+msgid "Window"
+msgstr "窗口"
+
+msgid "Window Decorations"
+msgstr "窗口装饰"
+
+msgid "Window Focus"
+msgstr "窗口焦点"
+
+msgid "Window Jelly & Wobbly Effect"
+msgstr ""
+
+msgid "Window Management"
+msgstr "窗口管理"
+
+msgid "Window Menu"
+msgstr "窗口菜单"
+
+msgid "Window Open/Close Animation"
+msgstr "窗口打开/关闭动画"
+
+msgid "Window Title"
+msgstr "窗口标题"
+
+msgid "Windowing System"
+msgstr "窗口系统"
+
+msgid "Windows"
+msgstr "窗口"
+
+msgid "Windows on All Desktops"
+msgstr "所有桌面的窗口"
+
+msgid "Windows on the Current Desktop"
+msgstr "当前桌面的窗口"
+
+msgid "Wired"
+msgstr "有线网络"
+
+msgid "Wobble window when maximizing or unmaximizing"
+msgstr ""
+
+msgid "Wobbly window animations on drag and maximize"
+msgstr ""
+
+msgid "Workspaces"
+msgstr "工作区"
+
+msgid "Write/s"
+msgstr "写入/秒"
+
+msgid "Writes/s"
+msgstr "写入次数/秒"
+
+msgid "Yellow"
+msgstr "黄色"
+
+msgid "You don't have permission to quit this process. It belongs to another user."
+msgstr "你无权结束此进程，它属于其他用户。"
+
+msgid "You'll need to pair it again to use it with this computer."
+msgstr "再次使用此设备时需要重新配对。"
+
+msgid "Your Account"
+msgstr "你的账户"
+
+msgid "Your computer will no longer join this network automatically, and its password is removed."
+msgstr "计算机将不再自动连接此网络，其密码也会被删除。"
+
+msgid "Zombie"
+msgstr "僵尸进程"
+
+msgid "Zoom"
+msgstr "缩放"
+
+msgid "Zoom & Colors"
+msgstr "缩放与颜色"
+
+msgid "Zoom In (+)"
+msgstr "放大（+）"
+
+msgid "Zoom Out (−)"
+msgstr "缩小（−）"
+
+msgid "[Process completed]"
+msgstr "[进程已结束]"
+
+msgid "available"
+msgstr ""
+
+msgid "does not exist."
+msgstr ""
+
+msgid "item"
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "kpackagetool6 isn't installed."
+msgstr ""
+
+msgid "macOS 26 Tahoe (Default)"
+msgstr "macOS 26 Tahoe（默认）"
+
+msgid "macOS 27 Golden Gate"
+msgstr "macOS 27 Golden Gate"
+
+msgid "macOS Fullscreen Spaces"
+msgstr ""
+
+msgid "macOS Keyboard Remap (Cmd as Ctrl)"
+msgstr ""
+
+msgid "macOS Wallpaper Collection"
+msgstr ""
+
+msgid "not available"
+msgstr "不可用"
+
+msgid "remaining"
+msgstr ""
+
+msgid "timedated is not available"
+msgstr "timedated 服务不可用"
+
+msgid "used"
+msgstr ""
+
+msgid "“Basic” follows the light or dark appearance."
+msgstr "“基础”配色跟随浅色或深色外观。"
+
+msgctxt "prefix"
+msgid "Couldn't change “"
+msgstr "无法更改“"
+
+msgctxt "prefix"
+msgid "Couldn't join “"
+msgstr "无法加入“"
+
+msgctxt "prefix"
+msgid "Connected to “"
+msgstr "已连接到“"
+
+msgctxt "prefix"
+msgid "Discoverable as “"
+msgstr "可被发现为“"
+
+msgctxt "prefix"
+msgid "Enter the password for “"
+msgstr "请输入密码：“"
+
+msgctxt "prefix"
+msgid "Forget “"
+msgstr "忘记“"
+
+msgctxt "prefix"
+msgid "Remove “"
+msgstr "移除“"
+
+msgctxt "prefix"
+msgid "Built-in display · "
+msgstr "内置显示器 · "
+
+msgctxt "prefix"
+msgid "Reverting in "
+msgstr "距离还原还有 "
+
+msgctxt "prefix"
+msgid "Error: "
+msgstr "错误："
+
+msgctxt "prefix"
+msgid "Every "
+msgstr "每隔 "
+
+msgctxt "prefix"
+msgid "Shortcuts: "
+msgstr "快捷键："
+
+msgctxt "prefix"
+msgid "Desktop "
+msgstr "桌面 "
+
+msgctxt "suffix"
+msgid " — Settings"
+msgstr " — 系统设置"
+
+msgctxt "suffix"
+msgid " — Recommended"
+msgstr " — 推荐"
+
+msgctxt "suffix"
+msgid " · Administrator"
+msgstr " · 管理员"
+
+msgctxt "suffix"
+msgid " · Standard account"
+msgstr " · 标准账户"
+
+msgctxt "suffix"
+msgid " · not available"
+msgstr " · 不可用"
+
+msgctxt "suffix"
+msgid " remaining"
+msgstr " 剩余"
+
+msgctxt "suffix"
+msgid "% battery"
+msgstr "% 电量"
+
+msgctxt "suffix"
+msgid " seconds."
+msgstr " 秒。"
+
+msgctxt "suffix"
+msgid " seconds"
+msgstr " 秒"
+
+msgctxt "suffix"
+msgid " second"
+msgstr " 秒"
+
+msgctxt "suffix"
+msgid " minutes"
+msgstr " 分钟"
+
+msgctxt "suffix"
+msgid " minute"
+msgstr " 分钟"
+
+msgctxt "suffix"
+msgid " hours"
+msgstr " 小时"
+
+msgctxt "suffix"
+msgid " hour"
+msgstr " 小时"
+
+msgctxt "suffix"
+msgid " days"
+msgstr " 天"
+
+msgctxt "suffix"
+msgid " day"
+msgstr " 天"
+
+msgctxt "suffix"
+msgid " lines"
+msgstr " 行"

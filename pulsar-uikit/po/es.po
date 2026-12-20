@@ -1,0 +1,4486 @@
+# Pulsar OS - uikit and stock application strings (es).
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-uikit 0.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " (Exited)"
+msgstr " (finalizado)"
+
+msgid " Photo"
+msgstr ""
+
+msgid " Photos"
+msgstr ""
+
+msgid " Result"
+msgstr ""
+
+msgid " Results"
+msgstr ""
+
+msgid " dropped frames"
+msgstr ""
+
+msgid " left"
+msgstr ""
+
+msgid " photos"
+msgstr ""
+
+msgid " pixels"
+msgstr ""
+
+msgid " seconds"
+msgstr " segundos"
+
+msgid " — Settings"
+msgstr ""
+
+msgid "% Memory"
+msgstr "% de memoria"
+
+msgid "1 photo"
+msgstr ""
+
+msgid "100%"
+msgstr ""
+
+msgid "32-bit"
+msgstr "32 bits"
+
+msgid "64-bit"
+msgstr "64 bits"
+
+msgid "A dark box behind each line"
+msgstr ""
+
+msgid "A lens follows the pointer"
+msgstr ""
+
+msgid "A paused printer keeps jobs in the queue"
+msgstr "Una impresora en pausa mantiene los trabajos en la cola"
+
+msgid "A reminder when the limit is reached"
+msgstr ""
+
+msgid "A settings change is still pending"
+msgstr "Todavía hay un cambio de ajustes pendiente"
+
+msgid "AI Model"
+msgstr "Modelo de IA"
+
+msgid "AM / PM"
+msgstr ""
+
+msgid "API Base URL"
+msgstr "URL de la API"
+
+msgid "API Key"
+msgstr "Clave de API"
+
+msgid "Aborted"
+msgstr "Cancelado"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Accent Color"
+msgstr "Color de acento"
+
+msgid "Accept New Jobs"
+msgstr "Aceptar nuevos trabajos"
+
+msgid "Accessibility"
+msgstr "Accesibilidad"
+
+msgid "Accessibility Menu"
+msgstr "Menú de accesibilidad"
+
+msgid "Accessibility Notice"
+msgstr "Aviso de accesibilidad"
+
+msgid "Account"
+msgstr ""
+
+msgid "Account Type"
+msgstr ""
+
+msgid "Accounts Service Isn't Running"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Active Processes"
+msgstr "Procesos activos"
+
+msgid "Active Screen Edges"
+msgstr "Bordes activos de pantalla"
+
+msgid "Active accounts synced on this computer."
+msgstr "Cuentas activas sincronizadas en este equipo."
+
+msgid "Active synchronized accounts on this computer."
+msgstr "Cuentas activas sincronizadas en este equipo."
+
+msgid "Activity Tracking"
+msgstr ""
+
+msgid "Adaptive"
+msgstr ""
+
+msgid "Adaptive (Smooth macOS)"
+msgstr "Adaptativa (Fluida estilo macOS)"
+
+msgid "Add"
+msgstr "Añadir"
+
+msgid "Add Application…"
+msgstr "Añadir aplicación…"
+
+msgid "Add Button…"
+msgstr "Añadir botón…"
+
+msgid "Add Custom Shortcut"
+msgstr "Añadir atajo personalizado"
+
+msgid "Add Folder to Library…"
+msgstr ""
+
+msgid "Add Folder…"
+msgstr "Añadir carpeta…"
+
+msgid "Add Input Source…"
+msgstr "Añadir fuente de entrada…"
+
+msgid "Add Layout…"
+msgstr "Añadir distribución…"
+
+msgid "Add Picture…"
+msgstr "Añadir imagen…"
+
+msgid "Add Shortcut…"
+msgstr "Añadir atajo…"
+
+msgid "Add Subtitle File…"
+msgstr ""
+
+msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
+msgstr ""
+
+msgid "Adjust opacity, corner radius and shadows"
+msgstr "Ajustar opacidad, radio de esquinas y sombras"
+
+msgid "Adjusts to the light around you"
+msgstr "Se ajusta a la luz de tu entorno"
+
+msgid "Administrator"
+msgstr ""
+
+msgid "Adwaita (GNOME)"
+msgstr "Adwaita (GNOME)"
+
+msgid "After the screen has been idle"
+msgstr ""
+
+msgid "After this much inactivity"
+msgstr ""
+
+msgid "Airplane Mode"
+msgstr "Modo avión"
+
+msgid "Alert Sounds"
+msgstr "Sonidos de alerta"
+
+msgid "All Displays"
+msgstr "Todas las pantallas"
+
+msgid "All Files"
+msgstr "Todos los archivos"
+
+msgid "All Processes"
+msgstr "Todos los procesos"
+
+msgid "All Screens"
+msgstr ""
+
+msgid "All Videos"
+msgstr ""
+
+msgid "All files"
+msgstr ""
+
+msgid "All items in the Trash are permanently deleted."
+msgstr ""
+
+msgid "All on the Left"
+msgstr "Todo a la izquierda"
+
+msgid "Allows raising the volume above 100%; may distort the sound"
+msgstr "Permite subir el volumen por encima del 100 %; puede distorsionar el sonido"
+
+msgid "Alternate Characters Key"
+msgstr "Tecla de caracteres alternativos"
+
+msgid "Always Listening"
+msgstr "Siempre escuchando"
+
+msgid "Always On"
+msgstr ""
+
+msgid "Always Show Scrollbars"
+msgstr "Mostrar siempre las barras de desplazamiento"
+
+msgid "Always show the accessibility menu in the top bar"
+msgstr "Mostrar siempre el menú de accesibilidad en la barra superior"
+
+msgid "Animated & Video Wallpaper"
+msgstr "Fondo animado y vídeo"
+
+msgid "Anti-Aliasing"
+msgstr ""
+
+msgid "App Notifications"
+msgstr "Notificaciones de aplicaciones"
+
+msgid "App Search"
+msgstr "Búsqueda de aplicaciones"
+
+msgid "App Switching"
+msgstr "Cambio de aplicaciones"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Apple iCloud Drive (Pulsar Cloud)"
+msgstr "Apple iCloud Drive (Pulsar Cloud)"
+
+msgid "Apple-like fluid cursor glide physics"
+msgstr "Física de deslizamiento fluido estilo macOS"
+
+msgid "Application Progress"
+msgstr ""
+
+msgid "Application Style"
+msgstr ""
+
+msgid "Applications"
+msgstr "Aplicaciones"
+
+msgid "Applications listed here run when you log in. System entries come from /etc/xdg/autostart."
+msgstr "Las aplicaciones de esta lista se ejecutan al iniciar sesión. Las entradas del sistema provienen de /etc/xdg/autostart."
+
+msgid "Applications pick up font changes when they start."
+msgstr ""
+
+msgid "Applications that start when you sign in, from the user and system autostart folders."
+msgstr "Aplicaciones que se inician al entrar, desde las carpetas de inicio automático del usuario y del sistema."
+
+msgid "Applications use these folders for documents, music and pictures."
+msgstr "Las aplicaciones usan estas carpetas para documentos, música e imágenes."
+
+msgid "Applies colours, icons, Plasma style and cursors together"
+msgstr "Aplica juntos los colores, los iconos, el estilo de Plasma y los cursores"
+
+msgid "Applies to every desktop; Plasma's lock screen keeps its own wallpaper."
+msgstr ""
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgid "Apps can be turned off individually."
+msgstr "Las aplicaciones se pueden desactivar individualmente."
+
+msgid "Apps can determine where you are, with your permission"
+msgstr ""
+
+msgid "Apps can use the camera"
+msgstr ""
+
+msgid "Apps can use the microphone"
+msgstr ""
+
+msgid "Apps on All Workspaces"
+msgstr "Aplicaciones en todos los espacios de trabajo"
+
+msgid "Apps on the Current Workspace"
+msgstr "Aplicaciones en el espacio de trabajo actual"
+
+msgid "Arrangement"
+msgstr "Disposición"
+
+msgid "Ask before closing"
+msgstr ""
+
+msgid "Ask what to do when a disc or camera is connected"
+msgstr "Preguntar qué hacer al conectar un disco o una cámara"
+
+msgid "Assistant Voice"
+msgstr "Voz del asistente"
+
+msgid "Attach Modal Dialogs"
+msgstr "Fijar los diálogos modales"
+
+msgid "Audible Bell"
+msgstr ""
+
+msgid "Aurorae themes need the Aurorae plugin"
+msgstr "Los temas Aurorae necesitan el complemento Aurorae"
+
+msgid "Auto"
+msgstr "Automático"
+
+msgid "Auto-Join"
+msgstr "Unirse automáticamente"
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Automatic (PAC File)"
+msgstr "Automático (archivo PAC)"
+
+msgid "Automatic Brightness"
+msgstr "Brillo automático"
+
+msgid "Automatic Date & Time"
+msgstr ""
+
+msgid "Automatic Login"
+msgstr ""
+
+msgid "Automatic Power Saver"
+msgstr "Ahorro de energía automático"
+
+msgid "Automatic Problem Reporting"
+msgstr ""
+
+msgid "Automatic Proxy"
+msgstr "Proxy automático"
+
+msgid "Automatic Screen Lock"
+msgstr ""
+
+msgid "Automatic Suspend When Inactive"
+msgstr "Suspender automáticamente por inactividad"
+
+msgid "Automatic Suspend When Plugged In"
+msgstr "Suspensión automática con corriente"
+
+msgid "Automatic Suspend on Battery"
+msgstr "Suspensión automática con batería"
+
+msgid "Automatic Time Zone"
+msgstr ""
+
+msgid "Automatically Delete Temporary Files"
+msgstr ""
+
+msgid "Automatically Delete Trash Content"
+msgstr ""
+
+msgid "Automatically Open Media"
+msgstr "Abrir medios automáticamente"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Available cache (estimate)"
+msgstr "Caché disponible (estimación)"
+
+msgid "Back"
+msgstr ""
+
+msgid "Back (Alt+←)"
+msgstr "Atrás (Alt+←)"
+
+msgid "Back to Library (Esc)"
+msgstr ""
+
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Backspace"
+msgstr "Retroceso"
+
+msgid "Badges"
+msgstr ""
+
+msgid "Badges in the Task Manager"
+msgstr ""
+
+msgid "Balance"
+msgstr "Equilibrio"
+
+msgid "Balanced"
+msgstr "Equilibrado"
+
+msgid "Basic"
+msgstr ""
+
+msgid "Basic Settings"
+msgstr ""
+
+msgid "Battery"
+msgstr "Batería"
+
+msgid "Battery Health"
+msgstr "Salud de la batería"
+
+msgid "Bell"
+msgstr ""
+
+msgid "Blank Screen Delay"
+msgstr ""
+
+msgid "Blink"
+msgstr ""
+
+msgid "Block"
+msgstr ""
+
+msgid "Blocked"
+msgstr ""
+
+msgid "Blocks new USB devices while the screen is locked"
+msgstr ""
+
+msgid "Blue"
+msgstr "Azul"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Bluetooth Isn't Available"
+msgstr ""
+
+msgid "Bluetooth service not available"
+msgstr ""
+
+msgid "Border Size"
+msgstr "Tamaño del borde"
+
+msgid "Borders"
+msgstr "Bordes"
+
+msgid "Bottom Center"
+msgstr ""
+
+msgid "Bottom Half"
+msgstr "Mitad inferior"
+
+msgid "Bottom Left"
+msgstr ""
+
+msgid "Bottom Right"
+msgstr ""
+
+msgid "Bounce Keys"
+msgstr "Teclas rebote"
+
+msgid "Break Reminders"
+msgstr ""
+
+msgid "Breeze, Oxygen and other decoration plugins; Aurorae themes need the Aurorae plugin"
+msgstr ""
+
+msgid "Brightness"
+msgstr "Brillo"
+
+msgid "Built-in Display"
+msgstr "Pantalla integrada"
+
+msgid "Built-in display · "
+msgstr "Pantalla integrada · "
+
+msgid "Button Tooltips"
+msgstr "Descripciones emergentes de los botones"
+
+msgid "Buttons"
+msgstr ""
+
+msgid "Bytes Read"
+msgstr "Bytes leídos"
+
+msgid "Bytes Written"
+msgstr "Bytes escritos"
+
+msgid "COMMAND"
+msgstr "COMANDO"
+
+msgid "CORES"
+msgstr "NÚCLEOS"
+
+msgid "CPU LOAD"
+msgstr "CARGA DE CPU"
+
+msgid "CPU Time"
+msgstr "Tiempo de CPU"
+
+msgid "CUPS refused the request."
+msgstr ""
+
+msgid "Cable unplugged"
+msgstr "Cable desconectado"
+
+msgid "Cached"
+msgstr ""
+
+msgid "Cached Files"
+msgstr "Archivos en caché"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Camera & Microphone"
+msgstr ""
+
+msgid "Camera Access"
+msgstr ""
+
+msgid "Can't be played"
+msgstr ""
+
+msgid "Can't install the script"
+msgstr "No se puede instalar el script"
+
+msgid "Can't open this image"
+msgstr ""
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancel All Jobs"
+msgstr "Cancelar todos los trabajos"
+
+msgid "Cancel Job"
+msgstr "Cancelar trabajo"
+
+msgid "Cancel Jobs"
+msgstr "Cancelar trabajos"
+
+msgid "Cancel all jobs for “"
+msgstr "Cancelar todos los trabajos de «"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Cannot write configuration file"
+msgstr "No se puede escribir el archivo de configuración"
+
+msgid "Caps Lock"
+msgstr "Bloq Mayús"
+
+msgid "Center"
+msgstr ""
+
+msgid "Center New Windows"
+msgstr "Centrar las ventanas nuevas"
+
+msgid "Centered"
+msgstr "Centrado"
+
+msgid "Change"
+msgstr ""
+
+msgid "Change Picture…"
+msgstr ""
+
+msgid "Change it with “passwd” in a terminal"
+msgstr ""
+
+msgid "Change the system language?"
+msgstr ""
+
+msgid "Changes are kept only if you confirm them."
+msgstr "Los cambios solo se conservan si los confirmas."
+
+msgid "Change…"
+msgstr ""
+
+msgid "Characters per second"
+msgstr ""
+
+msgid "Charge Cycles"
+msgstr "Ciclos de carga"
+
+msgid "Charging"
+msgstr "Cargando"
+
+msgid "Choose Location…"
+msgstr "Elegir ubicación…"
+
+msgid "Choose Video…"
+msgstr "Elegir vídeo…"
+
+msgid "Choose between Tahoe vibrancy and classic frosted blur"
+msgstr "Elegir entre la vivacidad de Tahoe y el difuminado clásico"
+
+msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
+msgstr "Elegir entre macOS 26 Tahoe (Predeterminado) y macOS 27 Golden Gate"
+
+msgid "Choose…"
+msgstr "Elegir…"
+
+msgid "Classic (Frosted)"
+msgstr "Clásico (Esmerilado)"
+
+msgid "Clear History"
+msgstr "Borrar historial"
+
+msgid "Clear History…"
+msgstr "Borrar historial…"
+
+msgid "Clear Library"
+msgstr ""
+
+msgid "Clear Scrollback"
+msgstr ""
+
+msgid "Clear Tags"
+msgstr "Borrar etiquetas"
+
+msgid "Clear file history?"
+msgstr "¿Borrar el historial de archivos?"
+
+msgid "Clearing the library never deletes files. Favorites are remembered either way."
+msgstr ""
+
+msgid "Click by resting the pointer"
+msgstr "Hacer clic apoyando el puntero"
+
+msgid "Click to Focus"
+msgstr "Clic para enfocar"
+
+msgid "Clicking"
+msgstr "Clic"
+
+msgid "Clicking Files and Folders"
+msgstr ""
+
+msgid "Clock & Calendar"
+msgstr ""
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Close Window"
+msgstr "Cerrar ventana"
+
+msgid "Close if the shell exited cleanly"
+msgstr ""
+
+msgid "Close on Double-Click of the Window Menu"
+msgstr "Cerrar al hacer doble clic en el menú de la ventana"
+
+msgid "Close on the Left"
+msgstr "Cerrar a la izquierda"
+
+msgid "Close the tab"
+msgstr ""
+
+msgid "Closing it will terminate the running processes in it."
+msgstr ""
+
+msgid "Closing the Lid"
+msgstr ""
+
+msgid "Cloud"
+msgstr "Cuentas en línea"
+
+msgid "Cloud Drives (Pulsar Cloud / Rclone)"
+msgstr "Unidades en la Nube (Pulsar Cloud / Rclone)"
+
+msgid "Cloud Storage"
+msgstr "Cuentas en línea"
+
+msgid "Color Blindness Correction"
+msgstr ""
+
+msgid "Color Scheme"
+msgstr "Esquema de colores"
+
+msgid "Color Temperature"
+msgstr "Temperatura de color"
+
+msgid "Colors"
+msgstr ""
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Completed"
+msgstr "Completado"
+
+msgid "Compose Key"
+msgstr "Tecla de composición"
+
+msgid "Compositor effects KWin runs while drawing windows. Turning one off frees GPU time."
+msgstr "Efectos del compositor que KWin ejecuta al dibujar las ventanas. Desactivar uno libera tiempo de GPU."
+
+msgid "Compress"
+msgstr "Comprimir a ZIP"
+
+msgid "Compress Selection"
+msgstr "Comprimir selección a ZIP"
+
+msgid "Compressing…"
+msgstr "Comprimiendo…"
+
+msgid "Computer"
+msgstr "Ordenador"
+
+msgid "Configuration URL"
+msgstr "URL de configuración"
+
+msgid "Configure"
+msgstr "Configurar"
+
+msgid "Configure size, media controls and behavior"
+msgstr "Configurar tamaño, controles multimedia y comportamiento"
+
+msgid "Configure your service accounts and cloud storage to sync your data."
+msgstr "Configura tus cuentas de servicios y almacenamiento en la nube para sincronizar tus datos."
+
+msgid "Configure…"
+msgstr "Configurar…"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Connect automatically"
+msgstr "Conectar automáticamente"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Connected to “"
+msgstr "Conectado a «"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Constant"
+msgstr ""
+
+msgid "Context Help"
+msgstr "Ayuda contextual"
+
+msgid "Continue Watching"
+msgstr ""
+
+msgid "Control the pointer with the keypad"
+msgstr "Controlar el puntero con el teclado numérico"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Copy Command"
+msgstr "Copiar comando"
+
+msgid "Copy Details"
+msgstr ""
+
+msgid "Copy Link"
+msgstr ""
+
+msgid "Copy PID"
+msgstr "Copiar PID"
+
+msgid "Copy Path"
+msgstr "Copiar ruta"
+
+msgid "Copy System Details"
+msgstr "Copiar detalles del sistema"
+
+msgid "Copying files and downloads show their progress"
+msgstr ""
+
+msgid "Copying items…"
+msgstr "Copiando elementos…"
+
+msgid "Corner Push"
+msgstr "Empuje desde la esquina"
+
+msgid "Corporate Exchange and Office 365 server"
+msgstr "Servidor corporativo Exchange y Office 365"
+
+msgid "Corporate and institutional networks"
+msgstr "Redes corporativas e institucionales"
+
+msgid "Could not safely operate on the target process; no signal was sent"
+msgstr "No se pudo operar de forma segura sobre el proceso de destino; no se envió ninguna señal"
+
+msgid "Couldn't add the login item"
+msgstr "No se pudo añadir el elemento de inicio"
+
+msgid "Couldn't apply the display settings"
+msgstr "No se pudieron aplicar los ajustes de pantalla"
+
+msgid "Couldn't cancel the job"
+msgstr ""
+
+msgid "Couldn't change Bluetooth"
+msgstr ""
+
+msgid "Couldn't change Wi-Fi"
+msgstr "No se pudo cambiar el Wi-Fi"
+
+msgid "Couldn't change automatic login"
+msgstr ""
+
+msgid "Couldn't change automatic time"
+msgstr ""
+
+msgid "Couldn't change the default app"
+msgstr "No se pudo cambiar la aplicación predeterminada"
+
+msgid "Couldn't change the language"
+msgstr ""
+
+msgid "Couldn't change the power mode"
+msgstr "No se pudo cambiar el modo de energía"
+
+msgid "Couldn't change the printer"
+msgstr "No se pudo cambiar la impresora"
+
+msgid "Couldn't change the system language"
+msgstr ""
+
+msgid "Couldn't change the time zone"
+msgstr ""
+
+msgid "Couldn't change the wired connection"
+msgstr "No se pudo cambiar la conexión por cable"
+
+msgid "Couldn't change your name"
+msgstr ""
+
+msgid "Couldn't change your picture"
+msgstr ""
+
+msgid "Couldn't change “"
+msgstr "No se pudo cambiar «"
+
+msgid "Couldn't connect"
+msgstr ""
+
+msgid "Couldn't disconnect"
+msgstr "No se pudo desconectar"
+
+msgid "Couldn't empty the Trash"
+msgstr ""
+
+msgid "Couldn't forget the network"
+msgstr "No se pudo olvidar la red"
+
+msgid "Couldn't import the VPN"
+msgstr "No se pudo importar la VPN"
+
+msgid "Couldn't install the script"
+msgstr "No se pudo instalar el script"
+
+msgid "Couldn't list time zones"
+msgstr ""
+
+msgid "Couldn't pair"
+msgstr ""
+
+msgid "Couldn't remove the VPN"
+msgstr "No se pudo eliminar la VPN"
+
+msgid "Couldn't remove the device"
+msgstr ""
+
+msgid "Couldn't rename the device"
+msgstr "No se pudo cambiar el nombre del dispositivo"
+
+msgid "Couldn't restore the display settings"
+msgstr "No se pudieron restaurar los ajustes de pantalla"
+
+msgid "Couldn't set the time"
+msgstr ""
+
+msgid "Critical"
+msgstr "Crítica"
+
+msgid "Critical Notifications in Do Not Disturb"
+msgstr ""
+
+msgid "Ctrl+= and Ctrl+- change it too"
+msgstr ""
+
+msgid "Current default"
+msgstr "Predeterminado actual"
+
+msgid "Cursor"
+msgstr "Cursor"
+
+msgid "Cursor Blinking"
+msgstr "Parpadeo del cursor"
+
+msgid "Cursor Size"
+msgstr "Tamaño del cursor"
+
+msgid "Custom Shortcuts"
+msgstr "Atajos personalizados"
+
+msgid "Custom Times"
+msgstr ""
+
+msgid "Custom shortcut"
+msgstr "Atajo personalizado"
+
+msgid "Cut"
+msgstr "Cortar"
+
+msgid "DISK ACTIVITY"
+msgstr "ACTIVIDAD DE DISCO"
+
+msgid "Daily Limit"
+msgstr ""
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Data read/s"
+msgstr "Datos leídos/s"
+
+msgid "Data written/s"
+msgstr "Datos escritos/s"
+
+msgid "Date"
+msgstr ""
+
+msgid "Date & Time"
+msgstr "Fecha y hora"
+
+msgid "Date Created"
+msgstr "Fecha de creación"
+
+msgid "Date Modified"
+msgstr "Fecha de modificación"
+
+msgid "Dates, times, numbers and currency"
+msgstr ""
+
+msgid "Dead"
+msgstr "Terminado"
+
+msgid "Decoration"
+msgstr "Decoración"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Default (24)"
+msgstr "Predeterminado (24)"
+
+msgid "Default (24px)"
+msgstr "Por defecto (24px)"
+
+msgid "Default (monospace)"
+msgstr ""
+
+msgid "Default Apps"
+msgstr "Aplicaciones predeterminadas"
+
+msgid "Default Printer"
+msgstr "Impresora predeterminada"
+
+msgid "Delay Until Repeat"
+msgstr "Retardo antes de repetir"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete After"
+msgstr ""
+
+msgid "Delete Immediately…"
+msgstr "Eliminar inmediatamente…"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Desktop Effects"
+msgstr "Efectos de escritorio"
+
+msgid "Desktop Experience & macOS Style"
+msgstr "Experiencia de escritorio y estilo macOS"
+
+msgid "Desktop Folder"
+msgstr ""
+
+msgid "Desktop Zoom"
+msgstr "Zoom del escritorio"
+
+msgid "Desktops"
+msgstr ""
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Detect Automatically"
+msgstr "Detectar automáticamente"
+
+msgid "Device Name"
+msgstr "Nombre del dispositivo"
+
+msgid "Devices"
+msgstr "Dispositivos"
+
+msgid "Devices appear here when they are in pairing mode."
+msgstr ""
+
+msgid "Diagnostics"
+msgstr ""
+
+msgid "Dialogs move with their parent window"
+msgstr "Los diálogos se mueven con su ventana principal"
+
+msgid "Dim Screen"
+msgstr "Atenuar la pantalla"
+
+msgid "Dim screen when inactive"
+msgstr "Atenuar pantalla por inactividad"
+
+msgid "Disable While Typing"
+msgstr "Desactivar al escribir"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Discharging"
+msgstr "Descargando"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Disconnected"
+msgstr "Desconectado"
+
+msgid "Discovering"
+msgstr ""
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "Disk Capacity"
+msgstr "Capacidad del disco"
+
+msgid "Disk Read"
+msgstr "Lectura de disco"
+
+msgid "Disk Written"
+msgstr "Escritura de disco"
+
+msgid "Display"
+msgstr "Pantalla"
+
+msgid "Display controller"
+msgstr "Controlador de pantalla"
+
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr "Los ajustes de pantalla necesitan el compositor de GNOME (Mutter)."
+
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr "Los ajustes de pantalla necesitan KScreen (kscreen-doctor)."
+
+msgid "Displays"
+msgstr "Pantallas"
+
+msgid "Displays are arranged side by side in the order shown."
+msgstr "Las pantallas se colocan una al lado de otra en el orden mostrado."
+
+msgid "Do Not Disturb"
+msgstr "No molestar"
+
+msgid "Do Not Disturb While Screens Are Mirrored"
+msgstr ""
+
+msgid "Do Nothing"
+msgstr ""
+
+msgid "Do not start automatically"
+msgstr "No iniciar automáticamente"
+
+msgid "Do you want to close this tab?"
+msgstr ""
+
+msgid "Do you want to close this window?"
+msgstr ""
+
+msgid "Do you want to force quit “{name}”?"
+msgstr "¿Quieres forzar la finalización de «{name}»?"
+
+msgid "Do you want to quit “{name}”?"
+msgstr "¿Quieres finalizar «{name}»?"
+
+msgid "Document Text"
+msgstr "Texto del documento"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Don't close the tab"
+msgstr ""
+
+msgid "Double-Click Delay"
+msgstr "Retardo del doble clic"
+
+msgid "Double-Click Titlebar"
+msgstr "Doble clic en la barra de título"
+
+msgid "Double-clicking the window menu button closes the window"
+msgstr "Hacer doble clic en el botón del menú de la ventana la cierra"
+
+msgid "Double-tap and hold to drag"
+msgstr "Toca dos veces y mantén para arrastrar"
+
+msgid "Down"
+msgstr "Abajo"
+
+msgid "Download Collection…"
+msgstr "Descargar colección…"
+
+msgid "Download completed!"
+msgstr "¡Descarga completada!"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "Drag Lock"
+msgstr "Bloqueo de arrastre"
+
+msgid "Drag a window against the left or right edge to fill that half"
+msgstr ""
+
+msgid "Drag a window against the top edge to maximize it"
+msgstr ""
+
+msgid "Drag windows against the top, left, and right screen edges to resize them"
+msgstr "Arrastra las ventanas contra los bordes superior, izquierdo y derecho de la pantalla para redimensionarlas"
+
+msgid "Drives that were mounted before"
+msgstr ""
+
+msgid "Drop images or folders here, or import them."
+msgstr ""
+
+msgid "Dropbox (Pulsar Cloud)"
+msgstr "Dropbox (Pulsar Cloud)"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Dynamic"
+msgstr "Dinámicos"
+
+msgid "Dynamic island and drop shelf in top bar"
+msgstr "Isla dinámica y estante de archivos en la barra superior"
+
+msgid "Dynamic visual configurator with Liquid Glass interface without terminal"
+msgstr "Configurador visual dinámico con interfaz Liquid Glass sin terminal"
+
+msgid "Dynamic visual setup with Liquid Glass UI without terminal"
+msgstr "Configurador visual dinámico con interfaz Liquid Glass sin terminal"
+
+msgid "Dynamic workspaces are removed when empty"
+msgstr "Los espacios de trabajo dinámicos se eliminan cuando están vacíos"
+
+msgid "Each screen keeps its own focused window"
+msgstr ""
+
+msgid "Edge Scrolling"
+msgstr "Desplazamiento por bordes"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit Shortcut"
+msgstr "Editar atajo"
+
+msgid "Effects marked by the system as required are always on."
+msgstr "Los efectos que el sistema marca como necesarios siempre están activados."
+
+msgid "Eject"
+msgstr "Expulsar"
+
+msgid "Elevated"
+msgstr "Elevada"
+
+msgid "Empty"
+msgstr "Vacío"
+
+msgid "Empty Trash"
+msgstr "Vaciar papelera"
+
+msgid "Empty Trash…"
+msgstr ""
+
+msgid "Empty the Trash?"
+msgstr ""
+
+msgid "Enable Sayri Voice Assistant"
+msgstr "Activar asistente de voz Sayri"
+
+msgid "Enable by Keyboard"
+msgstr "Activar con el teclado"
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Enter Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "Enter the password for “"
+msgstr "Introduce la contraseña de «"
+
+msgid "Enterprise Login (Kerberos)"
+msgstr "Inicio de Sesión Empresarial (Kerberos)"
+
+msgid "Enterprise network"
+msgstr "Red empresarial"
+
+msgid "Entire Screen"
+msgstr "Toda la pantalla"
+
+msgid "Error: "
+msgstr "Error: "
+
+msgid "Every 2 Seconds"
+msgstr "Cada 2 segundos"
+
+msgid "Every 5 Seconds"
+msgstr "Cada 5 segundos"
+
+msgid "Every Second"
+msgstr "Cada segundo"
+
+msgid "Exclude From Capture"
+msgstr "Excluir de la captura"
+
+msgid "Exit Fullscreen"
+msgstr "Salir de pantalla completa"
+
+msgid "External Devices"
+msgstr "Dispositivos externos"
+
+msgid "Extra Large"
+msgstr ""
+
+msgid "Extract Here"
+msgstr "Descomprimir aquí"
+
+msgid "Extract to Subfolder"
+msgstr "Descomprimir en subcarpeta"
+
+msgid "Extracting…"
+msgstr "Descomprimiendo…"
+
+msgid "Eyesight Breaks"
+msgstr ""
+
+msgid "Eyesight Reminders"
+msgstr ""
+
+msgid "FTP Proxy"
+msgstr "Proxy FTP"
+
+msgid "Failed to eject"
+msgstr "Error al expulsar"
+
+msgid "Failed to start downloader"
+msgstr "Error al iniciar la descarga"
+
+msgid "Faster movements travel further"
+msgstr "Los movimientos rápidos recorren más distancia"
+
+msgid "Favorite"
+msgstr ""
+
+msgid "Favorite (F)"
+msgstr ""
+
+msgid "Favorites"
+msgstr "Favoritos"
+
+msgid "File History"
+msgstr ""
+
+msgid "File Indexing"
+msgstr ""
+
+msgid "File Search"
+msgstr ""
+
+msgid "File name:"
+msgstr "Nombre del archivo:"
+
+msgid "Files"
+msgstr "Archivos"
+
+msgid "Files in these folders appear in search results."
+msgstr "Los archivos de estas carpetas aparecen en los resultados de búsqueda."
+
+msgid "Files, Calendars, Contacts and Tasks"
+msgstr "Archivos, Calendarios, Contactos y Tareas"
+
+msgid "Find files by name in KRunner and Dolphin"
+msgstr ""
+
+msgid "Firmware Version"
+msgstr "Versión del firmware"
+
+msgid "First Day of the Week"
+msgstr ""
+
+msgid "Fit"
+msgstr ""
+
+msgid "Fixed Number"
+msgstr "Número fijo"
+
+msgid "Fixed Width"
+msgstr ""
+
+msgid "Flash Area"
+msgstr "Zona de destello"
+
+msgid "Flash the screen for alert sounds"
+msgstr "Destellar la pantalla con los sonidos de alerta"
+
+msgid "Flash the screen for the system bell"
+msgstr ""
+
+msgid "Flat"
+msgstr ""
+
+msgid "Flat (Linear)"
+msgstr "Lineal (Plana)"
+
+msgid "Floating Orb"
+msgstr "Orbe flotante"
+
+msgid "Focus"
+msgstr ""
+
+msgid "Focus Follows Mouse"
+msgstr "El foco sigue al ratón"
+
+msgid "Focus Strictly Under Mouse"
+msgstr ""
+
+msgid "Focus Under Mouse"
+msgstr ""
+
+msgid "Focus on Hover"
+msgstr "Enfocar al pasar el puntero"
+
+msgid "Folder not found."
+msgstr "Carpeta no encontrada."
+
+msgid "Folders"
+msgstr ""
+
+msgid "Folders are searched for videos, four levels deep."
+msgstr ""
+
+msgid "Follow the Theme's Recommendation"
+msgstr "Seguir la recomendación del tema"
+
+msgid "Font"
+msgstr ""
+
+msgid "Fonts"
+msgstr "Fuentes"
+
+msgid "For All Windows"
+msgstr "Para todas las ventanas"
+
+msgid "Force Quit"
+msgstr "Forzar finalización"
+
+msgid "Forever"
+msgstr ""
+
+msgid "Forget"
+msgstr "Olvidar"
+
+msgid "Forget This Device…"
+msgstr ""
+
+msgid "Formats"
+msgstr ""
+
+msgid "Forward (Alt+→)"
+msgstr "Adelante (Alt+→)"
+
+msgid "Free"
+msgstr ""
+
+msgid "Frequency"
+msgstr "Frecuencia"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "From Color Scheme"
+msgstr "Según el esquema de colores"
+
+msgid "From Environment Variables"
+msgstr "Según las variables de entorno"
+
+msgid "Full"
+msgstr "Completa"
+
+msgid "Full Name"
+msgstr ""
+
+msgid "Full Screen"
+msgstr "Pantalla completa"
+
+msgid "Fully charged"
+msgstr "Carga completa"
+
+msgid "GNOME Version"
+msgstr "Versión de GNOME"
+
+msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
+msgstr "Tema de GTK 3; las aplicaciones GTK 4 siempre usan Adwaita"
+
+msgid "General"
+msgstr "General"
+
+msgid "Gestures"
+msgstr ""
+
+msgid "Get Info"
+msgstr "Obtener información"
+
+msgid "Get up and move around"
+msgstr ""
+
+msgid "Global"
+msgstr ""
+
+msgid "Global Theme"
+msgstr "Tema global"
+
+msgid "Global shortcuts for Plasma, KWin and apps"
+msgstr ""
+
+msgid "Go"
+msgstr "Ir"
+
+msgid "Go to Folder…"
+msgstr "Ir a la carpeta…"
+
+msgid "Google Drive (Pulsar Cloud)"
+msgstr "Google Drive (Pulsar Cloud)"
+
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Gray"
+msgstr "Gris"
+
+msgid "Grayscale"
+msgstr ""
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "HTTP Proxy"
+msgstr "Proxy HTTP"
+
+msgid "HTTPS Proxy"
+msgstr "Proxy HTTPS"
+
+msgid "Hardware"
+msgstr "Hardware"
+
+msgid "Hardware Address"
+msgstr "Dirección de hardware"
+
+msgid "Hardware Default"
+msgstr "Valor predeterminado del hardware"
+
+msgid "Hardware Model"
+msgstr "Modelo de hardware"
+
+msgid "Hardware decoding"
+msgstr ""
+
+msgid "Healthy screen habits: daily limits and regular breaks."
+msgstr ""
+
+msgid "Hearing"
+msgstr "Audición"
+
+msgid "Held"
+msgstr "Retenida"
+
+msgid "Help, Minimize, Maximize, Close"
+msgstr ""
+
+msgid "Hibernate"
+msgstr "Hibernar"
+
+msgid "Hide After"
+msgstr ""
+
+msgid "Hide Window"
+msgstr "Ocultar ventana"
+
+msgid "High Contrast"
+msgstr "Alto contraste"
+
+msgid "High performance and power usage"
+msgstr "Alto rendimiento y consumo"
+
+msgid "Hinting"
+msgstr "Hinting"
+
+msgid "History"
+msgstr ""
+
+msgid "Hold the primary button to right-click"
+msgstr "Mantén el botón principal para hacer clic derecho"
+
+msgid "Holding a key repeats its character"
+msgstr "Mantener una tecla repite su carácter"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Home Folder"
+msgstr "Carpeta personal"
+
+msgid "Homebrew"
+msgstr ""
+
+msgid "Host"
+msgstr "Servidor"
+
+msgid "Host and port separated by a space, like Plasma writes them."
+msgstr ""
+
+msgid "Hot Corner"
+msgstr "Esquina activa"
+
+msgid "Hover Click"
+msgstr "Clic al pasar el puntero"
+
+msgid "Hover Delay"
+msgstr "Retardo al pasar el puntero"
+
+msgid "How Sayri listens for voice input"
+msgstr "Cómo escucha Sayri las entradas de voz"
+
+msgid "Huge"
+msgstr "Enorme"
+
+msgid "IMAP and SMTP Mail"
+msgstr "Correo IMAP y SMTP"
+
+msgid "INTERFACES"
+msgstr "INTERFACES"
+
+msgid "IPv4 Address"
+msgstr "Dirección IPv4"
+
+msgid "IPv6 Address"
+msgstr "Dirección IPv6"
+
+msgid "Icon"
+msgstr ""
+
+msgid "Icon Theme"
+msgstr "Tema de iconos"
+
+msgid "Icons"
+msgstr "Iconos"
+
+msgid "Idle"
+msgstr "Inactivo"
+
+msgid "If a program is still running"
+msgstr ""
+
+msgid "Ignore fast repeated presses of the same key"
+msgstr "Ignorar las pulsaciones rápidas repetidas de la misma tecla"
+
+msgid "Ignored Hosts"
+msgstr "Servidores ignorados"
+
+msgid "Image"
+msgstr ""
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Import"
+msgstr ""
+
+msgid "Import VPN Configuration…"
+msgstr "Importar configuración de VPN…"
+
+msgid "Imported photos come back next time"
+msgstr ""
+
+msgid "In text fields"
+msgstr "En los campos de texto"
+
+msgid "In the calendar"
+msgstr ""
+
+msgid "In the top bar"
+msgstr "En la barra superior"
+
+msgid "In the top bar clock"
+msgstr ""
+
+msgid "In use"
+msgstr "En uso"
+
+msgid "In use (total − available)"
+msgstr "En uso (total − disponible)"
+
+msgid "Index File Content"
+msgstr ""
+
+msgid "Index Hidden Files"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Inled Account"
+msgstr "Cuenta de Inled"
+
+msgid "Input"
+msgstr "Entrada"
+
+msgid "Input Device"
+msgstr "Dispositivo de entrada"
+
+msgid "Input Feedback Sounds"
+msgstr "Sonidos de respuesta de entrada"
+
+msgid "Input Port"
+msgstr "Puerto de entrada"
+
+msgid "Input Source Switching"
+msgstr "Cambio de fuente de entrada"
+
+msgid "Input Sources"
+msgstr "Fuentes de entrada"
+
+msgid "Inspect Process (Enter)"
+msgstr "Inspeccionar proceso (Intro)"
+
+msgid "Inspect…"
+msgstr "Inspeccionar…"
+
+msgid "Install from File…"
+msgstr "Instalar desde archivo…"
+
+msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
+msgstr "Instala pactl (pulseaudio-utils o pipewire-pulse) para controlar los dispositivos de audio."
+
+msgid "Install the CUPS client library (libcups) to manage printers here."
+msgstr "Instala la biblioteca cliente de CUPS (libcups) para gestionar impresoras aquí."
+
+msgid "Interface Style"
+msgstr "Estilo de interfaz"
+
+msgid "Interface Text"
+msgstr "Texto de la interfaz"
+
+msgid "Internet & Cloud Accounts"
+msgstr "Cuentas de Internet y Cloud"
+
+msgid "Internet Accounts"
+msgstr "Cuentas de Internet"
+
+msgid "Invalid date"
+msgstr ""
+
+msgid "Invalid suspend timeout"
+msgstr "Tiempo de espera de suspensión no válido"
+
+msgid "Invalid timeout"
+msgstr "Tiempo de espera no válido"
+
+msgid "Invert Colors"
+msgstr "Invertir colores"
+
+msgid "It no longer starts when you log in."
+msgstr "Ya no se inicia al entrar."
+
+msgid "Jobs"
+msgstr "Trabajos"
+
+msgid "Jobs appear here while they are queued or printing."
+msgstr "Los trabajos aparecen aquí mientras están en cola o imprimiéndose."
+
+msgid "Join"
+msgstr "Unirse"
+
+msgid "Join a hidden network"
+msgstr "Unirse a una red oculta"
+
+msgid "KDE Plasma Version"
+msgstr "Versión de KDE Plasma"
+
+msgid "KWin Scripts"
+msgstr "Scripts de KWin"
+
+msgid "Keep Above"
+msgstr "Mantener encima"
+
+msgid "Keep Below"
+msgstr "Mantener debajo"
+
+msgid "Keep Changes"
+msgstr "Conservar cambios"
+
+msgid "Keep History"
+msgstr ""
+
+msgid "Keep in History"
+msgstr ""
+
+msgid "Keep these display settings?"
+msgstr "¿Conservar estos ajustes de pantalla?"
+
+msgid "Kernel"
+msgstr ""
+
+msgid "Kernel Version"
+msgstr "Versión del núcleo"
+
+msgid "Kernel thread"
+msgstr "Hilo del núcleo"
+
+msgid "Key Repeat"
+msgstr "Repetición de teclas"
+
+msgid "Keyboard"
+msgstr "Teclado"
+
+msgid "Keyboard Layout"
+msgstr ""
+
+msgid "Keyboard Layouts"
+msgstr "Distribuciones de teclado"
+
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+msgid "Keys must be held before they register"
+msgstr "Las teclas deben mantenerse pulsadas antes de registrarse"
+
+msgid "Kind"
+msgstr "Clase"
+
+msgid "Known Networks"
+msgstr "Redes conocidas"
+
+msgid "Landscape"
+msgstr "Horizontal"
+
+msgid "Landscape (Flipped)"
+msgstr "Horizontal (invertida)"
+
+msgid "Language"
+msgstr ""
+
+msgid "Language Default"
+msgstr ""
+
+msgid "Language Model (LLM Provider)"
+msgstr "Modelo de lenguaje (Proveedor LLM)"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Large (48)"
+msgstr "Grande (48)"
+
+msgid "Large (48px)"
+msgstr "Grande (48px)"
+
+msgid "Large Text"
+msgstr "Texto grande"
+
+msgid "Larger"
+msgstr "Más grande"
+
+msgid "Larger (64)"
+msgstr "Más grande (64)"
+
+msgid "Largest"
+msgstr "El más grande"
+
+msgid "Largest (64px)"
+msgstr "Muy grande (64px)"
+
+msgid "Largest (96)"
+msgstr "El más grande (96)"
+
+msgid "Launch Terminal"
+msgstr "Abrir terminal"
+
+msgid "Launch Web Browser"
+msgstr "Abrir navegador web"
+
+msgid "Launchers"
+msgstr "Lanzadores"
+
+msgid "Layout"
+msgstr "Distribución"
+
+msgid "Layout Default"
+msgstr "Distribución predeterminada"
+
+msgid "Layout Switching"
+msgstr ""
+
+msgid "Leave Unchanged"
+msgstr ""
+
+msgid "Leave blank for local servers"
+msgstr "Dejar en blanco para servidores locales"
+
+msgid "Left"
+msgstr "Izquierda"
+
+msgid "Left Alt"
+msgstr "Alt izquierdo"
+
+msgid "Left Buttons"
+msgstr "Botones izquierdos"
+
+msgid "Left Half"
+msgstr "Mitad izquierda"
+
+msgid "Left Meta"
+msgstr ""
+
+msgid "Left Super"
+msgstr "Super izquierda"
+
+msgid "Left is warmer"
+msgstr "La izquierda es más cálida"
+
+msgid "Legacy Applications"
+msgstr "Aplicaciones heredadas"
+
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "Permite que la pantalla siga la frecuencia de fotogramas de juegos y vídeos"
+
+msgid "Library"
+msgstr ""
+
+msgid "Library (Esc)"
+msgstr ""
+
+msgid "Lifting the finger briefly doesn't end a drag"
+msgstr "Levantar el dedo brevemente no termina el arrastre"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Limit"
+msgstr ""
+
+msgid "Line spacing"
+msgstr ""
+
+msgid "Link Speed"
+msgstr "Velocidad del enlace"
+
+msgid "Linked Accounts & Drives"
+msgstr "Cuentas y Unidades Vinculadas"
+
+msgid "Linked drives are automatically mounted in ~/Cloud and appear in Finder."
+msgstr "Las unidades vinculadas se montan automáticamente en ~/Cloud y aparecen en Finder."
+
+msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
+msgstr "Las unidades vinculadas se montan automáticamente en ~/Cloud y aparecen en Finder."
+
+msgid "Liquid Glass (macOS / iOS 27)"
+msgstr "Liquid Glass (macOS / iOS 27)"
+
+msgid "Liquid Glass Desktop Effects"
+msgstr "Efectos de escritorio Liquid Glass"
+
+msgid "Liquid Glass Preferences"
+msgstr "Ajustes de Liquid Glass"
+
+msgid "Liquid Glass Style"
+msgstr "Estilo de Liquid Glass"
+
+msgid "Listening Mode"
+msgstr "Modo de escucha"
+
+msgid "Load Average"
+msgstr "Carga media"
+
+msgid "Load automatically"
+msgstr ""
+
+msgid "Locale"
+msgstr ""
+
+msgid "Locate Pointer"
+msgstr "Localizar el puntero"
+
+msgid "Location"
+msgstr ""
+
+msgid "Location Services"
+msgstr ""
+
+msgid "Locations"
+msgstr "Ubicaciones"
+
+msgid "Lock After"
+msgstr ""
+
+msgid "Lock After Waking From Sleep"
+msgstr ""
+
+msgid "Lock Automatically"
+msgstr ""
+
+msgid "Lock Delay"
+msgstr ""
+
+msgid "Lock Screen"
+msgstr "Bloquear pantalla"
+
+msgid "Lock Screen Notifications"
+msgstr "Notificaciones en la pantalla de bloqueo"
+
+msgid "Locked or not writable"
+msgstr "Bloqueado o no se puede escribir"
+
+msgid "Locks the screen when it turns off"
+msgstr ""
+
+msgid "Log In"
+msgstr "Iniciar"
+
+msgid "Log Out"
+msgstr "Cerrar sesión"
+
+msgid "Log in without a password at startup"
+msgstr ""
+
+msgid "Login Items"
+msgstr "Elementos de inicio"
+
+msgid "Login Screen"
+msgstr ""
+
+msgid "Look away from the screen regularly"
+msgstr ""
+
+msgid "Looking for Videos…"
+msgstr ""
+
+msgid "Looking for devices…"
+msgstr ""
+
+msgid "Low Priority Popups"
+msgstr ""
+
+msgid "Lower"
+msgstr "Bajar"
+
+msgid "MEMORY"
+msgstr "MEMORIA"
+
+msgid "MEMORY PRESSURE"
+msgstr ""
+
+msgid "MEMORY PRESSURE (PSI · 10s)"
+msgstr "PRESIÓN DE MEMORIA (PSI · 10 s)"
+
+msgid "MEMORY USAGE"
+msgstr "USO DE MEMORIA"
+
+msgid "Magnification"
+msgstr "Ampliación"
+
+msgid "Magnifier"
+msgstr ""
+
+msgid "Magnifier Position"
+msgstr "Posición de la lupa"
+
+msgid "Mail"
+msgstr "Correo"
+
+msgid "Mail, Contacts, Calendars and Documents"
+msgstr "Correo, Contactos, Calendarios y Documentos"
+
+msgid "Make Default"
+msgstr "Establecer como predeterminada"
+
+msgid "Makes text 25% bigger"
+msgstr "Aumenta el texto un 25 %"
+
+msgid "Makes the screen warmer to reduce eye strain at night"
+msgstr "Hace la pantalla más cálida para reducir la fatiga visual por la noche"
+
+msgid "Manage and authorize all drives in a web browser"
+msgstr "Administrar y autorizar todas las unidades en interfaz web"
+
+msgid "Manage and authorize all drives in web interface"
+msgstr "Administrar y autorizar todas las unidades en interfaz web"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Manual (Push-to-Talk)"
+msgstr "Manual (Pulsar para hablar)"
+
+msgid "Manual Proxy"
+msgstr "Proxy manual"
+
+msgid "Manual Schedule"
+msgstr "Programación manual"
+
+msgid "Mark photos with the heart button or press F."
+msgstr ""
+
+msgid "Maximize"
+msgstr "Maximizar"
+
+msgid "Maximize Jelly Effect"
+msgstr "Efecto gelatina al maximizar"
+
+msgid "Maximize at the Top Edge"
+msgstr ""
+
+msgid "Maximized"
+msgstr ""
+
+msgid "Maximizing"
+msgstr ""
+
+msgid "Medium"
+msgstr "Mediano"
+
+msgid "Medium (32)"
+msgstr "Mediano (32)"
+
+msgid "Medium (32px)"
+msgstr "Mediano (32px)"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Memory Pressure"
+msgstr "Presión de memoria"
+
+msgid "Memory Used"
+msgstr "Memoria usada"
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Meta+= and Meta+- zoom the whole screen"
+msgstr ""
+
+msgid "Meta+Ctrl+I inverts the screen"
+msgstr ""
+
+msgid "Microphone Access"
+msgstr ""
+
+msgid "Microphone Test"
+msgstr "Prueba de micrófono"
+
+msgid "Microsoft OneDrive (Pulsar Cloud)"
+msgstr "Microsoft OneDrive (Pulsar Cloud)"
+
+msgid "Middle Click Emulation"
+msgstr "Emulación del clic central"
+
+msgid "Minimal Overlapping"
+msgstr ""
+
+msgid "Minimize"
+msgstr "Minimizar"
+
+msgid "Minimize, Close"
+msgstr "Minimizar, cerrar"
+
+msgid "Minimize, Maximize, Close"
+msgstr "Minimizar, maximizar, cerrar"
+
+msgid "Mode"
+msgstr ""
+
+msgid "Model"
+msgstr "Modelo"
+
+msgid "Model name (e.g. qwen3.5:9b, gpt-4o)"
+msgstr "Nombre del modelo (ej. qwen3.5:9b, gpt-4o)"
+
+msgid "Monday"
+msgstr ""
+
+msgid "Monitoring"
+msgstr "Supervisión"
+
+msgid "Monospace Text"
+msgstr "Texto monoespaciado"
+
+msgid "More Actions"
+msgstr "Más acciones"
+
+msgid "Mount"
+msgstr "Montar"
+
+msgid "Mount Drives Automatically"
+msgstr "Montar unidades automáticamente"
+
+msgid "Mount Drives When Plugged In"
+msgstr ""
+
+msgid "Mount Drives at Login"
+msgstr ""
+
+msgid "Mount at ~/Cloud/dropbox via rclone"
+msgstr "Montar en ~/Cloud/dropbox mediante rclone"
+
+msgid "Mount at ~/Cloud/google-drive via rclone"
+msgstr "Montar en ~/Cloud/google-drive mediante rclone"
+
+msgid "Mount at ~/Cloud/icloud via rclone"
+msgstr "Montar en ~/Cloud/icloud mediante rclone"
+
+msgid "Mount at ~/Cloud/onedrive via rclone"
+msgstr "Montar en ~/Cloud/onedrive mediante rclone"
+
+msgid "Mount to ~/Cloud/dropbox via rclone"
+msgstr "Montar en ~/Cloud/dropbox mediante rclone"
+
+msgid "Mount to ~/Cloud/google-drive via rclone"
+msgstr "Montar en ~/Cloud/google-drive mediante rclone"
+
+msgid "Mount to ~/Cloud/icloud via rclone"
+msgstr "Montar en ~/Cloud/icloud mediante rclone"
+
+msgid "Mount to ~/Cloud/onedrive via rclone"
+msgstr "Montar en ~/Cloud/onedrive mediante rclone"
+
+msgid "Mounted"
+msgstr "Montado"
+
+msgid "Mouse"
+msgstr "Ratón"
+
+msgid "Mouse & Touchpad"
+msgstr "Ratón y panel táctil"
+
+msgid "Mouse & Trackpad Cursors"
+msgstr "Cursores de ratón y trackpad"
+
+msgid "Mouse Acceleration"
+msgstr "Aceleración del ratón"
+
+msgid "Mouse Keys"
+msgstr "Teclas del ratón"
+
+msgid "Move Left"
+msgstr "Mover a la izquierda"
+
+msgid "Move Right"
+msgstr "Mover a la derecha"
+
+msgid "Move To"
+msgstr "Mover a"
+
+msgid "Move To…"
+msgstr "Mover a…"
+
+msgid "Move Up"
+msgstr "Mover arriba"
+
+msgid "Move Window"
+msgstr "Mover ventana"
+
+msgid "Move Window One Workspace to the Left"
+msgstr "Mover la ventana un espacio a la izquierda"
+
+msgid "Move Window One Workspace to the Right"
+msgstr "Mover la ventana un espacio a la derecha"
+
+msgid "Move maximized apps to dedicated workspaces"
+msgstr "Mover aplicaciones maximizadas a espacios dedicados"
+
+msgid "Move to Trash"
+msgstr "Mover a la papelera"
+
+msgid "Movement Breaks"
+msgstr ""
+
+msgid "Movement Reminders"
+msgstr ""
+
+msgid "Movies & audio"
+msgstr ""
+
+msgid "Moving items…"
+msgstr "Moviendo elementos…"
+
+msgid "Multi-Monitor"
+msgstr "Varios monitores"
+
+msgid "Multicolor"
+msgstr "Multicolor"
+
+msgid "Multitasking"
+msgstr "Multitarea"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Mute"
+msgstr "Silenciar"
+
+msgid "My Devices"
+msgstr ""
+
+msgid "My Processes"
+msgstr "Mis procesos"
+
+msgid "NETWORK"
+msgstr "RED"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Natural Scrolling"
+msgstr "Desplazamiento natural"
+
+msgid "Navigation"
+msgstr "Navegación"
+
+msgid "Navigation Wraps Around"
+msgstr ""
+
+msgid "Near the Notification Icon"
+msgstr ""
+
+msgid "Nearby Devices"
+msgstr ""
+
+msgid "Network"
+msgstr "Red"
+
+msgid "Network Name"
+msgstr "Nombre de la red"
+
+msgid "Network Proxy"
+msgstr "Proxy de red"
+
+msgid "Network settings need NetworkManager and its nmcli tool."
+msgstr ""
+
+msgid "NetworkManager Isn't Running"
+msgstr "NetworkManager no está en ejecución"
+
+msgid "NetworkManager reported an error."
+msgstr "NetworkManager informó de un error."
+
+msgid "Networks that need a username and certificate (802.1X) can be set up with nm-connection-editor."
+msgstr "Las redes que necesitan usuario y certificado (802.1X) se pueden configurar con nm-connection-editor."
+
+msgid "Networks this computer has joined before. Forgetting one removes its password."
+msgstr "Redes a las que este equipo se ha unido antes. Olvidar una elimina su contraseña."
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "New Folder"
+msgstr "Nueva carpeta"
+
+msgid "New Tab"
+msgstr ""
+
+msgid "New Window Placement"
+msgstr ""
+
+msgid "New jobs go here unless another printer is chosen"
+msgstr "Los trabajos nuevos van aquí salvo que se elija otra impresora"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Next (→)"
+msgstr ""
+
+msgid "Next Track"
+msgstr "Pista siguiente"
+
+msgid "Night Light"
+msgstr "Luz nocturna"
+
+msgid "No Access"
+msgstr "Sin acceso"
+
+msgid "No Bluetooth adapter found"
+msgstr ""
+
+msgid "No Borders"
+msgstr "Sin bordes"
+
+msgid "No Devices"
+msgstr "No hay dispositivos"
+
+msgid "No Favorites"
+msgstr ""
+
+msgid "No Grace Period"
+msgstr ""
+
+msgid "No IPv4 address"
+msgstr "Sin dirección IPv4"
+
+msgid "No KWin scripts are installed."
+msgstr "No hay scripts de KWin instalados."
+
+msgid "No Photos"
+msgstr ""
+
+msgid "No Proxy For"
+msgstr ""
+
+msgid "No Results"
+msgstr "Sin resultados"
+
+msgid "No Side Borders"
+msgstr "Sin bordes laterales"
+
+msgid "No VPN connections."
+msgstr ""
+
+msgid "No Videos"
+msgstr ""
+
+msgid "No Wi-Fi adapter found"
+msgstr "No se encontró ningún adaptador Wi-Fi"
+
+msgid "No accounts or drives currently linked."
+msgstr "No hay cuentas ni unidades vinculadas actualmente."
+
+msgid "No applications start automatically."
+msgstr "Ninguna aplicación se inicia automáticamente."
+
+msgid "No apps are installed."
+msgstr "No hay aplicaciones instaladas."
+
+msgid "No apps are playing sound."
+msgstr "Ninguna aplicación está reproduciendo sonido."
+
+msgid "No apps have sent notifications yet."
+msgstr "Ninguna aplicación ha enviado notificaciones todavía."
+
+msgid "No custom shortcuts."
+msgstr "No hay atajos personalizados."
+
+msgid "No devices are paired with this computer."
+msgstr ""
+
+msgid "No displays are turned on."
+msgstr "No hay pantallas encendidas."
+
+msgid "No documents are waiting."
+msgstr "No hay documentos en espera."
+
+msgid "No folders"
+msgstr ""
+
+msgid "No folders are configured."
+msgstr "No hay carpetas configuradas."
+
+msgid "No folders are searched."
+msgstr "No se busca en ninguna carpeta."
+
+msgid "No input sources."
+msgstr "No hay fuentes de entrada."
+
+msgid "No layouts configured: the system default is used."
+msgstr "No hay distribuciones configuradas: se usa la predeterminada del sistema."
+
+msgid "No networks found."
+msgstr "No se encontraron redes."
+
+msgid "No other users."
+msgstr ""
+
+msgid "No permission to bind or quit this process safely."
+msgstr "No hay permiso para vincular o finalizar este proceso de forma segura."
+
+msgid "No photo names contain “"
+msgstr ""
+
+msgid "No power modes available."
+msgstr "No hay modos de energía disponibles."
+
+msgid "No printers are configured."
+msgstr "No hay impresoras configuradas."
+
+msgid "No saved Wi-Fi networks."
+msgstr "No hay redes Wi-Fi guardadas."
+
+msgid "No saved networks are in range."
+msgstr "No hay redes guardadas al alcance."
+
+msgid "No settings tool was supplied"
+msgstr "No se proporcionó ninguna herramienta de ajustes"
+
+msgid "No subtitles"
+msgstr ""
+
+msgid "No subtitles — drop an .srt file here"
+msgstr ""
+
+msgid "No swap"
+msgstr "Sin swap"
+
+msgid "No titlebar buttons on this side."
+msgstr "No hay botones de barra de título en este lado."
+
+msgid "No value was supplied"
+msgstr "No se proporcionó ningún valor"
+
+msgid "No verified process binding; confirm again."
+msgstr "No hay un vínculo de proceso verificado; vuelve a confirmar."
+
+msgid "No wired network adapters."
+msgstr ""
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not Connected"
+msgstr ""
+
+msgid "Not available on this system"
+msgstr "No disponible en este sistema"
+
+msgid "Not charging"
+msgstr "No se está cargando"
+
+msgid "Not connected"
+msgstr "No conectado"
+
+msgid "Not managed by NetworkManager"
+msgstr "No gestionada por NetworkManager"
+
+msgid "Not permitted"
+msgstr "No permitido"
+
+msgid "Not running"
+msgstr "No está en ejecución"
+
+msgid "Not set"
+msgstr "Sin establecer"
+
+msgid "Notch Dynamic Island"
+msgstr "Isla dinámica Notch"
+
+msgid "Notch Preferences"
+msgstr "Ajustes de Notch"
+
+msgid "Nothing"
+msgstr "Nada"
+
+msgid "Nothing in your library matches “"
+msgstr ""
+
+msgid "Notification Popups"
+msgstr "Ventanas emergentes de notificaciones"
+
+msgid "Notification popups are hidden until you turn this off"
+msgstr ""
+
+msgid "Notification popups are hidden; they still appear in the message tray"
+msgstr "Las ventanas emergentes de notificaciones están ocultas; siguen apareciendo en la bandeja de mensajes"
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "Num Lock at Login"
+msgstr ""
+
+msgid "Number of Desktops"
+msgstr ""
+
+msgid "Number of Workspaces"
+msgstr "Número de espacios de trabajo"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "OS Name"
+msgstr "Nombre del sistema"
+
+msgid "OS Type"
+msgstr "Tipo de sistema"
+
+msgid "OS Version"
+msgstr ""
+
+msgid "Ocean"
+msgstr ""
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "Off With a Mouse"
+msgstr "Desactivado con ratón"
+
+msgid "Official dynamic Apple 5K/6K wallpapers"
+msgstr "Fondos dinámicos oficiales de Apple en 5K/6K"
+
+msgid "On"
+msgstr "Activado"
+
+msgid "On All Desktops"
+msgstr "En todos los escritorios"
+
+msgid "On Battery"
+msgstr ""
+
+msgid "OneDrive, Outlook, Calendars and Contacts"
+msgstr "OneDrive, Outlook, Calendarios y Contactos"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open Folder…"
+msgstr ""
+
+msgid "Open Images…"
+msgstr ""
+
+msgid "Open Link"
+msgstr ""
+
+msgid "Open Sayri"
+msgstr "Abrir Sayri"
+
+msgid "Open Scripts Folder"
+msgstr "Abrir carpeta de scripts"
+
+msgid "Open Shortcut Settings…"
+msgstr ""
+
+msgid "Open Video…"
+msgstr ""
+
+msgid "Open Video… (Ctrl+O)"
+msgstr ""
+
+msgid "Open With"
+msgstr "Abrir con"
+
+msgid "Open With Photos"
+msgstr ""
+
+msgid "Open With…"
+msgstr "Abrir con…"
+
+msgid "Open in Finder"
+msgstr "Abrir en Finder"
+
+msgid "Open in Terminal"
+msgstr "Abrir en Terminal"
+
+msgid "Open the Quick Settings Menu"
+msgstr "Abrir el menú de ajustes rápidos"
+
+msgid "OpenAI-compatible server URL"
+msgstr "URL del servidor compatible con OpenAI"
+
+msgid "OpenVPN (.ovpn) and WireGuard (.conf) files can be imported."
+msgstr ""
+
+msgid "Opens Them"
+msgstr ""
+
+msgid "Open…"
+msgstr "Abrir…"
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Orange"
+msgstr "Naranja"
+
+msgid "Order of the physical buttons"
+msgstr ""
+
+msgid "Order of the physical buttons on mice and touchpads"
+msgstr "Orden de los botones físicos en ratones y paneles táctiles"
+
+msgid "Orientation"
+msgstr "Orientación"
+
+msgid "Other"
+msgstr "Otro"
+
+msgid "Other Networks"
+msgstr "Otras redes"
+
+msgid "Other Users"
+msgstr "Otros usuarios"
+
+msgid "Other available"
+msgstr "Otro disponible"
+
+msgid "Others"
+msgstr "Otros"
+
+msgid "Other…"
+msgstr "Otro…"
+
+msgid "Output"
+msgstr "Salida"
+
+msgid "Output Device"
+msgstr "Dispositivo de salida"
+
+msgid "Output Port"
+msgstr "Puerto de salida"
+
+msgid "Over-Amplification"
+msgstr "Sobreamplificación"
+
+msgid "Overamplification"
+msgstr "Sobreamplificación"
+
+msgid "Oversized"
+msgstr "Descomunal"
+
+msgid "Owner"
+msgstr "Propietario"
+
+msgid "Packets in/s"
+msgstr "Paquetes recibidos/s"
+
+msgid "Packets out/s"
+msgstr "Paquetes enviados/s"
+
+msgid "Page Down"
+msgstr "Av Pág"
+
+msgid "Page Up"
+msgstr "Re Pág"
+
+msgid "Pair"
+msgstr ""
+
+msgid "Paired"
+msgstr ""
+
+msgid "Paired, but couldn't connect"
+msgstr ""
+
+msgid "Panels and widgets"
+msgstr ""
+
+msgid "Parent"
+msgstr "Padre"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "Per App"
+msgstr ""
+
+msgid "Per Virtual Desktop"
+msgstr ""
+
+msgid "Per Window"
+msgstr "Por ventana"
+
+msgid "Percentage"
+msgstr "Porcentaje"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Personal Folders"
+msgstr "Carpetas personales"
+
+msgid "Photos"
+msgstr "Fotos"
+
+msgid "Photos Settings"
+msgstr ""
+
+msgid "Phrase to trigger Sayri"
+msgstr "Frase para activar a Sayri"
+
+msgid "Physical Memory"
+msgstr "Memoria física"
+
+msgid "Picture Position"
+msgstr "Posición de la imagen"
+
+msgid "Pictures"
+msgstr "Imágenes"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Placement"
+msgstr ""
+
+msgid "Plasma Style"
+msgstr ""
+
+msgid "Plasma's System Settings isn't installed"
+msgstr ""
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Play (or Play/Pause)"
+msgstr "Reproducir (o Reproducir/Pausar)"
+
+msgid "Play a sound when a break starts"
+msgstr ""
+
+msgid "Play a sound when the volume changes"
+msgstr "Reproducir un sonido al cambiar el volumen"
+
+msgid "Play from Beginning"
+msgstr ""
+
+msgid "Playback"
+msgstr ""
+
+msgid "Playing..."
+msgstr "Reproduciendo..."
+
+msgid "Plugins"
+msgstr "Complementos"
+
+msgid "Pointer Speed"
+msgstr "Velocidad del puntero"
+
+msgid "Pointer devices are configured through KWin on Wayland; it isn't available."
+msgstr ""
+
+msgid "Pointing & Clicking"
+msgstr "Puntero y clic"
+
+msgid "Popups"
+msgstr ""
+
+msgid "Port"
+msgstr "Puerto"
+
+msgid "Portrait Left"
+msgstr "Vertical izquierda"
+
+msgid "Portrait Right"
+msgstr "Vertical derecha"
+
+msgid "Position"
+msgstr ""
+
+msgid "Power"
+msgstr "Energía"
+
+msgid "Power Button"
+msgstr ""
+
+msgid "Power Button Behavior"
+msgstr "Comportamiento del botón de encendido"
+
+msgid "Power Mode"
+msgstr "Modo de energía"
+
+msgid "Power Off"
+msgstr "Apagar"
+
+msgid "Power Saver"
+msgstr "Ahorro de energía"
+
+msgid "Power Saving"
+msgstr "Ahorro de energía"
+
+msgid "Powered"
+msgstr ""
+
+msgid "Preparing…"
+msgstr "Preparando…"
+
+msgid "Preserve Battery Health"
+msgstr "Preservar la salud de la batería"
+
+msgid "Press Ctrl to highlight the pointer"
+msgstr "Pulsa Ctrl para resaltar el puntero"
+
+msgid "Press a shortcut · Esc cancels · Backspace disables"
+msgstr "Pulsa un atajo · Esc cancela · Retroceso desactiva"
+
+msgid "Press modifier keys one after another"
+msgstr "Pulsa las teclas modificadoras una tras otra"
+
+msgid "Pressing both buttons together pastes"
+msgstr "Pulsar ambos botones a la vez pega"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Previous (←)"
+msgstr ""
+
+msgid "Previous Track"
+msgstr "Pista anterior"
+
+msgid "Primary"
+msgstr "Principal"
+
+msgid "Primary Button"
+msgstr "Botón principal"
+
+msgid "Primary Display"
+msgstr "Pantalla principal"
+
+msgid "Primary Display Only"
+msgstr "Solo la pantalla principal"
+
+msgid "Print Jobs"
+msgstr "Trabajos de impresión"
+
+msgid "Print Screen"
+msgstr "Impr Pant"
+
+msgid "Print queues managed by CUPS and the documents waiting in them."
+msgstr "Colas de impresión gestionadas por CUPS y los documentos que esperan en ellas."
+
+msgid "Printers"
+msgstr "Impresoras"
+
+msgid "Printers added with CUPS or the desktop's printer tool appear here."
+msgstr "Las impresoras añadidas con CUPS o con la herramienta de impresión del escritorio aparecen aquí."
+
+msgid "Printing"
+msgstr "Impresión"
+
+msgid "Printing Isn't Available"
+msgstr "La impresión no está disponible"
+
+msgid "Privacy & Security"
+msgstr "Privacidad y seguridad"
+
+msgid "Pro"
+msgstr ""
+
+msgid "Process Name"
+msgstr "Nombre del proceso"
+
+msgid "Processes"
+msgstr "Procesos"
+
+msgid "Processor"
+msgstr "Procesador"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "Profiles"
+msgstr "Perfiles"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Proxy Config Script"
+msgstr ""
+
+msgid "Proxy Settings"
+msgstr ""
+
+msgid "Public"
+msgstr "Público"
+
+msgid "Pulsar Cloud Assistant (70+ Providers)"
+msgstr "Asistente Pulsar Cloud (70+ Proveedores)"
+
+msgid "Pulsar OS heavily customizes the window manager and desktop shell. Some accessibility features may have visual glitches or limited functionality."
+msgstr "Debido a que Pulsar OS modifica profundamente la interfaz y el gestor de ventanas, algunas funciones de accesibilidad podrían presentar limitaciones o no funcionar correctamente."
+
+msgid "Purple"
+msgstr "Morado"
+
+msgid "Put Back"
+msgstr "Sacar de la papelera"
+
+msgid "Qt widget style; restart apps to see it everywhere"
+msgstr ""
+
+msgid "Queued documents are discarded."
+msgstr "Los documentos en cola se descartan."
+
+msgid "Quick Look"
+msgstr "Vista previa"
+
+msgid "Quickly touch the touchpad to click"
+msgstr "Toca rápidamente el panel táctil para hacer clic"
+
+msgid "Quit"
+msgstr "Finalizar"
+
+msgid "Quit Process (Delete)"
+msgstr "Finalizar proceso (Supr)"
+
+msgid "Quit asks the process to exit (SIGTERM). Force Quit stops it immediately (SIGKILL); unsaved work is lost."
+msgstr "Finalizar pide al proceso que salga (SIGTERM). Forzar la finalización lo detiene de inmediato (SIGKILL); el trabajo sin guardar se pierde."
+
+msgid "READ ↑ · WRITTEN ↓"
+msgstr "LEÍDO ↑ · ESCRITO ↓"
+
+msgid "RECEIVED ↑ · SENT ↓"
+msgstr "RECIBIDO ↑ · ENVIADO ↓"
+
+msgid "Random"
+msgstr ""
+
+msgid "Rclone Web Dashboard"
+msgstr "Dashboard Web de Rclone"
+
+msgid "Read & Write"
+msgstr "Lectura y escritura"
+
+msgid "Read only"
+msgstr "Solo lectura"
+
+msgid "Read-only mode"
+msgstr "Modo de solo lectura"
+
+msgid "Read-only mode — system settings will not be changed"
+msgstr "Modo de solo lectura: no se cambiará la configuración del sistema"
+
+msgid "Read/s"
+msgstr "Lectura/s"
+
+msgid "Reads the screen aloud (Orca)"
+msgstr "Lee la pantalla en voz alta (Orca)"
+
+msgid "Reads/s"
+msgstr "Lecturas/s"
+
+msgid "Ready"
+msgstr "Listo"
+
+msgid "Received/s"
+msgstr "Recibido/s"
+
+msgid "Recent documents and apps in launchers"
+msgstr ""
+
+msgid "RecentDocuments"
+msgstr ""
+
+msgid "Recently Added"
+msgstr ""
+
+msgid "Recently Played"
+msgstr ""
+
+msgid "Recents"
+msgstr "Recientes"
+
+msgid "Recognition Language"
+msgstr "Idioma de reconocimiento"
+
+msgid "Recognition Model (STT)"
+msgstr "Modelo de reconocimiento (STT)"
+
+msgid "Record a Screencast Interactively"
+msgstr "Grabar una captura de pantalla interactiva"
+
+msgid "Record how long the screen is used"
+msgstr ""
+
+msgid "Recording..."
+msgstr "Grabando (2s)..."
+
+msgid "Red"
+msgstr "Red"
+
+msgid "Reduce Animation"
+msgstr "Reducir animaciones"
+
+msgid "Reduced performance and power usage"
+msgstr "Rendimiento y consumo reducidos"
+
+msgid "Reduces brightness after a short time of inactivity"
+msgstr "Reduce el brillo tras un breve periodo de inactividad"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Refresh Rate"
+msgstr "Frecuencia de actualización"
+
+msgid "Region & Language"
+msgstr "Región e idioma"
+
+msgid "Remember All Apps"
+msgstr ""
+
+msgid "Remember Nothing"
+msgstr ""
+
+msgid "Remember Num Lock"
+msgstr "Recordar Bloq Num"
+
+msgid "Remember Recent Files"
+msgstr ""
+
+msgid "Remember recently used files"
+msgstr ""
+
+msgid "Removable Media"
+msgstr "Medios extraíbles"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Remove Account “%1”?"
+msgstr "¿Eliminar la cuenta «%1»?"
+
+msgid "Remove Account…"
+msgstr "Eliminar cuenta…"
+
+msgid "Remove from Library"
+msgstr ""
+
+msgid "Remove from Recently Played"
+msgstr ""
+
+msgid "Remove from Sidebar"
+msgstr "Quitar de la barra lateral"
+
+msgid "Remove “"
+msgstr "Eliminar «"
+
+msgid "Rename"
+msgstr "Renombrar"
+
+msgid "Reopen library at launch"
+msgstr ""
+
+msgid "Reopened videos continue from the last position"
+msgstr ""
+
+msgid "Repeat Interval"
+msgstr "Intervalo de repetición"
+
+msgid "Repeat Rate"
+msgstr ""
+
+msgid "Required Plasma settings tool is not installed"
+msgstr "La herramienta de ajustes de Plasma necesaria no está instalada"
+
+msgid "Requires internet access"
+msgstr ""
+
+msgid "Requires location services"
+msgstr ""
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Reset Delay"
+msgstr ""
+
+msgid "Reset to Default"
+msgstr "Restablecer valores predeterminados"
+
+msgid "Reset top bar, clock and desktop layout to defaults"
+msgstr "Restablecer barra superior, reloj y diseño a valores por defecto"
+
+msgid "Resizable edges around the window"
+msgstr "Bordes redimensionables alrededor de la ventana"
+
+msgid "Resize Window"
+msgstr "Redimensionar ventana"
+
+msgid "Resolution"
+msgstr "Resolución"
+
+msgid "Restore Layout"
+msgstr "Restaurar diseño"
+
+msgid "Restore static picture wallpaper"
+msgstr "Restaurar fondo de imagen estático"
+
+msgid "Resume where you left off"
+msgstr ""
+
+msgid "Revert"
+msgstr "Revertir"
+
+msgid "Revert Settings"
+msgstr "Revertir ajustes"
+
+msgid "Reverting in "
+msgstr "Se revertirá en "
+
+msgid "Reverting in 20 seconds."
+msgstr "Se revertirá en 20 segundos."
+
+msgid "Right"
+msgstr "Derecha"
+
+msgid "Right Alt"
+msgstr "Alt derecho"
+
+msgid "Right Buttons"
+msgstr "Botones derechos"
+
+msgid "Right Ctrl"
+msgstr "Ctrl derecho"
+
+msgid "Right Half"
+msgstr "Mitad derecha"
+
+msgid "Right Meta"
+msgstr ""
+
+msgid "Right Super"
+msgstr "Super derecha"
+
+msgid "Right after the screen locks by itself"
+msgstr ""
+
+msgid "Router"
+msgstr "Router"
+
+msgid "Rows"
+msgstr ""
+
+msgid "Run any command with a key combination."
+msgstr "Ejecuta cualquier comando con una combinación de teclas."
+
+msgid "Running"
+msgstr "En ejecución"
+
+msgid "Running For"
+msgstr "Tiempo en ejecución"
+
+msgid "SOCKS Host"
+msgstr "Servidor SOCKS"
+
+msgid "SOCKS Proxy"
+msgstr "Proxy SOCKS"
+
+msgid "SWAP"
+msgstr "SWAP"
+
+msgid "Safe to remove device"
+msgstr "Dispositivo extraído con seguridad"
+
+msgid "Same as Language"
+msgstr ""
+
+msgid "Sampling more often costs a little CPU"
+msgstr "Muestrear más a menudo consume un poco de CPU"
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Saved Networks"
+msgstr "Redes guardadas"
+
+msgid "Sayri Voice & Interaction"
+msgstr "Voz e interacción de Sayri"
+
+msgid "Scale"
+msgstr "Escala"
+
+msgid "Scaled"
+msgstr "Escalado"
+
+msgid "Scaling Factor"
+msgstr "Factor de escala"
+
+msgid "Scan"
+msgstr "Buscar"
+
+msgid "Schedule"
+msgstr "Programación"
+
+msgid "Screen Blank"
+msgstr "Apagar pantalla"
+
+msgid "Screen Edges"
+msgstr ""
+
+msgid "Screen Keyboard"
+msgstr "Teclado en pantalla"
+
+msgid "Screen Lock"
+msgstr ""
+
+msgid "Screen Reader"
+msgstr "Lector de pantalla"
+
+msgid "Screen Sleep & Energy Saving"
+msgstr "Reposo de pantalla y ahorro de energía"
+
+msgid "Screen Time"
+msgstr ""
+
+msgid "Screen Time History"
+msgstr ""
+
+msgid "Screen time and break reminders need GNOME 48 or later."
+msgstr ""
+
+msgid "Screensaver"
+msgstr "Salvapantallas"
+
+msgid "Screenshots"
+msgstr "Capturas de pantalla"
+
+msgid "Scripts"
+msgstr "Scripts"
+
+msgid "Scripts add behaviour to the window manager; they are installed from a file or from store.kde.org."
+msgstr "Los scripts añaden comportamiento al gestor de ventanas; se instalan desde un archivo o desde store.kde.org."
+
+msgid "Scroll Lock"
+msgstr "Bloq Despl"
+
+msgid "Scroll along the right edge"
+msgstr "Desplazar por el borde derecho"
+
+msgid "Scrollback"
+msgstr ""
+
+msgid "Scrolling"
+msgstr "Desplazamiento"
+
+msgid "Scrolling Speed"
+msgstr ""
+
+msgid "Scrolling moves the content, not the view"
+msgstr "Al desplazar se mueve el contenido, no la vista"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search Buttons"
+msgstr "Botones de búsqueda"
+
+msgid "Search Cities and Regions"
+msgstr ""
+
+msgid "Search Fonts"
+msgstr "Buscar fuentes"
+
+msgid "Search Formats"
+msgstr ""
+
+msgid "Search Languages"
+msgstr ""
+
+msgid "Search Languages and Layouts"
+msgstr "Buscar idiomas y distribuciones"
+
+msgid "Search Layouts"
+msgstr "Buscar distribuciones"
+
+msgid "Search Locations"
+msgstr "Ubicaciones de búsqueda"
+
+msgid "Search Results"
+msgstr "Resultados de búsqueda"
+
+msgid "Search When Typing on the Desktop"
+msgstr ""
+
+msgid "Search inside documents, not just names"
+msgstr ""
+
+msgid "Search results from apps in the Activities Overview"
+msgstr "Resultados de búsqueda de aplicaciones en la vista de actividades"
+
+msgid "Secondary Click"
+msgstr "Clic secundario"
+
+msgid "Secondary Click Delay"
+msgstr "Retardo del clic secundario"
+
+msgid "Seconds"
+msgstr ""
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "Seeing"
+msgstr "Visión"
+
+msgid "Select All"
+msgstr ""
+
+msgid "Select a provider to sign in or manage linked accounts."
+msgstr "Selecciona un proveedor para iniciar sesión o administrar tus cuentas vinculadas."
+
+msgid "Select a provider to sign in or manage your linked accounts."
+msgstr "Selecciona un proveedor para iniciar sesión o administrar tus cuentas vinculadas."
+
+msgid "Select a window decoration to apply"
+msgstr "Selecciona una decoración de ventana para aplicar"
+
+msgid "Selects Them"
+msgstr ""
+
+msgid "Send reports of technical problems to the distributor"
+msgstr ""
+
+msgid "Sent/s"
+msgstr "Enviado/s"
+
+msgid "Separate Menu Bar Icons"
+msgstr "Iconos individuales en la barra de menú"
+
+msgid "Separate Screen Focus"
+msgstr ""
+
+msgid "Service Accounts (GNOME Online Accounts)"
+msgstr "Cuentas de Servicios (GNOME Online Accounts)"
+
+msgid "Set"
+msgstr "Establecer"
+
+msgid "Set Shortcut"
+msgstr "Establecer atajo"
+
+msgid "Set the Time"
+msgstr ""
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Settings (Ctrl+,)"
+msgstr ""
+
+msgid "Settings are read-only"
+msgstr "Los ajustes son de solo lectura"
+
+msgid "Settings…"
+msgstr "Ajustes…"
+
+msgid "Shade"
+msgstr "Enrollar"
+
+msgid "Shake Cursor to Find It"
+msgstr ""
+
+msgid "Shape"
+msgstr ""
+
+msgid "Shapes in addition to colours for status indicators"
+msgstr "Formas además de colores para los indicadores de estado"
+
+msgid "Share of time in the last 10 seconds with at least one task waiting on memory (PSI some avg10), not memory usage."
+msgstr "Porcentaje del tiempo de los últimos 10 segundos con al menos una tarea esperando memoria (PSI some avg10), no el uso de memoria."
+
+msgid "Share with FlyDrop"
+msgstr "Compartir con FlyDrop"
+
+msgid "Shell"
+msgstr ""
+
+msgid "Shell Layout & Desktop"
+msgstr "Diseño de la shell y escritorio"
+
+msgid "Shell Search Provider"
+msgstr "Proveedor de búsqueda del shell"
+
+msgid "Shortcut"
+msgstr "Atajo"
+
+msgid "Shortcuts"
+msgstr ""
+
+msgid "Shortcuts are edited with systemsettings (kcm_keys)."
+msgstr ""
+
+msgid "Shortcuts: "
+msgstr "Atajos: "
+
+msgid "Shorter is faster"
+msgstr "Cuanto más corto, más rápido"
+
+msgid "Show All Apps"
+msgstr "Mostrar todas las aplicaciones"
+
+msgid "Show Badges"
+msgstr ""
+
+msgid "Show Battery Percentage"
+msgstr "Mostrar porcentaje de batería"
+
+msgid "Show Desktop Animation"
+msgstr ""
+
+msgid "Show Earlier"
+msgstr ""
+
+msgid "Show Hidden Files"
+msgstr "Mostrar archivos ocultos"
+
+msgid "Show Kernel Threads"
+msgstr "Mostrar hilos del núcleo"
+
+msgid "Show Later"
+msgstr ""
+
+msgid "Show Logout Screen"
+msgstr ""
+
+msgid "Show Message Content on Lock Screen"
+msgstr "Mostrar el contenido de los mensajes en la pantalla de bloqueo"
+
+msgid "Show Popups"
+msgstr ""
+
+msgid "Show Recent Searches"
+msgstr ""
+
+msgid "Show Windows From"
+msgstr ""
+
+msgid "Show a tooltip when hovering a titlebar button"
+msgstr "Mostrar una descripción al pasar sobre un botón de la barra de título"
+
+msgid "Show in Do Not Disturb"
+msgstr ""
+
+msgid "Show in Enclosing Folder"
+msgstr "Mostrar en carpeta contenedora"
+
+msgid "Show in Files"
+msgstr ""
+
+msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
+msgstr "Mostrar iconos individuales de Wi-Fi, Bluetooth y Centro de control"
+
+msgid "Show kernel threads"
+msgstr "Mostrar hilos del núcleo"
+
+msgid "Show the Notification List"
+msgstr "Mostrar la lista de notificaciones"
+
+msgid "Show the Overview"
+msgstr "Mostrar la vista general"
+
+msgid "Shown to other devices on the network"
+msgstr "Visible para otros dispositivos de la red"
+
+msgid "Shut Down"
+msgstr ""
+
+msgid "Sign In"
+msgstr "Iniciar"
+
+msgid "Signal"
+msgstr "Señal"
+
+msgid "Simulated Secondary Click"
+msgstr "Clic secundario simulado"
+
+msgid "Size"
+msgstr "Tamaño"
+
+msgid "Slate"
+msgstr "Pizarra"
+
+msgid "Sleep"
+msgstr ""
+
+msgid "Sleeping"
+msgstr "Durmiendo"
+
+msgid "Slight"
+msgstr "Ligero"
+
+msgid "Slightly dims brightness before turning the screen off"
+msgstr "Reduce el brillo poco antes de apagar la pantalla"
+
+msgid "Slow Keys"
+msgstr "Teclas lentas"
+
+msgid "Slow to fast"
+msgstr "De lento a rápido"
+
+msgid "Small"
+msgstr ""
+
+msgid "Smart"
+msgstr ""
+
+msgid "Smooth Cursor Motion"
+msgstr "Movimiento suave del cursor"
+
+msgid "Sockets"
+msgstr "Sockets"
+
+msgid "Software"
+msgstr "Software"
+
+msgid "Solarized Dark"
+msgstr ""
+
+msgid "Solarized Light"
+msgstr ""
+
+msgid "Sound"
+msgstr "Sonido"
+
+msgid "Sound Alerts"
+msgstr "Alertas sonoras"
+
+msgid "Sound Settings Aren't Available"
+msgstr "Los ajustes de sonido no están disponibles"
+
+msgid "Sound Test"
+msgstr "Prueba de sonido"
+
+msgid "Sound and Media"
+msgstr "Sonido y medios"
+
+msgid "Sounds"
+msgstr "Sonidos"
+
+msgid "Spacer"
+msgstr "Separador"
+
+msgid "Spanned"
+msgstr "Expandido"
+
+msgid "Special Keys"
+msgstr "Teclas especiales"
+
+msgid "Spoken language for speech-to-text"
+msgstr "Idioma hablado para voz a texto"
+
+msgid "Standard"
+msgstr ""
+
+msgid "Standard (Grayscale)"
+msgstr "Estándar (escala de grises)"
+
+msgid "Standard email servers"
+msgstr "Servidores de correo electrónico estándar"
+
+msgid "Standard performance and power usage"
+msgstr "Rendimiento y consumo estándar"
+
+msgid "Start Liquid Glass UI & Daemon at login"
+msgstr "Iniciar interfaz Liquid Glass y demonio al entrar"
+
+msgid "Start background daemon only"
+msgstr "Iniciar solo demonio en segundo plano"
+
+msgid "Starting download…"
+msgstr "Iniciando descarga…"
+
+msgid "Startup Behavior"
+msgstr "Comportamiento al inicio"
+
+msgid "State"
+msgstr "Estado"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status Shapes"
+msgstr "Formas de estado"
+
+msgid "Sticky Keys"
+msgstr "Teclas pegajosas"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Stop Live Wallpaper"
+msgstr "Detener fondo animado"
+
+msgid "Stopped"
+msgstr "Detenido"
+
+msgid "Stops charging before full to slow battery wear"
+msgstr "Deja de cargar antes del máximo para reducir el desgaste de la batería"
+
+msgid "Strength"
+msgstr "Intensidad"
+
+msgid "Stretched"
+msgstr "Estirado"
+
+msgid "Stronger borders and text"
+msgstr "Bordes y texto más marcados"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Sub-Pixel Rendering"
+msgstr ""
+
+msgid "Subpixel (LCD screens)"
+msgstr "Subpíxel (pantallas LCD)"
+
+msgid "Subtitle delay %+.1f s"
+msgstr ""
+
+msgid "Subtitle delay +0.2 s"
+msgstr ""
+
+msgid "Subtitle files named like the video (Movie.srt, Movie.en.srt)"
+msgstr ""
+
+msgid "Subtitles"
+msgstr "Subtítulos"
+
+msgid "Subtitles (C)"
+msgstr ""
+
+msgid "Subtitles off"
+msgstr ""
+
+msgid "Subtitles: "
+msgstr ""
+
+msgid "Suggest Completions"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Sunset to Sunrise"
+msgstr "De la puesta a la salida del sol"
+
+msgid "Suspend"
+msgstr "Suspender"
+
+msgid "Suspend & Power Button"
+msgstr "Suspensión y botón de encendido"
+
+msgid "Swap Activity"
+msgstr "Actividad de swap"
+
+msgid "Swap Control and Command for standard macOS shortcuts"
+msgstr "Intercambia Control y Command para atajos estándar de macOS"
+
+msgid "Swap Used"
+msgstr "Swap usado"
+
+msgid "Swap in"
+msgstr "Entrada de swap"
+
+msgid "Swap out"
+msgstr "Salida de swap"
+
+msgid "Swap with Ctrl"
+msgstr "Intercambiar con Ctrl"
+
+msgid "Switch Applications"
+msgstr "Cambiar de aplicación"
+
+msgid "Switch Between"
+msgstr "Cambiar entre"
+
+msgid "Switch Layouts"
+msgstr ""
+
+msgid "Switch Sources"
+msgstr "Cambiar fuentes"
+
+msgid "Switch Windows"
+msgstr "Cambiar de ventana"
+
+msgid "Switch Windows of an Application"
+msgstr "Cambiar entre las ventanas de una aplicación"
+
+msgid "Switch to Next Input Source"
+msgstr "Cambiar a la siguiente fuente de entrada"
+
+msgid "Switch to Workspace on the Left"
+msgstr "Cambiar al espacio de trabajo de la izquierda"
+
+msgid "Switch to Workspace on the Right"
+msgstr "Cambiar al espacio de trabajo de la derecha"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "System Monitor"
+msgstr "Monitor del Sistema"
+
+msgid "System Monitor Settings"
+msgstr "Ajustes del Monitor del Sistema"
+
+msgid "Tags"
+msgstr "Etiquetas"
+
+msgid "Tahoe (macOS)"
+msgstr "Tahoe (macOS)"
+
+msgid "Tahoe cursor with drop shadow or classic Adwaita"
+msgstr "Cursor Tahoe con sombra o Adwaita clásico"
+
+msgid "Take a Screenshot"
+msgstr "Hacer una captura de pantalla"
+
+msgid "Take a Screenshot Interactively"
+msgstr "Hacer una captura de pantalla interactiva"
+
+msgid "Take a Screenshot of a Window"
+msgstr "Hacer una captura de una ventana"
+
+msgid "Takes effect the next time you log in"
+msgstr ""
+
+msgid "Takes effect with the next video"
+msgstr ""
+
+msgid "Tap Buttons"
+msgstr "Botones de toque"
+
+msgid "Tap and Drag"
+msgstr "Tocar y arrastrar"
+
+msgid "Tap to Click"
+msgstr "Tocar para hacer clic"
+
+msgid "Task Manager"
+msgstr "Monitor del Sistema"
+
+msgid "Task Manager Settings"
+msgstr "Ajustes del monitor del sistema"
+
+msgid "Task Switcher"
+msgstr ""
+
+msgid "Teal"
+msgstr "Verde azulado"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Templates"
+msgstr "Plantillas"
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Terminal Settings"
+msgstr ""
+
+msgid "Test Microphone"
+msgstr "Probar micrófono"
+
+msgid "Test Speakers"
+msgstr "Probar altavoces"
+
+msgid "Test Voice"
+msgstr "Probar voz"
+
+msgid "Text"
+msgstr ""
+
+msgid "Text Editor"
+msgstr "Editor de texto"
+
+msgid "Text-to-speech voice model"
+msgstr "Modelo de síntesis de voz"
+
+msgid "The BlueZ service (bluetoothd) isn't installed or running."
+msgstr ""
+
+msgid "The Current Screen"
+msgstr ""
+
+msgid "The VPN configuration is deleted from this computer."
+msgstr "La configuración de la VPN se elimina de este equipo."
+
+msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
+msgstr "La cuenta y sus credenciales guardadas se eliminarán de este ordenador. Los archivos guardados en la nube no se borran."
+
+msgid "The clock format follows Region & Language; right-click the panel clock for more options."
+msgstr ""
+
+msgid "The decoration plugin picks the border size it was designed for"
+msgstr "El complemento de decoración elige el tamaño de borde para el que fue diseñado"
+
+msgid "The display configuration service went away."
+msgstr "El servicio de configuración de pantallas se ha detenido."
+
+msgid "The first layout is the default. Switch with Meta+Alt+K."
+msgstr "La primera distribución es la predeterminada. Cambia con Meta+Alt+K."
+
+msgid "The first source is the default. Switch with Super+Space."
+msgstr "La primera fuente es la predeterminada. Cambia con Super+Espacio."
+
+msgid "The kernel does not support safe pidfd operations; refusing to quit; no PID fallback."
+msgstr "El núcleo no admite operaciones pidfd seguras; se rechaza finalizar el proceso; no se usa el PID como alternativa."
+
+msgid "The list of recently used files is emptied for every app."
+msgstr "La lista de archivos usados recientemente se vacía para todas las aplicaciones."
+
+msgid "The login screen and new accounts will use your language and formats. This needs administrator rights."
+msgstr ""
+
+msgid "The message bus is not available."
+msgstr "El bus de mensajes no está disponible."
+
+msgid "The pointer grows while you shake it"
+msgstr ""
+
+msgid "The process identity changed (PID reused); no signal was sent. Select it again."
+msgstr "La identidad del proceso ha cambiado (PID reutilizado); no se envió ninguna señal. Vuelve a seleccionarlo."
+
+msgid "The target process has exited; no signal was sent."
+msgstr "El proceso de destino ya ha finalizado; no se envió ninguna señal."
+
+msgid "The titlebar layout, border size and decoration plugin KWin draws every window with."
+msgstr "La disposición de la barra de título, el tamaño del borde y el complemento de decoración con los que KWin dibuja cada ventana."
+
+msgid "Theme"
+msgstr ""
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "This computer runs on external power."
+msgstr "Este equipo funciona con corriente externa."
+
+msgid "This device property cannot be reset"
+msgstr "Esta propiedad del dispositivo no se puede restablecer"
+
+msgid "This file can't be played"
+msgstr ""
+
+msgid "This setting is locked or not writable"
+msgstr "Este ajuste está bloqueado o no se puede escribir"
+
+msgid "This setting is not available on this system"
+msgstr "Este ajuste no está disponible en este sistema"
+
+msgid "Threads"
+msgstr "Hilos"
+
+msgid "Thumbnail size"
+msgstr ""
+
+msgid "Thumbnail size (or pinch)"
+msgstr ""
+
+msgid "Tile at the Side Edges"
+msgstr ""
+
+msgid "Time Format"
+msgstr ""
+
+msgid "Time Zone"
+msgstr ""
+
+msgid "Timeout"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Timezone"
+msgstr ""
+
+msgid "Tiny"
+msgstr "Diminuto"
+
+msgid "Titlebar Buttons"
+msgstr "Botones de la barra de título"
+
+msgid "To"
+msgstr "Hasta"
+
+msgid "Toggle Fullscreen"
+msgstr "Alternar pantalla completa"
+
+msgid "Toggle Maximization"
+msgstr "Alternar maximización"
+
+msgid "Toolbar"
+msgstr ""
+
+msgid "Tools"
+msgstr "Herramientas"
+
+msgid "Top Center"
+msgstr ""
+
+msgid "Top Half"
+msgstr "Mitad superior"
+
+msgid "Top Left"
+msgstr ""
+
+msgid "Top Right"
+msgstr ""
+
+msgid "Top of the Screen"
+msgstr ""
+
+msgid "Top-Left Corner"
+msgstr ""
+
+msgid "Total read"
+msgstr "Total leído"
+
+msgid "Total received"
+msgstr "Total recibido"
+
+msgid "Total sent"
+msgstr "Total enviado"
+
+msgid "Total written"
+msgstr "Total escrito"
+
+msgid "Touch the top-left corner to open the Activities Overview"
+msgstr "Toca la esquina superior izquierda para abrir la vista de actividades"
+
+msgid "Touch the top-left corner to open the Overview"
+msgstr ""
+
+msgid "Touchpad"
+msgstr "Panel táctil"
+
+msgid "Touchpad Acceleration"
+msgstr "Aceleración del panel táctil"
+
+msgid "Traced"
+msgstr "Rastreado"
+
+msgid "Translucent frosted blur for desktop elements"
+msgstr "Efecto translúcido esmerilado para elementos del escritorio"
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Trash & Temporary Files"
+msgstr ""
+
+msgid "Trusted"
+msgstr ""
+
+msgid "Turn Off Screen"
+msgstr ""
+
+msgid "Turn display off after"
+msgstr "Apagar pantalla tras inactividad"
+
+msgid "Turn the screen gray once the limit is reached"
+msgstr ""
+
+msgid "Turn these features on and off with keyboard gestures"
+msgstr ""
+
+msgid "Turn these features on and off with the keyboard"
+msgstr "Activa y desactiva estas funciones con el teclado"
+
+msgid "Turns off Wi-Fi, Bluetooth and mobile broadband"
+msgstr "Desactiva el Wi-Fi, el Bluetooth y la banda ancha móvil"
+
+msgid "Turns off the display to save power when not in use"
+msgstr "Apaga la pantalla para ahorrar energía cuando no se usa"
+
+msgid "Turns on power saver mode when the battery is low"
+msgstr "Activa el modo de ahorro de energía cuando la batería está baja"
+
+msgid "Turns the screen off after this much inactivity"
+msgstr "Apaga la pantalla tras este tiempo de inactividad"
+
+msgid "Two Finger Push"
+msgstr "Empuje con dos dedos"
+
+msgid "Two Fingers Middle, Three Right"
+msgstr "Dos dedos: central; tres: derecho"
+
+msgid "Two Fingers Right, Three Middle"
+msgstr "Dos dedos: derecho; tres: central"
+
+msgid "Two-Finger Scrolling"
+msgstr "Desplazamiento con dos dedos"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Type special characters as sequences, e.g. Compose, ', e → é"
+msgstr "Escribe caracteres especiales como secuencias; p. ej., Compose, ', e → é"
+
+msgid "Typing"
+msgstr "Escritura"
+
+msgid "USAGE"
+msgstr ""
+
+msgid "USB Protection"
+msgstr ""
+
+msgid "Unable to change setting"
+msgstr "No se pudo cambiar el ajuste"
+
+msgid "Unavailable (PSI cannot be read)"
+msgstr "No disponible (no se puede leer PSI)"
+
+msgid "Under the Pointer"
+msgstr ""
+
+msgid "Underline"
+msgstr ""
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "Unknown App"
+msgstr "Aplicación desconocida"
+
+msgid "Unknown button"
+msgstr "Botón desconocido"
+
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+msgid "Unknown printer"
+msgstr "Impresora desconocida"
+
+msgid "Unlink"
+msgstr "Desvincular"
+
+msgid "Unlock Without Password For"
+msgstr ""
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid "Unmute"
+msgstr "Activar sonido"
+
+msgid "Unread counts on the app's task"
+msgstr ""
+
+msgid "Until"
+msgstr ""
+
+msgid "Untitled job"
+msgstr "Trabajo sin título"
+
+msgid "Up"
+msgstr "Arriba"
+
+msgid "Update Every 2 Seconds"
+msgstr "Actualizar cada 2 segundos"
+
+msgid "Update Every 5 Seconds"
+msgstr "Actualizar cada 5 segundos"
+
+msgid "Update Every Second"
+msgstr "Actualizar cada segundo"
+
+msgid "Update frequency"
+msgstr "Frecuencia de actualización"
+
+msgid "Uptime"
+msgstr "Tiempo encendido"
+
+msgid "Use"
+msgstr "Usar"
+
+msgid "Use My Settings"
+msgstr ""
+
+msgid "Use a modifier: Super, Ctrl or Alt"
+msgstr "Usa un modificador: Super, Ctrl o Alt"
+
+msgid "Use bright colors for bold text"
+msgstr ""
+
+msgid "Use the default folder"
+msgstr "Usar la carpeta predeterminada"
+
+msgid "Use the form 2025-01-31 18:30."
+msgstr ""
+
+msgid "Used"
+msgstr ""
+
+msgid "Used before anyone logs in and for new users."
+msgstr ""
+
+msgid "Used by KDE apps; others read their own settings"
+msgstr "Lo usan las aplicaciones KDE; las demás leen sus propios ajustes"
+
+msgid "Useful for presentations"
+msgstr ""
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "User settings need the accountsservice daemon."
+msgstr ""
+
+msgid "Users"
+msgstr "Usuarios"
+
+msgid "VOLUMES"
+msgstr "VOLÚMENES"
+
+msgid "VPN Configurations"
+msgstr "Configuraciones de VPN"
+
+msgid "Variable Refresh Rate"
+msgstr "Frecuencia de actualización variable"
+
+msgid "Variant"
+msgstr ""
+
+msgid "Vertical BGR"
+msgstr ""
+
+msgid "Vertical Bar"
+msgstr ""
+
+msgid "Vertical RGB"
+msgstr ""
+
+msgid "Very Huge"
+msgstr "Gigantesco"
+
+msgid "Very Large"
+msgstr "Muy grande"
+
+msgid "Vibrant (Tahoe)"
+msgstr "Vibrante (Tahoe)"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Video Player"
+msgstr ""
+
+msgid "Video Player Settings"
+msgstr ""
+
+msgid "Video wallpapers for desktop and lockscreen"
+msgstr "Fondos de vídeo para escritorio y bloqueo"
+
+msgid "Videos"
+msgstr "Vídeos"
+
+msgid "Videos you play appear here."
+msgstr ""
+
+msgid "View"
+msgstr "Ver"
+
+msgid "View Split on Left"
+msgstr "Vista dividida a la izquierda"
+
+msgid "View Split on Right"
+msgstr "Vista dividida a la derecha"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "Virtual"
+msgstr "Virtual"
+
+msgid "Virtual Desktop Switching Animation"
+msgstr ""
+
+msgid "Virtual Desktops"
+msgstr ""
+
+msgid "Virtual Memory"
+msgstr "Memoria virtual"
+
+msgid "Visual Alerts"
+msgstr "Alertas visuales"
+
+msgid "Visual Bell"
+msgstr ""
+
+msgid "Visual bell"
+msgstr ""
+
+msgid "Visual interface overlay style"
+msgstr "Estilo visual de la interfaz"
+
+msgid "Voice interaction and intelligent assistant capabilities"
+msgstr "Interacción por voz y capacidades de asistente inteligente"
+
+msgid "Volume"
+msgstr "Volumen"
+
+msgid "Volume Down"
+msgstr "Bajar volumen"
+
+msgid "Volume Feedback"
+msgstr "Respuesta de volumen"
+
+msgid "Volume Mute"
+msgstr "Silenciar volumen"
+
+msgid "Volume Up"
+msgstr "Subir volumen"
+
+msgid "WPA/WPA2 Personal"
+msgstr "WPA/WPA2 personal"
+
+msgid "WPA3 Personal"
+msgstr "WPA3 personal"
+
+msgid "Waiting"
+msgstr "En espera"
+
+msgid "Waiting and printing documents for this printer."
+msgstr "Documentos en espera e imprimiéndose para esta impresora."
+
+msgid "Waiting for the cloud mount to respond."
+msgstr "Esperando a que responda el montaje en la nube."
+
+msgid "Wake Word"
+msgstr "Palabra de activación"
+
+msgid "Wakeword (Hey Sayri)"
+msgstr "Palabra clave (Oye Sayri)"
+
+msgid "Wallpaper"
+msgstr "Fondo de pantalla"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Week Day"
+msgstr ""
+
+msgid "Week Numbers"
+msgstr ""
+
+msgid "Wellbeing"
+msgstr "Bienestar"
+
+msgid "Wellbeing Isn't Available"
+msgstr ""
+
+msgid "When Plugged In"
+msgstr ""
+
+msgid "When Sayri automatically launches"
+msgstr "Cuándo se inicia Sayri automáticamente"
+
+msgid "When the Screen Turns Off"
+msgstr ""
+
+msgid "When the shell exits"
+msgstr ""
+
+msgid "Where"
+msgstr "Ubicación"
+
+msgid "Where workspaces switch"
+msgstr "Dónde se cambia de espacio de trabajo"
+
+msgid "Whisper speech recognition model size"
+msgstr "Tamaño del modelo de reconocimiento Whisper"
+
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+msgid "Wi-Fi settings need NetworkManager and its nmcli tool."
+msgstr "Los ajustes de Wi-Fi necesitan NetworkManager y su herramienta nmcli."
+
+msgid "Window"
+msgstr ""
+
+msgid "Window Decorations"
+msgstr "Decoración de ventanas"
+
+msgid "Window Focus"
+msgstr "Foco de ventana"
+
+msgid "Window Jelly & Wobbly Effect"
+msgstr "Efecto gelatina en ventanas"
+
+msgid "Window Management"
+msgstr ""
+
+msgid "Window Menu"
+msgstr "Menú de ventana"
+
+msgid "Window Open/Close Animation"
+msgstr ""
+
+msgid "Window Title"
+msgstr "Título de la ventana"
+
+msgid "Windowing System"
+msgstr "Sistema de ventanas"
+
+msgid "Windows"
+msgstr "Ventanas"
+
+msgid "Windows on All Desktops"
+msgstr ""
+
+msgid "Windows on the Current Desktop"
+msgstr ""
+
+msgid "Wired"
+msgstr ""
+
+msgid "Wobble window when maximizing or unmaximizing"
+msgstr "Temblor de gelatina al maximizar o restaurar ventanas"
+
+msgid "Wobbly window animations on drag and maximize"
+msgstr "Animaciones de gelatina al mover y maximizar ventanas"
+
+msgid "Workspaces"
+msgstr "Espacios de trabajo"
+
+msgid "Write/s"
+msgstr "Escritura/s"
+
+msgid "Writes/s"
+msgstr "Escrituras/s"
+
+msgid "Yellow"
+msgstr "Amarillo"
+
+msgid "You don't have permission to quit this process. It belongs to another user."
+msgstr ""
+
+msgid "You'll need to pair it again to use it with this computer."
+msgstr ""
+
+msgid "Your Account"
+msgstr ""
+
+msgid "Your computer will no longer join this network automatically, and its password is removed."
+msgstr "Tu equipo ya no se unirá automáticamente a esta red y se eliminará su contraseña."
+
+msgid "Zombie"
+msgstr "Zombi"
+
+msgid "Zoom"
+msgstr "Zoom"
+
+msgid "Zoom & Colors"
+msgstr ""
+
+msgid "Zoom In (+)"
+msgstr ""
+
+msgid "Zoom Out (−)"
+msgstr ""
+
+msgid "[Process completed]"
+msgstr ""
+
+msgid "available"
+msgstr "disponible"
+
+msgid "does not exist."
+msgstr "no existe."
+
+msgid "item"
+msgstr "elemento"
+
+msgid "items"
+msgstr "elementos"
+
+msgid "kpackagetool6 isn't installed."
+msgstr "kpackagetool6 no está instalado."
+
+msgid "macOS 26 Tahoe (Default)"
+msgstr "macOS 26 Tahoe (Predeterminado)"
+
+msgid "macOS 27 Golden Gate"
+msgstr "macOS 27 Golden Gate"
+
+msgid "macOS Fullscreen Spaces"
+msgstr "Espacios a pantalla completa de macOS"
+
+msgid "macOS Keyboard Remap (Cmd as Ctrl)"
+msgstr "Reasignación de teclado macOS (Cmd como Ctrl)"
+
+msgid "macOS Wallpaper Collection"
+msgstr "Colección de fondos macOS"
+
+msgid "not available"
+msgstr "no disponible"
+
+msgid "remaining"
+msgstr "restante"
+
+msgid "timedated is not available"
+msgstr ""
+
+msgid "used"
+msgstr "usado"
+
+msgid "“Basic” follows the light or dark appearance."
+msgstr ""
