@@ -1,6 +1,8 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
+#include <unordered_map>
 #include <vector>
 
 #include "uikit/color.hpp"
@@ -50,6 +52,9 @@ public:
                const CornerRadii& radii, float opacity);
     /// Glyph quad already in device pixels (text is laid out on the pixel grid).
     void glyphPx(const Rect& px, rhi::Texture* atlas, const Rect& uv, const Color& color, float gamma);
+    /// Cache of rasterised icon masks (R8, device pixels), keyed by the caller.
+    rhi::Texture* symbolTexture(std::uint64_t key) const;
+    rhi::Texture* storeSymbol(std::uint64_t key, int width, int height, const std::uint8_t* r8);
     /// Blurs everything drawn so far and draws it, tinted, inside the shape.
     void backdrop(const Rect& r, const CornerRadii& radii, const MaterialStyle& style);
 
@@ -101,6 +106,7 @@ private:
     std::unique_ptr<rhi::Texture> m_scene;
     std::vector<std::unique_ptr<rhi::Texture>> m_blurChain;
 
+    std::unordered_map<std::uint64_t, std::unique_ptr<rhi::Texture>> m_symbols;
     std::vector<Instance> m_instances;
     rhi::Texture* m_batchTexture = nullptr;
     std::vector<Clip> m_clips;

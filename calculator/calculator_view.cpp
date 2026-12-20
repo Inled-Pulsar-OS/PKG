@@ -495,83 +495,29 @@ void CalculatorView::drawLabel(Painter& p, const Label& l, const Rect& r, const 
 }
 
 void CalculatorView::drawGlyph(Painter& p, const Pad& k, const Rect& r, const Color& color) const {
-    // Operators are drawn as geometry: centred exactly and crisp at any size, whatever the font.
+    // Operator glyphs are SF Symbols from the toolkit, so they match the system's symbols at any size.
     const Point o = r.center();
-    const float s = r.height * 0.36f;  // glyph extent
-    const float w = std::max(1.5f, r.height * 0.052f);
-    auto hbar = [&](float y, float half) { p.fillRoundedRect({o.x - half, o.y + y - w * 0.5f, half * 2, w}, w * 0.5f, color); };
-    auto plus = [&](Point at, float half) {
-        p.fillRoundedRect({at.x - half, at.y - w * 0.5f, half * 2, w}, w * 0.5f, color);
-        p.fillRoundedRect({at.x - w * 0.5f, at.y - half, w, half * 2}, w * 0.5f, color);
-    };
+    const float side = r.height * 0.42f;
+    const Rect box{o.x - side * 0.5f, o.y - side * 0.5f, side, side};
+    Icon icon = Icon::None;
     if (k.action == Action::Operator) {
         switch (static_cast<Op>(k.value)) {
-            case Op::Add: plus(o, s * 0.5f); break;
-            case Op::Subtract: hbar(0, s * 0.5f); break;
-            case Op::Multiply: {
-                const float d = s * 0.36f;
-                p.drawLine({o.x - d, o.y - d}, {o.x + d, o.y + d}, color, w);
-                p.drawLine({o.x - d, o.y + d}, {o.x + d, o.y - d}, color, w);
-                break;
-            }
-            case Op::Divide:
-                hbar(0, s * 0.5f);
-                p.fillCircle({o.x, o.y - s * 0.3f}, w * 0.8f, color);
-                p.fillCircle({o.x, o.y + s * 0.3f}, w * 0.8f, color);
-                break;
+            case Op::Add: icon = Icon::Plus; break;
+            case Op::Subtract: icon = Icon::Minus; break;
+            case Op::Multiply: icon = Icon::Multiply; break;
+            case Op::Divide: icon = Icon::Divide; break;
             default: break;
         }
-        return;
+    } else {
+        switch (k.action) {
+            case Action::Equals: icon = Icon::Equal; break;
+            case Action::Negate: icon = Icon::PlusMinus; break;
+            case Action::Clear: icon = Icon::DeleteLeft; break;
+            case Action::Mode: icon = Icon::Function; break;
+            default: break;
+        }
     }
-    switch (k.action) {
-        case Action::Equals:
-            hbar(-s * 0.16f, s * 0.5f);
-            hbar(s * 0.16f, s * 0.5f);
-            break;
-        case Action::Negate: {
-            // ⁺∕₋ : a small plus, a slash and a small minus.
-            const float q = s * 0.5f;
-            plus({o.x - q * 0.62f, o.y - q * 0.45f}, q * 0.32f);
-            p.fillRoundedRect({o.x + q * 0.62f - q * 0.32f, o.y + q * 0.45f - w * 0.5f, q * 0.64f, w}, w * 0.5f, color);
-            p.drawLine({o.x + q * 0.42f, o.y - q * 0.95f}, {o.x - q * 0.42f, o.y + q * 0.95f}, color, w * 0.8f);
-            break;
-        }
-        case Action::Clear: {
-            // ⌫
-            const float h = s * 0.62f;
-            const float x0 = o.x - h * 0.95f;
-            const float x1 = o.x + h * 0.95f;
-            const Point a{x0, o.y}, b{x0 + h * 0.55f, o.y - h * 0.5f}, cc{x1, o.y - h * 0.5f}, d{x1, o.y + h * 0.5f},
-                e{x0 + h * 0.55f, o.y + h * 0.5f};
-            const float lw = w * 0.75f;
-            p.drawLine(a, b, color, lw);
-            p.drawLine(b, cc, color, lw);
-            p.drawLine(cc, d, color, lw);
-            p.drawLine(d, e, color, lw);
-            p.drawLine(e, a, color, lw);
-            const Point m{(x0 + h * 0.55f + x1) * 0.5f, o.y};
-            const float xd = h * 0.2f;
-            p.drawLine({m.x - xd, m.y - xd}, {m.x + xd, m.y + xd}, color, lw);
-            p.drawLine({m.x - xd, m.y + xd}, {m.x + xd, m.y - xd}, color, lw);
-            break;
-        }
-        case Action::Mode: {
-            // A tiny calculator: switches between basic and scientific.
-            const float bw = s * 0.62f;
-            const float bh = s * 0.82f;
-            const Rect body{o.x - bw * 0.5f, o.y - bh * 0.5f, bw, bh};
-            p.strokeRoundedRect(body, bw * 0.18f, color, w * 0.7f);
-            p.fillRoundedRect({body.x + bw * 0.2f, body.y + bh * 0.16f, bw * 0.6f, bh * 0.16f}, 1, color);
-            for (int row = 0; row < 2; ++row) {
-                for (int col = 0; col < 2; ++col) {
-                    p.fillCircle({body.x + bw * (0.33f + 0.34f * static_cast<float>(col)), body.y + bh * (0.56f + 0.22f * static_cast<float>(row))},
-                                 w * 0.45f, color);
-                }
-            }
-            break;
-        }
-        default: break;
-    }
+    if (icon != Icon::None) p.drawIcon(icon, box, color);
 }
 
 }  // namespace calc

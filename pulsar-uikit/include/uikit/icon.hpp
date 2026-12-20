@@ -4,7 +4,7 @@
 
 namespace uikit {
 
-/// Built-in line icons, drawn as vectors in the spirit of (but not copied from) SF Symbols.
+/// Built-in icons: SF Symbols (vector outlines, see tools/gen_sf_symbols.py), rasterised per size and tinted by the caller.
 enum class Icon : std::uint16_t {
     None,
     Checkmark, Xmark, Plus, Minus, Ellipsis,
@@ -18,6 +18,7 @@ enum class Icon : std::uint16_t {
     ArrowDownCircle, MusicNote, HardDrive, Eject, Columns, Tag, DocOnDoc, FolderPlus, ArrowUpRight, Terminal,
     Mouse, Accessibility, Network, Windows, Hourglass, Shield, Printer, Sparkles, Captions, Library,
     Shuffle, RepeatOne, Album, UsbDrive,
+    Multiply, Divide, Equal, PlusMinus, DeleteLeft, Function,
 };
 
 }  // namespace uikit

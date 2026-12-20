@@ -11,3 +11,8 @@ Files written from scratch for Pulsar OS may carry their own licence header.
 Bundled third-party components keep their own licences:
   assets/fonts/Inter-LICENSE.txt   Inter typeface (SIL OFL 1.1)
   third_party/mygo/                see third_party/mygo/LICENSE and NOTICE
+
+Icons
+  uikit::Icon glyphs are SF Symbols, taken as vector (SVG) exports from the open repository
+  https://github.com/001ProMax/SF-Symbol (commit ce617cfd9307067627789fda3a9900af5598b0fe) and compiled into
+  src/widgets/sf_symbols_data.inc by tools/gen_sf_symbols.py. SF Symbols are Apple's; see Apple's SF Symbols licence.

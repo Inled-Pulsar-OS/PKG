@@ -353,6 +353,22 @@ void Renderer2D::glyphPx(const Rect& px, rhi::Texture* atlas, const Rect& uv, co
     in.params[3] = gamma;
 }
 
+rhi::Texture* Renderer2D::symbolTexture(std::uint64_t key) const {
+    auto it = m_symbols.find(key);
+    return it == m_symbols.end() ? nullptr : it->second.get();
+}
+
+rhi::Texture* Renderer2D::storeSymbol(std::uint64_t key, int width, int height, const std::uint8_t* r8) {
+    if (m_symbols.size() > 1024) {
+        flush();  // queued quads may still reference the textures about to go
+        m_symbols.clear();
+    }
+    auto tex = rhi::device()->createTexture(
+        {.width = width, .height = height, .format = rhi::Format::R8, .filter = rhi::Filter::Nearest});
+    rhi::device()->upload(*tex, 0, 0, width, height, r8, width);
+    return (m_symbols[key] = std::move(tex)).get();
+}
+
 void Renderer2D::backdrop(const Rect& rect, const CornerRadii& radii, const MaterialStyle& style) {
     const float s = m_scale;
     float l = std::round(rect.left() * s);
