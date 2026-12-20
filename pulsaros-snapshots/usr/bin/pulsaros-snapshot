@@ -383,7 +383,7 @@ case "$CMD" in
     auto)      do_auto "$@" ;;
     list)      do_list "${1:-pretty}" ;;
     prune)     do_prune ;;
-    delete)    delete_snap "${1:-}"; do_syncboot ;;
+    delete)    mount_top; delete_snap "${1:-}"; do_syncboot ;;
     pin)       mount_top; valid_id "${1:-}" || die "no such snapshot"; setmeta "$1" pinned 1 ;;
     unpin)     mount_top; valid_id "${1:-}" || die "no such snapshot"; setmeta "$1" pinned 0 ;;
     promote)   do_promote "$@" ;;
