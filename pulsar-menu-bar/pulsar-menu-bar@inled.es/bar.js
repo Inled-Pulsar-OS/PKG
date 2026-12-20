@@ -25,6 +25,39 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
 import * as Controls from './controls.js';
 
+/* A row with only a refresh button, right-aligned, for "look again" in the
+ * Wi-Fi and Bluetooth popups. The icon spins once per press. */
+function createRefreshRow(onRefresh) {
+    const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+    item.add_style_class_name('pulsar-refresh-row');
+    const icon = new St.Icon({icon_name: 'view-refresh-symbolic', style_class: 'popup-menu-icon'});
+    icon.set_pivot_point(0.5, 0.5);
+    const button = new St.Button({
+        style_class: 'pulsar-refresh-button',
+        child: icon,
+        can_focus: true,
+        reactive: true,
+        track_hover: true,
+        x_align: Clutter.ActorAlign.END,
+        x_expand: true,
+    });
+    button.connect('clicked', () => {
+        try {
+            icon.remove_all_transitions();
+            icon.rotation_angle_z = 0;
+            icon.ease({
+                rotation_angle_z: 360,
+                duration: 600,
+                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+                onComplete: () => { icon.rotation_angle_z = 0; },
+            });
+        } catch (e) {}
+        onRefresh();
+    });
+    item.add_child(button);
+    return item;
+}
+
 const NM_PATH = '/org/freedesktop/NetworkManager';
 const BLUEZ = 'org.bluez';
 const ADAPTER_IFACE = 'org.bluez.Adapter1';
@@ -2173,16 +2206,11 @@ class MenuBarIcons {
         });
         button.menu.addMenuItem(this._wifiToggle);
 
-        /* Detection: looks for networks while it is on. */
-        this._wifiScanToggle = new PopupMenu.PopupSwitchMenuItem(
-            T('Look for networks', 'Cerca reti', 'Buscar redes'), true);
-        this._wifiScanToggle.connect('toggled', (_item, state) => {
-            if (state)
-                this._wifiService?.startScanning();
-            else
-                this._wifiService?.stopScanning();
-        });
-        button.menu.addMenuItem(this._wifiScanToggle);
+        /* Scanning runs while the popup is open; the button looks again now. */
+        button.menu.addMenuItem(createRefreshRow(() => {
+            this._wifiService?.startScanning();
+            this._wifiService?.requestScan();
+        }));
 
         this._wifiSection = new PopupMenu.PopupMenuSection();
         button.menu.addMenuItem(this._wifiSection);
@@ -2200,7 +2228,6 @@ class MenuBarIcons {
         this._ids.push([button.menu,
             button.menu.connect('open-state-changed', (_menu, open) => {
                 if (open) {
-                    this._wifiScanToggle?.setToggleState(true);
                     this._wifiService?.startScanning();
                     this._syncWifi(true);
                 } else {
@@ -2376,16 +2403,12 @@ class MenuBarIcons {
         });
         button.menu.addMenuItem(this._btToggle);
 
-        /* Detection: looks for devices while it is on. */
-        this._btScanToggle = new PopupMenu.PopupSwitchMenuItem(
-            T('Look for devices', 'Cerca dispositivi', 'Buscar dispositivos'), true);
-        this._btScanToggle.connect('toggled', (_item, state) => {
-            if (state)
-                this._btService?.startDiscovery();
-            else
-                this._btService?.stopDiscovery();
-        });
-        button.menu.addMenuItem(this._btScanToggle);
+        /* Discovery runs while the popup is open; the button restarts it. */
+        button.menu.addMenuItem(createRefreshRow(() => {
+            this._btService?.stopDiscovery();
+            this._btService?.startDiscovery();
+            this._btService?.refresh();
+        }));
 
         this._btSection = new PopupMenu.PopupMenuSection();
         button.menu.addMenuItem(this._btSection);
@@ -2403,7 +2426,6 @@ class MenuBarIcons {
         this._ids.push([button.menu,
             button.menu.connect('open-state-changed', (_menu, open) => {
                 if (open) {
-                    this._btScanToggle?.setToggleState(true);
                     this._btService?.startDiscovery();
                     this._btService?.refresh();
                     this._syncBluetooth(true);

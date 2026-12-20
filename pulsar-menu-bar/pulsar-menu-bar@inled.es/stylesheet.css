@@ -346,3 +346,25 @@
 }
 .pulsar-hosted-menu .pulsar-hosted-item .popup-menu-ornament { width: 0 !important; margin: 0 !important; }
 .pulsar-hosted-menu .pulsar-hosted-control { padding: 0 !important; margin: 0 !important; }
+
+/* Refresh row of the Wi-Fi and Bluetooth popups: just an icon button. */
+.pulsar-refresh-row { padding: 0 8px; min-height: 0; }
+.pulsar-refresh-button {
+    padding: 5px 8px;
+    border-radius: 12px;
+    color: rgba(242, 242, 247, 0.72);
+}
+.pulsar-refresh-button:hover,
+.pulsar-refresh-button:focus { background-color: rgba(255, 255, 255, 0.14); }
+.pulsar-refresh-button:active { background-color: rgba(255, 255, 255, 0.22); }
+
+/* A Control Center control lent to a popup carries the theme's own pod
+   background until Liquid Glass strips it, and it only strips the pods under
+   the Quick Settings menu, i.e. after the Control Center has been opened once.
+   Until then the pod's fill showed on top of the popup's glass (a double
+   background). The popup's glass is the only one, so clear the pod's fill here. */
+.pulsar-hosted-menu .pulsar-hosted-control * {
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
