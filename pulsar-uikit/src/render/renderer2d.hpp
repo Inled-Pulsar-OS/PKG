@@ -83,6 +83,7 @@ private:
         float rclip[4];  // innermost rounded clip rect
         float clip2[4];  // rounded clip radius, group opacity (backdrops), dim (backdrops), -
         float extra[4];  // backdrops: dispersion, magnify, glow, interaction
+        float extra2[4]; // backdrops: legibleLow, legibleHigh, -, -
     };
     struct Clip {
         float l, t, r, b;              // pixels, intersection of all clips

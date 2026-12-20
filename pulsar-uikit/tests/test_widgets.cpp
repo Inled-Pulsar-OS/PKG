@@ -427,7 +427,8 @@ TEST_CASE("Glass panels share their optical surface in both appearances") {
     for (auto appearance : {Appearance::Light, Appearance::Dark}) {
         const auto t = Theme::make(appearance);
         const auto glass = t.material(Material::Glass);
-        for (auto role : {Material::Menu, Material::Popover, Material::Sidebar, Material::Titlebar}) {
+        // The title bar is a continuous flat bar (no lens or rim), so it is not part of this group.
+        for (auto role : {Material::Menu, Material::Popover, Material::Sidebar}) {
             const auto panel = t.material(role);
             CHECK(panel.tint == glass.tint);
             CHECK(panel.bezelWidth == glass.bezelWidth);

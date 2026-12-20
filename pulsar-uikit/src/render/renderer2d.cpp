@@ -141,6 +141,7 @@ Renderer2D::Instance& Renderer2D::push(Type type, float l, float t, float r, flo
     in.clip2[0] = c.radius;
     in.clip2[1] = in.clip2[2] = in.clip2[3] = 0;
     in.extra[0] = in.extra[1] = in.extra[2] = in.extra[3] = 0;
+    in.extra2[0] = in.extra2[1] = in.extra2[2] = in.extra2[3] = 0;
     return in;
 }
 
@@ -414,6 +415,8 @@ void Renderer2D::backdrop(const Rect& rect, const CornerRadii& radii, const Mate
     in.color2[2] = std::max(0.01f, style.toneCurve);
     in.color2[3] = std::clamp(style.adaptive, 0.0f, 1.0f);
     in.clip2[2] = std::clamp(style.dim, 0.0f, 1.0f);
+    in.extra2[0] = std::clamp(style.legibleLow, 0.0f, 1.0f);
+    in.extra2[1] = std::clamp(style.legibleHigh, 0.0f, 1.0f);
     in.extra[0] = std::clamp(style.dispersion, 0.0f, 1.0f);
     in.extra[1] = std::clamp(style.magnify, 0.0f, 0.15f);
     in.extra[2] = std::clamp(style.glow, 0.0f, 1.0f);

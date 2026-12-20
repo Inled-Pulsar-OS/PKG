@@ -11,6 +11,7 @@
 #include "events.hpp"
 #include "font.hpp"
 #include "geometry.hpp"
+#include "glass.hpp"
 #include "icon.hpp"
 #include "layout.hpp"
 #include "painter.hpp"

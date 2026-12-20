@@ -40,6 +40,7 @@ struct App::Impl {
     std::unique_ptr<rhi::Device> device;           // Vulkan or OpenGL, shared by all windows
     std::unique_ptr<render::Renderer2D> renderer;  // shared by all windows
     std::unique_ptr<render::TextSystem> text;
+    int glassListener = 0;
     bool quitRequested = false;
     int exitCode = 0;
 

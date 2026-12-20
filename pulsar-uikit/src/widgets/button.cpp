@@ -5,6 +5,7 @@
 
 #include "../render/font.hpp"
 #include "uikit/app.hpp"
+#include "uikit/glass.hpp"
 #include "uikit/painter.hpp"
 
 namespace uikit {
@@ -96,6 +97,13 @@ void ButtonView::draw(Painter& p) {
             break;
         }
         case ButtonStyle::Glass: {
+            if (!liquidGlassActive()) {
+                // Classic look: a flat translucent capsule.
+                Color fill = dark ? Color::white(0.12f).mix(Color::white(0.18f), hover).mix(Color::white(0.24f), press)
+                                  : Color::black(0.06f).mix(Color::black(0.10f), hover).mix(Color::black(0.14f), press);
+                p.fillRoundedRect(r, radius, fill);
+                break;
+            }
             // A real lens of glass; hover and press light it up and strengthen the refraction.
             MaterialStyle glass = t.material(Material::Glass);
             glass.interaction = std::clamp(std::max(hover * 0.35f, press), 0.0f, 1.0f);

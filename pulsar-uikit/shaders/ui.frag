@@ -23,7 +23,8 @@ LOC(7) flat in vec4 v_params;
 LOC(8) flat in vec4 v_clip;
 LOC(9) flat in vec4 v_rclip;
 LOC(10) flat in vec4 v_clip2;
-LOC(11) flat in vec4 v_extra;  // backdrops: dispersion, magnify, glow, interaction
+LOC(11) flat in vec4 v_extra;
+LOC(12) flat in vec4 v_extra2;  // backdrops: legibleLow, legibleHigh  // backdrops: dispersion, magnify, glow, interaction
 
 BINDING(0) uniform sampler2D u_texture;
 BINDING(1) uniform sampler2D u_texture1;  // video chroma (UV, or U)
@@ -240,29 +241,32 @@ void main() {
             bg = glassSample(base + shift).rgb;
         }
 
-        // Vibrancy and adaptive tone: remap the backdrop luminance into [low, high] and pull it towards the
-        // mid level so labels stay readable over very dark or very bright content.
+        // Vibrancy and tone: the backdrop luminance is remapped into [low, high] (identity for Liquid Glass; the
+        // classic material uses it to compress contrast), then a local legibility adjustment lifts content darker
+        // than legibleLow or pulls down content brighter than legibleHigh. No global grey veil.
         float lo = v_color2.x, hi = v_color2.y;
         float l = dot(bg, vec3(0.2126, 0.7152, 0.0722));
         float tone = mix(lo, hi, 1.0 - pow(max(1.0 - l, 0.0), v_color2.z));
         bg = clamp(vec3(tone) + (bg - l) * v_params.z * (hi - lo), 0.0, 1.0);
         float l2 = dot(bg, vec3(0.2126, 0.7152, 0.0722));
-        bg = clamp(bg + (mix(lo, hi, 0.5) - l2) * v_color2.w, 0.0, 1.0);
-        bg *= 1.0 - v_clip2.z;                                // dimming layer (Clear variant)
+        bg = clamp(bg + vec3(max(v_extra2.x - l2, 0.0) - max(l2 - v_extra2.y, 0.0)) * v_color2.w, 0.0, 1.0);
+        bg *= 1.0 - v_clip2.z;                                // dimming layer
         vec3 tinted = bg * (1.0 - v_color.a) + v_color.rgb;  // tint is premultiplied
 
         // Pressed / hovered: the glass lights up.
         tinted = 1.0 - (1.0 - tinted) * (1.0 - 0.14 * interaction);
 
-        // Specular rim from a fixed light at the top-left: thin bright line + soft inner glow on the lit
-        // side, and a fainter bounce on the opposite (bottom-right) side.
-        float ndl = dot(normal, normalize(vec2(-0.55, -0.83)));
-        float lit = pow(max(ndl, 0.0), 1.3);
-        float shade = pow(max(-ndl, 0.0), 1.3);
-        float rimGain = v_gradient.z * (1.0 + 0.6 * interaction);
-        float line = exp(-(edge * edge) / (2.2 * scale * scale));
-        float halo = exp(-edge / max(bezel * 0.6, 3.0 * scale));
-        float spec = rimGain * (lit + 0.45 * shade) * line + v_extra.z * rimGain * (lit + 0.3 * shade) * halo * 0.6;
+        // Specular rim: a crisp ~1 pt line at the outline, brightest where the edge faces the top-left light and
+        // (a little less) the opposite bounce at the bottom-right, almost nothing at the other two corners; plus a
+        // faint inner glow just inside it.
+        float ndl = dot(normal, normalize(vec2(-0.6, -0.8)));
+        float facing = pow(abs(ndl), 1.6) * (ndl > 0.0 ? 1.0 : 0.8);
+        float rimMask = 0.12 + 0.88 * facing;
+        float rimGain = v_gradient.z * (1.0 + 0.5 * interaction);
+        float e = max(edge - 0.5, 0.0) / scale;
+        float line = exp(-e * e / 0.45);
+        float halo = exp(-edge / max(bezel * 0.5, 3.0 * scale));
+        float spec = rimGain * rimMask * (line + v_extra.z * 0.30 * halo);
         tinted = 1.0 - (1.0 - tinted) * (1.0 - clamp(spec, 0.0, 1.0));
 
         // Grain: also dithers the 8-bit output so wide gradients do not band.

@@ -75,7 +75,9 @@ struct MaterialStyle {
     float dispersion = 0;     ///< 0..1: chromatic split of the refraction at the rim (R/B displaced +-dispersion/2)
     float magnify = 0;        ///< 0..0.15: fractional magnification of the interior (zoom towards the centre)
     float glow = 0;           ///< 0..1: soft inner glow along the lit (top-left) and shaded edges
-    float adaptive = 0;       ///< 0..1: how strongly backdrop luminance is pulled to the readable mid level
+    float adaptive = 0;       ///< 0..1: strength of the local legibility adjustment (see legibleLow/High)
+    float legibleLow = 0;     ///< backdrop luminance below this is lifted towards it by `adaptive` (light glass)
+    float legibleHigh = 1;    ///< luminance above this is pulled down towards it by `adaptive` (dark glass)
     float dim = 0;            ///< 0..1: black dimming layer under the tint (Clear variant over bright content)
     float interaction = 0;    ///< 0..1: pressed/hover response; brightens, strengthens lens and rim
     float shadowOpacity = 0;  ///< 0..1: outer drop shadow (never drawn inside the glass)

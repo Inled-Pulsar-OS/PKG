@@ -744,7 +744,7 @@ Element appearancePanel(Context& ctx) {
             ui::chooseFromList(anchor, items, [](const std::string&) {}, "Search Fonts");
         });
     }
-    std::vector<Element> sections{styleSection()};
+    std::vector<Element> sections{styleSection(), shared::liquidGlassSection()};
     if (auto bg = backgroundSection(ctx)) sections.push_back(bg);
     sections.push_back(fontsSection());
     sections.push_back(themesSection());

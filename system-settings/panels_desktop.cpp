@@ -583,6 +583,29 @@ std::string fileUri(const std::string& path) { return ::fileUri(path); }
 bool isImage(const std::string& path) { return ::isImage(path); }
 }  // namespace shared
 
+Element shared::liquidGlassSection() {
+    auto modeIndex = [] {
+        switch (uikit::glassMode()) {
+            case uikit::GlassMode::Auto: return 0;
+            case uikit::GlassMode::On: return 1;
+            case uikit::GlassMode::Off: return 2;
+        }
+        return 0;
+    };
+    auto control = SegmentedControl({"Automatic", "On", "Off"}, modeIndex());
+    control.onChange([](int i) {
+        uikit::setGlassMode(i == 1 ? uikit::GlassMode::On : i == 2 ? uikit::GlassMode::Off : uikit::GlassMode::Auto);
+    });
+    // Follow changes made elsewhere (another app, the conf file); drop the listener once the panel is gone.
+    auto id = std::make_shared<int>(0);
+    *id = uikit::onGlassChanged([weak = std::weak_ptr<SegmentedControlView>(control.node()), id, modeIndex] {
+        if (auto c = weak.lock()) c->setSelected(modeIndex());
+        else uikit::removeGlassListener(*id);
+    });
+    return ui::section("", {FormRow("Liquid Glass", control)},
+                       "Automatic follows the desktop's Liquid Glass setting.");
+}
+
 Element pulsarFeaturesSection() {
     std::vector<Element> rows;
 
@@ -740,7 +763,7 @@ Element appearancePanel(Context& ctx) {
             ui::chooseFromList(anchor, items, [](const std::string&) {}, "Search Fonts");
         });
     }
-    std::vector<Element> sections{styleSection()};
+    std::vector<Element> sections{styleSection(), shared::liquidGlassSection()};
     if (auto bg = backgroundSection(ctx)) sections.push_back(bg);
     sections.push_back(pulsarFeaturesSection());
     sections.push_back(fontsSection());

@@ -10,6 +10,7 @@
 
 #include "../render/image_io.hpp"
 #include "app_impl.hpp"
+#include "glass_internal.hpp"
 #include "window_impl.hpp"
 
 namespace uikit {
@@ -222,9 +223,16 @@ App::App(std::string name, std::string desktopId, AppOptions options) : m_impl(s
     });
     if (!platform::Platform::init(desktopId, !options.background)) std::abort();
     impl->refreshAppearance(true);
+    // Liquid Glass on/off follows uikit.conf and the desktop live; repaint every window when it changes.
+    glass::setPoster([this](std::function<void()> fn) { post(std::move(fn)); });
+    impl->glassListener = onGlassChanged([impl] { impl->rebuildTheme(); });
+    glass::startWatching();
 }
 
 App::~App() {
+    glass::stopWatching();
+    glass::setPoster({});
+    removeGlassListener(m_impl->glassListener);
     m_impl->settings->save();
     // Shared GPU objects go while a window still has the context current: once the last window is
     // destroyed, glDelete* can jump into an unloaded driver (crashed with Arch's -O3 package flags).

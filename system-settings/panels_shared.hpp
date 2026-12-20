@@ -31,6 +31,9 @@ bool isImage(const std::string& path);
 /// XKB layout and variant descriptions: "us", "tr+f" -> "Turkish (F)".
 const std::map<std::string, std::string>& xkbLayoutNames();
 bool hasTouchpad();
+/// "Liquid Glass" section: Automatic / On / Off, stored by uikit (`~/.config/pulsar/uikit.conf`) and applied live
+/// to every uikit app.
+uikit::Element liquidGlassSection();
 /// "250 ms".
 std::string ms(float v);
 

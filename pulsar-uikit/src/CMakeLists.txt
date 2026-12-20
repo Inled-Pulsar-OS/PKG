@@ -8,6 +8,7 @@ add_library(uikit ${_uikit_type}
   core/app.cpp
   core/color.cpp
   core/event_dispatcher.cpp
+  core/glass.cpp
   core/i18n.cpp
   core/json.cpp
   core/layout.cpp
@@ -126,7 +127,7 @@ pkg_check_modules(UIKIT_DESKTOP IMPORTED_TARGET gio-2.0 gio-unix-2.0 gdk-pixbuf-
 target_sources(uikit PRIVATE desktop/app_icons.cpp)
 if(UIKIT_DESKTOP_FOUND)
   target_link_libraries(uikit PRIVATE PkgConfig::UIKIT_DESKTOP)
-  target_compile_definitions(uikit PRIVATE UIKIT_HAVE_APP_ICONS=1)
+  target_compile_definitions(uikit PRIVATE UIKIT_HAVE_APP_ICONS=1 UIKIT_HAVE_GIO=1)
 endif()
 
 # libuikit_media: FFmpeg-based demuxing/decoding shared by the video player and the file manager previews.

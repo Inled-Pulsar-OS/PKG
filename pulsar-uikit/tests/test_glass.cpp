@@ -3,6 +3,14 @@
 #include <cmath>
 #include <uikit/theme.hpp>
 
+#include <cstdlib>
+#include <filesystem>
+#include <iterator>
+#include <unistd.h>
+#include <fstream>
+#include <uikit/glass.hpp>
+
+#include "core/glass_internal.hpp"
 #include "render/glass_math.hpp"
 
 using namespace uikit;
@@ -74,25 +82,33 @@ TEST_CASE("glass blur footprint covers the displaced samples") {
 }
 
 TEST_CASE("stock materials: new fields are sane in both appearances") {
+    setenv("UIKIT_LIQUID_GLASS", "on", 1);
+    glass::reloadForTesting();
     for (auto appearance : {Appearance::Light, Appearance::Dark}) {
         const auto t = Theme::make(appearance);
         for (auto m : {Material::Sidebar, Material::Titlebar, Material::Popover, Material::Menu, Material::Glass,
                        Material::GlassClear, Material::Knob}) {
             const auto s = t.material(m);
-            CHECK(s.bezelWidth > 0);
-            CHECK(s.refraction > 0);
+            if (m != Material::Titlebar) {  // the title bar is a flat frosted bar
+                CHECK(s.bezelWidth > 0);
+                CHECK(s.refraction > 0);
+                CHECK(s.rimStrength > 0);
+            }
             CHECK(s.dispersion >= 0);
             CHECK(s.dispersion <= 1);
-            CHECK(s.rimStrength > 0);
             CHECK(s.rimStrength <= 1);
             CHECK(s.adaptive >= 0);
             CHECK(s.adaptive <= 1);
             CHECK(s.toneHigh > s.toneLow);
+            CHECK(s.legibleHigh >= s.legibleLow);
             CHECK(s.interaction == 0);
         }
         // Clear stays clearer than Regular: no tone compression, less blur.
         CHECK(t.material(Material::GlassClear).blurRadius < t.material(Material::Glass).blurRadius);
-        CHECK(t.material(Material::GlassClear).toneLow < t.material(Material::Glass).toneLow);
+        CHECK(t.material(Material::GlassClear).adaptive < t.material(Material::Glass).adaptive);
+        // Liquid Glass keeps colours: no tone compression.
+        CHECK(t.material(Material::Glass).toneLow == 0);
+        CHECK(t.material(Material::Glass).toneHigh == 1);
         CHECK(t.material(Material::Titlebar).shadowOpacity == 0);
         CHECK(t.material(Material::Glass).shadowOpacity > 0);
     }
@@ -107,4 +123,88 @@ TEST_CASE("stock materials: new fields are sane in both appearances") {
     CHECK(plain.adaptive == 0);
     CHECK(plain.dim == 0);
     CHECK(plain.shadowOpacity == 0);
+}
+
+TEST_CASE("glass mode parsing") {
+    using glass::parseMode;
+    CHECK(*parseMode("auto") == GlassMode::Auto);
+    CHECK(*parseMode(" ON ") == GlassMode::On);
+    CHECK(*parseMode("1") == GlassMode::On);
+    CHECK(*parseMode("Off") == GlassMode::Off);
+    CHECK(*parseMode("0") == GlassMode::Off);
+    CHECK_FALSE(parseMode("maybe").has_value());
+    CHECK_FALSE(parseMode("").has_value());
+}
+
+TEST_CASE("glass conf parsing and editing") {
+    using namespace glass;
+    CHECK_FALSE(modeFromConf("").has_value());
+    CHECK(*modeFromConf("[uikit]\nliquid-glass=off\n") == GlassMode::Off);
+    CHECK(*modeFromConf("a=b\n  liquid-glass = On  \n") == GlassMode::On);
+    CHECK_FALSE(modeFromConf("# liquid-glass=off\n; liquid-glass=on\n").has_value());
+    CHECK_FALSE(modeFromConf("liquid-glass=banana\n").has_value());
+    CHECK(*modeFromConf("liquid-glass=off\nliquid-glass=auto\n") == GlassMode::Auto);  // last wins
+    // Editing keeps everything else.
+    CHECK(confWithMode("", GlassMode::Off) == "[uikit]\nliquid-glass=off\n");
+    CHECK(confWithMode("[other]\nx=1\n", GlassMode::On) == "[other]\nx=1\n\n[uikit]\nliquid-glass=on\n");
+    CHECK(confWithMode("[uikit]\nfoo=1\n", GlassMode::Auto) == "[uikit]\nliquid-glass=auto\nfoo=1\n");
+    CHECK(confWithMode("[uikit]\nliquid-glass=on\nfoo=1\n", GlassMode::Off) == "[uikit]\nliquid-glass=off\nfoo=1\n");
+    CHECK(*modeFromConf(confWithMode("x=1", GlassMode::Off)) == GlassMode::Off);
+}
+
+TEST_CASE("glass mode resolution against the desktop") {
+    using namespace glass;
+    DesktopState plain;  // KDE, tests, bare Wayland
+    CHECK(resolve(GlassMode::Auto, plain));
+    CHECK(resolve(GlassMode::On, plain));
+    CHECK_FALSE(resolve(GlassMode::Off, plain));
+    DesktopState gnomeNoExt{true, false, false, true};  // GNOME without the extension's schema: nothing to follow
+    CHECK(resolve(GlassMode::Auto, gnomeNoExt));
+    DesktopState gnomeOff{true, true, false, true};  // installed but not enabled
+    CHECK_FALSE(resolve(GlassMode::Auto, gnomeOff));
+    CHECK(resolve(GlassMode::On, gnomeOff));  // an explicit choice always wins
+    DesktopState gnomeOn{true, true, true, true};
+    CHECK(resolve(GlassMode::Auto, gnomeOn));
+    CHECK_FALSE(resolve(GlassMode::Off, gnomeOn));
+    DesktopState gnomeNoMenu{true, true, true, false};  // enable-menu-glass = false
+    CHECK_FALSE(resolve(GlassMode::Auto, gnomeNoMenu));
+    DesktopState notGnome{false, true, true, false};  // schema left behind on another desktop
+    CHECK(resolve(GlassMode::Auto, notGnome));
+}
+
+TEST_CASE("glass runtime: env wins, conf is read and written, listeners fire") {
+    namespace fs = std::filesystem;
+    const fs::path dir = fs::temp_directory_path() / ("uikit-glass-test-" + std::to_string(::getpid()));
+    fs::create_directories(dir);
+    setenv("XDG_CONFIG_HOME", dir.c_str(), 1);
+    unsetenv("UIKIT_LIQUID_GLASS");
+    glass::reloadForTesting();
+    CHECK(glassMode() == GlassMode::Auto);
+    CHECK(liquidGlassActive());
+    int fired = 0;
+    const int id = onGlassChanged([&] { ++fired; });
+    setGlassMode(GlassMode::Off);
+    CHECK(glassMode() == GlassMode::Off);
+    CHECK_FALSE(liquidGlassActive());
+    CHECK(fired == 1);
+    CHECK(*glass::modeFromConf([&] { std::ifstream f(glass::confPath()); std::string s((std::istreambuf_iterator<char>(f)), {}); return s; }()) == GlassMode::Off);
+    // The Off material is the classic one: no lens.
+    const auto classic = Theme::make(Appearance::Light).material(Material::Glass);
+    CHECK(classic.bezelWidth == 0);
+    CHECK(classic.refraction == 0);
+    CHECK(classic.dispersion == 0);
+    CHECK(classic.glow == 0);
+    // The environment overrides the file.
+    setenv("UIKIT_LIQUID_GLASS", "on", 1);
+    glass::reloadForTesting();
+    CHECK(glassMode() == GlassMode::On);
+    CHECK(liquidGlassActive());
+    CHECK(Theme::make(Appearance::Light).material(Material::Glass).bezelWidth > 0);
+    setGlassMode(GlassMode::Auto);  // writes the conf; env still wins
+    CHECK(liquidGlassActive());
+    removeGlassListener(id);
+    unsetenv("UIKIT_LIQUID_GLASS");
+    unsetenv("XDG_CONFIG_HOME");
+    fs::remove_all(dir);
+    glass::reloadForTesting();
 }
