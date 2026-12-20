@@ -10,20 +10,154 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: pulsar-desktop-icons@inled.es/extension.js:447
+#: pulsar-desktop-icons@inled.es/extension.js:517
+msgid "Folder"
+msgstr "文件夹"
+
+#: pulsar-desktop-icons@inled.es/extension.js:553
+msgid "Volume"
+msgstr "宗卷"
+
+#: pulsar-desktop-icons@inled.es/extension.js:565
+#: pulsar-desktop-icons@inled.es/extension.js:566
+#: pulsar-desktop-icons@inled.es/extension.js:572
+msgid "Trash"
+msgstr "废纸篓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1387
+msgid "untitled folder"
+msgstr "未命名文件夹"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1423
+msgid "copy"
+msgstr "副本"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1487
+msgid "Are you sure you want to permanently erase the items in the Trash?"
+msgstr "确定要永久删除废纸篓中的项目吗?"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1488
+msgid "You cannot undo this action."
+msgstr "此操作无法撤销。"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1492
+msgid "Cancel"
+msgstr "取消"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1494
+#: pulsar-desktop-icons@inled.es/extension.js:1648
+msgid "Empty Trash"
+msgstr "清倒废纸篓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1646
+#: pulsar-desktop-icons@inled.es/extension.js:1651
 msgid "Open"
 msgstr "打开"
 
-#: pulsar-desktop-icons@inled.es/extension.js:448
+#: pulsar-desktop-icons@inled.es/extension.js:1652
 msgid "Show in Files"
 msgstr "在访达中显示"
 
-#: pulsar-desktop-icons@inled.es/extension.js:456
+#: pulsar-desktop-icons@inled.es/extension.js:1662
 msgid "Move to Trash"
 msgstr "移到废纸篓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1663
+msgid "Move {count} Item to Trash"
+msgid_plural "Move {count} Items to Trash"
+msgstr[0] "将 {count} 个项目移到废纸篓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1667
+#: pulsar-desktop-icons@inled.es/extension.js:1687
+msgid "Get Info"
+msgstr "显示简介"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1669
+msgid "Rename"
+msgstr "重命名"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1671
+msgid "Copy"
+msgstr "拷贝"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1672
+msgid "Cut"
+msgstr "剪切"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1676
+msgid "Eject"
+msgstr "推出"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1684
+msgid "New Folder"
+msgstr "新建文件夹"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1685
+msgid "Paste"
+msgstr "粘贴"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1688
+msgid "Change Wallpaper…"
+msgstr "更改桌面背景…"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1691
+msgid "Sort By"
+msgstr "排序方式"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Date Modified"
+msgstr "修改日期"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Kind"
+msgstr "种类"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Name"
+msgstr "名称"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Date Added"
+msgstr "添加日期"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Size"
+msgstr "大小"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1699
+msgid "Snap to Grid"
+msgstr "对齐网格"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1709
+msgid "Clean Up"
+msgstr "整理"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1711
+msgid "Show View Options"
+msgstr "显示显示选项"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1719
+msgid "Icon size: {value} px"
+msgstr "图标大小:{value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1720
+msgid "Grid spacing: {value} px"
+msgstr "网格间距:{value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1721
+msgid "Text size: {value} pt"
+msgstr "文字大小:{value} pt"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1741
+msgid "Show Trash"
+msgstr "显示废纸篓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1742
+msgid "Show External Disks"
+msgstr "显示外置磁盘"

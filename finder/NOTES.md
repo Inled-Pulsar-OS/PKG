@@ -32,3 +32,18 @@ cmake -S /tmp/opencode/forma -B /tmp/opencode/build \
   -DCMAKE_EXE_LINKER_FLAGS="-Wl,--allow-shlib-undefined" -Wno-dev
 cmake --build /tmp/opencode/build --target finder -j4
 ```
+
+## preview: audio y PDF (pruebas)
+
+- Quick Look (`panels.cpp`) abre con `uikit::MediaPlayer` cualquier fichero de `FileKind::Audio` (y los
+  vídeos sin imagen, p. ej. `.mp4`/`.webm` solo audio). Etiquetas y carátula salen de `probeMedia()`
+  (`file_model.cpp`, libavformat con límites de 1 MB / 1 s / 2,5 s). Ficheros sin extensión conocida se
+  clasifican con `sniffMediaKind()` (lee 16 KB; solo abre el contenedor si podría llevar vídeo).
+- La columna de vista previa (`PreviewPaneView`, modo Columnas) muestra carátula, etiquetas y un mini
+  reproductor para audio.
+- El scroll del PDF usa `uikit::ScrollPhysics` como `ScrollView`: una muesca de rueda = 40 pt (la
+  ventana ya convierte las muescas), el touchpad sigue al dedo y tiene inercia. No añadir multiplicadores
+  propios en `onScroll`.
+- Pruebas por captura: `UIKIT_DEMO="select:<nombre>,quicklook"` (o `columns,select:<nombre>`) +
+  `UIKIT_SCREENSHOT=...`. Hook solo de pruebas: `FINDER_TEST_WHEEL=<n>` envía n muescas de rueda al
+  preview PDF abierto y escribe en stderr `FINDER_TEST wheel notches=... moved=... px`.

@@ -20,7 +20,8 @@ layout(location = 5) in vec4 a_uv;       // u0, v0, u1, v1 (gradients: x0, y0, x
 layout(location = 6) in vec4 a_params;   // type, stroke, sigma, extra
 layout(location = 7) in vec4 a_clip;     // plain clip l, t, r, b
 layout(location = 8) in vec4 a_rclip;    // rounded clip l, t, r, b
-layout(location = 9) in vec4 a_clip2;    // rounded clip radius, group opacity, -, -
+layout(location = 9) in vec4 a_clip2;    // rounded clip radius, group opacity, backdrop dim, -
+layout(location = 10) in vec4 a_extra;   // backdrops: dispersion, magnify, glow, interaction
 
 #ifdef VULKAN
 layout(push_constant) uniform Push { vec2 u_viewport; };
@@ -39,6 +40,7 @@ LOC(7) flat out vec4 v_params;
 LOC(8) flat out vec4 v_clip;
 LOC(9) flat out vec4 v_rclip;
 LOC(10) flat out vec4 v_clip2;
+LOC(11) flat out vec4 v_extra;
 
 void main() {
     vec2 corner = vec2(float(VERTEX_ID & 1), float(VERTEX_ID >> 1));
@@ -54,6 +56,7 @@ void main() {
     v_clip = a_clip;
     v_rclip = a_rclip;
     v_clip2 = a_clip2;
+    v_extra = a_extra;
     vec2 ndc = pos / u_viewport * 2.0 - 1.0;
     gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
 }

@@ -90,12 +90,34 @@ public:
 
     void draw(uikit::Painter& p) override;
 
+    /// Current vertical scroll offset of the PDF / text preview in points (tests and diagnostics).
+    [[nodiscard]] float scrollOffset() const { return m_scroll; }
+
 protected:
     void willDismiss() override;
     void drawPanel(uikit::Painter& p) override;
 
 private:
     void updateVideoFrame();
+    // PDF pages stacked in a column: page tops/heights in content coordinates.
+    struct PdfLayout {
+        std::vector<float> top, height;
+        float total = 0;
+    };
+    [[nodiscard]] PdfLayout pdfLayout() const;
+    [[nodiscard]] float pdfMaxScroll(const PdfLayout& l) const;
+    [[nodiscard]] int pdfCurrentPage(const PdfLayout& l) const;
+    void pdfScrollTo(float offset, bool animated);
+    void runScrollTestHook();
+    // Audio preview.
+    struct AudioLayout {
+        uikit::Rect cover, play, elapsed, track, remaining, speaker, volume;
+    };
+    [[nodiscard]] AudioLayout audioLayout() const;
+    void setupAudio(bool playerOpened, const std::string& error);
+    void toggleAudioPlayback();
+    void seekFromX(float x);
+    void volumeFromX(float x);
     [[nodiscard]] uikit::Rect closeRect() const;
     [[nodiscard]] uikit::Rect openRect() const;
     [[nodiscard]] uikit::Rect body() const;
@@ -110,6 +132,18 @@ private:
     uikit::ScrollPhysics m_physics;
     int m_hover = -1;  // 0 close, 1 open
     uikit::Point m_pointerPos{-1, -1};
+
+    bool m_isAudio = false;
+    MediaInfo m_media;
+    std::shared_ptr<uikit::ImageData> m_cover;  // embedded picture
+    std::string m_mediaError;                   // set when the file can't be decoded or played
+    float m_volume = 1.0f;
+    bool m_seekDragging = false;
+    bool m_volumeDragging = false;
+    bool m_testHookDone = false;
+    int m_testFrames = 0;
+    float m_testStart = 0;
+    int m_testNotches = 0;
 
     bool m_isPdf = false;
     std::vector<std::shared_ptr<uikit::ImageData>> m_pdfPages;

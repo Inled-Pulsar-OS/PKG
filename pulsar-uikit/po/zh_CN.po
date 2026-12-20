@@ -297,7 +297,7 @@ msgstr "MPEG-4 音频"
 msgid "Ogg Audio"
 msgstr "Ogg 音频"
 
-#: applications.cpp:953 file_model.cpp:724
+#: applications.cpp:953 file_model.cpp:895
 msgid "PDF Document"
 msgstr "PDF 文稿"
 
@@ -309,7 +309,7 @@ msgstr "HTML 文稿"
 msgid "Markdown Document"
 msgstr "Markdown 文稿"
 
-#: applications.cpp:954 file_model.cpp:725
+#: applications.cpp:954 file_model.cpp:896
 msgid "Plain Text"
 msgstr "纯文本"
 
@@ -341,7 +341,7 @@ msgstr "XZ 归档文件"
 msgid "7-Zip Archive"
 msgstr "7-Zip 归档文件"
 
-#: applications.cpp:958 file_model.cpp:720
+#: applications.cpp:958 file_model.cpp:891
 msgid "Folder"
 msgstr "文件夹"
 
@@ -437,103 +437,103 @@ msgstr "视频"
 msgid "Public"
 msgstr "公共"
 
-#: file_model.cpp:73 main.cpp:1112
+#: file_model.cpp:235 main.cpp:1112
 msgid "Subtitles"
 msgstr "字幕"
 
-#: file_model.cpp:479 main.cpp:2506
+#: file_model.cpp:650 main.cpp:2506
 msgid "tag:"
 msgstr "标签："
 
-#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+#: file_model.cpp:651 main.cpp:576 main.cpp:2105 views.cpp:1016
 msgid "Recents"
 msgstr "最近使用"
 
-#: file_model.cpp:481 main.cpp:2459
+#: file_model.cpp:652 main.cpp:2459
 msgid "Computer"
 msgstr "电脑"
 
-#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+#: file_model.cpp:653 main.cpp:576 main.cpp:2105 main.cpp:2360
 msgid "Home"
 msgstr "主目录"
 
-#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+#: file_model.cpp:654 main.cpp:2464 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "回收站"
 
-#: file_model.cpp:718
+#: file_model.cpp:889
 msgid "Symbolic Link"
 msgstr "符号链接"
 
-#: file_model.cpp:721
+#: file_model.cpp:892
 msgid "Image"
 msgstr "图像"
 
-#: file_model.cpp:722
+#: file_model.cpp:893
 msgid "Video"
 msgstr "视频"
 
-#: file_model.cpp:723
+#: file_model.cpp:894
 msgid "Audio"
 msgstr "音频"
 
-#: file_model.cpp:726
+#: file_model.cpp:897
 msgid "Source Code"
 msgstr "源代码"
 
-#: file_model.cpp:727
+#: file_model.cpp:898
 msgid "Archive"
 msgstr "归档文件"
 
-#: file_model.cpp:728
+#: file_model.cpp:899
 msgid "Unix Executable"
 msgstr "Unix 可执行文件"
 
-#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+#: file_model.cpp:900 file_model.cpp:906 file_model.cpp:908
 msgid "Document"
 msgstr "文稿"
 
-#: file_model.cpp:730
+#: file_model.cpp:901
 msgid "Spreadsheet"
 msgstr "电子表格"
 
-#: file_model.cpp:731
+#: file_model.cpp:902
 msgid "Presentation"
 msgstr "演示文稿"
 
-#: file_model.cpp:732
+#: file_model.cpp:903
 msgid "Disk Image"
 msgstr "磁盘映像"
 
-#: file_model.cpp:733
+#: file_model.cpp:904
 msgid "Font"
 msgstr "字体"
 
-#: file_model.cpp:734
+#: file_model.cpp:905
 msgid "Web Page"
 msgstr "网页"
 
-#: file_model.cpp:754
+#: file_model.cpp:925
 msgid "Item not found:"
 msgstr "未找到项目："
 
-#: file_model.cpp:757
+#: file_model.cpp:928
 msgid "Only the owner can add execute permission."
 msgstr "只有所有者才能添加执行权限。"
 
-#: file_model.cpp:758 file_panels.cpp:198
+#: file_model.cpp:929 file_panels.cpp:198
 msgid "Cannot change permissions:"
 msgstr "无法更改权限："
 
-#: file_model.cpp:767
+#: file_model.cpp:938
 msgid "Cannot find this item. It may have been moved or deleted."
 msgstr "找不到此项目。它可能已被移动或删除。"
 
-#: file_model.cpp:792
+#: file_model.cpp:963
 msgid "Cannot run"
 msgstr "无法运行"
 
-#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:811
 msgid "items"
 msgstr "个项目"
 
@@ -809,11 +809,11 @@ msgstr "原始项目"
 msgid "Restore Location"
 msgstr "恢复位置"
 
-#: file_panels.cpp:799 views.cpp:741
+#: file_panels.cpp:799 views.cpp:818
 msgid "Created"
 msgstr "创建时间"
 
-#: file_panels.cpp:800 views.cpp:742
+#: file_panels.cpp:800 views.cpp:819
 msgid "Modified"
 msgstr "修改时间"
 
@@ -837,7 +837,7 @@ msgstr "大小"
 msgid "Permissions:"
 msgstr "权限："
 
-#: file_panels.cpp:832 views.cpp:747
+#: file_panels.cpp:832 views.cpp:831
 msgid "Permissions"
 msgstr "权限"
 
@@ -902,17 +902,21 @@ msgstr "打开"
 msgid "Cannot write configuration file"
 msgstr "无法写入配置文件"
 
-#: main.cpp:73
+#: main.cpp:48
 msgid "Back (Alt+←)"
 msgstr "后退（Alt+←）"
 
-#: main.cpp:75
+#: main.cpp:50
 msgid "Forward (Alt+→)"
 msgstr "前进（Alt+→）"
 
-#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
 msgstr "搜索"
+
+#: main.cpp:85
+msgid "Internet Accounts"
+msgstr "互联网账户"
 
 #: main.cpp:87 main.cpp:2312
 msgid "Copy"
@@ -921,10 +925,6 @@ msgstr "复制"
 #: main.cpp:88 main.cpp:2229
 msgid "Paste"
 msgstr "粘贴"
-
-#: main.cpp:110
-msgid "Internet Accounts"
-msgstr "互联网账户"
 
 #: main.cpp:120
 msgid "Calculator"
@@ -937,6 +937,10 @@ msgstr "千位分隔符"
 #: main.cpp:121
 msgid "Angles"
 msgstr "角度"
+
+#: main.cpp:136
+msgid "Settings"
+msgstr "系统设置"
 
 #: main.cpp:148
 msgid "Running"
@@ -974,10 +978,6 @@ msgstr "已结束"
 msgid "Unknown"
 msgstr "未知"
 
-#: main.cpp:165
-msgid "Settings"
-msgstr "系统设置"
-
 #: main.cpp:168
 msgid "Process Name"
 msgstr "进程名称"
@@ -989,6 +989,10 @@ msgstr "用户"
 #: main.cpp:172
 msgid "Threads"
 msgstr "线程"
+
+#: main.cpp:181
+msgid "Unable to change setting"
+msgstr "无法更改设置"
 
 #: main.cpp:185
 msgid "CPU Time"
@@ -1025,10 +1029,6 @@ msgstr "写入/秒"
 #: main.cpp:210
 msgid "Bytes Read"
 msgstr "已读取"
-
-#: main.cpp:210
-msgid "Unable to change setting"
-msgstr "无法更改设置"
 
 #: main.cpp:213
 msgid "Bytes Written"
@@ -1647,7 +1647,7 @@ msgstr "显示方式（Ctrl+1、Ctrl+2、Ctrl+3）"
 msgid "Actions"
 msgstr "操作"
 
-#: main.cpp:964 views.cpp:685
+#: main.cpp:964 views.cpp:688
 msgid "Empty"
 msgstr "空"
 
@@ -2320,6 +2320,34 @@ msgstr "Inled 账户"
 #: panels.cpp:47
 msgid "Login Items"
 msgstr "登录项"
+
+#: panels.cpp:398 views.cpp:856
+msgid "This audio file is empty."
+msgstr "此音频文件为空。"
+
+#: panels.cpp:399
+msgid "Playback isn't available on this device."
+msgstr "此设备无法播放。"
+
+#: panels.cpp:400
+msgid "This file can't be played. It may be damaged or in an unsupported format."
+msgstr "无法播放此文件。文件可能已损坏或格式不受支持。"
+
+#: panels.cpp:687
+msgid "Mono"
+msgstr "单声道"
+
+#: panels.cpp:687
+msgid "Stereo"
+msgstr "立体声"
+
+#: panels.cpp:687
+msgid "channels"
+msgstr "声道"
+
+#: panels.cpp:748
+msgid "Page %1 of %2"
+msgstr "第 %1 页，共 %2 页"
 
 #: panels_desktop.cpp:85
 msgid "Teal"
@@ -6601,7 +6629,7 @@ msgstr "紫色"
 msgid "Gray"
 msgstr "灰色"
 
-#: theme.cpp:176
+#: theme.cpp:235
 msgid "Graphite"
 msgstr "石墨色"
 
@@ -6629,13 +6657,37 @@ msgstr "只读模式 — 不会更改系统设置"
 msgid "No Results"
 msgstr "无搜索结果"
 
-#: views.cpp:737
+#: views.cpp:814
 msgid "Information"
 msgstr "信息"
 
-#: views.cpp:744
+#: views.cpp:821
 msgid "Dimensions"
 msgstr "尺寸"
+
+#: views.cpp:825
+msgid "Title"
+msgstr "标题"
+
+#: views.cpp:826
+msgid "Artist"
+msgstr "艺人"
+
+#: views.cpp:827
+msgid "Album"
+msgstr "专辑"
+
+#: views.cpp:828
+msgid "Duration"
+msgstr "时长"
+
+#: views.cpp:829
+msgid "Codec"
+msgstr "编解码器"
+
+#: views.cpp:856
+msgid "This file can't be played."
+msgstr "无法播放此文件。"
 
 #: volumes.cpp:30
 msgid "Cannot connect to disk service."

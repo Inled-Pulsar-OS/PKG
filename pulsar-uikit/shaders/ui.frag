@@ -23,6 +23,7 @@ LOC(7) flat in vec4 v_params;
 LOC(8) flat in vec4 v_clip;
 LOC(9) flat in vec4 v_rclip;
 LOC(10) flat in vec4 v_clip2;
+LOC(11) flat in vec4 v_extra;  // backdrops: dispersion, magnify, glow, interaction
 
 BINDING(0) uniform sampler2D u_texture;
 BINDING(1) uniform sampler2D u_texture1;  // video chroma (UV, or U)
@@ -162,6 +163,12 @@ float hash(vec2 p) {
 
 float coverage(float d) { return clamp(0.5 - d, 0.0, 1.0); }
 
+// Blurred scene at a pixel position (clamped, with a half-texel inset); u_texture is the blur chain's top level.
+vec4 glassSample(vec2 pixel) {
+    pixel = clamp(pixel, vec2(0.5), u_viewport - 0.5);
+    return texture(u_texture, vec2(pixel.x / u_viewport.x, 1.0 - pixel.y / u_viewport.y));
+}
+
 void main() {
     int type = int(v_params.x + 0.5);
     vec2 p = v_pixel - v_shape.xy;
@@ -202,28 +209,66 @@ void main() {
         float t = clamp(dot(v_pixel - g0, dir) / max(dot(dir, dir), 1e-6), 0.0, 1.0);
         color = mix(v_color, v_color2, t);
     } else if (type == kBackdrop) {
+        // ---- Liquid Glass -------------------------------------------------------------------
+        // v_gradient: bezel (px), max displacement (px), rim strength, scale
+        // v_extra:    dispersion, magnify, glow, interaction
+        // v_color2:   toneLow, toneHigh, toneCurve, adaptive      v_clip2.z: dim
+        float scale = max(v_gradient.w, 0.5);
         float distance = sdRoundBox(p, v_shape.zw, v_radii);
         alpha = coverage(distance);
-        float depth = max(-distance, 0.0);
-        float bezel = min(v_gradient.x, min(v_shape.z, v_shape.w));
-        vec2 normal = glassNormal(p, v_shape.zw, v_radii);
-        vec2 samplePixel = v_pixel - normal * v_gradient.y * glassLens(depth, bezel);
-        // Clamp displaced samples to the scene, including a half-texel inset.
-        samplePixel = clamp(samplePixel, vec2(0.5), u_viewport - 0.5);
-        vec2 uv = vec2(samplePixel.x / u_viewport.x, 1.0 - samplePixel.y / u_viewport.y);
-        vec3 bg = texture(u_texture, uv).rgb;
-        // Vibrancy: push the blurred backdrop away from its luminance.
+        float edge = max(-distance, 0.0);  // exact distance to the outline: used by the rim light
+        float minHalf = min(v_shape.z, v_shape.w);
+        float bezel = min(v_gradient.x, minHalf);
+        // The lens works on a copy of the outline whose corner radii are at least the bezel width, so
+        // the iso-depth lines in the bezel are circular arcs: no crease along the corner diagonals,
+        // for any radius, and capsules/circles degenerate cleanly (the profile is 0 at depth = bezel).
+        vec4 lensRadii = min(max(v_radii, vec4(bezel)), vec4(minHalf));
+        float depth = max(-sdRoundBox(p, v_shape.zw, lensRadii), 0.0);
+        vec2 normal = glassNormal(p, v_shape.zw, lensRadii);
+        float interaction = v_extra.w;
+
+        // Refraction pulls the image from further inside, plus a gentle zoom towards the centre.
+        vec2 shift = -normal * (v_gradient.y * glassLens(depth, bezel)) - p * v_extra.y;
+        vec2 base = v_pixel;
+        float k = v_extra.x * 0.5;  // chromatic dispersion: R bends more than G, B less
+        vec3 bg;
+        if (k > 0.0) {
+            bg.r = glassSample(base + shift * (1.0 + k)).r;
+            bg.g = glassSample(base + shift).g;
+            bg.b = glassSample(base + shift * (1.0 - k)).b;
+        } else {
+            bg = glassSample(base + shift).rgb;
+        }
+
+        // Vibrancy and adaptive tone: remap the backdrop luminance into [low, high] and pull it towards the
+        // mid level so labels stay readable over very dark or very bright content.
+        float lo = v_color2.x, hi = v_color2.y;
         float l = dot(bg, vec3(0.2126, 0.7152, 0.0722));
-        float tone = mix(v_color2.x, v_color2.y, 1.0 - pow(max(1.0-l, 0.0), v_color2.z));
-        bg = clamp(vec3(tone) + (bg-l) * v_params.z * (v_color2.y-v_color2.x), 0.0, 1.0);
+        float tone = mix(lo, hi, 1.0 - pow(max(1.0 - l, 0.0), v_color2.z));
+        bg = clamp(vec3(tone) + (bg - l) * v_params.z * (hi - lo), 0.0, 1.0);
+        float l2 = dot(bg, vec3(0.2126, 0.7152, 0.0722));
+        bg = clamp(bg + (mix(lo, hi, 0.5) - l2) * v_color2.w, 0.0, 1.0);
+        bg *= 1.0 - v_clip2.z;                                // dimming layer (Clear variant)
         vec3 tinted = bg * (1.0 - v_color.a) + v_color.rgb;  // tint is premultiplied
-        // A narrow directional rim, without the broad inner shadow that dirties white surfaces.
-        float rim = depth / max(v_gradient.w, 0.5);
-        float light = max(dot(normal, normalize(vec2(-0.6, -0.8))), 0.0);
-        tinted = mix(tinted, vec3(1.0), v_gradient.z * light * exp(-rim * rim));
+
+        // Pressed / hovered: the glass lights up.
+        tinted = 1.0 - (1.0 - tinted) * (1.0 - 0.14 * interaction);
+
+        // Specular rim from a fixed light at the top-left: thin bright line + soft inner glow on the lit
+        // side, and a fainter bounce on the opposite (bottom-right) side.
+        float ndl = dot(normal, normalize(vec2(-0.55, -0.83)));
+        float lit = pow(max(ndl, 0.0), 1.3);
+        float shade = pow(max(-ndl, 0.0), 1.3);
+        float rimGain = v_gradient.z * (1.0 + 0.6 * interaction);
+        float line = exp(-(edge * edge) / (2.2 * scale * scale));
+        float halo = exp(-edge / max(bezel * 0.6, 3.0 * scale));
+        float spec = rimGain * (lit + 0.45 * shade) * line + v_extra.z * rimGain * (lit + 0.3 * shade) * halo * 0.6;
+        tinted = 1.0 - (1.0 - tinted) * (1.0 - clamp(spec, 0.0, 1.0));
+
+        // Grain: also dithers the 8-bit output so wide gradients do not band.
         tinted += (hash(floor(v_pixel)) - 0.5) * v_params.w;
-        color = vec4(tinted, 1.0);
-        alpha *= v_clip2.y;  // group opacity (fading popovers)
+        color = vec4(clamp(tinted, 0.0, 1.0), 1.0);
+        alpha *= v_clip2.y;  // group opacity (fading popovers); colour is opaque, so premultiplying below is exact
         if (v_params.y > 0.0) {
             float fy = (p.y + v_shape.w) / (2.0 * v_shape.w);
             alpha *= 1.0 - smoothstep(1.0 - v_params.y, 1.0, fy);

@@ -10,20 +10,155 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: pulsar-desktop-icons@inled.es/extension.js:447
+#: pulsar-desktop-icons@inled.es/extension.js:517
+msgid "Folder"
+msgstr "Ordner"
+
+#: pulsar-desktop-icons@inled.es/extension.js:553
+msgid "Volume"
+msgstr "Volume"
+
+#: pulsar-desktop-icons@inled.es/extension.js:565
+#: pulsar-desktop-icons@inled.es/extension.js:566
+#: pulsar-desktop-icons@inled.es/extension.js:572
+msgid "Trash"
+msgstr "Papierkorb"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1387
+msgid "untitled folder"
+msgstr "unbenannter Ordner"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1423
+msgid "copy"
+msgstr "Kopie"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1487
+msgid "Are you sure you want to permanently erase the items in the Trash?"
+msgstr "Möchten Sie die Objekte im Papierkorb wirklich endgültig löschen?"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1488
+msgid "You cannot undo this action."
+msgstr "Diese Aktion kann nicht rückgängig gemacht werden."
+
+#: pulsar-desktop-icons@inled.es/extension.js:1492
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1494
+#: pulsar-desktop-icons@inled.es/extension.js:1648
+msgid "Empty Trash"
+msgstr "Papierkorb leeren"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1646
+#: pulsar-desktop-icons@inled.es/extension.js:1651
 msgid "Open"
 msgstr "Öffnen"
 
-#: pulsar-desktop-icons@inled.es/extension.js:448
+#: pulsar-desktop-icons@inled.es/extension.js:1652
 msgid "Show in Files"
 msgstr "In Dateien zeigen"
 
-#: pulsar-desktop-icons@inled.es/extension.js:456
+#: pulsar-desktop-icons@inled.es/extension.js:1662
 msgid "Move to Trash"
 msgstr "In den Papierkorb legen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1663
+msgid "Move {count} Item to Trash"
+msgid_plural "Move {count} Items to Trash"
+msgstr[0] "{count} Objekt in den Papierkorb legen"
+msgstr[1] "{count} Objekte in den Papierkorb legen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1667
+#: pulsar-desktop-icons@inled.es/extension.js:1687
+msgid "Get Info"
+msgstr "Informationen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1669
+msgid "Rename"
+msgstr "Umbenennen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1671
+msgid "Copy"
+msgstr "Kopieren"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1672
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1676
+msgid "Eject"
+msgstr "Auswerfen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1684
+msgid "New Folder"
+msgstr "Neuer Ordner"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1685
+msgid "Paste"
+msgstr "Einfügen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1688
+msgid "Change Wallpaper…"
+msgstr "Hintergrundbild ändern …"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1691
+msgid "Sort By"
+msgstr "Sortieren nach"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Date Modified"
+msgstr "Änderungsdatum"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Kind"
+msgstr "Art"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Name"
+msgstr "Name"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Date Added"
+msgstr "Hinzugefügt am"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Size"
+msgstr "Größe"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1699
+msgid "Snap to Grid"
+msgstr "Am Raster ausrichten"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1709
+msgid "Clean Up"
+msgstr "Aufräumen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1711
+msgid "Show View Options"
+msgstr "Darstellungsoptionen einblenden"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1719
+msgid "Icon size: {value} px"
+msgstr "Symbolgröße: {value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1720
+msgid "Grid spacing: {value} px"
+msgstr "Rasterabstand: {value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1721
+msgid "Text size: {value} pt"
+msgstr "Textgröße: {value} pt"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1741
+msgid "Show Trash"
+msgstr "Papierkorb anzeigen"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1742
+msgid "Show External Disks"
+msgstr "Externe Datenträger anzeigen"

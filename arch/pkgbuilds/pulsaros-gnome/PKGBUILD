@@ -1,18 +1,18 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-gnome
 pkgver=1.0.195
-pkgrel=44
+pkgrel=45
 pkgdesc="GNOME Shell extensions and configurations for Pulsar OS (macOS-like desktop)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(gnome-shell dconf pulsar-ui)
+depends=(gnome-shell dconf pulsar-ui pulsar-thumbnailer)
 # Arch ships its own copy of the AppIndicator extension (gnome-shell-extension-appindicator)
 # and gnome-shell-extensions while Pulsar bundles pinned copies inside this package.
 # Both own the same files, so they cannot coexist without conflicts/replaces.
 conflicts=('gnome-shell-extension-appindicator' 'gnome-shell-extensions')
 replaces=('gnome-shell-extension-appindicator' 'gnome-shell-extensions')
-makedepends=(git make sassc gettext glib2 jq unzip curl)
+makedepends=(git make sassc gettext glib2 jq unzip curl python)
 options=(!strip)
 install=pulsaros-gnome.install
 

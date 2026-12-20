@@ -75,16 +75,9 @@ void SegmentedControlView::draw(Painter& p) {
     Rect knob = lerp(a, b, k - std::floor(k));
     const float press = m_pressedSegment == m_selected ? pressAmount() : 0.0f;
     knob = knob.inset(press * 1.0f, press * 0.5f);
-    p.drawShadow(knob, knob.height * 0.5f, Color::black(dark ? 0.40f : 0.15f), 4, {0, 1.5f});
-    Color knobTop = dark ? Color::white(0.26f) : Color::white();
-    Color knobBottom = dark ? Color::white(0.15f) : Color::hex(0xEDEDF0);
-    p.fillVerticalGradient(knob, knob.height * 0.5f, knobTop, knobBottom);
-    p.strokeRoundedRect(knob, knob.height * 0.5f, dark ? Color::white(0.18f) : Color::black(0.08f), 0.5f);
-    // Specular top rim
-    const float kRimH = std::min(knob.height * 0.45f, 11.0f);
-    p.pushClip({knob.x, knob.y, knob.width, kRimH});
-    p.strokeRoundedRect(knob.inset(0.5f), knob.height * 0.5f - 0.5f, Color::white(dark ? 0.35f : 0.85f), 1.0f);
-    p.popClip();
+    MaterialStyle lens = t.material(Material::Knob);
+    lens.interaction = std::clamp(std::max(press, hoverAmount() * 0.25f), 0.0f, 1.0f);
+    p.drawMaterial(knob, knob.height * 0.5f, lens);
 
     const Font f = t.font(TextStyle::Body);
     for (int i = 0; i < static_cast<int>(m_segments.size()); ++i) {

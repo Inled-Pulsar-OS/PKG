@@ -76,8 +76,9 @@ void SliderView::draw(Painter& p) {
 
     // Knob grows slightly while dragged.
     Rect k = knob.outset(press * 1.5f);
-    p.drawShadow(k, k.height * 0.5f, Color::black(t.isDark() ? 0.4f : 0.20f), 3.0f, {0, 1});
-    p.fillRoundedRect(k, k.height * 0.5f, c.knob, c.knobBorder, 0.5f);
+    MaterialStyle lens = t.material(Material::Knob);
+    lens.interaction = std::clamp(std::max(hover * 0.3f, press), 0.0f, 1.0f);
+    p.drawMaterial(k, k.height * 0.5f, lens);
 }
 
 void SliderView::setFromPosition(float x) {

@@ -6,6 +6,14 @@
 #include <filesystem>
 #include <iomanip>
 #include <sstream>
+#include <chrono>
+#include <optional>
+#include <csignal>
+#include <fcntl.h>
+#include <poll.h>
+#include <spawn.h>
+#include <sys/wait.h>
+#include <unistd.h>
 #ifdef UIKIT_HAVE_WEBP
 #include <webp/decode.h>
 #endif
@@ -229,6 +237,104 @@ std::shared_ptr<ImageData> loadWebp(const std::string& path, int maxDimension) {
 }
 #endif
 
+
+extern "C" char** environ;
+
+/// Is `pulsar-thumbnailer` (the package that renders every kind of file) on PATH?
+bool thumbnailerAvailable() {
+    static const bool found = [] {
+        const char* path = std::getenv("PATH");
+        std::string list = path ? path : "/usr/bin";
+        size_t start = 0;
+        while (start <= list.size()) {
+            size_t stop = list.find(':', start);
+            std::string dir = list.substr(start, stop == std::string::npos ? std::string::npos : stop - start);
+            if (!dir.empty() && access((dir + "/pulsar-thumbnailer").c_str(), X_OK) == 0) return true;
+            if (stop == std::string::npos) break;
+            start = stop + 1;
+        }
+        return false;
+    }();
+    return found;
+}
+
+/// Runs pulsar-thumbnailer (argument vector, no shell) and returns its stdout, or nothing on failure/timeout.
+std::optional<std::string> runThumbnailer(const std::vector<std::string>& args, int timeoutSeconds) {
+    int out[2];
+    if (pipe(out) != 0) return std::nullopt;
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    posix_spawn_file_actions_adddup2(&actions, out[1], 1);
+    posix_spawn_file_actions_addopen(&actions, 2, "/dev/null", O_WRONLY, 0);
+    posix_spawn_file_actions_addclose(&actions, out[0]);
+    posix_spawn_file_actions_addclose(&actions, out[1]);
+    std::vector<char*> argv;
+    std::string exe = "pulsar-thumbnailer";
+    argv.push_back(exe.data());
+    std::vector<std::string> copy = args;
+    for (auto& a : copy) argv.push_back(a.data());
+    argv.push_back(nullptr);
+    pid_t pid = 0;
+    int rc = posix_spawnp(&pid, "pulsar-thumbnailer", &actions, nullptr, argv.data(), environ);
+    posix_spawn_file_actions_destroy(&actions);
+    close(out[1]);
+    if (rc != 0) {
+        close(out[0]);
+        return std::nullopt;
+    }
+    std::string text;
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(timeoutSeconds);
+    bool timedOut = false;
+    for (;;) {
+        auto left = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now()).count();
+        if (left <= 0) {
+            timedOut = true;
+            break;
+        }
+        pollfd pfd{out[0], POLLIN, 0};
+        int n = poll(&pfd, 1, static_cast<int>(std::min<long long>(left, 500)));
+        if (n > 0) {
+            char buf[1024];
+            ssize_t got = read(out[0], buf, sizeof buf);
+            if (got <= 0) break;
+            text.append(buf, static_cast<size_t>(got));
+            if (text.size() > 65536) break;
+        }
+    }
+    close(out[0]);
+    if (timedOut) kill(pid, SIGKILL);
+    int status = 0;
+    waitpid(pid, &status, 0);
+    if (timedOut || !WIFEXITED(status) || WEXITSTATUS(status) != 0) return std::nullopt;
+    return text;
+}
+
+/// Thumbnail (or, for pixels < 0, a large preview) of any file pulsar-thumbnailer understands.
+std::shared_ptr<ImageData> toolThumbnail(const std::string& path, int pixels) {
+    if (!thumbnailerAvailable()) return nullptr;
+    if (pixels > 0) {
+        // Freedesktop cache: shared with the desktop icons, Nautilus and every other app.
+        const std::string size = pixels <= 128 ? "128" : "256";
+        auto printed = runThumbnailer({"--cache", "-s", size, path}, 30);
+        if (!printed) return nullptr;
+        while (!printed->empty() && (printed->back() == '\n' || printed->back() == '\r')) printed->pop_back();
+        const size_t nl = printed->rfind('\n');
+        const std::string file = nl == std::string::npos ? *printed : printed->substr(nl + 1);
+        if (file.empty()) return nullptr;
+        return ImageData::load(file, pixels);
+    }
+    const int max = std::clamp(-pixels, 256, 2048);
+    const char* runtime = std::getenv("XDG_RUNTIME_DIR");
+    std::string tmp = std::string(runtime && *runtime ? runtime : "/tmp") + "/finder-large-" +
+                      std::to_string(getpid()) + "-" + md5_hex(path) + ".png";
+    auto ok = runThumbnailer({"-s", std::to_string(max), path, tmp}, 40);
+    std::shared_ptr<ImageData> image;
+    if (ok) image = ImageData::load(tmp, -pixels);
+    std::error_code ec;
+    fs::remove(tmp, ec);
+    return image;
+}
+
 std::shared_ptr<ImageData> loadOrGenerateThumbnail(const std::string& path, int pixels) {
     std::error_code ec;
     std::string canonical = fs::canonical(path, ec).string();
@@ -246,6 +352,9 @@ std::shared_ptr<ImageData> loadOrGenerateThumbnail(const std::string& path, int 
     if (isImageExtension(ext) && ext != "svg") {
         if (auto img = ImageData::load(path, pixels)) return img;
     }
+
+    // Everything else (video, audio covers, PDF, Word, RAW, HEIC, ...): the shared thumbnailer.
+    if (auto image = toolThumbnail(canonical, pixels)) return image;
 
     std::string uri = "file://" + urlEncodePath(canonical);
     std::string hash = md5_hex(uri);
@@ -336,7 +445,12 @@ const Preview* PreviewCache::get(const FileEntry& e, float pixels) {
                         e.ext == "3gp" || e.ext == "ogv") && e.size > 0;
     const bool isPdf = (e.kind == FileKind::Pdf || e.ext == "pdf") && e.size > 0;
     const bool isSvg = (e.ext == "svg" || e.ext == "SVG") && e.size > 0;
-    const bool image = isImg || isVid || isPdf || isSvg;
+    // Any other picture, audio cover or document is previewed by pulsar-thumbnailer when it is installed.
+    const bool viaTool = thumbnailerAvailable() && e.size > 0 &&
+                         (e.kind == FileKind::Image || e.kind == FileKind::Video || e.kind == FileKind::Audio ||
+                          e.kind == FileKind::Pdf || e.kind == FileKind::Document ||
+                          e.kind == FileKind::Spreadsheet || e.kind == FileKind::Presentation);
+    const bool image = isImg || isVid || isPdf || isSvg || viaTool;
     const bool text = !image && pixels >= 40 && isTextLike(e) && e.size > 0;  // too small to show lines
     if (!image && !text) return nullptr;
     const int want = image ? bucketFor(pixels) : 1;

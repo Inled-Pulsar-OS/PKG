@@ -387,7 +387,6 @@ void Window::Impl::drawTooltip(Painter& p) {
     float fade = std::clamp(static_cast<float>((elapsed - kTooltipDelay) / 0.12), 0.0f, 1.0f);
     if (fade < 1.0f) requestRedraw();
     p.pushOpacity(fade);
-    p.drawShadow(r, 6, t.colors.shadow.multipliedAlpha(0.6f), 10, {0, 3});
     p.drawMaterial(r, 6, Material::Popover);
     p.drawText(w->tooltip(), r.inset(8, 0), font, t.colors.label);
     p.popOpacity();

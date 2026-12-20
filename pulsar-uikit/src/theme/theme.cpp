@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
 #include <iterator>
 
 namespace uikit {
@@ -47,44 +48,102 @@ Font Theme::font(TextStyle style) const {
     return {};
 }
 
+// UIKIT_NO_TRANSPARENCY=1 (the reduce-transparency switch) turns every material into a solid fill.
+static bool reduceTransparency() {
+    static const bool reduce = [] {
+        const char* v = std::getenv("UIKIT_NO_TRANSPARENCY");
+        return v && *v && *v != '0';
+    }();
+    return reduce;
+}
+
 MaterialStyle Theme::material(Material m) const {
     const bool dark = isDark();
-    // One optical surface for every glass component. Roles vary only the frost
+    // One optical surface for every glass component (see docs/liquid-glass.md). Roles vary only the frost
     // footprint, so menus and submenus cannot silently fall back to a flat fill.
     MaterialStyle s;
-    s.blurRadius = 8;
-    s.saturation = 1.3f;
-    s.noise = 0.003f;
-    s.tint = Color::white(0.04f);
+    s.blurRadius = 4;
+    s.saturation = 1.4f;
+    s.noise = 0.010f;
+    s.tint = dark ? Color::white(0.05f) : Color::white(0.14f);
     s.highlight = Color::transparent();
-    s.border = dark ? Color::white(0.16f) : Color::black(0.09f);
-    s.bezelWidth = 12;
-    s.refraction = 8;
-    s.rimStrength = dark ? 0.22f : 0.32f;
-    // Keep backdrop contrast: lifting black all the way to 0.5 erased the
-    // frost on pale file lists, even though the blur pass was running.
-    s.toneLow = dark ? 0.07f : 0.22f;
-    s.toneHigh = dark ? 0.42f : 0.97f;
+    s.border = dark ? Color::white(0.14f) : Color::black(0.08f);
+    // Lens: bezel width and peak displacement in points. Clamped per shape, so capsules and circles are fine.
+    s.bezelWidth = 18;
+    s.refraction = 14;
+    s.dispersion = 0.20f;
+    s.magnify = 0.02f;
+    // Light from the top-left; stronger in dark mode where a bright rim reads best, softer on pale backdrops.
+    s.rimStrength = dark ? 0.80f : 0.90f;
+    s.glow = dark ? 0.55f : 0.45f;
+    // Regular glass keeps text legible: backdrop luminance is compressed into a narrow band and pulled to its middle.
+    s.toneLow = dark ? 0.06f : 0.46f;
+    s.toneHigh = dark ? 0.46f : 0.98f;
+    s.adaptive = 0.25f;
+    s.shadowOpacity = dark ? 0.38f : 0.16f;
+    s.shadowBlur = 24;
+    s.shadowOffsetY = 6;
     switch (m) {
         case Material::Sidebar:
             s.blurRadius = 24;
+            s.shadowBlur = 20;
+            s.shadowOffsetY = 4;
             break;
         case Material::Menu:
         case Material::Popover:
-            s.blurRadius = 12;
+            s.blurRadius = 10;
             break;
         case Material::Titlebar:
             s.blurRadius = 20;
-            // A continuous scroll surface has no enclosing panel outline.
+            // A continuous scroll surface has no enclosing panel outline or drop shadow.
             s.border = Color::transparent();
+            s.shadowOpacity = 0;
             break;
         case Material::Glass:
+            s.shadowBlur = 14;
+            s.shadowOffsetY = 4;
             break;
         case Material::GlassClear:
+            // Stays close to the content: little blur, no tone compression, optional dimming layer.
             s.blurRadius = 1.5f;
-            s.toneLow = dark ? 0.02f : 0.08f;
-            s.toneHigh = dark ? 0.92f : 1.0f;
+            s.tint = Color::white(dark ? 0.02f : 0.04f);
+            s.toneLow = 0;
+            s.toneHigh = 1;
+            s.adaptive = 0;
+            s.dim = dark ? 0.12f : 0.03f;
+            s.saturation = 1.25f;
+            s.shadowBlur = 14;
+            s.shadowOffsetY = 4;
             break;
+        case Material::Knob:
+            // A small lens over a track: the whole width is bezel, strongest magnification, light frost.
+            s.blurRadius = 1;
+            s.tint = Color::white(dark ? 0.10f : 0.22f);
+            s.bezelWidth = 100;
+            s.refraction = 7;
+            s.dispersion = 0.35f;
+            s.magnify = 0.05f;
+            s.saturation = 1.1f;
+            s.toneLow = 0;
+            s.toneHigh = 1;
+            s.adaptive = 0;
+            s.rimStrength = dark ? 0.55f : 0.80f;
+            s.glow = 0.50f;
+            s.border = dark ? Color::white(0.12f) : Color::black(0.06f);
+            s.shadowOpacity = dark ? 0.45f : 0.20f;
+            s.shadowBlur = 6;
+            s.shadowOffsetY = 2;
+            break;
+    }
+    if (reduceTransparency()) {
+        // Solid, opaque panels: no backdrop, lens or rim. Shadows and borders stay so edges remain defined.
+        s.tint = m == Material::Knob ? (dark ? Color::hex(0xE8E8EA) : Color::white())
+                                     : (dark ? Color::hex(0x2C2C2E) : Color::hex(0xF2F2F4));
+        s.blurRadius = 0;
+        s.bezelWidth = s.refraction = s.dispersion = s.magnify = s.glow = s.rimStrength = s.adaptive = s.dim = 0;
+        s.interaction = 0;
+        s.noise = 0;
+        if (m == Material::Titlebar) s.tint = s.tint.withAlpha(0.92f);
     }
     return s;
 }

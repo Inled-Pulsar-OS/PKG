@@ -10,20 +10,154 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: pulsar-desktop-icons@inled.es/extension.js:447
+#: pulsar-desktop-icons@inled.es/extension.js:517
+msgid "Folder"
+msgstr "フォルダ"
+
+#: pulsar-desktop-icons@inled.es/extension.js:553
+msgid "Volume"
+msgstr "ボリューム"
+
+#: pulsar-desktop-icons@inled.es/extension.js:565
+#: pulsar-desktop-icons@inled.es/extension.js:566
+#: pulsar-desktop-icons@inled.es/extension.js:572
+msgid "Trash"
+msgstr "ゴミ箱"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1387
+msgid "untitled folder"
+msgstr "名称未設定フォルダ"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1423
+msgid "copy"
+msgstr "コピー"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1487
+msgid "Are you sure you want to permanently erase the items in the Trash?"
+msgstr "ゴミ箱の項目を完全に削除してもよろしいですか?"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1488
+msgid "You cannot undo this action."
+msgstr "この操作は取り消せません。"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1492
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1494
+#: pulsar-desktop-icons@inled.es/extension.js:1648
+msgid "Empty Trash"
+msgstr "ゴミ箱を空にする"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1646
+#: pulsar-desktop-icons@inled.es/extension.js:1651
 msgid "Open"
 msgstr "開く"
 
-#: pulsar-desktop-icons@inled.es/extension.js:448
+#: pulsar-desktop-icons@inled.es/extension.js:1652
 msgid "Show in Files"
 msgstr "ファイルで表示"
 
-#: pulsar-desktop-icons@inled.es/extension.js:456
+#: pulsar-desktop-icons@inled.es/extension.js:1662
 msgid "Move to Trash"
 msgstr "ゴミ箱に入れる"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1663
+msgid "Move {count} Item to Trash"
+msgid_plural "Move {count} Items to Trash"
+msgstr[0] "{count}個の項目をゴミ箱に入れる"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1667
+#: pulsar-desktop-icons@inled.es/extension.js:1687
+msgid "Get Info"
+msgstr "情報を見る"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1669
+msgid "Rename"
+msgstr "名前を変更"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1671
+msgid "Copy"
+msgstr "コピー"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1672
+msgid "Cut"
+msgstr "カット"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1676
+msgid "Eject"
+msgstr "取り出す"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1684
+msgid "New Folder"
+msgstr "新規フォルダ"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1685
+msgid "Paste"
+msgstr "ペースト"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1688
+msgid "Change Wallpaper…"
+msgstr "デスクトップピクチャを変更…"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1691
+msgid "Sort By"
+msgstr "並べ替え"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Date Modified"
+msgstr "変更日"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Kind"
+msgstr "種類"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1693
+msgid "Name"
+msgstr "名前"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Date Added"
+msgstr "追加日"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1694
+msgid "Size"
+msgstr "サイズ"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1699
+msgid "Snap to Grid"
+msgstr "グリッドに揃える"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1709
+msgid "Clean Up"
+msgstr "整頓"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1711
+msgid "Show View Options"
+msgstr "表示オプションを表示"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1719
+msgid "Icon size: {value} px"
+msgstr "アイコンサイズ: {value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1720
+msgid "Grid spacing: {value} px"
+msgstr "グリッドの間隔: {value} px"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1721
+msgid "Text size: {value} pt"
+msgstr "テキストサイズ: {value} pt"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1741
+msgid "Show Trash"
+msgstr "ゴミ箱を表示"
+
+#: pulsar-desktop-icons@inled.es/extension.js:1742
+msgid "Show External Disks"
+msgstr "外部ディスクを表示"

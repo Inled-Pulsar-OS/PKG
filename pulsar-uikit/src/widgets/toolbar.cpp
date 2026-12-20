@@ -298,11 +298,9 @@ ToolbarGroupView::ToolbarGroupView() : StackView(Axis::Horizontal) {
 }
 
 void ToolbarGroupView::draw(Painter& p) {
-    const Theme& t = theme();
     Rect r = frame();
     float radius = r.height * 0.5f;
     p.drawMaterial(r, radius, Material::Glass);
-    p.drawShadow(r, radius, t.colors.shadow.multipliedAlpha(t.isDark() ? 0.45f : 0.22f), 6, {0, 1}, 0, true);
     paintChildren(p);
 }
 

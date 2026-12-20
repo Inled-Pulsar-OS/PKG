@@ -54,10 +54,29 @@ bool startsWithNoCase(const std::string& text, const std::string& prefix);
 bool containsNoCase(const std::string& text, const std::string& needle);
 
 FileKind kindForExtension(const std::string& ext);
+
+/// What libavformat found in a media file (bounded read, never blocks for long).
+struct MediaInfo {
+    bool ok = false;            ///< libavformat could open it and it has audio and/or video
+    bool hasAudio = false;
+    bool hasVideo = false;      ///< a real video track (an attached cover picture does not count)
+    double duration = 0;        ///< seconds, 0 when unknown
+    std::string title, artist, album, codec;
+    int sampleRate = 0, channels = 0;
+    std::int64_t bitRate = 0;
+    std::vector<std::uint8_t> cover;  ///< encoded embedded picture, only with wantCover
+};
+MediaInfo probeMedia(const std::string& path, bool wantCover = false);
+/// Audio / Video / Unknown from the file contents (extension-less or unknown-extension files). Cheap: reads
+/// the first 16 KB, and only opens the container when it could hold video.
+FileKind sniffMediaKind(const std::string& path);
 std::string kindDescription(const FileEntry& e);                    ///< the format ("PNG 图像", "符号链接")
 std::string kindLabel(FileKind kind, bool link = false);           ///< the class of item ("图像", "文件夹")
 bool isImageExtension(const std::string& ext);   ///< decodable by uikit::ImageData
 bool isTextLike(const FileEntry& e);
+/// Pictures, Word/Office documents and presentations: shown as a large picture (the picture, or the first page)
+/// produced by pulsar-thumbnailer.
+bool hasPagePreview(const FileEntry& e);
 
 std::string formatSize(std::uintmax_t bytes);          ///< "12 KB", "1.4 MB" (SI units, like macOS)
 std::string formatDate(std::time_t t);                 ///< "Today at 14:03", "3 Oct 2026 at 09:12"

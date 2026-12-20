@@ -9,6 +9,7 @@
 #include <tuple>
 
 #include "embedded.hpp"
+#include "glass_math.hpp"
 
 namespace uikit::render {
 
@@ -139,6 +140,7 @@ Renderer2D::Instance& Renderer2D::push(Type type, float l, float t, float r, flo
     in.rclip[3] = c.rb;
     in.clip2[0] = c.radius;
     in.clip2[1] = in.clip2[2] = in.clip2[3] = 0;
+    in.extra[0] = in.extra[1] = in.extra[2] = in.extra[3] = 0;
     return in;
 }
 
@@ -379,8 +381,10 @@ void Renderer2D::backdrop(const Rect& rect, const CornerRadii& radii, const Mate
     flush();
     // Refraction can read beyond the panel. Include that footprint in the regional blur,
     // otherwise another material's stale pixels can leak into the lens edge.
-    const float displacement = std::max(0.0f, style.refraction) * s;
-    rhi::Texture* blurred = blurScene(style.blurRadius * s, Rect::fromLTRB(l, t, r, b).outset(displacement));
+    const float hw = (r - l) * 0.5f, hh = (b - t) * 0.5f;
+    const float displacement = std::max(0.0f, interactionRefraction(style)) * s;
+    const float footprint = lensFootprint(displacement, style.dispersion, style.magnify, hw, hh);
+    rhi::Texture* blurred = blurScene(style.blurRadius * s, Rect::fromLTRB(l, t, r, b).outset(footprint));
     Instance& in = push(Type::Backdrop, l - 1, t - 1, r + 1, b + 1, blurred);
     in.shape[0] = (l + r) * 0.5f;
     in.shape[1] = (t + b) * 0.5f;
@@ -401,13 +405,19 @@ void Renderer2D::backdrop(const Rect& rect, const CornerRadii& radii, const Mate
     in.clip2[1] = m_opacity.back();
     in.params[2] = style.saturation;
     in.params[3] = style.noise;
-    in.uv[0] = std::max(0.0f, style.bezelWidth) * s;
+    in.uv[0] = std::max(0.0f, interactionBezel(style)) * s;
     in.uv[1] = displacement;
     in.uv[2] = std::clamp(style.rimStrength, 0.0f, 1.0f);
     in.uv[3] = s;
     in.color2[0] = style.toneLow;
     in.color2[1] = style.toneHigh;
     in.color2[2] = std::max(0.01f, style.toneCurve);
+    in.color2[3] = std::clamp(style.adaptive, 0.0f, 1.0f);
+    in.clip2[2] = std::clamp(style.dim, 0.0f, 1.0f);
+    in.extra[0] = std::clamp(style.dispersion, 0.0f, 1.0f);
+    in.extra[1] = std::clamp(style.magnify, 0.0f, 0.15f);
+    in.extra[2] = std::clamp(style.glow, 0.0f, 1.0f);
+    in.extra[3] = std::clamp(style.interaction, 0.0f, 1.0f);
     // The blur chain is reused by the next material, so draw this one right away.
     flush();
 }

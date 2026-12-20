@@ -3,6 +3,9 @@
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
+#include <thread>
+#include <cstdio>
+#include <uikit/app.hpp>
 #include <uikit/i18n.hpp>
 
 #include "file_icons.hpp"
@@ -688,14 +691,59 @@ void ColumnListView::draw(Painter& p) {
     paintChildren(p);
 }
 
+namespace {
+std::string clockText(double seconds) {
+    const int total = std::max(0, static_cast<int>(seconds));
+    char buf[24];
+    if (total >= 3600) std::snprintf(buf, sizeof(buf), "%d:%02d:%02d", total / 3600, (total / 60) % 60, total % 60);
+    else std::snprintf(buf, sizeof(buf), "%d:%02d", total / 60, total % 60);
+    return buf;
+}
+}  // namespace
+
+PreviewPaneView::~PreviewPaneView() { stopAudio(); }
+
+void PreviewPaneView::stopAudio() {
+    if (m_player) {
+        m_player->pause();
+        m_player->close();
+        m_player.reset();
+    }
+    m_seeking = false;
+}
+
 void PreviewPaneView::setEntry(const FileEntry& e) {
     const bool changed = e.path != m_entry.path || e.modified != m_entry.modified;
     m_entry = e;
     if (changed) {
+        stopAudio();
         m_large.reset();
         m_largeFor.clear();
+        m_isAudio = e.kind == FileKind::Audio && !e.isDir;
+        m_media = {};
+        m_mediaReady = false;
+        m_playError.clear();
     }
-    if (changed && isImageExtension(e.ext) && m_browser->previews) {
+    if (changed && m_isAudio) {
+        // Tags and cover come from libavformat on a worker thread: a damaged or slow file must not stall the UI.
+        m_largeFor = e.path;
+        std::weak_ptr<Widget> weak = weak_from_this();
+        std::thread([this, weak, path = e.path] {
+            MediaInfo info = probeMedia(path, true);
+            std::shared_ptr<ImageData> cover;
+            if (!info.cover.empty()) cover = ImageData::decode(info.cover);
+            info.cover.clear();
+            App::current().post([this, weak, path, info = std::move(info), cover = std::move(cover)]() mutable {
+                auto keep = weak.lock();
+                if (!keep || m_largeFor != path) return;
+                m_media = std::move(info);
+                m_mediaReady = true;
+                m_large = std::move(cover);
+                invalidate();
+            });
+        }).detach();
+    }
+    if (changed && hasPagePreview(e) && m_browser->previews) {
         m_largeFor = e.path;
         std::weak_ptr<Widget> weak = weak_from_this();
         m_browser->previews->loadLarge(e.path, 1024, [this, weak, path = e.path](std::shared_ptr<ImageData> img) {
@@ -734,15 +782,51 @@ void PreviewPaneView::draw(Painter& p) {
     p.drawText(truncateEnd(p, sub, small, r.width), {r.x, y, r.width, 16}, small, c.secondaryLabel, TextAlign::Center);
     y += 34;
 
+    if (m_isAudio) {
+        // Play / pause and the seek bar; the tags are listed under Information.
+        m_playRect = {r.x, y, 28, 28};
+        const double pos = m_player ? m_player->position() : 0;
+        const double dur = m_player ? m_player->duration() : m_media.duration;
+        const bool playing = m_player && m_player->isPlaying() && !m_player->ended();
+        if (playing || (m_player && m_player->isSeeking()) || m_seeking) requestAnimationFrame();
+        p.fillCircle(m_playRect.center(), 14, c.accent);
+        p.drawIcon(playing ? Icon::Pause : Icon::Play, m_playRect.inset(7), c.onAccent, 1.15f);
+        const Font cap = t.font(TextStyle::Caption);
+        const float tw = 38;
+        m_trackRect = {m_playRect.right() + 10 + tw + 4, y + 4, r.right() - tw - 4 - (m_playRect.right() + 10 + tw + 4), 20};
+        p.drawText(clockText(pos), {m_playRect.right() + 6, y + 6, tw, 16}, cap, c.secondaryLabel, TextAlign::Trailing);
+        const float th = (m_seeking || m_trackRect.contains(m_hoverPos)) ? 6.0f : 4.0f;
+        const Rect bar{m_trackRect.x, m_trackRect.center().y - th * 0.5f, m_trackRect.width, th};
+        p.fillRoundedRect(bar, th * 0.5f, c.fill);
+        if (dur > 0) {
+            const float f = std::clamp(static_cast<float>(pos / dur), 0.0f, 1.0f);
+            p.fillRoundedRect({bar.x, bar.y, std::max(th, bar.width * f), th}, th * 0.5f, c.accent);
+        }
+        p.drawText(dur > 0 ? "-" + clockText(dur - pos) : std::string("--:--"), {r.right() - tw, y + 6, tw, 16}, cap, c.secondaryLabel,
+                   TextAlign::Trailing);
+        y += 34;
+        if (!m_playError.empty()) {
+            p.drawText(truncateEnd(p, m_playError, small, r.width), {r.x, y - 4, r.width, 16}, small, c.red, TextAlign::Center);
+            y += 20;
+        }
+    }
+
     p.drawText(tr("Information"), {r.x, y, r.width, 16}, t.font(TextStyle::Subheadline).withWeight(FontWeight::Semibold),
                c.label);
     y += 22;
     std::vector<std::pair<std::string, std::string>> rows;
     if (m_entry.created > 0) rows.emplace_back(tr("Created"), formatDate(m_entry.created));
     rows.emplace_back(tr("Modified"), formatDate(m_entry.modified));
-    if (m_large) {
+    if (m_large && !m_isAudio) {
         rows.emplace_back(tr("Dimensions"),
                           std::to_string(m_large->originalWidth()) + " × " + std::to_string(m_large->originalHeight()));
+    }
+    if (m_isAudio && m_mediaReady) {
+        if (!m_media.title.empty()) rows.emplace_back(tr("Title"), m_media.title);
+        if (!m_media.artist.empty()) rows.emplace_back(tr("Artist"), m_media.artist);
+        if (!m_media.album.empty()) rows.emplace_back(tr("Album"), m_media.album);
+        if (m_media.duration > 0) rows.emplace_back(tr("Duration"), clockText(m_media.duration));
+        if (!m_media.codec.empty()) rows.emplace_back(tr("Codec"), m_media.codec);
     }
     rows.emplace_back(tr("Permissions"), formatPermissions(m_entry.mode, m_entry.isDir));
     const float px = 1.0f / p.scale();
@@ -753,6 +837,55 @@ void PreviewPaneView::draw(Painter& p) {
         y += 24;
         p.fillRect({r.x, p.snap(y - 2), r.width, px}, c.separator.multipliedAlpha(0.6f));
     }
+}
+
+void PreviewPaneView::seekFromX(float x) {
+    if (!m_player || m_player->duration() <= 0 || m_trackRect.width <= 0) return;
+    m_player->seek(std::clamp((x - m_trackRect.x) / m_trackRect.width, 0.0f, 1.0f) * static_cast<float>(m_player->duration()));
+    requestAnimationFrame();
+    invalidate();
+}
+
+bool PreviewPaneView::onPointerDown(const PointerEvent& e) {
+    if (!m_isAudio || e.button != MouseButton::Left) return false;
+    if (m_playRect.inset(Insets(-4, -4, -4, -4)).contains(e.position)) {
+        if (!m_player) {
+            auto player = std::make_unique<MediaPlayer>();
+            std::string err;
+            if (!player->open(m_entry.path, err)) {
+                m_playError = m_entry.size == 0 ? tr("This audio file is empty.") : tr("This file can't be played.");
+                invalidate();
+                return true;
+            }
+            m_playError.clear();
+            m_player = std::move(player);
+            m_player->play();
+        } else if (m_player->isPlaying() && !m_player->ended()) {
+            m_player->pause();
+        } else {
+            m_player->play();
+        }
+        requestAnimationFrame();
+        invalidate();
+        return true;
+    }
+    if (m_player && m_trackRect.inset(Insets(-4, -4, -4, -4)).contains(e.position)) {
+        m_seeking = true;
+        seekFromX(e.position.x);
+        return true;
+    }
+    return false;
+}
+
+void PreviewPaneView::onPointerMove(const PointerEvent& e) {
+    m_hoverPos = e.position;
+    if (m_seeking) seekFromX(e.position.x);
+    invalidate();
+}
+
+void PreviewPaneView::onPointerUp(const PointerEvent&) {
+    m_seeking = false;
+    invalidate();
 }
 
 ColumnBrowserView::Column ColumnBrowserView::columnFor(const std::string& folder) {
@@ -794,6 +927,7 @@ void ColumnBrowserView::rebuild(bool focusActive) {
         columns.push_back(col);
     }
     m_showPreview = false;
+    if (b.selection.size() != 1) m_preview->stopAudio();
     if (b.selection.size() == 1) {
         const FileEntry* sel = b.find(*b.selection.begin());
         if (sel && sel->isDir) {

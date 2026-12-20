@@ -50,6 +50,7 @@ enum class Material : std::uint8_t {
     Menu,        ///< menus
     Glass,       ///< generic Liquid Glass (cards, floating controls)
     GlassClear,  ///< lightly frosted glass over photos and video
+    Knob,        ///< small lens of clear glass: toggle/slider knobs, segmented-control selection
 };
 
 enum class ScrollEdgeStyle : std::uint8_t { None, Soft, Hard };
@@ -68,6 +69,18 @@ struct MaterialStyle {
     float toneLow = 0;        ///< black/white mapping before tint (identity by default)
     float toneHigh = 1;
     float toneCurve = 1;
+
+    // --- Liquid Glass (0.4) ----------------------------------------------------------------
+    // All default to 0 = off, so a MaterialStyle built by older code renders exactly as before.
+    float dispersion = 0;     ///< 0..1: chromatic split of the refraction at the rim (R/B displaced +-dispersion/2)
+    float magnify = 0;        ///< 0..0.15: fractional magnification of the interior (zoom towards the centre)
+    float glow = 0;           ///< 0..1: soft inner glow along the lit (top-left) and shaded edges
+    float adaptive = 0;       ///< 0..1: how strongly backdrop luminance is pulled to the readable mid level
+    float dim = 0;            ///< 0..1: black dimming layer under the tint (Clear variant over bright content)
+    float interaction = 0;    ///< 0..1: pressed/hover response; brightens, strengthens lens and rim
+    float shadowOpacity = 0;  ///< 0..1: outer drop shadow (never drawn inside the glass)
+    float shadowBlur = 20;    ///< points
+    float shadowOffsetY = 4;  ///< points
 };
 
 struct ThemeColors {

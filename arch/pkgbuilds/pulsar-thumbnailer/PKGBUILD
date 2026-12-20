@@ -1,0 +1,29 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsar-thumbnailer
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Pulsar OS universal thumbnailer: images, RAW, video, audio covers, PDF, Word/Office documents (freedesktop thumbnailer + CLI)"
+arch=('x86_64')
+url="https://inled.es"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'cairo' 'pango' 'glib2' 'gdk-pixbuf2' 'poppler-glib' 'librsvg' 'libheif' 'libjxl' 'libraw'
+         'libjpeg-turbo' 'libpng' 'libzip' 'libxml2' 'ffmpeg')
+makedepends=('cmake' 'ninja' 'pkgconf')
+optdepends=('libreoffice-fresh: exact first-page rendering of Word/Excel/PowerPoint/ODF/RTF/legacy .doc (built-in renderer is used without it)'
+            'ghostscript: rescue damaged PDFs'
+            'imagemagick: exotic image formats (XCF, PSB...)'
+            'ttf-carlito: Calibri-compatible font for Word documents'
+            'ttf-caladea: Cambria-compatible font for Word documents'
+            'ttf-liberation: Arial/Times/Courier-compatible fonts for Word documents')
+options=('!strip' '!debug')
+
+prepare() {
+    _src="$(cd "$startdir"/../../../pulsar-thumbnailer && pwd)"
+    rm -rf "$srcdir/staging"
+    mkdir -p "$srcdir/staging"
+    bash "$_src/prepare-assets.sh" "$srcdir/staging"
+}
+
+package() {
+    cp -r "$srcdir/staging"/* "$pkgdir/"
+}

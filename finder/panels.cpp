@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -180,6 +182,14 @@ namespace {
 constexpr float kHeader = 44;
 constexpr float kTextLine = 17;
 
+std::string clockText(double seconds) {
+    const int total = std::max(0, static_cast<int>(seconds));
+    char buf[24];
+    if (total >= 3600) std::snprintf(buf, sizeof(buf), "%d:%02d:%02d", total / 3600, (total / 60) % 60, total % 60);
+    else std::snprintf(buf, sizeof(buf), "%d:%02d", total / 60, total % 60);
+    return buf;
+}
+
 static std::string shellEscape(const std::string& s) {
     std::string out = "'";
     for (char c : s) {
@@ -235,6 +245,11 @@ void QuickLookView::setEntry(const FileEntry& e) {
     m_prevFrame = {};
     m_isVideo = false;
     m_videoPaused = false;
+    m_isAudio = false;
+    m_media = {};
+    m_cover.reset();
+    m_mediaError.clear();
+    m_seekDragging = m_volumeDragging = false;
 
     if (!m_pdfTempDir.empty()) {
         std::error_code ec;
@@ -253,13 +268,19 @@ void QuickLookView::setEntry(const FileEntry& e) {
 
     if (e.isDir) {
         if (m_browser->listing) m_childCount = m_browser->listing(e.path).size();
-    } else if (e.kind == FileKind::Video) {
-        m_isVideo = true;
+    } else if (e.kind == FileKind::Video || e.kind == FileKind::Audio) {
         m_videoPaused = false;
         m_player = std::make_unique<MediaPlayer>();
         std::string err;
-        if (m_player->open(e.path, err)) {
+        const bool opened = m_player->open(e.path, err);
+        if (opened && m_player->hasVideo()) {
+            m_isVideo = true;
             m_player->play();
+        } else {
+            // Audio files (and videos with no picture) get the player card; a file that can't be opened gets
+            // its error state instead of a frozen black box.
+            m_isAudio = true;
+            setupAudio(opened, err);
         }
     } else if (e.kind == FileKind::Pdf) {
         m_isPdf = true;
@@ -337,7 +358,7 @@ void QuickLookView::setEntry(const FileEntry& e) {
                 }
             }).detach();
         }
-    } else if (isImageExtension(e.ext)) {
+    } else if (hasPagePreview(e)) {
         std::weak_ptr<Widget> weak = weak_from_this();
         if (m_browser->previews) {
             m_browser->previews->loadLarge(e.path, 2560, [this, weak, path = e.path](std::shared_ptr<ImageData> img) {
@@ -366,6 +387,61 @@ void QuickLookView::setEntry(const FileEntry& e) {
     invalidateLayout();
 }
 
+void QuickLookView::setupAudio(bool playerOpened, const std::string& /*error*/) {
+    m_media = probeMedia(m_entry.path, true);
+    if (!m_media.cover.empty()) m_cover = ImageData::decode(m_media.cover);
+    if (playerOpened) {
+        m_player->setVolume(m_volume);
+        m_player->play();
+    } else {
+        m_player.reset();
+        if (m_entry.size == 0) m_mediaError = tr("This audio file is empty.");
+        else if (m_media.ok) m_mediaError = tr("Playback isn't available on this device.");
+        else m_mediaError = tr("This file can't be played. It may be damaged or in an unsupported format.");
+    }
+}
+
+QuickLookView::AudioLayout QuickLookView::audioLayout() const {
+    const Rect b = body();
+    AudioLayout l;
+    const float side = std::clamp(std::min(b.height - 190.0f, b.width - 120.0f), 96.0f, 200.0f);
+    l.cover = {b.center().x - side * 0.5f, b.y + 22.0f, side, side};
+    const float barW = std::min(b.width - 48.0f, 440.0f);
+    const float barX = b.center().x - barW * 0.5f;
+    const float rowY = b.bottom() - 54.0f;
+    l.play = {barX, rowY - 4.0f, 40.0f, 40.0f};
+    l.elapsed = {l.play.right() + 8.0f, rowY + 8.0f, 44.0f, 16.0f};
+    const float volW = 70.0f;
+    l.volume = {barX + barW - volW, rowY + 8.0f, volW, 16.0f};
+    l.speaker = {l.volume.x - 22.0f, rowY + 8.0f, 16.0f, 16.0f};
+    l.remaining = {l.speaker.x - 54.0f, rowY + 8.0f, 48.0f, 16.0f};
+    l.track = {l.elapsed.right() + 4.0f, rowY + 6.0f, l.remaining.x - l.elapsed.right() - 8.0f, 20.0f};
+    return l;
+}
+
+void QuickLookView::toggleAudioPlayback() {
+    if (!m_player) return;
+    if (m_player->isPlaying() && !m_player->ended()) m_player->pause();
+    else m_player->play();  // restarts from the beginning once it has ended
+    requestAnimationFrame();
+    invalidate();
+}
+
+void QuickLookView::seekFromX(float x) {
+    if (!m_player || m_player->duration() <= 0) return;
+    const Rect t = audioLayout().track;
+    m_player->seek(std::clamp((x - t.x) / t.width, 0.0f, 1.0f) * static_cast<float>(m_player->duration()));
+    requestAnimationFrame();
+    invalidate();
+}
+
+void QuickLookView::volumeFromX(float x) {
+    const Rect v = audioLayout().volume;
+    m_volume = std::clamp((x - v.x) / v.width, 0.0f, 1.0f);
+    if (m_player) m_player->setVolume(m_volume);
+    invalidate();
+}
+
 Size QuickLookView::measureContent(Size /*available*/) {
     Size window = host() ? host()->windowSize() : Size{1000, 700};
     const float maxW = std::max(320.0f, window.width * 0.82f);
@@ -380,6 +456,7 @@ Size QuickLookView::measureContent(Size /*available*/) {
         }
         return {std::max(360.0f, w), std::max(260.0f, h)};
     }
+    if (m_isAudio) return {std::min(maxW, 520.0f), std::min(maxH, 470.0f)};
     if (m_isPdf) {
         return {std::min(maxW, 760.0f), std::min(maxH, 680.0f)};
     }
@@ -420,7 +497,35 @@ void QuickLookView::updateVideoFrame() {
     }
 }
 
+// Test-only (documented in NOTES.md): FINDER_TEST_WHEEL=<n> sends n wheel notches (40 pt each, like the window
+// produces) to a PDF preview once its pages are loaded and prints the resulting scroll distance to stderr.
+void QuickLookView::runScrollTestHook() {
+    static const char* env = std::getenv("FINDER_TEST_WHEEL");
+    if (!env || m_testHookDone || !m_isPdf || m_pdfPages.size() < 2) return;
+    if (m_testNotches == 0) {
+        if (++m_testFrames < 40) {
+            requestAnimationFrame();
+            return;
+        }
+        m_testNotches = std::max(1, std::atoi(env));
+        m_testStart = m_scroll;
+        for (int i = 0; i < m_testNotches; ++i) onScroll({.position = frame().center(), .delta = {0, 40.0f}, .precise = false});
+        requestAnimationFrame();
+        return;
+    }
+    if (m_physics.isAnimating()) {
+        requestAnimationFrame();
+        return;
+    }
+    const PdfLayout lay = pdfLayout();
+    std::fprintf(stderr, "FINDER_TEST wheel notches=%d moved=%.1f px (%.1f per notch) pages=%zu pageH=%.0f viewH=%.0f page=%d\n", m_testNotches,
+                 m_scroll - m_testStart, (m_scroll - m_testStart) / m_testNotches, m_pdfPages.size(), lay.height.empty() ? 0.0f : lay.height[0],
+                 body().height, pdfCurrentPage(lay));
+    m_testHookDone = true;
+}
+
 void QuickLookView::draw(Painter& p) {
+    runScrollTestHook();
     updateVideoFrame();
     CenteredPanel::draw(p);
 }
@@ -544,38 +649,108 @@ void QuickLookView::drawPanel(Painter& p) {
         if (m_player && (m_player->isPlaying() || m_player->isSeeking())) {
             requestAnimationFrame();
         }
+    } else if (m_isAudio) {
+        const AudioLayout l = audioLayout();
+        p.fillRect(b, c.contentBackground);
+        // Artwork: the embedded cover, else the large music tile.
+        if (m_cover && m_cover->width() > 0) {
+            const float iw = static_cast<float>(m_cover->width()), ih = static_cast<float>(m_cover->height());
+            const float k = std::min(l.cover.width / iw, l.cover.height / ih);
+            Rect pic{l.cover.center().x - iw * k * 0.5f, l.cover.center().y - ih * k * 0.5f, iw * k, ih * k};
+            p.drawShadow(pic, 8, Color::black(t.isDark() ? 0.5f : 0.25f), 18, {0, 6});
+            p.drawImage(pic, *m_cover, 8);
+        } else {
+            FileEntry tile = m_entry;
+            tile.kind = FileKind::Audio;  // an audio-only .mp4/.webm gets the music tile, not the film one
+            drawFileIcon(p, l.cover, tile);
+        }
+        // Title, artist - album, format.
+        float y = l.cover.bottom() + 16.0f;
+        const float textW = b.width - 48.0f;
+        const std::string title = m_media.title.empty() ? m_entry.name : m_media.title;
+        const Font titleFont = t.font(TextStyle::Title3).withWeight(FontWeight::Semibold);
+        p.drawText(truncateEnd(p, title, titleFont, textW), {b.x + 24, y, textW, 26}, titleFont, c.label, TextAlign::Center);
+        y += 28.0f;
+        const Font small = t.font(TextStyle::Subheadline);
+        std::string sub = m_media.artist;
+        if (!m_media.album.empty()) sub += (sub.empty() ? "" : " \xE2\x80\x94 ") + m_media.album;
+        if (!sub.empty()) {
+            p.drawText(truncateEnd(p, sub, small, textW), {b.x + 24, y, textW, 18}, small, c.secondaryLabel, TextAlign::Center);
+            y += 20.0f;
+        }
+        std::string fmt = m_media.codec;
+        if (m_media.sampleRate > 0) {
+            char rate[24];
+            std::snprintf(rate, sizeof(rate), "%.1f kHz", m_media.sampleRate / 1000.0);
+            fmt += (fmt.empty() ? "" : " \xC2\xB7 ") + std::string(rate);
+        }
+        if (m_media.channels > 0) fmt += (fmt.empty() ? "" : " \xC2\xB7 ") + (m_media.channels == 1 ? tr("Mono") : m_media.channels == 2 ? tr("Stereo") : std::to_string(m_media.channels) + " " + tr("channels"));
+        if (!fmt.empty() && y + 18 < l.play.y) {
+            p.drawText(truncateEnd(p, fmt, small, textW), {b.x + 24, y, textW, 18}, small, c.tertiaryLabel, TextAlign::Center);
+        }
+
+        if (!m_mediaError.empty()) {
+            p.drawText(truncateEnd(p, m_mediaError, small, b.width - 40.0f), {b.x + 20, l.play.y + 10.0f, b.width - 40.0f, 20}, small,
+                       c.red, TextAlign::Center);
+        } else if (m_player) {
+            const double pos = m_player->position();
+            const double dur = m_player->duration();
+            const bool playing = m_player->isPlaying() && !m_player->ended();
+            if (playing || m_player->isSeeking() || m_seekDragging) requestAnimationFrame();
+            // Play / pause.
+            if (l.play.contains(m_pointerPos)) p.fillCircle(l.play.center(), 20.0f, c.hover);
+            p.drawIcon(playing ? Icon::Pause : Icon::Play, l.play.inset(9.0f), c.label, 1.15f);
+            // Elapsed, seek bar, remaining.
+            const Font cap = t.font(TextStyle::Caption);
+            p.drawText(clockText(pos), l.elapsed, cap, c.secondaryLabel, TextAlign::Trailing);
+            const bool hot = l.track.contains(m_pointerPos) || m_seekDragging;
+            const float th = hot ? 6.0f : 4.0f;
+            const Rect bar{l.track.x, l.track.center().y - th * 0.5f, l.track.width, th};
+            p.fillRoundedRect(bar, th * 0.5f, c.fill);
+            if (dur > 0) {
+                const float f = std::clamp(static_cast<float>(pos / dur), 0.0f, 1.0f);
+                p.fillRoundedRect({bar.x, bar.y, std::max(th, bar.width * f), th}, th * 0.5f, c.label.multipliedAlpha(0.85f));
+                if (hot) p.fillCircle({bar.x + bar.width * f, bar.center().y}, 6.0f, c.label);
+            }
+            p.drawText(dur > 0 ? "-" + clockText(dur - pos) : std::string("--:--"), l.remaining, cap, c.secondaryLabel);
+            // Volume.
+            p.drawIcon(m_volume <= 0.001f ? Icon::SpeakerSlash : Icon::Speaker, l.speaker, c.secondaryLabel, 1.1f);
+            const Rect vb{l.volume.x, l.volume.center().y - 2.0f, l.volume.width, 4.0f};
+            p.fillRoundedRect(vb, 2.0f, c.fill);
+            p.fillRoundedRect({vb.x, vb.y, vb.width * m_volume, 4.0f}, 2.0f, c.secondaryLabel);
+            p.fillCircle({vb.x + vb.width * m_volume, vb.center().y}, m_volumeDragging ? 6.0f : 5.0f, c.label);
+        }
     } else if (m_isPdf) {
         p.fillRect(b, c.contentBackground);
 
         if (!m_pdfPages.empty()) {
-            float availableW = b.width - 40.0f;
-            float y = b.y + 20.0f - m_scroll;
-            float totalH = 20.0f;
-            int pageIdx = 0;
-            int visiblePage = 1;
-            for (const auto& pageImg : m_pdfPages) {
-                ++pageIdx;
-                if (!pageImg) continue;
-                float pw = static_cast<float>(pageImg->width());
-                float ph = static_cast<float>(pageImg->height());
-                if (pw <= 0 || ph <= 0) continue;
-                float scale = std::min(availableW / pw, 1.0f);
-                float renderW = pw * scale;
-                float renderH = ph * scale;
-                Rect pageRect{b.center().x - renderW * 0.5f, y, renderW, renderH};
+            if (m_physics.isAnimating()) {
+                if (m_physics.step(now())) requestAnimationFrame();
+                else if (host() && m_physics.deadline() >= 0) host()->scheduleFrame(m_physics.deadline());
+                m_scroll = m_physics.offset().y;
+            }
+            const PdfLayout lay = pdfLayout();
+            const float availableW = b.width - 40.0f;
+            for (size_t i = 0; i < m_pdfPages.size(); ++i) {
+                const auto& pageImg = m_pdfPages[i];
+                if (!pageImg || lay.height[i] <= 0) continue;
+                const float scale = std::min(availableW / static_cast<float>(pageImg->width()), 1.0f);
+                const float renderW = static_cast<float>(pageImg->width()) * scale;
+                Rect pageRect{b.center().x - renderW * 0.5f, b.y + lay.top[i] - m_scroll, renderW, lay.height[i]};
                 if (pageRect.bottom() >= b.y && pageRect.y <= b.bottom()) {
                     p.drawShadow(pageRect, 4.0f, Color::black(0.12f), 8.0f, {0, 2});
                     p.fillRoundedRect(pageRect, 4.0f, Color::white());
                     p.drawImage(pageRect, *pageImg);
-                    visiblePage = pageIdx;
                 }
-                y += renderH + 20.0f;
-                totalH += renderH + 20.0f;
             }
 
             // Floating page indicator pill
-            char pagePill[32];
-            std::snprintf(pagePill, sizeof(pagePill), "%d / %d", visiblePage, static_cast<int>(m_pdfPages.size()));
+            std::string pagePill = tr("Page %1 of %2");
+            auto fill = [&](const char* key, int v) {
+                if (auto at = pagePill.find(key); at != std::string::npos) pagePill.replace(at, 2, std::to_string(v));
+            };
+            fill("%1", pdfCurrentPage(lay));
+            fill("%2", static_cast<int>(m_pdfPages.size()));
             Font pillFont = t.font(TextStyle::Caption);
             pillFont.weight = FontWeight::Medium;
             float pillW = p.measureText(pagePill, pillFont) + 20.0f;
@@ -584,11 +759,11 @@ void QuickLookView::drawPanel(Painter& p) {
             p.drawText(pagePill, pillRect, pillFont, Color::white(), TextAlign::Center);
 
             // Sleek vertical scrollbar
-            float maxScroll = std::max(0.0f, totalH - b.height + 40.0f);
+            const float maxScroll = pdfMaxScroll(lay);
             if (maxScroll > 0) {
                 float viewH = b.height;
-                float thumbH = std::clamp(viewH * (viewH / totalH), 36.0f, viewH - 20.0f);
-                float thumbY = b.y + (m_scroll / maxScroll) * (viewH - thumbH);
+                float thumbH = std::clamp(viewH * (viewH / lay.total), 36.0f, viewH - 20.0f);
+                float thumbY = b.y + (std::clamp(m_scroll, 0.0f, maxScroll) / maxScroll) * (viewH - thumbH);
                 Rect scrollbarRect{b.right() - 8.0f, thumbY, 4.0f, thumbH};
                 p.fillRoundedRect(scrollbarRect, 2.0f, Color::white(0.40f));
             }
@@ -649,35 +824,22 @@ bool QuickLookView::onKeyDown(const KeyEvent& e) {
         dismiss();
         return true;
     }
-    if (m_isVideo && e.key == Key::Space) {
-        m_videoPaused = !m_videoPaused;
-        if (m_player) {
-            if (m_videoPaused) m_player->pause();
-            else m_player->play();
+    if (m_isPdf && !m_pdfPages.empty()) {
+        const PdfLayout lay = pdfLayout();
+        const float page = std::max(40.0f, body().height - 40.0f);
+        float target = m_scroll;
+        bool handled = true;
+        switch (e.key) {
+            case Key::Up: target -= 80.0f; break;
+            case Key::Down: target += 80.0f; break;
+            case Key::PageUp: target -= page; break;
+            case Key::PageDown: target += page; break;
+            case Key::Home: target = 0; break;
+            case Key::End: target = pdfMaxScroll(lay); break;
+            default: handled = false; break;
         }
-        invalidate();
-        return true;
-    }
-    if (m_isPdf) {
-        if (e.key == Key::Up || e.key == Key::Down || e.key == Key::PageUp || e.key == Key::PageDown) {
-            float delta = (e.key == Key::Up) ? -80.0f :
-                          (e.key == Key::Down) ? 80.0f :
-                          (e.key == Key::PageUp) ? -(body().height - 40.0f) : (body().height - 40.0f);
-            float totalH = 20.0f;
-            float availableW = std::max(100.0f, body().width - 40.0f);
-            for (const auto& pageImg : m_pdfPages) {
-                if (!pageImg) continue;
-                float pw = static_cast<float>(pageImg->width());
-                float ph = static_cast<float>(pageImg->height());
-                if (pw > 0 && ph > 0) {
-                    float scale = std::min(availableW / pw, 1.0f);
-                    totalH += ph * scale + 20.0f;
-                }
-            }
-            float maxScroll = std::max(0.0f, totalH - body().height + 40.0f);
-            m_scroll = std::clamp(m_scroll + delta, 0.0f, maxScroll);
-            m_physics.setOffset({0, m_scroll});
-            invalidate();
+        if (handled) {
+            pdfScrollTo(target, e.key != Key::Home && e.key != Key::End);
             return true;
         }
     }
@@ -700,6 +862,23 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
     }
     if (openRect().contains(e.position)) {
         if (onOpen) onOpen(m_entry);
+        return true;
+    }
+    if (m_isAudio && m_player && m_mediaError.empty()) {
+        const AudioLayout l = audioLayout();
+        if (l.play.contains(e.position)) {
+            toggleAudioPlayback();
+        } else if (l.track.inset(Insets(-4, -4, -4, -4)).contains(e.position) && m_player->duration() > 0) {
+            m_seekDragging = true;
+            seekFromX(e.position.x);
+        } else if (l.volume.inset(Insets(-4, -6, -4, -6)).contains(e.position)) {
+            m_volumeDragging = true;
+            volumeFromX(e.position.x);
+        } else if (l.speaker.contains(e.position)) {
+            m_volume = m_volume > 0.001f ? 0.0f : 1.0f;
+            m_player->setVolume(m_volume);
+            invalidate();
+        }
         return true;
     }
     if (m_isVideo) {
@@ -745,6 +924,10 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
 }
 
 void QuickLookView::onPointerUp(const PointerEvent& e) {
+    if (m_seekDragging || m_volumeDragging) {
+        m_seekDragging = m_volumeDragging = false;
+        invalidate();
+    }
     if (m_videoDragging) {
         m_videoDragging = false;
         invalidate();
@@ -754,6 +937,10 @@ void QuickLookView::onPointerUp(const PointerEvent& e) {
 void QuickLookView::onPointerMove(const PointerEvent& e) {
     m_pointerPos = e.position;
     m_videoHoverX = e.position.x;
+    if (m_isAudio) {
+        if (m_seekDragging) seekFromX(e.position.x);
+        if (m_volumeDragging) volumeFromX(e.position.x);
+    }
     if (m_videoDragging && m_isVideo && m_player && m_player->duration() > 0) {
         const float hudW = 420.0f;
         Rect hudRect{body().center().x - hudW * 0.5f, body().bottom() - 56.0f, hudW, 50.0f};
@@ -773,29 +960,65 @@ void QuickLookView::onPointerLeave() {
     m_pointerPos = {-1, -1};
     m_videoHoverX = -1.0f;
     m_videoDragging = false;
+    m_seekDragging = m_volumeDragging = false;
     m_hover = -1;
+    invalidate();
+}
+
+QuickLookView::PdfLayout QuickLookView::pdfLayout() const {
+    PdfLayout l;
+    const float availableW = std::max(100.0f, body().width - 40.0f);
+    float y = 20.0f;
+    for (const auto& img : m_pdfPages) {
+        float h = 0;
+        if (img && img->width() > 0 && img->height() > 0) {
+            h = static_cast<float>(img->height()) * std::min(availableW / static_cast<float>(img->width()), 1.0f);
+        }
+        l.top.push_back(y);
+        l.height.push_back(h);
+        y += h + 20.0f;
+    }
+    l.total = y;
+    return l;
+}
+
+float QuickLookView::pdfMaxScroll(const PdfLayout& l) const { return std::max(0.0f, l.total - body().height); }
+
+// The page that fills most of the viewport (not simply the last one that touches it).
+int QuickLookView::pdfCurrentPage(const PdfLayout& l) const {
+    const float top = std::clamp(m_scroll, 0.0f, pdfMaxScroll(l)), bottom = top + body().height;
+    int best = 1;
+    float bestVisible = -1;
+    for (size_t i = 0; i < l.top.size(); ++i) {
+        const float visible = std::min(bottom, l.top[i] + l.height[i]) - std::max(top, l.top[i]);
+        if (visible > bestVisible + 0.5f) {
+            bestVisible = visible;
+            best = static_cast<int>(i) + 1;
+        }
+    }
+    return best;
+}
+
+void QuickLookView::pdfScrollTo(float offset, bool animated) {
+    const PdfLayout lay = pdfLayout();
+    const float maxScroll = pdfMaxScroll(lay);
+    m_physics.setLimits({0, maxScroll}, body().size());
+    m_physics.scrollTo({0, std::clamp(offset, 0.0f, maxScroll)}, animated, now());
+    m_scroll = m_physics.offset().y;
+    if (m_physics.isAnimating()) requestAnimationFrame();
     invalidate();
 }
 
 bool QuickLookView::onScroll(const ScrollEvent& e) {
     if (m_isPdf) {
-        float totalH = 20.0f;
-        float availableW = std::max(100.0f, body().width - 40.0f);
-        for (const auto& pageImg : m_pdfPages) {
-            if (!pageImg) continue;
-            float pw = static_cast<float>(pageImg->width());
-            float ph = static_cast<float>(pageImg->height());
-            if (pw > 0 && ph > 0) {
-                float scale = std::min(availableW / pw, 1.0f);
-                totalH += ph * scale + 20.0f;
-            }
-        }
-        float maxScroll = std::max(0.0f, totalH - body().height + 40.0f);
-        float delta = e.delta.y;
-        if (!e.precise) {
-            delta *= 40.0f;
-        }
-        m_scroll = std::clamp(m_scroll + delta, 0.0f, maxScroll);
+        // Same feel as ScrollView (uikit::ScrollPhysics): a wheel notch is one fixed step that glides, a
+        // touchpad follows the fingers 1:1 and coasts. The window already turned notches / touchpad units
+        // into points, so the event delta is used as is (no private multiplier).
+        m_physics.setLimits({0, pdfMaxScroll(pdfLayout())}, body().size());
+        if (!m_physics.handle(e, now())) return true;
+        m_scroll = m_physics.offset().y;
+        if (m_physics.isAnimating()) requestAnimationFrame();
+        if (host() && m_physics.deadline() >= 0) host()->scheduleFrame(m_physics.deadline());
         invalidate();
         return true;
     }

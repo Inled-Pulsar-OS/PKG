@@ -295,7 +295,7 @@ msgstr "Аудио MPEG-4"
 msgid "Ogg Audio"
 msgstr "Аудио Ogg"
 
-#: applications.cpp:953 file_model.cpp:724
+#: applications.cpp:953 file_model.cpp:895
 msgid "PDF Document"
 msgstr "Документ PDF"
 
@@ -307,7 +307,7 @@ msgstr "Документ HTML"
 msgid "Markdown Document"
 msgstr "Документ Markdown"
 
-#: applications.cpp:954 file_model.cpp:725
+#: applications.cpp:954 file_model.cpp:896
 msgid "Plain Text"
 msgstr "Простой текст"
 
@@ -339,7 +339,7 @@ msgstr "Архив XZ"
 msgid "7-Zip Archive"
 msgstr "Архив 7-Zip"
 
-#: applications.cpp:958 file_model.cpp:720
+#: applications.cpp:958 file_model.cpp:891
 msgid "Folder"
 msgstr "Папка"
 
@@ -435,103 +435,103 @@ msgstr "Видео"
 msgid "Public"
 msgstr "Общедоступные"
 
-#: file_model.cpp:73 main.cpp:1112
+#: file_model.cpp:235 main.cpp:1112
 msgid "Subtitles"
 msgstr "Субтитры"
 
-#: file_model.cpp:479 main.cpp:2506
+#: file_model.cpp:650 main.cpp:2506
 msgid "tag:"
 msgstr "тег:"
 
-#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+#: file_model.cpp:651 main.cpp:576 main.cpp:2105 views.cpp:1016
 msgid "Recents"
 msgstr "Недавние"
 
-#: file_model.cpp:481 main.cpp:2459
+#: file_model.cpp:652 main.cpp:2459
 msgid "Computer"
 msgstr "Компьютер"
 
-#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+#: file_model.cpp:653 main.cpp:576 main.cpp:2105 main.cpp:2360
 msgid "Home"
 msgstr "Домашняя папка"
 
-#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+#: file_model.cpp:654 main.cpp:2464 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "Корзина"
 
-#: file_model.cpp:718
+#: file_model.cpp:889
 msgid "Symbolic Link"
 msgstr "Символическая ссылка"
 
-#: file_model.cpp:721
+#: file_model.cpp:892
 msgid "Image"
 msgstr "Изображение"
 
-#: file_model.cpp:722
+#: file_model.cpp:893
 msgid "Video"
 msgstr "Видео"
 
-#: file_model.cpp:723
+#: file_model.cpp:894
 msgid "Audio"
 msgstr "Аудио"
 
-#: file_model.cpp:726
+#: file_model.cpp:897
 msgid "Source Code"
 msgstr "Исходный код"
 
-#: file_model.cpp:727
+#: file_model.cpp:898
 msgid "Archive"
 msgstr "Архив"
 
-#: file_model.cpp:728
+#: file_model.cpp:899
 msgid "Unix Executable"
 msgstr "Исполняемый файл Unix"
 
-#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+#: file_model.cpp:900 file_model.cpp:906 file_model.cpp:908
 msgid "Document"
 msgstr "Документ"
 
-#: file_model.cpp:730
+#: file_model.cpp:901
 msgid "Spreadsheet"
 msgstr "Таблица"
 
-#: file_model.cpp:731
+#: file_model.cpp:902
 msgid "Presentation"
 msgstr "Презентация"
 
-#: file_model.cpp:732
+#: file_model.cpp:903
 msgid "Disk Image"
 msgstr "Образ диска"
 
-#: file_model.cpp:733
+#: file_model.cpp:904
 msgid "Font"
 msgstr "Шрифт"
 
-#: file_model.cpp:734
+#: file_model.cpp:905
 msgid "Web Page"
 msgstr "Веб-страница"
 
-#: file_model.cpp:754
+#: file_model.cpp:925
 msgid "Item not found:"
 msgstr "Объект не найден:"
 
-#: file_model.cpp:757
+#: file_model.cpp:928
 msgid "Only the owner can add execute permission."
 msgstr "Только владелец может добавить разрешение на выполнение."
 
-#: file_model.cpp:758 file_panels.cpp:198
+#: file_model.cpp:929 file_panels.cpp:198
 msgid "Cannot change permissions:"
 msgstr "Невозможно изменить права доступа:"
 
-#: file_model.cpp:767
+#: file_model.cpp:938
 msgid "Cannot find this item. It may have been moved or deleted."
 msgstr "Не удаётся найти этот объект. Возможно, он был перемещён или удалён."
 
-#: file_model.cpp:792
+#: file_model.cpp:963
 msgid "Cannot run"
 msgstr "Не удалось запустить"
 
-#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:811
 msgid "items"
 msgstr "объектов"
 
@@ -807,11 +807,11 @@ msgstr "Исходный объект"
 msgid "Restore Location"
 msgstr "Место восстановления"
 
-#: file_panels.cpp:799 views.cpp:741
+#: file_panels.cpp:799 views.cpp:818
 msgid "Created"
 msgstr "Создан"
 
-#: file_panels.cpp:800 views.cpp:742
+#: file_panels.cpp:800 views.cpp:819
 msgid "Modified"
 msgstr "Изменён"
 
@@ -835,7 +835,7 @@ msgstr "Размер"
 msgid "Permissions:"
 msgstr "Права доступа:"
 
-#: file_panels.cpp:832 views.cpp:747
+#: file_panels.cpp:832 views.cpp:831
 msgid "Permissions"
 msgstr "Права доступа"
 
@@ -900,17 +900,21 @@ msgstr "Открыть"
 msgid "Cannot write configuration file"
 msgstr "Не удалось записать файл конфигурации"
 
-#: main.cpp:73
+#: main.cpp:48
 msgid "Back (Alt+←)"
 msgstr "Назад (Alt+←)"
 
-#: main.cpp:75
+#: main.cpp:50
 msgid "Forward (Alt+→)"
 msgstr "Вперёд (Alt+→)"
 
-#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
 msgstr "Поиск"
+
+#: main.cpp:85
+msgid "Internet Accounts"
+msgstr "Учётные записи в интернете"
 
 #: main.cpp:87 main.cpp:2312
 msgid "Copy"
@@ -919,10 +923,6 @@ msgstr "Скопировать"
 #: main.cpp:88 main.cpp:2229
 msgid "Paste"
 msgstr "Вставить"
-
-#: main.cpp:110
-msgid "Internet Accounts"
-msgstr "Учётные записи в интернете"
 
 #: main.cpp:120
 msgid "Calculator"
@@ -935,6 +935,10 @@ msgstr "Разделители тысяч"
 #: main.cpp:121
 msgid "Angles"
 msgstr "Углы"
+
+#: main.cpp:136
+msgid "Settings"
+msgstr "Настройки"
 
 #: main.cpp:148
 msgid "Running"
@@ -972,10 +976,6 @@ msgstr "Завершён"
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: main.cpp:165
-msgid "Settings"
-msgstr "Настройки"
-
 #: main.cpp:168
 msgid "Process Name"
 msgstr "Имя процесса"
@@ -987,6 +987,10 @@ msgstr "Пользователь"
 #: main.cpp:172
 msgid "Threads"
 msgstr "Потоки"
+
+#: main.cpp:181
+msgid "Unable to change setting"
+msgstr "Не удалось изменить параметр"
 
 #: main.cpp:185
 msgid "CPU Time"
@@ -1023,10 +1027,6 @@ msgstr "Запись/с"
 #: main.cpp:210
 msgid "Bytes Read"
 msgstr "Прочитано байт"
-
-#: main.cpp:210
-msgid "Unable to change setting"
-msgstr "Не удалось изменить параметр"
 
 #: main.cpp:213
 msgid "Bytes Written"
@@ -1645,7 +1645,7 @@ msgstr "Вид (Ctrl+1, Ctrl+2, Ctrl+3)"
 msgid "Actions"
 msgstr "Действия"
 
-#: main.cpp:964 views.cpp:685
+#: main.cpp:964 views.cpp:688
 msgid "Empty"
 msgstr "Очистить"
 
@@ -2318,6 +2318,34 @@ msgstr "Учётная запись Inled"
 #: panels.cpp:47
 msgid "Login Items"
 msgstr "Объекты входа"
+
+#: panels.cpp:398 views.cpp:856
+msgid "This audio file is empty."
+msgstr "Этот аудиофайл пуст."
+
+#: panels.cpp:399
+msgid "Playback isn't available on this device."
+msgstr "Воспроизведение недоступно на этом устройстве."
+
+#: panels.cpp:400
+msgid "This file can't be played. It may be damaged or in an unsupported format."
+msgstr "Не удаётся воспроизвести этот файл. Возможно, он повреждён или имеет неподдерживаемый формат."
+
+#: panels.cpp:687
+msgid "Mono"
+msgstr "Моно"
+
+#: panels.cpp:687
+msgid "Stereo"
+msgstr "Стерео"
+
+#: panels.cpp:687
+msgid "channels"
+msgstr "каналов"
+
+#: panels.cpp:748
+msgid "Page %1 of %2"
+msgstr "Страница %1 из %2"
 
 #: panels_desktop.cpp:85
 msgid "Teal"
@@ -6599,7 +6627,7 @@ msgstr "Фиолетовый"
 msgid "Gray"
 msgstr "Серый"
 
-#: theme.cpp:176
+#: theme.cpp:235
 msgid "Graphite"
 msgstr "Графитовый"
 
@@ -6627,13 +6655,37 @@ msgstr "Режим только для чтения — системные на�
 msgid "No Results"
 msgstr "Нет результатов"
 
-#: views.cpp:737
+#: views.cpp:814
 msgid "Information"
 msgstr "Информация"
 
-#: views.cpp:744
+#: views.cpp:821
 msgid "Dimensions"
 msgstr "Размеры"
+
+#: views.cpp:825
+msgid "Title"
+msgstr "Название"
+
+#: views.cpp:826
+msgid "Artist"
+msgstr "Исполнитель"
+
+#: views.cpp:827
+msgid "Album"
+msgstr "Альбом"
+
+#: views.cpp:828
+msgid "Duration"
+msgstr "Длительность"
+
+#: views.cpp:829
+msgid "Codec"
+msgstr "Кодек"
+
+#: views.cpp:856
+msgid "This file can't be played."
+msgstr "Не удаётся воспроизвести этот файл."
 
 #: volumes.cpp:30
 msgid "Cannot connect to disk service."

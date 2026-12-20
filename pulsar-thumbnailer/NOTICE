@@ -1,0 +1,15 @@
+pulsar-thumbnailer
+==================
+
+All source files in this package were written from scratch for Pulsar OS and are licensed under the
+GNU General Public License, version 3 (see LICENSE.txt). No code was copied from other projects; the
+file-format readers (OLE2/.doc piece table and CHPX, OOXML, ODF, RTF) were written from the public
+format specifications ([MS-CFB], [MS-DOC], ECMA-376, ISO/IEC 26300, the RTF 1.9 specification) and
+the freedesktop.org Thumbnail Managing Standard.
+
+The program is dynamically linked against the following libraries, which keep their own licences:
+  cairo (LGPL-2.1/MPL-1.1), pango (LGPL-2.0+), glib, gdk-pixbuf (LGPL-2.1+), poppler-glib (GPL-2.0+/GPL-3.0),
+  librsvg (LGPL-2.1+), libheif (LGPL-3.0+), libjxl (BSD-3-Clause), LibRaw (LGPL-2.1/CDDL-1.0),
+  libjpeg-turbo (BSD/IJG/zlib), libpng (libpng licence), libzip (BSD-3-Clause), libxml2 (MIT),
+  FFmpeg libav* (LGPL-2.1+/GPL, depending on the build).
+Optional helpers run as separate processes (never linked): LibreOffice, Ghostscript, ImageMagick.

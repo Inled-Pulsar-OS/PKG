@@ -1,0 +1,13 @@
+Package: pulsar-thumbnailer
+Version: 0.1.0
+Section: graphics
+Priority: optional
+Architecture: amd64
+Maintainer: Jaime <info@inled.es>
+Depends: libc6, libstdc++6, libcairo2, libpango-1.0-0, libpangocairo-1.0-0, libglib2.0-0, libgdk-pixbuf-2.0-0, libpoppler-glib8, librsvg2-2, libheif1, libjxl0.7 | libjxl0.9 | libjxl0.10 | libjxl0.11, libraw23 | libraw23t64, libjpeg62-turbo | libjpeg-turbo8, libpng16-16, libzip4 | libzip4t64, libxml2, libavformat60 | libavformat61, libavcodec60 | libavcodec61, libavutil58 | libavutil59, libswscale7 | libswscale8, fontconfig
+Recommends: fonts-liberation2, fonts-crosextra-carlito, fonts-crosextra-caladea
+Suggests: libreoffice-writer, ghostscript, imagemagick
+Description: Pulsar OS universal thumbnailer
+ Generates thumbnails for images (incl. HEIC/AVIF/JXL/RAW/SVG), video, audio (cover art or generated
+ cover), PDF and Word/Office documents. Provides the pulsar-thumbnailer command and a freedesktop
+ thumbnailer entry so Files/Finder and any spec-following application use it.

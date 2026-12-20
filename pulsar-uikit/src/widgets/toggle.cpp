@@ -101,8 +101,9 @@ void ToggleView::draw(Painter& p) {
     const float knobW = knobH * 1.35f + press * 4.0f;
     const float travel = track.width - inset * 2 - knobW;
     Rect knob{track.x + inset + travel * on, track.y + inset, knobW, knobH};
-    p.drawShadow(knob, knobH * 0.5f, Color::black(0.22f), 3.0f, {0, 1});
-    p.fillRoundedRect(knob, knobH * 0.5f, c.knob, c.knobBorder, 0.5f);
+    MaterialStyle lens = t.material(Material::Knob);
+    lens.interaction = std::clamp(std::max(hover * 0.3f, press), 0.0f, 1.0f);
+    p.drawMaterial(knob, knobH * 0.5f, lens);
 
     if (!m_label.empty()) {
         Rect cr = contentRect();

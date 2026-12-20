@@ -292,7 +292,7 @@ msgstr ""
 msgid "Ogg Audio"
 msgstr ""
 
-#: applications.cpp:953 file_model.cpp:724
+#: applications.cpp:953 file_model.cpp:895
 msgid "PDF Document"
 msgstr ""
 
@@ -304,7 +304,7 @@ msgstr ""
 msgid "Markdown Document"
 msgstr ""
 
-#: applications.cpp:954 file_model.cpp:725
+#: applications.cpp:954 file_model.cpp:896
 msgid "Plain Text"
 msgstr ""
 
@@ -336,7 +336,7 @@ msgstr ""
 msgid "7-Zip Archive"
 msgstr ""
 
-#: applications.cpp:958 file_model.cpp:720
+#: applications.cpp:958 file_model.cpp:891
 msgid "Folder"
 msgstr ""
 
@@ -432,103 +432,103 @@ msgstr ""
 msgid "Public"
 msgstr ""
 
-#: file_model.cpp:73 main.cpp:1112
+#: file_model.cpp:235 main.cpp:1112
 msgid "Subtitles"
 msgstr ""
 
-#: file_model.cpp:479 main.cpp:2506
+#: file_model.cpp:650 main.cpp:2506
 msgid "tag:"
 msgstr ""
 
-#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+#: file_model.cpp:651 main.cpp:576 main.cpp:2105 views.cpp:1016
 msgid "Recents"
 msgstr ""
 
-#: file_model.cpp:481 main.cpp:2459
+#: file_model.cpp:652 main.cpp:2459
 msgid "Computer"
 msgstr ""
 
-#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+#: file_model.cpp:653 main.cpp:576 main.cpp:2105 main.cpp:2360
 msgid "Home"
 msgstr ""
 
-#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+#: file_model.cpp:654 main.cpp:2464 panels_kde.cpp:1157
 msgid "Trash"
 msgstr ""
 
-#: file_model.cpp:718
+#: file_model.cpp:889
 msgid "Symbolic Link"
 msgstr ""
 
-#: file_model.cpp:721
+#: file_model.cpp:892
 msgid "Image"
 msgstr ""
 
-#: file_model.cpp:722
+#: file_model.cpp:893
 msgid "Video"
 msgstr ""
 
-#: file_model.cpp:723
+#: file_model.cpp:894
 msgid "Audio"
 msgstr ""
 
-#: file_model.cpp:726
+#: file_model.cpp:897
 msgid "Source Code"
 msgstr ""
 
-#: file_model.cpp:727
+#: file_model.cpp:898
 msgid "Archive"
 msgstr ""
 
-#: file_model.cpp:728
+#: file_model.cpp:899
 msgid "Unix Executable"
 msgstr ""
 
-#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+#: file_model.cpp:900 file_model.cpp:906 file_model.cpp:908
 msgid "Document"
 msgstr ""
 
-#: file_model.cpp:730
+#: file_model.cpp:901
 msgid "Spreadsheet"
 msgstr ""
 
-#: file_model.cpp:731
+#: file_model.cpp:902
 msgid "Presentation"
 msgstr ""
 
-#: file_model.cpp:732
+#: file_model.cpp:903
 msgid "Disk Image"
 msgstr ""
 
-#: file_model.cpp:733
+#: file_model.cpp:904
 msgid "Font"
 msgstr ""
 
-#: file_model.cpp:734
+#: file_model.cpp:905
 msgid "Web Page"
 msgstr ""
 
-#: file_model.cpp:754
+#: file_model.cpp:925
 msgid "Item not found:"
 msgstr ""
 
-#: file_model.cpp:757
+#: file_model.cpp:928
 msgid "Only the owner can add execute permission."
 msgstr ""
 
-#: file_model.cpp:758 file_panels.cpp:198
+#: file_model.cpp:929 file_panels.cpp:198
 msgid "Cannot change permissions:"
 msgstr ""
 
-#: file_model.cpp:767
+#: file_model.cpp:938
 msgid "Cannot find this item. It may have been moved or deleted."
 msgstr ""
 
-#: file_model.cpp:792
+#: file_model.cpp:963
 msgid "Cannot run"
 msgstr ""
 
-#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:811
 msgid "items"
 msgstr ""
 
@@ -804,11 +804,11 @@ msgstr ""
 msgid "Restore Location"
 msgstr ""
 
-#: file_panels.cpp:799 views.cpp:741
+#: file_panels.cpp:799 views.cpp:818
 msgid "Created"
 msgstr ""
 
-#: file_panels.cpp:800 views.cpp:742
+#: file_panels.cpp:800 views.cpp:819
 msgid "Modified"
 msgstr ""
 
@@ -832,7 +832,7 @@ msgstr ""
 msgid "Permissions:"
 msgstr ""
 
-#: file_panels.cpp:832 views.cpp:747
+#: file_panels.cpp:832 views.cpp:831
 msgid "Permissions"
 msgstr ""
 
@@ -897,16 +897,20 @@ msgstr ""
 msgid "Cannot write configuration file"
 msgstr ""
 
-#: main.cpp:73
+#: main.cpp:48
 msgid "Back (Alt+←)"
 msgstr ""
 
-#: main.cpp:75
+#: main.cpp:50
 msgid "Forward (Alt+→)"
 msgstr ""
 
-#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
+msgstr ""
+
+#: main.cpp:85
+msgid "Internet Accounts"
 msgstr ""
 
 #: main.cpp:87 main.cpp:2312
@@ -915,10 +919,6 @@ msgstr ""
 
 #: main.cpp:88 main.cpp:2229
 msgid "Paste"
-msgstr ""
-
-#: main.cpp:110
-msgid "Internet Accounts"
 msgstr ""
 
 #: main.cpp:120
@@ -931,6 +931,10 @@ msgstr ""
 
 #: main.cpp:121
 msgid "Angles"
+msgstr ""
+
+#: main.cpp:136
+msgid "Settings"
 msgstr ""
 
 #: main.cpp:148
@@ -969,10 +973,6 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: main.cpp:165
-msgid "Settings"
-msgstr ""
-
 #: main.cpp:168
 msgid "Process Name"
 msgstr ""
@@ -983,6 +983,10 @@ msgstr ""
 
 #: main.cpp:172
 msgid "Threads"
+msgstr ""
+
+#: main.cpp:181
+msgid "Unable to change setting"
 msgstr ""
 
 #: main.cpp:185
@@ -1019,10 +1023,6 @@ msgstr ""
 
 #: main.cpp:210
 msgid "Bytes Read"
-msgstr ""
-
-#: main.cpp:210
-msgid "Unable to change setting"
 msgstr ""
 
 #: main.cpp:213
@@ -1642,7 +1642,7 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: main.cpp:964 views.cpp:685
+#: main.cpp:964 views.cpp:688
 msgid "Empty"
 msgstr ""
 
@@ -2314,6 +2314,34 @@ msgstr ""
 
 #: panels.cpp:47
 msgid "Login Items"
+msgstr ""
+
+#: panels.cpp:398 views.cpp:856
+msgid "This audio file is empty."
+msgstr ""
+
+#: panels.cpp:399
+msgid "Playback isn't available on this device."
+msgstr ""
+
+#: panels.cpp:400
+msgid "This file can't be played. It may be damaged or in an unsupported format."
+msgstr ""
+
+#: panels.cpp:687
+msgid "Mono"
+msgstr ""
+
+#: panels.cpp:687
+msgid "Stereo"
+msgstr ""
+
+#: panels.cpp:687
+msgid "channels"
+msgstr ""
+
+#: panels.cpp:748
+msgid "Page %1 of %2"
 msgstr ""
 
 #: panels_desktop.cpp:85
@@ -6596,7 +6624,7 @@ msgstr ""
 msgid "Gray"
 msgstr ""
 
-#: theme.cpp:176
+#: theme.cpp:235
 msgid "Graphite"
 msgstr ""
 
@@ -6624,12 +6652,36 @@ msgstr ""
 msgid "No Results"
 msgstr ""
 
-#: views.cpp:737
+#: views.cpp:814
 msgid "Information"
 msgstr ""
 
-#: views.cpp:744
+#: views.cpp:821
 msgid "Dimensions"
+msgstr ""
+
+#: views.cpp:825
+msgid "Title"
+msgstr ""
+
+#: views.cpp:826
+msgid "Artist"
+msgstr ""
+
+#: views.cpp:827
+msgid "Album"
+msgstr ""
+
+#: views.cpp:828
+msgid "Duration"
+msgstr ""
+
+#: views.cpp:829
+msgid "Codec"
+msgstr ""
+
+#: views.cpp:856
+msgid "This file can't be played."
 msgstr ""
 
 #: volumes.cpp:30

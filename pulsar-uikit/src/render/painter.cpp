@@ -75,6 +75,15 @@ void Painter::drawMaterial(const Rect& r, const CornerRadii& radii, Material mat
 
 void Painter::drawMaterial(const Rect& r, const CornerRadii& radii, const MaterialStyle& style) {
     m_renderer.backdrop(r, radii, style);
+    if (style.shadowOpacity > 0) {
+        // Drawn after the glass (so it never darkens the blurred backdrop) and with the interior cut out
+        // (so it never shows through the glass): a wide soft shadow for depth plus a tight one for the edge.
+        const float radius = std::max({radii.topLeft, radii.topRight, radii.bottomRight, radii.bottomLeft});
+        const float lift = 1.0f + 0.5f * std::clamp(style.interaction, 0.0f, 1.0f);
+        m_renderer.shadow(r, radius, Color::black(style.shadowOpacity), style.shadowBlur * lift,
+                          {0, style.shadowOffsetY * lift}, 0, true);
+        m_renderer.shadow(r, radius, Color::black(style.shadowOpacity * 0.45f), 3, {0, 1}, 0, true);
+    }
     if (style.highlight.a > 0) {
         // Specular rim: bright along the top edge, fading towards the bottom.
         const float h = std::min(r.height, 24.0f);

@@ -4,6 +4,12 @@
 #include "file_transaction.hpp"
 #include <uikit/i18n.hpp>
 
+extern "C" {
+#include <libavformat/avformat.h>
+#include <libavcodec/avcodec.h>
+#include <libavutil/dict.h>
+}
+
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -30,6 +36,134 @@ namespace fs = std::filesystem;
 namespace finder {
 using uikit::i18n::tr;
 
+// --- Media probing (libavformat) -------------------------------------------------------------------------
+
+namespace {
+
+/// Aborts blocking reads of a probe that takes too long (dead network mounts, FIFOs, damaged files).
+struct ProbeDeadline {
+    std::chrono::steady_clock::time_point end;
+    static int check(void* opaque) {
+        return std::chrono::steady_clock::now() > static_cast<ProbeDeadline*>(opaque)->end ? 1 : 0;
+    }
+};
+
+std::string avTag(const AVDictionary* d, const char* key) {
+    const AVDictionaryEntry* t = d ? av_dict_get(d, key, nullptr, 0) : nullptr;
+    return t && t->value ? std::string(t->value) : std::string();
+}
+
+std::string firstTag(const AVFormatContext* fmt, const AVStream* audio, std::initializer_list<const char*> keys) {
+    for (const char* k : keys) {
+        std::string v = avTag(fmt->metadata, k);
+        if (v.empty() && audio) v = avTag(audio->metadata, k);
+        if (!v.empty()) return v;
+    }
+    return {};
+}
+
+}  // namespace
+
+MediaInfo probeMedia(const std::string& path, bool wantCover) {
+    MediaInfo info;
+    AVFormatContext* fmt = avformat_alloc_context();
+    if (!fmt) return info;
+    ProbeDeadline deadline{std::chrono::steady_clock::now() + std::chrono::milliseconds(2500)};
+    fmt->interrupt_callback = {&ProbeDeadline::check, &deadline};
+    AVDictionary* opts = nullptr;
+    av_dict_set(&opts, "probesize", "1048576", 0);       // bounded read: 1 MB
+    av_dict_set(&opts, "analyzeduration", "1000000", 0);  // and 1 s of material
+    const int rc = avformat_open_input(&fmt, path.c_str(), nullptr, &opts);
+    av_dict_free(&opts);
+    if (rc < 0) return info;  // avformat frees fmt on failure
+    if (avformat_find_stream_info(fmt, nullptr) < 0 || fmt->nb_streams == 0) {
+        avformat_close_input(&fmt);
+        return info;
+    }
+    const AVStream* audio = nullptr;
+    const AVStream* cover = nullptr;
+    for (unsigned i = 0; i < fmt->nb_streams; ++i) {
+        const AVStream* st = fmt->streams[i];
+        const AVMediaType type = st->codecpar->codec_type;
+        if (type == AVMEDIA_TYPE_AUDIO && !audio) {
+            audio = st;
+        } else if (type == AVMEDIA_TYPE_VIDEO) {
+            if (st->disposition & AV_DISPOSITION_ATTACHED_PIC) {
+                if (!cover) cover = st;
+            } else {
+                info.hasVideo = true;
+            }
+        }
+    }
+    info.hasAudio = audio != nullptr;
+    info.ok = info.hasAudio || info.hasVideo;
+    if (fmt->duration != AV_NOPTS_VALUE && fmt->duration > 0) info.duration = static_cast<double>(fmt->duration) / AV_TIME_BASE;
+    info.title = firstTag(fmt, audio, {"title"});
+    info.artist = firstTag(fmt, audio, {"artist", "album_artist", "author", "performer", "composer"});
+    info.album = firstTag(fmt, audio, {"album"});
+    if (audio) {
+        info.sampleRate = audio->codecpar->sample_rate;
+        info.channels = audio->codecpar->ch_layout.nb_channels;
+        info.bitRate = audio->codecpar->bit_rate > 0 ? audio->codecpar->bit_rate : fmt->bit_rate;
+        const char* name = avcodec_get_name(audio->codecpar->codec_id);
+        info.codec = name ? name : "";
+        std::transform(info.codec.begin(), info.codec.end(), info.codec.begin(),
+                       [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
+    }
+    if (wantCover && cover && cover->attached_pic.size > 0 && cover->attached_pic.size < 16 * 1024 * 1024) {
+        info.cover.assign(cover->attached_pic.data, cover->attached_pic.data + cover->attached_pic.size);
+    }
+    avformat_close_input(&fmt);
+    return info;
+}
+
+FileKind sniffMediaKind(const std::string& path) {
+    // Cheap bounded read of the header; only ask libavformat for the streams when the container could hold video.
+    constexpr size_t kHead = 16384;
+    std::vector<unsigned char> buf(kHead + AVPROBE_PADDING_SIZE, 0);
+    size_t got = 0;
+    {
+        const int fd = ::open(path.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+        if (fd < 0) return FileKind::Unknown;
+        struct stat st {};
+        if (::fstat(fd, &st) == 0 && S_ISREG(st.st_mode)) {
+            const ssize_t n = ::read(fd, buf.data(), kHead);
+            if (n > 0) got = static_cast<size_t>(n);
+        }
+        ::close(fd);
+    }
+    if (got < 64) return FileKind::Unknown;
+    AVProbeData pd{};
+    pd.filename = path.c_str();
+    pd.buf = buf.data();
+    pd.buf_size = static_cast<int>(got);
+    int score = 0;
+    const AVInputFormat* f = av_probe_input_format2(&pd, 1, &score);
+    if (!f || score < AVPROBE_SCORE_MAX / 2) return FileKind::Unknown;
+    static const std::set<std::string> audioOnly = {"mp3", "aac", "ac3", "eac3", "dts", "dtshd", "flac", "wav", "w64", "aiff", "ape",
+                                                    "wv", "mpc", "mpc8", "amr", "amrnb", "amrwb", "caf", "au", "tta", "tak", "gsm",
+                                                    "rf64", "ogg_opus", "truehd", "mlp", "shn", "tak", "xwma", "wsd", "dsf", "dff"};
+    static const std::set<std::string> containers = {"mov", "mp4", "m4a", "3gp", "3g2", "mj2", "matroska", "webm", "asf", "avi",
+                                                     "ogg", "mpegts", "mpeg", "flv", "nut", "wtv", "rm"};
+    std::set<std::string> names;
+    {
+        std::stringstream ss(f->name ? f->name : "");
+        std::string n;
+        while (std::getline(ss, n, ',')) names.insert(n);
+    }
+    for (const auto& n : names) {
+        if (audioOnly.count(n)) return FileKind::Audio;
+    }
+    for (const auto& n : names) {
+        if (containers.count(n)) {
+            const MediaInfo m = probeMedia(path, false);
+            return m.hasVideo ? FileKind::Video : m.hasAudio ? FileKind::Audio : FileKind::Unknown;
+        }
+    }
+    return FileKind::Unknown;
+}
+
+
 namespace {
 
 std::string lower(std::string s) {
@@ -51,6 +185,19 @@ const std::map<std::string, KindInfo>& kindTable() {
         {"tiff", {FileKind::Image, "TIFF image"}}, {"heic", {FileKind::Image, "HEIC image"}},
         {"avif", {FileKind::Image, "AVIF image"}}, {"ico", {FileKind::Image, "Windows icon"}},
         {"svg", {FileKind::Image, "SVG document"}}, {"psd", {FileKind::Image, "Photoshop document"}},
+        {"heif", {FileKind::Image, "HEIF image"}}, {"jxl", {FileKind::Image, "JPEG XL image"}},
+        {"jp2", {FileKind::Image, "JPEG 2000 image"}}, {"exr", {FileKind::Image, "OpenEXR image"}},
+        {"hdr", {FileKind::Image, "Radiance HDR image"}}, {"xcf", {FileKind::Image, "GIMP image"}},
+        {"pnm", {FileKind::Image, "PNM image"}}, {"ppm", {FileKind::Image, "PPM image"}},
+        {"pgm", {FileKind::Image, "PGM image"}}, {"pbm", {FileKind::Image, "PBM image"}},
+        {"svgz", {FileKind::Image, "SVG document"}},
+        {"cr2", {FileKind::Image, "Canon RAW image"}}, {"cr3", {FileKind::Image, "Canon RAW image"}},
+        {"nef", {FileKind::Image, "Nikon RAW image"}}, {"arw", {FileKind::Image, "Sony RAW image"}},
+        {"dng", {FileKind::Image, "Digital Negative"}}, {"orf", {FileKind::Image, "Olympus RAW image"}},
+        {"rw2", {FileKind::Image, "Panasonic RAW image"}}, {"raf", {FileKind::Image, "Fujifilm RAW image"}},
+        {"docm", {FileKind::Document, "Word document"}}, {"dotx", {FileKind::Document, "Word template"}},
+        {"dotm", {FileKind::Document, "Word template"}}, {"dot", {FileKind::Document, "Word template"}},
+        {"ott", {FileKind::Document, "OpenDocument text template"}}, {"pages", {FileKind::Document, "Pages document"}},
         {"xcf", {FileKind::Image, "GIMP image"}}, {"kra", {FileKind::Image, "Krita document"}},
         {"mp4", {FileKind::Video, "MPEG-4 movie"}}, {"m4v", {FileKind::Video, "MPEG-4 movie"}},
         {"mkv", {FileKind::Video, "Matroska video"}}, {"webm", {FileKind::Video, "WebM video"}},
@@ -63,6 +210,21 @@ const std::map<std::string, KindInfo>& kindTable() {
         {"wav", {FileKind::Audio, "Waveform audio"}}, {"ogg", {FileKind::Audio, "Ogg Vorbis audio"}},
         {"opus", {FileKind::Audio, "Opus audio"}}, {"m4a", {FileKind::Audio, "MPEG-4 audio"}},
         {"aac", {FileKind::Audio, "AAC audio"}}, {"aiff", {FileKind::Audio, "AIFF audio"}},
+        {"aif", {FileKind::Audio, "AIFF audio"}}, {"aifc", {FileKind::Audio, "AIFF audio"}},
+        {"oga", {FileKind::Audio, "Ogg audio"}}, {"spx", {FileKind::Audio, "Speex audio"}},
+        {"wma", {FileKind::Audio, "Windows Media audio"}}, {"alac", {FileKind::Audio, "Apple Lossless audio"}},
+        {"ape", {FileKind::Audio, "Monkey's Audio"}}, {"wv", {FileKind::Audio, "WavPack audio"}},
+        {"mka", {FileKind::Audio, "Matroska audio"}}, {"mpc", {FileKind::Audio, "Musepack audio"}},
+        {"amr", {FileKind::Audio, "AMR audio"}}, {"awb", {FileKind::Audio, "AMR-WB audio"}},
+        {"ac3", {FileKind::Audio, "Dolby Digital audio"}}, {"eac3", {FileKind::Audio, "Dolby Digital Plus audio"}},
+        {"dts", {FileKind::Audio, "DTS audio"}}, {"caf", {FileKind::Audio, "Core Audio"}},
+        {"mp2", {FileKind::Audio, "MPEG audio"}}, {"mp1", {FileKind::Audio, "MPEG audio"}},
+        {"mpga", {FileKind::Audio, "MPEG audio"}}, {"au", {FileKind::Audio, "Sun/NeXT audio"}},
+        {"snd", {FileKind::Audio, "Sun/NeXT audio"}}, {"3ga", {FileKind::Audio, "3GPP audio"}},
+        {"weba", {FileKind::Audio, "WebM audio"}}, {"m4b", {FileKind::Audio, "MPEG-4 audiobook"}},
+        {"m4r", {FileKind::Audio, "MPEG-4 ringtone"}}, {"tta", {FileKind::Audio, "True Audio"}},
+        {"tak", {FileKind::Audio, "TAK audio"}},
+        {"adts", {FileKind::Audio, "AAC audio"}}, {"w64", {FileKind::Audio, "Sony Wave64 audio"}},
         {"pdf", {FileKind::Pdf, "PDF document"}},
         {"txt", {FileKind::Text, "Plain Text"}}, {"md", {FileKind::Text, "Markdown document"}},
         {"rst", {FileKind::Text, "reStructuredText"}}, {"log", {FileKind::Text, "Log file"}},
@@ -142,6 +304,7 @@ std::optional<FileEntry> makeEntry(const std::string& path, std::string name) {
         e.ext = lower(fs::path(e.name).extension().string());
         if (!e.ext.empty()) e.ext.erase(0, 1);
         e.kind = kindForExtension(e.ext);
+        if (e.kind == FileKind::Unknown && S_ISREG(mode) && size >= 512 && !(mode & 0111)) e.kind = sniffMediaKind(path);
         if (e.kind == FileKind::Unknown && (mode & 0111) && S_ISREG(mode)) e.kind = FileKind::Executable;
         if (e.kind == FileKind::Unknown && (e.name == "Makefile" || e.name == "Dockerfile" || e.name == "PKGBUILD"))
             e.kind = FileKind::Code;
@@ -385,6 +548,8 @@ std::string kindDescription(const FileEntry& e) {
     if (e.isDir) return "Folder";
     auto it = kindTable().find(e.ext);
     if (it != kindTable().end()) return it->second.description;
+    if (e.kind == FileKind::Audio) return "Audio";  // recognised by content, not by extension
+    if (e.kind == FileKind::Video) return "Movie";
     if (e.kind == FileKind::Executable) return "Unix executable";
     if (e.kind == FileKind::Code) return "Build script";
     if (!e.ext.empty()) {
@@ -397,6 +562,12 @@ std::string kindDescription(const FileEntry& e) {
 
 bool isImageExtension(const std::string& ext) {
     return ext == "png" || ext == "jpg" || ext == "jpeg" || ext == "gif" || ext == "bmp" || ext == "tga";
+}
+
+bool hasPagePreview(const FileEntry& e) {
+    if (e.isDir || e.size == 0) return false;
+    return isImageExtension(e.ext) || e.kind == FileKind::Image || e.kind == FileKind::Document ||
+           e.kind == FileKind::Spreadsheet || e.kind == FileKind::Presentation;
 }
 
 bool isTextLike(const FileEntry& e) {

@@ -295,7 +295,7 @@ msgstr "MPEG-4オーディオ"
 msgid "Ogg Audio"
 msgstr "Oggオーディオ"
 
-#: applications.cpp:953 file_model.cpp:724
+#: applications.cpp:953 file_model.cpp:895
 msgid "PDF Document"
 msgstr "PDF書類"
 
@@ -307,7 +307,7 @@ msgstr "HTML書類"
 msgid "Markdown Document"
 msgstr "Markdown書類"
 
-#: applications.cpp:954 file_model.cpp:725
+#: applications.cpp:954 file_model.cpp:896
 msgid "Plain Text"
 msgstr "プレーンテキスト"
 
@@ -339,7 +339,7 @@ msgstr "XZアーカイブ"
 msgid "7-Zip Archive"
 msgstr "7-Zipアーカイブ"
 
-#: applications.cpp:958 file_model.cpp:720
+#: applications.cpp:958 file_model.cpp:891
 msgid "Folder"
 msgstr "フォルダ"
 
@@ -435,103 +435,103 @@ msgstr "ビデオ"
 msgid "Public"
 msgstr "パブリック"
 
-#: file_model.cpp:73 main.cpp:1112
+#: file_model.cpp:235 main.cpp:1112
 msgid "Subtitles"
 msgstr "字幕"
 
-#: file_model.cpp:479 main.cpp:2506
+#: file_model.cpp:650 main.cpp:2506
 msgid "tag:"
 msgstr "タグ:"
 
-#: file_model.cpp:480 main.cpp:576 main.cpp:2105 views.cpp:882
+#: file_model.cpp:651 main.cpp:576 main.cpp:2105 views.cpp:1016
 msgid "Recents"
 msgstr "最近の項目"
 
-#: file_model.cpp:481 main.cpp:2459
+#: file_model.cpp:652 main.cpp:2459
 msgid "Computer"
 msgstr "コンピューター"
 
-#: file_model.cpp:482 main.cpp:576 main.cpp:2105 main.cpp:2360
+#: file_model.cpp:653 main.cpp:576 main.cpp:2105 main.cpp:2360
 msgid "Home"
 msgstr "ホーム"
 
-#: file_model.cpp:483 main.cpp:2464 panels_kde.cpp:1157
+#: file_model.cpp:654 main.cpp:2464 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "ゴミ箱"
 
-#: file_model.cpp:718
+#: file_model.cpp:889
 msgid "Symbolic Link"
 msgstr "シンボリックリンク"
 
-#: file_model.cpp:721
+#: file_model.cpp:892
 msgid "Image"
 msgstr "イメージ"
 
-#: file_model.cpp:722
+#: file_model.cpp:893
 msgid "Video"
 msgstr "ビデオ"
 
-#: file_model.cpp:723
+#: file_model.cpp:894
 msgid "Audio"
 msgstr "オーディオ"
 
-#: file_model.cpp:726
+#: file_model.cpp:897
 msgid "Source Code"
 msgstr "ソースコード"
 
-#: file_model.cpp:727
+#: file_model.cpp:898
 msgid "Archive"
 msgstr "アーカイブ"
 
-#: file_model.cpp:728
+#: file_model.cpp:899
 msgid "Unix Executable"
 msgstr "UNIX実行ファイル"
 
-#: file_model.cpp:729 file_model.cpp:735 file_model.cpp:737
+#: file_model.cpp:900 file_model.cpp:906 file_model.cpp:908
 msgid "Document"
 msgstr "書類"
 
-#: file_model.cpp:730
+#: file_model.cpp:901
 msgid "Spreadsheet"
 msgstr "スプレッドシート"
 
-#: file_model.cpp:731
+#: file_model.cpp:902
 msgid "Presentation"
 msgstr "プレゼンテーション"
 
-#: file_model.cpp:732
+#: file_model.cpp:903
 msgid "Disk Image"
 msgstr "ディスクイメージ"
 
-#: file_model.cpp:733
+#: file_model.cpp:904
 msgid "Font"
 msgstr "フォント"
 
-#: file_model.cpp:734
+#: file_model.cpp:905
 msgid "Web Page"
 msgstr "Webページ"
 
-#: file_model.cpp:754
+#: file_model.cpp:925
 msgid "Item not found:"
 msgstr "項目が見つかりません:"
 
-#: file_model.cpp:757
+#: file_model.cpp:928
 msgid "Only the owner can add execute permission."
 msgstr "実行権限を追加できるのは所有者のみです。"
 
-#: file_model.cpp:758 file_panels.cpp:198
+#: file_model.cpp:929 file_panels.cpp:198
 msgid "Cannot change permissions:"
 msgstr "アクセス権を変更できません:"
 
-#: file_model.cpp:767
+#: file_model.cpp:938
 msgid "Cannot find this item. It may have been moved or deleted."
 msgstr "この項目が見つかりません。移動または削除された可能性があります。"
 
-#: file_model.cpp:792
+#: file_model.cpp:963
 msgid "Cannot run"
 msgstr "実行できません:"
 
-#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:636
+#: file_ops.cpp:27 main.cpp:1521 main.cpp:2229 panels.cpp:811
 msgid "items"
 msgstr "項目"
 
@@ -807,11 +807,11 @@ msgstr "元の項目"
 msgid "Restore Location"
 msgstr "復元先"
 
-#: file_panels.cpp:799 views.cpp:741
+#: file_panels.cpp:799 views.cpp:818
 msgid "Created"
 msgstr "作成日"
 
-#: file_panels.cpp:800 views.cpp:742
+#: file_panels.cpp:800 views.cpp:819
 msgid "Modified"
 msgstr "変更日"
 
@@ -835,7 +835,7 @@ msgstr "サイズ"
 msgid "Permissions:"
 msgstr "アクセス権:"
 
-#: file_panels.cpp:832 views.cpp:747
+#: file_panels.cpp:832 views.cpp:831
 msgid "Permissions"
 msgstr "アクセス権"
 
@@ -900,17 +900,21 @@ msgstr "開く"
 msgid "Cannot write configuration file"
 msgstr "設定ファイルに書き込めません"
 
-#: main.cpp:73
+#: main.cpp:48
 msgid "Back (Alt+←)"
 msgstr "戻る（Alt+←）"
 
-#: main.cpp:75
+#: main.cpp:50
 msgid "Forward (Alt+→)"
 msgstr "進む（Alt+→）"
 
-#: main.cpp:77 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
 msgstr "検索"
+
+#: main.cpp:85
+msgid "Internet Accounts"
+msgstr "インターネットアカウント"
 
 #: main.cpp:87 main.cpp:2312
 msgid "Copy"
@@ -919,10 +923,6 @@ msgstr "コピー"
 #: main.cpp:88 main.cpp:2229
 msgid "Paste"
 msgstr "ペースト"
-
-#: main.cpp:110
-msgid "Internet Accounts"
-msgstr "インターネットアカウント"
 
 #: main.cpp:120
 msgid "Calculator"
@@ -935,6 +935,10 @@ msgstr "桁区切り"
 #: main.cpp:121
 msgid "Angles"
 msgstr "角度"
+
+#: main.cpp:136
+msgid "Settings"
+msgstr "設定"
 
 #: main.cpp:148
 msgid "Running"
@@ -972,10 +976,6 @@ msgstr "終了"
 msgid "Unknown"
 msgstr "不明"
 
-#: main.cpp:165
-msgid "Settings"
-msgstr "設定"
-
 #: main.cpp:168
 msgid "Process Name"
 msgstr "プロセス名"
@@ -987,6 +987,10 @@ msgstr "ユーザ"
 #: main.cpp:172
 msgid "Threads"
 msgstr "スレッド"
+
+#: main.cpp:181
+msgid "Unable to change setting"
+msgstr "設定を変更できません"
 
 #: main.cpp:185
 msgid "CPU Time"
@@ -1023,10 +1027,6 @@ msgstr "書き込み/秒"
 #: main.cpp:210
 msgid "Bytes Read"
 msgstr "読み出しバイト数"
-
-#: main.cpp:210
-msgid "Unable to change setting"
-msgstr "設定を変更できません"
 
 #: main.cpp:213
 msgid "Bytes Written"
@@ -1645,7 +1645,7 @@ msgstr "表示（Ctrl+1、Ctrl+2、Ctrl+3）"
 msgid "Actions"
 msgstr "アクション"
 
-#: main.cpp:964 views.cpp:685
+#: main.cpp:964 views.cpp:688
 msgid "Empty"
 msgstr "空にする"
 
@@ -2318,6 +2318,34 @@ msgstr "Inledアカウント"
 #: panels.cpp:47
 msgid "Login Items"
 msgstr "ログイン項目"
+
+#: panels.cpp:398 views.cpp:856
+msgid "This audio file is empty."
+msgstr "このオーディオファイルは空です。"
+
+#: panels.cpp:399
+msgid "Playback isn't available on this device."
+msgstr "このデバイスでは再生できません。"
+
+#: panels.cpp:400
+msgid "This file can't be played. It may be damaged or in an unsupported format."
+msgstr "このファイルは再生できません。破損しているか、非対応の形式の可能性があります。"
+
+#: panels.cpp:687
+msgid "Mono"
+msgstr "モノラル"
+
+#: panels.cpp:687
+msgid "Stereo"
+msgstr "ステレオ"
+
+#: panels.cpp:687
+msgid "channels"
+msgstr "チャンネル"
+
+#: panels.cpp:748
+msgid "Page %1 of %2"
+msgstr "%2ページ中%1ページ"
 
 #: panels_desktop.cpp:85
 msgid "Teal"
@@ -6599,7 +6627,7 @@ msgstr "パープル"
 msgid "Gray"
 msgstr "グレー"
 
-#: theme.cpp:176
+#: theme.cpp:235
 msgid "Graphite"
 msgstr "グラファイト"
 
@@ -6627,13 +6655,37 @@ msgstr "読み出し専用モード — システム設定は変更されませ�
 msgid "No Results"
 msgstr "結果なし"
 
-#: views.cpp:737
+#: views.cpp:814
 msgid "Information"
 msgstr "情報"
 
-#: views.cpp:744
+#: views.cpp:821
 msgid "Dimensions"
 msgstr "寸法"
+
+#: views.cpp:825
+msgid "Title"
+msgstr "タイトル"
+
+#: views.cpp:826
+msgid "Artist"
+msgstr "アーティスト"
+
+#: views.cpp:827
+msgid "Album"
+msgstr "アルバム"
+
+#: views.cpp:828
+msgid "Duration"
+msgstr "長さ"
+
+#: views.cpp:829
+msgid "Codec"
+msgstr "コーデック"
+
+#: views.cpp:856
+msgid "This file can't be played."
+msgstr "このファイルは再生できません。"
 
 #: volumes.cpp:30
 msgid "Cannot connect to disk service."

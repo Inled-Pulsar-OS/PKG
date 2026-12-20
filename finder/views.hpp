@@ -4,6 +4,7 @@
 // pane, and the path bar.
 
 #include <uikit/uikit.hpp>
+#include <uikit/media_player.hpp>
 
 #include <array>
 #include <functional>
@@ -172,20 +173,38 @@ private:
     std::string m_chainChild;  // selected in an ancestor column
 };
 
-/// Last column: large preview and details of the selected file.
+/// Last column: large preview and details of the selected file. Audio files show their cover, tags and a
+/// small player (play / pause and a seek bar).
 class PreviewPaneView : public uikit::Widget {
 public:
     explicit PreviewPaneView(std::shared_ptr<Browser> browser) : m_browser(std::move(browser)) {}
+    ~PreviewPaneView() override;
     void setEntry(const FileEntry& e);
+    /// Stops playback (the pane is leaving the screen).
+    void stopAudio();
     [[nodiscard]] const std::string& path() const { return m_entry.path; }
     uikit::Size measureContent(uikit::Size available) override { return {available.width, available.height}; }
+    [[nodiscard]] bool isInteractive() const override { return m_isAudio; }
+    bool onPointerDown(const uikit::PointerEvent& e) override;
+    void onPointerMove(const uikit::PointerEvent& e) override;
+    void onPointerUp(const uikit::PointerEvent& e) override;
     void draw(uikit::Painter& p) override;
 
 private:
+    void seekFromX(float x);
+
     std::shared_ptr<Browser> m_browser;
     FileEntry m_entry;
     std::shared_ptr<uikit::ImageData> m_large;
     std::string m_largeFor;
+    bool m_isAudio = false;
+    MediaInfo m_media;
+    bool m_mediaReady = false;
+    std::string m_playError;
+    std::unique_ptr<uikit::MediaPlayer> m_player;
+    uikit::Rect m_playRect, m_trackRect;
+    bool m_seeking = false;
+    uikit::Point m_hoverPos{-1, -1};
 };
 
 class ColumnBrowserView : public uikit::Widget {

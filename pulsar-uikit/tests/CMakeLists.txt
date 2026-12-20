@@ -1,6 +1,6 @@
 add_executable(uikit_tests test_main.cpp test_geometry.cpp test_text.cpp test_layout.cpp test_events.cpp
                            test_input_method.cpp test_widgets.cpp test_images.cpp test_settings.cpp test_fonts.cpp
-                           test_background.cpp test_i18n.cpp)
+                           test_background.cpp test_i18n.cpp test_glass.cpp)
 target_link_libraries(uikit_tests PRIVATE uikit::uikit doctest::doctest uikit_stb)
 # The library already compiles stb_image_write's implementation; tests only use the declarations.
 target_include_directories(uikit_tests PRIVATE ${PROJECT_SOURCE_DIR}/src)
