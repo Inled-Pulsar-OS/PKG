@@ -1,0 +1,24 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsar-uikit
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Pulsar OS UI toolkit (libuikit): Liquid Glass components shared by every Pulsar app"
+arch=('x86_64')
+url="https://inled.es"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'sdl3' 'freetype2' 'fontconfig' 'dbus' 'wayland')
+makedepends=('cmake' 'ninja' 'vulkan-headers' 'glslang' 'wayland-protocols')
+optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)')
+provides=('libuikit.so')
+options=('!strip' '!debug')
+
+prepare() {
+    _src="$(cd "$startdir"/../../../pulsar-uikit && pwd)"
+    rm -rf "$srcdir/staging"
+    mkdir -p "$srcdir/staging"
+    bash "$_src/prepare-assets.sh" "$srcdir/staging"
+}
+
+package() {
+    cp -r "$srcdir/staging"/* "$pkgdir/"
+}

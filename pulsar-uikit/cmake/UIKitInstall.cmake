@@ -12,6 +12,8 @@ install(FILES assets/fonts/Inter-LICENSE.txt DESTINATION ${CMAKE_INSTALL_DATADIR
 install(FILES third_party/mygo/LICENSE third_party/mygo/NOTICE
         DESTINATION ${CMAKE_INSTALL_DATADIR}/uikit/licenses/mygo COMPONENT devel)
 
+install(FILES cmake/UIKitApp.cmake DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/uikit COMPONENT devel)
+
 install(EXPORT uikitTargets
   NAMESPACE uikit::
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/uikit

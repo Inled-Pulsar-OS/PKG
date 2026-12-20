@@ -1,14 +1,15 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=calculator
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc="macOS-style calculator with basic and scientific keypads for Pulsar OS"
 arch=('x86_64')
-url="https://github.com/skjsbsnq/Forma"
+url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'sdl3' 'freetype2' 'fontconfig' 'dbus' 'hicolor-icon-theme')
-provides=('gnome-calculator' 'mayo-calculator')
-conflicts=('gnome-calculator' 'mayo-calculator')
+depends=('pulsar-uikit' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
+makedepends=('cmake' 'ninja')
+provides=('gnome-calculator')
+conflicts=('gnome-calculator')
 replaces=('gnome-calculator' 'mayo-calculator')
 options=('!strip')
 

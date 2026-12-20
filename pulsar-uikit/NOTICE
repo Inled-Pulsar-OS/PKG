@@ -1,0 +1,13 @@
+pulsar-uikit
+============
+
+pulsar-uikit is derived from the Forma / Mayonnaise C++ UI toolkit
+(https://github.com/skjsbsnq/Forma, originally https://github.com/egely1337/mayonnaise),
+which is licensed under the GNU General Public License, version 3 (see LICENSE.txt).
+
+The derived files remain under GPL-3.0; that licence cannot be replaced by a different one.
+Files written from scratch for Pulsar OS may carry their own licence header.
+
+Bundled third-party components keep their own licences:
+  assets/fonts/Inter-LICENSE.txt   Inter typeface (SIL OFL 1.1)
+  third_party/mygo/                see third_party/mygo/LICENSE and NOTICE
