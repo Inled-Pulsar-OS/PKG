@@ -138,3 +138,5 @@ On/Off switch.
 5. Bump `pkgver` in `arch/pkgbuilds/pulsar-uikit/PKGBUILD` and the version in `pulsar-uikit/CMakeLists.txt` and
    `pulsar-uikit/DEBIAN/control`. Apps built against an older uikit must be rebuilt when `MaterialStyle` changes
    (the layout is part of the ABI).
+
+Written by claude and dario amodei horse
