@@ -445,7 +445,7 @@ export class PulsarosSpotlightLauncherExtension {
      */
     _onCapturedEvent(event) {
         if (event.type() === Clutter.EventType.KEY_PRESS) {
-            const keyval = event.get_keyval();
+            const keyval = event.get_key_symbol();
             const state = event.get_state();
             const isSpace = (keyval === Clutter.KEY_space);
             const hasSuper = (state & Clutter.ModifierType.SUPER_MASK) !== 0;

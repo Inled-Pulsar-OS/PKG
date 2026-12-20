@@ -1029,7 +1029,14 @@ export default class MissionControlOverviewExtension extends Extension {
 
         // Under the thumbnail, centred on it. The thumbnail is a plain widget (children keep the position they
         // are given), so place the name by hand whenever either size changes, and let it draw outside.
+        // Set when the thumbnail dies: the delayed placements below fire after
+        // the overview closes and would touch disposed actors (and flood the log).
+        let thumbGone = false;
+        thumbnail.connect('destroy', () => { thumbGone = true; });
+        nameBin.connect('destroy', () => { thumbGone = true; });
         const placeName = () => {
+            if (thumbGone)
+                return;
             try {
                 const tw = thumbnail.width, th = thumbnail.height;
                 const [nw] = nameBin.get_size();
@@ -1057,13 +1064,16 @@ export default class MissionControlOverviewExtension extends Extension {
         nameBin.connect('notify::allocation', placeName);
         for (const ms of [0, 120, 400, 900]) {
             GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
-                placeName();
+                if (!thumbGone)
+                    placeName();
                 return GLib.SOURCE_REMOVE;
             });
         }
         placeName();
 
         const refreshName = () => {
+            if (thumbGone)
+                return;
             try { nameLabel.text = getWsName(); } catch (e) {}
         };
         thumbnail._mcRefreshName = refreshName;

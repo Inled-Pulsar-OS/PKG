@@ -2717,8 +2717,18 @@ class MenuBarIcons {
 
         this._batterySyncing = true;
         try {
-            this._batterySaverToggle?.setToggleState(s.batterySaverActive);
-            this._optimizerToggle?.setToggleState(s.optimizerActive);
+            // The switch items can be mid-destruction while a battery update
+            // lands; the shell then throws from ease_property on a null target.
+            for (const [item, state] of [
+                [this._batterySaverToggle, s.batterySaverActive],
+                [this._optimizerToggle, s.optimizerActive],
+            ]) {
+                try {
+                    item?.setToggleState(state);
+                } catch (e) {
+                    console.debug(`[pulsar-menu-bar] toggle update skipped: ${e.message}`);
+                }
+            }
         } finally {
             this._batterySyncing = false;
         }
