@@ -23,6 +23,5 @@ Icon=$ID
 Terminal=false
 NoDisplay=true
 EOD
-ln -sf "$ID.svg" "$ICONS/calculator.svg"
 ln -sf "$ID.svg" "$ICONS/org.gnome.Calculator.svg"
 echo "calculator prepared in staging."

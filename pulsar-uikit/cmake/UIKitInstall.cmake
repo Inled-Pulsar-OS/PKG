@@ -1,7 +1,10 @@
 include(GNUInstallDirs)
+if(TARGET uikit_media)
+  set(_uikit_media_target uikit_media)
+endif()
 include(CMakePackageConfigHelpers)
 
-install(TARGETS uikit uikit_glad
+install(TARGETS uikit uikit_glad ${_uikit_media_target}
   EXPORT uikitTargets
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT devel
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT devel

@@ -8,6 +8,7 @@ add_library(uikit ${_uikit_type}
   core/app.cpp
   core/color.cpp
   core/event_dispatcher.cpp
+  core/json.cpp
   core/layout.cpp
   core/settings.cpp
   core/test_scene.cpp
@@ -116,4 +117,26 @@ if(UIKIT_WAYLAND_FOUND AND UIKIT_WAYLAND_SCANNER)
   target_compile_definitions(uikit PRIVATE UIKIT_WAYLAND_MATERIAL=1)
   target_link_libraries(uikit PRIVATE PkgConfig::UIKIT_WAYLAND)
   set(UIKIT_HAS_WAYLAND_MATERIAL TRUE PARENT_SCOPE)
+endif()
+
+# Desktop integration: themed/application icons through GIO + gdk-pixbuf (found on every Pulsar OS system).
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(UIKIT_DESKTOP IMPORTED_TARGET gio-2.0 gio-unix-2.0 gdk-pixbuf-2.0)
+target_sources(uikit PRIVATE desktop/app_icons.cpp)
+if(UIKIT_DESKTOP_FOUND)
+  target_link_libraries(uikit PRIVATE PkgConfig::UIKIT_DESKTOP)
+  target_compile_definitions(uikit PRIVATE UIKIT_HAVE_APP_ICONS=1)
+endif()
+
+# libuikit_media: FFmpeg-based demuxing/decoding shared by the video player and the file manager previews.
+option(UIKIT_MEDIA "Build libuikit_media (needs FFmpeg)" ON)
+if(UIKIT_MEDIA)
+  pkg_check_modules(UIKIT_FFMPEG REQUIRED IMPORTED_TARGET libavformat libavcodec libswscale libswresample libavutil)
+  add_library(uikit_media ${_uikit_type} media/media_player.cpp)
+  add_library(uikit::media ALIAS uikit_media)
+  set_target_properties(uikit_media PROPERTIES EXPORT_NAME media VERSION ${PROJECT_VERSION} SOVERSION 0)
+  target_link_libraries(uikit_media PUBLIC uikit PRIVATE PkgConfig::UIKIT_FFMPEG)
+  target_link_options(uikit_media PRIVATE "-Wl,--allow-shlib-undefined")
+  target_include_directories(uikit_media PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+  uikit_set_warnings(uikit_media)
 endif()

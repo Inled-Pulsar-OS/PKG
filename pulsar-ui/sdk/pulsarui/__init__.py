@@ -1,6 +1,6 @@
 """PulsarUI — declarative, language-agnostic UI for Pulsar OS.
 
-The native ``pulsar-ui`` runtime renders with Forma's Liquid Glass widgets. This
+The native ``pulsar-ui`` runtime renders with uikit's Liquid Glass widgets. This
 module only speaks its newline-delimited JSON protocol, so the exact same API
 can be reproduced in any language (see PROTOCOL.md).
 

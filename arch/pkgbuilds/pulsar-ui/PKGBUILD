@@ -1,14 +1,15 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-ui
-pkgver=1.0.0
-pkgrel=1
+pkgver=1.1.0
+pkgrel=2
 pkgdesc="Declarative native UI runtime and Python SDK for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'sdl3' 'freetype2' 'fontconfig' 'dbus' 'python')
+depends=('pulsar-uikit' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'python')
+makedepends=('cmake' 'ninja')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)')
-options=('!strip')
+options=('!strip' '!debug')
 
 prepare() {
     _src="$(cd "$startdir"/../../../pulsar-ui && pwd)"

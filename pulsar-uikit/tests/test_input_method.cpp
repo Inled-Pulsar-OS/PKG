@@ -133,9 +133,11 @@ TEST_CASE("Keyboard enters submenus, selects an action, and restores the opening
         MenuItem("子菜单").withSubmenu({MenuItem("第一项", [&] { ++first; }), MenuItem("第二项", [&] { ++second; })})});
     menu->showFrom(*button.node());
     host.dispatcher.keyDown({Key::Down});
-    CHECK(host.dispatcher.overlays().size() == 2);
+    // Highlighting a row only highlights it; the submenu opens on Right (or after a hover delay).
+    CHECK(host.dispatcher.overlays().size() == 1);
     CHECK(host.dispatcher.focused() == menu.get());
     host.dispatcher.keyDown({Key::Right});
+    CHECK(host.dispatcher.overlays().size() == 2);
     CHECK(host.dispatcher.focused() == host.dispatcher.overlays().back().get());
     host.dispatcher.keyDown({Key::Down});
     host.dispatcher.keyDown({Key::Enter});

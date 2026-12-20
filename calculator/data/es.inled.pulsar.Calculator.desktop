@@ -7,6 +7,7 @@ GenericName[es]=Calculadora
 Comment=Perform arithmetic and scientific calculations
 Comment[es]=Realiza cálculos aritméticos y científicos
 Exec=calculator
+StartupWMClass=es.inled.pulsar.Calculator
 Icon=es.inled.pulsar.Calculator
 Terminal=false
 StartupNotify=true

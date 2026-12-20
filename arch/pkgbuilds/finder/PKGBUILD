@@ -1,20 +1,19 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=finder
-pkgver=0.1.0
-pkgrel=6
+pkgver=0.2.0
+pkgrel=2
 pkgdesc="Finder file manager and native file chooser portal for Pulsar OS"
 arch=('x86_64')
-url="https://github.com/skjsbsnq/Forma"
+url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('glibc' 'gcc-libs' 'sdl3' 'freetype2' 'fontconfig' 'dbus' 'hicolor-icon-theme' 'xdg-utils' 'zip' 'unzip' 'ffmpeg' 'python' 'python-gobject')
+depends=('pulsar-uikit' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject')
+makedepends=('cmake' 'ninja')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'poppler: PDF thumbnail and preview rendering'
             'pulsaros-flydrop: share files over AirDrop-compatible FlyDrop'
             'pulsaros-cloud: cloud drive manager via rclone')
-provides=('mayo-finder')
-conflicts=('mayo-finder')
 replaces=('mayo-finder')
-options=('!strip')
+options=('!strip' '!debug')
 
 prepare() {
     _src="$(cd "$startdir"/../../../finder && pwd)"

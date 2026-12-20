@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.21)
+project(pulsar-video-player VERSION 0.2.0 LANGUAGES CXX)
+find_package(uikit REQUIRED)
+uikit_app(video_player ID es.inled.pulsar.VideoPlayer DESKTOP_FILE video-player ICON_NAME video-player
+  SOURCES main.cpp library.cpp subtitles.cpp gallery.cpp)
+target_link_libraries(video_player PRIVATE uikit::media)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(VP_FFMPEG REQUIRED IMPORTED_TARGET libavformat libavcodec libswscale libswresample libavutil)
+target_link_libraries(video_player PRIVATE PkgConfig::VP_FFMPEG)
+target_link_options(video_player PRIVATE "-Wl,--allow-shlib-undefined")

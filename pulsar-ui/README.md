@@ -2,7 +2,7 @@
 
 PulsarUI is the native, declarative UI runtime of Pulsar OS. It brings the
 SwiftUI programming model to every language: your app describes a view tree,
-the runtime renders it with Forma's Liquid Glass widgets, and your process owns
+the runtime renders it with uikit's Liquid Glass widgets, and your process owns
 the state.
 
 It is **language-agnostic by design**. The runtime is a normal executable that
@@ -112,7 +112,7 @@ See [PROTOCOL.md](PROTOCOL.md) for the full wire format and each node's fields.
 ## Build and install
 
 ```bash
-cmake -S . -B build -DMAYONNAISE_BUILD_APPS=ON -DMAYONNAISE_USE_SYSTEM_DEPS=ON
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release (needs pulsar-uikit installed)
 cmake --build build --target pulsar-ui
 sudo cmake --install build --component pulsar_ui
 ```
