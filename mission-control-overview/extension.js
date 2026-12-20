@@ -1166,6 +1166,21 @@ export default class MissionControlOverviewExtension extends Extension {
                         this._bgManager.backgroundActor.visible = false;
                     }
                 };
+
+                // Shell 51 also clips the background's corners from
+                // _updateRoundedClipBounds(), which reads _bgManager.backgroundActor.
+                // We destroy that manager on purpose (above), so the stock method
+                // threw "this._bgManager is null" on every state change.
+                const wbProto = Workspace.WorkspaceBackground.prototype;
+                if (typeof wbProto._updateRoundedClipBounds === 'function') {
+                    this._origWorkspaceBgClipBounds = wbProto._updateRoundedClipBounds;
+                    const origClip = this._origWorkspaceBgClipBounds;
+                    wbProto._updateRoundedClipBounds = function(...args) {
+                        if (!this._bgManager?.backgroundActor)
+                            return undefined;
+                        return origClip.apply(this, args);
+                    };
+                }
             }
 
             const overviewControls = Main.overview._overview?._controls;
@@ -1259,6 +1274,10 @@ export default class MissionControlOverviewExtension extends Extension {
         if (this._origWorkspaceBgUpdateRadius) {
             Workspace.WorkspaceBackground.prototype._updateBorderRadius = this._origWorkspaceBgUpdateRadius;
             this._origWorkspaceBgUpdateRadius = null;
+        }
+        if (this._origWorkspaceBgClipBounds) {
+            Workspace.WorkspaceBackground.prototype._updateRoundedClipBounds = this._origWorkspaceBgClipBounds;
+            this._origWorkspaceBgClipBounds = null;
         }
 
         // Restore swipe gesture snap points
