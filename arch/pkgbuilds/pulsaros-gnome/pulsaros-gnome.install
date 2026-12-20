@@ -6,7 +6,22 @@ post_install() {
     find /usr/share/gnome-shell/extensions -name schemas -type d -exec glib-compile-schemas {} \; 2>/dev/null || true
 
     echo "📊 Actualizando base de datos global Dconf..."
-    dconf update 2>/dev/null || true
+    # `dconf update` rewrites the system databases and every running gnome-shell gets a burst of GSettings
+    # change notifications (one crashed in libgnome-desktop-4 during an upgrade, taking the session down).
+    # Only touch the databases whose source really changed.
+    for _dir in /etc/dconf/db/*.d; do
+        [ -d "$_dir" ] || continue
+        _db="${_dir%.d}"
+        _tmp="$(mktemp)"
+        if dconf compile "$_tmp" "$_dir" 2>/dev/null && [ -f "$_db" ] && cmp -s "$_tmp" "$_db"; then
+            : # unchanged
+        else
+            dconf update 2>/dev/null || true
+            rm -f "$_tmp"
+            break
+        fi
+        rm -f "$_tmp"
+    done
 
     echo "🛑 Desactivando servicios de indexación pesada localsearch / tracker, evolution, ibus y daemons innecesarios..."
     mkdir -p /etc/systemd/user
