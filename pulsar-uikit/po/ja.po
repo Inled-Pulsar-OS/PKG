@@ -411,7 +411,7 @@ msgstr "保存先のディレクトリが存在しないか、アクセスでき
 msgid "Failed to extract:"
 msgstr "展開に失敗しました:"
 
-#: arrangement.hpp:17 panels_devices.cpp:732
+#: arrangement.hpp:17 panels_devices.cpp:744
 msgid "Identify"
 msgstr "識別"
 
@@ -2295,7 +2295,7 @@ msgstr "アクセシビリティ"
 msgid "Displays"
 msgstr "ディスプレイ"
 
-#: panels.cpp:37 panels_devices.cpp:1715
+#: panels.cpp:37 panels_devices.cpp:1763
 msgid "Battery"
 msgstr "バッテリー"
 
@@ -3201,564 +3201,572 @@ msgstr "内蔵ディスプレイ"
 msgid "Invalid suspend timeout"
 msgstr "スリープまでの時間が正しくありません"
 
-#: panels_devices.cpp:238
+#: panels_devices.cpp:241
 msgid "Arrangement"
 msgstr "配置"
 
-#: panels_devices.cpp:239
+#: panels_devices.cpp:242
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
 msgstr "机の上の配置に合わせてディスプレイをドラッグしてください。端同士が吸着します。"
 
-#: panels_devices.cpp:265
+#: panels_devices.cpp:271
 msgid "Display settings need KScreen (kscreen-doctor)."
 msgstr "ディスプレイ設定にはKScreen（kscreen-doctor）が必要です。"
 
-#: panels_devices.cpp:266
+#: panels_devices.cpp:272
 msgid "Display settings need GNOME's compositor (Mutter)."
 msgstr "ディスプレイ設定にはGNOMEのコンポジタ（Mutter）が必要です。"
 
-#: panels_devices.cpp:454
+#: panels_devices.cpp:466
 msgid "The display configuration service went away."
 msgstr "ディスプレイ設定サービスが停止しました。"
 
-#: panels_devices.cpp:468
+#: panels_devices.cpp:480
 msgid "Couldn't apply the display settings"
 msgstr "ディスプレイ設定を適用できませんでした"
 
-#: panels_devices.cpp:486
+#: panels_devices.cpp:498
 msgid "Keep Changes"
 msgstr "変更を保持"
 
-#: panels_devices.cpp:487
+#: panels_devices.cpp:499
 msgid "Revert Settings"
 msgstr "設定を元に戻す"
 
-#: panels_devices.cpp:488
+#: panels_devices.cpp:500
 msgid "Keep these display settings?"
 msgstr "このディスプレイ設定を保持しますか？"
 
-#: panels_devices.cpp:501
+#: panels_devices.cpp:513
 msgid " seconds."
 msgstr "秒。"
 
-#: panels_devices.cpp:501
+#: panels_devices.cpp:513
 msgid "Reverting in "
 msgstr "元に戻るまで: "
 
-#: panels_devices.cpp:510
+#: panels_devices.cpp:522
 msgid "Couldn't restore the display settings"
 msgstr "ディスプレイ設定を復元できませんでした"
 
-#: panels_devices.cpp:632
+#: panels_devices.cpp:644
 msgid "These displays can't be mirrored"
 msgstr "これらのディスプレイはミラーリングできません"
 
-#: panels_devices.cpp:633
+#: panels_devices.cpp:645
 msgid "They have no resolution in common, so one picture can't fill all of them."
 msgstr "共通の解像度がないため、1つの画像ですべてを埋めることはできません。"
 
-#: panels_devices.cpp:689
+#: panels_devices.cpp:701
 msgid "Couldn't identify the displays"
 msgstr "ディスプレイを識別できませんでした"
 
-#: panels_devices.cpp:710
+#: panels_devices.cpp:722
 msgid "Mirror ({count} displays)"
 msgstr "ミラーリング（{count}台のディスプレイ）"
 
-#: panels_devices.cpp:733
+#: panels_devices.cpp:745
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: panels_devices.cpp:738
+#: panels_devices.cpp:749
 msgid "New display detected — drag it where it sits on your desk"
 msgstr "新しいディスプレイを検出しました。机の上の位置にドラッグしてください"
 
-#: panels_devices.cpp:746
+#: panels_devices.cpp:762
 msgid "Cast Screen…"
 msgstr "画面をキャスト…"
 
-#: panels_devices.cpp:747
-msgid "Wireless Display"
-msgstr "ワイヤレスディスプレイ"
-
-#: panels_devices.cpp:748
+#: panels_devices.cpp:764
 msgid "Cast Screen"
 msgstr "画面をキャスト"
 
-#: panels_devices.cpp:749
-msgid "Send your screen to a Chromecast or Miracast display"
-msgstr "画面をChromecastまたはMiracastディスプレイに送信します"
+#: panels_devices.cpp:765
+msgid "Send your screen to a Chromecast"
+msgstr "画面を Chromecast に送信します"
 
-#: panels_devices.cpp:750
-msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
-msgstr "ChromecastまたはMiracastにキャストするには、gnome-network-displaysをインストールしてください"
-
-#: panels_devices.cpp:757
-msgid "No displays are turned on."
-msgstr "オンになっているディスプレイはありません。"
+#: panels_devices.cpp:766
+msgid "Install pulsaros-flyplay to cast to a Chromecast"
+msgstr "Chromecast にキャストするには pulsaros-flyplay をインストールしてください"
 
 #: panels_devices.cpp:774
-msgid "Multiple Displays"
-msgstr "複数のディスプレイ"
+msgid "Open Control Center > FlyPlay to cast"
+msgstr "キャストするには コントロールセンター > FlyPlay を開いてください"
 
-#: panels_devices.cpp:775
-msgid "Extend Displays"
-msgstr "ディスプレイを拡張"
-
-#: panels_devices.cpp:775
-msgid "Mirror Displays"
-msgstr "ディスプレイをミラーリング"
-
-#: panels_devices.cpp:776
-msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
-msgstr "「拡張」は各ディスプレイをデスクトップの追加領域として使用し、「ミラーリング」はすべてに同じ画像を表示します"
+#: panels_devices.cpp:781
+msgid "Wireless Display"
+msgstr "ワイヤレスディスプレイ"
 
 #: panels_devices.cpp:789
-msgid "Mirror Resolution"
-msgstr "ミラーリングの解像度"
-
-#: panels_devices.cpp:793
-msgid "Only resolutions every mirrored display supports"
-msgstr "ミラーリングされているすべてのディスプレイが対応する解像度のみ"
-
-#: panels_devices.cpp:805
-msgid "Use {name}'s Resolution"
-msgstr "{name}の解像度を使用"
-
-#: panels_devices.cpp:808
-msgid "Not every mirrored display supports this resolution"
-msgstr "この解像度にはミラーリング中のすべてのディスプレイが対応しているわけではありません"
-
-#: panels_devices.cpp:813
-msgid "Display Mode"
-msgstr "ディスプレイモード"
-
-#: panels_devices.cpp:816 panels_devices.cpp:935
-msgid "Display"
-msgstr "ディスプレイ"
-
-#: panels_devices.cpp:820
-msgid "Settings for one of the mirrored displays"
-msgstr "ミラーリング中のディスプレイの1つの設定"
-
-#: panels_devices.cpp:842
-msgid " — Recommended"
-msgstr " — 推奨"
-
-#: panels_devices.cpp:905
-msgid "Landscape"
-msgstr "横向き"
-
-#: panels_devices.cpp:905
-msgid "Landscape (Flipped)"
-msgstr "横向き（反転）"
-
-#: panels_devices.cpp:905
-msgid "Portrait Left"
-msgstr "縦向き（左）"
-
-#: panels_devices.cpp:905
-msgid "Portrait Right"
-msgstr "縦向き（右）"
-
-#: panels_devices.cpp:913
-msgid "Resolution"
-msgstr "解像度"
-
-#: panels_devices.cpp:914
-msgid "Refresh Rate"
-msgstr "リフレッシュレート"
-
-#: panels_devices.cpp:916
-msgid "Variable Refresh Rate"
-msgstr "可変リフレッシュレート"
-
-#: panels_devices.cpp:919
-msgid "Lets the display follow the frame rate of games and video"
-msgstr "ディスプレイがゲームやビデオのフレームレートに追従するようにします"
-
-#: panels_devices.cpp:921
-msgid "Scale"
-msgstr "スケール"
-
-#: panels_devices.cpp:922
-msgid "Orientation"
-msgstr "向き"
-
-#: panels_devices.cpp:925
-msgid "Main Display"
-msgstr "メインディスプレイ"
-
-#: panels_devices.cpp:926
-msgid "This is the main display"
-msgstr "これはメインディスプレイです"
-
-#: panels_devices.cpp:927
-msgid "Use as Main Display"
-msgstr "メインディスプレイとして使用"
-
-#: panels_devices.cpp:931
-msgid "The main display shows the top bar and new windows"
-msgstr "メインディスプレイにはトップバーと新しいウインドウが表示されます"
-
-#: panels_devices.cpp:934
-msgid "Built-in display · "
-msgstr "内蔵ディスプレイ · "
-
-#: panels_devices.cpp:937
 msgid "Revert"
 msgstr "元に戻す"
 
-#: panels_devices.cpp:938
+#: panels_devices.cpp:790
 msgid "Apply"
 msgstr "適用"
 
-#: panels_devices.cpp:939
+#: panels_devices.cpp:792
+msgid "Unapplied display changes"
+msgstr "未適用のディスプレイ変更"
+
+#: panels_devices.cpp:793
 msgid "Changes are kept only if you confirm them."
 msgstr "変更は、確認した場合にのみ保持されます。"
 
-#: panels_devices.cpp:979 panels_devices.cpp:988
+#: panels_devices.cpp:807
+msgid "No displays are turned on."
+msgstr "オンになっているディスプレイはありません。"
+
+#: panels_devices.cpp:824
+msgid "Multiple Displays"
+msgstr "複数のディスプレイ"
+
+#: panels_devices.cpp:825
+msgid "Extend Displays"
+msgstr "ディスプレイを拡張"
+
+#: panels_devices.cpp:825
+msgid "Mirror Displays"
+msgstr "ディスプレイをミラーリング"
+
+#: panels_devices.cpp:826
+msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
+msgstr "「拡張」は各ディスプレイをデスクトップの追加領域として使用し、「ミラーリング」はすべてに同じ画像を表示します"
+
+#: panels_devices.cpp:839
+msgid "Mirror Resolution"
+msgstr "ミラーリングの解像度"
+
+#: panels_devices.cpp:843
+msgid "Only resolutions every mirrored display supports"
+msgstr "ミラーリングされているすべてのディスプレイが対応する解像度のみ"
+
+#: panels_devices.cpp:855
+msgid "Use {name}'s Resolution"
+msgstr "{name}の解像度を使用"
+
+#: panels_devices.cpp:858
+msgid "Not every mirrored display supports this resolution"
+msgstr "この解像度にはミラーリング中のすべてのディスプレイが対応しているわけではありません"
+
+#: panels_devices.cpp:863
+msgid "Display Mode"
+msgstr "ディスプレイモード"
+
+#: panels_devices.cpp:866 panels_devices.cpp:986
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: panels_devices.cpp:870
+msgid "Settings for one of the mirrored displays"
+msgstr "ミラーリング中のディスプレイの1つの設定"
+
+#: panels_devices.cpp:892
+msgid " — Recommended"
+msgstr " — 推奨"
+
+#: panels_devices.cpp:955
+msgid "Landscape"
+msgstr "横向き"
+
+#: panels_devices.cpp:955
+msgid "Landscape (Flipped)"
+msgstr "横向き（反転）"
+
+#: panels_devices.cpp:955
+msgid "Portrait Left"
+msgstr "縦向き（左）"
+
+#: panels_devices.cpp:955
+msgid "Portrait Right"
+msgstr "縦向き（右）"
+
+#: panels_devices.cpp:963
+msgid "Resolution"
+msgstr "解像度"
+
+#: panels_devices.cpp:964
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+#: panels_devices.cpp:966
+msgid "Variable Refresh Rate"
+msgstr "可変リフレッシュレート"
+
+#: panels_devices.cpp:969
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "ディスプレイがゲームやビデオのフレームレートに追従するようにします"
+
+#: panels_devices.cpp:971
+msgid "Scale"
+msgstr "スケール"
+
+#: panels_devices.cpp:972
+msgid "Orientation"
+msgstr "向き"
+
+#: panels_devices.cpp:975
+msgid "Main Display"
+msgstr "メインディスプレイ"
+
+#: panels_devices.cpp:976
+msgid "This is the main display"
+msgstr "これはメインディスプレイです"
+
+#: panels_devices.cpp:977
+msgid "Use as Main Display"
+msgstr "メインディスプレイとして使用"
+
+#: panels_devices.cpp:981
+msgid "The main display shows the top bar and new windows"
+msgstr "メインディスプレイにはトップバーと新しいウインドウが表示されます"
+
+#: panels_devices.cpp:985
+msgid "Built-in display · "
+msgstr "内蔵ディスプレイ · "
+
+#: panels_devices.cpp:1022 panels_devices.cpp:1031
 msgid "Brightness"
 msgstr "輝度"
 
-#: panels_devices.cpp:987
+#: panels_devices.cpp:1030
 msgid "Adjusts to the light around you"
 msgstr "周囲の明るさに合わせて調整します"
 
-#: panels_devices.cpp:987
+#: panels_devices.cpp:1030
 msgid "Automatic Brightness"
 msgstr "輝度を自動調整"
 
-#: panels_devices.cpp:1002 panels_kde.cpp:1218
+#: panels_devices.cpp:1045 panels_kde.cpp:1218
 msgid "From"
 msgstr "開始"
 
-#: panels_devices.cpp:1003 panels_kde.cpp:1219
+#: panels_devices.cpp:1046 panels_kde.cpp:1219
 msgid "To"
 msgstr "終了"
 
-#: panels_devices.cpp:1010 panels_devices.cpp:1011 panels_kde.cpp:1226
+#: panels_devices.cpp:1053 panels_devices.cpp:1054 panels_kde.cpp:1226
 #: panels_kde.cpp:1227
 msgid "Night Light"
 msgstr "Night Shift"
 
-#: panels_devices.cpp:1012
+#: panels_devices.cpp:1055
 msgid "Makes the screen warmer to reduce eye strain at night"
 msgstr "夜間に画面の色を暖かくして、目の疲れを軽減します"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1056
 msgid "Manual Schedule"
 msgstr "手動のスケジュール"
 
-#: panels_devices.cpp:1013 panels_kde.cpp:1228
+#: panels_devices.cpp:1056 panels_kde.cpp:1228
 msgid "Schedule"
 msgstr "スケジュール"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1056
 msgid "Sunset to Sunrise"
 msgstr "日の入りから日の出まで"
 
-#: panels_devices.cpp:1015 panels_kde.cpp:1230
+#: panels_devices.cpp:1058 panels_kde.cpp:1230
 msgid "Color Temperature"
 msgstr "色温度"
 
-#: panels_devices.cpp:1016
+#: panels_devices.cpp:1059
 msgid "Left is warmer"
 msgstr "左ほど暖かくなります"
 
-#: panels_devices.cpp:1021
+#: panels_devices.cpp:1064
 msgid "Screen Sleep & Energy Saving"
 msgstr "画面のスリープと省エネルギー"
 
-#: panels_devices.cpp:1022
+#: panels_devices.cpp:1065
 msgid "Turn display off after"
 msgstr "ディスプレイをオフにするまでの時間"
 
-#: panels_devices.cpp:1025
+#: panels_devices.cpp:1068
 msgid "Never"
 msgstr "しない"
 
-#: panels_devices.cpp:1026
+#: panels_devices.cpp:1069
 msgid "Turns off the display to save power when not in use"
 msgstr "使用していないときにディスプレイをオフにして、電力を節約します"
 
-#: panels_devices.cpp:1027
+#: panels_devices.cpp:1070
 msgid "Dim screen when inactive"
 msgstr "操作がないときに画面を暗くする"
 
-#: panels_devices.cpp:1028
+#: panels_devices.cpp:1071
 msgid "Slightly dims brightness before turning the screen off"
 msgstr "画面をオフにする前に、輝度を少し下げます"
 
-#: panels_devices.cpp:1029
+#: panels_devices.cpp:1072
 msgid "Automatic Suspend When Inactive"
 msgstr "操作がないときに自動でスリープ"
 
-#: panels_devices.cpp:1036
+#: panels_devices.cpp:1079
 msgid "Reverting in 20 seconds."
 msgstr "20秒後に元に戻ります。"
 
-#: panels_devices.cpp:1132
+#: panels_devices.cpp:1180
 msgid "not available"
 msgstr "利用できません"
 
-#: panels_devices.cpp:1212
+#: panels_devices.cpp:1260
 msgid "Unknown App"
 msgstr "不明なアプリ"
 
-#: panels_devices.cpp:1287
+#: panels_devices.cpp:1335
 msgid "Mute"
 msgstr "ミュート"
 
-#: panels_devices.cpp:1315
+#: panels_devices.cpp:1363
 msgid "Recording..."
 msgstr "録音中…"
 
-#: panels_devices.cpp:1322
+#: panels_devices.cpp:1370
 msgid "Playing..."
 msgstr "再生中…"
 
-#: panels_devices.cpp:1327 panels_devices.cpp:1561
+#: panels_devices.cpp:1375 panels_devices.cpp:1609
 msgid "Test Microphone"
 msgstr "マイクをテスト"
 
-#: panels_devices.cpp:1348
+#: panels_devices.cpp:1396
 msgid "Output"
 msgstr "出力"
 
-#: panels_devices.cpp:1348
+#: panels_devices.cpp:1396
 msgid "Output Device"
 msgstr "出力デバイス"
 
-#: panels_devices.cpp:1348 panels_devices.cpp:1350
+#: panels_devices.cpp:1396 panels_devices.cpp:1398
 msgid "Volume"
 msgstr "音量"
 
-#: panels_devices.cpp:1349
+#: panels_devices.cpp:1397
 msgid "Sound Test"
 msgstr "サウンドのテスト"
 
-#: panels_devices.cpp:1350
+#: panels_devices.cpp:1398
 msgid "Input"
 msgstr "入力"
 
-#: panels_devices.cpp:1350
+#: panels_devices.cpp:1398
 msgid "Input Device"
 msgstr "入力デバイス"
 
-#: panels_devices.cpp:1351
+#: panels_devices.cpp:1399
 msgid "Microphone Test"
 msgstr "マイクのテスト"
 
-#: panels_devices.cpp:1354
+#: panels_devices.cpp:1402
 msgid "Alert Sounds"
 msgstr "警告音"
 
-#: panels_devices.cpp:1354 panels_kde.cpp:1268 panels_system.cpp:143
+#: panels_devices.cpp:1402 panels_kde.cpp:1268 panels_system.cpp:143
 msgid "Sounds"
 msgstr "サウンド"
 
-#: panels_devices.cpp:1355
+#: panels_devices.cpp:1403
 msgid "Input Feedback Sounds"
 msgstr "入力時のフィードバック音"
 
-#: panels_devices.cpp:1356 panels_kde.cpp:1097 panels_kde.cpp:1270
+#: panels_devices.cpp:1404 panels_kde.cpp:1097 panels_kde.cpp:1270
 msgid "Over-Amplification"
 msgstr "過増幅"
 
-#: panels_devices.cpp:1357
+#: panels_devices.cpp:1405
 msgid "Allows raising the volume above 100%; may distort the sound"
 msgstr "音量を100%より上げられるようにします。音が歪むことがあります"
 
-#: panels_devices.cpp:1457
+#: panels_devices.cpp:1505
 msgid "No Devices"
 msgstr "デバイスなし"
 
-#: panels_devices.cpp:1538
+#: panels_devices.cpp:1586
 msgid "Output Port"
 msgstr "出力ポート"
 
-#: panels_devices.cpp:1539
+#: panels_devices.cpp:1587
 msgid "Input Port"
 msgstr "入力ポート"
 
-#: panels_devices.cpp:1559
+#: panels_devices.cpp:1607
 msgid "Balance"
 msgstr "バランス"
 
-#: panels_devices.cpp:1560
+#: panels_devices.cpp:1608
 msgid "Test Speakers"
 msgstr "スピーカーをテスト"
 
-#: panels_devices.cpp:1563
+#: panels_devices.cpp:1611
 msgid "Apps"
 msgstr "アプリ"
 
-#: panels_devices.cpp:1563
+#: panels_devices.cpp:1611
 msgid "No apps are playing sound."
 msgstr "サウンドを再生しているアプリはありません。"
 
-#: panels_devices.cpp:1570
+#: panels_devices.cpp:1618
 msgid "Sound Settings Aren't Available"
 msgstr "サウンド設定を利用できません"
 
-#: panels_devices.cpp:1571
+#: panels_devices.cpp:1619
 msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
 msgstr "オーディオデバイスを操作するには、pactl（pulseaudio-utils または pipewire-pulse）をインストールしてください。"
 
-#: panels_devices.cpp:1593
+#: panels_devices.cpp:1641
 msgid "Charging"
 msgstr "充電中"
 
-#: panels_devices.cpp:1594
+#: panels_devices.cpp:1642
 msgid "Discharging"
 msgstr "放電中"
 
-#: panels_devices.cpp:1596
+#: panels_devices.cpp:1644
 msgid "Fully charged"
 msgstr "充電完了"
 
-#: panels_devices.cpp:1597
+#: panels_devices.cpp:1645
 msgid "Not charging"
 msgstr "充電していません"
 
-#: panels_devices.cpp:1631
+#: panels_devices.cpp:1679
 msgid "Power Saving"
 msgstr "省電力"
 
-#: panels_devices.cpp:1632
+#: panels_devices.cpp:1680
 msgid "Dim Screen"
 msgstr "画面を暗くする"
 
-#: panels_devices.cpp:1632
+#: panels_devices.cpp:1680
 msgid "Reduces brightness after a short time of inactivity"
 msgstr "しばらく操作がないと、輝度を下げます"
 
-#: panels_devices.cpp:1633
+#: panels_devices.cpp:1681
 msgid "Screen Blank"
 msgstr "画面オフ"
 
-#: panels_devices.cpp:1637
+#: panels_devices.cpp:1685
 msgid "Turns the screen off after this much inactivity"
 msgstr "この時間操作がないと、画面をオフにします"
 
-#: panels_devices.cpp:1638
+#: panels_devices.cpp:1686
 msgid "Automatic Power Saver"
 msgstr "自動の低電力モード"
 
-#: panels_devices.cpp:1639
+#: panels_devices.cpp:1687
 msgid "Turns on power saver mode when the battery is low"
 msgstr "バッテリー残量が少なくなると、低電力モードをオンにします"
 
-#: panels_devices.cpp:1640
+#: panels_devices.cpp:1688
 msgid "Suspend & Power Button"
 msgstr "スリープと電源ボタン"
 
-#: panels_devices.cpp:1641
+#: panels_devices.cpp:1689
 msgid "Automatic Suspend on Battery"
 msgstr "バッテリー駆動時の自動スリープ"
 
-#: panels_devices.cpp:1642
+#: panels_devices.cpp:1690
 msgid "Automatic Suspend When Plugged In"
 msgstr "電源接続時の自動スリープ"
 
-#: panels_devices.cpp:1643
+#: panels_devices.cpp:1691
 msgid "Power Button Behavior"
 msgstr "電源ボタンの動作"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Hibernate"
 msgstr "休止状態"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Power Off"
 msgstr "電源を切る"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Suspend"
 msgstr "スリープ"
 
-#: panels_devices.cpp:1646
+#: panels_devices.cpp:1694
 msgid "Show Battery Percentage"
 msgstr "バッテリー残量の割合を表示"
 
-#: panels_devices.cpp:1647
+#: panels_devices.cpp:1695
 msgid "In the top bar"
 msgstr "トップバーに表示"
 
-#: panels_devices.cpp:1667
+#: panels_devices.cpp:1715
 msgid "This computer runs on external power."
 msgstr "このコンピューターは外部電源で動作しています。"
 
-#: panels_devices.cpp:1672
+#: panels_devices.cpp:1720
 msgid "Percentage"
 msgstr "割合"
 
-#: panels_devices.cpp:1676
+#: panels_devices.cpp:1724
 msgid " remaining"
 msgstr " 残り"
 
-#: panels_devices.cpp:1700
+#: panels_devices.cpp:1748
 msgid "Battery Health"
 msgstr "バッテリーの状態"
 
-#: panels_devices.cpp:1702
+#: panels_devices.cpp:1750
 msgid "Charge Cycles"
 msgstr "充放電回数"
 
-#: panels_devices.cpp:1705
+#: panels_devices.cpp:1753
 msgid "Preserve Battery Health"
 msgstr "バッテリーの状態を維持"
 
-#: panels_devices.cpp:1710
+#: panels_devices.cpp:1758
 msgid "Stops charging before full to slow battery wear"
 msgstr "満充電になる前に充電を止めて、バッテリーの劣化を遅らせます"
 
-#: panels_devices.cpp:1751
+#: panels_devices.cpp:1799
 msgid "Profiles"
 msgstr "プロファイル"
 
-#: panels_devices.cpp:1759
+#: panels_devices.cpp:1807
 msgid "Profile"
 msgstr "プロファイル"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Balanced"
 msgstr "バランス"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Performance"
 msgstr "パフォーマンス"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Power Saver"
 msgstr "低電力"
 
-#: panels_devices.cpp:1773
+#: panels_devices.cpp:1821
 msgid "Reduced performance and power usage"
 msgstr "パフォーマンスと消費電力を抑えます"
 
-#: panels_devices.cpp:1774
+#: panels_devices.cpp:1822
 msgid "Standard performance and power usage"
 msgstr "標準のパフォーマンスと消費電力です"
 
-#: panels_devices.cpp:1775
+#: panels_devices.cpp:1823
 msgid "High performance and power usage"
 msgstr "高いパフォーマンスと消費電力です"
 
-#: panels_devices.cpp:1781
+#: panels_devices.cpp:1829
 msgid "Couldn't change the power mode"
 msgstr "電源モードを変更できませんでした"
 
-#: panels_devices.cpp:1799
+#: panels_devices.cpp:1847
 msgid "No power modes available."
 msgstr "利用できる電源モードはありません。"
 
-#: panels_devices.cpp:1799
+#: panels_devices.cpp:1847
 msgid "Power Mode"
 msgstr "電源モード"
 
-#: panels_devices.cpp:1801
+#: panels_devices.cpp:1849
 msgid "Devices"
 msgstr "デバイス"
 
@@ -6759,11 +6767,11 @@ msgstr "ロックされているか、書き込みできません"
 msgid "Read-only mode"
 msgstr "読み出し専用モード"
 
-#: ui.cpp:484
+#: ui.cpp:730
 msgid "Read-only mode — system settings will not be changed"
 msgstr "読み出し専用モード — システム設定は変更されません"
 
-#: ui.cpp:556
+#: ui.cpp:802
 msgid "No Results"
 msgstr "結果なし"
 

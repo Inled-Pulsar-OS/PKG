@@ -411,7 +411,7 @@ msgstr "Der Zielordner existiert nicht oder ist nicht zugänglich."
 msgid "Failed to extract:"
 msgstr "Entpacken fehlgeschlagen:"
 
-#: arrangement.hpp:17 panels_devices.cpp:732
+#: arrangement.hpp:17 panels_devices.cpp:744
 msgid "Identify"
 msgstr "Identifizieren"
 
@@ -2295,7 +2295,7 @@ msgstr "Bedienungshilfen"
 msgid "Displays"
 msgstr "Displays"
 
-#: panels.cpp:37 panels_devices.cpp:1715
+#: panels.cpp:37 panels_devices.cpp:1763
 msgid "Battery"
 msgstr "Batterie"
 
@@ -3201,564 +3201,572 @@ msgstr "Integriertes Display"
 msgid "Invalid suspend timeout"
 msgstr "Ungültige Zeitspanne für den Ruhezustand"
 
-#: panels_devices.cpp:238
+#: panels_devices.cpp:241
 msgid "Arrangement"
 msgstr "Anordnung"
 
-#: panels_devices.cpp:239
+#: panels_devices.cpp:242
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
 msgstr "Ziehen Sie die Bildschirme so, wie sie auf Ihrem Schreibtisch stehen. Sie rasten Kante an Kante ein."
 
-#: panels_devices.cpp:265
+#: panels_devices.cpp:271
 msgid "Display settings need KScreen (kscreen-doctor)."
 msgstr "Die Displayeinstellungen benötigen KScreen (kscreen-doctor)."
 
-#: panels_devices.cpp:266
+#: panels_devices.cpp:272
 msgid "Display settings need GNOME's compositor (Mutter)."
 msgstr "Die Displayeinstellungen benötigen den Compositor von GNOME (Mutter)."
 
-#: panels_devices.cpp:454
+#: panels_devices.cpp:466
 msgid "The display configuration service went away."
 msgstr "Der Dienst für die Displaykonfiguration ist nicht mehr verfügbar."
 
-#: panels_devices.cpp:468
+#: panels_devices.cpp:480
 msgid "Couldn't apply the display settings"
 msgstr "Die Displayeinstellungen konnten nicht angewendet werden"
 
-#: panels_devices.cpp:486
+#: panels_devices.cpp:498
 msgid "Keep Changes"
 msgstr "Änderungen behalten"
 
-#: panels_devices.cpp:487
+#: panels_devices.cpp:499
 msgid "Revert Settings"
 msgstr "Einstellungen zurücksetzen"
 
-#: panels_devices.cpp:488
+#: panels_devices.cpp:500
 msgid "Keep these display settings?"
 msgstr "Diese Displayeinstellungen behalten?"
 
-#: panels_devices.cpp:501
+#: panels_devices.cpp:513
 msgid " seconds."
 msgstr " Sekunden."
 
-#: panels_devices.cpp:501
+#: panels_devices.cpp:513
 msgid "Reverting in "
 msgstr "Zurücksetzen in "
 
-#: panels_devices.cpp:510
+#: panels_devices.cpp:522
 msgid "Couldn't restore the display settings"
 msgstr "Die Displayeinstellungen konnten nicht wiederhergestellt werden"
 
-#: panels_devices.cpp:632
+#: panels_devices.cpp:644
 msgid "These displays can't be mirrored"
 msgstr "Diese Bildschirme können nicht gespiegelt werden"
 
-#: panels_devices.cpp:633
+#: panels_devices.cpp:645
 msgid "They have no resolution in common, so one picture can't fill all of them."
 msgstr "Sie haben keine gemeinsame Auflösung, daher kann ein Bild nicht alle ausfüllen."
 
-#: panels_devices.cpp:689
+#: panels_devices.cpp:701
 msgid "Couldn't identify the displays"
 msgstr "Die Bildschirme konnten nicht identifiziert werden"
 
-#: panels_devices.cpp:710
+#: panels_devices.cpp:722
 msgid "Mirror ({count} displays)"
 msgstr "Spiegeln ({count} Bildschirme)"
 
-#: panels_devices.cpp:733
+#: panels_devices.cpp:745
 msgid "Dismiss"
 msgstr "Schließen"
 
-#: panels_devices.cpp:738
+#: panels_devices.cpp:749
 msgid "New display detected — drag it where it sits on your desk"
 msgstr "Neuer Bildschirm erkannt: Ziehen Sie ihn dorthin, wo er auf Ihrem Schreibtisch steht"
 
-#: panels_devices.cpp:746
+#: panels_devices.cpp:762
 msgid "Cast Screen…"
 msgstr "Bildschirm übertragen…"
 
-#: panels_devices.cpp:747
-msgid "Wireless Display"
-msgstr "Drahtloser Bildschirm"
-
-#: panels_devices.cpp:748
+#: panels_devices.cpp:764
 msgid "Cast Screen"
 msgstr "Bildschirm übertragen"
 
-#: panels_devices.cpp:749
-msgid "Send your screen to a Chromecast or Miracast display"
-msgstr "Bildschirm auf ein Chromecast- oder Miracast-Gerät übertragen"
+#: panels_devices.cpp:765
+msgid "Send your screen to a Chromecast"
+msgstr "Bildschirm an einen Chromecast senden"
 
-#: panels_devices.cpp:750
-msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
-msgstr "Installieren Sie gnome-network-displays, um auf Chromecast oder Miracast zu übertragen"
-
-#: panels_devices.cpp:757
-msgid "No displays are turned on."
-msgstr "Es ist kein Display eingeschaltet."
+#: panels_devices.cpp:766
+msgid "Install pulsaros-flyplay to cast to a Chromecast"
+msgstr "pulsaros-flyplay installieren, um auf einen Chromecast zu übertragen"
 
 #: panels_devices.cpp:774
-msgid "Multiple Displays"
-msgstr "Mehrere Bildschirme"
+msgid "Open Control Center > FlyPlay to cast"
+msgstr "Kontrollzentrum > FlyPlay öffnen, um zu übertragen"
 
-#: panels_devices.cpp:775
-msgid "Extend Displays"
-msgstr "Bildschirme erweitern"
-
-#: panels_devices.cpp:775
-msgid "Mirror Displays"
-msgstr "Bildschirme spiegeln"
-
-#: panels_devices.cpp:776
-msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
-msgstr "Erweitern nutzt jeden Bildschirm als zusätzliche Arbeitsfläche; Spiegeln zeigt auf allen dasselbe Bild"
+#: panels_devices.cpp:781
+msgid "Wireless Display"
+msgstr "Drahtloser Bildschirm"
 
 #: panels_devices.cpp:789
-msgid "Mirror Resolution"
-msgstr "Auflösung beim Spiegeln"
-
-#: panels_devices.cpp:793
-msgid "Only resolutions every mirrored display supports"
-msgstr "Nur Auflösungen, die alle gespiegelten Bildschirme unterstützen"
-
-#: panels_devices.cpp:805
-msgid "Use {name}'s Resolution"
-msgstr "Auflösung von {name} verwenden"
-
-#: panels_devices.cpp:808
-msgid "Not every mirrored display supports this resolution"
-msgstr "Nicht alle gespiegelten Bildschirme unterstützen diese Auflösung"
-
-#: panels_devices.cpp:813
-msgid "Display Mode"
-msgstr "Bildschirmmodus"
-
-#: panels_devices.cpp:816 panels_devices.cpp:935
-msgid "Display"
-msgstr "Display"
-
-#: panels_devices.cpp:820
-msgid "Settings for one of the mirrored displays"
-msgstr "Einstellungen für einen der gespiegelten Bildschirme"
-
-#: panels_devices.cpp:842
-msgid " — Recommended"
-msgstr " – Empfohlen"
-
-#: panels_devices.cpp:905
-msgid "Landscape"
-msgstr "Querformat"
-
-#: panels_devices.cpp:905
-msgid "Landscape (Flipped)"
-msgstr "Querformat (gedreht)"
-
-#: panels_devices.cpp:905
-msgid "Portrait Left"
-msgstr "Hochformat links"
-
-#: panels_devices.cpp:905
-msgid "Portrait Right"
-msgstr "Hochformat rechts"
-
-#: panels_devices.cpp:913
-msgid "Resolution"
-msgstr "Auflösung"
-
-#: panels_devices.cpp:914
-msgid "Refresh Rate"
-msgstr "Bildwiederholrate"
-
-#: panels_devices.cpp:916
-msgid "Variable Refresh Rate"
-msgstr "Variable Bildwiederholrate"
-
-#: panels_devices.cpp:919
-msgid "Lets the display follow the frame rate of games and video"
-msgstr "Lässt das Display der Bildrate von Spielen und Videos folgen"
-
-#: panels_devices.cpp:921
-msgid "Scale"
-msgstr "Skalierung"
-
-#: panels_devices.cpp:922
-msgid "Orientation"
-msgstr "Ausrichtung"
-
-#: panels_devices.cpp:925
-msgid "Main Display"
-msgstr "Hauptbildschirm"
-
-#: panels_devices.cpp:926
-msgid "This is the main display"
-msgstr "Dies ist der Hauptbildschirm"
-
-#: panels_devices.cpp:927
-msgid "Use as Main Display"
-msgstr "Als Hauptbildschirm verwenden"
-
-#: panels_devices.cpp:931
-msgid "The main display shows the top bar and new windows"
-msgstr "Der Hauptbildschirm zeigt die obere Leiste und neue Fenster"
-
-#: panels_devices.cpp:934
-msgid "Built-in display · "
-msgstr "Integriertes Display · "
-
-#: panels_devices.cpp:937
 msgid "Revert"
 msgstr "Zurücksetzen"
 
-#: panels_devices.cpp:938
+#: panels_devices.cpp:790
 msgid "Apply"
 msgstr "Anwenden"
 
-#: panels_devices.cpp:939
+#: panels_devices.cpp:792
+msgid "Unapplied display changes"
+msgstr "Nicht angewendete Anzeigeänderungen"
+
+#: panels_devices.cpp:793
 msgid "Changes are kept only if you confirm them."
 msgstr "Änderungen werden nur behalten, wenn Sie sie bestätigen."
 
-#: panels_devices.cpp:979 panels_devices.cpp:988
+#: panels_devices.cpp:807
+msgid "No displays are turned on."
+msgstr "Es ist kein Display eingeschaltet."
+
+#: panels_devices.cpp:824
+msgid "Multiple Displays"
+msgstr "Mehrere Bildschirme"
+
+#: panels_devices.cpp:825
+msgid "Extend Displays"
+msgstr "Bildschirme erweitern"
+
+#: panels_devices.cpp:825
+msgid "Mirror Displays"
+msgstr "Bildschirme spiegeln"
+
+#: panels_devices.cpp:826
+msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
+msgstr "Erweitern nutzt jeden Bildschirm als zusätzliche Arbeitsfläche; Spiegeln zeigt auf allen dasselbe Bild"
+
+#: panels_devices.cpp:839
+msgid "Mirror Resolution"
+msgstr "Auflösung beim Spiegeln"
+
+#: panels_devices.cpp:843
+msgid "Only resolutions every mirrored display supports"
+msgstr "Nur Auflösungen, die alle gespiegelten Bildschirme unterstützen"
+
+#: panels_devices.cpp:855
+msgid "Use {name}'s Resolution"
+msgstr "Auflösung von {name} verwenden"
+
+#: panels_devices.cpp:858
+msgid "Not every mirrored display supports this resolution"
+msgstr "Nicht alle gespiegelten Bildschirme unterstützen diese Auflösung"
+
+#: panels_devices.cpp:863
+msgid "Display Mode"
+msgstr "Bildschirmmodus"
+
+#: panels_devices.cpp:866 panels_devices.cpp:986
+msgid "Display"
+msgstr "Display"
+
+#: panels_devices.cpp:870
+msgid "Settings for one of the mirrored displays"
+msgstr "Einstellungen für einen der gespiegelten Bildschirme"
+
+#: panels_devices.cpp:892
+msgid " — Recommended"
+msgstr " – Empfohlen"
+
+#: panels_devices.cpp:955
+msgid "Landscape"
+msgstr "Querformat"
+
+#: panels_devices.cpp:955
+msgid "Landscape (Flipped)"
+msgstr "Querformat (gedreht)"
+
+#: panels_devices.cpp:955
+msgid "Portrait Left"
+msgstr "Hochformat links"
+
+#: panels_devices.cpp:955
+msgid "Portrait Right"
+msgstr "Hochformat rechts"
+
+#: panels_devices.cpp:963
+msgid "Resolution"
+msgstr "Auflösung"
+
+#: panels_devices.cpp:964
+msgid "Refresh Rate"
+msgstr "Bildwiederholrate"
+
+#: panels_devices.cpp:966
+msgid "Variable Refresh Rate"
+msgstr "Variable Bildwiederholrate"
+
+#: panels_devices.cpp:969
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "Lässt das Display der Bildrate von Spielen und Videos folgen"
+
+#: panels_devices.cpp:971
+msgid "Scale"
+msgstr "Skalierung"
+
+#: panels_devices.cpp:972
+msgid "Orientation"
+msgstr "Ausrichtung"
+
+#: panels_devices.cpp:975
+msgid "Main Display"
+msgstr "Hauptbildschirm"
+
+#: panels_devices.cpp:976
+msgid "This is the main display"
+msgstr "Dies ist der Hauptbildschirm"
+
+#: panels_devices.cpp:977
+msgid "Use as Main Display"
+msgstr "Als Hauptbildschirm verwenden"
+
+#: panels_devices.cpp:981
+msgid "The main display shows the top bar and new windows"
+msgstr "Der Hauptbildschirm zeigt die obere Leiste und neue Fenster"
+
+#: panels_devices.cpp:985
+msgid "Built-in display · "
+msgstr "Integriertes Display · "
+
+#: panels_devices.cpp:1022 panels_devices.cpp:1031
 msgid "Brightness"
 msgstr "Helligkeit"
 
-#: panels_devices.cpp:987
+#: panels_devices.cpp:1030
 msgid "Adjusts to the light around you"
 msgstr "Passt sich dem Umgebungslicht an"
 
-#: panels_devices.cpp:987
+#: panels_devices.cpp:1030
 msgid "Automatic Brightness"
 msgstr "Automatische Helligkeit"
 
-#: panels_devices.cpp:1002 panels_kde.cpp:1218
+#: panels_devices.cpp:1045 panels_kde.cpp:1218
 msgid "From"
 msgstr "Von"
 
-#: panels_devices.cpp:1003 panels_kde.cpp:1219
+#: panels_devices.cpp:1046 panels_kde.cpp:1219
 msgid "To"
 msgstr "Bis"
 
-#: panels_devices.cpp:1010 panels_devices.cpp:1011 panels_kde.cpp:1226
+#: panels_devices.cpp:1053 panels_devices.cpp:1054 panels_kde.cpp:1226
 #: panels_kde.cpp:1227
 msgid "Night Light"
 msgstr "Night Shift"
 
-#: panels_devices.cpp:1012
+#: panels_devices.cpp:1055
 msgid "Makes the screen warmer to reduce eye strain at night"
 msgstr "Macht den Bildschirm wärmer, um die Augen nachts zu schonen"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1056
 msgid "Manual Schedule"
 msgstr "Manueller Zeitplan"
 
-#: panels_devices.cpp:1013 panels_kde.cpp:1228
+#: panels_devices.cpp:1056 panels_kde.cpp:1228
 msgid "Schedule"
 msgstr "Zeitplan"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1056
 msgid "Sunset to Sunrise"
 msgstr "Sonnenuntergang bis Sonnenaufgang"
 
-#: panels_devices.cpp:1015 panels_kde.cpp:1230
+#: panels_devices.cpp:1058 panels_kde.cpp:1230
 msgid "Color Temperature"
 msgstr "Farbtemperatur"
 
-#: panels_devices.cpp:1016
+#: panels_devices.cpp:1059
 msgid "Left is warmer"
 msgstr "Links ist wärmer"
 
-#: panels_devices.cpp:1021
+#: panels_devices.cpp:1064
 msgid "Screen Sleep & Energy Saving"
 msgstr "Ruhezustand des Bildschirms und Energiesparen"
 
-#: panels_devices.cpp:1022
+#: panels_devices.cpp:1065
 msgid "Turn display off after"
 msgstr "Display ausschalten nach"
 
-#: panels_devices.cpp:1025
+#: panels_devices.cpp:1068
 msgid "Never"
 msgstr "Nie"
 
-#: panels_devices.cpp:1026
+#: panels_devices.cpp:1069
 msgid "Turns off the display to save power when not in use"
 msgstr "Schaltet das Display bei Nichtgebrauch aus, um Energie zu sparen"
 
-#: panels_devices.cpp:1027
+#: panels_devices.cpp:1070
 msgid "Dim screen when inactive"
 msgstr "Bildschirm bei Inaktivität abdunkeln"
 
-#: panels_devices.cpp:1028
+#: panels_devices.cpp:1071
 msgid "Slightly dims brightness before turning the screen off"
 msgstr "Dunkelt die Helligkeit leicht ab, bevor der Bildschirm ausgeschaltet wird"
 
-#: panels_devices.cpp:1029
+#: panels_devices.cpp:1072
 msgid "Automatic Suspend When Inactive"
 msgstr "Automatischer Ruhezustand bei Inaktivität"
 
-#: panels_devices.cpp:1036
+#: panels_devices.cpp:1079
 msgid "Reverting in 20 seconds."
 msgstr "Zurücksetzen in 20 Sekunden."
 
-#: panels_devices.cpp:1132
+#: panels_devices.cpp:1180
 msgid "not available"
 msgstr "nicht verfügbar"
 
-#: panels_devices.cpp:1212
+#: panels_devices.cpp:1260
 msgid "Unknown App"
 msgstr "Unbekannte App"
 
-#: panels_devices.cpp:1287
+#: panels_devices.cpp:1335
 msgid "Mute"
 msgstr "Stummschalten"
 
-#: panels_devices.cpp:1315
+#: panels_devices.cpp:1363
 msgid "Recording..."
 msgstr "Aufnahme läuft …"
 
-#: panels_devices.cpp:1322
+#: panels_devices.cpp:1370
 msgid "Playing..."
 msgstr "Wiedergabe läuft …"
 
-#: panels_devices.cpp:1327 panels_devices.cpp:1561
+#: panels_devices.cpp:1375 panels_devices.cpp:1609
 msgid "Test Microphone"
 msgstr "Mikrofon testen"
 
-#: panels_devices.cpp:1348
+#: panels_devices.cpp:1396
 msgid "Output"
 msgstr "Ausgabe"
 
-#: panels_devices.cpp:1348
+#: panels_devices.cpp:1396
 msgid "Output Device"
 msgstr "Ausgabegerät"
 
-#: panels_devices.cpp:1348 panels_devices.cpp:1350
+#: panels_devices.cpp:1396 panels_devices.cpp:1398
 msgid "Volume"
 msgstr "Lautstärke"
 
-#: panels_devices.cpp:1349
+#: panels_devices.cpp:1397
 msgid "Sound Test"
 msgstr "Tontest"
 
-#: panels_devices.cpp:1350
+#: panels_devices.cpp:1398
 msgid "Input"
 msgstr "Eingabe"
 
-#: panels_devices.cpp:1350
+#: panels_devices.cpp:1398
 msgid "Input Device"
 msgstr "Eingabegerät"
 
-#: panels_devices.cpp:1351
+#: panels_devices.cpp:1399
 msgid "Microphone Test"
 msgstr "Mikrofontest"
 
-#: panels_devices.cpp:1354
+#: panels_devices.cpp:1402
 msgid "Alert Sounds"
 msgstr "Hinweistöne"
 
-#: panels_devices.cpp:1354 panels_kde.cpp:1268 panels_system.cpp:143
+#: panels_devices.cpp:1402 panels_kde.cpp:1268 panels_system.cpp:143
 msgid "Sounds"
 msgstr "Töne"
 
-#: panels_devices.cpp:1355
+#: panels_devices.cpp:1403
 msgid "Input Feedback Sounds"
 msgstr "Rückmeldetöne bei der Eingabe"
 
-#: panels_devices.cpp:1356 panels_kde.cpp:1097 panels_kde.cpp:1270
+#: panels_devices.cpp:1404 panels_kde.cpp:1097 panels_kde.cpp:1270
 msgid "Over-Amplification"
 msgstr "Übersteuerung"
 
-#: panels_devices.cpp:1357
+#: panels_devices.cpp:1405
 msgid "Allows raising the volume above 100%; may distort the sound"
 msgstr "Erlaubt eine Lautstärke über 100 %; kann den Ton verzerren"
 
-#: panels_devices.cpp:1457
+#: panels_devices.cpp:1505
 msgid "No Devices"
 msgstr "Keine Geräte"
 
-#: panels_devices.cpp:1538
+#: panels_devices.cpp:1586
 msgid "Output Port"
 msgstr "Ausgabeanschluss"
 
-#: panels_devices.cpp:1539
+#: panels_devices.cpp:1587
 msgid "Input Port"
 msgstr "Eingabeanschluss"
 
-#: panels_devices.cpp:1559
+#: panels_devices.cpp:1607
 msgid "Balance"
 msgstr "Balance"
 
-#: panels_devices.cpp:1560
+#: panels_devices.cpp:1608
 msgid "Test Speakers"
 msgstr "Lautsprecher testen"
 
-#: panels_devices.cpp:1563
+#: panels_devices.cpp:1611
 msgid "Apps"
 msgstr "Apps"
 
-#: panels_devices.cpp:1563
+#: panels_devices.cpp:1611
 msgid "No apps are playing sound."
 msgstr "Keine App gibt Ton wieder."
 
-#: panels_devices.cpp:1570
+#: panels_devices.cpp:1618
 msgid "Sound Settings Aren't Available"
 msgstr "Toneinstellungen nicht verfügbar"
 
-#: panels_devices.cpp:1571
+#: panels_devices.cpp:1619
 msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
 msgstr "pactl (pulseaudio-utils oder pipewire-pulse) installieren, um Audiogeräte zu steuern."
 
-#: panels_devices.cpp:1593
+#: panels_devices.cpp:1641
 msgid "Charging"
 msgstr "Wird geladen"
 
-#: panels_devices.cpp:1594
+#: panels_devices.cpp:1642
 msgid "Discharging"
 msgstr "Wird entladen"
 
-#: panels_devices.cpp:1596
+#: panels_devices.cpp:1644
 msgid "Fully charged"
 msgstr "Vollständig geladen"
 
-#: panels_devices.cpp:1597
+#: panels_devices.cpp:1645
 msgid "Not charging"
 msgstr "Wird nicht geladen"
 
-#: panels_devices.cpp:1631
+#: panels_devices.cpp:1679
 msgid "Power Saving"
 msgstr "Energiesparen"
 
-#: panels_devices.cpp:1632
+#: panels_devices.cpp:1680
 msgid "Dim Screen"
 msgstr "Bildschirm abdunkeln"
 
-#: panels_devices.cpp:1632
+#: panels_devices.cpp:1680
 msgid "Reduces brightness after a short time of inactivity"
 msgstr "Verringert die Helligkeit nach kurzer Inaktivität"
 
-#: panels_devices.cpp:1633
+#: panels_devices.cpp:1681
 msgid "Screen Blank"
 msgstr "Bildschirm ausschalten"
 
-#: panels_devices.cpp:1637
+#: panels_devices.cpp:1685
 msgid "Turns the screen off after this much inactivity"
 msgstr "Schaltet den Bildschirm nach dieser Inaktivitätsdauer aus"
 
-#: panels_devices.cpp:1638
+#: panels_devices.cpp:1686
 msgid "Automatic Power Saver"
 msgstr "Automatischer Energiesparmodus"
 
-#: panels_devices.cpp:1639
+#: panels_devices.cpp:1687
 msgid "Turns on power saver mode when the battery is low"
 msgstr "Schaltet den Energiesparmodus ein, wenn die Batterie schwach ist"
 
-#: panels_devices.cpp:1640
+#: panels_devices.cpp:1688
 msgid "Suspend & Power Button"
 msgstr "Ruhezustand und Ein-/Aus-Taste"
 
-#: panels_devices.cpp:1641
+#: panels_devices.cpp:1689
 msgid "Automatic Suspend on Battery"
 msgstr "Automatischer Ruhezustand im Batteriebetrieb"
 
-#: panels_devices.cpp:1642
+#: panels_devices.cpp:1690
 msgid "Automatic Suspend When Plugged In"
 msgstr "Automatischer Ruhezustand bei Netzbetrieb"
 
-#: panels_devices.cpp:1643
+#: panels_devices.cpp:1691
 msgid "Power Button Behavior"
 msgstr "Verhalten der Ein-/Aus-Taste"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Hibernate"
 msgstr "Tiefschlaf"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Power Off"
 msgstr "Ausschalten"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1692
 msgid "Suspend"
 msgstr "Ruhezustand"
 
-#: panels_devices.cpp:1646
+#: panels_devices.cpp:1694
 msgid "Show Battery Percentage"
 msgstr "Batterie in Prozent anzeigen"
 
-#: panels_devices.cpp:1647
+#: panels_devices.cpp:1695
 msgid "In the top bar"
 msgstr "In der Menüleiste"
 
-#: panels_devices.cpp:1667
+#: panels_devices.cpp:1715
 msgid "This computer runs on external power."
 msgstr "Dieser Computer läuft im Netzbetrieb."
 
-#: panels_devices.cpp:1672
+#: panels_devices.cpp:1720
 msgid "Percentage"
 msgstr "Prozent"
 
-#: panels_devices.cpp:1676
+#: panels_devices.cpp:1724
 msgid " remaining"
 msgstr " verbleibend"
 
-#: panels_devices.cpp:1700
+#: panels_devices.cpp:1748
 msgid "Battery Health"
 msgstr "Batteriezustand"
 
-#: panels_devices.cpp:1702
+#: panels_devices.cpp:1750
 msgid "Charge Cycles"
 msgstr "Ladezyklen"
 
-#: panels_devices.cpp:1705
+#: panels_devices.cpp:1753
 msgid "Preserve Battery Health"
 msgstr "Batteriezustand schonen"
 
-#: panels_devices.cpp:1710
+#: panels_devices.cpp:1758
 msgid "Stops charging before full to slow battery wear"
 msgstr "Beendet das Laden vor dem Erreichen von 100 %, um den Batterieverschleiß zu verlangsamen"
 
-#: panels_devices.cpp:1751
+#: panels_devices.cpp:1799
 msgid "Profiles"
 msgstr "Profile"
 
-#: panels_devices.cpp:1759
+#: panels_devices.cpp:1807
 msgid "Profile"
 msgstr "Profil"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Balanced"
 msgstr "Ausgewogen"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Performance"
 msgstr "Leistung"
 
-#: panels_devices.cpp:1772
+#: panels_devices.cpp:1820
 msgid "Power Saver"
 msgstr "Energiesparmodus"
 
-#: panels_devices.cpp:1773
+#: panels_devices.cpp:1821
 msgid "Reduced performance and power usage"
 msgstr "Reduzierte Leistung und reduzierter Energieverbrauch"
 
-#: panels_devices.cpp:1774
+#: panels_devices.cpp:1822
 msgid "Standard performance and power usage"
 msgstr "Standardleistung und Standardenergieverbrauch"
 
-#: panels_devices.cpp:1775
+#: panels_devices.cpp:1823
 msgid "High performance and power usage"
 msgstr "Hohe Leistung und hoher Energieverbrauch"
 
-#: panels_devices.cpp:1781
+#: panels_devices.cpp:1829
 msgid "Couldn't change the power mode"
 msgstr "Der Energiemodus konnte nicht geändert werden"
 
-#: panels_devices.cpp:1799
+#: panels_devices.cpp:1847
 msgid "No power modes available."
 msgstr "Keine Energiemodi verfügbar."
 
-#: panels_devices.cpp:1799
+#: panels_devices.cpp:1847
 msgid "Power Mode"
 msgstr "Energiemodus"
 
-#: panels_devices.cpp:1801
+#: panels_devices.cpp:1849
 msgid "Devices"
 msgstr "Geräte"
 
@@ -6759,11 +6767,11 @@ msgstr "Gesperrt oder nicht beschreibbar"
 msgid "Read-only mode"
 msgstr "Schreibgeschützter Modus"
 
-#: ui.cpp:484
+#: ui.cpp:730
 msgid "Read-only mode — system settings will not be changed"
 msgstr "Schreibgeschützter Modus – Systemeinstellungen werden nicht geändert"
 
-#: ui.cpp:556
+#: ui.cpp:802
 msgid "No Results"
 msgstr "Keine Ergebnisse"
 
