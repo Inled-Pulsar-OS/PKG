@@ -2,9 +2,10 @@
 """
 FlyDrop Command Line & Application Launcher
 Usage:
-  flydrop send <file1> [file2...]
-  flydrop text "message"
-  flydrop settings
+  flydrop                      open the FlyDrop page of the Control Center
+  flydrop send [file1 ...]     same, with the files ready to be sent
+  flydrop text "message"       same, with the text ready to be sent
+  flydrop settings             the FlyDrop settings page
   flydrop list
   flydrop scan
   flydrop daemon
@@ -36,6 +37,71 @@ def get_dbus_iface():
         return dbus.Interface(proxy, "es.pulsaros.FlyDrop")
     except Exception:
         return None
+
+
+SHELL_BUS = "es.pulsaros.FlyDrop.Shell"
+SHELL_PATH = "/es/pulsaros/FlyDrop/Shell"
+
+
+def _ensure_daemon():
+    iface = get_dbus_iface()
+    if not iface:
+        try:
+            subprocess.Popen(["flydrop-daemon"])
+            import time
+            time.sleep(0.5)
+            iface = get_dbus_iface()
+        except Exception:
+            pass
+    return iface
+
+
+def _shell_open(page, paths, text):
+    """Ask the Control Center extension directly (when the daemon cannot be
+    reached). True when it took the call."""
+    try:
+        bus = dbus.SessionBus()
+        if not bus.name_has_owner(SHELL_BUS):
+            return False
+        proxy = bus.get_object(SHELL_BUS, SHELL_PATH)
+        dbus.Interface(proxy, SHELL_BUS).Open(page, dbus.Array(paths, signature="s"), text, timeout=10)
+        return True
+    except Exception:
+        return False
+
+
+def open_ui(page, paths=None, text=""):
+    """The one way every command shows the FlyDrop UI: the FlyDrop page of the
+    Control Center (through the daemon, which calls the extension). The GTK
+    dialog is only the fallback when the extension is not running."""
+    paths = list(paths or [])
+    iface = _ensure_daemon()
+    if iface:
+        try:
+            if page == "settings":
+                iface.OpenSettingsDialog()
+            elif text:
+                iface.SendTextUI(text)
+            elif paths:
+                iface.OpenSendDialog(json.dumps(paths))
+            else:
+                iface.OpenSend()
+            return
+        except Exception:
+            pass
+    if _shell_open(page, paths, text):
+        return
+    script = "settings_dialog.py" if page == "settings" else "send_dialog.py"
+    ui_script = os.path.join(pkg_root, "ui", script)
+    if not os.path.exists(ui_script):
+        ui_script = "/usr/share/flydrop/ui/" + script
+    cmd = [sys.executable, ui_script]
+    if page != "settings":
+        if paths:
+            cmd += ["--files", json.dumps(paths)]
+        elif text:
+            cmd += ["--text", text]
+    subprocess.Popen(cmd)
 
 
 def main():
@@ -86,23 +152,12 @@ def main():
 
     args = parser.parse_args()
 
-    if not args.command or args.command == "settings":
-        iface = get_dbus_iface()
-        if not iface:
-            try:
-                subprocess.Popen(["flydrop-daemon"])
-                import time
-                time.sleep(0.5)
-                iface = get_dbus_iface()
-            except Exception:
-                pass
-        if iface:
-            iface.OpenSettingsDialog()
-        else:
-            ui_script = os.path.join(pkg_root, "ui", "settings_dialog.py")
-            if not os.path.exists(ui_script):
-                ui_script = "/usr/share/flydrop/ui/settings_dialog.py"
-            subprocess.Popen([sys.executable, ui_script])
+    if not args.command:
+        open_ui("send")
+        return
+
+    if args.command == "settings":
+        open_ui("settings")
         return
 
     if args.command == "daemon":
@@ -115,22 +170,7 @@ def main():
 
     if args.command == "send":
         if not args.files:
-            iface = get_dbus_iface()
-            if not iface:
-                try:
-                    subprocess.Popen(["flydrop-daemon"])
-                    import time
-                    time.sleep(0.5)
-                    iface = get_dbus_iface()
-                except Exception:
-                    pass
-            if iface:
-                iface.OpenSendDialog("")
-            else:
-                ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
-                if not os.path.exists(ui_script):
-                    ui_script = "/usr/share/flydrop/ui/send_dialog.py"
-                subprocess.Popen([sys.executable, ui_script])
+            open_ui("send")
             return
 
         valid_files = [os.path.abspath(f) for f in args.files if os.path.exists(f)]
@@ -138,49 +178,27 @@ def main():
             print(_("Error: none of the specified files exist."))
             sys.exit(1)
 
-        iface = get_dbus_iface()
-        if not iface:
-            try:
-                subprocess.Popen(["flydrop-daemon"])
-                import time
-                time.sleep(0.5)
-                iface = get_dbus_iface()
-            except Exception:
-                pass
-
-        if not iface:
-            ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
-            if not os.path.exists(ui_script):
-                ui_script = "/usr/share/flydrop/ui/send_dialog.py"
-            subprocess.Popen([sys.executable, ui_script, "--files", json.dumps(valid_files)])
-            return
-
         if args.to:
+            iface = _ensure_daemon()
+            if not iface:
+                sys.exit(1)
             print(ngettext("Sending {count} file to {target}...", "Sending {count} files to {target}...", len(valid_files)).format(count=len(valid_files), target=args.to))
             iface.SendFiles(args.to, json.dumps(valid_files))
         else:
-            iface.OpenSendDialog(json.dumps(valid_files))
+            open_ui("send", paths=valid_files)
         return
 
     if args.command == "text":
-        iface = get_dbus_iface()
-        if not iface:
-            sys.exit(1)
-
         if args.to:
+            iface = _ensure_daemon()
+            if not iface:
+                sys.exit(1)
             print(_("Sending text to {target}...").format(target=args.to))
             iface.SendText(args.to, args.content)
         else:
-            # Opens the FlyDrop page of the Control Center with the text ready
-            # (the daemon falls back to the GTK dialog when the shell
-            # extension is not running).
-            try:
-                iface.SendTextUI(args.content)
-            except Exception:
-                ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
-                if not os.path.exists(ui_script):
-                    ui_script = "/usr/share/flydrop/ui/send_dialog.py"
-                subprocess.Popen([sys.executable, ui_script, "--text", args.content])
+            # The FlyDrop page of the Control Center with the text ready (the
+            # GTK dialog only when the extension is not running).
+            open_ui("send", text=args.content)
         return
 
     if args.command == "list":

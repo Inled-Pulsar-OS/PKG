@@ -2,10 +2,15 @@
 Name=FlyDrop
 GenericName=File Transfer
 Comment=Send and receive files seamlessly across devices with AirDrop & LocalSend protocol
-Exec=/usr/bin/flydrop settings
+Exec=/usr/bin/flydrop
 Icon=flydrop
 Terminal=false
 Type=Application
 Categories=Network;FileTransfer;Utility;
 Keywords=airdrop;localsend;share;files;transfer;flydrop;send;receive;
 StartupNotify=true
+Actions=Settings;
+
+[Desktop Action Settings]
+Name=Settings
+Exec=/usr/bin/flydrop settings

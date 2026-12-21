@@ -401,13 +401,23 @@ class FlyDropDaemon:
                 iface.Open(
                     page, dbus.Array(paths, signature="s"), text or "",
                     reply_handler=lambda: None,
-                    error_handler=lambda e: self._gtk_fallback(page, paths, text, e),
-                    timeout=5,
+                    error_handler=lambda e: self._shell_open_failed(page, paths, text, e),
+                    timeout=10,
                 )
                 return True
             except Exception as e:
                 logger.warning("Shell UI call failed (%s), using the GTK dialog", e)
         return self._gtk_fallback(page, paths, text)
+
+    def _shell_open_failed(self, page, paths, text, error):
+        """The Control Center did not answer Open(). While its name is still
+        owned the widget is there (just slow or busy): a GTK dialog on top of it
+        would be the very duplicate this avoids, so only a vanished extension
+        gets the fallback."""
+        if self.shell_ui_available():
+            logger.warning("Shell UI Open(%s) failed (%s) but the extension is running: no GTK dialog", page, error)
+            return
+        self._gtk_fallback(page, paths, text, error)
 
     def _gtk_fallback(self, page, paths, text, error=None):
         if error is not None:

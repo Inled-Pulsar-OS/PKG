@@ -16,199 +16,199 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:253
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:246
 msgid "Not running"
 msgstr "Arrêté"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:255
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:248
 msgid "Waiting for you"
 msgstr "En attente de votre réponse"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:257
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:549
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:250
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:638
 msgid "Receiving off"
 msgstr "Réception désactivée"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:259
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:540
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:623
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:252
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:629
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:716
 msgid "FlyDrop"
 msgstr "FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:344
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:353
 msgid "wants to send you {summary} ({size})"
 msgstr "souhaite vous envoyer {summary} ({size})"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:385
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:603
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:394
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:696
 msgid "Text from {sender}"
 msgstr "Texte de {sender}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:389
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:606
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:398
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:699
 msgid "Copy"
 msgstr "Copier"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:409
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:477
 msgid "Choose files to send"
 msgstr "Choisir les fichiers à envoyer"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:416
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:466
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:490
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:544
 msgid "The file chooser is not available"
 msgstr "Le sélecteur de fichiers n’est pas disponible"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:438
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:510
 msgid "Could not send"
 msgstr "Échec de l’envoi"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:543
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:632
 msgid "The FlyDrop service is not running."
 msgstr "Le service FlyDrop n’est pas en cours d’exécution."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:544
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:633
 msgid "Start FlyDrop"
 msgstr "Démarrer FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:548
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:637
 msgid "Visible as {name}"
 msgstr "Visible sous le nom {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:570
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:656
+msgid "Send Files…"
+msgstr "Envoyer des fichiers…"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:658
+msgid "Send Text or Clipboard"
+msgstr "Envoyer du texte ou le presse-papiers"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:664
 msgid "{count} file ready. Choose a device."
 msgid_plural "{count} files ready. Choose a device."
 msgstr[0] "{count} fichier prêt. Choisissez un appareil."
 msgstr[1] "{count} fichiers prêts. Choisissez un appareil."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:572
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:666
 msgid "Text ready ({count} character). Choose a device."
 msgid_plural "Text ready ({count} characters). Choose a device."
 msgstr[0] "Texte prêt ({count} caractère). Choisissez un appareil."
 msgstr[1] "Texte prêt ({count} caractères). Choisissez un appareil."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:597
-msgid "Send Files…"
-msgstr "Envoyer des fichiers…"
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:674
+msgid "Clear"
+msgstr "Effacer"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:599
-msgid "Send Text or Clipboard"
-msgstr "Envoyer du texte ou le presse-papiers"
-
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:608
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:701
 msgid "Copied"
 msgstr "Copié"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:116
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:134
 msgid "Not installed"
 msgstr "Non installé"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:118
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:209
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:224
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:136
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:265
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:280
 msgid "Connecting…"
 msgstr "Connexion…"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:120
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:222
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:138
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:278
 msgid "Casting"
 msgstr "Diffusion en cours"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:124
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:142
 msgid "Not connected"
 msgstr "Non connecté"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:165
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:205
 msgid "Could not start casting"
 msgstr "Impossible de démarrer la diffusion"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:200
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:256
 msgid "FlyPlay"
 msgstr "FlyPlay"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:203
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:259
 msgid "FlyPlay is not installed"
 msgstr "FlyPlay n’est pas installé"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:211
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:267
 msgid "Casting to {name}"
 msgstr "Diffusion vers {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:214
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:270
 msgid "Devices"
 msgstr "Appareils"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:240
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:296
 msgid "Stop Casting"
 msgstr "Arrêter la diffusion"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:242
-msgid "Search again"
-msgstr "Rechercher à nouveau"
-
-#: usr/bin/flydrop:62
+#: usr/bin/flydrop:128
 msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
 msgstr "FlyDrop - LocalSend et AirDrop pour Pulsar OS"
 
-#: usr/bin/flydrop:66
+#: usr/bin/flydrop:132
 msgid "Send files or clipboard"
 msgstr "Envoyer des fichiers ou le presse-papiers"
 
-#: usr/bin/flydrop:67
+#: usr/bin/flydrop:133
 msgid "Paths of the files to send (optional)"
 msgstr "Chemins des fichiers à envoyer (facultatif)"
 
-#: usr/bin/flydrop:68 usr/bin/flydrop:73
+#: usr/bin/flydrop:134 usr/bin/flydrop:139
 msgid "IP or ID of the recipient (optional)"
 msgstr "IP ou ID du destinataire (facultatif)"
 
-#: usr/bin/flydrop:71
+#: usr/bin/flydrop:137
 msgid "Send text"
 msgstr "Envoyer du texte"
 
-#: usr/bin/flydrop:72
+#: usr/bin/flydrop:138
 msgid "Text to send"
 msgstr "Texte à envoyer"
 
-#: usr/bin/flydrop:76
+#: usr/bin/flydrop:142
 msgid "Open the settings window"
 msgstr "Ouvrir la fenêtre des réglages"
 
-#: usr/bin/flydrop:79
+#: usr/bin/flydrop:145
 msgid "List detected devices"
 msgstr "Lister les appareils détectés"
 
-#: usr/bin/flydrop:82
+#: usr/bin/flydrop:148
 msgid "Scan the local network"
 msgstr "Analyser le réseau local"
 
-#: usr/bin/flydrop:85
+#: usr/bin/flydrop:151
 msgid "Run the daemon in the foreground"
 msgstr "Exécuter le démon au premier plan"
 
-#: usr/bin/flydrop:138
+#: usr/bin/flydrop:178
 msgid "Error: none of the specified files exist."
 msgstr "Erreur : aucun des fichiers indiqués n’existe."
 
-#: usr/bin/flydrop:159
+#: usr/bin/flydrop:185
 #, python-brace-format
 msgid "Sending {count} file to {target}..."
 msgid_plural "Sending {count} files to {target}..."
 msgstr[0] "Envoi de {count} fichier à {target}…"
 msgstr[1] "Envoi de {count} fichiers à {target}…"
 
-#: usr/bin/flydrop:171
+#: usr/bin/flydrop:196
 #, python-brace-format
 msgid "Sending text to {target}..."
 msgstr "Envoi du texte à {target}…"
 
-#: usr/bin/flydrop:192
+#: usr/bin/flydrop:210
 #, python-brace-format
 msgid "--- FlyDrop / LocalSend device detected ({count}) ---"
 msgid_plural "--- FlyDrop / LocalSend devices detected ({count}) ---"
 msgstr[0] "--- Appareil FlyDrop / LocalSend détecté ({count}) ---"
 msgstr[1] "--- Appareils FlyDrop / LocalSend détectés ({count}) ---"
 
-#: usr/bin/flydrop:203
+#: usr/bin/flydrop:221
 msgid "Network scan started via UDP multicast..."
 msgstr "Analyse du réseau lancée via multidiffusion UDP…"
 
@@ -223,6 +223,10 @@ msgstr "Envoyez et recevez des fichiers entre vos appareils grâce aux protocole
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:10
 msgid "airdrop;localsend;share;files;transfer;flydrop;send;receive;"
 msgstr "airdrop;localsend;partager;fichiers;transfert;flydrop;envoyer;recevoir;"
+
+#: usr/share/applications/es.pulsaros.FlyDrop.desktop:15
+msgid "Settings"
+msgstr "Réglages"
 
 #: usr/share/flydrop/daemon/flydrop_daemon.py:70
 #: usr/share/flydrop/ui/transfer_window.py:331
@@ -255,18 +259,18 @@ msgstr "Réglages…"
 msgid "Quit"
 msgstr "Quitter"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:460
-#: usr/share/flydrop/daemon/flydrop_daemon.py:611
+#: usr/share/flydrop/daemon/flydrop_daemon.py:470
+#: usr/share/flydrop/daemon/flydrop_daemon.py:621
 msgid "LocalSend device"
 msgstr "Appareil LocalSend"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:462
+#: usr/share/flydrop/daemon/flydrop_daemon.py:472
 msgid "File"
 msgstr "Fichier"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:524
-#: usr/share/flydrop/daemon/flydrop_daemon.py:675
-#: usr/share/flydrop/daemon/flydrop_daemon.py:764
+#: usr/share/flydrop/daemon/flydrop_daemon.py:534
+#: usr/share/flydrop/daemon/flydrop_daemon.py:685
+#: usr/share/flydrop/daemon/flydrop_daemon.py:774
 #: usr/share/flydrop/ui/send_dialog.py:288
 #: usr/share/flydrop/ui/settings_dialog.py:205
 #: usr/share/flydrop/ui/transfer_window.py:424
@@ -274,22 +278,22 @@ msgstr "Fichier"
 msgid "Device"
 msgstr "Appareil"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:524
+#: usr/share/flydrop/daemon/flydrop_daemon.py:534
 msgid "Remote device"
 msgstr "Appareil distant"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:525
+#: usr/share/flydrop/daemon/flydrop_daemon.py:535
 msgid "Receiving files..."
 msgstr "Réception des fichiers…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:676
+#: usr/share/flydrop/daemon/flydrop_daemon.py:686
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fichier"
 msgstr[1] "{count} fichiers"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:765
+#: usr/share/flydrop/daemon/flydrop_daemon.py:775
 #, python-brace-format
 msgid "Text ({count} character)"
 msgid_plural "Text ({count} characters)"
@@ -648,3 +652,6 @@ msgstr "Rechercher des appareils…"
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:90
 msgid "Open FlyDrop device selector"
 msgstr "Ouvrir le sélecteur d’appareils FlyDrop"
+
+#~ msgid "Search again"
+#~ msgstr "Rechercher à nouveau"
