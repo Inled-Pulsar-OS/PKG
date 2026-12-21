@@ -398,6 +398,11 @@ class LocalSendServer:
                         self._send_error(400, "No files in prepare-upload")
                         return
 
+                    if not outer.config.get_value("discovery_enabled", True):
+                        logger.info("Receiving is switched off, refusing the transfer from '%s'", sender_info.get("alias"))
+                        self._send_error(403, "Receiving is disabled")
+                        return
+
                     outer.discovery_service.add_or_update_device(sender_info, self.client_address[0])
 
                     session_id = str(uuid.uuid4())

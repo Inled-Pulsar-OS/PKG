@@ -10,11 +10,142 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ru\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:253
+msgid "Not running"
+msgstr "Не запущено"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:255
+msgid "Waiting for you"
+msgstr "Ожидает вашего ответа"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:257
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:549
+msgid "Receiving off"
+msgstr "Приём выключен"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:259
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:540
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:623
+msgid "FlyDrop"
+msgstr "FlyDrop"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:344
+msgid "wants to send you {summary} ({size})"
+msgstr "хочет отправить вам {summary} ({size})"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:385
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:603
+msgid "Text from {sender}"
+msgstr "Текст от {sender}"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:389
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:606
+msgid "Copy"
+msgstr "Копировать"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:409
+msgid "Choose files to send"
+msgstr "Выберите файлы для отправки"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:416
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:466
+msgid "The file chooser is not available"
+msgstr "Выбор файлов недоступен"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:438
+msgid "Could not send"
+msgstr "Не удалось отправить"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:543
+msgid "The FlyDrop service is not running."
+msgstr "Служба FlyDrop не запущена."
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:544
+msgid "Start FlyDrop"
+msgstr "Запустить FlyDrop"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:548
+msgid "Visible as {name}"
+msgstr "Видимое имя: {name}"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:570
+msgid "{count} file ready. Choose a device."
+msgid_plural "{count} files ready. Choose a device."
+msgstr[0] "{count} файл готов. Выберите устройство."
+msgstr[1] "{count} файла готово. Выберите устройство."
+msgstr[2] "{count} файлов готово. Выберите устройство."
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:572
+msgid "Text ready ({count} character). Choose a device."
+msgid_plural "Text ready ({count} characters). Choose a device."
+msgstr[0] "Текст готов ({count} символ). Выберите устройство."
+msgstr[1] "Текст готов ({count} символа). Выберите устройство."
+msgstr[2] "Текст готов ({count} символов). Выберите устройство."
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:597
+msgid "Send Files…"
+msgstr "Отправить файлы…"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:599
+msgid "Send Text or Clipboard"
+msgstr "Отправить текст или буфер обмена"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:608
+msgid "Copied"
+msgstr "Скопировано"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:116
+msgid "Not installed"
+msgstr "Не установлено"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:118
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:209
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:224
+msgid "Connecting…"
+msgstr "Подключение…"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:120
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:222
+msgid "Casting"
+msgstr "Трансляция"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:124
+msgid "Not connected"
+msgstr "Не подключено"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:165
+msgid "Could not start casting"
+msgstr "Не удалось начать трансляцию"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:200
+msgid "FlyPlay"
+msgstr "FlyPlay"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:203
+msgid "FlyPlay is not installed"
+msgstr "FlyPlay не установлен"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:211
+msgid "Casting to {name}"
+msgstr "Трансляция на {name}"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:214
+msgid "Devices"
+msgstr "Устройства"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:240
+msgid "Stop Casting"
+msgstr "Остановить трансляцию"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:242
+msgid "Search again"
+msgstr "Искать снова"
 
 #: usr/bin/flydrop:62
 msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
@@ -73,7 +204,7 @@ msgstr[2] "Отправка файлов ({count}) на {target}..."
 msgid "Sending text to {target}..."
 msgstr "Отправка текста на {target}..."
 
-#: usr/bin/flydrop:186
+#: usr/bin/flydrop:192
 #, python-brace-format
 msgid "--- FlyDrop / LocalSend device detected ({count}) ---"
 msgid_plural "--- FlyDrop / LocalSend devices detected ({count}) ---"
@@ -81,13 +212,9 @@ msgstr[0] "--- Найдено устройство FlyDrop / LocalSend ({count})
 msgstr[1] "--- Найдено устройства FlyDrop / LocalSend ({count}) ---"
 msgstr[2] "--- Найдено устройств FlyDrop / LocalSend ({count}) ---"
 
-#: usr/bin/flydrop:197
+#: usr/bin/flydrop:203
 msgid "Network scan started via UDP multicast..."
 msgstr "Сканирование сети запущено через UDP multicast..."
-
-#: usr/share/applications/es.pulsaros.FlyDrop.desktop:2
-msgid "FlyDrop"
-msgstr "FlyDrop"
 
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:3
 msgid "File Transfer"
@@ -101,48 +228,49 @@ msgstr "Отправляйте и получайте файлы между ус�
 msgid "airdrop;localsend;share;files;transfer;flydrop;send;receive;"
 msgstr "airdrop;localsend;поделиться;файлы;передача;flydrop;отправить;получить;share;files;"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:62
+#: usr/share/flydrop/daemon/flydrop_daemon.py:70
 #: usr/share/flydrop/ui/transfer_window.py:331
 msgid "no data"
 msgstr "нет данных"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:63
+#: usr/share/flydrop/daemon/flydrop_daemon.py:71
 msgid "No data from the device. Is the phone screen on?"
 msgstr "Нет данных от устройства. Экран телефона включён?"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:317
+#: usr/share/flydrop/daemon/flydrop_daemon.py:325
 #: usr/share/flydrop/ui/send_dialog.py:60
 #: usr/share/flydrop/ui/send_dialog.py:77
 msgid "Send..."
 msgstr "Отправить..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:324
+#: usr/share/flydrop/daemon/flydrop_daemon.py:332
 msgid "Receive without asking"
 msgstr "Принимать без запроса"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:333
+#: usr/share/flydrop/daemon/flydrop_daemon.py:341
 msgid "Open Downloads"
 msgstr "Открыть «Загрузки»"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:338
+#: usr/share/flydrop/daemon/flydrop_daemon.py:346
 msgid "Settings..."
 msgstr "Настройки..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:346
+#: usr/share/flydrop/daemon/flydrop_daemon.py:354
 msgid "Quit"
 msgstr "Завершить"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:414
+#: usr/share/flydrop/daemon/flydrop_daemon.py:460
+#: usr/share/flydrop/daemon/flydrop_daemon.py:611
 msgid "LocalSend device"
 msgstr "Устройство LocalSend"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:416
+#: usr/share/flydrop/daemon/flydrop_daemon.py:462
 msgid "File"
 msgstr "Файл"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:473
-#: usr/share/flydrop/daemon/flydrop_daemon.py:610
-#: usr/share/flydrop/daemon/flydrop_daemon.py:699
+#: usr/share/flydrop/daemon/flydrop_daemon.py:524
+#: usr/share/flydrop/daemon/flydrop_daemon.py:675
+#: usr/share/flydrop/daemon/flydrop_daemon.py:764
 #: usr/share/flydrop/ui/send_dialog.py:288
 #: usr/share/flydrop/ui/settings_dialog.py:205
 #: usr/share/flydrop/ui/transfer_window.py:424
@@ -150,15 +278,15 @@ msgstr "Файл"
 msgid "Device"
 msgstr "Устройство"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:473
+#: usr/share/flydrop/daemon/flydrop_daemon.py:524
 msgid "Remote device"
 msgstr "Удалённое устройство"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:474
+#: usr/share/flydrop/daemon/flydrop_daemon.py:525
 msgid "Receiving files..."
 msgstr "Получение файлов..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:611
+#: usr/share/flydrop/daemon/flydrop_daemon.py:676
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
@@ -166,7 +294,7 @@ msgstr[0] "{count} файл"
 msgstr[1] "{count} файла"
 msgstr[2] "{count} файлов"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:700
+#: usr/share/flydrop/daemon/flydrop_daemon.py:765
 #, python-brace-format
 msgid "Text ({count} character)"
 msgid_plural "Text ({count} characters)"
@@ -174,39 +302,39 @@ msgstr[0] "Текст ({count} символ)"
 msgstr[1] "Текст ({count} символа)"
 msgstr[2] "Текст ({count} символов)"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:586
+#: usr/share/flydrop/daemon/localsend_protocol.py:591
 msgid "Transfer completed"
 msgstr "Передача завершена"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:599
+#: usr/share/flydrop/daemon/localsend_protocol.py:604
 #, python-brace-format
 msgid "No data from the device for {seconds} s. Is the phone screen on?"
 msgstr "Нет данных от устройства в течение {seconds} с. Экран телефона включён?"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:621
+#: usr/share/flydrop/daemon/localsend_protocol.py:626
 msgid "Transfer cancelled"
 msgstr "Передача отменена"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:676
+#: usr/share/flydrop/daemon/localsend_protocol.py:681
 msgid "There are no valid files to send"
 msgstr "Нет подходящих файлов для отправки"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:766
-#: usr/share/flydrop/daemon/localsend_protocol.py:939
+#: usr/share/flydrop/daemon/localsend_protocol.py:771
+#: usr/share/flydrop/daemon/localsend_protocol.py:944
 msgid "The recipient declined the transfer"
 msgstr "Получатель отклонил передачу"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:776
-#: usr/share/flydrop/daemon/localsend_protocol.py:947
+#: usr/share/flydrop/daemon/localsend_protocol.py:781
+#: usr/share/flydrop/daemon/localsend_protocol.py:952
 #, python-brace-format
 msgid "Could not connect to {address}"
 msgstr "Не удалось подключиться к {address}"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:843
+#: usr/share/flydrop/daemon/localsend_protocol.py:848
 msgid "All files were sent successfully"
 msgstr "Все файлы успешно отправлены"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:981
+#: usr/share/flydrop/daemon/localsend_protocol.py:986
 msgid "Text sent successfully"
 msgstr "Текст успешно отправлен"
 

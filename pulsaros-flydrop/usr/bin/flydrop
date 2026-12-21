@@ -171,10 +171,16 @@ def main():
             print(_("Sending text to {target}...").format(target=args.to))
             iface.SendText(args.to, args.content)
         else:
-            ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
-            if not os.path.exists(ui_script):
-                ui_script = "/usr/share/flydrop/ui/send_dialog.py"
-            subprocess.Popen([sys.executable, ui_script, "--text", args.content])
+            # Opens the FlyDrop page of the Control Center with the text ready
+            # (the daemon falls back to the GTK dialog when the shell
+            # extension is not running).
+            try:
+                iface.SendTextUI(args.content)
+            except Exception:
+                ui_script = os.path.join(pkg_root, "ui", "send_dialog.py")
+                if not os.path.exists(ui_script):
+                    ui_script = "/usr/share/flydrop/ui/send_dialog.py"
+                subprocess.Popen([sys.executable, ui_script, "--text", args.content])
         return
 
     if args.command == "list":

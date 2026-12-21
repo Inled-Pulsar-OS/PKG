@@ -145,6 +145,12 @@ class DeviceDiscovery:
         if not self._tx_socket:
             return
 
+        # Receiving switched off: do not advertise ourselves or answer scans
+        # (scan queries, is_announcement=False, still go out so the nearby
+        # list keeps working).
+        if is_announcement and not self.config.get_value("discovery_enabled", True):
+            return
+
         try:
             if target_ip and target_port:
                 self._tx_socket.sendto(data, (target_ip, int(target_port)))

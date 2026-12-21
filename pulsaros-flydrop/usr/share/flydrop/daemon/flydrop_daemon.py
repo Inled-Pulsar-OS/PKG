@@ -55,6 +55,14 @@ DBUS_SERVICE_NAME = "es.pulsaros.FlyDrop"
 DBUS_OBJECT_PATH = "/es/pulsaros/FlyDrop"
 DBUS_INTERFACE_NAME = "es.pulsaros.FlyDrop"
 
+# The Control Center widget (GNOME Shell extension macos-control-centre-lg) owns
+# this name while it is running. It is how the daemon knows that the UI (send,
+# settings, incoming prompt, received text) can be shown inside the shell; when
+# nobody owns it the old GTK dialogs are launched instead.
+SHELL_UI_BUS_NAME = "es.pulsaros.FlyDrop.Shell"
+SHELL_UI_OBJECT_PATH = "/es/pulsaros/FlyDrop/Shell"
+SHELL_UI_INTERFACE = "es.pulsaros.FlyDrop.Shell"
+
 # Deteccion de corte: si una sesion en curso no ve bytes durante
 # STALL_WARN_S s, la UI muestra 'sin datos' (el corte duro a los
 # STALL_ABORT_S s del protocolo lo hace el servidor).
@@ -196,34 +204,30 @@ class FlyDropDBusService(dbus.service.Object):
 
     @dbus.service.method(DBUS_INTERFACE_NAME, in_signature="s", out_signature="b")
     def OpenSendDialog(self, file_paths_json):
-        ui_script = os.path.join(BASE_DIR, "ui", "send_dialog.py")
-        if not os.path.exists(ui_script):
-            ui_script = "/usr/share/flydrop/ui/send_dialog.py"
         try:
-            cmd = [sys.executable, ui_script]
-            if file_paths_json and file_paths_json.strip() and file_paths_json != "[]":
-                cmd.extend(["--files", file_paths_json])
-            subprocess.Popen(cmd, env=get_gui_env())
-            return True
-        except Exception as e:
-            logger.error(f"Error opening Send Dialog: {e}")
-            return False
+            paths = json.loads(file_paths_json) if file_paths_json and file_paths_json.strip() else []
+        except Exception:
+            paths = []
+        return self.daemon.open_ui("send", paths=paths)
 
     @dbus.service.method(DBUS_INTERFACE_NAME, out_signature="b")
     def OpenSend(self):
-        return self.OpenSendDialog("")
+        return self.daemon.open_ui("send")
+
+    @dbus.service.method(DBUS_INTERFACE_NAME, in_signature="as", out_signature="b")
+    def SendFilesUI(self, paths):
+        """Open the FlyDrop page with these files ready to be sent (the user
+        then picks the recipient). Falls back to the GTK dialog."""
+        return self.daemon.open_ui("send", paths=[str(p) for p in paths])
+
+    @dbus.service.method(DBUS_INTERFACE_NAME, in_signature="s", out_signature="b")
+    def SendTextUI(self, text):
+        """Same for a piece of text."""
+        return self.daemon.open_ui("send", text=str(text))
 
     @dbus.service.method(DBUS_INTERFACE_NAME, out_signature="b")
     def OpenSettingsDialog(self):
-        ui_script = os.path.join(BASE_DIR, "ui", "settings_dialog.py")
-        if not os.path.exists(ui_script):
-            ui_script = "/usr/share/flydrop/ui/settings_dialog.py"
-        try:
-            subprocess.Popen([sys.executable, ui_script], env=get_gui_env())
-            return True
-        except Exception as e:
-            logger.error(f"Error opening Settings Dialog: {e}")
-            return False
+        return self.daemon.open_ui("settings")
 
     # Signals
     @dbus.service.signal(DBUS_INTERFACE_NAME, signature="s")
@@ -236,6 +240,10 @@ class FlyDropDBusService(dbus.service.Object):
 
     @dbus.service.signal(DBUS_INTERFACE_NAME, signature="ssss")
     def IncomingTransferRequest(self, session_id, sender_alias, files_summary, total_size_str):
+        pass
+
+    @dbus.service.signal(DBUS_INTERFACE_NAME, signature="ssss")
+    def TextReceived(self, session_id, sender_alias, text, sender_ip):
         pass
 
     @dbus.service.signal(DBUS_INTERFACE_NAME, signature="sdsss")
@@ -371,14 +379,55 @@ class FlyDropDaemon:
         self.config.set_value("auto_accept", new_val)
         logger.info(f"Auto-accept changed via indicator: {new_val}")
 
-    def _open_send(self):
-        ui_script = os.path.join(BASE_DIR, "ui", "send_dialog.py")
-        if not os.path.exists(ui_script):
-            ui_script = "/usr/share/flydrop/ui/send_dialog.py"
+    def shell_ui_available(self):
+        """True while the Control Center extension owns SHELL_UI_BUS_NAME."""
         try:
-            subprocess.Popen([sys.executable, ui_script], env=get_gui_env())
+            return bool(dbus.SessionBus().name_has_owner(SHELL_UI_BUS_NAME))
+        except Exception:
+            return False
+
+    def open_ui(self, page, paths=None, text=None):
+        """Show the FlyDrop UI ('send' or 'settings').
+
+        Preferred: the Control Center widget (a call to the shell extension).
+        If the extension is not running, or the call fails, the GTK dialog is
+        launched so nothing is lost. Returns False only when neither worked.
+        """
+        paths = [p for p in (paths or []) if p]
+        if self.shell_ui_available():
+            try:
+                proxy = dbus.SessionBus().get_object(SHELL_UI_BUS_NAME, SHELL_UI_OBJECT_PATH)
+                iface = dbus.Interface(proxy, SHELL_UI_INTERFACE)
+                iface.Open(
+                    page, dbus.Array(paths, signature="s"), text or "",
+                    reply_handler=lambda: None,
+                    error_handler=lambda e: self._gtk_fallback(page, paths, text, e),
+                    timeout=5,
+                )
+                return True
+            except Exception as e:
+                logger.warning("Shell UI call failed (%s), using the GTK dialog", e)
+        return self._gtk_fallback(page, paths, text)
+
+    def _gtk_fallback(self, page, paths, text, error=None):
+        if error is not None:
+            logger.warning("Shell UI did not answer (%s), using the GTK dialog", error)
+        script = "settings_dialog.py" if page == "settings" else "send_dialog.py"
+        ui_script = os.path.join(BASE_DIR, "ui", script)
+        if not os.path.exists(ui_script):
+            ui_script = "/usr/share/flydrop/ui/" + script
+        cmd = [sys.executable, ui_script]
+        if page != "settings":
+            if paths:
+                cmd.extend(["--files", json.dumps(paths)])
+            elif text:
+                cmd.extend(["--text", text])
+        try:
+            subprocess.Popen(cmd, env=get_gui_env())
+            return True
         except Exception as e:
-            logger.error(f"Error opening Send dialog: {e}")
+            logger.error(f"Error opening the {page} dialog: {e}")
+            return False
 
     def _open_downloads(self):
         dest = self.config.download_dir
@@ -388,13 +437,10 @@ class FlyDropDaemon:
             logger.error(f"Error opening downloads folder: {e}")
 
     def _open_settings(self):
-        ui_script = os.path.join(BASE_DIR, "ui", "settings_dialog.py")
-        if not os.path.exists(ui_script):
-            ui_script = "/usr/share/flydrop/ui/settings_dialog.py"
-        try:
-            subprocess.Popen([sys.executable, ui_script], env=get_gui_env())
-        except Exception as e:
-            logger.error(f"Error opening settings dialog: {e}")
+        self.open_ui("settings")
+
+    def _open_send(self):
+        self.open_ui("send")
 
     def _on_device_found(self, device):
         logger.info(f"Device found: {device.get('alias')} ({device.get('ip')}) [{device.get('deviceModel')}]")
@@ -449,7 +495,12 @@ class FlyDropDaemon:
                 size_str
             )
 
-        # Launch visual prompt dialog without showing GNOME system notifications
+        # The Control Center widget shows the request itself (inline in the
+        # FlyDrop page plus a notification with Accept / Decline) after the
+        # IncomingTransferRequest signal above; the GTK prompt is only the
+        # fallback when that extension is not running.
+        if self.shell_ui_available():
+            return
         prompt_script = os.path.join(BASE_DIR, "ui", "prompt_dialog.py")
         if not os.path.exists(prompt_script):
             prompt_script = "/usr/share/flydrop/ui/prompt_dialog.py"
@@ -549,7 +600,21 @@ class FlyDropDaemon:
                 first_meta.get("preview") is not None
             )
 
-            if is_text:
+            if is_text and self.shell_ui_available():
+                try:
+                    with open(last_file, "r", encoding="utf-8", errors="replace") as fh:
+                        content = fh.read(1024 * 1024)
+                    if self.dbus_service:
+                        GLib.idle_add(
+                            self.dbus_service.TextReceived,
+                            session.session_id,
+                            session.sender_info.get("alias", _("LocalSend device")),
+                            content,
+                            getattr(session, "sender_ip", "") or "",
+                        )
+                except Exception as e:
+                    logger.error(f"Error reading received text: {e}")
+            elif is_text:
                 text_script = os.path.join(BASE_DIR, "ui", "text_dialog.py")
                 if not os.path.exists(text_script):
                     text_script = "/usr/share/flydrop/ui/text_dialog.py"

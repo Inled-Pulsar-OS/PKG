@@ -10,11 +10,138 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:253
+msgid "Not running"
+msgstr "未运行"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:255
+msgid "Waiting for you"
+msgstr "正在等待你的回应"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:257
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:549
+msgid "Receiving off"
+msgstr "接收已关闭"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:259
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:540
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:623
+msgid "FlyDrop"
+msgstr "FlyDrop"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:344
+msgid "wants to send you {summary} ({size})"
+msgstr "想要向你发送 {summary}（{size}）"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:385
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:603
+msgid "Text from {sender}"
+msgstr "来自 {sender} 的文本"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:389
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:606
+msgid "Copy"
+msgstr "复制"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:409
+msgid "Choose files to send"
+msgstr "选择要发送的文件"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:416
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:466
+msgid "The file chooser is not available"
+msgstr "文件选择器不可用"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:438
+msgid "Could not send"
+msgstr "无法发送"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:543
+msgid "The FlyDrop service is not running."
+msgstr "FlyDrop 服务未运行。"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:544
+msgid "Start FlyDrop"
+msgstr "启动 FlyDrop"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:548
+msgid "Visible as {name}"
+msgstr "显示为 {name}"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:570
+msgid "{count} file ready. Choose a device."
+msgid_plural "{count} files ready. Choose a device."
+msgstr[0] "已准备好 {count} 个文件。请选择设备。"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:572
+msgid "Text ready ({count} character). Choose a device."
+msgid_plural "Text ready ({count} characters). Choose a device."
+msgstr[0] "文本已准备好（{count} 个字符）。请选择设备。"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:597
+msgid "Send Files…"
+msgstr "发送文件…"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:599
+msgid "Send Text or Clipboard"
+msgstr "发送文本或剪贴板"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:608
+msgid "Copied"
+msgstr "已复制"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:116
+msgid "Not installed"
+msgstr "未安装"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:118
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:209
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:224
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:120
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:222
+msgid "Casting"
+msgstr "正在投屏"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:124
+msgid "Not connected"
+msgstr "未连接"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:165
+msgid "Could not start casting"
+msgstr "无法开始投屏"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:200
+msgid "FlyPlay"
+msgstr "FlyPlay"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:203
+msgid "FlyPlay is not installed"
+msgstr "未安装 FlyPlay"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:211
+msgid "Casting to {name}"
+msgstr "正在投屏到 {name}"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:214
+msgid "Devices"
+msgstr "设备"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:240
+msgid "Stop Casting"
+msgstr "停止投屏"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:242
+msgid "Search again"
+msgstr "重新搜索"
 
 #: usr/bin/flydrop:62
 msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
@@ -71,19 +198,15 @@ msgstr[0] "正在向 {target} 发送 {count} 个文件…"
 msgid "Sending text to {target}..."
 msgstr "正在向 {target} 发送文本…"
 
-#: usr/bin/flydrop:186
+#: usr/bin/flydrop:192
 #, python-brace-format
 msgid "--- FlyDrop / LocalSend device detected ({count}) ---"
 msgid_plural "--- FlyDrop / LocalSend devices detected ({count}) ---"
 msgstr[0] "--- 检测到 {count} 台 FlyDrop / LocalSend 设备 ---"
 
-#: usr/bin/flydrop:197
+#: usr/bin/flydrop:203
 msgid "Network scan started via UDP multicast..."
 msgstr "已通过 UDP 多播开始扫描网络…"
-
-#: usr/share/applications/es.pulsaros.FlyDrop.desktop:2
-msgid "FlyDrop"
-msgstr "FlyDrop"
 
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:3
 msgid "File Transfer"
@@ -97,48 +220,49 @@ msgstr "通过 AirDrop 和 LocalSend 协议，在设备之间无缝收发文件"
 msgid "airdrop;localsend;share;files;transfer;flydrop;send;receive;"
 msgstr "airdrop;localsend;共享;文件;传输;flydrop;发送;接收;"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:62
+#: usr/share/flydrop/daemon/flydrop_daemon.py:70
 #: usr/share/flydrop/ui/transfer_window.py:331
 msgid "no data"
 msgstr "无数据"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:63
+#: usr/share/flydrop/daemon/flydrop_daemon.py:71
 msgid "No data from the device. Is the phone screen on?"
 msgstr "设备没有数据。手机屏幕是否已亮起？"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:317
+#: usr/share/flydrop/daemon/flydrop_daemon.py:325
 #: usr/share/flydrop/ui/send_dialog.py:60
 #: usr/share/flydrop/ui/send_dialog.py:77
 msgid "Send..."
 msgstr "发送…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:324
+#: usr/share/flydrop/daemon/flydrop_daemon.py:332
 msgid "Receive without asking"
 msgstr "无需询问直接接收"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:333
+#: usr/share/flydrop/daemon/flydrop_daemon.py:341
 msgid "Open Downloads"
 msgstr "打开“下载”"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:338
+#: usr/share/flydrop/daemon/flydrop_daemon.py:346
 msgid "Settings..."
 msgstr "设置…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:346
+#: usr/share/flydrop/daemon/flydrop_daemon.py:354
 msgid "Quit"
 msgstr "退出"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:414
+#: usr/share/flydrop/daemon/flydrop_daemon.py:460
+#: usr/share/flydrop/daemon/flydrop_daemon.py:611
 msgid "LocalSend device"
 msgstr "LocalSend 设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:416
+#: usr/share/flydrop/daemon/flydrop_daemon.py:462
 msgid "File"
 msgstr "文件"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:473
-#: usr/share/flydrop/daemon/flydrop_daemon.py:610
-#: usr/share/flydrop/daemon/flydrop_daemon.py:699
+#: usr/share/flydrop/daemon/flydrop_daemon.py:524
+#: usr/share/flydrop/daemon/flydrop_daemon.py:675
+#: usr/share/flydrop/daemon/flydrop_daemon.py:764
 #: usr/share/flydrop/ui/send_dialog.py:288
 #: usr/share/flydrop/ui/settings_dialog.py:205
 #: usr/share/flydrop/ui/transfer_window.py:424
@@ -146,59 +270,59 @@ msgstr "文件"
 msgid "Device"
 msgstr "设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:473
+#: usr/share/flydrop/daemon/flydrop_daemon.py:524
 msgid "Remote device"
 msgstr "远程设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:474
+#: usr/share/flydrop/daemon/flydrop_daemon.py:525
 msgid "Receiving files..."
 msgstr "正在接收文件…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:611
+#: usr/share/flydrop/daemon/flydrop_daemon.py:676
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:700
+#: usr/share/flydrop/daemon/flydrop_daemon.py:765
 #, python-brace-format
 msgid "Text ({count} character)"
 msgid_plural "Text ({count} characters)"
 msgstr[0] "文本（{count} 个字符）"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:586
+#: usr/share/flydrop/daemon/localsend_protocol.py:591
 msgid "Transfer completed"
 msgstr "传输完成"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:599
+#: usr/share/flydrop/daemon/localsend_protocol.py:604
 #, python-brace-format
 msgid "No data from the device for {seconds} s. Is the phone screen on?"
 msgstr "设备已有 {seconds} 秒没有数据。手机屏幕是否已亮起？"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:621
+#: usr/share/flydrop/daemon/localsend_protocol.py:626
 msgid "Transfer cancelled"
 msgstr "传输已取消"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:676
+#: usr/share/flydrop/daemon/localsend_protocol.py:681
 msgid "There are no valid files to send"
 msgstr "没有可发送的有效文件"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:766
-#: usr/share/flydrop/daemon/localsend_protocol.py:939
+#: usr/share/flydrop/daemon/localsend_protocol.py:771
+#: usr/share/flydrop/daemon/localsend_protocol.py:944
 msgid "The recipient declined the transfer"
 msgstr "接收方拒绝了传输"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:776
-#: usr/share/flydrop/daemon/localsend_protocol.py:947
+#: usr/share/flydrop/daemon/localsend_protocol.py:781
+#: usr/share/flydrop/daemon/localsend_protocol.py:952
 #, python-brace-format
 msgid "Could not connect to {address}"
 msgstr "无法连接到 {address}"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:843
+#: usr/share/flydrop/daemon/localsend_protocol.py:848
 msgid "All files were sent successfully"
 msgstr "所有文件均已成功发送"
 
-#: usr/share/flydrop/daemon/localsend_protocol.py:981
+#: usr/share/flydrop/daemon/localsend_protocol.py:986
 msgid "Text sent successfully"
 msgstr "文本已成功发送"
 
