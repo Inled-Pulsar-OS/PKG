@@ -16,136 +16,144 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:246
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:263
 msgid "Not running"
 msgstr "Не запущено"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:248
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:265
 msgid "Waiting for you"
 msgstr "Ожидает вашего ответа"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:250
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:638
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:267
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:656
 msgid "Receiving off"
 msgstr "Приём выключен"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:252
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:629
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:716
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:269
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:647
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:734
 msgid "FlyDrop"
 msgstr "FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:353
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:370
 msgid "wants to send you {summary} ({size})"
 msgstr "хочет отправить вам {summary} ({size})"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:394
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:696
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:411
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:714
 msgid "Text from {sender}"
 msgstr "Текст от {sender}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:398
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:699
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:415
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:717
 msgid "Copy"
 msgstr "Копировать"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:477
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:494
 msgid "Choose files to send"
 msgstr "Выберите файлы для отправки"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:490
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:544
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:507
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:561
 msgid "The file chooser is not available"
 msgstr "Выбор файлов недоступен"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:510
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:527
 msgid "Could not send"
 msgstr "Не удалось отправить"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:632
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:650
 msgid "The FlyDrop service is not running."
 msgstr "Служба FlyDrop не запущена."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:633
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:651
 msgid "Start FlyDrop"
 msgstr "Запустить FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:637
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:655
 msgid "Visible as {name}"
 msgstr "Видимое имя: {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:656
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:674
 msgid "Send Files…"
 msgstr "Отправить файлы…"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:658
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:676
 msgid "Send Text or Clipboard"
 msgstr "Отправить текст или буфер обмена"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:664
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:682
 msgid "{count} file ready. Choose a device."
 msgid_plural "{count} files ready. Choose a device."
 msgstr[0] "{count} файл готов. Выберите устройство."
 msgstr[1] "{count} файла готово. Выберите устройство."
 msgstr[2] "{count} файлов готово. Выберите устройство."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:666
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:684
 msgid "Text ready ({count} character). Choose a device."
 msgid_plural "Text ready ({count} characters). Choose a device."
 msgstr[0] "Текст готов ({count} символ). Выберите устройство."
 msgstr[1] "Текст готов ({count} символа). Выберите устройство."
 msgstr[2] "Текст готов ({count} символов). Выберите устройство."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:674
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:692
 msgid "Clear"
 msgstr "Очистить"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:701
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:719
 msgid "Copied"
 msgstr "Скопировано"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:134
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:140
 msgid "Not installed"
 msgstr "Не установлено"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:136
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:265
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:280
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:142
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:278
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:293
 msgid "Connecting…"
 msgstr "Подключение…"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:138
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:278
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:144
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:291
 msgid "Casting"
 msgstr "Трансляция"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:142
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:148
 msgid "Not connected"
 msgstr "Не подключено"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:205
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:217
 msgid "Could not start casting"
 msgstr "Не удалось начать трансляцию"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:256
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:269
 msgid "FlyPlay"
 msgstr "FlyPlay"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:259
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:272
 msgid "FlyPlay is not installed"
 msgstr "FlyPlay не установлен"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:267
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:280
 msgid "Casting to {name}"
 msgstr "Трансляция на {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:270
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:283
 msgid "Devices"
 msgstr "Устройства"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:296
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flyplay.js:309
 msgid "Stop Casting"
 msgstr "Остановить трансляцию"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:107
+msgid "Not available"
+msgstr "Недоступно"
+
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:299
+msgid "Show in Menu Bar"
+msgstr "Показывать в строке меню"
 
 #: usr/bin/flydrop:128
 msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
