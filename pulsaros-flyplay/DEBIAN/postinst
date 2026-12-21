@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    chmod +x /usr/bin/flyplay /usr/bin/flyplay-daemon 2>/dev/null || true
+fi
+exit 0

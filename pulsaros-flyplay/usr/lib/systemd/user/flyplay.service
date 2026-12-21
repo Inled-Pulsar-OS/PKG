@@ -1,0 +1,10 @@
+[Unit]
+Description=FlyPlay screen casting service (Chromecast) for Pulsar OS
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.pulsaros.FlyPlay
+ExecStart=/usr/bin/flyplay-daemon
+Restart=on-failure
+RestartSec=3

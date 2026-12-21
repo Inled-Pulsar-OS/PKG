@@ -1,0 +1,12 @@
+Package: pulsaros-flyplay
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Jaime <info@inled.es>
+Depends: python3, python3-gi, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-ugly, pipewire, mutter
+Recommends: gstreamer1.0-libav, gstreamer1.0-pulseaudio
+Description: FlyPlay: AirPlay-style screen casting to Chromecast for Pulsar OS.
+ User D-Bus service (org.pulsaros.FlyPlay) that discovers Chromecast devices
+ on the LAN (mDNS), captures the primary monitor through the Mutter ScreenCast
+ API and streams it as H.264/AAC fragmented MP4 to the Default Media Receiver.

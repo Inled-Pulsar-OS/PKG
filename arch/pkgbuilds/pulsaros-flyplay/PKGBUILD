@@ -1,0 +1,30 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsaros-flyplay
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="FlyPlay: AirPlay-style screen casting to Chromecast for Pulsar OS"
+arch=(any)
+url="https://inled.es"
+license=(GPL3)
+depends=(python python-gobject gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-plugin-pipewire pipewire mutter iproute2)
+makedepends=(gettext python)
+optdepends=(
+    'gst-libav: AAC encoder fallback (avenc_aac) when fdkaacenc is unavailable'
+    'pipewire-pulse: capture the system audio to send it along with the screen'
+)
+options=(!strip)
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-flyplay && pwd)"
+    cd "$_src"
+
+    install -Dm755 usr/bin/flyplay "$pkgdir/usr/bin/flyplay"
+    install -Dm755 usr/bin/flyplay-daemon "$pkgdir/usr/bin/flyplay-daemon"
+    install -d "$pkgdir/usr/share/flyplay"
+    install -m644 usr/share/flyplay/*.py "$pkgdir/usr/share/flyplay/"
+    install -Dm644 usr/share/dbus-1/services/org.pulsaros.FlyPlay.service \
+        "$pkgdir/usr/share/dbus-1/services/org.pulsaros.FlyPlay.service"
+    install -Dm644 usr/lib/systemd/user/flyplay.service "$pkgdir/usr/lib/systemd/user/flyplay.service"
+
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-flyplay "$pkgdir"
+}

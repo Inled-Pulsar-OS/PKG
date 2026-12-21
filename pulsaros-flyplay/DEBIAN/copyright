@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: pulsaros-flyplay
+Upstream-Contact: Jaime <info@inled.es>
+
+Files: *
+Copyright: Inled
+License: GPL-3
+ Original code; Cast V2 and mDNS are independent implementations of public wire formats.

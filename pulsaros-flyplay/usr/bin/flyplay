@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Command line client for the FlyPlay daemon: list | rescan | start <id|name> | stop | status."""
+import gettext
+import sys
+
+import gi
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib
+
+_ = gettext.translation("flyplay", fallback=True).gettext
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "status"
+    try:
+        p = Gio.DBusProxy.new_for_bus_sync(
+            Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, None, "org.pulsaros.FlyPlay",
+            "/org/pulsaros/FlyPlay", "org.pulsaros.FlyPlay", None)
+        if cmd == "list":
+            for d in p.call_sync("ListDevices", None, 0, 30000, None).unpack()[0]:
+                print("%s\t%s\t%s\t%s:%d" % (d["id"], d["name"], d["model"], d["host"], d["port"]))
+        elif cmd == "rescan":
+            p.call_sync("Rescan", None, 0, 5000, None)
+        elif cmd == "start" and len(argv) > 2:
+            target = argv[2]
+            devs = p.call_sync("ListDevices", None, 0, 30000, None).unpack()[0]
+            match = [d["id"] for d in devs if target in (d["id"], d["name"])]
+            p.call_sync("Start", GLib.Variant("(s)", (match[0] if match else target,)), 0, 30000, None)
+        elif cmd == "stop":
+            p.call_sync("Stop", None, 0, 30000, None)
+        elif cmd == "status":
+            g = lambda n: p.get_cached_property(n).unpack()
+            print("%s %s %s" % (g("State"), g("CurrentDevice"), g("Message")))
+        else:
+            print(_("usage: flyplay list|rescan|start <id|name>|stop|status"), file=sys.stderr)
+            return 2
+    except GLib.Error as e:
+        print(e.message, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

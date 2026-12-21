@@ -1,0 +1,6 @@
+{
+  "domain": "flyplay",
+  "sources": [
+    {"kind": "python", "files": ["usr/share/flyplay/*.py", "usr/bin/flyplay"]}
+  ]
+}
