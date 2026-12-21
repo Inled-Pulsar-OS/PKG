@@ -172,11 +172,11 @@ msgstr "preferências;ajustes;wifi;bluetooth;tela;som;energia;teclado;mouse;"
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:3
 msgid "Display Layout Manager"
-msgstr ""
+msgstr "Gerenciador de disposição de telas"
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:5
 msgid "Remembers display layouts and places newly connected monitors"
-msgstr ""
+msgstr "Lembra a disposição das telas e posiciona os monitores recém-conectados"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
@@ -413,7 +413,7 @@ msgstr "Falha ao extrair:"
 
 #: arrangement.hpp:17 panels_devices.cpp:732
 msgid "Identify"
-msgstr ""
+msgstr "Identificar"
 
 #: browser.cpp:473
 msgid "Back"
@@ -2569,10 +2569,8 @@ msgid "On"
 msgstr "Ativado"
 
 #: panels_desktop.cpp:605
-#, fuzzy
-#| msgid "Liquid Glass Style"
 msgid "Liquid Glass"
-msgstr "Estilo Liquid Glass"
+msgstr "Liquid Glass"
 
 #: panels_desktop.cpp:623
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
@@ -3209,7 +3207,7 @@ msgstr "Disposição"
 
 #: panels_devices.cpp:239
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
-msgstr ""
+msgstr "Arraste as telas para corresponder à posição delas na sua mesa. Elas se encaixam borda com borda."
 
 #: panels_devices.cpp:265
 msgid "Display settings need KScreen (kscreen-doctor)."
@@ -3252,110 +3250,88 @@ msgid "Couldn't restore the display settings"
 msgstr "Não foi possível restaurar os ajustes de tela"
 
 #: panels_devices.cpp:632
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "These displays can't be mirrored"
-msgstr "Este arquivo não pode ser reproduzido"
+msgstr "Estas telas não podem ser espelhadas"
 
 #: panels_devices.cpp:633
 msgid "They have no resolution in common, so one picture can't fill all of them."
-msgstr ""
+msgstr "Elas não têm nenhuma resolução em comum, então uma única imagem não consegue preencher todas."
 
 #: panels_devices.cpp:689
-#, fuzzy
-#| msgid "Couldn't restore the display settings"
 msgid "Couldn't identify the displays"
-msgstr "Não foi possível restaurar os ajustes de tela"
+msgstr "Não foi possível identificar as telas"
 
 #: panels_devices.cpp:710
 msgid "Mirror ({count} displays)"
-msgstr ""
+msgstr "Espelhar ({count} telas)"
 
 #: panels_devices.cpp:733
 msgid "Dismiss"
-msgstr ""
+msgstr "Dispensar"
 
 #: panels_devices.cpp:738
 msgid "New display detected — drag it where it sits on your desk"
-msgstr ""
+msgstr "Nova tela detectada: arraste-a para onde ela está na sua mesa"
 
 #: panels_devices.cpp:746
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen…"
-msgstr "Print Screen"
+msgstr "Transmitir tela…"
 
 #: panels_devices.cpp:747
-#, fuzzy
-#| msgid "Primary Display"
 msgid "Wireless Display"
-msgstr "Tela Principal"
+msgstr "Tela sem fio"
 
 #: panels_devices.cpp:748
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen"
-msgstr "Print Screen"
+msgstr "Transmitir tela"
 
 #: panels_devices.cpp:749
 msgid "Send your screen to a Chromecast or Miracast display"
-msgstr ""
+msgstr "Envie sua tela para um dispositivo Chromecast ou Miracast"
 
 #: panels_devices.cpp:750
 msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
-msgstr ""
+msgstr "Instale o gnome-network-displays para transmitir para Chromecast ou Miracast"
 
 #: panels_devices.cpp:757
 msgid "No displays are turned on."
 msgstr "Nenhuma tela está ligada."
 
 #: panels_devices.cpp:774
-#, fuzzy
-#| msgid "All Displays"
 msgid "Multiple Displays"
-msgstr "Todas as Telas"
+msgstr "Várias telas"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Extend Displays"
-msgstr "Telas"
+msgstr "Estender telas"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Mirror Displays"
-msgstr "Telas"
+msgstr "Espelhar telas"
 
 #: panels_devices.cpp:776
 msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
-msgstr ""
+msgstr "Estender usa cada tela como mais espaço de área de trabalho; Espelhar mostra a mesma imagem em todas"
 
 #: panels_devices.cpp:789
-#, fuzzy
-#| msgid "Resolution"
 msgid "Mirror Resolution"
-msgstr "Resolução"
+msgstr "Resolução do espelhamento"
 
 #: panels_devices.cpp:793
 msgid "Only resolutions every mirrored display supports"
-msgstr ""
+msgstr "Somente resoluções compatíveis com todas as telas espelhadas"
 
 #: panels_devices.cpp:805
-#, fuzzy
-#| msgid "Resolution"
 msgid "Use {name}'s Resolution"
-msgstr "Resolução"
+msgstr "Usar a resolução de {name}"
 
 #: panels_devices.cpp:808
 msgid "Not every mirrored display supports this resolution"
-msgstr ""
+msgstr "Nem todas as telas espelhadas são compatíveis com esta resolução"
 
 #: panels_devices.cpp:813
-#, fuzzy
-#| msgid "Display"
 msgid "Display Mode"
-msgstr "Tela"
+msgstr "Modo da tela"
 
 #: panels_devices.cpp:816 panels_devices.cpp:935
 msgid "Display"
@@ -3363,7 +3339,7 @@ msgstr "Tela"
 
 #: panels_devices.cpp:820
 msgid "Settings for one of the mirrored displays"
-msgstr ""
+msgstr "Ajustes de uma das telas espelhadas"
 
 #: panels_devices.cpp:842
 msgid " — Recommended"
@@ -3410,24 +3386,20 @@ msgid "Orientation"
 msgstr "Orientação"
 
 #: panels_devices.cpp:925
-#, fuzzy
-#| msgid "Display"
 msgid "Main Display"
-msgstr "Tela"
+msgstr "Tela principal"
 
 #: panels_devices.cpp:926
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "This is the main display"
-msgstr "Este arquivo não pode ser reproduzido"
+msgstr "Esta é a tela principal"
 
 #: panels_devices.cpp:927
 msgid "Use as Main Display"
-msgstr ""
+msgstr "Usar como tela principal"
 
 #: panels_devices.cpp:931
 msgid "The main display shows the top bar and new windows"
-msgstr ""
+msgstr "A tela principal mostra a barra superior e as janelas novas"
 
 #: panels_devices.cpp:934
 msgid "Built-in display · "

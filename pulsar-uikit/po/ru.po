@@ -172,11 +172,11 @@ msgstr "настройки;wifi;bluetooth;дисплей;звук;питание
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:3
 msgid "Display Layout Manager"
-msgstr ""
+msgstr "Расположение дисплеев"
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:5
 msgid "Remembers display layouts and places newly connected monitors"
-msgstr ""
+msgstr "Запоминает расположение дисплеев и размещает вновь подключённые мониторы"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
@@ -413,7 +413,7 @@ msgstr "Не удалось извлечь:"
 
 #: arrangement.hpp:17 panels_devices.cpp:732
 msgid "Identify"
-msgstr ""
+msgstr "Определить"
 
 #: browser.cpp:473
 msgid "Back"
@@ -2569,10 +2569,8 @@ msgid "On"
 msgstr "Вкл."
 
 #: panels_desktop.cpp:605
-#, fuzzy
-#| msgid "Liquid Glass Style"
 msgid "Liquid Glass"
-msgstr "Стиль Liquid Glass"
+msgstr "Liquid Glass"
 
 #: panels_desktop.cpp:623
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
@@ -3209,7 +3207,7 @@ msgstr "Расположение"
 
 #: panels_devices.cpp:239
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
-msgstr ""
+msgstr "Перетащите дисплеи так, как они стоят на вашем столе. Они примагничиваются край к краю."
 
 #: panels_devices.cpp:265
 msgid "Display settings need KScreen (kscreen-doctor)."
@@ -3252,110 +3250,88 @@ msgid "Couldn't restore the display settings"
 msgstr "Не удалось восстановить настройки дисплея"
 
 #: panels_devices.cpp:632
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "These displays can't be mirrored"
-msgstr "Этот файл невозможно воспроизвести"
+msgstr "Эти дисплеи нельзя дублировать"
 
 #: panels_devices.cpp:633
 msgid "They have no resolution in common, so one picture can't fill all of them."
-msgstr ""
+msgstr "У них нет общего разрешения, поэтому одно изображение не может заполнить все."
 
 #: panels_devices.cpp:689
-#, fuzzy
-#| msgid "Couldn't restore the display settings"
 msgid "Couldn't identify the displays"
-msgstr "Не удалось восстановить настройки дисплея"
+msgstr "Не удалось определить дисплеи"
 
 #: panels_devices.cpp:710
 msgid "Mirror ({count} displays)"
-msgstr ""
+msgstr "Дублировать (дисплеев: {count})"
 
 #: panels_devices.cpp:733
 msgid "Dismiss"
-msgstr ""
+msgstr "Закрыть"
 
 #: panels_devices.cpp:738
 msgid "New display detected — drag it where it sits on your desk"
-msgstr ""
+msgstr "Обнаружен новый дисплей: перетащите его туда, где он стоит на вашем столе"
 
 #: panels_devices.cpp:746
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen…"
-msgstr "Print Screen"
+msgstr "Транслировать экран…"
 
 #: panels_devices.cpp:747
-#, fuzzy
-#| msgid "Primary Display"
 msgid "Wireless Display"
-msgstr "Основной дисплей"
+msgstr "Беспроводной дисплей"
 
 #: panels_devices.cpp:748
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen"
-msgstr "Print Screen"
+msgstr "Транслировать экран"
 
 #: panels_devices.cpp:749
 msgid "Send your screen to a Chromecast or Miracast display"
-msgstr ""
+msgstr "Отправьте экран на устройство Chromecast или Miracast"
 
 #: panels_devices.cpp:750
 msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
-msgstr ""
+msgstr "Установите gnome-network-displays, чтобы транслировать на Chromecast или Miracast"
 
 #: panels_devices.cpp:757
 msgid "No displays are turned on."
 msgstr "Ни один дисплей не включён."
 
 #: panels_devices.cpp:774
-#, fuzzy
-#| msgid "All Displays"
 msgid "Multiple Displays"
-msgstr "Все дисплеи"
+msgstr "Несколько дисплеев"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Extend Displays"
-msgstr "Дисплеи"
+msgstr "Расширить дисплеи"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Mirror Displays"
-msgstr "Дисплеи"
+msgstr "Дублировать дисплеи"
 
 #: panels_devices.cpp:776
 msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
-msgstr ""
+msgstr "Расширение использует каждый дисплей как дополнительное рабочее пространство; дублирование показывает одно и то же изображение на всех"
 
 #: panels_devices.cpp:789
-#, fuzzy
-#| msgid "Resolution"
 msgid "Mirror Resolution"
-msgstr "Разрешение"
+msgstr "Разрешение при дублировании"
 
 #: panels_devices.cpp:793
 msgid "Only resolutions every mirrored display supports"
-msgstr ""
+msgstr "Только разрешения, поддерживаемые всеми дублируемыми дисплеями"
 
 #: panels_devices.cpp:805
-#, fuzzy
-#| msgid "Resolution"
 msgid "Use {name}'s Resolution"
-msgstr "Разрешение"
+msgstr "Использовать разрешение {name}"
 
 #: panels_devices.cpp:808
 msgid "Not every mirrored display supports this resolution"
-msgstr ""
+msgstr "Не все дублируемые дисплеи поддерживают это разрешение"
 
 #: panels_devices.cpp:813
-#, fuzzy
-#| msgid "Display"
 msgid "Display Mode"
-msgstr "Дисплей"
+msgstr "Режим дисплея"
 
 #: panels_devices.cpp:816 panels_devices.cpp:935
 msgid "Display"
@@ -3363,7 +3339,7 @@ msgstr "Дисплей"
 
 #: panels_devices.cpp:820
 msgid "Settings for one of the mirrored displays"
-msgstr ""
+msgstr "Настройки одного из дублируемых дисплеев"
 
 #: panels_devices.cpp:842
 msgid " — Recommended"
@@ -3410,24 +3386,20 @@ msgid "Orientation"
 msgstr "Ориентация"
 
 #: panels_devices.cpp:925
-#, fuzzy
-#| msgid "Display"
 msgid "Main Display"
-msgstr "Дисплей"
+msgstr "Основной дисплей"
 
 #: panels_devices.cpp:926
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "This is the main display"
-msgstr "Этот файл невозможно воспроизвести"
+msgstr "Это основной дисплей"
 
 #: panels_devices.cpp:927
 msgid "Use as Main Display"
-msgstr ""
+msgstr "Использовать как основной дисплей"
 
 #: panels_devices.cpp:931
 msgid "The main display shows the top bar and new windows"
-msgstr ""
+msgstr "Основной дисплей показывает верхнюю панель и новые окна"
 
 #: panels_devices.cpp:934
 msgid "Built-in display · "

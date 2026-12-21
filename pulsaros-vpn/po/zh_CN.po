@@ -10,10 +10,10 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: usr/bin/pulsar-phone-viewer:57
@@ -49,37 +49,48 @@ msgstr "正在等待手机连接…"
 msgid "Open Pulsar Phone on your device and tap 'Stream to PC'"
 msgstr "在您的设备上打开 Pulsar Phone，然后轻点“Stream to PC”"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:38
-msgid "No phone IP provided"
-msgstr "未提供手机 IP"
+#: usr/lib/pulsaros-vpn/app_sync.py:205 usr/lib/pulsaros-vpn/app_sync.py:211
+#: usr/lib/pulsaros-vpn/app_sync.py:263
+msgid "Phone disconnected during sync"
+msgstr "同步期间手机已断开连接"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:55
-msgid "No apps returned by phone"
-msgstr "手机未返回任何 App"
-
-#: usr/lib/pulsaros-vpn/app_sync.py:102 usr/lib/pulsaros-vpn/app_sync.py:245
+#: usr/lib/pulsaros-vpn/app_sync.py:216
 #, python-brace-format
 msgid "{count} app synced successfully"
 msgid_plural "{count} apps synced successfully"
 msgstr[0] "已成功同步 {count} 个 App"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:133
+#: usr/lib/pulsaros-vpn/app_sync.py:241
+msgid "No phone IP provided"
+msgstr "未提供手机 IP"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:253 usr/lib/pulsaros-vpn/app_sync.py:276
+msgid "No apps returned by phone"
+msgstr "手机未返回任何 App"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:317
 msgid "No device connected"
 msgstr "未连接设备"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:159
+#: usr/lib/pulsaros-vpn/app_sync.py:342
 #, python-brace-format
 msgid "Error querying packages: {error}"
 msgstr "查询软件包出错：{error}"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:170
+#: usr/lib/pulsaros-vpn/app_sync.py:352
 msgid "No launcher apps found on phone"
 msgstr "在手机上未找到启动器 App"
 
 #: usr/lib/pulsaros-vpn/bridge_daemon.py:89
 #, python-brace-format
-msgid "The computer <b>{hostname}</b> ({ip}) on your private network wants to see your screen, listen to the audio and control your mouse and keyboard.\n\nDo you want to allow remote access?"
-msgstr "您的专用网络中的电脑 <b>{hostname}</b> ({ip}) 想要查看您的屏幕、收听音频并控制您的鼠标和键盘。\n\n要允许远程访问吗？"
+msgid ""
+"The computer <b>{hostname}</b> ({ip}) on your private network wants to see your screen, listen to the audio and control your mouse and keyboard.\n"
+"\n"
+"Do you want to allow remote access?"
+msgstr ""
+"您的专用网络中的电脑 <b>{hostname}</b> ({ip}) 想要查看您的屏幕、收听音频并控制您的鼠标和键盘。\n"
+"\n"
+"要允许远程访问吗？"
 
 #: usr/lib/pulsaros-vpn/bridge_daemon.py:95
 msgid "Pulsar OS • Remote Access"
@@ -106,7 +117,7 @@ msgstr "主显示器"
 msgid "Remote access and streaming are active"
 msgstr "远程访问和串流已启用"
 
-#: usr/lib/pulsaros-vpn/bridge_daemon.py:1951
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:1955
 msgid "Access was denied by the user of the remote computer"
 msgstr "远程电脑的用户拒绝了访问"
 
@@ -131,8 +142,12 @@ msgid "CONNECT VPN"
 msgstr "连接 VPN"
 
 #: usr/lib/pulsaros-vpn/vpn_gui.py:184
-msgid "Simply sign in with the same account on another device\nor scan the QR code shown below."
-msgstr "只需在另一台设备上使用同一账户登录，\n或扫描下方显示的二维码。"
+msgid ""
+"Simply sign in with the same account on another device\n"
+"or scan the QR code shown below."
+msgstr ""
+"只需在另一台设备上使用同一账户登录，\n"
+"或扫描下方显示的二维码。"
 
 #: usr/lib/pulsaros-vpn/vpn_gui.py:193
 msgid "Pair with Mobile Phone"

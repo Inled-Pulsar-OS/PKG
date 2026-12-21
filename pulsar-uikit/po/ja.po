@@ -172,11 +172,11 @@ msgstr "設定;環境設定;wifi;bluetooth;ディスプレイ;サウンド;電�
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:3
 msgid "Display Layout Manager"
-msgstr ""
+msgstr "ディスプレイ配置マネージャ"
 
 #: ../system-settings/data/pulsar-display-daemon.desktop:5
 msgid "Remembers display layouts and places newly connected monitors"
-msgstr ""
+msgstr "ディスプレイの配置を記憶し、新しく接続したモニタを配置します"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
@@ -413,7 +413,7 @@ msgstr "展開に失敗しました:"
 
 #: arrangement.hpp:17 panels_devices.cpp:732
 msgid "Identify"
-msgstr ""
+msgstr "識別"
 
 #: browser.cpp:473
 msgid "Back"
@@ -2569,10 +2569,8 @@ msgid "On"
 msgstr "オン"
 
 #: panels_desktop.cpp:605
-#, fuzzy
-#| msgid "Liquid Glass Style"
 msgid "Liquid Glass"
-msgstr "Liquid Glass スタイル"
+msgstr "Liquid Glass"
 
 #: panels_desktop.cpp:623
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
@@ -3209,7 +3207,7 @@ msgstr "配置"
 
 #: panels_devices.cpp:239
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
-msgstr ""
+msgstr "机の上の配置に合わせてディスプレイをドラッグしてください。端同士が吸着します。"
 
 #: panels_devices.cpp:265
 msgid "Display settings need KScreen (kscreen-doctor)."
@@ -3252,110 +3250,88 @@ msgid "Couldn't restore the display settings"
 msgstr "ディスプレイ設定を復元できませんでした"
 
 #: panels_devices.cpp:632
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "These displays can't be mirrored"
-msgstr "このファイルは再生できません"
+msgstr "これらのディスプレイはミラーリングできません"
 
 #: panels_devices.cpp:633
 msgid "They have no resolution in common, so one picture can't fill all of them."
-msgstr ""
+msgstr "共通の解像度がないため、1つの画像ですべてを埋めることはできません。"
 
 #: panels_devices.cpp:689
-#, fuzzy
-#| msgid "Couldn't restore the display settings"
 msgid "Couldn't identify the displays"
-msgstr "ディスプレイ設定を復元できませんでした"
+msgstr "ディスプレイを識別できませんでした"
 
 #: panels_devices.cpp:710
 msgid "Mirror ({count} displays)"
-msgstr ""
+msgstr "ミラーリング（{count}台のディスプレイ）"
 
 #: panels_devices.cpp:733
 msgid "Dismiss"
-msgstr ""
+msgstr "閉じる"
 
 #: panels_devices.cpp:738
 msgid "New display detected — drag it where it sits on your desk"
-msgstr ""
+msgstr "新しいディスプレイを検出しました。机の上の位置にドラッグしてください"
 
 #: panels_devices.cpp:746
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen…"
-msgstr "Print Screen"
+msgstr "画面をキャスト…"
 
 #: panels_devices.cpp:747
-#, fuzzy
-#| msgid "Primary Display"
 msgid "Wireless Display"
-msgstr "メインディスプレイ"
+msgstr "ワイヤレスディスプレイ"
 
 #: panels_devices.cpp:748
-#, fuzzy
-#| msgid "Print Screen"
 msgid "Cast Screen"
-msgstr "Print Screen"
+msgstr "画面をキャスト"
 
 #: panels_devices.cpp:749
 msgid "Send your screen to a Chromecast or Miracast display"
-msgstr ""
+msgstr "画面をChromecastまたはMiracastディスプレイに送信します"
 
 #: panels_devices.cpp:750
 msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
-msgstr ""
+msgstr "ChromecastまたはMiracastにキャストするには、gnome-network-displaysをインストールしてください"
 
 #: panels_devices.cpp:757
 msgid "No displays are turned on."
 msgstr "オンになっているディスプレイはありません。"
 
 #: panels_devices.cpp:774
-#, fuzzy
-#| msgid "All Displays"
 msgid "Multiple Displays"
-msgstr "すべてのディスプレイ"
+msgstr "複数のディスプレイ"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Extend Displays"
-msgstr "ディスプレイ"
+msgstr "ディスプレイを拡張"
 
 #: panels_devices.cpp:775
-#, fuzzy
-#| msgid "Displays"
 msgid "Mirror Displays"
-msgstr "ディスプレイ"
+msgstr "ディスプレイをミラーリング"
 
 #: panels_devices.cpp:776
 msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
-msgstr ""
+msgstr "「拡張」は各ディスプレイをデスクトップの追加領域として使用し、「ミラーリング」はすべてに同じ画像を表示します"
 
 #: panels_devices.cpp:789
-#, fuzzy
-#| msgid "Resolution"
 msgid "Mirror Resolution"
-msgstr "解像度"
+msgstr "ミラーリングの解像度"
 
 #: panels_devices.cpp:793
 msgid "Only resolutions every mirrored display supports"
-msgstr ""
+msgstr "ミラーリングされているすべてのディスプレイが対応する解像度のみ"
 
 #: panels_devices.cpp:805
-#, fuzzy
-#| msgid "Resolution"
 msgid "Use {name}'s Resolution"
-msgstr "解像度"
+msgstr "{name}の解像度を使用"
 
 #: panels_devices.cpp:808
 msgid "Not every mirrored display supports this resolution"
-msgstr ""
+msgstr "この解像度にはミラーリング中のすべてのディスプレイが対応しているわけではありません"
 
 #: panels_devices.cpp:813
-#, fuzzy
-#| msgid "Display"
 msgid "Display Mode"
-msgstr "ディスプレイ"
+msgstr "ディスプレイモード"
 
 #: panels_devices.cpp:816 panels_devices.cpp:935
 msgid "Display"
@@ -3363,7 +3339,7 @@ msgstr "ディスプレイ"
 
 #: panels_devices.cpp:820
 msgid "Settings for one of the mirrored displays"
-msgstr ""
+msgstr "ミラーリング中のディスプレイの1つの設定"
 
 #: panels_devices.cpp:842
 msgid " — Recommended"
@@ -3410,24 +3386,20 @@ msgid "Orientation"
 msgstr "向き"
 
 #: panels_devices.cpp:925
-#, fuzzy
-#| msgid "Display"
 msgid "Main Display"
-msgstr "ディスプレイ"
+msgstr "メインディスプレイ"
 
 #: panels_devices.cpp:926
-#, fuzzy
-#| msgid "This file can't be played"
 msgid "This is the main display"
-msgstr "このファイルは再生できません"
+msgstr "これはメインディスプレイです"
 
 #: panels_devices.cpp:927
 msgid "Use as Main Display"
-msgstr ""
+msgstr "メインディスプレイとして使用"
 
 #: panels_devices.cpp:931
 msgid "The main display shows the top bar and new windows"
-msgstr ""
+msgstr "メインディスプレイにはトップバーと新しいウインドウが表示されます"
 
 #: panels_devices.cpp:934
 msgid "Built-in display · "

@@ -9,10 +9,10 @@ msgstr ""
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Pulsar OS translators\n"
 "Language-Team: Spanish\n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: usr/bin/pulsar-phone-viewer:57
@@ -48,31 +48,36 @@ msgstr "Esperando la conexión con el teléfono…"
 msgid "Open Pulsar Phone on your device and tap 'Stream to PC'"
 msgstr "Abre Pulsar Phone en tu móvil y pulsa «Transmitir al PC»"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:38
-msgid "No phone IP provided"
-msgstr "No se ha indicado la IP del teléfono"
+#: usr/lib/pulsaros-vpn/app_sync.py:205 usr/lib/pulsaros-vpn/app_sync.py:211
+#: usr/lib/pulsaros-vpn/app_sync.py:263
+msgid "Phone disconnected during sync"
+msgstr "Teléfono desconectado durante la sincronización"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:55
-msgid "No apps returned by phone"
-msgstr "El teléfono no ha devuelto ninguna aplicación"
-
-#: usr/lib/pulsaros-vpn/app_sync.py:102 usr/lib/pulsaros-vpn/app_sync.py:245
+#: usr/lib/pulsaros-vpn/app_sync.py:216
 #, python-brace-format
 msgid "{count} app synced successfully"
 msgid_plural "{count} apps synced successfully"
 msgstr[0] "{count} aplicación sincronizada correctamente"
 msgstr[1] "{count} aplicaciones sincronizadas correctamente"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:133
+#: usr/lib/pulsaros-vpn/app_sync.py:241
+msgid "No phone IP provided"
+msgstr "No se ha indicado la IP del teléfono"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:253 usr/lib/pulsaros-vpn/app_sync.py:276
+msgid "No apps returned by phone"
+msgstr "El teléfono no ha devuelto ninguna aplicación"
+
+#: usr/lib/pulsaros-vpn/app_sync.py:317
 msgid "No device connected"
 msgstr "No se ha detectado ningún teléfono conectado"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:159
+#: usr/lib/pulsaros-vpn/app_sync.py:342
 #, python-brace-format
 msgid "Error querying packages: {error}"
 msgstr "Error al consultar los paquetes: {error}"
 
-#: usr/lib/pulsaros-vpn/app_sync.py:170
+#: usr/lib/pulsaros-vpn/app_sync.py:352
 msgid "No launcher apps found on phone"
 msgstr "No se han encontrado aplicaciones con icono de lanzador en el teléfono"
 
@@ -82,7 +87,10 @@ msgid ""
 "The computer <b>{hostname}</b> ({ip}) on your private network wants to see your screen, listen to the audio and control your mouse and keyboard.\n"
 "\n"
 "Do you want to allow remote access?"
-msgstr "El equipo <b>{hostname}</b> ({ip}) de tu red privada solicita ver tu pantalla, escuchar el audio y controlar tu ratón y teclado.\n\n¿Quieres permitir el acceso remoto?"
+msgstr ""
+"El equipo <b>{hostname}</b> ({ip}) de tu red privada solicita ver tu pantalla, escuchar el audio y controlar tu ratón y teclado.\n"
+"\n"
+"¿Quieres permitir el acceso remoto?"
 
 #: usr/lib/pulsaros-vpn/bridge_daemon.py:95
 msgid "Pulsar OS • Remote Access"
@@ -109,7 +117,7 @@ msgstr "Pantalla principal"
 msgid "Remote access and streaming are active"
 msgstr "Acceso remoto y retransmisión activos"
 
-#: usr/lib/pulsaros-vpn/bridge_daemon.py:1951
+#: usr/lib/pulsaros-vpn/bridge_daemon.py:1955
 msgid "Access was denied by the user of the remote computer"
 msgstr "El usuario del equipo remoto ha rechazado el acceso"
 
@@ -137,7 +145,9 @@ msgstr "CONECTAR VPN"
 msgid ""
 "Simply sign in with the same account on another device\n"
 "or scan the QR code shown below."
-msgstr "Inicia sesión con la misma cuenta en otro dispositivo\no escanea el código QR que se muestra a continuación."
+msgstr ""
+"Inicia sesión con la misma cuenta en otro dispositivo\n"
+"o escanea el código QR que se muestra a continuación."
 
 #: usr/lib/pulsaros-vpn/vpn_gui.py:193
 msgid "Pair with Mobile Phone"
