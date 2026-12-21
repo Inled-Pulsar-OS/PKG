@@ -24,6 +24,7 @@ import Clutter from 'gi://Clutter';
 import St from 'gi://St';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Cogl from 'gi://Cogl';
+import Meta from 'gi://Meta';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -875,13 +876,20 @@ export default class PulsarDesktopIconsExtension extends Extension {
     /* layout                                                          */
     /* ============================================================== */
 
-    /* Topmost of the wallpaper layer, but below the other extensions' desktop actors (they must stay clickable). */
+    /* Directly above the wallpaper actors and below everything else in the layer. Other extensions put their own
+       desktop actors there (the Liquid Glass clock and widgets); our container covers the whole monitor and is
+       reactive, so anything above the wallpaper that is not ours must stay above us or it never gets a click. */
     _restack() {
         const bg = this._container?.get_parent();
         if (!bg) return;
-        bg.set_child_above_sibling(this._container, null);
-        const others = bg.get_children().filter(a => a !== this._container && a.name?.startsWith('liquid-glass-desktop'));
-        if (others.length > 0) bg.set_child_below_sibling(this._container, others[0]);
+        const others = bg.get_children().filter(a => a !== this._container);
+        const firstOther = others.find(a => !(a instanceof Meta.BackgroundActor));
+        if (firstOther) {
+            if (this._container.get_next_sibling() !== firstOther)
+                bg.set_child_below_sibling(this._container, firstOther);
+        } else {
+            bg.set_child_above_sibling(this._container, null);
+        }
     }
 
     _itemRect(item) {
