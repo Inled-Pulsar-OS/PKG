@@ -15,55 +15,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/bin/flyplay:35
-msgid "usage: flyplay list|rescan|start <id|name>|stop|status"
-msgstr "用法：flyplay list|rescan|start <id|name>|stop|status"
+#: usr/bin/flyplay:40
+msgid "usage: flyplay list|rescan|start <id|name>|stop|status|quality [auto|low-latency|balanced|quality]"
+msgstr "用法: flyplay list|rescan|start <id|name>|stop|status|quality [auto|low-latency|balanced|quality]"
 
-#: usr/share/flyplay/flyplay_daemon.py:161
+#: usr/share/flyplay/flyplay_daemon.py:167
 msgid "Casting stopped"
 msgstr "已停止投屏"
 
-#: usr/share/flyplay/flyplay_daemon.py:272
+#: usr/share/flyplay/flyplay_daemon.py:179
+#, python-brace-format
+msgid "Unknown quality mode: {mode}"
+msgstr "未知的画质模式: {mode}"
+
+#: usr/share/flyplay/flyplay_daemon.py:288
 msgid "Unknown device"
 msgstr "未知设备"
 
-#: usr/share/flyplay/flyplay_daemon.py:276
+#: usr/share/flyplay/flyplay_daemon.py:292
 msgid "Switching to another device"
 msgstr "正在切换到另一台设备"
 
-#: usr/share/flyplay/flyplay_daemon.py:279
+#: usr/share/flyplay/flyplay_daemon.py:295
 #, python-brace-format
 msgid "Connecting to {name}"
 msgstr "正在连接 {name}"
 
-#: usr/share/flyplay/flyplay_daemon.py:295
-#: usr/share/flyplay/flyplay_daemon.py:308
+#: usr/share/flyplay/flyplay_daemon.py:311
+#: usr/share/flyplay/flyplay_daemon.py:324
 msgid "Cancelled"
 msgstr "已取消"
 
-#: usr/share/flyplay/flyplay_daemon.py:317
+#: usr/share/flyplay/flyplay_daemon.py:333
 msgid "The device did not start playing the stream"
 msgstr "设备未开始播放该流"
 
-#: usr/share/flyplay/flyplay_daemon.py:331
+#: usr/share/flyplay/flyplay_daemon.py:347
 #, python-brace-format
 msgid "The device rejected the stream ({reason})"
 msgstr "设备拒绝了该流（{reason}）"
 
-#: usr/share/flyplay/flyplay_daemon.py:345
+#: usr/share/flyplay/flyplay_daemon.py:361
 #, python-brace-format
 msgid "Casting to {name}"
 msgstr "正在投屏到 {name}"
 
-#: usr/share/flyplay/flyplay_daemon.py:351
+#: usr/share/flyplay/flyplay_daemon.py:367
 msgid "The device could not play the stream"
 msgstr "设备无法播放该流"
 
-#: usr/share/flyplay/flyplay_daemon.py:353
+#: usr/share/flyplay/flyplay_daemon.py:369
 msgid "The device stopped playback"
 msgstr "设备已停止播放"
 
-#: usr/share/flyplay/flyplay_daemon.py:357
+#: usr/share/flyplay/flyplay_daemon.py:373
 #, python-brace-format
 msgid "Lost connection to the device ({reason})"
 msgstr "与设备的连接已断开（{reason}）"

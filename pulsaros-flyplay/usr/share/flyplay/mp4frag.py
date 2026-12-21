@@ -2,6 +2,80 @@
 import struct
 
 
+def _boxes(buf, start, end):
+    while start + 8 <= end:
+        size, typ = struct.unpack(">I4s", buf[start:start + 8])
+        if size < 8 or start + size > end:
+            return
+        yield typ, start + 8, start + size
+        start += size
+
+
+def video_track_id(init):
+    """Track id of the first video track in an init segment (ftyp+moov), or None."""
+    for typ, a, b in _boxes(init, 0, len(init)):
+        if typ != b"moov":
+            continue
+        for t2, a2, b2 in _boxes(init, a, b):
+            if t2 != b"trak":
+                continue
+            tid = handler = None
+            for t3, a3, b3 in _boxes(init, a2, b2):
+                if t3 == b"tkhd":
+                    off = 20 if init[a3] == 1 else 12
+                    tid = struct.unpack(">I", init[a3 + off:a3 + off + 4])[0]
+                elif t3 == b"mdia":
+                    for t4, a4, b4 in _boxes(init, a3, b3):
+                        if t4 == b"hdlr":
+                            handler = bytes(init[a4 + 8:a4 + 12])
+            if handler == b"vide":
+                return tid
+    return None
+
+
+def starts_with_keyframe(frag, track_id=1):
+    """Whether `frag` starts a decodable video run: True/False for the first sample of `track_id`
+    in the first moof of `frag` (sync sample or not), None when that moof carries no such track
+    (mp4mux puts audio and video in separate moofs). Unknown layouts count as a keyframe."""
+    for typ, a, b in _boxes(frag, 0, len(frag)):
+        if typ != b"moof":
+            continue
+        for t2, a2, b2 in _boxes(frag, a, b):
+            if t2 != b"traf":
+                continue
+            tid = default_flags = first = None
+            for t3, a3, b3 in _boxes(frag, a2, b2):
+                if t3 == b"tfhd":
+                    flags = struct.unpack(">I", frag[a3:a3 + 4])[0] & 0xFFFFFF
+                    tid = struct.unpack(">I", frag[a3 + 4:a3 + 8])[0]
+                    p = a3 + 8
+                    for bit, size in ((0x1, 8), (0x2, 4), (0x8, 4), (0x10, 4)):
+                        if flags & bit:
+                            p += size
+                    if flags & 0x20:
+                        default_flags = struct.unpack(">I", frag[p:p + 4])[0]
+                elif t3 == b"trun" and first is None:
+                    flags = struct.unpack(">I", frag[a3:a3 + 4])[0] & 0xFFFFFF
+                    p = a3 + 8
+                    if flags & 0x1:
+                        p += 4
+                    if flags & 0x4:
+                        first = struct.unpack(">I", frag[p:p + 4])[0]
+                    elif flags & 0x400:
+                        for bit in (0x100, 0x200):
+                            if flags & bit:
+                                p += 4
+                        first = struct.unpack(">I", frag[p:p + 4])[0]
+            if tid == track_id:
+                if first is None:
+                    first = default_flags
+                if first is None:
+                    return True
+                return not first & 0x10000          # sample_is_non_sync_sample
+        return None
+    return True
+
+
 class FragmentSplitter:
     """Feed arbitrary byte chunks; collects top-level ISO BMFF boxes.
 

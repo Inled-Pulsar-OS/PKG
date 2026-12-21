@@ -144,6 +144,7 @@ class CastClient:
         self._last_rx = time.monotonic()
         self.transport_id = None
         self.session_id = None
+        self.media_session_id = None
 
     def connect(self, timeout=8.0):
         ctx = ssl.create_default_context()
@@ -154,6 +155,10 @@ class CastClient:
             self.sock = ctx.wrap_socket(raw, server_hostname=self.host)
         except (OSError, ssl.SSLError) as e:
             raise CastError("cannot connect to %s:%d: %s" % (self.host, self.port, e))
+        try:
+            raw.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        except OSError:
+            pass
         self.sock.settimeout(1.0)
         self._last_rx = time.monotonic()
         threading.Thread(target=self._reader, daemon=True, name="cast-reader").start()
@@ -222,6 +227,10 @@ class CastClient:
                 self.session_id = apps[0].get("sessionId")
             else:
                 self.transport_id = self.session_id = None
+        if msg["namespace"] == NS_MEDIA and t == "MEDIA_STATUS":
+            for st in payload.get("status", []):
+                if "mediaSessionId" in st:
+                    self.media_session_id = st["mediaSessionId"]
         if self.on_message:
             self.on_message(msg, payload)
 
@@ -264,13 +273,28 @@ class CastClient:
             time.sleep(0.1)
         raise CastError("receiver app did not start in time")
 
-    def load(self, url, content_type, stream_type="LIVE"):
+    def load(self, url, content_type, stream_type="LIVE", extra=None, media_extra=None):
+        """LOAD a URL. `extra` adds fields to the request, `media_extra` to the media object."""
         if not self.transport_id:
             raise CastError("no receiver app running")
-        return self.request(NS_MEDIA, {
-            "type": "LOAD", "autoplay": True,
-            "media": {"contentId": url, "streamType": stream_type, "contentType": content_type},
-        }, self.transport_id)
+        media = {"contentId": url, "streamType": stream_type, "contentType": content_type}
+        media.update(media_extra or {})
+        payload = {"type": "LOAD", "autoplay": True, "media": media}
+        payload.update(extra or {})
+        self.media_session_id = None
+        return self.request(NS_MEDIA, payload, self.transport_id)
+
+    def get_status(self):
+        if not self.transport_id:
+            raise CastError("no receiver app running")
+        return self.request(NS_MEDIA, {"type": "GET_STATUS"}, self.transport_id)
+
+    def media_command(self, kind, **fields):
+        """PLAY/PAUSE/SEEK/SET_PLAYBACK_RATE... for the current media session."""
+        if not self.transport_id or self.media_session_id is None:
+            raise CastError("no media session")
+        return self.request(NS_MEDIA, dict(fields, type=kind, mediaSessionId=self.media_session_id),
+                            self.transport_id)
 
     def stop_app(self):
         if self.session_id and self.sock:

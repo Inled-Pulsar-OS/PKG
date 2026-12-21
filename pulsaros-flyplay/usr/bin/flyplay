@@ -28,11 +28,16 @@ def main(argv):
             p.call_sync("Start", GLib.Variant("(s)", (match[0] if match else target,)), 0, 30000, None)
         elif cmd == "stop":
             p.call_sync("Stop", None, 0, 30000, None)
+        elif cmd == "quality":
+            if len(argv) > 2:
+                p.call_sync("SetQuality", GLib.Variant("(s)", (argv[2],)), 0, 5000, None)
+            else:
+                print(p.get_cached_property("Quality").unpack())
         elif cmd == "status":
             g = lambda n: p.get_cached_property(n).unpack()
             print("%s %s %s" % (g("State"), g("CurrentDevice"), g("Message")))
         else:
-            print(_("usage: flyplay list|rescan|start <id|name>|stop|status"), file=sys.stderr)
+            print(_("usage: flyplay list|rescan|start <id|name>|stop|status|quality [auto|low-latency|balanced|quality]"), file=sys.stderr)
             return 2
     except GLib.Error as e:
         print(e.message, file=sys.stderr)

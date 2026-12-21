@@ -15,55 +15,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: usr/bin/flyplay:35
-msgid "usage: flyplay list|rescan|start <id|name>|stop|status"
-msgstr "uso: flyplay list|rescan|start <id|name>|stop|status"
+#: usr/bin/flyplay:40
+msgid "usage: flyplay list|rescan|start <id|name>|stop|status|quality [auto|low-latency|balanced|quality]"
+msgstr "uso: flyplay list|rescan|start <id|name>|stop|status|quality [auto|low-latency|balanced|quality]"
 
-#: usr/share/flyplay/flyplay_daemon.py:161
+#: usr/share/flyplay/flyplay_daemon.py:167
 msgid "Casting stopped"
 msgstr "Transmissão interrompida"
 
-#: usr/share/flyplay/flyplay_daemon.py:272
+#: usr/share/flyplay/flyplay_daemon.py:179
+#, python-brace-format
+msgid "Unknown quality mode: {mode}"
+msgstr "Modo de qualidade desconhecido: {mode}"
+
+#: usr/share/flyplay/flyplay_daemon.py:288
 msgid "Unknown device"
 msgstr "Dispositivo desconhecido"
 
-#: usr/share/flyplay/flyplay_daemon.py:276
+#: usr/share/flyplay/flyplay_daemon.py:292
 msgid "Switching to another device"
 msgstr "Mudando para outro dispositivo"
 
-#: usr/share/flyplay/flyplay_daemon.py:279
+#: usr/share/flyplay/flyplay_daemon.py:295
 #, python-brace-format
 msgid "Connecting to {name}"
 msgstr "Conectando a {name}"
 
-#: usr/share/flyplay/flyplay_daemon.py:295
-#: usr/share/flyplay/flyplay_daemon.py:308
+#: usr/share/flyplay/flyplay_daemon.py:311
+#: usr/share/flyplay/flyplay_daemon.py:324
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: usr/share/flyplay/flyplay_daemon.py:317
+#: usr/share/flyplay/flyplay_daemon.py:333
 msgid "The device did not start playing the stream"
 msgstr "O dispositivo não começou a reproduzir a transmissão"
 
-#: usr/share/flyplay/flyplay_daemon.py:331
+#: usr/share/flyplay/flyplay_daemon.py:347
 #, python-brace-format
 msgid "The device rejected the stream ({reason})"
 msgstr "O dispositivo rejeitou a transmissão ({reason})"
 
-#: usr/share/flyplay/flyplay_daemon.py:345
+#: usr/share/flyplay/flyplay_daemon.py:361
 #, python-brace-format
 msgid "Casting to {name}"
 msgstr "Transmitindo para {name}"
 
-#: usr/share/flyplay/flyplay_daemon.py:351
+#: usr/share/flyplay/flyplay_daemon.py:367
 msgid "The device could not play the stream"
 msgstr "O dispositivo não conseguiu reproduzir a transmissão"
 
-#: usr/share/flyplay/flyplay_daemon.py:353
+#: usr/share/flyplay/flyplay_daemon.py:369
 msgid "The device stopped playback"
 msgstr "O dispositivo interrompeu a reprodução"
 
-#: usr/share/flyplay/flyplay_daemon.py:357
+#: usr/share/flyplay/flyplay_daemon.py:373
 #, python-brace-format
 msgid "Lost connection to the device ({reason})"
 msgstr "Conexão com o dispositivo perdida ({reason})"

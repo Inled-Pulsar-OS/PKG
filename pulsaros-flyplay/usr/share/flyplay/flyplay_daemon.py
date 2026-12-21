@@ -29,6 +29,7 @@ DEVICE_TTL = 180            # forget a device not heard for this long
 QUERY_INTERVAL = 30         # background re-query (s)
 DEBUG = bool(os.environ.get("FLYPLAY_DEBUG"))
 AUDIO = os.environ.get("FLYPLAY_AUDIO", "1") != "0"
+DEFAULT_QUALITY = os.environ.get("FLYPLAY_QUALITY", "auto")
 
 XML = """
 <node>
@@ -37,6 +38,8 @@ XML = """
     <method name="Rescan"/>
     <method name="Start"><arg type="s" name="id" direction="in"/></method>
     <method name="Stop"/>
+    <method name="SetQuality"><arg type="s" name="mode" direction="in"/></method>
+    <property name="Quality" type="s" access="read"/>
     <property name="State" type="s" access="read"/>
     <property name="CurrentDevice" type="s" access="read"/>
     <property name="Message" type="s" access="read"/>
@@ -93,6 +96,7 @@ class FlyPlay:
         self.last_query = 0.0
         self.last_ifcheck = 0.0
         self.pending_lists = []
+        self.quality = DEFAULT_QUALITY if DEFAULT_QUALITY in streamer_mod.QUALITIES else "auto"
 
     # ---- D-Bus plumbing
     def run(self):
@@ -127,6 +131,8 @@ class FlyPlay:
             return GLib.Variant("s", self.sm.device)
         if name == "Message":
             return GLib.Variant("s", self.sm.message)
+        if name == "Quality":
+            return GLib.Variant("s", self.quality)
         return None
 
     def _emit(self, signal_name, params):
@@ -160,10 +166,20 @@ class FlyPlay:
             elif method == "Stop":
                 self._stop(_("Casting stopped"))
                 inv.return_value(None)
+            elif method == "SetQuality":
+                self._set_quality(params.unpack()[0])
+                inv.return_value(None)
         except KeyError as e:
             inv.return_dbus_error(ERR + "NotFound", str(e.args[0]) if e.args else "not found")
         except RuntimeError as e:
             inv.return_dbus_error(ERR + "Failed", str(e))
+
+    def _set_quality(self, mode):
+        if mode not in streamer_mod.QUALITIES:
+            raise RuntimeError(_("Unknown quality mode: {mode}").format(mode=mode))
+        if mode != self.quality:
+            self.quality = mode          # takes effect on the next Start()
+            self._emit_props({"Quality": GLib.Variant("s", mode)})
 
     # ---- discovery
     def _open_scanner(self):
@@ -299,7 +315,7 @@ class FlyPlay:
             sess.client = client
             client.connect()
             sess.stream = streamer_mod.Streamer(
-                node, w, h, client.local_ip(), dev["host"], audio=AUDIO, log=log,
+                node, w, h, client.local_ip(), dev["host"], audio=AUDIO, log=log, quality=self.quality,
                 on_error=lambda t: self._post(self._fail, gen, t))
             url = sess.stream.start()
             log("serving", url)
