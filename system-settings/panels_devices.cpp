@@ -10,7 +10,11 @@
 #include <optional>
 #include <set>
 
+#include "arrangement.hpp"
+#include "display_layout.hpp"
+#include "display_profiles.hpp"
 #include "glib_support.hpp"
+#include <uikit/i18n.hpp>
 #include <uikit/json.hpp>
 #include "kconfig.hpp"
 #include "panels.hpp"
@@ -23,43 +27,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr const char* kMutterDisplay = "org.gnome.Mutter.DisplayConfig";
-constexpr const char* kMutterDisplayPath = "/org/gnome/Mutter/DisplayConfig";
-
-struct DisplayMode {
-    std::string id;
-    int width = 0;
-    int height = 0;
-    double refresh = 0;
-    double preferredScale = 1;
-    std::vector<double> scales;
-    bool current = false;
-    bool preferred = false;
-    bool vrr = false;
-};
-
-struct DisplayMonitor {
-    std::string connector;
-    std::string name;
-    bool builtin = false;
-    std::vector<DisplayMode> modes;
-};
-
-struct LogicalMonitor {
-    int x = 0;
-    int y = 0;
-    double scale = 1;
-    unsigned transform = 0;
-    bool primary = false;
-    std::vector<std::string> connectors;
-};
-
-struct DisplayState {
-    unsigned serial = 0;
-    unsigned layoutMode = 1;  // 1 = logical (sizes are divided by the scale), 2 = physical
-    std::vector<DisplayMonitor> monitors;
-    std::vector<LogicalMonitor> logical;
-};
+using namespace displaycfg;
 
 /// What the user picked for one monitor.
 struct MonitorChoice {
@@ -70,86 +38,6 @@ struct MonitorChoice {
         return modeId == o.modeId && std::abs(scale - o.scale) < 0.001 && transform == o.transform;
     }
 };
-
-std::optional<DisplayState> readDisplayState() {
-    auto reply = gx::callSync(gx::sessionBus(), kMutterDisplay, kMutterDisplayPath, kMutterDisplay, "GetCurrentState", nullptr,
-                              "(ua((ssss)a(siiddada{sv})a{sv})a(iiduba(ssss)a{sv})a{sv})");
-    if (!reply) return std::nullopt;
-    DisplayState s;
-    GVariant* monitors = nullptr;
-    GVariant* logical = nullptr;
-    GVariant* props = nullptr;
-    g_variant_get(reply.get(), "(u@a((ssss)a(siiddada{sv})a{sv})@a(iiduba(ssss)a{sv})@a{sv})", &s.serial, &monitors, &logical, &props);
-    gx::Variant m(monitors);
-    gx::Variant l(logical);
-    gx::Variant p(props);
-    s.layoutMode = static_cast<unsigned>(gx::lookupInt(props, "layout-mode", 1));
-
-    GVariantIter it;
-    g_variant_iter_init(&it, monitors);
-    const char* conn = nullptr;
-    const char* vendor = nullptr;
-    const char* product = nullptr;
-    const char* serial = nullptr;
-    GVariant* modes = nullptr;
-    GVariant* mprops = nullptr;
-    while (g_variant_iter_next(&it, "((&s&s&s&s)@a(siiddada{sv})@a{sv})", &conn, &vendor, &product, &serial, &modes, &mprops)) {
-        gx::Variant mv(modes);
-        gx::Variant pv(mprops);
-        DisplayMonitor mon;
-        mon.connector = conn;
-        mon.builtin = gx::lookupBool(mprops, "is-builtin");
-        mon.name = gx::lookupString(mprops, "display-name", std::string(vendor) + " " + product);
-        GVariantIter mi;
-        g_variant_iter_init(&mi, modes);
-        const char* id = nullptr;
-        gint32 w = 0;
-        gint32 h = 0;
-        double refresh = 0;
-        double pref = 1;
-        GVariant* scales = nullptr;
-        GVariant* modeProps = nullptr;
-        while (g_variant_iter_next(&mi, "(&siidd@ad@a{sv})", &id, &w, &h, &refresh, &pref, &scales, &modeProps)) {
-            gx::Variant sv(scales);
-            gx::Variant mp(modeProps);
-            DisplayMode mode;
-            mode.id = id;
-            mode.width = w;
-            mode.height = h;
-            mode.refresh = refresh;
-            mode.preferredScale = pref;
-            gsize n = 0;
-            const auto* d = static_cast<const double*>(g_variant_get_fixed_array(scales, &n, sizeof(double)));
-            mode.scales.assign(d, d + n);
-            mode.current = gx::lookupBool(modeProps, "is-current");
-            mode.preferred = gx::lookupBool(modeProps, "is-preferred");
-            mode.vrr = gx::lookupString(modeProps, "refresh-rate-mode") == "variable";
-            mon.modes.push_back(std::move(mode));
-        }
-        s.monitors.push_back(std::move(mon));
-    }
-
-    g_variant_iter_init(&it, logical);
-    gint32 x = 0;
-    gint32 y = 0;
-    double scale = 1;
-    guint32 transform = 0;
-    gboolean primary = FALSE;
-    GVariant* lmons = nullptr;
-    GVariant* lprops = nullptr;
-    while (g_variant_iter_next(&it, "(iidub@a(ssss)@a{sv})", &x, &y, &scale, &transform, &primary, &lmons, &lprops)) {
-        gx::Variant lm(lmons);
-        gx::Variant lp(lprops);
-        LogicalMonitor lmon{x, y, scale, transform, primary != FALSE, {}};
-        GVariantIter ci;
-        g_variant_iter_init(&ci, lmons);
-        const char* c = nullptr;
-        while (g_variant_iter_next(&ci, "(&s&s&s&s)", &c, nullptr, nullptr, nullptr)) lmon.connectors.emplace_back(c);
-        s.logical.push_back(std::move(lmon));
-    }
-    return s;
-}
-
 
 // KDE: KScreen, through kscreen-doctor (its JSON dump to read, output.<name>.<setting> arguments to apply).
 
@@ -237,21 +125,7 @@ std::optional<DisplayState> readKScreenState() {
     return s;
 }
 
-std::optional<DisplayState> readState() { return desk::kde() ? readKScreenState() : readDisplayState(); }
-
-const DisplayMonitor* monitorFor(const DisplayState& s, const std::string& connector) {
-    for (const auto& m : s.monitors) {
-        if (m.connector == connector) return &m;
-    }
-    return nullptr;
-}
-
-const DisplayMode* modeFor(const DisplayMonitor& m, const std::string& id) {
-    for (const auto& mode : m.modes) {
-        if (mode.id == id) return &mode;
-    }
-    return nullptr;
-}
+std::optional<DisplayState> readState() { return desk::kde() ? readKScreenState() : readMutterState(); }
 
 std::string aspect(int w, int h) {
     const double r = static_cast<double>(w) / std::max(1, h);
@@ -312,11 +186,60 @@ FormRow suspendRow(const std::string& title, const std::string& prefix) {
     return ui::pickerRow(title, gx::Key(backend), options);
 }
 
+namespace dl = displaylayout;
+
+/// A logical monitor in the editor: the connectors it shows (several: mirrored) and where it sits.
+struct Item {
+    std::vector<std::string> connectors;
+    int x = 0;
+    int y = 0;
+};
+
+std::string signature(std::vector<LogicalConfig> config) {
+    std::vector<std::string> lines;
+    for (auto& c : config) {
+        std::sort(c.monitors.begin(), c.monitors.end());
+        char head[96];
+        std::snprintf(head, sizeof head, "%d,%d,%.3f,%u,%d:", c.x, c.y, c.scale, c.transform, c.primary ? 1 : 0);
+        std::string line = head;
+        for (const auto& [conn, mode] : c.monitors) line += conn + "=" + mode + ";";
+        lines.push_back(std::move(line));
+    }
+    std::sort(lines.begin(), lines.end());
+    std::string out;
+    for (const auto& l : lines) out += l + "\n";
+    return out;
+}
+
+std::string sizeText(int w, int h) {
+    std::string n = std::to_string(w) + " × " + std::to_string(h);
+    if (auto a = aspect(w, h); !a.empty()) n += " (" + a + ")";
+    return n;
+}
+
 class DisplaysPanel {
     struct KeepPrompt;
 
 public:
     DisplaysPanel(App& app, Element anchor) : m_app(app), m_anchor(std::move(anchor)) {
+        m_arrangement->setOnSelect([this](int i) {
+            if (i < 0 || i >= static_cast<int>(m_items.size())) return;
+            const auto& conns = m_items[static_cast<size_t>(i)].connectors;
+            if (std::find(conns.begin(), conns.end(), m_selected) == conns.end()) m_selected = conns.front();
+            rebuildProps();
+        });
+        m_arrangement->setOnMove([this](int i, dl::Point at) {
+            m_newDisplay = false;
+            m_items[static_cast<size_t>(i)].x = at.x;
+            m_items[static_cast<size_t>(i)].y = at.y;
+            normalizeItems();
+            refresh();
+        });
+        m_arrangeBox.add(ui::section("Arrangement", {FormRow(Element(m_arrangement.node()))},
+                                     uikit::i18n::tr("Drag displays to match how they sit on your desk. They snap edge to edge.")));
+        m_body.add(m_banner);
+        m_body.add(m_arrangeBox);
+        m_body.add(m_props);
         if (desk::kde()) {
             gx::subscribe(gx::sessionBus(), nullptr, "org.kde.kscreen.Backend", "configChanged", nullptr,
                           [this](const std::string&, const std::string&, GVariant*) { m_kscreenChanged(); });
@@ -328,6 +251,7 @@ public:
 
     std::vector<Element> sections() {
         std::vector<Element> out{m_body};
+        out.push_back(castSection());
         if (auto b = brightnessSection()) out.push_back(b);
         out.push_back(desk::kde() ? kde::nightLightSection() : nightLightSection());
         out.push_back(energySection());
@@ -337,32 +261,46 @@ public:
     void reload() {
         auto s = readState();
         if (!s) {
-            m_body.clear();
-            m_body.add(ui::section({}, {FormRow(Label(desk::kde() ? "Display settings need KScreen (kscreen-doctor)."
-                                                                  : "Display settings need GNOME's compositor (Mutter).")
-                                                    .secondary())}));
+            m_props.clear();
+            m_props.add(ui::section({}, {FormRow(Label(desk::kde() ? "Display settings need KScreen (kscreen-doctor)."
+                                                                    : "Display settings need GNOME's compositor (Mutter).")
+                                                      .secondary())}));
+            m_props.setHidden(false);
+            m_arrangeBox.setHidden(true);
+            m_banner.setHidden(true);
             return;
         }
         m_state = std::move(*s);
-        m_choices.clear();
-        m_primary.clear();
-        for (const auto& lm : m_state.logical) {
-            for (const auto& c : lm.connectors) {
-                const DisplayMonitor* mon = monitorFor(m_state, c);
-                std::string current;
-                if (mon) {
-                    for (const auto& mode : mon->modes) {
-                        if (mode.current) current = mode.id;
-                    }
-                }
-                m_choices[c] = {current, lm.scale, lm.transform};
-                if (lm.primary) m_primary = c;
+        // A monitor that was not there the last time we looked: offer to identify and place it.
+        std::vector<std::string> ids;
+        for (const auto& m : m_state.monitors) ids.push_back(m.connector + "|" + m.id());
+        if (m_haveIds) {
+            for (const auto& id : ids) {
+                if (std::find(m_ids.begin(), m_ids.end(), id) == m_ids.end()) m_newDisplay = true;
             }
         }
+        m_ids = std::move(ids);
+        m_haveIds = true;
+
+        m_choices.clear();
+        m_items.clear();
+        m_primary.clear();
+        for (const auto& lm : m_state.logical) {
+            Item item{lm.connectors, lm.x, lm.y};
+            for (const auto& c : lm.connectors) {
+                const DisplayMonitor* mon = monitorFor(m_state, c);
+                const DisplayMode* cur = mon ? currentMode(*mon) : nullptr;
+                m_choices[c] = {cur ? cur->id : std::string(), lm.scale, lm.transform};
+                if (lm.primary) m_primary = c;
+            }
+            if (!item.connectors.empty()) m_items.push_back(std::move(item));
+        }
         m_original = m_choices;
-        m_originalPrimary = m_primary;
+        m_originalConfig = configFromState(m_state);
+        m_preMirror.reset();
         if (!m_choices.contains(m_selected)) m_selected = m_primary.empty() && !m_choices.empty() ? m_choices.begin()->first : m_primary;
-        rebuild();
+        if (m_primary.empty() && !m_items.empty()) m_primary = m_items.front().connectors.front();
+        refresh();
     }
 
     /// The "Keep these display settings?" prompt without changing anything (screenshots).
@@ -370,6 +308,13 @@ public:
         auto st = std::make_shared<KeepPrompt>();
         st->decided = true;  // nothing to revert
         confirmKeepWith(st);
+    }
+    void demoMirror() { setMirror(true); }
+    /// Screenshot runs: asks the compositor to validate (not apply) the configuration the editor would send.
+    void demoValidate() { apply(); }
+    void demoNewDisplay() {
+        m_newDisplay = true;
+        refresh();
     }
 
     void refreshBrightness() {
@@ -380,60 +325,105 @@ public:
 private:
     // Monitor configuration ------------------------------------------------------------------------------
 
-    struct LogicalConfig {
-        int x, y;
-        double scale;
-        unsigned transform;
-        bool primary;
-        std::vector<std::pair<std::string, std::string>> monitors;  // connector, mode id
-    };
+    [[nodiscard]] bool mirrored() const {
+        return std::any_of(m_items.begin(), m_items.end(), [](const Item& i) { return i.connectors.size() > 1; });
+    }
 
-    /// Logical layout for the given choices. Sizes change with the mode and scale, so monitors in a plain
-    /// row (or column) are re-packed edge to edge; other arrangements keep their positions.
-    std::vector<LogicalConfig> layout(const std::map<std::string, MonitorChoice>& choices, const std::string& primary) const {
-        std::vector<LogicalConfig> out;
-        bool row = true;
-        bool column = true;
-        for (const auto& lm : m_state.logical) {
-            row = row && lm.y == 0;
-            column = column && lm.x == 0;
-        }
-        for (const auto& lm : m_state.logical) {
-            LogicalConfig c{lm.x, lm.y, lm.scale, lm.transform, false, {}};
-            for (const auto& conn : lm.connectors) {
-                auto it = choices.find(conn);
-                if (it == choices.end()) continue;
-                c.monitors.emplace_back(conn, it->second.modeId);
-                c.scale = it->second.scale;
-                c.transform = it->second.transform;
-                if (conn == primary) c.primary = true;
-            }
-            out.push_back(std::move(c));
-        }
-        auto size = [&](const LogicalConfig& c) {
-            const DisplayMonitor* mon = c.monitors.empty() ? nullptr : monitorFor(m_state, c.monitors[0].first);
-            const DisplayMode* mode = mon ? modeFor(*mon, c.monitors[0].second) : nullptr;
-            double w = mode ? mode->width : 0;
-            double h = mode ? mode->height : 0;
-            if (c.transform % 2 == 1) std::swap(w, h);
-            if (m_state.layoutMode == 1) {
-                w = std::round(w / c.scale);
-                h = std::round(h / c.scale);
-            }
-            return std::pair{static_cast<int>(w), static_cast<int>(h)};
-        };
-        if (out.size() > 1 && (row || column)) {
-            std::vector<LogicalConfig*> order;
-            for (auto& c : out) order.push_back(&c);
-            std::sort(order.begin(), order.end(), [row](auto* a, auto* b) { return row ? a->x < b->x : a->y < b->y; });
-            int pos = 0;
-            for (auto* c : order) {
-                (row ? c->x : c->y) = pos;
-                pos += row ? size(*c).first : size(*c).second;
-            }
+    [[nodiscard]] const DisplayMode* modeOf(const std::string& conn) const {
+        const DisplayMonitor* mon = monitorFor(m_state, conn);
+        auto it = m_choices.find(conn);
+        if (!mon || it == m_choices.end()) return nullptr;
+        const DisplayMode* mode = modeFor(*mon, it->second.modeId);
+        if (!mode) mode = currentMode(*mon);
+        if (!mode && !mon->modes.empty()) mode = &mon->modes.front();
+        return mode;
+    }
+
+    [[nodiscard]] dl::Size itemSize(const Item& item) const {
+        const DisplayMode* mode = modeOf(item.connectors.front());
+        if (!mode) return {0, 0};
+        const MonitorChoice& c = m_choices.at(item.connectors.front());
+        auto [w, h] = logicalSize(m_state, *mode, c.scale, c.transform);
+        return {w, h};
+    }
+
+    [[nodiscard]] std::vector<dl::Rect> itemRects() const {
+        std::vector<dl::Rect> out;
+        for (const auto& it : m_items) {
+            const dl::Size s = itemSize(it);
+            out.push_back({it.x, it.y, s.w, s.h});
         }
         return out;
     }
+
+    [[nodiscard]] int itemOf(const std::string& conn) const {
+        for (size_t i = 0; i < m_items.size(); ++i) {
+            const auto& c = m_items[i].connectors;
+            if (std::find(c.begin(), c.end(), conn) != c.end()) return static_cast<int>(i);
+        }
+        return -1;
+    }
+
+    void normalizeItems() {
+        auto rects = itemRects();
+        dl::normalize(rects);
+        for (size_t i = 0; i < m_items.size(); ++i) {
+            m_items[i].x = rects[i].x;
+            m_items[i].y = rects[i].y;
+        }
+    }
+
+    /// After item `index` changed size (it used to occupy `before`): neighbours beyond its old edges follow, and
+    /// anything still overlapping or detached is snapped back to a legal spot.
+    void settle(int index, const dl::Rect& before) {
+        const auto idx = static_cast<size_t>(index);
+        auto rects = itemRects();
+        const int dw = rects[idx].w - before.w;
+        const int dh = rects[idx].h - before.h;
+        for (size_t j = 0; j < m_items.size(); ++j) {
+            if (j == idx) continue;
+            if (m_items[j].x >= before.right()) m_items[j].x += dw;
+            if (m_items[j].y >= before.bottom()) m_items[j].y += dh;
+        }
+        rects = itemRects();
+        if (!dl::valid(rects)) {
+            if (auto p = dl::snapPosition(rects, idx, {rects[idx].x, rects[idx].y})) {
+                m_items[idx].x = p->x;
+                m_items[idx].y = p->y;
+            }
+            rects = itemRects();
+        }
+        if (!dl::valid(rects)) {
+            std::vector<dl::Size> sizes;
+            for (const auto& it : m_items) sizes.push_back(itemSize(it));
+            const auto row = dl::packRow(sizes);
+            for (size_t i = 0; i < m_items.size(); ++i) {
+                m_items[i].x = row[i].x;
+                m_items[i].y = row[i].y;
+            }
+        }
+        normalizeItems();
+    }
+
+    /// ApplyMonitorsConfig input for the editor's state.
+    [[nodiscard]] std::vector<LogicalConfig> config() const {
+        auto rects = itemRects();
+        dl::normalize(rects);
+        std::vector<LogicalConfig> out;
+        for (size_t i = 0; i < m_items.size(); ++i) {
+            const Item& item = m_items[i];
+            const MonitorChoice& first = m_choices.at(item.connectors.front());
+            LogicalConfig c{rects[i].x, rects[i].y, first.scale, first.transform, false, {}};
+            for (const auto& conn : item.connectors) {
+                c.monitors.emplace_back(conn, m_choices.at(conn).modeId);
+                if (conn == m_primary) c.primary = true;
+            }
+            out.push_back(std::move(c));
+        }
+        return out;
+    }
+
+    [[nodiscard]] bool changed() const { return signature(config()) != signature(m_originalConfig); }
 
     /// KScreen applies and stores in one go, so "temporary" (method 1) and "persistent" (2) are the same call
     /// and the keep prompt reverts by applying the previous layout again.
@@ -460,44 +450,31 @@ private:
 
     void applyConfig(const std::vector<LogicalConfig>& config, unsigned method, std::function<void(const std::string&)> done) {
         if (desk::kde()) return applyKScreen(config, method, std::move(done));
-        auto fresh = readDisplayState();
+        auto fresh = readMutterState();
         if (!fresh) return done("The display configuration service went away.");
-        GVariantBuilder lms;
-        g_variant_builder_init(&lms, G_VARIANT_TYPE("a(iiduba(ssa{sv}))"));
-        for (const auto& c : config) {
-            GVariantBuilder mons;
-            g_variant_builder_init(&mons, G_VARIANT_TYPE("a(ssa{sv})"));
-            for (const auto& [conn, mode] : c.monitors) {
-                g_variant_builder_add(&mons, "(ss@a{sv})", conn.c_str(), mode.c_str(),
-                                      g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0));
-            }
-            g_variant_builder_add(&lms, "(iiduba(ssa{sv}))", c.x, c.y, c.scale, c.transform, static_cast<gboolean>(c.primary),
-                                  &mons);
-        }
         // Read-only runs only ask Mutter to validate the configuration (method 0).
         if (gx::readOnly()) method = 0;
         gx::call(gx::sessionBus(), kMutterDisplay, kMutterDisplayPath, kMutterDisplay, "ApplyMonitorsConfig",
-                 g_variant_new("(uua(iiduba(ssa{sv}))@a{sv})", fresh->serial, method, &lms,
-                               g_variant_new_array(G_VARIANT_TYPE("{sv}"), nullptr, 0)),
+                 applyParams(fresh->serial, method, config),
                  [done](gx::Variant, const std::string& error) { done(error); });
     }
-
-    [[nodiscard]] bool changed() const { return m_choices != m_original || m_primary != m_originalPrimary; }
 
     /// Applies temporarily, then asks to keep the change; it reverts by itself after 20 seconds, so a mode
     /// the screen can't show is never permanent.
     void apply() {
-        const auto previous = layout(m_original, m_originalPrimary);
-        applyConfig(layout(m_choices, m_primary), 1, [this, previous](const std::string& error) {
+        const auto previous = m_originalConfig;
+        applyConfig(config(), 1, [this, previous](const std::string& error) {
             if (!error.empty()) {
                 ui::message(m_anchor, "Couldn't apply the display settings", error);
                 return;
             }
-            if (gx::readOnly()) return;
+            if (gx::readOnly()) {  // validated only
+                if (std::getenv("UIKIT_DEMO")) std::fprintf(stderr, "display config validated by the compositor\n");
+                return;
+            }
             confirmKeep(previous);
         });
     }
-
 
     void confirmKeep(std::vector<LogicalConfig> previous) {
         auto st = std::make_shared<KeepPrompt>();
@@ -537,125 +514,319 @@ private:
     void keepChanges(const std::shared_ptr<KeepPrompt>& st) {
         st->decided = true;
         if (auto p = st->popover.lock()) p->dismiss();
-        // Make what is on screen now the stored configuration (monitors.xml).
+        // Make what is on screen now the stored configuration (monitors.xml) and remember it as a profile.
         auto s = readState();
         if (!s) return;
         m_state = *s;
-        std::map<std::string, MonitorChoice> now;
-        std::string primary;
-        for (const auto& lm : m_state.logical) {
-            for (const auto& c : lm.connectors) {
-                const DisplayMonitor* mon = monitorFor(m_state, c);
-                std::string mode;
-                if (mon) {
-                    for (const auto& md : mon->modes) {
-                        if (md.current) mode = md.id;
-                    }
-                }
-                now[c] = {mode, lm.scale, lm.transform};
-                if (lm.primary) primary = c;
-            }
+        applyConfig(configFromState(m_state), 2, [](const std::string&) {});
+        if (!desk::kde()) rememberCurrent(m_state);
+    }
+
+    // Editing --------------------------------------------------------------------------------------------
+
+    /// Connectors a change to the selected monitor applies to: all of a mirror set, otherwise just it.
+    [[nodiscard]] std::vector<std::string> targets() const {
+        const int i = itemOf(m_selected);
+        if (i < 0) return {};
+        return m_items[static_cast<size_t>(i)].connectors;
+    }
+
+    /// Runs `edit` (which changes m_choices) and fits the layout to the new size of the selected item.
+    void editSelected(const std::function<void()>& edit) {
+        const int i = itemOf(m_selected);
+        if (i < 0) return;
+        const dl::Rect before = itemRects()[static_cast<size_t>(i)];
+        edit();
+        settle(i, before);
+        refresh();
+    }
+
+    void setMode(const std::string& conn, const DisplayMode& mode) {
+        MonitorChoice& c = m_choices[conn];
+        c.modeId = mode.id;
+        if (std::none_of(mode.scales.begin(), mode.scales.end(), [&](double s) { return std::abs(s - c.scale) < 0.01; })) {
+            const int best = dl::closestIndex(mode.scales, mode.preferredScale);
+            c.scale = best >= 0 ? mode.scales[static_cast<size_t>(best)] : 1.0;
         }
-        applyConfig(layout(now, primary), 2, [](const std::string&) {});
+    }
+
+    /// Resolution (and, when possible, the same refresh rate) for the selected monitor, or for every monitor of
+    /// a mirror set.
+    void pickSize(int w, int h, bool vrr) {
+        editSelected([&] {
+            for (const auto& conn : targets()) {
+                const DisplayMonitor* mon = monitorFor(m_state, conn);
+                const DisplayMode* cur = modeOf(conn);
+                const DisplayMode* best = mon && cur ? bestMode(*mon, w, h, cur->refresh, vrr) : nullptr;
+                if (best) setMode(conn, *best);
+            }
+            if (mirrored()) syncMirrorScale();
+        });
+    }
+
+    /// Refresh rate of the selected monitor only (each mirrored monitor has its own rates).
+    void pickRefresh(const DisplayMonitor& mon, int w, int h, double refresh, bool vrr) {
+        editSelected([&] {
+            if (const DisplayMode* best = bestMode(mon, w, h, refresh, vrr)) setMode(mon.connector, *best);
+        });
+    }
+
+    /// One scale for a mirror set: kept if all monitors offer it, else the nearest scale all of them offer.
+    void syncMirrorScale() {
+        const int i = itemOf(m_selected);
+        if (i < 0) return;
+        const auto& conns = m_items[static_cast<size_t>(i)].connectors;
+        std::vector<std::vector<double>> lists;
+        for (const auto& c : conns) {
+            if (const DisplayMode* m = modeOf(c)) lists.push_back(m->scales);
+        }
+        const auto common = dl::commonValues(lists);
+        const double want = m_choices[conns.front()].scale;
+        double scale = 1.0;
+        if (const int best = dl::closestIndex(common, want); best >= 0) scale = common[static_cast<size_t>(best)];
+        for (const auto& c : conns) m_choices[c].scale = scale;
+    }
+
+    [[nodiscard]] std::vector<dl::Size> sizesOf(const DisplayMonitor& mon) const {
+        std::vector<dl::Size> out;
+        for (const auto& m : mon.modes) out.push_back({m.width, m.height});
+        return out;
+    }
+
+    /// Resolutions every monitor of the editor offers (what a mirror can use).
+    [[nodiscard]] std::vector<dl::Size> mirrorSizes() const {
+        std::vector<std::vector<dl::Size>> lists;
+        for (const auto& [conn, _] : m_choices) {
+            if (const DisplayMonitor* mon = monitorFor(m_state, conn)) lists.push_back(sizesOf(*mon));
+        }
+        return dl::commonSizes(lists);
+    }
+
+    void setMirror(bool on) {
+        if (on == mirrored() || m_choices.size() < 2 || desk::kde()) return;
+        if (!on) {
+            // Back to separate displays: restore what they had, else a row.
+            if (m_preMirror) {
+                m_items = m_preMirror->items;
+                for (const auto& [conn, choice] : m_preMirror->choices) {
+                    if (m_choices.contains(conn)) m_choices[conn] = choice;
+                }
+                m_preMirror.reset();
+            } else {
+                m_items.clear();
+                for (const auto& [conn, _] : m_choices) m_items.push_back({{conn}, 0, 0});
+                std::vector<dl::Size> sizes;
+                for (const auto& it : m_items) sizes.push_back(itemSize(it));
+                const auto row = dl::packRow(sizes);
+                for (size_t i = 0; i < m_items.size(); ++i) {
+                    m_items[i].x = row[i].x;
+                    m_items[i].y = row[i].y;
+                }
+            }
+            normalizeItems();
+            refresh();
+            return;
+        }
+        const auto common = mirrorSizes();
+        if (common.empty()) {
+            ui::message(m_anchor, uikit::i18n::tr("These displays can't be mirrored"),
+                        uikit::i18n::tr("They have no resolution in common, so one picture can't fill all of them."));
+            refresh();
+            return;
+        }
+        m_preMirror = PreMirror{m_items, m_choices};
+        // Start from the main display's resolution when the others can show it too.
+        dl::Size size = common.front();
+        if (const DisplayMode* pm = modeOf(m_primary)) {
+            const dl::Size ps{pm->width, pm->height};
+            if (std::find(common.begin(), common.end(), ps) != common.end()) size = ps;
+        }
+        Item mirror;
+        for (const auto& [conn, _] : m_choices) mirror.connectors.push_back(conn);
+        const unsigned transform = m_choices[m_primary.empty() ? mirror.connectors.front() : m_primary].transform;
+        const double scale = m_choices[m_primary.empty() ? mirror.connectors.front() : m_primary].scale;
+        for (const auto& conn : mirror.connectors) {
+            const DisplayMonitor* mon = monitorFor(m_state, conn);
+            const DisplayMode* cur = modeOf(conn);
+            const DisplayMode* best = mon && cur ? bestMode(*mon, size.w, size.h, cur->refresh, false) : nullptr;
+            if (best) m_choices[conn].modeId = best->id;
+            m_choices[conn].transform = transform;
+            m_choices[conn].scale = scale;
+        }
+        m_items = {mirror};
+        m_selected = m_choices.contains(m_selected) ? m_selected : mirror.connectors.front();
+        syncMirrorScale();
+        normalizeItems();
+        refresh();
     }
 
     // UI ---------------------------------------------------------------------------------------------
 
-    Element arrangement() {
-        auto canvas = Canvas([this](Painter& p, const Rect& r) {
-            const auto& c = theme().colors;
-            const auto cfg = layout(m_choices, m_primary);
-            float minX = 1e9f, minY = 1e9f, maxX = -1e9f, maxY = -1e9f;
-            std::vector<std::pair<Rect, std::string>> rects;
-            for (const auto& lc : cfg) {
-                if (lc.monitors.empty()) continue;
-                const DisplayMonitor* mon = monitorFor(m_state, lc.monitors[0].first);
-                const DisplayMode* mode = mon ? modeFor(*mon, lc.monitors[0].second) : nullptr;
-                if (!mode) continue;
-                float w = static_cast<float>(mode->width);
-                float h = static_cast<float>(mode->height);
-                if (lc.transform % 2 == 1) std::swap(w, h);
-                if (m_state.layoutMode == 1) {
-                    w /= static_cast<float>(lc.scale);
-                    h /= static_cast<float>(lc.scale);
-                }
-                Rect rr{static_cast<float>(lc.x), static_cast<float>(lc.y), w, h};
-                rects.emplace_back(rr, lc.monitors[0].first);
-                minX = std::min(minX, rr.x);
-                minY = std::min(minY, rr.y);
-                maxX = std::max(maxX, rr.right());
-                maxY = std::max(maxY, rr.bottom());
-            }
-            if (rects.empty()) return;
-            const float k = std::min((r.width - 40) / (maxX - minX), (r.height - 30) / (maxY - minY));
-            const float ox = r.x + (r.width - (maxX - minX) * k) * 0.5f;
-            const float oy = r.y + (r.height - (maxY - minY) * k) * 0.5f;
-            m_hitRects.clear();
-            for (const auto& [rr, conn] : rects) {
-                const Rect d{ox + (rr.x - minX) * k + 2, oy + (rr.y - minY) * k + 2, rr.width * k - 4, rr.height * k - 4};
-                const bool sel = conn == m_selected;
-                p.fillRoundedRect(d, 6, sel ? c.accent.withAlpha(0.22f) : c.secondaryFill, sel ? c.accent : c.separator, sel ? 2.0f : 1.0f);
-                const DisplayMonitor* mon = monitorFor(m_state, conn);
-                p.drawText(mon ? mon->name : conn, d, theme().font(TextStyle::Subheadline), c.label, TextAlign::Center);
-                if (conn == m_primary) p.fillRoundedRect({d.x + 8, d.y + 8, d.width * 0.3f, 4}, 2, c.secondaryLabel);
-                m_hitRects.emplace_back(Rect{d.x - r.x, d.y - r.y, d.width, d.height}, conn);
-            }
-        });
-        canvas.height(170).onClick([this](Point local) {
-            // Canvas callbacks get local points; the hit rects are stored relative to the canvas too.
-            for (const auto& [rect, conn] : m_hitRects) {
-                if (rect.contains(local)) {
-                    m_selected = conn;
-                    rebuild();
-                    return;
-                }
-            }
-        });
-        return FormRow(canvas);
+    [[nodiscard]] int numberOf(const std::string& conn) const {
+        for (size_t i = 0; i < m_state.monitors.size(); ++i) {
+            if (m_state.monitors[i].connector == conn) return static_cast<int>(i) + 1;
+        }
+        return 0;
     }
 
-    void rebuild() {
-        m_body.clear();
+    [[nodiscard]] std::string nameOf(const std::string& conn) const {
+        const DisplayMonitor* mon = monitorFor(m_state, conn);
+        return mon ? mon->name : conn;
+    }
+
+    /// Shows a large number on every monitor for a few seconds, matching the numbers in the arrangement.
+    void identify() {
+        if (desk::kde()) return;
+        GVariantBuilder labels;
+        g_variant_builder_init(&labels, G_VARIANT_TYPE("a{sv}"));
+        for (const auto& m : m_state.monitors) {
+            g_variant_builder_add(&labels, "{sv}", m.connector.c_str(), g_variant_new_int32(numberOf(m.connector)));
+        }
+        const auto token = ++m_identifyToken;
+        gx::perform(gx::sessionBus(), "org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell", "ShowMonitorLabels",
+                    g_variant_new("(a{sv})", &labels), [this, token](gx::Variant, const std::string& error) {
+                        if (!error.empty()) {
+                            ui::message(m_anchor, uikit::i18n::tr("Couldn't identify the displays"), error);
+                            return;
+                        }
+                        m_app.after(5.0, [token, this] {
+                            if (token != m_identifyToken) return;  // a newer Identify owns the labels now
+                            gx::perform(gx::sessionBus(), "org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell",
+                                        "HideMonitorLabels", nullptr);
+                        });
+                    });
+    }
+
+    void refresh() {
+        std::vector<ArrangementEntry> entries;
+        for (const auto& item : m_items) {
+            ArrangementEntry e;
+            const dl::Size s = itemSize(item);
+            e.rect = {item.x, item.y, s.w, s.h};
+            const DisplayMode* mode = modeOf(item.connectors.front());
+            e.detail = mode ? std::to_string(mode->width) + " × " + std::to_string(mode->height) : std::string();
+            e.mirrored = static_cast<int>(item.connectors.size());
+            if (e.mirrored > 1) {
+                e.title = uikit::i18n::message("Mirror ({count} displays)", {{"count", std::to_string(e.mirrored)}});
+                e.number = 0;
+            } else {
+                e.title = nameOf(item.connectors.front());
+                e.number = numberOf(item.connectors.front());
+            }
+            e.primary = std::find(item.connectors.begin(), item.connectors.end(), m_primary) != item.connectors.end();
+            entries.push_back(std::move(e));
+        }
+        m_arrangement->setEntries(std::move(entries));
+        m_arrangement->setSelected(itemOf(m_selected));
+        m_arrangement->setDraggable(!mirrored());
+        m_arrangeBox.setHidden(m_choices.size() < 2);
+        rebuildBanner();
+        rebuildProps();
+    }
+
+    void rebuildBanner() {
+        m_banner.clear();
+        const bool show = m_newDisplay && m_choices.size() > 1 && !desk::kde();
+        m_banner.setHidden(!show);
+        if (!show) return;
+        auto identifyButton = Button("Identify").onClick([this] { identify(); });
+        auto dismiss = Button(Icon::Xmark).style(ButtonStyle::Borderless).tooltip("Dismiss").onClick([this] {
+            m_newDisplay = false;
+            rebuildBanner();
+        });
+        m_banner.add(ui::section({}, {FormRow(HStack({ui::glyph(Icon::Info, 18, false),
+                                                       Label("New display detected — drag it where it sits on your desk").lineLimit(2),
+                                                       Spacer(), identifyButton, dismiss})
+                                                   .spacing(10)
+                                                   .align(Alignment::Center))}));
+    }
+
+    Element castSection() {
+        const bool have = g_find_program_in_path("gnome-network-displays") != nullptr;
+        auto cast = Button("Cast Screen…").disabled(!have).onClick([] { gx::run({"gnome-network-displays"}, {}); });
+        return ui::section("Wireless Display",
+                           {FormRow("Cast Screen", cast,
+                                    have ? uikit::i18n::tr("Send your screen to a Chromecast or Miracast display")
+                                         : uikit::i18n::tr("Install gnome-network-displays to cast to Chromecast or Miracast"))});
+    }
+
+    void rebuildProps() {
+        m_props.clear();
+        m_props.setHidden(false);
         if (m_choices.empty()) {
-            m_body.add(ui::section({}, {FormRow(Label("No displays are turned on.").secondary())}));
+            m_props.add(ui::section({}, {FormRow(Label("No displays are turned on.").secondary())}));
             return;
         }
-        std::vector<Element> top;
-        if (m_choices.size() > 1) {
-            top.push_back(arrangement());
-            std::vector<std::string> names;
-            std::vector<std::string> conns;
-            int primaryIndex = 0;
-            for (const auto& [conn, _] : m_choices) {
-                const DisplayMonitor* mon = monitorFor(m_state, conn);
-                if (conn == m_primary) primaryIndex = static_cast<int>(conns.size());
-                names.push_back(mon ? mon->name : conn);
-                conns.push_back(conn);
+        const bool several = m_choices.size() > 1;
+        const bool mirror = mirrored();
+        std::vector<std::string> conns;
+        std::vector<std::string> names;
+        int selIndex = 0;
+        for (const auto& [conn, _] : m_choices) {
+            if (conn == m_selected) selIndex = static_cast<int>(conns.size());
+            names.push_back(nameOf(conn));
+            conns.push_back(conn);
+        }
+
+        // Extend / Mirror -------------------------------------------------------------------------------
+        if (several && !desk::kde()) {
+            std::vector<Element> rows;
+            rows.push_back(FormRow("Multiple Displays",
+                                   Picker({uikit::i18n::tr("Extend Displays"), uikit::i18n::tr("Mirror Displays")}, mirror ? 1 : 0).onChange([this](int i) { setMirror(i == 1); }),
+                                   uikit::i18n::tr("Extend uses each display as more desktop space; Mirror shows the same picture on all")));
+            if (mirror) {
+                const auto common = mirrorSizes();
+                const dl::Size now = [&] {
+                    const DisplayMode* m = modeOf(m_selected);
+                    return m ? dl::Size{m->width, m->height} : dl::Size{};
+                }();
+                std::vector<std::string> labels;
+                int at = 0;
+                for (size_t i = 0; i < common.size(); ++i) {
+                    labels.push_back(sizeText(common[i].w, common[i].h));
+                    if (common[i] == now) at = static_cast<int>(i);
+                }
+                rows.push_back(FormRow("Mirror Resolution",
+                                       Picker(labels, at).onChange([this, common](int i) {
+                                           pickSize(common[static_cast<size_t>(i)].w, common[static_cast<size_t>(i)].h, false);
+                                       }),
+                                       uikit::i18n::tr("Only resolutions every mirrored display supports")));
+                // Shortcuts: take the resolution a given display prefers.
+                std::vector<Element> shortcuts;
+                for (const auto& conn : conns) {
+                    const DisplayMonitor* mon = monitorFor(m_state, conn);
+                    if (!mon) continue;
+                    dl::Size pref{};
+                    for (const auto& md : mon->modes) {
+                        if (md.preferred) pref = {md.width, md.height};
+                    }
+                    if (pref.w == 0 && !mon->modes.empty()) pref = {mon->modes.front().width, mon->modes.front().height};
+                    const bool usable = std::find(common.begin(), common.end(), pref) != common.end();
+                    auto button = Button(uikit::i18n::message("Use {name}'s Resolution", {{"name", mon->name}}))
+                                      .disabled(!usable || pref == now)
+                                      .onClick([this, pref] { pickSize(pref.w, pref.h, false); });
+                    if (!usable) button.tooltip("Not every mirrored display supports this resolution");
+                    shortcuts.push_back(button);
+                }
+                rows.push_back(FormRow(HStack(shortcuts).spacing(8)));
             }
-            top.push_back(FormRow("Primary Display", Picker(names, primaryIndex).onChange([this, conns](int i) {
-                m_primary = conns[static_cast<size_t>(i)];
-                rebuild();
-            })));
-            std::vector<std::string> selNames = names;
-            int selIndex = 0;
-            for (size_t i = 0; i < conns.size(); ++i) {
-                if (conns[i] == m_selected) selIndex = static_cast<int>(i);
-            }
-            top.push_back(FormRow("Configure", Picker(selNames, selIndex).onChange([this, conns](int i) {
-                m_selected = conns[static_cast<size_t>(i)];
-                rebuild();
-            })));
-            m_body.add(ui::section("Arrangement", top, "Displays are arranged side by side in the order shown."));
+            m_props.add(ui::section("Display Mode", rows));
+        }
+        if (mirror) {
+            m_props.add(ui::section({}, {FormRow("Display", Picker(names, selIndex).onChange([this, conns](int i) {
+                                                     m_selected = conns[static_cast<size_t>(i)];
+                                                     rebuildProps();
+                                                 }),
+                                                 uikit::i18n::tr("Settings for one of the mirrored displays"))}));
         }
 
         const DisplayMonitor* mon = monitorFor(m_state, m_selected);
         if (!mon) return;
         MonitorChoice& choice = m_choices[m_selected];
-        const DisplayMode* mode = modeFor(*mon, choice.modeId);
-        if (!mode && !mon->modes.empty()) mode = &mon->modes.front();
+        const DisplayMode* mode = modeOf(m_selected);
         if (!mode) return;
 
-        // Resolutions: unique sizes, largest first.
+        // Resolutions: unique sizes, largest first (a mirror picks from the shared ones above).
         std::vector<std::pair<int, int>> sizes;
         for (const auto& m : mon->modes) {
             if (std::find(sizes.begin(), sizes.end(), std::pair{m.width, m.height}) == sizes.end()) sizes.emplace_back(m.width, m.height);
@@ -665,8 +836,7 @@ private:
         int sizeIndex = 0;
         for (size_t i = 0; i < sizes.size(); ++i) {
             auto [w, h] = sizes[i];
-            std::string n = std::to_string(w) + " × " + std::to_string(h);
-            if (auto a = aspect(w, h); !a.empty()) n += " (" + a + ")";
+            std::string n = sizeText(w, h);
             for (const auto& m : mon->modes) {
                 if (m.preferred && m.width == w && m.height == h) {
                     n += " — Recommended";
@@ -676,24 +846,10 @@ private:
             sizeNames.push_back(n);
             if (w == mode->width && h == mode->height) sizeIndex = static_cast<int>(i);
         }
-        auto pickMode = [this, mon](int w, int h, double refresh, bool vrr) {
-            // Closest refresh rate at the new size, keeping VRR if that variant exists.
-            const DisplayMode* best = nullptr;
-            for (const auto& m : mon->modes) {
-                if (m.width != w || m.height != h) continue;
-                auto score = [&](const DisplayMode& x) { return std::abs(x.refresh - refresh) + (x.vrr == vrr ? 0 : 0.001); };
-                if (!best || score(m) < score(*best)) best = &m;
-            }
-            if (!best) return;
-            MonitorChoice& c = m_choices[m_selected];
-            c.modeId = best->id;
-            if (std::none_of(best->scales.begin(), best->scales.end(), [&](double s) { return std::abs(s - c.scale) < 0.01; }))
-                c.scale = best->preferredScale;
-            rebuild();
-        };
-        auto resolution = Picker(sizeNames, sizeIndex).onChange([sizes, pickMode, mode](int i) {
+        const bool vrrNow = mode->vrr;
+        auto resolution = Picker(sizeNames, sizeIndex).onChange([this, sizes, vrrNow](int i) {
             auto [w, h] = sizes[static_cast<size_t>(i)];
-            pickMode(w, h, mode->refresh, mode->vrr);
+            pickSize(w, h, vrrNow);
         });
 
         std::vector<double> rates;
@@ -712,19 +868,32 @@ private:
             rateNames.emplace_back(buf);
             if (std::abs(rates[i] - mode->refresh) < 0.01) rateIndex = static_cast<int>(i);
         }
-        auto refresh = Picker(rateNames, rateIndex).onChange([rates, pickMode, mode](int i) {
-            pickMode(mode->width, mode->height, rates[static_cast<size_t>(i)], mode->vrr);
+        const std::string conn = mon->connector;
+        const int mw = mode->width;
+        const int mh = mode->height;
+        auto refreshPicker = Picker(rateNames, rateIndex).onChange([this, rates, conn, mw, mh, vrrNow](int i) {
+            if (const DisplayMonitor* m = monitorFor(m_state, conn)) pickRefresh(*m, mw, mh, rates[static_cast<size_t>(i)], vrrNow);
         });
 
+        // Scales: a mirror set only offers the ones every monitor has.
+        std::vector<double> scales = mode->scales;
+        if (mirror) {
+            std::vector<std::vector<double>> lists;
+            for (const auto& c : targets()) {
+                if (const DisplayMode* m = modeOf(c)) lists.push_back(m->scales);
+            }
+            scales = dl::commonValues(lists);
+        }
         std::vector<std::string> scaleNames;
         int scaleIndex = 0;
-        for (size_t i = 0; i < mode->scales.size(); ++i) {
-            scaleNames.push_back(scaleText(mode->scales[i]) + (std::abs(mode->scales[i] - mode->preferredScale) < 0.01 ? " — Recommended" : ""));
-            if (std::abs(mode->scales[i] - choice.scale) < 0.01) scaleIndex = static_cast<int>(i);
+        for (size_t i = 0; i < scales.size(); ++i) {
+            scaleNames.push_back(scaleText(scales[i]) + (std::abs(scales[i] - mode->preferredScale) < 0.01 ? " — Recommended" : ""));
+            if (std::abs(scales[i] - choice.scale) < 0.01) scaleIndex = static_cast<int>(i);
         }
-        auto scale = Picker(scaleNames, scaleIndex).onChange([this, scales = mode->scales](int i) {
-            m_choices[m_selected].scale = scales[static_cast<size_t>(i)];
-            rebuild();
+        auto scale = Picker(scaleNames, scaleIndex).onChange([this, scales](int i) {
+            editSelected([&] {
+                for (const auto& c : targets()) m_choices[c].scale = scales[static_cast<size_t>(i)];
+            });
         });
 
         // Mutter transforms: 0 normal, 1 = 90°, 2 = 180°, 3 = 270° (counter-clockwise).
@@ -735,34 +904,43 @@ private:
         }
         auto orientation = Picker({"Landscape", "Portrait Right", "Portrait Left", "Landscape (Flipped)"}, orientIndex)
                                .onChange([this, transforms](int i) {
-                                   m_choices[m_selected].transform = transforms[i];
-                                   rebuild();
+                                   editSelected([&] {
+                                       for (const auto& c : targets()) m_choices[c].transform = transforms[i];
+                                   });
                                });
 
-        std::vector<Element> rows{FormRow("Resolution", resolution), FormRow("Refresh Rate", refresh)};
+        std::vector<Element> rows;
+        if (!mirror) rows.push_back(FormRow("Resolution", resolution));
+        rows.push_back(FormRow("Refresh Rate", refreshPicker));
         if (hasVrr) {
-            rows.push_back(FormRow("Variable Refresh Rate", Toggle("", mode->vrr).onChange([pickMode, mode](bool on) {
-                                       pickMode(mode->width, mode->height, mode->refresh, on);
+            rows.push_back(FormRow("Variable Refresh Rate", Toggle("", mode->vrr).onChange([this, conn, mw, mh, rate = mode->refresh](bool on) {
+                                       if (const DisplayMonitor* m = monitorFor(m_state, conn)) pickRefresh(*m, mw, mh, rate, on);
                                    }),
                                    "Lets the display follow the frame rate of games and video"));
         }
         rows.push_back(FormRow("Scale", scale));
         rows.push_back(FormRow("Orientation", orientation));
-        if (changed()) {
-            auto revert = Button("Revert").onClick([this] {
-                m_choices = m_original;
-                m_primary = m_originalPrimary;
-                rebuild();
-            });
-            auto applyButton = Button("Apply").style(ButtonStyle::Prominent).onClick([this] { apply(); });
-            rows.push_back(FormRow(HStack({Label("Changes are kept only if you confirm them.").secondary().font(TextStyle::Subheadline),
-                                           Spacer(), revert, applyButton})
-                                       .spacing(8)
-                                       .align(Alignment::Center)));
+        if (several && !mirror) {
+            const bool isMain = m_selected == m_primary;
+            rows.push_back(FormRow("Main Display",
+                                   isMain ? Element(Label("This is the main display").secondary())
+                                          : Element(Button("Use as Main Display").onClick([this] {
+                                                m_primary = m_selected;
+                                                refresh();
+                                            })),
+                                   uikit::i18n::tr("The main display shows the top bar and new windows")));
         }
-        m_body.add(ui::hero(Icon::Display, theme().colors.blue, mon->name,
-                            mon->builtin ? "Built-in display · " + mon->connector : mon->connector));
-        m_body.add(ui::section("Display", rows));
+        m_props.add(ui::hero(Icon::Display, theme().colors.blue, mirror ? mon->name : nameOf(m_selected),
+                             mon->builtin ? "Built-in display · " + mon->connector : mon->connector));
+        m_props.add(ui::section("Display", rows));
+        if (changed()) {
+            auto revert = Button("Revert").onClick([this] { reload(); });
+            auto applyButton = Button("Apply").style(ButtonStyle::Prominent).onClick([this] { apply(); });
+            m_props.add(ui::section({}, {FormRow(HStack({Label("Changes are kept only if you confirm them.").secondary().font(TextStyle::Subheadline),
+                                                          Spacer(), revert, applyButton})
+                                                      .spacing(8)
+                                                      .align(Alignment::Center))}));
+        }
     }
 
     // Brightness -------------------------------------------------------------------------------------
@@ -858,17 +1036,30 @@ private:
         Label label = Label("Reverting in 20 seconds.").secondary().font(TextStyle::Subheadline);
         std::weak_ptr<PopoverView> popover;
     };
+    struct PreMirror {
+        std::vector<Item> items;
+        std::map<std::string, MonitorChoice> choices;
+    };
 
     App& m_app;
     Element m_anchor;
     DisplayState m_state;
     std::map<std::string, MonitorChoice> m_choices;
     std::map<std::string, MonitorChoice> m_original;
+    std::vector<LogicalConfig> m_originalConfig;
+    std::vector<Item> m_items;
+    std::optional<PreMirror> m_preMirror;
     std::string m_primary;
-    std::string m_originalPrimary;
     std::string m_selected;
+    std::vector<std::string> m_ids;
+    bool m_haveIds = false;
+    bool m_newDisplay = false;
+    unsigned m_identifyToken = 0;
+    Arrangement m_arrangement;
+    VStack m_banner = VStack({}).spacing(0);
+    VStack m_arrangeBox = VStack({}).spacing(0);
+    VStack m_props = VStack({}).spacing(22);
     VStack m_body = VStack({}).spacing(22);
-    std::vector<std::pair<Rect, std::string>> m_hitRects;
     std::string m_backlight;
     long m_maxBrightness = 0;
     Slider m_brightness{0, 0, 1};
@@ -881,6 +1072,14 @@ Element displaysPanel(Context& ctx) {
     auto panel = std::make_shared<DisplaysPanel>(ctx.app, ctx.anchor);
     panel->reload();
     if (ctx.demo == "keep") ctx.app.after(0.6, [p = panel.get()] { p->demoKeepPrompt(); });
+    if (ctx.demo == "mirror") ctx.app.after(0.3, [p = panel.get()] { p->demoMirror(); });
+    if (ctx.demo == "mirror-apply")
+        ctx.app.after(0.3, [p = panel.get()] {
+            p->demoMirror();
+            p->demoValidate();
+        });
+    if (ctx.demo == "validate") ctx.app.after(0.3, [p = panel.get()] { p->demoValidate(); });
+    if (ctx.demo == "banner") ctx.app.after(0.3, [p = panel.get()] { p->demoNewDisplay(); });
     ctx.onShown.emplace("displays", [p = panel.get()] { p->refreshBrightness(); });
     return ui::page(panel->sections(), panel);
 }

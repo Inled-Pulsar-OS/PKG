@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Display Layout Manager
+Name[es]=Gestor de disposición de pantallas
+Comment=Remembers display layouts and places newly connected monitors
+Comment[es]=Recuerda la disposición de las pantallas y coloca los monitores nuevos
+Exec=pulsar-display-daemon
+Terminal=false
+NoDisplay=true
+OnlyShowIn=GNOME;
+X-GNOME-Autostart-Phase=Applications
+X-GNOME-AutoRestart=true

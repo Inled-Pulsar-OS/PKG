@@ -170,6 +170,14 @@ msgstr "デスクトップ、ネットワーク、ディスプレイ、サウン
 msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
 msgstr "設定;環境設定;wifi;bluetooth;ディスプレイ;サウンド;電源;キーボード;マウス;"
 
+#: ../system-settings/data/pulsar-display-daemon.desktop:3
+msgid "Display Layout Manager"
+msgstr ""
+
+#: ../system-settings/data/pulsar-display-daemon.desktop:5
+msgid "Remembers display layouts and places newly connected monitors"
+msgstr ""
+
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
 msgstr "ムービーやメディアファイルを再生します"
@@ -186,7 +194,7 @@ msgstr "自動"
 msgid "Multicolor"
 msgstr "マルチカラー"
 
-#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:28
+#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:33
 msgid "Appearance"
 msgstr "外観"
 
@@ -402,6 +410,10 @@ msgstr "保存先のディレクトリが存在しないか、アクセスでき
 #: archives.cpp:101
 msgid "Failed to extract:"
 msgstr "展開に失敗しました:"
+
+#: arrangement.hpp:17 panels_devices.cpp:732
+msgid "Identify"
+msgstr ""
 
 #: browser.cpp:473
 msgid "Back"
@@ -900,19 +912,19 @@ msgstr "開く"
 msgid "Cannot write configuration file"
 msgstr "設定ファイルに書き込めません"
 
-#: main.cpp:48
+#: main.cpp:49
 msgid "Back (Alt+←)"
 msgstr "戻る（Alt+←）"
 
-#: main.cpp:50
+#: main.cpp:51
 msgid "Forward (Alt+→)"
 msgstr "進む（Alt+→）"
 
-#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:53 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
 msgstr "検索"
 
-#: main.cpp:85
+#: main.cpp:86
 msgid "Internet Accounts"
 msgstr "インターネットアカウント"
 
@@ -936,7 +948,7 @@ msgstr "桁区切り"
 msgid "Angles"
 msgstr "角度"
 
-#: main.cpp:136
+#: main.cpp:139
 msgid "Settings"
 msgstr "設定"
 
@@ -988,7 +1000,7 @@ msgstr "ユーザ"
 msgid "Threads"
 msgstr "スレッド"
 
-#: main.cpp:181
+#: main.cpp:184
 msgid "Unable to change setting"
 msgstr "設定を変更できません"
 
@@ -1400,7 +1412,7 @@ msgstr "検証済みのプロセスの関連付けがありません。もう一
 msgid "Could not safely operate on the target process; no signal was sent"
 msgstr "対象のプロセスを安全に操作できませんでした。シグナルは送信されませんでした"
 
-#: main.cpp:624 panels_devices.cpp:283 panels_network.cpp:482
+#: main.cpp:624 panels_desktop.cpp:595 panels_network.cpp:482
 #: panels_network.cpp:934
 msgid "Off"
 msgstr "オフ"
@@ -1946,7 +1958,7 @@ msgstr "Finder設定"
 msgid "Last Visited Folder"
 msgstr "最後に開いたフォルダ"
 
-#: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2123 panels_desktop.cpp:793 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "一般"
 
@@ -2259,63 +2271,63 @@ msgstr "マウント済み"
 msgid "Cannot change permissions."
 msgstr "アクセス権を変更できません。"
 
-#: panels.cpp:18 panels_network.cpp:273
+#: panels.cpp:23 panels_network.cpp:273
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: panels.cpp:19 panels_network.cpp:760
+#: panels.cpp:24 panels_network.cpp:760
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: panels.cpp:23
+#: panels.cpp:28
 msgid "Notifications"
 msgstr "通知"
 
-#: panels.cpp:24
+#: panels.cpp:29
 msgid "Sound"
 msgstr "サウンド"
 
-#: panels.cpp:29
+#: panels.cpp:34
 msgid "Accessibility"
 msgstr "アクセシビリティ"
 
-#: panels.cpp:31
+#: panels.cpp:36
 msgid "Displays"
 msgstr "ディスプレイ"
 
-#: panels.cpp:32 panels_devices.cpp:1516
+#: panels.cpp:37 panels_devices.cpp:1715
 msgid "Battery"
 msgstr "バッテリー"
 
-#: panels.cpp:33
+#: panels.cpp:38
 msgid "Privacy & Security"
 msgstr "プライバシーとセキュリティ"
 
-#: panels.cpp:36
+#: panels.cpp:41
 msgid "Keyboard"
 msgstr "キーボード"
 
-#: panels.cpp:37
+#: panels.cpp:42
 msgid "Mouse & Touchpad"
 msgstr "マウスとトラックパッド"
 
-#: panels.cpp:41 panels_desktop.cpp:968
+#: panels.cpp:46 panels_desktop.cpp:991
 msgid "Sayri"
 msgstr "Sayri"
 
-#: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
+#: panels.cpp:48 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
 msgstr "日付と時刻"
 
-#: panels.cpp:45
+#: panels.cpp:50
 msgid "Default Apps"
 msgstr "デフォルトのアプリ"
 
-#: panels.cpp:46
+#: panels.cpp:51
 msgid "Inled Account"
 msgstr "Inledアカウント"
 
-#: panels.cpp:47
+#: panels.cpp:52
 msgid "Login Items"
 msgstr "ログイン項目"
 
@@ -2548,1101 +2560,1233 @@ msgstr "GTK 3のテーマです。GTK 4のアプリは常にAdwaitaを使用し�
 msgid "Themes"
 msgstr "テーマ"
 
-#: panels_desktop.cpp:600
+#: panels_desktop.cpp:595
+msgid "Automatic"
+msgstr "自動"
+
+#: panels_desktop.cpp:595
+msgid "On"
+msgstr "オン"
+
+#: panels_desktop.cpp:605
+#, fuzzy
+#| msgid "Liquid Glass Style"
+msgid "Liquid Glass"
+msgstr "Liquid Glass スタイル"
+
+#: panels_desktop.cpp:623
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "macOSのキーボード再割り当て（CmdをCtrlとして使用）"
 
-#: panels_desktop.cpp:601
+#: panels_desktop.cpp:624
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "macOS標準のショートカットのために、ControlとCommandを入れ替えます"
 
-#: panels_desktop.cpp:605
+#: panels_desktop.cpp:628
 msgid "macOS Fullscreen Spaces"
 msgstr "macOSのフルスクリーンスペース"
 
-#: panels_desktop.cpp:606
+#: panels_desktop.cpp:629
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "最大化したアプリを専用のワークスペースに移動します"
 
-#: panels_desktop.cpp:619 panels_desktop.cpp:665 panels_system.cpp:68
+#: panels_desktop.cpp:642 panels_desktop.cpp:688 panels_system.cpp:68
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "設定…"
 
-#: panels_desktop.cpp:623
+#: panels_desktop.cpp:646
 msgid "Notch Dynamic Island"
 msgstr "ノッチ ダイナミックアイランド"
 
-#: panels_desktop.cpp:624
+#: panels_desktop.cpp:647
 msgid "Dynamic island and drop shelf in top bar"
 msgstr "トップバーのダイナミックアイランドとドロップ用シェルフ"
 
-#: panels_desktop.cpp:625
+#: panels_desktop.cpp:648
 msgid "Notch Preferences"
 msgstr "ノッチの設定"
 
-#: panels_desktop.cpp:626
+#: panels_desktop.cpp:649
 msgid "Configure size, media controls and behavior"
 msgstr "サイズ、メディアコントロール、動作を設定します"
 
-#: panels_desktop.cpp:660
+#: panels_desktop.cpp:683
 msgid "Classic (Frosted)"
 msgstr "クラシック（すりガラス）"
 
-#: panels_desktop.cpp:660
+#: panels_desktop.cpp:683
 msgid "Vibrant (Tahoe)"
 msgstr "バイブラント（Tahoe）"
 
-#: panels_desktop.cpp:669
+#: panels_desktop.cpp:692
 msgid "Liquid Glass Desktop Effects"
 msgstr "Liquid Glass デスクトップエフェクト"
 
-#: panels_desktop.cpp:670
+#: panels_desktop.cpp:693
 msgid "Translucent frosted blur for desktop elements"
 msgstr "デスクトップの要素に半透明のすりガラスのぼかしを適用します"
 
-#: panels_desktop.cpp:671
+#: panels_desktop.cpp:694
 msgid "Liquid Glass Style"
 msgstr "Liquid Glass スタイル"
 
-#: panels_desktop.cpp:672
+#: panels_desktop.cpp:695
 msgid "Choose between Tahoe vibrancy and classic frosted blur"
 msgstr "Tahoeのバイブランシーとクラシックなすりガラスのぼかしから選択します"
 
-#: panels_desktop.cpp:673
+#: panels_desktop.cpp:696
 msgid "Liquid Glass Preferences"
 msgstr "Liquid Glass 設定"
 
-#: panels_desktop.cpp:674
+#: panels_desktop.cpp:697
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "不透明度、角の半径、影を調整します"
 
-#: panels_desktop.cpp:679
+#: panels_desktop.cpp:702
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita（GNOME）"
 
-#: panels_desktop.cpp:679
+#: panels_desktop.cpp:702
 msgid "Tahoe (macOS)"
 msgstr "Tahoe（macOS）"
 
-#: panels_desktop.cpp:684
+#: panels_desktop.cpp:707
 msgid "Mouse & Trackpad Cursors"
 msgstr "マウスとトラックパッドのカーソル"
 
-#: panels_desktop.cpp:685
+#: panels_desktop.cpp:708
 msgid "Tahoe cursor with drop shadow or classic Adwaita"
 msgstr "ドロップシャドウ付きのTahoeカーソル、またはクラシックなAdwaita"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:716
 msgid "macOS 26 Tahoe (Default)"
 msgstr "macOS 26 Tahoe（デフォルト）"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:716
 msgid "macOS 27 Golden Gate"
 msgstr "macOS 27 Golden Gate"
 
-#: panels_desktop.cpp:705
+#: panels_desktop.cpp:728
 msgid "Icon Theme"
 msgstr "アイコンテーマ"
 
-#: panels_desktop.cpp:706
+#: panels_desktop.cpp:729
 msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
 msgstr "macOS 26 Tahoe（デフォルト）とmacOS 27 Golden Gateから選択します"
 
-#: panels_desktop.cpp:710
+#: panels_desktop.cpp:733
 msgid "Smooth Cursor Glide"
 msgstr "滑らかなカーソルの移動"
 
-#: panels_desktop.cpp:720
+#: panels_desktop.cpp:743
 msgid "Separate Menu Bar Icons"
 msgstr "メニューバーのアイコンを分離"
 
-#: panels_desktop.cpp:721
+#: panels_desktop.cpp:744
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "Wi-Fi、Bluetooth、コントロールセンターのアイコンを個別に表示します"
 
-#: panels_desktop.cpp:724
+#: panels_desktop.cpp:747
 msgid "Restore Layout"
 msgstr "レイアウトを復元"
 
-#: panels_desktop.cpp:728
+#: panels_desktop.cpp:751
 msgid "Shell Layout & Desktop"
 msgstr "シェルのレイアウトとデスクトップ"
 
-#: panels_desktop.cpp:729
+#: panels_desktop.cpp:752
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "トップバー、時計、デスクトップのレイアウトを初期設定に戻します"
 
-#: panels_desktop.cpp:731
+#: panels_desktop.cpp:754
 msgid "Desktop Experience & macOS Style"
 msgstr "デスクトップ体験とmacOSスタイル"
 
-#: panels_desktop.cpp:771 panels_kde.cpp:817
+#: panels_desktop.cpp:794 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "ホットコーナー"
 
-#: panels_desktop.cpp:772
+#: panels_desktop.cpp:795
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "左上の角にポインタを移動すると、アクティビティの概要が開きます"
 
-#: panels_desktop.cpp:773
+#: panels_desktop.cpp:796
 msgid "Active Screen Edges"
 msgstr "アクティブスクリーンエッジ"
 
-#: panels_desktop.cpp:774
+#: panels_desktop.cpp:797
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "ウインドウを画面の上端、左端、右端にドラッグして、サイズを変更します"
 
-#: panels_desktop.cpp:775 panels_desktop.cpp:776
+#: panels_desktop.cpp:798 panels_desktop.cpp:799
 msgid "Workspaces"
 msgstr "ワークスペース"
 
-#: panels_desktop.cpp:776
+#: panels_desktop.cpp:799
 msgid "Dynamic"
 msgstr "ダイナミック"
 
-#: panels_desktop.cpp:776
+#: panels_desktop.cpp:799
 msgid "Fixed Number"
 msgstr "固定数"
 
-#: panels_desktop.cpp:777
+#: panels_desktop.cpp:800
 msgid "Dynamic workspaces are removed when empty"
 msgstr "ダイナミックなワークスペースは、空になると削除されます"
 
-#: panels_desktop.cpp:778
+#: panels_desktop.cpp:801
 msgid "Number of Workspaces"
 msgstr "ワークスペースの数"
 
-#: panels_desktop.cpp:779
+#: panels_desktop.cpp:802
 msgid "Multi-Monitor"
 msgstr "複数のモニタ"
 
-#: panels_desktop.cpp:780
+#: panels_desktop.cpp:803
 msgid "All Displays"
 msgstr "すべてのディスプレイ"
 
-#: panels_desktop.cpp:780
+#: panels_desktop.cpp:803
 msgid "Primary Display Only"
 msgstr "メインディスプレイのみ"
 
-#: panels_desktop.cpp:781
+#: panels_desktop.cpp:804
 msgid "Where workspaces switch"
 msgstr "ワークスペースを切り替える範囲"
 
-#: panels_desktop.cpp:782
+#: panels_desktop.cpp:805
 msgid "App Switching"
 msgstr "アプリの切り替え"
 
-#: panels_desktop.cpp:783 panels_kde.cpp:829
+#: panels_desktop.cpp:806 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "切り替える対象"
 
-#: panels_desktop.cpp:784
+#: panels_desktop.cpp:807
 msgid "Apps on All Workspaces"
 msgstr "すべてのワークスペースのアプリ"
 
-#: panels_desktop.cpp:784
+#: panels_desktop.cpp:807
 msgid "Apps on the Current Workspace"
 msgstr "現在のワークスペースのアプリ"
 
-#: panels_desktop.cpp:785 panels_kde.cpp:833
+#: panels_desktop.cpp:808 panels_kde.cpp:833
 msgid "Windows"
 msgstr "ウインドウ"
 
-#: panels_desktop.cpp:786 panels_kde.cpp:834
+#: panels_desktop.cpp:809 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "タイトルバーのボタン"
 
-#: panels_desktop.cpp:787
+#: panels_desktop.cpp:810
 msgid "Close"
 msgstr "閉じる"
 
-#: panels_desktop.cpp:788
+#: panels_desktop.cpp:811
 msgid "Minimize, Close"
 msgstr "しまう、閉じる"
 
-#: panels_desktop.cpp:789
+#: panels_desktop.cpp:812
 msgid "Minimize, Maximize, Close"
 msgstr "しまう、最大化、閉じる"
 
-#: panels_desktop.cpp:790
+#: panels_desktop.cpp:813
 msgid "Close on the Left"
 msgstr "閉じるを左に配置"
 
-#: panels_desktop.cpp:791
+#: panels_desktop.cpp:814
 msgid "All on the Left"
 msgstr "すべて左に配置"
 
-#: panels_desktop.cpp:792 panels_kde.cpp:837
+#: panels_desktop.cpp:815 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "タイトルバーをダブルクリック"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Lower"
 msgstr "背面へ"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Maximize"
 msgstr "最大化"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Minimize"
 msgstr "しまう"
 
-#: panels_desktop.cpp:794
+#: panels_desktop.cpp:817
 msgid "Nothing"
 msgstr "何もしない"
 
-#: panels_desktop.cpp:795 panels_kde.cpp:840
+#: panels_desktop.cpp:818 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "ウインドウのフォーカス"
 
-#: panels_desktop.cpp:796
+#: panels_desktop.cpp:819
 msgid "Click to Focus"
 msgstr "クリックでフォーカス"
 
-#: panels_desktop.cpp:796
+#: panels_desktop.cpp:819
 msgid "Focus on Hover"
 msgstr "ポインタを合わせるとフォーカス"
 
-#: panels_desktop.cpp:797
+#: panels_desktop.cpp:820
 msgid "Focus Follows Mouse"
 msgstr "フォーカスがマウスに追従"
 
-#: panels_desktop.cpp:798
+#: panels_desktop.cpp:821
 msgid "Center New Windows"
 msgstr "新規ウインドウを中央に配置"
 
-#: panels_desktop.cpp:799
+#: panels_desktop.cpp:822
 msgid "Attach Modal Dialogs"
 msgstr "モーダルダイアログを親に固定"
 
-#: panels_desktop.cpp:800
+#: panels_desktop.cpp:823
 msgid "Dialogs move with their parent window"
 msgstr "ダイアログは親ウインドウとともに移動します"
 
-#: panels_desktop.cpp:818
+#: panels_desktop.cpp:841
 msgid "App Notifications"
 msgstr "アプリの通知"
 
-#: panels_desktop.cpp:818
+#: panels_desktop.cpp:841
 msgid "No apps have sent notifications yet."
 msgstr "通知を送信したアプリはまだありません。"
 
-#: panels_desktop.cpp:841
+#: panels_desktop.cpp:864
 msgid "Sound Alerts"
 msgstr "サウンドによる通知"
 
-#: panels_desktop.cpp:842
+#: panels_desktop.cpp:865
 msgid "Notification Popups"
 msgstr "通知ポップアップ"
 
-#: panels_desktop.cpp:843 panels_desktop.cpp:859 panels_system.cpp:62
+#: panels_desktop.cpp:866 panels_desktop.cpp:882 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "ロック画面の通知"
 
-#: panels_desktop.cpp:844
+#: panels_desktop.cpp:867
 msgid "Show Message Content on Lock Screen"
 msgstr "ロック画面にメッセージの内容を表示"
 
-#: panels_desktop.cpp:857 panels_kde.cpp:915
+#: panels_desktop.cpp:880 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "おやすみモード"
 
-#: panels_desktop.cpp:858
+#: panels_desktop.cpp:881
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "通知ポップアップは非表示になりますが、メッセージトレイには表示されます"
 
-#: panels_desktop.cpp:885
+#: panels_desktop.cpp:908
 msgid "Shell Search Provider"
 msgstr "シェル検索プロバイダ"
 
-#: panels_desktop.cpp:953
+#: panels_desktop.cpp:976
 msgid "Open Sayri"
 msgstr "Sayriを開く"
 
-#: panels_desktop.cpp:956
+#: panels_desktop.cpp:979
 msgid "Test Voice"
 msgstr "音声をテスト"
 
-#: panels_desktop.cpp:959
+#: panels_desktop.cpp:982
 msgid "Restart Daemon"
 msgstr "デーモンを再起動"
 
-#: panels_desktop.cpp:976 panels_desktop.cpp:983
+#: panels_desktop.cpp:999 panels_desktop.cpp:1006
 msgid "Install"
 msgstr "インストール"
 
-#: panels_desktop.cpp:979
+#: panels_desktop.cpp:1002
 msgid "Error: "
 msgstr "エラー: "
 
-#: panels_desktop.cpp:990 panels_desktop.cpp:997
+#: panels_desktop.cpp:1013 panels_desktop.cpp:1020
 msgid "Download"
 msgstr "ダウンロード"
 
-#: panels_desktop.cpp:1004
+#: panels_desktop.cpp:1027
 msgid "Check Status"
 msgstr "状態を確認"
 
-#: panels_desktop.cpp:1013
+#: panels_desktop.cpp:1036
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI（STTバイナリ）"
 
-#: panels_desktop.cpp:1014
+#: panels_desktop.cpp:1037
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS（TTSバイナリ）"
 
-#: panels_desktop.cpp:1015
+#: panels_desktop.cpp:1038
 msgid "Speech Model (STT)"
 msgstr "音声認識モデル（STT）"
 
-#: panels_desktop.cpp:1016
+#: panels_desktop.cpp:1039
 msgid "Neural Voice (TTS)"
 msgstr "ニューラル音声（TTS）"
 
-#: panels_desktop.cpp:1017
+#: panels_desktop.cpp:1040
 msgid "Component Status"
 msgstr "コンポーネントの状態"
 
-#: panels_desktop.cpp:1020
+#: panels_desktop.cpp:1043
 msgid "Generate PIN"
 msgstr "PINを生成"
 
-#: panels_desktop.cpp:1030
+#: panels_desktop.cpp:1053
 msgid "View Status"
 msgstr "状態を表示"
 
-#: panels_desktop.cpp:1039
+#: panels_desktop.cpp:1062
 msgid "Enable Remote API Server"
 msgstr "リモートAPIサーバを有効にする"
 
-#: panels_desktop.cpp:1042
+#: panels_desktop.cpp:1065
 msgid "Gateway Host Mode"
 msgstr "ゲートウェイのホストモード"
 
-#: panels_desktop.cpp:1044
+#: panels_desktop.cpp:1067
 msgid "Mobile Pairing (OTP)"
 msgstr "モバイルのペアリング（OTP）"
 
-#: panels_desktop.cpp:1045
+#: panels_desktop.cpp:1068
 msgid "Gateways Overview"
 msgstr "ゲートウェイの概要"
 
-#: panels_desktop.cpp:1049
+#: panels_desktop.cpp:1072
 msgid "Enable Sayri Voice Assistant"
 msgstr "Sayri音声アシスタントを有効にする"
 
-#: panels_desktop.cpp:1050
+#: panels_desktop.cpp:1073
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "音声による対話とインテリジェントなアシスタント機能"
 
-#: panels_desktop.cpp:1051
+#: panels_desktop.cpp:1074
 msgid "Listening Mode"
 msgstr "聞き取りモード"
 
-#: panels_desktop.cpp:1052
+#: panels_desktop.cpp:1075
 msgid "Wakeword (Hey Sayri)"
 msgstr "ウェイクワード（Hey Sayri）"
 
-#: panels_desktop.cpp:1053
+#: panels_desktop.cpp:1076
 msgid "Always Listening"
 msgstr "常に聞き取る"
 
-#: panels_desktop.cpp:1054
+#: panels_desktop.cpp:1077
 msgid "Manual (Push-to-Talk)"
 msgstr "手動（プッシュトゥトーク）"
 
-#: panels_desktop.cpp:1055
+#: panels_desktop.cpp:1078
 msgid "Disabled"
 msgstr "無効"
 
-#: panels_desktop.cpp:1056
+#: panels_desktop.cpp:1079
 msgid "How Sayri listens for voice input"
 msgstr "Sayriが音声入力を聞き取る方法"
 
-#: panels_desktop.cpp:1057
+#: panels_desktop.cpp:1080
 msgid "Phrase to trigger Sayri"
 msgstr "Sayriを呼び出すフレーズ"
 
-#: panels_desktop.cpp:1057
+#: panels_desktop.cpp:1080
 msgid "Wake Word"
 msgstr "ウェイクワード"
 
-#: panels_desktop.cpp:1058
+#: panels_desktop.cpp:1081
 msgid "Live Transcript"
 msgstr "リアルタイムの文字起こし"
 
-#: panels_desktop.cpp:1060
+#: panels_desktop.cpp:1083
 msgid "Assistant Voice"
 msgstr "アシスタントの声"
 
-#: panels_desktop.cpp:1069
+#: panels_desktop.cpp:1092
 msgid "Text-to-speech voice model"
 msgstr "音声合成の音声モデル"
 
-#: panels_desktop.cpp:1070
+#: panels_desktop.cpp:1093
 msgid "Voice Quality"
 msgstr "音声の品質"
 
-#: panels_desktop.cpp:1074
+#: panels_desktop.cpp:1097
 msgid "Speech Speed"
 msgstr "話す速さ"
 
-#: panels_desktop.cpp:1079
+#: panels_desktop.cpp:1102
 msgid "Recognition Model (STT)"
 msgstr "認識モデル（STT）"
 
-#: panels_desktop.cpp:1085
+#: panels_desktop.cpp:1108
 msgid "Whisper speech recognition model size"
 msgstr "Whisper音声認識モデルのサイズ"
 
-#: panels_desktop.cpp:1086
+#: panels_desktop.cpp:1109
 msgid "Recognition Language"
 msgstr "認識する言語"
 
-#: panels_desktop.cpp:1096
+#: panels_desktop.cpp:1119
 msgid "Spoken language for speech-to-text"
 msgstr "音声認識で使用する話し言葉"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1123
 msgid "AI Model"
 msgstr "AIモデル"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1124
 msgid "API Base URL"
 msgstr "APIのベースURL"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1124
 msgid "OpenAI-compatible server URL"
 msgstr "OpenAI互換サーバのURL"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1125
 msgid "API Key"
 msgstr "APIキー"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1125
 msgid "Leave blank for local servers"
 msgstr "ローカルサーバの場合は空欄にしてください"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1126
 msgid "Agent & System Tools"
 msgstr "エージェントとシステムツール"
 
-#: panels_desktop.cpp:1112
+#: panels_desktop.cpp:1135
 msgid "Interface Style"
 msgstr "インターフェイスのスタイル"
 
-#: panels_desktop.cpp:1113
+#: panels_desktop.cpp:1136
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass（macOS / iOS 27）"
 
-#: panels_desktop.cpp:1115
+#: panels_desktop.cpp:1138
 msgid "Floating Orb"
 msgstr "フローティングオーブ"
 
-#: panels_desktop.cpp:1116
+#: panels_desktop.cpp:1139
 msgid "Visual interface overlay style"
 msgstr "ビジュアルインターフェイスのオーバーレイのスタイル"
 
-#: panels_desktop.cpp:1117
+#: panels_desktop.cpp:1140
 msgid "Startup Behavior"
 msgstr "起動時の動作"
 
-#: panels_desktop.cpp:1118
+#: panels_desktop.cpp:1141
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "ログイン時にLiquid Glass UIとデーモンを起動"
 
-#: panels_desktop.cpp:1119
+#: panels_desktop.cpp:1142
 msgid "Start background daemon only"
 msgstr "バックグラウンドのデーモンのみ起動"
 
-#: panels_desktop.cpp:1120
+#: panels_desktop.cpp:1143
 msgid "Do not start automatically"
 msgstr "自動的に起動しない"
 
-#: panels_desktop.cpp:1121
+#: panels_desktop.cpp:1144
 msgid "When Sayri automatically launches"
 msgstr "Sayriを自動的に起動するタイミング"
 
-#: panels_desktop.cpp:1122
+#: panels_desktop.cpp:1145
 msgid "Always on Top"
 msgstr "常に手前に表示"
 
-#: panels_desktop.cpp:1124
+#: panels_desktop.cpp:1147
 msgid "Dismiss on Click Outside"
 msgstr "外側をクリックして閉じる"
 
-#: panels_desktop.cpp:1130
+#: panels_desktop.cpp:1153
 msgid "Sayri Gateways & Connect"
 msgstr "Sayriのゲートウェイと接続"
 
-#: panels_desktop.cpp:1131
+#: panels_desktop.cpp:1154
 msgid "Sayri Downloads & Models"
 msgstr "Sayriのダウンロードとモデル"
 
-#: panels_desktop.cpp:1132
+#: panels_desktop.cpp:1155
 msgid "Sayri Voice & Interaction"
 msgstr "Sayriの音声と対話"
 
-#: panels_desktop.cpp:1133
+#: panels_desktop.cpp:1156
 msgid "Language Model (LLM Provider)"
 msgstr "言語モデル（LLMプロバイダ）"
 
-#: panels_desktop.cpp:1134
+#: panels_desktop.cpp:1157
 msgid "Interface & Behavior"
 msgstr "インターフェイスと動作"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1175
 msgid "Web"
 msgstr "Web"
 
-#: panels_desktop.cpp:1153
+#: panels_desktop.cpp:1176
 msgid "Mail"
 msgstr "メール"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1177
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1180
 msgid "Photos"
 msgstr "写真"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1182
 msgid "Text Editor"
 msgstr "テキストエディタ"
 
-#: panels_desktop.cpp:1193
+#: panels_desktop.cpp:1216
 msgid "Couldn't change the default app"
 msgstr "デフォルトのアプリを変更できませんでした"
 
-#: panels_desktop.cpp:1212
+#: panels_desktop.cpp:1235
 msgid "No apps are installed."
 msgstr "インストールされているアプリはありません。"
 
-#: panels_desktop.cpp:1246 panels_kde.cpp:1163
+#: panels_desktop.cpp:1269 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "リムーバブルメディア"
 
-#: panels_desktop.cpp:1247
+#: panels_desktop.cpp:1270
 msgid "Automatically Open Media"
 msgstr "メディアを自動的に開く"
 
-#: panels_desktop.cpp:1248
+#: panels_desktop.cpp:1271
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "ディスクやカメラが接続されたときに、どうするかを確認します"
 
-#: panels_desktop.cpp:1249
+#: panels_desktop.cpp:1272
 msgid "Mount Drives Automatically"
 msgstr "ドライブを自動的にマウント"
 
-#: panels_desktop.cpp:1274
+#: panels_desktop.cpp:1297
 msgid "Templates"
 msgstr "テンプレート"
 
-#: panels_desktop.cpp:1323
+#: panels_desktop.cpp:1346
 msgid "No folders are configured."
 msgstr "設定されているフォルダはありません。"
 
-#: panels_desktop.cpp:1323
+#: panels_desktop.cpp:1346
 msgid "Personal Folders"
 msgstr "個人用フォルダ"
 
-#: panels_desktop.cpp:1324
+#: panels_desktop.cpp:1347
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "アプリケーションは、書類、ミュージック、ピクチャにこれらのフォルダを使用します。"
 
-#: panels_desktop.cpp:1332
+#: panels_desktop.cpp:1355
 msgid "Not set"
 msgstr "未設定"
 
-#: panels_desktop.cpp:1333
+#: panels_desktop.cpp:1356
 msgid "Choose…"
 msgstr "選択…"
 
-#: panels_desktop.cpp:1341
+#: panels_desktop.cpp:1364
 msgid "Reset"
 msgstr "リセット"
 
-#: panels_desktop.cpp:1341
+#: panels_desktop.cpp:1364
 msgid "Use the default folder"
 msgstr "デフォルトのフォルダを使用"
 
-#: panels_devices.cpp:199
+#: panels_devices.cpp:87
 msgid "Built-in Display"
 msgstr "内蔵ディスプレイ"
 
-#: panels_devices.cpp:302
+#: panels_devices.cpp:176
 msgid "Invalid suspend timeout"
 msgstr "スリープまでの時間が正しくありません"
 
-#: panels_devices.cpp:341
-msgid "Display settings need KScreen (kscreen-doctor)."
-msgstr "ディスプレイ設定にはKScreen（kscreen-doctor）が必要です。"
-
-#: panels_devices.cpp:342
-msgid "Display settings need GNOME's compositor (Mutter)."
-msgstr "ディスプレイ設定にはGNOMEのコンポジタ（Mutter）が必要です。"
-
-#: panels_devices.cpp:464
-msgid "The display configuration service went away."
-msgstr "ディスプレイ設定サービスが停止しました。"
-
-#: panels_devices.cpp:493
-msgid "Couldn't apply the display settings"
-msgstr "ディスプレイ設定を適用できませんでした"
-
-#: panels_devices.cpp:509
-msgid "Keep Changes"
-msgstr "変更を保持"
-
-#: panels_devices.cpp:510
-msgid "Revert Settings"
-msgstr "設定を元に戻す"
-
-#: panels_devices.cpp:511
-msgid "Keep these display settings?"
-msgstr "このディスプレイ設定を保持しますか？"
-
-#: panels_devices.cpp:524
-msgid " seconds."
-msgstr "秒。"
-
-#: panels_devices.cpp:524
-msgid "Reverting in "
-msgstr "元に戻るまで: "
-
-#: panels_devices.cpp:533
-msgid "Couldn't restore the display settings"
-msgstr "ディスプレイ設定を復元できませんでした"
-
-#: panels_devices.cpp:620
-msgid "No displays are turned on."
-msgstr "オンになっているディスプレイはありません。"
-
-#: panels_devices.cpp:635
-msgid "Primary Display"
-msgstr "メインディスプレイ"
-
-#: panels_devices.cpp:644 panels_system.cpp:1151
-msgid "Configure"
-msgstr "設定"
-
-#: panels_devices.cpp:648
+#: panels_devices.cpp:238
 msgid "Arrangement"
 msgstr "配置"
 
-#: panels_devices.cpp:648
-msgid "Displays are arranged side by side in the order shown."
-msgstr "ディスプレイは、表示されている順に横に並べて配置されます。"
+#: panels_devices.cpp:239
+msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
+msgstr ""
 
-#: panels_devices.cpp:672
-msgid " — Recommended"
-msgstr " — 推奨"
+#: panels_devices.cpp:265
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr "ディスプレイ設定にはKScreen（kscreen-doctor）が必要です。"
 
-#: panels_devices.cpp:736
-msgid "Landscape"
-msgstr "横向き"
+#: panels_devices.cpp:266
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr "ディスプレイ設定にはGNOMEのコンポジタ（Mutter）が必要です。"
 
-#: panels_devices.cpp:736
-msgid "Landscape (Flipped)"
-msgstr "横向き（反転）"
+#: panels_devices.cpp:454
+msgid "The display configuration service went away."
+msgstr "ディスプレイ設定サービスが停止しました。"
 
-#: panels_devices.cpp:736
-msgid "Portrait Left"
-msgstr "縦向き（左）"
+#: panels_devices.cpp:468
+msgid "Couldn't apply the display settings"
+msgstr "ディスプレイ設定を適用できませんでした"
 
-#: panels_devices.cpp:736
-msgid "Portrait Right"
-msgstr "縦向き（右）"
+#: panels_devices.cpp:486
+msgid "Keep Changes"
+msgstr "変更を保持"
 
-#: panels_devices.cpp:742
-msgid "Refresh Rate"
-msgstr "リフレッシュレート"
+#: panels_devices.cpp:487
+msgid "Revert Settings"
+msgstr "設定を元に戻す"
 
-#: panels_devices.cpp:742
-msgid "Resolution"
-msgstr "解像度"
+#: panels_devices.cpp:488
+msgid "Keep these display settings?"
+msgstr "このディスプレイ設定を保持しますか？"
 
-#: panels_devices.cpp:744
-msgid "Variable Refresh Rate"
-msgstr "可変リフレッシュレート"
+#: panels_devices.cpp:501
+msgid " seconds."
+msgstr "秒。"
+
+#: panels_devices.cpp:501
+msgid "Reverting in "
+msgstr "元に戻るまで: "
+
+#: panels_devices.cpp:510
+msgid "Couldn't restore the display settings"
+msgstr "ディスプレイ設定を復元できませんでした"
+
+#: panels_devices.cpp:632
+#, fuzzy
+#| msgid "This file can't be played"
+msgid "These displays can't be mirrored"
+msgstr "このファイルは再生できません"
+
+#: panels_devices.cpp:633
+msgid "They have no resolution in common, so one picture can't fill all of them."
+msgstr ""
+
+#: panels_devices.cpp:689
+#, fuzzy
+#| msgid "Couldn't restore the display settings"
+msgid "Couldn't identify the displays"
+msgstr "ディスプレイ設定を復元できませんでした"
+
+#: panels_devices.cpp:710
+msgid "Mirror ({count} displays)"
+msgstr ""
+
+#: panels_devices.cpp:733
+msgid "Dismiss"
+msgstr ""
+
+#: panels_devices.cpp:738
+msgid "New display detected — drag it where it sits on your desk"
+msgstr ""
+
+#: panels_devices.cpp:746
+#, fuzzy
+#| msgid "Print Screen"
+msgid "Cast Screen…"
+msgstr "Print Screen"
 
 #: panels_devices.cpp:747
-msgid "Lets the display follow the frame rate of games and video"
-msgstr "ディスプレイがゲームやビデオのフレームレートに追従するようにします"
+#, fuzzy
+#| msgid "Primary Display"
+msgid "Wireless Display"
+msgstr "メインディスプレイ"
+
+#: panels_devices.cpp:748
+#, fuzzy
+#| msgid "Print Screen"
+msgid "Cast Screen"
+msgstr "Print Screen"
 
 #: panels_devices.cpp:749
-msgid "Scale"
-msgstr "スケール"
+msgid "Send your screen to a Chromecast or Miracast display"
+msgstr ""
 
 #: panels_devices.cpp:750
-msgid "Orientation"
-msgstr "向き"
-
-#: panels_devices.cpp:752
-msgid "Revert"
-msgstr "元に戻す"
+msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
+msgstr ""
 
 #: panels_devices.cpp:757
-msgid "Apply"
-msgstr "適用"
+msgid "No displays are turned on."
+msgstr "オンになっているディスプレイはありません。"
 
-#: panels_devices.cpp:758
-msgid "Changes are kept only if you confirm them."
-msgstr "変更は、確認した場合にのみ保持されます。"
+#: panels_devices.cpp:774
+#, fuzzy
+#| msgid "All Displays"
+msgid "Multiple Displays"
+msgstr "すべてのディスプレイ"
 
-#: panels_devices.cpp:764
-msgid "Built-in display · "
-msgstr "内蔵ディスプレイ · "
+#: panels_devices.cpp:775
+#, fuzzy
+#| msgid "Displays"
+msgid "Extend Displays"
+msgstr "ディスプレイ"
 
-#: panels_devices.cpp:765
+#: panels_devices.cpp:775
+#, fuzzy
+#| msgid "Displays"
+msgid "Mirror Displays"
+msgstr "ディスプレイ"
+
+#: panels_devices.cpp:776
+msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
+msgstr ""
+
+#: panels_devices.cpp:789
+#, fuzzy
+#| msgid "Resolution"
+msgid "Mirror Resolution"
+msgstr "解像度"
+
+#: panels_devices.cpp:793
+msgid "Only resolutions every mirrored display supports"
+msgstr ""
+
+#: panels_devices.cpp:805
+#, fuzzy
+#| msgid "Resolution"
+msgid "Use {name}'s Resolution"
+msgstr "解像度"
+
+#: panels_devices.cpp:808
+msgid "Not every mirrored display supports this resolution"
+msgstr ""
+
+#: panels_devices.cpp:813
+#, fuzzy
+#| msgid "Display"
+msgid "Display Mode"
+msgstr "ディスプレイ"
+
+#: panels_devices.cpp:816 panels_devices.cpp:935
 msgid "Display"
 msgstr "ディスプレイ"
 
-#: panels_devices.cpp:801 panels_devices.cpp:810
+#: panels_devices.cpp:820
+msgid "Settings for one of the mirrored displays"
+msgstr ""
+
+#: panels_devices.cpp:842
+msgid " — Recommended"
+msgstr " — 推奨"
+
+#: panels_devices.cpp:905
+msgid "Landscape"
+msgstr "横向き"
+
+#: panels_devices.cpp:905
+msgid "Landscape (Flipped)"
+msgstr "横向き（反転）"
+
+#: panels_devices.cpp:905
+msgid "Portrait Left"
+msgstr "縦向き（左）"
+
+#: panels_devices.cpp:905
+msgid "Portrait Right"
+msgstr "縦向き（右）"
+
+#: panels_devices.cpp:913
+msgid "Resolution"
+msgstr "解像度"
+
+#: panels_devices.cpp:914
+msgid "Refresh Rate"
+msgstr "リフレッシュレート"
+
+#: panels_devices.cpp:916
+msgid "Variable Refresh Rate"
+msgstr "可変リフレッシュレート"
+
+#: panels_devices.cpp:919
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "ディスプレイがゲームやビデオのフレームレートに追従するようにします"
+
+#: panels_devices.cpp:921
+msgid "Scale"
+msgstr "スケール"
+
+#: panels_devices.cpp:922
+msgid "Orientation"
+msgstr "向き"
+
+#: panels_devices.cpp:925
+#, fuzzy
+#| msgid "Display"
+msgid "Main Display"
+msgstr "ディスプレイ"
+
+#: panels_devices.cpp:926
+#, fuzzy
+#| msgid "This file can't be played"
+msgid "This is the main display"
+msgstr "このファイルは再生できません"
+
+#: panels_devices.cpp:927
+msgid "Use as Main Display"
+msgstr ""
+
+#: panels_devices.cpp:931
+msgid "The main display shows the top bar and new windows"
+msgstr ""
+
+#: panels_devices.cpp:934
+msgid "Built-in display · "
+msgstr "内蔵ディスプレイ · "
+
+#: panels_devices.cpp:937
+msgid "Revert"
+msgstr "元に戻す"
+
+#: panels_devices.cpp:938
+msgid "Apply"
+msgstr "適用"
+
+#: panels_devices.cpp:939
+msgid "Changes are kept only if you confirm them."
+msgstr "変更は、確認した場合にのみ保持されます。"
+
+#: panels_devices.cpp:979 panels_devices.cpp:988
 msgid "Brightness"
 msgstr "輝度"
 
-#: panels_devices.cpp:809
+#: panels_devices.cpp:987
 msgid "Adjusts to the light around you"
 msgstr "周囲の明るさに合わせて調整します"
 
-#: panels_devices.cpp:809
+#: panels_devices.cpp:987
 msgid "Automatic Brightness"
 msgstr "輝度を自動調整"
 
-#: panels_devices.cpp:824 panels_kde.cpp:1218
+#: panels_devices.cpp:1002 panels_kde.cpp:1218
 msgid "From"
 msgstr "開始"
 
-#: panels_devices.cpp:825 panels_kde.cpp:1219
+#: panels_devices.cpp:1003 panels_kde.cpp:1219
 msgid "To"
 msgstr "終了"
 
-#: panels_devices.cpp:832 panels_devices.cpp:833 panels_kde.cpp:1226
+#: panels_devices.cpp:1010 panels_devices.cpp:1011 panels_kde.cpp:1226
 #: panels_kde.cpp:1227
 msgid "Night Light"
 msgstr "Night Shift"
 
-#: panels_devices.cpp:834
+#: panels_devices.cpp:1012
 msgid "Makes the screen warmer to reduce eye strain at night"
 msgstr "夜間に画面の色を暖かくして、目の疲れを軽減します"
 
-#: panels_devices.cpp:835
+#: panels_devices.cpp:1013
 msgid "Manual Schedule"
 msgstr "手動のスケジュール"
 
-#: panels_devices.cpp:835 panels_kde.cpp:1228
+#: panels_devices.cpp:1013 panels_kde.cpp:1228
 msgid "Schedule"
 msgstr "スケジュール"
 
-#: panels_devices.cpp:835
+#: panels_devices.cpp:1013
 msgid "Sunset to Sunrise"
 msgstr "日の入りから日の出まで"
 
-#: panels_devices.cpp:837 panels_kde.cpp:1230
+#: panels_devices.cpp:1015 panels_kde.cpp:1230
 msgid "Color Temperature"
 msgstr "色温度"
 
-#: panels_devices.cpp:838
+#: panels_devices.cpp:1016
 msgid "Left is warmer"
 msgstr "左ほど暖かくなります"
 
-#: panels_devices.cpp:843
+#: panels_devices.cpp:1021
 msgid "Screen Sleep & Energy Saving"
 msgstr "画面のスリープと省エネルギー"
 
-#: panels_devices.cpp:844
+#: panels_devices.cpp:1022
 msgid "Turn display off after"
 msgstr "ディスプレイをオフにするまでの時間"
 
-#: panels_devices.cpp:847
+#: panels_devices.cpp:1025
 msgid "Never"
 msgstr "しない"
 
-#: panels_devices.cpp:848
+#: panels_devices.cpp:1026
 msgid "Turns off the display to save power when not in use"
 msgstr "使用していないときにディスプレイをオフにして、電力を節約します"
 
-#: panels_devices.cpp:849
+#: panels_devices.cpp:1027
 msgid "Dim screen when inactive"
 msgstr "操作がないときに画面を暗くする"
 
-#: panels_devices.cpp:850
+#: panels_devices.cpp:1028
 msgid "Slightly dims brightness before turning the screen off"
 msgstr "画面をオフにする前に、輝度を少し下げます"
 
-#: panels_devices.cpp:851
+#: panels_devices.cpp:1029
 msgid "Automatic Suspend When Inactive"
 msgstr "操作がないときに自動でスリープ"
 
-#: panels_devices.cpp:858
+#: panels_devices.cpp:1036
 msgid "Reverting in 20 seconds."
 msgstr "20秒後に元に戻ります。"
 
-#: panels_devices.cpp:933
+#: panels_devices.cpp:1132
 msgid "not available"
 msgstr "利用できません"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1212
 msgid "Unknown App"
 msgstr "不明なアプリ"
 
-#: panels_devices.cpp:1088
+#: panels_devices.cpp:1287
 msgid "Mute"
 msgstr "ミュート"
 
-#: panels_devices.cpp:1116
+#: panels_devices.cpp:1315
 msgid "Recording..."
 msgstr "録音中…"
 
-#: panels_devices.cpp:1123
+#: panels_devices.cpp:1322
 msgid "Playing..."
 msgstr "再生中…"
 
-#: panels_devices.cpp:1128 panels_devices.cpp:1362
+#: panels_devices.cpp:1327 panels_devices.cpp:1561
 msgid "Test Microphone"
 msgstr "マイクをテスト"
 
-#: panels_devices.cpp:1149
+#: panels_devices.cpp:1348
 msgid "Output"
 msgstr "出力"
 
-#: panels_devices.cpp:1149
+#: panels_devices.cpp:1348
 msgid "Output Device"
 msgstr "出力デバイス"
 
-#: panels_devices.cpp:1149 panels_devices.cpp:1151
+#: panels_devices.cpp:1348 panels_devices.cpp:1350
 msgid "Volume"
 msgstr "音量"
 
-#: panels_devices.cpp:1150
+#: panels_devices.cpp:1349
 msgid "Sound Test"
 msgstr "サウンドのテスト"
 
-#: panels_devices.cpp:1151
+#: panels_devices.cpp:1350
 msgid "Input"
 msgstr "入力"
 
-#: panels_devices.cpp:1151
+#: panels_devices.cpp:1350
 msgid "Input Device"
 msgstr "入力デバイス"
 
-#: panels_devices.cpp:1152
+#: panels_devices.cpp:1351
 msgid "Microphone Test"
 msgstr "マイクのテスト"
 
-#: panels_devices.cpp:1155
+#: panels_devices.cpp:1354
 msgid "Alert Sounds"
 msgstr "警告音"
 
-#: panels_devices.cpp:1155 panels_kde.cpp:1268 panels_system.cpp:143
+#: panels_devices.cpp:1354 panels_kde.cpp:1268 panels_system.cpp:143
 msgid "Sounds"
 msgstr "サウンド"
 
-#: panels_devices.cpp:1156
+#: panels_devices.cpp:1355
 msgid "Input Feedback Sounds"
 msgstr "入力時のフィードバック音"
 
-#: panels_devices.cpp:1157 panels_kde.cpp:1097 panels_kde.cpp:1270
+#: panels_devices.cpp:1356 panels_kde.cpp:1097 panels_kde.cpp:1270
 msgid "Over-Amplification"
 msgstr "過増幅"
 
-#: panels_devices.cpp:1158
+#: panels_devices.cpp:1357
 msgid "Allows raising the volume above 100%; may distort the sound"
 msgstr "音量を100%より上げられるようにします。音が歪むことがあります"
 
-#: panels_devices.cpp:1258
+#: panels_devices.cpp:1457
 msgid "No Devices"
 msgstr "デバイスなし"
 
-#: panels_devices.cpp:1339
+#: panels_devices.cpp:1538
 msgid "Output Port"
 msgstr "出力ポート"
 
-#: panels_devices.cpp:1340
+#: panels_devices.cpp:1539
 msgid "Input Port"
 msgstr "入力ポート"
 
-#: panels_devices.cpp:1360
+#: panels_devices.cpp:1559
 msgid "Balance"
 msgstr "バランス"
 
-#: panels_devices.cpp:1361
+#: panels_devices.cpp:1560
 msgid "Test Speakers"
 msgstr "スピーカーをテスト"
 
-#: panels_devices.cpp:1364
+#: panels_devices.cpp:1563
 msgid "Apps"
 msgstr "アプリ"
 
-#: panels_devices.cpp:1364
+#: panels_devices.cpp:1563
 msgid "No apps are playing sound."
 msgstr "サウンドを再生しているアプリはありません。"
 
-#: panels_devices.cpp:1371
+#: panels_devices.cpp:1570
 msgid "Sound Settings Aren't Available"
 msgstr "サウンド設定を利用できません"
 
-#: panels_devices.cpp:1372
+#: panels_devices.cpp:1571
 msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
 msgstr "オーディオデバイスを操作するには、pactl（pulseaudio-utils または pipewire-pulse）をインストールしてください。"
 
-#: panels_devices.cpp:1394
+#: panels_devices.cpp:1593
 msgid "Charging"
 msgstr "充電中"
 
-#: panels_devices.cpp:1395
+#: panels_devices.cpp:1594
 msgid "Discharging"
 msgstr "放電中"
 
-#: panels_devices.cpp:1397
+#: panels_devices.cpp:1596
 msgid "Fully charged"
 msgstr "充電完了"
 
-#: panels_devices.cpp:1398
+#: panels_devices.cpp:1597
 msgid "Not charging"
 msgstr "充電していません"
 
-#: panels_devices.cpp:1432
+#: panels_devices.cpp:1631
 msgid "Power Saving"
 msgstr "省電力"
 
-#: panels_devices.cpp:1433
+#: panels_devices.cpp:1632
 msgid "Dim Screen"
 msgstr "画面を暗くする"
 
-#: panels_devices.cpp:1433
+#: panels_devices.cpp:1632
 msgid "Reduces brightness after a short time of inactivity"
 msgstr "しばらく操作がないと、輝度を下げます"
 
-#: panels_devices.cpp:1434
+#: panels_devices.cpp:1633
 msgid "Screen Blank"
 msgstr "画面オフ"
 
-#: panels_devices.cpp:1438
+#: panels_devices.cpp:1637
 msgid "Turns the screen off after this much inactivity"
 msgstr "この時間操作がないと、画面をオフにします"
 
-#: panels_devices.cpp:1439
+#: panels_devices.cpp:1638
 msgid "Automatic Power Saver"
 msgstr "自動の低電力モード"
 
-#: panels_devices.cpp:1440
+#: panels_devices.cpp:1639
 msgid "Turns on power saver mode when the battery is low"
 msgstr "バッテリー残量が少なくなると、低電力モードをオンにします"
 
-#: panels_devices.cpp:1441
+#: panels_devices.cpp:1640
 msgid "Suspend & Power Button"
 msgstr "スリープと電源ボタン"
 
-#: panels_devices.cpp:1442
+#: panels_devices.cpp:1641
 msgid "Automatic Suspend on Battery"
 msgstr "バッテリー駆動時の自動スリープ"
 
-#: panels_devices.cpp:1443
+#: panels_devices.cpp:1642
 msgid "Automatic Suspend When Plugged In"
 msgstr "電源接続時の自動スリープ"
 
-#: panels_devices.cpp:1444
+#: panels_devices.cpp:1643
 msgid "Power Button Behavior"
 msgstr "電源ボタンの動作"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Hibernate"
 msgstr "休止状態"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Power Off"
 msgstr "電源を切る"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Suspend"
 msgstr "スリープ"
 
-#: panels_devices.cpp:1447
+#: panels_devices.cpp:1646
 msgid "Show Battery Percentage"
 msgstr "バッテリー残量の割合を表示"
 
-#: panels_devices.cpp:1448
+#: panels_devices.cpp:1647
 msgid "In the top bar"
 msgstr "トップバーに表示"
 
-#: panels_devices.cpp:1468
+#: panels_devices.cpp:1667
 msgid "This computer runs on external power."
 msgstr "このコンピューターは外部電源で動作しています。"
 
-#: panels_devices.cpp:1473
+#: panels_devices.cpp:1672
 msgid "Percentage"
 msgstr "割合"
 
-#: panels_devices.cpp:1477
+#: panels_devices.cpp:1676
 msgid " remaining"
 msgstr " 残り"
 
-#: panels_devices.cpp:1501
+#: panels_devices.cpp:1700
 msgid "Battery Health"
 msgstr "バッテリーの状態"
 
-#: panels_devices.cpp:1503
+#: panels_devices.cpp:1702
 msgid "Charge Cycles"
 msgstr "充放電回数"
 
-#: panels_devices.cpp:1506
+#: panels_devices.cpp:1705
 msgid "Preserve Battery Health"
 msgstr "バッテリーの状態を維持"
 
-#: panels_devices.cpp:1511
+#: panels_devices.cpp:1710
 msgid "Stops charging before full to slow battery wear"
 msgstr "満充電になる前に充電を止めて、バッテリーの劣化を遅らせます"
 
-#: panels_devices.cpp:1552
+#: panels_devices.cpp:1751
 msgid "Profiles"
 msgstr "プロファイル"
 
-#: panels_devices.cpp:1560
+#: panels_devices.cpp:1759
 msgid "Profile"
 msgstr "プロファイル"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Balanced"
 msgstr "バランス"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Performance"
 msgstr "パフォーマンス"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Power Saver"
 msgstr "低電力"
 
-#: panels_devices.cpp:1574
+#: panels_devices.cpp:1773
 msgid "Reduced performance and power usage"
 msgstr "パフォーマンスと消費電力を抑えます"
 
-#: panels_devices.cpp:1575
+#: panels_devices.cpp:1774
 msgid "Standard performance and power usage"
 msgstr "標準のパフォーマンスと消費電力です"
 
-#: panels_devices.cpp:1576
+#: panels_devices.cpp:1775
 msgid "High performance and power usage"
 msgstr "高いパフォーマンスと消費電力です"
 
-#: panels_devices.cpp:1582
+#: panels_devices.cpp:1781
 msgid "Couldn't change the power mode"
 msgstr "電源モードを変更できませんでした"
 
-#: panels_devices.cpp:1600
+#: panels_devices.cpp:1799
 msgid "No power modes available."
 msgstr "利用できる電源モードはありません。"
 
-#: panels_devices.cpp:1600
+#: panels_devices.cpp:1799
 msgid "Power Mode"
 msgstr "電源モード"
 
-#: panels_devices.cpp:1602
+#: panels_devices.cpp:1801
 msgid "Devices"
 msgstr "デバイス"
 
@@ -3744,10 +3888,6 @@ msgstr "トラックパッド"
 #: panels_input.cpp:76
 msgid "Off With a Mouse"
 msgstr "マウス使用時はオフ"
-
-#: panels_input.cpp:76
-msgid "On"
-msgstr "オン"
 
 #: panels_input.cpp:77 panels_kde.cpp:1009
 msgid "Disable While Typing"
@@ -5167,10 +5307,6 @@ msgid "Buttons"
 msgstr "ボタン"
 
 #: panels_kde.cpp:1217
-msgid "Automatic"
-msgstr "自動"
-
-#: panels_kde.cpp:1217
 msgid "Mode"
 msgstr "モード"
 
@@ -6527,6 +6663,10 @@ msgstr "IMAPおよびSMTPメール"
 msgid "Standard email servers"
 msgstr "標準的なメールサーバ"
 
+#: panels_system.cpp:1151
+msgid "Configure"
+msgstr "設定"
+
 #: panels_system.cpp:1160
 msgid "Enterprise Login (Kerberos)"
 msgstr "エンタープライズログイン（Kerberos）"
@@ -6627,7 +6767,7 @@ msgstr "パープル"
 msgid "Gray"
 msgstr "グレー"
 
-#: theme.cpp:235
+#: theme.cpp:296
 msgid "Graphite"
 msgstr "グラファイト"
 
@@ -6635,23 +6775,23 @@ msgstr "グラファイト"
 msgid "More Actions"
 msgstr "その他のアクション"
 
-#: ui.cpp:21
+#: ui.cpp:24
 msgid "Not available on this system"
 msgstr "このシステムでは利用できません"
 
-#: ui.cpp:23
+#: ui.cpp:26
 msgid "Locked or not writable"
 msgstr "ロックされているか、書き込みできません"
 
-#: ui.cpp:23
+#: ui.cpp:26
 msgid "Read-only mode"
 msgstr "読み出し専用モード"
 
-#: ui.cpp:471
+#: ui.cpp:484
 msgid "Read-only mode — system settings will not be changed"
 msgstr "読み出し専用モード — システム設定は変更されません"
 
-#: ui.cpp:543
+#: ui.cpp:556
 msgid "No Results"
 msgstr "結果なし"
 
@@ -6742,3 +6882,6 @@ msgstr "PIDをコピー"
 #: widgets.cpp:499
 msgid "Copy Command"
 msgstr "コマンドをコピー"
+
+#~ msgid "Displays are arranged side by side in the order shown."
+#~ msgstr "ディスプレイは、表示されている順に横に並べて配置されます。"

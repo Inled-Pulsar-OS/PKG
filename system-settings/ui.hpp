@@ -169,6 +169,8 @@ ClickRow linkRow(uikit::Icon icon, uikit::Color tile, const std::string& title, 
 
 /// White glyph on a coloured rounded square (sidebar / header style).
 uikit::Canvas tile(uikit::Icon icon, uikit::Color color, float size = 22);
+/// White glyph (icons/<name>.png, the GNOME Settings artwork) for a sidebar tile; nullptr if the file is missing.
+std::shared_ptr<uikit::ImageData> panelIcon(const std::string& name);
 /// First letter of `name` on a tile coloured by a hash of the name (apps without a drawable icon).
 uikit::Canvas letterTile(const std::string& name, float size = 22);
 /// The application's real icon from the system theme, falling back to `letterTile`.

@@ -1,11 +1,14 @@
 #include "ui.hpp"
 #include <uikit/app_icons.hpp>
+#include <uikit/app_icons.hpp>
 #include "uikit/ui_translation.hpp"
 
 #include <algorithm>
 #include <cctype>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <map>
 
 using namespace uikit;
 
@@ -402,6 +405,16 @@ Canvas tile(Icon icon, Color color, float size) {
     });
     c.frame(size, size);
     return c;
+}
+
+std::shared_ptr<ImageData> panelIcon(const std::string& name) {
+    static std::map<std::string, std::shared_ptr<ImageData>> cache;
+    auto it = cache.find(name);
+    if (it != cache.end()) return it->second;
+    const char* override = std::getenv("SETTINGS_ICON_DIR");
+    const std::string dir = override && *override ? override : "/usr/share/system-settings/icons";
+    auto image = ImageData::load(dir + "/" + name + ".png", 96);
+    return cache.emplace(name, std::move(image)).first->second;
 }
 
 Canvas letterTile(const std::string& name, float size) {

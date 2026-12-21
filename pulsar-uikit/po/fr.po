@@ -172,6 +172,16 @@ msgstr "Modifier les réglages du bureau, du réseau, de l'affichage, du son et 
 msgid "preferences;wifi;bluetooth;display;sound;power;keyboard;mouse;"
 msgstr "préférences;réglages;wifi;bluetooth;affichage;son;alimentation;clavier;souris;"
 
+#: ../system-settings/data/pulsar-display-daemon.desktop:3
+#, fuzzy
+#| msgid "Display controller"
+msgid "Display Layout Manager"
+msgstr "Contrôleur d'affichage"
+
+#: ../system-settings/data/pulsar-display-daemon.desktop:5
+msgid "Remembers display layouts and places newly connected monitors"
+msgstr ""
+
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:11
 msgid "Play movies and media files"
 msgstr "Lire des films et des fichiers multimédias"
@@ -188,7 +198,7 @@ msgstr "Automatique"
 msgid "Multicolor"
 msgstr "Multicolore"
 
-#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:28
+#: appearance_settings.cpp:267 appearance_settings.cpp:268 panels.cpp:33
 msgid "Appearance"
 msgstr "Apparence"
 
@@ -404,6 +414,10 @@ msgstr "Le dossier de destination n'existe pas ou n'est pas accessible."
 #: archives.cpp:101
 msgid "Failed to extract:"
 msgstr "Échec de l'extraction :"
+
+#: arrangement.hpp:17 panels_devices.cpp:732
+msgid "Identify"
+msgstr ""
 
 #: browser.cpp:473
 msgid "Back"
@@ -902,19 +916,19 @@ msgstr "Ouvrir"
 msgid "Cannot write configuration file"
 msgstr "Impossible d'écrire le fichier de configuration"
 
-#: main.cpp:48
+#: main.cpp:49
 msgid "Back (Alt+←)"
 msgstr "Retour (Alt+←)"
 
-#: main.cpp:50
+#: main.cpp:51
 msgid "Forward (Alt+→)"
 msgstr "Avancer (Alt+→)"
 
-#: main.cpp:52 main.cpp:552 main.cpp:733 main.cpp:963
+#: main.cpp:53 main.cpp:552 main.cpp:733 main.cpp:963
 msgid "Search"
 msgstr "Rechercher"
 
-#: main.cpp:85
+#: main.cpp:86
 msgid "Internet Accounts"
 msgstr "Comptes Internet"
 
@@ -938,7 +952,7 @@ msgstr "Séparateurs de milliers"
 msgid "Angles"
 msgstr "Angles"
 
-#: main.cpp:136
+#: main.cpp:139
 msgid "Settings"
 msgstr "Réglages"
 
@@ -990,7 +1004,7 @@ msgstr "Utilisateur"
 msgid "Threads"
 msgstr "Threads"
 
-#: main.cpp:181
+#: main.cpp:184
 msgid "Unable to change setting"
 msgstr "Impossible de modifier le paramètre"
 
@@ -1402,7 +1416,7 @@ msgstr "Aucune liaison de processus vérifiée ; confirmez à nouveau."
 msgid "Could not safely operate on the target process; no signal was sent"
 msgstr "Impossible d'agir sans risque sur le processus cible ; aucun signal n'a été envoyé"
 
-#: main.cpp:624 panels_devices.cpp:283 panels_network.cpp:482
+#: main.cpp:624 panels_desktop.cpp:595 panels_network.cpp:482
 #: panels_network.cpp:934
 msgid "Off"
 msgstr "Désactivé"
@@ -1948,7 +1962,7 @@ msgstr "Réglages du Finder"
 msgid "Last Visited Folder"
 msgstr "Dernier dossier consulté"
 
-#: main.cpp:2123 panels_desktop.cpp:770 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2123 panels_desktop.cpp:793 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "Général"
 
@@ -2261,63 +2275,63 @@ msgstr "monté"
 msgid "Cannot change permissions."
 msgstr "Impossible de modifier les autorisations."
 
-#: panels.cpp:18 panels_network.cpp:273
+#: panels.cpp:23 panels_network.cpp:273
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: panels.cpp:19 panels_network.cpp:760
+#: panels.cpp:24 panels_network.cpp:760
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: panels.cpp:23
+#: panels.cpp:28
 msgid "Notifications"
 msgstr "Notifications"
 
-#: panels.cpp:24
+#: panels.cpp:29
 msgid "Sound"
 msgstr "Son"
 
-#: panels.cpp:29
+#: panels.cpp:34
 msgid "Accessibility"
 msgstr "Accessibilité"
 
-#: panels.cpp:31
+#: panels.cpp:36
 msgid "Displays"
 msgstr "Écrans"
 
-#: panels.cpp:32 panels_devices.cpp:1516
+#: panels.cpp:37 panels_devices.cpp:1715
 msgid "Battery"
 msgstr "Batterie"
 
-#: panels.cpp:33
+#: panels.cpp:38
 msgid "Privacy & Security"
 msgstr "Confidentialité et sécurité"
 
-#: panels.cpp:36
+#: panels.cpp:41
 msgid "Keyboard"
 msgstr "Clavier"
 
-#: panels.cpp:37
+#: panels.cpp:42
 msgid "Mouse & Touchpad"
 msgstr "Souris et pavé tactile"
 
-#: panels.cpp:41 panels_desktop.cpp:968
+#: panels.cpp:46 panels_desktop.cpp:991
 msgid "Sayri"
 msgstr "Sayri"
 
-#: panels.cpp:43 panels_system.cpp:366 panels_system.cpp:375
+#: panels.cpp:48 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
 msgstr "Date et heure"
 
-#: panels.cpp:45
+#: panels.cpp:50
 msgid "Default Apps"
 msgstr "Applications par défaut"
 
-#: panels.cpp:46
+#: panels.cpp:51
 msgid "Inled Account"
 msgstr "Compte Inled"
 
-#: panels.cpp:47
+#: panels.cpp:52
 msgid "Login Items"
 msgstr "Éléments de démarrage"
 
@@ -2550,1101 +2564,1233 @@ msgstr "Thème GTK 3 ; les applications GTK 4 utilisent toujours Adwaita"
 msgid "Themes"
 msgstr "Thèmes"
 
-#: panels_desktop.cpp:600
+#: panels_desktop.cpp:595
+msgid "Automatic"
+msgstr "Automatique"
+
+#: panels_desktop.cpp:595
+msgid "On"
+msgstr "Activé"
+
+#: panels_desktop.cpp:605
+#, fuzzy
+#| msgid "Liquid Glass Style"
+msgid "Liquid Glass"
+msgstr "Style Liquid Glass"
+
+#: panels_desktop.cpp:623
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "Remappage du clavier macOS (Cmd comme Ctrl)"
 
-#: panels_desktop.cpp:601
+#: panels_desktop.cpp:624
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "Permuter Contrôle et Commande pour les raccourcis macOS standard"
 
-#: panels_desktop.cpp:605
+#: panels_desktop.cpp:628
 msgid "macOS Fullscreen Spaces"
 msgstr "Espaces plein écran macOS"
 
-#: panels_desktop.cpp:606
+#: panels_desktop.cpp:629
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "Placer les apps agrandies dans des espaces de travail dédiés"
 
-#: panels_desktop.cpp:619 panels_desktop.cpp:665 panels_system.cpp:68
+#: panels_desktop.cpp:642 panels_desktop.cpp:688 panels_system.cpp:68
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "Configurer…"
 
-#: panels_desktop.cpp:623
+#: panels_desktop.cpp:646
 msgid "Notch Dynamic Island"
 msgstr "Notch Dynamic Island"
 
-#: panels_desktop.cpp:624
+#: panels_desktop.cpp:647
 msgid "Dynamic island and drop shelf in top bar"
 msgstr "Dynamic Island et étagère de dépôt dans la barre supérieure"
 
-#: panels_desktop.cpp:625
+#: panels_desktop.cpp:648
 msgid "Notch Preferences"
 msgstr "Préférences du Notch"
 
-#: panels_desktop.cpp:626
+#: panels_desktop.cpp:649
 msgid "Configure size, media controls and behavior"
 msgstr "Configurer la taille, les commandes multimédias et le comportement"
 
-#: panels_desktop.cpp:660
+#: panels_desktop.cpp:683
 msgid "Classic (Frosted)"
 msgstr "Classique (dépoli)"
 
-#: panels_desktop.cpp:660
+#: panels_desktop.cpp:683
 msgid "Vibrant (Tahoe)"
 msgstr "Vibrant (Tahoe)"
 
-#: panels_desktop.cpp:669
+#: panels_desktop.cpp:692
 msgid "Liquid Glass Desktop Effects"
 msgstr "Effets de bureau Liquid Glass"
 
-#: panels_desktop.cpp:670
+#: panels_desktop.cpp:693
 msgid "Translucent frosted blur for desktop elements"
 msgstr "Flou dépoli translucide pour les éléments du bureau"
 
-#: panels_desktop.cpp:671
+#: panels_desktop.cpp:694
 msgid "Liquid Glass Style"
 msgstr "Style Liquid Glass"
 
-#: panels_desktop.cpp:672
+#: panels_desktop.cpp:695
 msgid "Choose between Tahoe vibrancy and classic frosted blur"
 msgstr "Choisir entre la vibrance Tahoe et le flou dépoli classique"
 
-#: panels_desktop.cpp:673
+#: panels_desktop.cpp:696
 msgid "Liquid Glass Preferences"
 msgstr "Préférences Liquid Glass"
 
-#: panels_desktop.cpp:674
+#: panels_desktop.cpp:697
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "Ajuster l'opacité, le rayon des coins et les ombres"
 
-#: panels_desktop.cpp:679
+#: panels_desktop.cpp:702
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita (GNOME)"
 
-#: panels_desktop.cpp:679
+#: panels_desktop.cpp:702
 msgid "Tahoe (macOS)"
 msgstr "Tahoe (macOS)"
 
-#: panels_desktop.cpp:684
+#: panels_desktop.cpp:707
 msgid "Mouse & Trackpad Cursors"
 msgstr "Curseurs de la souris et du trackpad"
 
-#: panels_desktop.cpp:685
+#: panels_desktop.cpp:708
 msgid "Tahoe cursor with drop shadow or classic Adwaita"
 msgstr "Curseur Tahoe avec ombre portée ou Adwaita classique"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:716
 msgid "macOS 26 Tahoe (Default)"
 msgstr "macOS 26 Tahoe (Par défaut)"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:716
 msgid "macOS 27 Golden Gate"
 msgstr "macOS 27 Golden Gate"
 
-#: panels_desktop.cpp:705
+#: panels_desktop.cpp:728
 msgid "Icon Theme"
 msgstr "Thème d'icônes"
 
-#: panels_desktop.cpp:706
+#: panels_desktop.cpp:729
 msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
 msgstr "Choisir entre macOS 26 Tahoe (Par défaut) et macOS 27 Golden Gate"
 
-#: panels_desktop.cpp:710
+#: panels_desktop.cpp:733
 msgid "Smooth Cursor Glide"
 msgstr "Glisse fluide du curseur"
 
-#: panels_desktop.cpp:720
+#: panels_desktop.cpp:743
 msgid "Separate Menu Bar Icons"
 msgstr "Icônes séparées dans la barre des menus"
 
-#: panels_desktop.cpp:721
+#: panels_desktop.cpp:744
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "Afficher des icônes distinctes pour le Wi-Fi, le Bluetooth et le Centre de contrôle"
 
-#: panels_desktop.cpp:724
+#: panels_desktop.cpp:747
 msgid "Restore Layout"
 msgstr "Rétablir la disposition"
 
-#: panels_desktop.cpp:728
+#: panels_desktop.cpp:751
 msgid "Shell Layout & Desktop"
 msgstr "Disposition du shell et bureau"
 
-#: panels_desktop.cpp:729
+#: panels_desktop.cpp:752
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "Rétablir par défaut la barre supérieure, l'horloge et la disposition du bureau"
 
-#: panels_desktop.cpp:731
+#: panels_desktop.cpp:754
 msgid "Desktop Experience & macOS Style"
 msgstr "Expérience de bureau et style macOS"
 
-#: panels_desktop.cpp:771 panels_kde.cpp:817
+#: panels_desktop.cpp:794 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "Coin actif"
 
-#: panels_desktop.cpp:772
+#: panels_desktop.cpp:795
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "Touchez le coin supérieur gauche pour ouvrir la vue d'ensemble"
 
-#: panels_desktop.cpp:773
+#: panels_desktop.cpp:796
 msgid "Active Screen Edges"
 msgstr "Bords d'écran actifs"
 
-#: panels_desktop.cpp:774
+#: panels_desktop.cpp:797
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "Faites glisser les fenêtres contre les bords supérieur, gauche et droit de l'écran pour les redimensionner"
 
-#: panels_desktop.cpp:775 panels_desktop.cpp:776
+#: panels_desktop.cpp:798 panels_desktop.cpp:799
 msgid "Workspaces"
 msgstr "Espaces de travail"
 
-#: panels_desktop.cpp:776
+#: panels_desktop.cpp:799
 msgid "Dynamic"
 msgstr "Dynamiques"
 
-#: panels_desktop.cpp:776
+#: panels_desktop.cpp:799
 msgid "Fixed Number"
 msgstr "Nombre fixe"
 
-#: panels_desktop.cpp:777
+#: panels_desktop.cpp:800
 msgid "Dynamic workspaces are removed when empty"
 msgstr "Les espaces de travail dynamiques sont supprimés lorsqu'ils sont vides"
 
-#: panels_desktop.cpp:778
+#: panels_desktop.cpp:801
 msgid "Number of Workspaces"
 msgstr "Nombre d'espaces de travail"
 
-#: panels_desktop.cpp:779
+#: panels_desktop.cpp:802
 msgid "Multi-Monitor"
 msgstr "Multi-écrans"
 
-#: panels_desktop.cpp:780
+#: panels_desktop.cpp:803
 msgid "All Displays"
 msgstr "Tous les écrans"
 
-#: panels_desktop.cpp:780
+#: panels_desktop.cpp:803
 msgid "Primary Display Only"
 msgstr "Écran principal uniquement"
 
-#: panels_desktop.cpp:781
+#: panels_desktop.cpp:804
 msgid "Where workspaces switch"
 msgstr "Où changer d'espace de travail"
 
-#: panels_desktop.cpp:782
+#: panels_desktop.cpp:805
 msgid "App Switching"
 msgstr "Changement d'application"
 
-#: panels_desktop.cpp:783 panels_kde.cpp:829
+#: panels_desktop.cpp:806 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "Basculer entre"
 
-#: panels_desktop.cpp:784
+#: panels_desktop.cpp:807
 msgid "Apps on All Workspaces"
 msgstr "Applications sur tous les espaces de travail"
 
-#: panels_desktop.cpp:784
+#: panels_desktop.cpp:807
 msgid "Apps on the Current Workspace"
 msgstr "Applications sur l'espace de travail actuel"
 
-#: panels_desktop.cpp:785 panels_kde.cpp:833
+#: panels_desktop.cpp:808 panels_kde.cpp:833
 msgid "Windows"
 msgstr "Fenêtres"
 
-#: panels_desktop.cpp:786 panels_kde.cpp:834
+#: panels_desktop.cpp:809 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "Boutons de la barre de titre"
 
-#: panels_desktop.cpp:787
+#: panels_desktop.cpp:810
 msgid "Close"
 msgstr "Fermer"
 
-#: panels_desktop.cpp:788
+#: panels_desktop.cpp:811
 msgid "Minimize, Close"
 msgstr "Réduire, fermer"
 
-#: panels_desktop.cpp:789
+#: panels_desktop.cpp:812
 msgid "Minimize, Maximize, Close"
 msgstr "Réduire, maximiser, fermer"
 
-#: panels_desktop.cpp:790
+#: panels_desktop.cpp:813
 msgid "Close on the Left"
 msgstr "Fermer à gauche"
 
-#: panels_desktop.cpp:791
+#: panels_desktop.cpp:814
 msgid "All on the Left"
 msgstr "Tout à gauche"
 
-#: panels_desktop.cpp:792 panels_kde.cpp:837
+#: panels_desktop.cpp:815 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "Double-clic sur la barre de titre"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Lower"
 msgstr "Baisser"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Maximize"
 msgstr "Maximiser"
 
-#: panels_desktop.cpp:793
+#: panels_desktop.cpp:816
 msgid "Minimize"
 msgstr "Réduire"
 
-#: panels_desktop.cpp:794
+#: panels_desktop.cpp:817
 msgid "Nothing"
 msgstr "Rien"
 
-#: panels_desktop.cpp:795 panels_kde.cpp:840
+#: panels_desktop.cpp:818 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "Focus des fenêtres"
 
-#: panels_desktop.cpp:796
+#: panels_desktop.cpp:819
 msgid "Click to Focus"
 msgstr "Cliquer pour activer"
 
-#: panels_desktop.cpp:796
+#: panels_desktop.cpp:819
 msgid "Focus on Hover"
 msgstr "Activer au survol"
 
-#: panels_desktop.cpp:797
+#: panels_desktop.cpp:820
 msgid "Focus Follows Mouse"
 msgstr "Le focus suit la souris"
 
-#: panels_desktop.cpp:798
+#: panels_desktop.cpp:821
 msgid "Center New Windows"
 msgstr "Centrer les nouvelles fenêtres"
 
-#: panels_desktop.cpp:799
+#: panels_desktop.cpp:822
 msgid "Attach Modal Dialogs"
 msgstr "Attacher les boîtes de dialogue modales"
 
-#: panels_desktop.cpp:800
+#: panels_desktop.cpp:823
 msgid "Dialogs move with their parent window"
 msgstr "Les boîtes de dialogue suivent leur fenêtre parente"
 
-#: panels_desktop.cpp:818
+#: panels_desktop.cpp:841
 msgid "App Notifications"
 msgstr "Notifications des applications"
 
-#: panels_desktop.cpp:818
+#: panels_desktop.cpp:841
 msgid "No apps have sent notifications yet."
 msgstr "Aucune application n'a encore envoyé de notification."
 
-#: panels_desktop.cpp:841
+#: panels_desktop.cpp:864
 msgid "Sound Alerts"
 msgstr "Alertes sonores"
 
-#: panels_desktop.cpp:842
+#: panels_desktop.cpp:865
 msgid "Notification Popups"
 msgstr "Fenêtres de notification"
 
-#: panels_desktop.cpp:843 panels_desktop.cpp:859 panels_system.cpp:62
+#: panels_desktop.cpp:866 panels_desktop.cpp:882 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "Notifications de l'écran verrouillé"
 
-#: panels_desktop.cpp:844
+#: panels_desktop.cpp:867
 msgid "Show Message Content on Lock Screen"
 msgstr "Afficher le contenu des messages sur l'écran verrouillé"
 
-#: panels_desktop.cpp:857 panels_kde.cpp:915
+#: panels_desktop.cpp:880 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "Ne pas déranger"
 
-#: panels_desktop.cpp:858
+#: panels_desktop.cpp:881
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "Les fenêtres de notification sont masquées ; elles apparaissent toujours dans la zone de messages"
 
-#: panels_desktop.cpp:885
+#: panels_desktop.cpp:908
 msgid "Shell Search Provider"
 msgstr "Fournisseur de recherche du shell"
 
-#: panels_desktop.cpp:953
+#: panels_desktop.cpp:976
 msgid "Open Sayri"
 msgstr "Ouvrir Sayri"
 
-#: panels_desktop.cpp:956
+#: panels_desktop.cpp:979
 msgid "Test Voice"
 msgstr "Tester la voix"
 
-#: panels_desktop.cpp:959
+#: panels_desktop.cpp:982
 msgid "Restart Daemon"
 msgstr "Redémarrer le démon"
 
-#: panels_desktop.cpp:976 panels_desktop.cpp:983
+#: panels_desktop.cpp:999 panels_desktop.cpp:1006
 msgid "Install"
 msgstr "Installer"
 
-#: panels_desktop.cpp:979
+#: panels_desktop.cpp:1002
 msgid "Error: "
 msgstr "Erreur : "
 
-#: panels_desktop.cpp:990 panels_desktop.cpp:997
+#: panels_desktop.cpp:1013 panels_desktop.cpp:1020
 msgid "Download"
 msgstr "Télécharger"
 
-#: panels_desktop.cpp:1004
+#: panels_desktop.cpp:1027
 msgid "Check Status"
 msgstr "Vérifier l'état"
 
-#: panels_desktop.cpp:1013
+#: panels_desktop.cpp:1036
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI (binaire STT)"
 
-#: panels_desktop.cpp:1014
+#: panels_desktop.cpp:1037
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS (binaire TTS)"
 
-#: panels_desktop.cpp:1015
+#: panels_desktop.cpp:1038
 msgid "Speech Model (STT)"
 msgstr "Modèle de reconnaissance vocale (STT)"
 
-#: panels_desktop.cpp:1016
+#: panels_desktop.cpp:1039
 msgid "Neural Voice (TTS)"
 msgstr "Voix neuronale (TTS)"
 
-#: panels_desktop.cpp:1017
+#: panels_desktop.cpp:1040
 msgid "Component Status"
 msgstr "État des composants"
 
-#: panels_desktop.cpp:1020
+#: panels_desktop.cpp:1043
 msgid "Generate PIN"
 msgstr "Générer un code PIN"
 
-#: panels_desktop.cpp:1030
+#: panels_desktop.cpp:1053
 msgid "View Status"
 msgstr "Afficher l'état"
 
-#: panels_desktop.cpp:1039
+#: panels_desktop.cpp:1062
 msgid "Enable Remote API Server"
 msgstr "Activer le serveur d'API distant"
 
-#: panels_desktop.cpp:1042
+#: panels_desktop.cpp:1065
 msgid "Gateway Host Mode"
 msgstr "Mode hôte de passerelle"
 
-#: panels_desktop.cpp:1044
+#: panels_desktop.cpp:1067
 msgid "Mobile Pairing (OTP)"
 msgstr "Association mobile (OTP)"
 
-#: panels_desktop.cpp:1045
+#: panels_desktop.cpp:1068
 msgid "Gateways Overview"
 msgstr "Vue d'ensemble des passerelles"
 
-#: panels_desktop.cpp:1049
+#: panels_desktop.cpp:1072
 msgid "Enable Sayri Voice Assistant"
 msgstr "Activer l'assistant vocal Sayri"
 
-#: panels_desktop.cpp:1050
+#: panels_desktop.cpp:1073
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "Interaction vocale et fonctions d'assistant intelligent"
 
-#: panels_desktop.cpp:1051
+#: panels_desktop.cpp:1074
 msgid "Listening Mode"
 msgstr "Mode d'écoute"
 
-#: panels_desktop.cpp:1052
+#: panels_desktop.cpp:1075
 msgid "Wakeword (Hey Sayri)"
 msgstr "Mot d'activation (Hey Sayri)"
 
-#: panels_desktop.cpp:1053
+#: panels_desktop.cpp:1076
 msgid "Always Listening"
 msgstr "Écoute permanente"
 
-#: panels_desktop.cpp:1054
+#: panels_desktop.cpp:1077
 msgid "Manual (Push-to-Talk)"
 msgstr "Manuel (appuyer pour parler)"
 
-#: panels_desktop.cpp:1055
+#: panels_desktop.cpp:1078
 msgid "Disabled"
 msgstr "Désactivé"
 
-#: panels_desktop.cpp:1056
+#: panels_desktop.cpp:1079
 msgid "How Sayri listens for voice input"
 msgstr "Comment Sayri écoute les commandes vocales"
 
-#: panels_desktop.cpp:1057
+#: panels_desktop.cpp:1080
 msgid "Phrase to trigger Sayri"
 msgstr "Phrase pour activer Sayri"
 
-#: panels_desktop.cpp:1057
+#: panels_desktop.cpp:1080
 msgid "Wake Word"
 msgstr "Mot d'activation"
 
-#: panels_desktop.cpp:1058
+#: panels_desktop.cpp:1081
 msgid "Live Transcript"
 msgstr "Transcription en direct"
 
-#: panels_desktop.cpp:1060
+#: panels_desktop.cpp:1083
 msgid "Assistant Voice"
 msgstr "Voix de l'assistant"
 
-#: panels_desktop.cpp:1069
+#: panels_desktop.cpp:1092
 msgid "Text-to-speech voice model"
 msgstr "Modèle de voix pour la synthèse vocale"
 
-#: panels_desktop.cpp:1070
+#: panels_desktop.cpp:1093
 msgid "Voice Quality"
 msgstr "Qualité de la voix"
 
-#: panels_desktop.cpp:1074
+#: panels_desktop.cpp:1097
 msgid "Speech Speed"
 msgstr "Vitesse d'élocution"
 
-#: panels_desktop.cpp:1079
+#: panels_desktop.cpp:1102
 msgid "Recognition Model (STT)"
 msgstr "Modèle de reconnaissance (STT)"
 
-#: panels_desktop.cpp:1085
+#: panels_desktop.cpp:1108
 msgid "Whisper speech recognition model size"
 msgstr "Taille du modèle de reconnaissance vocale Whisper"
 
-#: panels_desktop.cpp:1086
+#: panels_desktop.cpp:1109
 msgid "Recognition Language"
 msgstr "Langue de reconnaissance"
 
-#: panels_desktop.cpp:1096
+#: panels_desktop.cpp:1119
 msgid "Spoken language for speech-to-text"
 msgstr "Langue parlée pour la reconnaissance vocale"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1123
 msgid "AI Model"
 msgstr "Modèle d'IA"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1124
 msgid "API Base URL"
 msgstr "URL de base de l'API"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1124
 msgid "OpenAI-compatible server URL"
 msgstr "URL du serveur compatible OpenAI"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1125
 msgid "API Key"
 msgstr "Clé d'API"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1125
 msgid "Leave blank for local servers"
 msgstr "Laisser vide pour les serveurs locaux"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1126
 msgid "Agent & System Tools"
 msgstr "Agent et outils système"
 
-#: panels_desktop.cpp:1112
+#: panels_desktop.cpp:1135
 msgid "Interface Style"
 msgstr "Style de l'interface"
 
-#: panels_desktop.cpp:1113
+#: panels_desktop.cpp:1136
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass (macOS / iOS 27)"
 
-#: panels_desktop.cpp:1115
+#: panels_desktop.cpp:1138
 msgid "Floating Orb"
 msgstr "Orbe flottant"
 
-#: panels_desktop.cpp:1116
+#: panels_desktop.cpp:1139
 msgid "Visual interface overlay style"
 msgstr "Style de la superposition visuelle de l'interface"
 
-#: panels_desktop.cpp:1117
+#: panels_desktop.cpp:1140
 msgid "Startup Behavior"
 msgstr "Comportement au démarrage"
 
-#: panels_desktop.cpp:1118
+#: panels_desktop.cpp:1141
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "Lancer l'interface Liquid Glass et le démon à l'ouverture de session"
 
-#: panels_desktop.cpp:1119
+#: panels_desktop.cpp:1142
 msgid "Start background daemon only"
 msgstr "Lancer uniquement le démon en arrière-plan"
 
-#: panels_desktop.cpp:1120
+#: panels_desktop.cpp:1143
 msgid "Do not start automatically"
 msgstr "Ne pas démarrer automatiquement"
 
-#: panels_desktop.cpp:1121
+#: panels_desktop.cpp:1144
 msgid "When Sayri automatically launches"
 msgstr "Quand Sayri se lance automatiquement"
 
-#: panels_desktop.cpp:1122
+#: panels_desktop.cpp:1145
 msgid "Always on Top"
 msgstr "Toujours au premier plan"
 
-#: panels_desktop.cpp:1124
+#: panels_desktop.cpp:1147
 msgid "Dismiss on Click Outside"
 msgstr "Fermer en cliquant à l'extérieur"
 
-#: panels_desktop.cpp:1130
+#: panels_desktop.cpp:1153
 msgid "Sayri Gateways & Connect"
 msgstr "Passerelles et connexion Sayri"
 
-#: panels_desktop.cpp:1131
+#: panels_desktop.cpp:1154
 msgid "Sayri Downloads & Models"
 msgstr "Téléchargements et modèles Sayri"
 
-#: panels_desktop.cpp:1132
+#: panels_desktop.cpp:1155
 msgid "Sayri Voice & Interaction"
 msgstr "Voix et interaction Sayri"
 
-#: panels_desktop.cpp:1133
+#: panels_desktop.cpp:1156
 msgid "Language Model (LLM Provider)"
 msgstr "Modèle de langage (fournisseur LLM)"
 
-#: panels_desktop.cpp:1134
+#: panels_desktop.cpp:1157
 msgid "Interface & Behavior"
 msgstr "Interface et comportement"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1175
 msgid "Web"
 msgstr "Web"
 
-#: panels_desktop.cpp:1153
+#: panels_desktop.cpp:1176
 msgid "Mail"
 msgstr "Courrier"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1177
 msgid "Calendar"
 msgstr "Calendrier"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1180
 msgid "Photos"
 msgstr "Photos"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1182
 msgid "Text Editor"
 msgstr "Éditeur de texte"
 
-#: panels_desktop.cpp:1193
+#: panels_desktop.cpp:1216
 msgid "Couldn't change the default app"
 msgstr "Impossible de modifier l'application par défaut"
 
-#: panels_desktop.cpp:1212
+#: panels_desktop.cpp:1235
 msgid "No apps are installed."
 msgstr "Aucune application n'est installée."
 
-#: panels_desktop.cpp:1246 panels_kde.cpp:1163
+#: panels_desktop.cpp:1269 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "Médias amovibles"
 
-#: panels_desktop.cpp:1247
+#: panels_desktop.cpp:1270
 msgid "Automatically Open Media"
 msgstr "Ouvrir automatiquement les médias"
 
-#: panels_desktop.cpp:1248
+#: panels_desktop.cpp:1271
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "Demander quoi faire lors de la connexion d'un disque ou d'une caméra"
 
-#: panels_desktop.cpp:1249
+#: panels_desktop.cpp:1272
 msgid "Mount Drives Automatically"
 msgstr "Monter les lecteurs automatiquement"
 
-#: panels_desktop.cpp:1274
+#: panels_desktop.cpp:1297
 msgid "Templates"
 msgstr "Modèles"
 
-#: panels_desktop.cpp:1323
+#: panels_desktop.cpp:1346
 msgid "No folders are configured."
 msgstr "Aucun dossier n'est configuré."
 
-#: panels_desktop.cpp:1323
+#: panels_desktop.cpp:1346
 msgid "Personal Folders"
 msgstr "Dossiers personnels"
 
-#: panels_desktop.cpp:1324
+#: panels_desktop.cpp:1347
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "Les applications utilisent ces dossiers pour les documents, la musique et les images."
 
-#: panels_desktop.cpp:1332
+#: panels_desktop.cpp:1355
 msgid "Not set"
 msgstr "Non défini"
 
-#: panels_desktop.cpp:1333
+#: panels_desktop.cpp:1356
 msgid "Choose…"
 msgstr "Choisir…"
 
-#: panels_desktop.cpp:1341
+#: panels_desktop.cpp:1364
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: panels_desktop.cpp:1341
+#: panels_desktop.cpp:1364
 msgid "Use the default folder"
 msgstr "Utiliser le dossier par défaut"
 
-#: panels_devices.cpp:199
+#: panels_devices.cpp:87
 msgid "Built-in Display"
 msgstr "Écran intégré"
 
-#: panels_devices.cpp:302
+#: panels_devices.cpp:176
 msgid "Invalid suspend timeout"
 msgstr "Délai de suspension non valide"
 
-#: panels_devices.cpp:341
-msgid "Display settings need KScreen (kscreen-doctor)."
-msgstr "Les paramètres d'affichage nécessitent KScreen (kscreen-doctor)."
-
-#: panels_devices.cpp:342
-msgid "Display settings need GNOME's compositor (Mutter)."
-msgstr "Les paramètres d'affichage nécessitent le compositeur de GNOME (Mutter)."
-
-#: panels_devices.cpp:464
-msgid "The display configuration service went away."
-msgstr "Le service de configuration de l'affichage a disparu."
-
-#: panels_devices.cpp:493
-msgid "Couldn't apply the display settings"
-msgstr "Impossible d'appliquer les paramètres d'affichage"
-
-#: panels_devices.cpp:509
-msgid "Keep Changes"
-msgstr "Conserver les modifications"
-
-#: panels_devices.cpp:510
-msgid "Revert Settings"
-msgstr "Annuler les modifications"
-
-#: panels_devices.cpp:511
-msgid "Keep these display settings?"
-msgstr "Conserver ces paramètres d'affichage ?"
-
-#: panels_devices.cpp:524
-msgid " seconds."
-msgstr " secondes."
-
-#: panels_devices.cpp:524
-msgid "Reverting in "
-msgstr "Annulation dans "
-
-#: panels_devices.cpp:533
-msgid "Couldn't restore the display settings"
-msgstr "Impossible de restaurer les paramètres d'affichage"
-
-#: panels_devices.cpp:620
-msgid "No displays are turned on."
-msgstr "Aucun écran n'est allumé."
-
-#: panels_devices.cpp:635
-msgid "Primary Display"
-msgstr "Écran principal"
-
-#: panels_devices.cpp:644 panels_system.cpp:1151
-msgid "Configure"
-msgstr "Configurer"
-
-#: panels_devices.cpp:648
+#: panels_devices.cpp:238
 msgid "Arrangement"
 msgstr "Disposition"
 
-#: panels_devices.cpp:648
-msgid "Displays are arranged side by side in the order shown."
-msgstr "Les écrans sont disposés côte à côte dans l'ordre indiqué."
+#: panels_devices.cpp:239
+msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
+msgstr ""
 
-#: panels_devices.cpp:672
-msgid " — Recommended"
-msgstr " — Recommandé"
+#: panels_devices.cpp:265
+msgid "Display settings need KScreen (kscreen-doctor)."
+msgstr "Les paramètres d'affichage nécessitent KScreen (kscreen-doctor)."
 
-#: panels_devices.cpp:736
-msgid "Landscape"
-msgstr "Paysage"
+#: panels_devices.cpp:266
+msgid "Display settings need GNOME's compositor (Mutter)."
+msgstr "Les paramètres d'affichage nécessitent le compositeur de GNOME (Mutter)."
 
-#: panels_devices.cpp:736
-msgid "Landscape (Flipped)"
-msgstr "Paysage (inversé)"
+#: panels_devices.cpp:454
+msgid "The display configuration service went away."
+msgstr "Le service de configuration de l'affichage a disparu."
 
-#: panels_devices.cpp:736
-msgid "Portrait Left"
-msgstr "Portrait gauche"
+#: panels_devices.cpp:468
+msgid "Couldn't apply the display settings"
+msgstr "Impossible d'appliquer les paramètres d'affichage"
 
-#: panels_devices.cpp:736
-msgid "Portrait Right"
-msgstr "Portrait droit"
+#: panels_devices.cpp:486
+msgid "Keep Changes"
+msgstr "Conserver les modifications"
 
-#: panels_devices.cpp:742
-msgid "Refresh Rate"
-msgstr "Fréquence de rafraîchissement"
-
-#: panels_devices.cpp:742
-msgid "Resolution"
-msgstr "Résolution"
-
-#: panels_devices.cpp:744
-msgid "Variable Refresh Rate"
-msgstr "Fréquence de rafraîchissement variable"
-
-#: panels_devices.cpp:747
-msgid "Lets the display follow the frame rate of games and video"
-msgstr "Laisse l'écran suivre la fréquence d'images des jeux et des vidéos"
-
-#: panels_devices.cpp:749
-msgid "Scale"
-msgstr "Échelle"
-
-#: panels_devices.cpp:750
-msgid "Orientation"
-msgstr "Orientation"
-
-#: panels_devices.cpp:752
-msgid "Revert"
+#: panels_devices.cpp:487
+msgid "Revert Settings"
 msgstr "Annuler les modifications"
 
+#: panels_devices.cpp:488
+msgid "Keep these display settings?"
+msgstr "Conserver ces paramètres d'affichage ?"
+
+#: panels_devices.cpp:501
+msgid " seconds."
+msgstr " secondes."
+
+#: panels_devices.cpp:501
+msgid "Reverting in "
+msgstr "Annulation dans "
+
+#: panels_devices.cpp:510
+msgid "Couldn't restore the display settings"
+msgstr "Impossible de restaurer les paramètres d'affichage"
+
+#: panels_devices.cpp:632
+#, fuzzy
+#| msgid "This file can't be played"
+msgid "These displays can't be mirrored"
+msgstr "Ce fichier ne peut pas être lu"
+
+#: panels_devices.cpp:633
+msgid "They have no resolution in common, so one picture can't fill all of them."
+msgstr ""
+
+#: panels_devices.cpp:689
+#, fuzzy
+#| msgid "Couldn't restore the display settings"
+msgid "Couldn't identify the displays"
+msgstr "Impossible de restaurer les paramètres d'affichage"
+
+#: panels_devices.cpp:710
+msgid "Mirror ({count} displays)"
+msgstr ""
+
+#: panels_devices.cpp:733
+msgid "Dismiss"
+msgstr ""
+
+#: panels_devices.cpp:738
+msgid "New display detected — drag it where it sits on your desk"
+msgstr ""
+
+#: panels_devices.cpp:746
+#, fuzzy
+#| msgid "Print Screen"
+msgid "Cast Screen…"
+msgstr "Impr. écran"
+
+#: panels_devices.cpp:747
+#, fuzzy
+#| msgid "Primary Display"
+msgid "Wireless Display"
+msgstr "Écran principal"
+
+#: panels_devices.cpp:748
+#, fuzzy
+#| msgid "Print Screen"
+msgid "Cast Screen"
+msgstr "Impr. écran"
+
+#: panels_devices.cpp:749
+msgid "Send your screen to a Chromecast or Miracast display"
+msgstr ""
+
+#: panels_devices.cpp:750
+msgid "Install gnome-network-displays to cast to Chromecast or Miracast"
+msgstr ""
+
 #: panels_devices.cpp:757
-msgid "Apply"
-msgstr "Appliquer"
+msgid "No displays are turned on."
+msgstr "Aucun écran n'est allumé."
 
-#: panels_devices.cpp:758
-msgid "Changes are kept only if you confirm them."
-msgstr "Les modifications ne sont conservées que si vous les confirmez."
+#: panels_devices.cpp:774
+#, fuzzy
+#| msgid "All Displays"
+msgid "Multiple Displays"
+msgstr "Tous les écrans"
 
-#: panels_devices.cpp:764
-msgid "Built-in display · "
-msgstr "Écran intégré · "
+#: panels_devices.cpp:775
+#, fuzzy
+#| msgid "Displays"
+msgid "Extend Displays"
+msgstr "Écrans"
 
-#: panels_devices.cpp:765
+#: panels_devices.cpp:775
+#, fuzzy
+#| msgid "Displays"
+msgid "Mirror Displays"
+msgstr "Écrans"
+
+#: panels_devices.cpp:776
+msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
+msgstr ""
+
+#: panels_devices.cpp:789
+#, fuzzy
+#| msgid "Resolution"
+msgid "Mirror Resolution"
+msgstr "Résolution"
+
+#: panels_devices.cpp:793
+msgid "Only resolutions every mirrored display supports"
+msgstr ""
+
+#: panels_devices.cpp:805
+#, fuzzy
+#| msgid "Resolution"
+msgid "Use {name}'s Resolution"
+msgstr "Résolution"
+
+#: panels_devices.cpp:808
+msgid "Not every mirrored display supports this resolution"
+msgstr ""
+
+#: panels_devices.cpp:813
+#, fuzzy
+#| msgid "Display"
+msgid "Display Mode"
+msgstr "Affichage"
+
+#: panels_devices.cpp:816 panels_devices.cpp:935
 msgid "Display"
 msgstr "Affichage"
 
-#: panels_devices.cpp:801 panels_devices.cpp:810
+#: panels_devices.cpp:820
+msgid "Settings for one of the mirrored displays"
+msgstr ""
+
+#: panels_devices.cpp:842
+msgid " — Recommended"
+msgstr " — Recommandé"
+
+#: panels_devices.cpp:905
+msgid "Landscape"
+msgstr "Paysage"
+
+#: panels_devices.cpp:905
+msgid "Landscape (Flipped)"
+msgstr "Paysage (inversé)"
+
+#: panels_devices.cpp:905
+msgid "Portrait Left"
+msgstr "Portrait gauche"
+
+#: panels_devices.cpp:905
+msgid "Portrait Right"
+msgstr "Portrait droit"
+
+#: panels_devices.cpp:913
+msgid "Resolution"
+msgstr "Résolution"
+
+#: panels_devices.cpp:914
+msgid "Refresh Rate"
+msgstr "Fréquence de rafraîchissement"
+
+#: panels_devices.cpp:916
+msgid "Variable Refresh Rate"
+msgstr "Fréquence de rafraîchissement variable"
+
+#: panels_devices.cpp:919
+msgid "Lets the display follow the frame rate of games and video"
+msgstr "Laisse l'écran suivre la fréquence d'images des jeux et des vidéos"
+
+#: panels_devices.cpp:921
+msgid "Scale"
+msgstr "Échelle"
+
+#: panels_devices.cpp:922
+msgid "Orientation"
+msgstr "Orientation"
+
+#: panels_devices.cpp:925
+#, fuzzy
+#| msgid "Display"
+msgid "Main Display"
+msgstr "Affichage"
+
+#: panels_devices.cpp:926
+#, fuzzy
+#| msgid "This file can't be played"
+msgid "This is the main display"
+msgstr "Ce fichier ne peut pas être lu"
+
+#: panels_devices.cpp:927
+msgid "Use as Main Display"
+msgstr ""
+
+#: panels_devices.cpp:931
+msgid "The main display shows the top bar and new windows"
+msgstr ""
+
+#: panels_devices.cpp:934
+msgid "Built-in display · "
+msgstr "Écran intégré · "
+
+#: panels_devices.cpp:937
+msgid "Revert"
+msgstr "Annuler les modifications"
+
+#: panels_devices.cpp:938
+msgid "Apply"
+msgstr "Appliquer"
+
+#: panels_devices.cpp:939
+msgid "Changes are kept only if you confirm them."
+msgstr "Les modifications ne sont conservées que si vous les confirmez."
+
+#: panels_devices.cpp:979 panels_devices.cpp:988
 msgid "Brightness"
 msgstr "Luminosité"
 
-#: panels_devices.cpp:809
+#: panels_devices.cpp:987
 msgid "Adjusts to the light around you"
 msgstr "S'adapte à la lumière ambiante"
 
-#: panels_devices.cpp:809
+#: panels_devices.cpp:987
 msgid "Automatic Brightness"
 msgstr "Luminosité automatique"
 
-#: panels_devices.cpp:824 panels_kde.cpp:1218
+#: panels_devices.cpp:1002 panels_kde.cpp:1218
 msgid "From"
 msgstr "De"
 
-#: panels_devices.cpp:825 panels_kde.cpp:1219
+#: panels_devices.cpp:1003 panels_kde.cpp:1219
 msgid "To"
 msgstr "À"
 
-#: panels_devices.cpp:832 panels_devices.cpp:833 panels_kde.cpp:1226
+#: panels_devices.cpp:1010 panels_devices.cpp:1011 panels_kde.cpp:1226
 #: panels_kde.cpp:1227
 msgid "Night Light"
 msgstr "Lumière nocturne"
 
-#: panels_devices.cpp:834
+#: panels_devices.cpp:1012
 msgid "Makes the screen warmer to reduce eye strain at night"
 msgstr "Rend l'écran plus chaud pour réduire la fatigue oculaire la nuit"
 
-#: panels_devices.cpp:835
+#: panels_devices.cpp:1013
 msgid "Manual Schedule"
 msgstr "Programmation manuelle"
 
-#: panels_devices.cpp:835 panels_kde.cpp:1228
+#: panels_devices.cpp:1013 panels_kde.cpp:1228
 msgid "Schedule"
 msgstr "Programmation"
 
-#: panels_devices.cpp:835
+#: panels_devices.cpp:1013
 msgid "Sunset to Sunrise"
 msgstr "Du coucher au lever du soleil"
 
-#: panels_devices.cpp:837 panels_kde.cpp:1230
+#: panels_devices.cpp:1015 panels_kde.cpp:1230
 msgid "Color Temperature"
 msgstr "Température de couleur"
 
-#: panels_devices.cpp:838
+#: panels_devices.cpp:1016
 msgid "Left is warmer"
 msgstr "La gauche est plus chaude"
 
-#: panels_devices.cpp:843
+#: panels_devices.cpp:1021
 msgid "Screen Sleep & Energy Saving"
 msgstr "Veille de l'écran et économie d'énergie"
 
-#: panels_devices.cpp:844
+#: panels_devices.cpp:1022
 msgid "Turn display off after"
 msgstr "Éteindre l'écran après"
 
-#: panels_devices.cpp:847
+#: panels_devices.cpp:1025
 msgid "Never"
 msgstr "Jamais"
 
-#: panels_devices.cpp:848
+#: panels_devices.cpp:1026
 msgid "Turns off the display to save power when not in use"
 msgstr "Éteint l'écran pour économiser l'énergie lorsqu'il n'est pas utilisé"
 
-#: panels_devices.cpp:849
+#: panels_devices.cpp:1027
 msgid "Dim screen when inactive"
 msgstr "Atténuer l'écran en cas d'inactivité"
 
-#: panels_devices.cpp:850
+#: panels_devices.cpp:1028
 msgid "Slightly dims brightness before turning the screen off"
 msgstr "Réduit légèrement la luminosité avant d'éteindre l'écran"
 
-#: panels_devices.cpp:851
+#: panels_devices.cpp:1029
 msgid "Automatic Suspend When Inactive"
 msgstr "Mise en veille automatique en cas d'inactivité"
 
-#: panels_devices.cpp:858
+#: panels_devices.cpp:1036
 msgid "Reverting in 20 seconds."
 msgstr "Annulation dans 20 secondes."
 
-#: panels_devices.cpp:933
+#: panels_devices.cpp:1132
 msgid "not available"
 msgstr "non disponible"
 
-#: panels_devices.cpp:1013
+#: panels_devices.cpp:1212
 msgid "Unknown App"
 msgstr "Application inconnue"
 
-#: panels_devices.cpp:1088
+#: panels_devices.cpp:1287
 msgid "Mute"
 msgstr "Couper le son"
 
-#: panels_devices.cpp:1116
+#: panels_devices.cpp:1315
 msgid "Recording..."
 msgstr "Enregistrement…"
 
-#: panels_devices.cpp:1123
+#: panels_devices.cpp:1322
 msgid "Playing..."
 msgstr "Lecture…"
 
-#: panels_devices.cpp:1128 panels_devices.cpp:1362
+#: panels_devices.cpp:1327 panels_devices.cpp:1561
 msgid "Test Microphone"
 msgstr "Tester le microphone"
 
-#: panels_devices.cpp:1149
+#: panels_devices.cpp:1348
 msgid "Output"
 msgstr "Sortie"
 
-#: panels_devices.cpp:1149
+#: panels_devices.cpp:1348
 msgid "Output Device"
 msgstr "Périphérique de sortie"
 
-#: panels_devices.cpp:1149 panels_devices.cpp:1151
+#: panels_devices.cpp:1348 panels_devices.cpp:1350
 msgid "Volume"
 msgstr "Volume"
 
-#: panels_devices.cpp:1150
+#: panels_devices.cpp:1349
 msgid "Sound Test"
 msgstr "Test du son"
 
-#: panels_devices.cpp:1151
+#: panels_devices.cpp:1350
 msgid "Input"
 msgstr "Entrée"
 
-#: panels_devices.cpp:1151
+#: panels_devices.cpp:1350
 msgid "Input Device"
 msgstr "Périphérique d'entrée"
 
-#: panels_devices.cpp:1152
+#: panels_devices.cpp:1351
 msgid "Microphone Test"
 msgstr "Test du microphone"
 
-#: panels_devices.cpp:1155
+#: panels_devices.cpp:1354
 msgid "Alert Sounds"
 msgstr "Sons d'alerte"
 
-#: panels_devices.cpp:1155 panels_kde.cpp:1268 panels_system.cpp:143
+#: panels_devices.cpp:1354 panels_kde.cpp:1268 panels_system.cpp:143
 msgid "Sounds"
 msgstr "Sons"
 
-#: panels_devices.cpp:1156
+#: panels_devices.cpp:1355
 msgid "Input Feedback Sounds"
 msgstr "Sons de retour d'entrée"
 
-#: panels_devices.cpp:1157 panels_kde.cpp:1097 panels_kde.cpp:1270
+#: panels_devices.cpp:1356 panels_kde.cpp:1097 panels_kde.cpp:1270
 msgid "Over-Amplification"
 msgstr "Suraplification"
 
-#: panels_devices.cpp:1158
+#: panels_devices.cpp:1357
 msgid "Allows raising the volume above 100%; may distort the sound"
 msgstr "Permet de dépasser 100 % du volume ; le son peut être déformé"
 
-#: panels_devices.cpp:1258
+#: panels_devices.cpp:1457
 msgid "No Devices"
 msgstr "Aucun appareil"
 
-#: panels_devices.cpp:1339
+#: panels_devices.cpp:1538
 msgid "Output Port"
 msgstr "Port de sortie"
 
-#: panels_devices.cpp:1340
+#: panels_devices.cpp:1539
 msgid "Input Port"
 msgstr "Port d'entrée"
 
-#: panels_devices.cpp:1360
+#: panels_devices.cpp:1559
 msgid "Balance"
 msgstr "Équilibre"
 
-#: panels_devices.cpp:1361
+#: panels_devices.cpp:1560
 msgid "Test Speakers"
 msgstr "Tester les haut-parleurs"
 
-#: panels_devices.cpp:1364
+#: panels_devices.cpp:1563
 msgid "Apps"
 msgstr "Applications"
 
-#: panels_devices.cpp:1364
+#: panels_devices.cpp:1563
 msgid "No apps are playing sound."
 msgstr "Aucune application ne lit de son."
 
-#: panels_devices.cpp:1371
+#: panels_devices.cpp:1570
 msgid "Sound Settings Aren't Available"
 msgstr "Les paramètres de son ne sont pas disponibles"
 
-#: panels_devices.cpp:1372
+#: panels_devices.cpp:1571
 msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
 msgstr "Installez pactl (pulseaudio-utils ou pipewire-pulse) pour contrôler les périphériques audio."
 
-#: panels_devices.cpp:1394
+#: panels_devices.cpp:1593
 msgid "Charging"
 msgstr "En charge"
 
-#: panels_devices.cpp:1395
+#: panels_devices.cpp:1594
 msgid "Discharging"
 msgstr "Décharge"
 
-#: panels_devices.cpp:1397
+#: panels_devices.cpp:1596
 msgid "Fully charged"
 msgstr "Charge complète"
 
-#: panels_devices.cpp:1398
+#: panels_devices.cpp:1597
 msgid "Not charging"
 msgstr "Ne charge pas"
 
-#: panels_devices.cpp:1432
+#: panels_devices.cpp:1631
 msgid "Power Saving"
 msgstr "Économie d'énergie"
 
-#: panels_devices.cpp:1433
+#: panels_devices.cpp:1632
 msgid "Dim Screen"
 msgstr "Atténuer l'écran"
 
-#: panels_devices.cpp:1433
+#: panels_devices.cpp:1632
 msgid "Reduces brightness after a short time of inactivity"
 msgstr "Réduit la luminosité après une courte inactivité"
 
-#: panels_devices.cpp:1434
+#: panels_devices.cpp:1633
 msgid "Screen Blank"
 msgstr "Extinction de l'écran"
 
-#: panels_devices.cpp:1438
+#: panels_devices.cpp:1637
 msgid "Turns the screen off after this much inactivity"
 msgstr "Éteint l'écran après cette durée d'inactivité"
 
-#: panels_devices.cpp:1439
+#: panels_devices.cpp:1638
 msgid "Automatic Power Saver"
 msgstr "Économie d'énergie automatique"
 
-#: panels_devices.cpp:1440
+#: panels_devices.cpp:1639
 msgid "Turns on power saver mode when the battery is low"
 msgstr "Active le mode économie d'énergie lorsque la batterie est faible"
 
-#: panels_devices.cpp:1441
+#: panels_devices.cpp:1640
 msgid "Suspend & Power Button"
 msgstr "Veille et bouton d'alimentation"
 
-#: panels_devices.cpp:1442
+#: panels_devices.cpp:1641
 msgid "Automatic Suspend on Battery"
 msgstr "Suspension automatique sur batterie"
 
-#: panels_devices.cpp:1443
+#: panels_devices.cpp:1642
 msgid "Automatic Suspend When Plugged In"
 msgstr "Suspension automatique sur secteur"
 
-#: panels_devices.cpp:1444
+#: panels_devices.cpp:1643
 msgid "Power Button Behavior"
 msgstr "Comportement du bouton d'alimentation"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Hibernate"
 msgstr "Hiberner"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Power Off"
 msgstr "Éteindre"
 
-#: panels_devices.cpp:1445
+#: panels_devices.cpp:1644
 msgid "Suspend"
 msgstr "Mettre en veille"
 
-#: panels_devices.cpp:1447
+#: panels_devices.cpp:1646
 msgid "Show Battery Percentage"
 msgstr "Afficher le pourcentage de batterie"
 
-#: panels_devices.cpp:1448
+#: panels_devices.cpp:1647
 msgid "In the top bar"
 msgstr "Dans la barre supérieure"
 
-#: panels_devices.cpp:1468
+#: panels_devices.cpp:1667
 msgid "This computer runs on external power."
 msgstr "Cet ordinateur fonctionne sur secteur."
 
-#: panels_devices.cpp:1473
+#: panels_devices.cpp:1672
 msgid "Percentage"
 msgstr "Pourcentage"
 
-#: panels_devices.cpp:1477
+#: panels_devices.cpp:1676
 msgid " remaining"
 msgstr " restant"
 
-#: panels_devices.cpp:1501
+#: panels_devices.cpp:1700
 msgid "Battery Health"
 msgstr "État de la batterie"
 
-#: panels_devices.cpp:1503
+#: panels_devices.cpp:1702
 msgid "Charge Cycles"
 msgstr "Cycles de charge"
 
-#: panels_devices.cpp:1506
+#: panels_devices.cpp:1705
 msgid "Preserve Battery Health"
 msgstr "Préserver la santé de la batterie"
 
-#: panels_devices.cpp:1511
+#: panels_devices.cpp:1710
 msgid "Stops charging before full to slow battery wear"
 msgstr "Arrête la charge avant le maximum pour ralentir l'usure de la batterie"
 
-#: panels_devices.cpp:1552
+#: panels_devices.cpp:1751
 msgid "Profiles"
 msgstr "Profils"
 
-#: panels_devices.cpp:1560
+#: panels_devices.cpp:1759
 msgid "Profile"
 msgstr "Profil"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Balanced"
 msgstr "Équilibré"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Performance"
 msgstr "Performances"
 
-#: panels_devices.cpp:1573
+#: panels_devices.cpp:1772
 msgid "Power Saver"
 msgstr "Économie d'énergie"
 
-#: panels_devices.cpp:1574
+#: panels_devices.cpp:1773
 msgid "Reduced performance and power usage"
 msgstr "Performances et consommation réduites"
 
-#: panels_devices.cpp:1575
+#: panels_devices.cpp:1774
 msgid "Standard performance and power usage"
 msgstr "Performances et consommation standard"
 
-#: panels_devices.cpp:1576
+#: panels_devices.cpp:1775
 msgid "High performance and power usage"
 msgstr "Hautes performances et consommation"
 
-#: panels_devices.cpp:1582
+#: panels_devices.cpp:1781
 msgid "Couldn't change the power mode"
 msgstr "Impossible de modifier le mode d'alimentation"
 
-#: panels_devices.cpp:1600
+#: panels_devices.cpp:1799
 msgid "No power modes available."
 msgstr "Aucun mode d'alimentation disponible."
 
-#: panels_devices.cpp:1600
+#: panels_devices.cpp:1799
 msgid "Power Mode"
 msgstr "Mode d'alimentation"
 
-#: panels_devices.cpp:1602
+#: panels_devices.cpp:1801
 msgid "Devices"
 msgstr "Appareils"
 
@@ -3746,10 +3892,6 @@ msgstr "Pavé tactile"
 #: panels_input.cpp:76
 msgid "Off With a Mouse"
 msgstr "Désactivé avec la souris"
-
-#: panels_input.cpp:76
-msgid "On"
-msgstr "Activé"
 
 #: panels_input.cpp:77 panels_kde.cpp:1009
 msgid "Disable While Typing"
@@ -5169,10 +5311,6 @@ msgid "Buttons"
 msgstr "Boutons"
 
 #: panels_kde.cpp:1217
-msgid "Automatic"
-msgstr "Automatique"
-
-#: panels_kde.cpp:1217
 msgid "Mode"
 msgstr "Mode"
 
@@ -6529,6 +6667,10 @@ msgstr "E-mails IMAP et SMTP"
 msgid "Standard email servers"
 msgstr "Serveurs de messagerie standard"
 
+#: panels_system.cpp:1151
+msgid "Configure"
+msgstr "Configurer"
+
 #: panels_system.cpp:1160
 msgid "Enterprise Login (Kerberos)"
 msgstr "Connexion d'entreprise (Kerberos)"
@@ -6629,7 +6771,7 @@ msgstr "Violet"
 msgid "Gray"
 msgstr "Gris"
 
-#: theme.cpp:235
+#: theme.cpp:296
 msgid "Graphite"
 msgstr "Graphite"
 
@@ -6637,23 +6779,23 @@ msgstr "Graphite"
 msgid "More Actions"
 msgstr "Autres actions"
 
-#: ui.cpp:21
+#: ui.cpp:24
 msgid "Not available on this system"
 msgstr "Non disponible sur ce système"
 
-#: ui.cpp:23
+#: ui.cpp:26
 msgid "Locked or not writable"
 msgstr "Verrouillé ou non modifiable"
 
-#: ui.cpp:23
+#: ui.cpp:26
 msgid "Read-only mode"
 msgstr "Mode lecture seule"
 
-#: ui.cpp:471
+#: ui.cpp:484
 msgid "Read-only mode — system settings will not be changed"
 msgstr "Mode lecture seule — les paramètres système ne seront pas modifiés"
 
-#: ui.cpp:543
+#: ui.cpp:556
 msgid "No Results"
 msgstr "Aucun résultat"
 
@@ -6745,6 +6887,9 @@ msgstr "Copier le PID"
 msgid "Copy Command"
 msgstr "Copier la commande"
 
+#~ msgid "Displays are arranged side by side in the order shown."
+#~ msgstr "Les écrans sont disposés côte à côte dans l'ordre indiqué."
+
 #~ msgid "32-bit"
 #~ msgstr "32 bits"
 
@@ -6783,9 +6928,6 @@ msgstr "Copier la commande"
 
 #~ msgid "Disk Capacity"
 #~ msgstr "Capacité du disque"
-
-#~ msgid "Display controller"
-#~ msgstr "Contrôleur d'affichage"
 
 #~ msgid "Dynamic visual setup with Liquid Glass UI without terminal"
 #~ msgstr "Configuration visuelle dynamique Liquid Glass sans terminal"

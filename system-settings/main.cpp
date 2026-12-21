@@ -9,6 +9,7 @@
 // elsewhere while open. Under Plasma (XDG_CURRENT_DESKTOP=KDE, or SETTINGS_DESKTOP=kde) the desktop panels
 // use KConfig files, KWin, KScreen and PowerDevil instead (kconfig.hpp, panels_kde.cpp).
 //
+//     SETTINGS_ICON_DIR=<dir>          sidebar glyphs from <dir> instead of /usr/share/system-settings/icons
 //     system_settings [panel]          e.g. `system_settings wifi`
 //     UIKIT_DEMO=<panel>[:<action>] UIKIT_SCREENSHOT=/tmp/s.png system_settings
 //       actions: wifi:other, displays:keep, appearance:fonts, keyboard:add, keyboard:shortcut, datetime:zones
@@ -113,7 +114,9 @@ int main(int argc, char** argv) {
             // Groups are separated by an untitled header (a gap), like System Settings.
             if (q.empty() && group != -1 && p.group != group) items.push_back(SidebarItem::header(""));
             group = p.group;
-            auto item = SidebarItem(p.id, p.icon, uikit::uiText(p.title)).withTile(theme().colors.*p.tint);
+            SidebarItem item(p.id, p.title);
+            item.image = ui::panelIcon(p.icon);
+            item.withTile(Color::hex(p.tint));
             items.push_back(std::move(item));
         }
         sidebar.setItems(std::move(items));

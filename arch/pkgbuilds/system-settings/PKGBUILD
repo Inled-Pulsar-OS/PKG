@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=system-settings
 pkgver=0.2.0
-pkgrel=7
+pkgrel=8
 pkgdesc="macOS-style System Settings for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
@@ -15,7 +15,9 @@ optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'libpulse: sound controls (pactl)'
             'upower: battery information'
             'power-profiles-daemon: power modes'
-            'accountsservice: user accounts')
+            'accountsservice: user accounts'
+            'gnome-network-displays: cast the screen to Chromecast or Miracast (AUR / Flathub, not in the official Arch repositories)'
+            'mutter: display arrangement editor and pulsar-display-daemon (GNOME)')
 provides=('gnome-control-center')
 conflicts=('gnome-control-center')
 replaces=('forma-settings' 'gnome-control-center')

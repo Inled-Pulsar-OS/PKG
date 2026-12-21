@@ -20,5 +20,6 @@ if [ -z "${SKIP_SYSTEM_ALIASES:-}" ]; then
 fi
 
 mkdir -p "$STAGE_DIR/usr/share/system-settings/icons"
-cp -r "$SCRIPT_DIR/icons/"* "$STAGE_DIR/usr/share/system-settings/icons/"
+cp -r "$SCRIPT_DIR/icons/"*.png "$SCRIPT_DIR/icons/providers" "$STAGE_DIR/usr/share/system-settings/icons/"
+install -Dm644 "$SCRIPT_DIR/NOTICE" "$STAGE_DIR/usr/share/licenses/system-settings/NOTICE"
 echo "system-settings prepared in staging."

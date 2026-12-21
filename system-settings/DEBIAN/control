@@ -1,10 +1,11 @@
 Package: system-settings
-Version: 0.2.0
+Version: 0.2.1
 Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
 Depends: pulsar-uikit, libglib2.0-0, libc6, libstdc++6
+Suggests: gnome-network-displays
 Provides: gnome-control-center (= 1:48.4-1)
 Conflicts: forma-settings, gnome-control-center
 Replaces: forma-settings, gnome-control-center

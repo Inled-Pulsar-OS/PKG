@@ -1,0 +1,20 @@
+Pulsar OS System Settings
+=========================
+
+Sidebar icons (icons/svg/*.svg and the PNGs rendered from them by icons/render-icons.sh)
+----------------------------------------------------------------------------------------
+Copied from the GNOME Settings (gnome-control-center) artwork,
+/usr/share/icons/hicolor/scalable/apps/org.gnome.Settings-*-symbolic.svg, as shipped by the
+gnome-control-center package of Pulsar OS (upstream: https://gitlab.gnome.org/GNOME/gnome-control-center,
+icon design by the GNOME Design Team and contributors). They are distributed under the licence of that
+project, GPL-2.0-or-later (some of the symbolic icons are also available under CC0-1.0 / CC-BY-SA-3.0
+upstream; see the upstream repository for the per-file licence).
+
+icons/svg/wifi.svg is the Wi-Fi glyph of the PulsarSymbols icon theme (package pulsaros-symbols, name
+network-wireless-symbolic), which is what Pulsar OS shows for the Wi-Fi panel in gnome-control-center.
+That theme is traced from Apple's SF Symbols glyph set (see pulsaros-symbols/README.md); check that this
+is acceptable for redistribution before publishing the package.
+
+The tile colours follow the Pulsar OS stylesheet of gnome-control-center (pulsar.css, .pulsar-icon-*).
+
+providers/*.png: logos of third-party online-account providers, trademarks of their owners.

@@ -4,6 +4,7 @@
 
 #include <uikit/uikit.hpp>
 
+#include <cstdint>
 #include <functional>
 #include <map>
 #include <span>
@@ -28,8 +29,8 @@ using PanelBuilder = uikit::Element (*)(Context&);
 struct PanelInfo {
     const char* id;
     const char* title;
-    uikit::Icon icon;
-    uikit::Color uikit::ThemeColors::*tint;
+    const char* icon;     ///< glyph file in the icons directory (icons/<icon>.png): the GNOME Settings artwork
+    std::uint32_t tint;   ///< 0xRRGGBB of the sidebar tile behind the glyph
     int group;             ///< sidebar group (a gap separates groups)
     const char* keywords;  ///< extra search terms, lower case
     PanelBuilder build;
