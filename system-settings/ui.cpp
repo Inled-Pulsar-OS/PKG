@@ -165,13 +165,256 @@ FormRow infoRow(const std::string& title, const std::string& value) {
 
 FormRow infoRow(const std::string& title, const Label& value) { return FormRow(title, value); }
 
+// Layout helpers that keep controls inside their container -----------------------------------------------------
+
+namespace {
+
+constexpr float kRowGap = 12;
+constexpr float kControlGap = 8;
+constexpr float kStackGap = 6;
+constexpr float kMinLeadWidth = 170;  // the text keeps at least this much beside the controls, else they wrap below
+
+std::vector<size_t> characterStarts(const std::string& text) {
+    std::vector<size_t> cuts;
+    for (size_t i = 0; i < text.size(); ++i) {
+        if ((static_cast<unsigned char>(text[i]) & 0xC0) != 0x80) cuts.push_back(i);
+    }
+    return cuts;
+}
+
+/// Longest prefix of `text` (whole characters) that, followed by an ellipsis, satisfies `fits`.
+template <class Fits>
+std::string cutToFit(const std::string& text, Fits fits) {
+    const auto cuts = characterStarts(text);
+    size_t lo = 0, hi = cuts.size();
+    while (lo < hi) {
+        const size_t mid = (lo + hi + 1) / 2;
+        if (fits(text.substr(0, cuts[mid - 1]) + "…")) lo = mid;
+        else hi = mid - 1;
+    }
+    return (lo == 0 ? std::string() : text.substr(0, cuts[lo - 1])) + "…";
+}
+
+class EllipsisLabelView : public Widget {
+public:
+    EllipsisLabelView(std::string text, TextStyle style, bool secondary)
+        : m_probe(std::make_shared<LabelView>(std::move(text))) {
+        m_probe->setTextStyle(style);
+        if (secondary) m_probe->setColorRole(LabelColor::Secondary);
+    }
+    Size measureContent(Size available) override {
+        const Size natural = m_probe->measure({kInfinity, kInfinity});
+        return {std::isfinite(available.width) ? std::min(natural.width, available.width) : natural.width, natural.height};
+    }
+    void draw(Painter& p) override {
+        const Rect r = contentRect();
+        const std::string& full = m_probe->text();
+        const Font f = m_probe->font();
+        std::string shown = full;
+        if (p.measureText(full, f) > r.width + 0.5f)
+            shown = cutToFit(full, [&](const std::string& t) { return p.measureText(t, f) <= r.width; });
+        p.drawText(shown, r, f, m_probe->textColor());
+    }
+
+private:
+    std::shared_ptr<LabelView> m_probe;
+};
+
+/// Text and controls on one row, see fitRow(). Children: the lead first, then the controls.
+class FitRowView : public Widget {
+public:
+    bool expandsContent(Axis axis) const override { return axis == Axis::Horizontal; }
+    Size measureContent(Size available) override {
+        const Plan plan = solve(available.width);
+        return {std::isfinite(available.width) ? available.width : plan.naturalWidth, plan.height};
+    }
+    void arrangeContent(const Rect& r) override {
+        const Plan plan = solve(r.width);
+        const auto& kids = children();
+        if (kids.empty()) return;
+        if (!plan.stacked) {
+            float x = r.x + std::max(0.0f, r.width - plan.controlsWidth);
+            kids[0]->arrange({r.x, r.y + (plan.height - plan.lead.height) / 2, plan.lead.width, plan.lead.height});
+            for (size_t i = 1; i < kids.size(); ++i) {
+                const Size s = plan.controls[i - 1];
+                kids[i]->arrange({x, r.y + (plan.height - s.height) / 2, s.width, s.height});
+                x += s.width + kControlGap;
+            }
+            return;
+        }
+        kids[0]->arrange({r.x, r.y, plan.lead.width, plan.lead.height});
+        float x = 0, y = plan.lead.height + kStackGap, lineH = 0;
+        for (size_t i = 1; i < kids.size(); ++i) {
+            const Size s = plan.controls[i - 1];
+            if (x > 0 && x + s.width > r.width + 0.5f) {
+                x = 0;
+                y += lineH + kStackGap;
+                lineH = 0;
+            }
+            kids[i]->arrange({r.x + x, r.y + y, s.width, s.height});
+            x += s.width + kControlGap;
+            lineH = std::max(lineH, s.height);
+        }
+    }
+
+private:
+    struct Plan {
+        bool stacked = false;
+        Size lead;
+        std::vector<Size> controls;
+        float controlsWidth = 0;
+        float naturalWidth = 0;
+        float height = 0;
+    };
+
+    Plan solve(float width) {
+        Plan plan;
+        const auto& kids = children();
+        if (kids.empty()) return plan;
+        const bool finite = std::isfinite(width);
+        const Size leadNatural = kids[0]->measure({kInfinity, kInfinity});
+        float tallest = 0;
+        for (size_t i = 1; i < kids.size(); ++i) {
+            Size s = kids[i]->measure({kInfinity, kInfinity});
+            if (finite) s.width = std::min(s.width, width);
+            plan.controls.push_back(s);
+            plan.controlsWidth += s.width + (i > 1 ? kControlGap : 0);
+            tallest = std::max(tallest, s.height);
+        }
+        plan.naturalWidth = leadNatural.width + (plan.controls.empty() ? 0 : kRowGap + plan.controlsWidth);
+        if (!finite || plan.controls.empty()) {
+            plan.lead = finite ? kids[0]->measure({width, kInfinity}) : leadNatural;
+            plan.height = std::max(plan.lead.height, tallest);
+            return plan;
+        }
+        const float room = width - plan.controlsWidth - kRowGap;
+        if (room >= std::min(leadNatural.width, kMinLeadWidth)) {
+            plan.lead = kids[0]->measure({room, kInfinity});
+            plan.height = std::max(plan.lead.height, tallest);
+            return plan;
+        }
+        plan.stacked = true;
+        plan.lead = kids[0]->measure({width, kInfinity});
+        float x = 0, lineH = 0, h = plan.lead.height + kStackGap;
+        for (const Size& s : plan.controls) {
+            if (x > 0 && x + s.width > width + 0.5f) {
+                h += lineH + kStackGap;
+                x = 0;
+                lineH = 0;
+            }
+            x += s.width + kControlGap;
+            lineH = std::max(lineH, s.height);
+        }
+        plan.height = h + lineH;
+        return plan;
+    }
+};
+
+/// Left to right, wrapping to the next line when the width runs out.
+class FlowView : public Widget {
+public:
+    explicit FlowView(float spacing) : m_spacing(spacing) {}
+    bool expandsContent(Axis axis) const override { return axis == Axis::Horizontal; }
+    Size measureContent(Size available) override {
+        float h = 0, w = 0;
+        layout(available.width, nullptr, h, w);
+        return {std::isfinite(available.width) ? available.width : w, h};
+    }
+    void arrangeContent(const Rect& r) override {
+        std::vector<Rect> frames;
+        float h = 0, w = 0;
+        layout(r.width, &frames, h, w);
+        for (size_t i = 0; i < frames.size(); ++i) {
+            children()[i]->arrange({r.x + frames[i].x, r.y + frames[i].y, frames[i].width, frames[i].height});
+        }
+    }
+
+private:
+    void layout(float width, std::vector<Rect>* frames, float& height, float& used) {
+        float x = 0, y = 0, lineH = 0;
+        for (const auto& c : children()) {
+            if (!c->isVisible()) {
+                if (frames) frames->push_back({});
+                continue;
+            }
+            Size s = c->measure({kInfinity, kInfinity});
+            if (std::isfinite(width)) s.width = std::min(s.width, width);
+            if (x > 0 && std::isfinite(width) && x + s.width > width + 0.5f) {
+                x = 0;
+                y += lineH + m_spacing;
+                lineH = 0;
+            }
+            if (frames) frames->push_back({x, y, s.width, s.height});
+            x += s.width;
+            used = std::max(used, x);
+            x += m_spacing;
+            lineH = std::max(lineH, s.height);
+        }
+        height = y + lineH;
+    }
+    float m_spacing;
+};
+
+/// uikit's FormRow lays its title out before the control, so a long subtitle leaves the control no room and it sticks
+/// out of the card. Rows shaped [title, Spacer, control] are re-hosted in a FitRowView (the row node stays, so
+/// callers that disable or hide it keep working).
+void fitFormRow(const std::shared_ptr<Widget>& row) {
+    auto stack = std::dynamic_pointer_cast<StackView>(row);
+    if (!stack || stack->axis() != Axis::Horizontal || stack->children().size() != 3) return;
+    const auto kids = stack->children();
+    if (!std::dynamic_pointer_cast<SpacerView>(kids[1])) return;
+    stack->clearChildren();
+    auto fit = std::make_shared<FitRowView>();
+    fit->addChild(kids[0]);
+    fit->addChild(kids[2]);
+    fit->setMaxSize(kInfinity, std::nullopt);
+    stack->addChild(fit);
+}
+
+}  // namespace
+
+Element ellipsisLabel(const std::string& text, TextStyle style, bool secondary) {
+    return Element(std::make_shared<EllipsisLabelView>(text, style, secondary));
+}
+
+std::string ellipsize(const std::string& text, float maxWidth, TextStyle style) {
+    LabelView probe(text);
+    probe.setTextTranslationEnabled(false);
+    probe.setTextStyle(style);
+    if (probe.naturalWidth() <= maxWidth) return text;
+    return cutToFit(text, [&](const std::string& t) {
+        LabelView cand(t);
+        cand.setTextTranslationEnabled(false);
+        cand.setTextStyle(style);
+        return cand.naturalWidth() <= maxWidth;
+    });
+}
+
+Element fitRow(const Element& lead, const std::vector<Element>& controls) {
+    auto row = std::make_shared<FitRowView>();
+    row->addChild(lead.widget());
+    for (const auto& c : controls) row->addChild(c.widget());
+    row->setMaxSize(kInfinity, std::nullopt);
+    return Element(row);
+}
+
+Element flow(const std::vector<Element>& items, float spacing) {
+    auto v = std::make_shared<FlowView>(spacing);
+    for (const auto& i : items) v->addChild(i.widget());
+    v->setMaxSize(kInfinity, std::nullopt);
+    return Element(v);
+}
+
 // Sections ---------------------------------------------------------------------------------------------
 
 Element section(const std::string& title, const std::vector<Element>& rows, const std::string& footer) {
     auto s = VStack({}).spacing(8);
     if (!title.empty()) s.add(Label(title).font(TextStyle::Headline).padding(Insets(0, 4)));
     auto card = std::make_shared<FormCardView>();
-    for (const auto& r : rows) card->addChild(r.widget());
+    for (const auto& r : rows) {
+        fitFormRow(r.widget());
+        card->addChild(r.widget());
+    }
     s.add(Element(card));
     if (!footer.empty()) s.add(Label(footer).font(TextStyle::Subheadline).secondary().padding(Insets(0, 4)));
     return s;
@@ -192,7 +435,10 @@ DynamicSection::DynamicSection(const std::string& title, std::string emptyText, 
 
 void DynamicSection::setRows(const std::vector<Element>& rows) {
     m_card->clearChildren();
-    for (const auto& r : rows) m_card->addChild(r.widget());
+    for (const auto& r : rows) {
+        fitFormRow(r.widget());
+        m_card->addChild(r.widget());
+    }
     if (rows.empty()) m_card->addChild(FormRow(Label(m_emptyText).secondary()).node());
 }
 

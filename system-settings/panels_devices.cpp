@@ -217,6 +217,9 @@ std::string sizeText(int w, int h) {
     return n;
 }
 
+constexpr const char* kFlyPlayShell = "org.pulsaros.FlyPlay.Shell";
+constexpr const char* kFlyPlayPath = "/org/pulsaros/FlyPlay/Shell";
+
 class DisplaysPanel {
     struct KeepPrompt;
 
@@ -249,6 +252,9 @@ public:
         }
     }
 
+    /// Pending-changes bar: pinned above the scrolling page, shown only while something differs from what is set.
+    Element actionBar() { return m_actionBar; }
+
     std::vector<Element> sections() {
         std::vector<Element> out{m_body};
         out.push_back(castSection());
@@ -268,6 +274,7 @@ public:
             m_props.setHidden(false);
             m_arrangeBox.setHidden(true);
             m_banner.setHidden(true);
+            m_actionBar.setHidden(true);
             return;
         }
         m_state = std::move(*s);
@@ -301,6 +308,11 @@ public:
         if (!m_choices.contains(m_selected)) m_selected = m_primary.empty() && !m_choices.empty() ? m_choices.begin()->first : m_primary;
         if (m_primary.empty() && !m_items.empty()) m_primary = m_items.front().connectors.front();
         refresh();
+    }
+
+    /// Presses "Cast Screen…" as a click would (headless tests).
+    void demoCast() {
+        if (auto b = m_castButton.lock()) b->click();
     }
 
     /// The "Keep these display settings?" prompt without changing anything (screenshots).
@@ -734,23 +746,61 @@ private:
             m_newDisplay = false;
             rebuildBanner();
         });
-        m_banner.add(ui::section({}, {FormRow(HStack({ui::glyph(Icon::Info, 18, false),
-                                                       Label("New display detected — drag it where it sits on your desk").lineLimit(2),
-                                                       Spacer(), identifyButton, dismiss})
-                                                   .spacing(10)
-                                                   .align(Alignment::Center))}));
+        auto lead = HStack({ui::glyph(Icon::Info, 18, false), Label("New display detected — drag it where it sits on your desk")})
+                        .spacing(10)
+                        .align(Alignment::Center);
+        m_banner.add(ui::section({}, {FormRow(ui::fitRow(lead, {identifyButton, dismiss}))}));
     }
 
+    /// "Cast Screen…" opens FlyPlay, the Control Center widget of Pulsar OS (its extension exports
+    /// org.pulsaros.FlyPlay.Shell). Without it: a note when FlyPlay is installed, else gnome-network-displays.
     Element castSection() {
-        const bool have = g_find_program_in_path("gnome-network-displays") != nullptr;
-        auto cast = Button("Cast Screen…").disabled(!have).onClick([] { gx::run({"gnome-network-displays"}, {}); });
-        return ui::section("Wireless Display",
-                           {FormRow("Cast Screen", cast,
-                                    have ? uikit::i18n::tr("Send your screen to a Chromecast or Miracast display")
-                                         : uikit::i18n::tr("Install gnome-network-displays to cast to Chromecast or Miracast"))});
+        const bool flyplay = gx::haveProgram("flyplay") && gx::haveProgram("flyplay-daemon");
+        const bool network = gx::haveProgram("gnome-network-displays");
+        const bool shell = !desk::kde() && gx::hasName(gx::sessionBus(), kFlyPlayShell);
+        const bool usable = flyplay || network || shell;
+        auto cast = Button("Cast Screen…").disabled(!usable);
+        m_castButton = cast.node();
+        auto row = FormRow("Cast Screen", cast,
+                           usable ? uikit::i18n::tr("Send your screen to a Chromecast")
+                                  : uikit::i18n::tr("Install pulsaros-flyplay to cast to a Chromecast"));
+        // The caption doubles as the inline note when FlyPlay can't be opened directly.
+        std::weak_ptr<LabelView> caption = std::dynamic_pointer_cast<LabelView>(row->children().front()->children().back());
+        cast.onClick([caption, flyplay, network] {
+            gx::call(gx::sessionBus(), kFlyPlayShell, kFlyPlayPath, kFlyPlayShell, "Open", nullptr,
+                     [caption, flyplay, network](gx::Variant, const std::string& error) {
+                         if (error.empty()) return;
+                         if (flyplay) {
+                             if (auto l = caption.lock()) l->setText(uikit::i18n::tr("Open Control Center > FlyPlay to cast"));
+                         } else if (network) {
+                             gx::run({"gnome-network-displays"}, {});
+                         }
+                     },
+                     5000);
+        });
+        return ui::section("Wireless Display", {row});
+    }
+
+    void updateActionBar() {
+        m_actionBar.clear();
+        const bool show = !m_choices.empty() && changed();
+        m_actionBar.setHidden(!show);
+        if (!show) return;
+        auto revert = Button("Revert").onClick([this] { reload(); });
+        auto applyButton = Button("Apply").style(ButtonStyle::Prominent).onClick([this] { apply(); });
+        auto lead = HStack({ui::glyph(Icon::Info, 18, false),
+                            VStack({Label("Unapplied display changes").font(TextStyle::Headline),
+                                    Label("Changes are kept only if you confirm them.").secondary().font(TextStyle::Subheadline)})
+                                .spacing(1)})
+                        .spacing(10)
+                        .align(Alignment::Center);
+        auto column = VStack({ui::section({}, {FormRow(ui::fitRow(lead, {revert, applyButton}))})}).maxWidth(640);
+        m_actionBar.add(HStack({Spacer(), column, Spacer()}).spacing(0).padding(Insets(8, 28, 8, 28)));
+        m_actionBar.add(Divider());
     }
 
     void rebuildProps() {
+        updateActionBar();
         m_props.clear();
         m_props.setHidden(false);
         if (m_choices.empty()) {
@@ -764,7 +814,7 @@ private:
         int selIndex = 0;
         for (const auto& [conn, _] : m_choices) {
             if (conn == m_selected) selIndex = static_cast<int>(conns.size());
-            names.push_back(nameOf(conn));
+            names.push_back(ui::ellipsize(nameOf(conn), 240));
             conns.push_back(conn);
         }
 
@@ -802,13 +852,13 @@ private:
                     }
                     if (pref.w == 0 && !mon->modes.empty()) pref = {mon->modes.front().width, mon->modes.front().height};
                     const bool usable = std::find(common.begin(), common.end(), pref) != common.end();
-                    auto button = Button(uikit::i18n::message("Use {name}'s Resolution", {{"name", mon->name}}))
+                    auto button = Button(uikit::i18n::message("Use {name}'s Resolution", {{"name", ui::ellipsize(mon->name, 150)}}))
                                       .disabled(!usable || pref == now)
                                       .onClick([this, pref] { pickSize(pref.w, pref.h, false); });
                     if (!usable) button.tooltip("Not every mirrored display supports this resolution");
                     shortcuts.push_back(button);
                 }
-                rows.push_back(FormRow(HStack(shortcuts).spacing(8)));
+                rows.push_back(FormRow(ui::flow(shortcuts, 8)));
             }
             m_props.add(ui::section("Display Mode", rows));
         }
@@ -843,7 +893,7 @@ private:
                     break;
                 }
             }
-            sizeNames.push_back(n);
+            sizeNames.push_back(ui::ellipsize(n, 280));
             if (w == mode->width && h == mode->height) sizeIndex = static_cast<int>(i);
         }
         const bool vrrNow = mode->vrr;
@@ -930,17 +980,10 @@ private:
                                             })),
                                    uikit::i18n::tr("The main display shows the top bar and new windows")));
         }
-        m_props.add(ui::hero(Icon::Display, theme().colors.blue, mirror ? mon->name : nameOf(m_selected),
-                             mon->builtin ? "Built-in display · " + mon->connector : mon->connector));
+        m_props.add(ui::hero(Icon::Display, theme().colors.blue,
+                             ui::ellipsize(mirror ? mon->name : nameOf(m_selected), 300, TextStyle::Title2),
+                             ui::ellipsize(mon->builtin ? "Built-in display · " + mon->connector : mon->connector, 300, TextStyle::Callout)));
         m_props.add(ui::section("Display", rows));
-        if (changed()) {
-            auto revert = Button("Revert").onClick([this] { reload(); });
-            auto applyButton = Button("Apply").style(ButtonStyle::Prominent).onClick([this] { apply(); });
-            m_props.add(ui::section({}, {FormRow(HStack({Label("Changes are kept only if you confirm them.").secondary().font(TextStyle::Subheadline),
-                                                          Spacer(), revert, applyButton})
-                                                      .spacing(8)
-                                                      .align(Alignment::Center))}));
-        }
     }
 
     // Brightness -------------------------------------------------------------------------------------
@@ -1055,7 +1098,9 @@ private:
     bool m_haveIds = false;
     bool m_newDisplay = false;
     unsigned m_identifyToken = 0;
+    std::weak_ptr<ButtonView> m_castButton;
     Arrangement m_arrangement;
+    VStack m_actionBar = VStack({}).spacing(0);
     VStack m_banner = VStack({}).spacing(0);
     VStack m_arrangeBox = VStack({}).spacing(0);
     VStack m_props = VStack({}).spacing(22);
@@ -1071,6 +1116,7 @@ private:
 Element displaysPanel(Context& ctx) {
     auto panel = std::make_shared<DisplaysPanel>(ctx.app, ctx.anchor);
     panel->reload();
+    if (ctx.demo == "cast") ctx.app.after(0.3, [p = panel.get()] { p->demoCast(); });
     if (ctx.demo == "keep") ctx.app.after(0.6, [p = panel.get()] { p->demoKeepPrompt(); });
     if (ctx.demo == "mirror") ctx.app.after(0.3, [p = panel.get()] { p->demoMirror(); });
     if (ctx.demo == "mirror-apply")
@@ -1081,7 +1127,9 @@ Element displaysPanel(Context& ctx) {
     if (ctx.demo == "validate") ctx.app.after(0.3, [p = panel.get()] { p->demoValidate(); });
     if (ctx.demo == "banner") ctx.app.after(0.3, [p = panel.get()] { p->demoNewDisplay(); });
     ctx.onShown.emplace("displays", [p = panel.get()] { p->refreshBrightness(); });
-    return ui::page(panel->sections(), panel);
+    auto page = ui::page(panel->sections(), panel);
+    // The pending-changes bar sits above the scrolling page so it is always in view.
+    return VStack({panel->actionBar(), page}).spacing(0);
 }
 
 // Sound -----------------------------------------------------------------------------------------------------

@@ -125,6 +125,24 @@ void ArrangementView::onPointerUp(const PointerEvent& /*e*/) {
     }
 }
 
+namespace {
+/// `text` shortened with an ellipsis until it fits `width` (whole UTF-8 characters).
+std::string fitText(const Painter& p, const std::string& text, const Font& font, float width) {
+    if (p.measureText(text, font) <= width) return text;
+    std::vector<size_t> cuts;
+    for (size_t i = 0; i < text.size(); ++i) {
+        if ((static_cast<unsigned char>(text[i]) & 0xC0) != 0x80) cuts.push_back(i);
+    }
+    size_t lo = 0, hi = cuts.size();
+    while (lo < hi) {
+        const size_t mid = (lo + hi + 1) / 2;
+        if (p.measureText(text.substr(0, cuts[mid - 1]) + "…", font) <= width) lo = mid;
+        else hi = mid - 1;
+    }
+    return (lo == 0 ? std::string() : text.substr(0, cuts[lo - 1])) + "…";
+}
+}  // namespace
+
 void ArrangementView::draw(Painter& p) {
     const auto& c = theme().colors;
     const Rect area = contentRect();
@@ -143,8 +161,8 @@ void ArrangementView::draw(Painter& p) {
         const Font title = theme().font(TextStyle::Subheadline).withWeight(FontWeight::Semibold);
         const Font detail = theme().font(TextStyle::Caption);
         const float mid = d.center().y;
-        p.drawText(e.title, {d.x + 6, mid - 16, d.width - 12, 18}, title, c.label, TextAlign::Center);
-        p.drawText(e.detail, {d.x + 6, mid + 2, d.width - 12, 16}, detail, c.secondaryLabel, TextAlign::Center);
+        p.drawText(fitText(p, e.title, title, d.width - 12), {d.x + 6, mid - 16, d.width - 12, 18}, title, c.label, TextAlign::Center);
+        p.drawText(fitText(p, e.detail, detail, d.width - 12), {d.x + 6, mid + 2, d.width - 12, 16}, detail, c.secondaryLabel, TextAlign::Center);
         p.popClip();
         if (e.number > 0) {
             const Point at{d.x + 11, d.y + 11};

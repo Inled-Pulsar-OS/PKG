@@ -179,6 +179,15 @@ uikit::Canvas appTile(const std::string& name, float size = 22);
 uikit::Canvas glyph(uikit::Icon icon, float size = 16, bool secondary = true);
 /// Large header card: tile, title and a description (System Settings pane header).
 uikit::Element hero(uikit::Icon icon, uikit::Color color, const std::string& title, const std::string& description);
+/// Single line of text that ends in an ellipsis instead of sticking out when its container is narrower.
+uikit::Element ellipsisLabel(const std::string& text, uikit::TextStyle style = uikit::TextStyle::Body, bool secondary = false);
+/// `text` cut to at most `maxWidth` points in `style`, with an ellipsis (picker entries, button titles).
+std::string ellipsize(const std::string& text, float maxWidth, uikit::TextStyle style = uikit::TextStyle::Body);
+/// Leading text plus trailing controls that never stick out: side by side when they fit, else the controls wrap
+/// below the text. The controls are measured first (the text gets what is left).
+uikit::Element fitRow(const uikit::Element& lead, const std::vector<uikit::Element>& controls);
+/// Children left to right that wrap onto further lines when the width runs out (groups of buttons).
+uikit::Element flow(const std::vector<uikit::Element>& items, float spacing = 8);
 /// Scrolling, width-limited column of sections: the body of every panel. `model` (the panel's state object)
 /// is owned by the page, so callbacks inside it can capture a plain pointer to the model without creating
 /// reference cycles.
