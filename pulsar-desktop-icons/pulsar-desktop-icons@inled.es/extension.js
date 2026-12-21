@@ -124,7 +124,12 @@ export default class PulsarDesktopIconsExtension extends Extension {
         const bg = Main.layoutManager?._backgroundGroup;
         if (bg) {
             bg.add_child(this._container);
-            bg.set_child_above_sibling(this._container, null);
+            this._restack();
+            // Other extensions add their own actors to the same group later (e.g. the Liquid Glass desktop widgets).
+            // Our container covers the whole monitor and is reactive, so it must never end up above them.
+            this._connect(bg, 'child-added', (_g, actor) => {
+                if (actor !== this._container) this._restack();
+            });
         }
         this._updateContainerGeometry();
 
@@ -870,6 +875,15 @@ export default class PulsarDesktopIconsExtension extends Extension {
     /* layout                                                          */
     /* ============================================================== */
 
+    /* Topmost of the wallpaper layer, but below the other extensions' desktop actors (they must stay clickable). */
+    _restack() {
+        const bg = this._container?.get_parent();
+        if (!bg) return;
+        bg.set_child_above_sibling(this._container, null);
+        const others = bg.get_children().filter(a => a !== this._container && a.name?.startsWith('liquid-glass-desktop'));
+        if (others.length > 0) bg.set_child_below_sibling(this._container, others[0]);
+    }
+
     _itemRect(item) {
         const [x, y] = item.actor.get_position();
         return {id: item.id, x, y, w: item.actor.width, h: item.actor.height};
@@ -877,8 +891,7 @@ export default class PulsarDesktopIconsExtension extends Extension {
 
     _layout() {
         if (!this._container) return;
-        const bg = this._container.get_parent();
-        bg?.set_child_above_sibling(this._container, null);
+        this._restack();
 
         const g = this._geom();
         const {rows} = L.gridDims(g);
