@@ -1462,6 +1462,9 @@ class RemoteInputManager:
                 return False
 
 
+app_sync_watcher = None  # set by run_bridge_server()
+
+
 class BridgeContext:
     def __init__(self):
         self.token = get_or_create_token()
@@ -1768,12 +1771,9 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
                 width, height, audio_url, info_url, orientation
             )
 
-            # Auto-sync phone apps in background over HTTP (zero ADB)
-            try:
-                import app_sync
-                threading.Thread(target=app_sync.sync_phone_apps_http, args=(phone_ip,), daemon=True).start()
-            except Exception as e:
-                logger.warning(f"Failed to trigger auto app sync: {e}")
+            # Wake the app lifecycle: it syncs the apps of the phone that is connected now
+            if app_sync_watcher is not None:
+                app_sync_watcher.wake()
 
             self.send_json(200, {"status": "registered", "deviceId": device_id})
 
@@ -1781,6 +1781,8 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
             device_id = req_data.get("deviceId")
             if device_id:
                 context.scrcpy_mgr.unregister_phone(device_id)
+                if app_sync_watcher is not None:
+                    app_sync_watcher.wake(disconnected=True)
             self.send_json(200, {"status": "unregistered"})
 
         elif path == "/api/stream/phone-to-pc/start":
@@ -1818,7 +1820,9 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
                 import app_sync
                 serial = req_data.get("serial")
                 phone_ip = req_data.get("phoneIp") or self.client_address[0]
-                ok, count, msg = app_sync.sync_phone_apps(serial=serial, phone_ip=phone_ip)
+                owner = next((p["deviceId"] for p in list(context.scrcpy_mgr.phones.values())
+                              if p.get("ip") == phone_ip), None)
+                ok, count, msg = app_sync.sync_phone_apps(serial=serial, phone_ip=phone_ip, owner=owner)
                 self.send_json(200, {"success": ok, "count": count, "message": msg})
             except Exception as e:
                 self.send_json(500, {"success": False, "error": str(e)})
@@ -2394,35 +2398,33 @@ class UDPDiscoveryResponder(threading.Thread):
 
 
 class PhoneAppSyncWatcher(threading.Thread):
-    """Watches for connected ADB devices and automatically synchronizes phone apps to desktop menu."""
+    """Keeps the desktop menu entries of the phone apps tied to the phone connected right now.
+
+    Entries are created when a phone connects, replaced when another phone connects and
+    removed when no phone is connected (see app_sync.PhoneAppLifecycle)."""
     def __init__(self):
         super().__init__(daemon=True, name="PhoneAppSyncWatcher")
-        self.last_synced_serial: Optional[str] = None
-        self.last_sync_time: float = 0.0
+        import app_sync
+        self.lifecycle = app_sync.PhoneAppLifecycle(self._list_phones)
+
+    @staticmethod
+    def _list_phones() -> List[Dict[str, Any]]:
+        import app_sync
+        mgr = context.scrcpy_mgr
+        with mgr.lock:
+            native = sorted((p for p in mgr.phones.values() if p.get("connected") and p.get("ip")),
+                            key=lambda p: p.get("lastSeen", 0), reverse=True)
+            phones = [{"owner": p["deviceId"], "ip": p["ip"], "serial": None} for p in native]
+        for serial in app_sync.list_adb_serials():
+            phones.append({"owner": serial, "ip": None, "serial": serial})
+        return phones
+
+    def wake(self, disconnected: bool = False):
+        self.lifecycle.wake(disconnected)
 
     def run(self):
         time.sleep(3)
-        while True:
-            try:
-                status = context.scrcpy_mgr.get_adb_status()
-                devs = [d["serial"] for d in status.get("devices", []) if d.get("state") == "device"]
-                if devs:
-                    current_serial = devs[0]
-                    now = time.time()
-                    if current_serial != self.last_synced_serial or (now - self.last_sync_time > 900):
-                        logger.info(f"Auto-syncing phone apps for device: {current_serial}")
-                        self.last_synced_serial = current_serial
-                        self.last_sync_time = now
-                        try:
-                            import app_sync
-                            app_sync.sync_phone_apps(serial=current_serial)
-                        except Exception as e:
-                            logger.error(f"Error during auto-sync: {e}")
-                else:
-                    self.last_synced_serial = None
-            except Exception as e:
-                logger.debug(f"Watcher loop error: {e}")
-            time.sleep(6)
+        self.lifecycle.run_forever(6.0)
 
 
 class ThreadedTCPBridgeServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
@@ -2439,6 +2441,7 @@ def run_bridge_server():
     udp_responder.start()
 
     # Start Phone App auto-sync watcher
+    global app_sync_watcher
     app_sync_watcher = PhoneAppSyncWatcher()
     app_sync_watcher.start()
 
