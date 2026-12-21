@@ -131,19 +131,22 @@ MaterialStyle Theme::material(Material m) const {
         // legibility from a local lift/dim, not from a grey veil.
         s = MaterialStyle{};
         s.highlight = Color::transparent();
+        // Clearer, more saturated interior: a low tint and adaptive strength keep
+        // the backdrop crisp and vivid instead of a grey veil, while a wider lens
+        // band with more refraction and a thin bright rim give the glass its thickness.
         s.blurRadius = 8;
-        s.saturation = dark ? 1.10f : 1.15f;
-        s.noise = 0.008f;
-        s.tint = dark ? Color::black(0.12f) : Color::white(0.10f);
-        s.border = dark ? Color::white(0.05f) : Color::black(0.05f);
-        s.bezelWidth = 14;
-        s.refraction = 20;
-        s.dispersion = 0.12f;
-        s.rimStrength = dark ? 0.85f : 0.95f;
-        s.glow = 0.6f;
-        s.adaptive = 0.35f;
-        s.legibleLow = dark ? 0.0f : 0.50f;   // light glass lifts dark content ...
-        s.legibleHigh = dark ? 0.55f : 1.0f;  // ... dark glass dims bright content
+        s.saturation = dark ? 1.22f : 1.28f;
+        s.noise = 0.006f;
+        s.tint = dark ? Color::black(0.06f) : Color::white(0.055f);
+        s.border = dark ? Color::white(0.06f) : Color::black(0.05f);
+        s.bezelWidth = 16;
+        s.refraction = 24;
+        s.dispersion = 0.16f;
+        s.rimStrength = dark ? 0.90f : 1.0f;
+        s.glow = 0.55f;
+        s.adaptive = 0.25f;
+        s.legibleLow = dark ? 0.0f : 0.42f;   // light glass lifts dark content ...
+        s.legibleHigh = dark ? 0.50f : 1.0f;  // ... dark glass dims bright content
         s.shadowOpacity = dark ? 0.32f : 0.14f;
         s.shadowBlur = 30;
         s.shadowOffsetY = 8;
@@ -155,8 +158,8 @@ MaterialStyle Theme::material(Material m) const {
                 break;
             case Material::Menu:
             case Material::Popover:
-                s.blurRadius = 12;
-                s.adaptive = 0.6f;
+                s.blurRadius = 10;
+                s.adaptive = 0.5f;
                 break;
             case Material::Titlebar:
                 // A continuous bar under scrolling content: frosted, but no lens, rim, outline or drop shadow.
@@ -171,11 +174,11 @@ MaterialStyle Theme::material(Material m) const {
                 break;
             case Material::GlassClear:
                 // Stays close to the content: little blur, light tint, a dimming layer in dark mode.
-                s.blurRadius = 3;
-                s.tint = dark ? Color::black(0.05f) : Color::white(0.04f);
+                s.blurRadius = 2;
+                s.tint = dark ? Color::black(0.03f) : Color::white(0.03f);
                 s.adaptive = 0;
-                s.dim = dark ? 0.10f : 0;
-                s.saturation = 1.08f;
+                s.dim = dark ? 0.08f : 0;
+                s.saturation = 1.12f;
                 s.shadowBlur = 20;
                 s.shadowOffsetY = 6;
                 break;
