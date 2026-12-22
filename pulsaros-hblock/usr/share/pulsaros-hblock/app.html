@@ -9,126 +9,51 @@
 </head>
 <body>
 <div id="app">
-  <header class="top" data-drag><div class="title" data-t="Ad Block">Ad Block</div></header>
-
-  <nav class="tabs" data-drag>
-    <div class="seg" role="tablist">
-      <button role="tab" data-tab="overview" class="on" data-t="Overview">Overview</button>
-      <button role="tab" data-tab="lists" data-t="Lists">Lists</button>
-      <button role="tab" data-tab="rules" data-t="Rules">Rules</button>
-    </div>
-  </nav>
+  <header class="top" data-drag></header>
   <div id="progress" class="progress" hidden><i></i></div>
 
   <main id="main">
-    <!-- ================= Overview ================= -->
-    <section id="p-overview" class="page">
-      <div class="card hero" id="hero">
-        <div class="shield" id="shield">
-          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/><path id="shield-mark" d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <div class="hero-text">
-          <h1 id="hero-title">&nbsp;</h1>
-          <p id="hero-sub" class="muted">&nbsp;</p>
-        </div>
-        <button id="switch" class="switch" role="switch" aria-checked="false" aria-label="Protection"><span></span></button>
+    <div class="group head">
+      <div class="head-text">
+        <div class="head-title" data-t="Protection">Protection</div>
+        <div id="status" class="muted small">&nbsp;</div>
       </div>
+      <button id="btn-update" class="btn" data-t="Update now">Update now</button>
+      <button id="switch" class="switch" role="switch" aria-checked="false" aria-label="Protection"><span></span></button>
+    </div>
 
-      <div class="stats" id="stats">
-        <div class="card stat"><div class="k" data-t="Blocked domains">Blocked domains</div><div class="v" id="st-blocked">—</div></div>
-        <div class="card stat"><div class="k" data-t="Active lists">Active lists</div><div class="v" id="st-lists">—</div></div>
-        <div class="card stat"><div class="k" data-t="Last update">Last update</div><div class="v sm" id="st-last">—</div><div class="sub muted" id="st-last-abs"></div></div>
-        <div class="card stat"><div class="k" data-t="Next automatic update">Next automatic update</div><div class="v sm" id="st-next">—</div></div>
-      </div>
+    <h3 class="sect" data-t="Blocklists">Blocklists</h3>
+    <div class="group" id="custom-lists"></div>
+    <form id="add-form" class="group addrow" autocomplete="off">
+      <input id="add-url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" data-tp="Add a list (URL)" placeholder="Add a list (URL)">
+      <button id="add-go" class="btn" type="submit" data-t="Add">Add</button>
+    </form>
+    <div id="add-msg" class="msg" hidden></div>
 
-      <div class="row-actions">
-        <button id="btn-update" class="btn primary" data-t="Update now">Update now</button>
-        <span id="dedupe" class="muted small"></span>
-      </div>
-      <p id="stale-note" class="note warn" hidden data-t="The daily automatic update ran after the last update from this app, so the per-list numbers may be older.">The daily automatic update ran after the last update from this app, so the per-list numbers may be older.</p>
+    <details class="fold">
+      <summary><span id="builtin-title" data-t="Default lists ({count})">Default lists ({count})</span></summary>
+      <div class="group" id="builtin-lists"></div>
+    </details>
 
-      <div class="grid2">
-        <div class="card">
-          <h2 data-t="Largest lists">Largest lists</h2>
-          <p class="muted small" data-t="Domains each active list contributes, as of the last update from this app.">Domains each active list contributes, as of the last update from this app.</p>
-          <div id="bars"></div>
-        </div>
-        <div class="card">
-          <h2 data-t="Domains over time">Domains over time</h2>
-          <p class="muted small" data-t="Total blocked domains after each update.">Total blocked domains after each update.</p>
-          <div id="chart"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2 data-t="Check a domain">Check a domain</h2>
-        <p class="muted small" data-t="Find out whether a domain is blocked and which list blocks it.">Find out whether a domain is blocked and which list blocks it.</p>
-        <form id="check-form" class="inline" autocomplete="off">
-          <input id="check-input" type="text" spellcheck="false" autocapitalize="off" placeholder="example.com">
-          <button class="btn" type="submit" data-t="Check">Check</button>
-        </form>
-        <div id="check-result" class="check-result" hidden></div>
-      </div>
-
-      <details class="card info">
-        <summary data-t="Blocked requests are not counted">Blocked requests are not counted</summary>
-        <p class="muted small" data-t="Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented.">Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented.</p>
-      </details>
-    </section>
-
-    <!-- ================= Lists ================= -->
-    <section id="p-lists" class="page" hidden>
-      <div class="toolbar">
-        <label class="search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input id="search" type="search" spellcheck="false" data-tp="Search lists" placeholder="Search lists"></label>
-        <button id="btn-addopen" class="btn primary" data-t="Add list">Add list</button>
-      </div>
-
-      <form id="add-form" class="card addcard" hidden autocomplete="off">
-        <h2 data-t="Add a blocklist">Add a blocklist</h2>
-        <p class="muted small" data-t="Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported.">Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported.</p>
-        <label class="field"><span data-t="Address">Address</span>
-          <input id="add-url" type="text" inputmode="url" spellcheck="false" autocapitalize="off" placeholder="https://example.com/hosts.txt"></label>
-        <label class="field"><span data-t="Name (optional)">Name (optional)</span>
-          <input id="add-name" type="text" maxlength="80" data-tp="My list" placeholder="My list"></label>
-        <div id="add-msg" class="msg" hidden></div>
-        <div class="btnrow">
-          <button type="button" id="add-cancel" class="btn" data-t="Cancel">Cancel</button>
-          <button type="submit" id="add-go" class="btn primary" data-t="Check and add">Check and add</button>
-        </div>
+    <details class="fold">
+      <summary><span id="rules-title" data-t="Exceptions">Exceptions</span></summary>
+      <form id="rule-form" class="group addrow" autocomplete="off">
+        <input id="rule-input" type="text" spellcheck="false" autocapitalize="off" placeholder="example.com">
+        <select id="rule-kind"><option value="allow" data-t="Allow">Allow</option><option value="deny" data-t="Block">Block</option></select>
+        <button class="btn" type="submit" data-t="Add">Add</button>
       </form>
+      <div id="rule-msg" class="msg" hidden></div>
+      <div class="group" id="rules"></div>
+    </details>
 
-      <h3 class="sect" data-t="Your lists">Your lists</h3>
-      <div id="custom-lists" class="card list"></div>
+    <h3 class="sect" data-t="Check a domain">Check a domain</h3>
+    <form id="check-form" class="group addrow" autocomplete="off">
+      <input id="check-input" type="text" spellcheck="false" autocapitalize="off" placeholder="example.com">
+      <button class="btn" type="submit" data-t="Check">Check</button>
+    </form>
+    <div id="check-result" class="check-result" hidden></div>
 
-      <h3 class="sect"><span data-t="hblock default lists">hblock default lists</span></h3>
-      <p class="muted small sect-note" data-t="Default lists can be turned off but not removed.">Default lists can be turned off but not removed.</p>
-      <div id="builtin-lists" class="card list"></div>
-    </section>
-
-    <!-- ================= Rules ================= -->
-    <section id="p-rules" class="page" hidden>
-      <div class="card">
-        <h2 data-t="Always allow">Always allow</h2>
-        <p class="muted small" data-t="Domains that are never blocked, even if a list contains them. Exact domains only.">Domains that are never blocked, even if a list contains them. Exact domains only.</p>
-        <form class="inline rule-form" data-kind="allow" autocomplete="off">
-          <input type="text" spellcheck="false" autocapitalize="off" placeholder="example.com">
-          <button class="btn" type="submit" data-t="Add">Add</button>
-        </form>
-        <div class="msg" hidden></div>
-        <div id="rules-allow" class="chips"></div>
-      </div>
-      <div class="card">
-        <h2 data-t="Always block">Always block</h2>
-        <p class="muted small" data-t="Extra domains to block on top of the lists.">Extra domains to block on top of the lists.</p>
-        <form class="inline rule-form" data-kind="deny" autocomplete="off">
-          <input type="text" spellcheck="false" autocapitalize="off" placeholder="example.com">
-          <button class="btn" type="submit" data-t="Add">Add</button>
-        </form>
-        <div class="msg" hidden></div>
-        <div id="rules-deny" class="chips"></div>
-      </div>
-    </section>
+    <p class="foot muted small" data-t="Blocks through the hosts file; does not count queries.">Blocks through the hosts file; does not count queries.</p>
     <div class="spacer"></div>
   </main>
 

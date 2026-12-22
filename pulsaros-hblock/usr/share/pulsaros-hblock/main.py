@@ -50,47 +50,26 @@ TESTING = core.TESTING
 # ---------------------------------------------------------------------------
 UI = [
     N_("Ad Block"),
-    N_("Overview"), N_("Lists"), N_("Rules"),
-    N_("Protection is on"), N_("Protection is off"),
+    N_("Protection"), N_("Protection is off"),
+    N_("{count} domains blocked \u00b7 updated {when}"),
     N_("{count} domains are blocked on this computer."),
-    N_("Turn it on to block ads, trackers and malicious domains in every app."),
     N_("hblock is not installed."),
     N_("Update now"), N_("Updating lists..."), N_("Working..."),
-    N_("Blocked domains"), N_("Active lists"), N_("{active} of {total}"),
-    N_("Last update"), N_("Next automatic update"), N_("Not scheduled"), N_("Never"),
-    N_("{raw} entries in the lists became {total} unique domains."),
-    N_("Largest lists"), N_("Domains each active list contributes, as of the last update from this app."),
-    N_("Update once to see how many domains each list provides."),
-    N_("Domains over time"), N_("Total blocked domains after each update."),
-    N_("The history grows with every update. At least two updates are needed."),
-    N_("The daily automatic update ran after the last update from this app, so the per-list numbers may be older."),
-    N_("Check a domain"), N_("Find out whether a domain is blocked and which list blocks it."),
-    N_("Check"),
+    N_("Blocklists"), N_("Add a list (URL)"), N_("Add"), N_("Checking..."),
+    N_("Default lists ({count})"),
+    N_("Exceptions"), N_("Exceptions ({count})"), N_("Allow"), N_("Block"),
+    N_("Check a domain"), N_("Check"),
     N_("{domain} is blocked."), N_("{domain} is not blocked."),
     N_("Blocked by: {names}"),
-    N_("It is in your \"Always block\" rules."),
-    N_("It is in your \"Always allow\" rules, so it is let through."),
+    N_("It is in your block exceptions."),
+    N_("It is in your allow exceptions, so it is let through."),
     N_("Protection is off, so nothing is blocked right now."),
-    N_("The lists have not been downloaded yet, so the source cannot be shown."),
     N_("It appears in a list that is currently turned off: {names}"),
-    N_("Blocked requests are not counted"),
-    N_("Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented."),
-    N_("Search lists"), N_("Add list"),
-    N_("Add a blocklist"),
-    N_("Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported."),
-    N_("Address"),
-    N_("Name (optional)"), N_("My list"),
-    N_("Check and add"), N_("Checking..."), N_("Cancel"),
+    N_("Blocks through the hosts file; does not count queries."),
     N_("Found {count} domains in this list."),
-    N_("Your lists"), N_("hblock default lists"),
-    N_("Default lists can be turned off but not removed."),
-    N_("You have not added any list yet."),
-    N_("{count} domains"), N_("Not downloaded yet"), N_("Using the last good copy"),
-    N_("Not applied yet"), N_("Remove"), N_("No lists match your search."),
+    N_("{count} domains"), N_("Using the last good copy"),
+    N_("Not applied yet"), N_("Remove"),
     N_("{count} unapplied changes"), N_("Discard"), N_("Apply"),
-    N_("Always allow"), N_("Domains that are never blocked, even if a list contains them. Exact domains only."),
-    N_("Always block"), N_("Extra domains to block on top of the lists."),
-    N_("Add"), N_("No domains yet."),
     N_("Applied. {count} domains are blocked."),
     N_("Saved. The changes will be used the next time protection is turned on."),
     N_("Updated: {total} domains from {lists} lists."),
@@ -178,8 +157,8 @@ def catalog():
 class Win(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=_("Ad Block"))
-        self.set_default_size(980, 700)
-        self.set_size_request(560, 480)
+        self.set_default_size(520, 640)
+        self.set_size_request(440, 420)
         if TESTING and os.environ.get("PULSAR_HBLOCK_SIZE"):
             w, h = os.environ["PULSAR_HBLOCK_SIZE"].split("x")
             self.set_default_size(int(w), int(h))
@@ -207,7 +186,7 @@ class Win(Adw.ApplicationWindow):
         bar.set_end_widget(controls_r)
         bar.set_margin_start(14)
         bar.set_margin_end(14)
-        bar.set_size_request(-1, 52)
+        bar.set_size_request(-1, 44)
         handle = Gtk.WindowHandle()  # drag the window by this strip; double click maximizes
         handle.set_child(bar)
         handle.set_valign(Gtk.Align.START)

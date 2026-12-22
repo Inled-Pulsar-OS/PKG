@@ -24,29 +24,22 @@ msgstr "hblock と独自のリストで、広告・トラッカー・悪意の�
 msgid "Block;Blocker;Ads;Tracker;Privacy;Security;Hosts;Hblock;"
 msgstr "ブロック;ブロッカー;広告;トラッカー;プライバシー;セキュリティ;ホスト;Hblock;"
 
-#: usr/share/pulsaros-hblock/main.py:52 usr/share/pulsaros-hblock/main.py:180
+#: usr/share/pulsaros-hblock/main.py:52 usr/share/pulsaros-hblock/main.py:159
 msgid "Ad Block"
 msgstr "広告ブロック"
 
 #: usr/share/pulsaros-hblock/main.py:53
-msgid "Lists"
-msgstr "リスト"
+msgid "Protection"
+msgstr "保護"
 
 #: usr/share/pulsaros-hblock/main.py:53
-msgid "Overview"
-msgstr "概要"
-
-#: usr/share/pulsaros-hblock/main.py:53
-msgid "Rules"
-msgstr "ルール"
-
-#: usr/share/pulsaros-hblock/main.py:54
 msgid "Protection is off"
 msgstr "保護はオフです"
 
 #: usr/share/pulsaros-hblock/main.py:54
-msgid "Protection is on"
-msgstr "保護はオンです"
+#, python-brace-format
+msgid "{count} domains blocked · updated {when}"
+msgstr "{count} 件のドメインをブロック中 · {when}に更新"
 
 #: usr/share/pulsaros-hblock/main.py:55
 #, python-brace-format
@@ -54,414 +47,411 @@ msgid "{count} domains are blocked on this computer."
 msgstr "このコンピューターで {count} 件のドメインがブロックされています。"
 
 #: usr/share/pulsaros-hblock/main.py:56
-msgid "Turn it on to block ads, trackers and malicious domains in every app."
-msgstr "オンにすると、すべてのアプリで広告・トラッカー・悪意のあるドメインをブロックします。"
-
-#: usr/share/pulsaros-hblock/main.py:57
 msgid "hblock is not installed."
 msgstr "hblock がインストールされていません。"
 
-#: usr/share/pulsaros-hblock/main.py:58
+#: usr/share/pulsaros-hblock/main.py:57
 msgid "Update now"
 msgstr "今すぐ更新"
 
-#: usr/share/pulsaros-hblock/main.py:58
+#: usr/share/pulsaros-hblock/main.py:57
 msgid "Updating lists..."
 msgstr "リストを更新中…"
 
-#: usr/share/pulsaros-hblock/main.py:58
+#: usr/share/pulsaros-hblock/main.py:57
 msgid "Working..."
 msgstr "処理中…"
 
-#: usr/share/pulsaros-hblock/main.py:59
-msgid "Active lists"
-msgstr "有効なリスト"
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Add"
+msgstr "追加"
 
-#: usr/share/pulsaros-hblock/main.py:59
-msgid "Blocked domains"
-msgstr "ブロック中のドメイン"
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Add a list (URL)"
+msgstr "リストを追加 (URL)"
+
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Blocklists"
+msgstr "ブロックリスト"
+
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Checking..."
+msgstr "確認中…"
 
 #: usr/share/pulsaros-hblock/main.py:59
 #, python-brace-format
-msgid "{active} of {total}"
-msgstr "{active} / {total}"
+msgid "Default lists ({count})"
+msgstr "デフォルトのリスト ({count})"
 
 #: usr/share/pulsaros-hblock/main.py:60
-msgid "Last update"
-msgstr "最終更新"
+msgid "Allow"
+msgstr "許可"
 
 #: usr/share/pulsaros-hblock/main.py:60
-msgid "Never"
-msgstr "なし"
+msgid "Block"
+msgstr "ブロック"
 
 #: usr/share/pulsaros-hblock/main.py:60
-msgid "Next automatic update"
-msgstr "次回の自動更新"
+msgid "Exceptions"
+msgstr "例外"
 
 #: usr/share/pulsaros-hblock/main.py:60
-msgid "Not scheduled"
-msgstr "予定なし"
+#, python-brace-format
+msgid "Exceptions ({count})"
+msgstr "例外 ({count})"
 
 #: usr/share/pulsaros-hblock/main.py:61
-#, python-brace-format
-msgid "{raw} entries in the lists became {total} unique domains."
-msgstr "リストの {raw} 件のエントリが、重複を除いて {total} 件のドメインになりました。"
-
-#: usr/share/pulsaros-hblock/main.py:62
-msgid "Domains each active list contributes, as of the last update from this app."
-msgstr "このアプリで最後に更新した時点での、各有効リストのドメイン数です。"
-
-#: usr/share/pulsaros-hblock/main.py:62
-msgid "Largest lists"
-msgstr "大きいリスト"
-
-#: usr/share/pulsaros-hblock/main.py:63
-msgid "Update once to see how many domains each list provides."
-msgstr "一度更新すると、各リストのドメイン数が表示されます。"
-
-#: usr/share/pulsaros-hblock/main.py:64
-msgid "Domains over time"
-msgstr "ドメイン数の推移"
-
-#: usr/share/pulsaros-hblock/main.py:64
-msgid "Total blocked domains after each update."
-msgstr "更新のたびのブロック中ドメインの合計です。"
-
-#: usr/share/pulsaros-hblock/main.py:65
-msgid "The history grows with every update. At least two updates are needed."
-msgstr "履歴は更新のたびに増えます。2 回以上の更新が必要です。"
-
-#: usr/share/pulsaros-hblock/main.py:66
-msgid "The daily automatic update ran after the last update from this app, so the per-list numbers may be older."
-msgstr "このアプリでの最後の更新のあとに毎日の自動更新が実行されたため、リストごとの数値は古い可能性があります。"
-
-#: usr/share/pulsaros-hblock/main.py:67
-msgid "Check a domain"
-msgstr "ドメインを確認"
-
-#: usr/share/pulsaros-hblock/main.py:67
-msgid "Find out whether a domain is blocked and which list blocks it."
-msgstr "ドメインがブロックされているか、どのリストでブロックされているかを調べます。"
-
-#: usr/share/pulsaros-hblock/main.py:68
 msgid "Check"
 msgstr "確認"
 
-#: usr/share/pulsaros-hblock/main.py:69
+#: usr/share/pulsaros-hblock/main.py:61
+msgid "Check a domain"
+msgstr "ドメインを確認"
+
+#: usr/share/pulsaros-hblock/main.py:62
 #, python-brace-format
 msgid "{domain} is blocked."
 msgstr "{domain} はブロックされています。"
 
-#: usr/share/pulsaros-hblock/main.py:69
+#: usr/share/pulsaros-hblock/main.py:62
 #, python-brace-format
 msgid "{domain} is not blocked."
 msgstr "{domain} はブロックされていません。"
 
-#: usr/share/pulsaros-hblock/main.py:70
+#: usr/share/pulsaros-hblock/main.py:63
 #, python-brace-format
 msgid "Blocked by: {names}"
 msgstr "ブロック元: {names}"
 
-#: usr/share/pulsaros-hblock/main.py:71
-msgid "It is in your \"Always block\" rules."
-msgstr "「常にブロック」ルールに含まれています。"
+#: usr/share/pulsaros-hblock/main.py:64
+msgid "It is in your block exceptions."
+msgstr "ブロック例外に含まれています。"
 
-#: usr/share/pulsaros-hblock/main.py:72
-msgid "It is in your \"Always allow\" rules, so it is let through."
-msgstr "「常に許可」ルールに含まれているため、通過します。"
+#: usr/share/pulsaros-hblock/main.py:65
+msgid "It is in your allow exceptions, so it is let through."
+msgstr "許可例外に含まれているため、通過します。"
 
-#: usr/share/pulsaros-hblock/main.py:73
+#: usr/share/pulsaros-hblock/main.py:66
 msgid "Protection is off, so nothing is blocked right now."
 msgstr "保護がオフのため、現在は何もブロックされていません。"
 
-#: usr/share/pulsaros-hblock/main.py:74
-msgid "The lists have not been downloaded yet, so the source cannot be shown."
-msgstr "リストがまだダウンロードされていないため、ブロック元を表示できません。"
-
-#: usr/share/pulsaros-hblock/main.py:75
+#: usr/share/pulsaros-hblock/main.py:67
 #, python-brace-format
 msgid "It appears in a list that is currently turned off: {names}"
 msgstr "現在オフになっているリストに含まれています: {names}"
 
-#: usr/share/pulsaros-hblock/main.py:76
-msgid "Blocked requests are not counted"
-msgstr "ブロックしたリクエストは集計しません"
+#: usr/share/pulsaros-hblock/main.py:68
+msgid "Blocks through the hosts file; does not count queries."
+msgstr "hosts ファイルでブロックします。クエリ数は数えません。"
 
-#: usr/share/pulsaros-hblock/main.py:77
-msgid "Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented."
-msgstr "Ad Block は hosts ファイルで動作します。アプリは DNS サーバーに問い合わせる前にこれを読むため、ブロックされた問い合わせはリゾルバーに届かず、集計できる問い合わせログもありません。ブロックしたリクエストのリアルタイム表示、よく問い合わせられるドメイン、1 時間あたりの問い合わせ数を出すには、システムの DNS を置き換えるローカル DNS サーバーが必要です。Ad Block はそれを行わないため、数値を作り出すことはせず、表示していません。"
-
-#: usr/share/pulsaros-hblock/main.py:78
-msgid "Add list"
-msgstr "リストを追加"
-
-#: usr/share/pulsaros-hblock/main.py:78
-msgid "Search lists"
-msgstr "リストを検索"
-
-#: usr/share/pulsaros-hblock/main.py:79
-msgid "Add a blocklist"
-msgstr "ブロックリストを追加"
-
-#: usr/share/pulsaros-hblock/main.py:80
-msgid "Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported."
-msgstr "hosts ファイル (0.0.0.0 ドメイン) と単純なドメインリストが使えます。Adblock 構文 (||ドメイン^) のリストには対応していません。"
-
-#: usr/share/pulsaros-hblock/main.py:81
-msgid "Address"
-msgstr "アドレス"
-
-#: usr/share/pulsaros-hblock/main.py:82
-msgid "My list"
-msgstr "マイリスト"
-
-#: usr/share/pulsaros-hblock/main.py:82
-msgid "Name (optional)"
-msgstr "名前 (任意)"
-
-#: usr/share/pulsaros-hblock/main.py:83
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: usr/share/pulsaros-hblock/main.py:83
-msgid "Check and add"
-msgstr "確認して追加"
-
-#: usr/share/pulsaros-hblock/main.py:83
-msgid "Checking..."
-msgstr "確認中…"
-
-#: usr/share/pulsaros-hblock/main.py:84
+#: usr/share/pulsaros-hblock/main.py:69
 #, python-brace-format
 msgid "Found {count} domains in this list."
 msgstr "このリストで {count} 件のドメインが見つかりました。"
 
-#: usr/share/pulsaros-hblock/main.py:85
-msgid "Your lists"
-msgstr "自分のリスト"
-
-#: usr/share/pulsaros-hblock/main.py:85
-msgid "hblock default lists"
-msgstr "hblock の既定のリスト"
-
-#: usr/share/pulsaros-hblock/main.py:86
-msgid "Default lists can be turned off but not removed."
-msgstr "既定のリストはオフにできますが、削除はできません。"
-
-#: usr/share/pulsaros-hblock/main.py:87
-msgid "You have not added any list yet."
-msgstr "まだリストを追加していません。"
-
-#: usr/share/pulsaros-hblock/main.py:88
-msgid "Not downloaded yet"
-msgstr "未ダウンロード"
-
-#: usr/share/pulsaros-hblock/main.py:88
+#: usr/share/pulsaros-hblock/main.py:70
 msgid "Using the last good copy"
 msgstr "最後の正常なコピーを使用中"
 
-#: usr/share/pulsaros-hblock/main.py:88
+#: usr/share/pulsaros-hblock/main.py:70
 #, python-brace-format
 msgid "{count} domains"
 msgstr "{count} 件のドメイン"
 
-#: usr/share/pulsaros-hblock/main.py:89
-msgid "No lists match your search."
-msgstr "検索に一致するリストはありません。"
-
-#: usr/share/pulsaros-hblock/main.py:89
+#: usr/share/pulsaros-hblock/main.py:71
 msgid "Not applied yet"
 msgstr "未適用"
 
-#: usr/share/pulsaros-hblock/main.py:89
+#: usr/share/pulsaros-hblock/main.py:71
 msgid "Remove"
 msgstr "削除"
 
-#: usr/share/pulsaros-hblock/main.py:90
+#: usr/share/pulsaros-hblock/main.py:72
 msgid "Apply"
 msgstr "適用"
 
-#: usr/share/pulsaros-hblock/main.py:90
+#: usr/share/pulsaros-hblock/main.py:72
 msgid "Discard"
 msgstr "破棄"
 
-#: usr/share/pulsaros-hblock/main.py:90
+#: usr/share/pulsaros-hblock/main.py:72
 #, python-brace-format
 msgid "{count} unapplied changes"
 msgstr "未適用の変更が {count} 件あります"
 
-#: usr/share/pulsaros-hblock/main.py:91
-msgid "Always allow"
-msgstr "常に許可"
-
-#: usr/share/pulsaros-hblock/main.py:91
-msgid "Domains that are never blocked, even if a list contains them. Exact domains only."
-msgstr "リストに含まれていても決してブロックしないドメインです。完全一致のドメインのみ。"
-
-#: usr/share/pulsaros-hblock/main.py:92
-msgid "Always block"
-msgstr "常にブロック"
-
-#: usr/share/pulsaros-hblock/main.py:92
-msgid "Extra domains to block on top of the lists."
-msgstr "リストに加えてブロックする追加のドメインです。"
-
-#: usr/share/pulsaros-hblock/main.py:93
-msgid "Add"
-msgstr "追加"
-
-#: usr/share/pulsaros-hblock/main.py:93
-msgid "No domains yet."
-msgstr "まだドメインはありません。"
-
-#: usr/share/pulsaros-hblock/main.py:94
+#: usr/share/pulsaros-hblock/main.py:73
 #, python-brace-format
 msgid "Applied. {count} domains are blocked."
 msgstr "適用しました。{count} 件のドメインをブロック中です。"
 
-#: usr/share/pulsaros-hblock/main.py:95
+#: usr/share/pulsaros-hblock/main.py:74
 msgid "Saved. The changes will be used the next time protection is turned on."
 msgstr "保存しました。変更は次に保護をオンにしたときに使われます。"
 
-#: usr/share/pulsaros-hblock/main.py:96
+#: usr/share/pulsaros-hblock/main.py:75
 #, python-brace-format
 msgid "Updated: {total} domains from {lists} lists."
 msgstr "更新しました: {lists} 個のリストから {total} 件のドメイン。"
 
-#: usr/share/pulsaros-hblock/main.py:97
+#: usr/share/pulsaros-hblock/main.py:76
 #, python-brace-format
 msgid "{failed} lists could not be downloaded."
 msgstr "{failed} 個のリストをダウンロードできませんでした。"
 
-#: usr/share/pulsaros-hblock/main.py:98
+#: usr/share/pulsaros-hblock/main.py:77
 msgid "Protection turned off."
 msgstr "保護をオフにしました。"
 
-#: usr/share/pulsaros-hblock/main.py:98
+#: usr/share/pulsaros-hblock/main.py:77
 #, python-brace-format
 msgid "Protection turned on: {total} domains blocked."
 msgstr "保護をオンにしました: {total} 件のドメインをブロック中です。"
 
-#: usr/share/pulsaros-hblock/main.py:99
+#: usr/share/pulsaros-hblock/main.py:78
 msgid "The first update downloads about 50 lists and can take a minute."
 msgstr "最初の更新では約 50 個のリストをダウンロードするため、1 分ほどかかることがあります。"
 
-#: usr/share/pulsaros-hblock/main.py:101
+#: usr/share/pulsaros-hblock/main.py:80
 msgid "Only http:// and https:// addresses are supported."
 msgstr "http:// と https:// のアドレスのみ使用できます。"
 
-#: usr/share/pulsaros-hblock/main.py:102
+#: usr/share/pulsaros-hblock/main.py:81
 msgid "Enter an address."
 msgstr "アドレスを入力してください。"
 
-#: usr/share/pulsaros-hblock/main.py:103
+#: usr/share/pulsaros-hblock/main.py:82
 msgid "The address is too long."
 msgstr "アドレスが長すぎます。"
 
-#: usr/share/pulsaros-hblock/main.py:104
+#: usr/share/pulsaros-hblock/main.py:83
 msgid "The address cannot contain spaces."
 msgstr "アドレスに空白を含めることはできません。"
 
-#: usr/share/pulsaros-hblock/main.py:105
+#: usr/share/pulsaros-hblock/main.py:84
 msgid "This is not a valid address."
 msgstr "有効なアドレスではありません。"
 
-#: usr/share/pulsaros-hblock/main.py:106
+#: usr/share/pulsaros-hblock/main.py:85
 msgid "Addresses with a user name or password are not accepted."
 msgstr "ユーザー名やパスワード付きのアドレスは使用できません。"
 
-#: usr/share/pulsaros-hblock/main.py:107
+#: usr/share/pulsaros-hblock/main.py:86
 msgid "This list is already in your lists."
 msgstr "このリストはすでに追加されています。"
 
-#: usr/share/pulsaros-hblock/main.py:108
+#: usr/share/pulsaros-hblock/main.py:87
 msgid "Could not reach the server."
 msgstr "サーバーに接続できませんでした。"
 
-#: usr/share/pulsaros-hblock/main.py:109
+#: usr/share/pulsaros-hblock/main.py:88
 msgid "The server took too long to answer."
 msgstr "サーバーの応答に時間がかかりすぎました。"
 
-#: usr/share/pulsaros-hblock/main.py:110
+#: usr/share/pulsaros-hblock/main.py:89
 msgid "The list was not found (error 404)."
 msgstr "リストが見つかりません (エラー 404)。"
 
-#: usr/share/pulsaros-hblock/main.py:111 usr/share/pulsaros-hblock/main.py:167
+#: usr/share/pulsaros-hblock/main.py:90 usr/share/pulsaros-hblock/main.py:146
 #, python-brace-format
 msgid "The server answered with error {code}."
 msgstr "サーバーがエラー {code} を返しました。"
 
-#: usr/share/pulsaros-hblock/main.py:112
+#: usr/share/pulsaros-hblock/main.py:91
 msgid "The list is too big (over 80 MB)."
 msgstr "リストが大きすぎます (80 MB 超)。"
 
-#: usr/share/pulsaros-hblock/main.py:113
+#: usr/share/pulsaros-hblock/main.py:92
 msgid "This list uses Adblock syntax (||domain^), which hblock cannot read. Look for its hosts or domains version."
 msgstr "このリストは hblock が読めない Adblock 構文 (||ドメイン^) を使っています。hosts 形式またはドメイン形式の版を探してください。"
 
-#: usr/share/pulsaros-hblock/main.py:114
+#: usr/share/pulsaros-hblock/main.py:93
 msgid "No domains were found in this list."
 msgstr "このリストにドメインが見つかりませんでした。"
 
-#: usr/share/pulsaros-hblock/main.py:115
+#: usr/share/pulsaros-hblock/main.py:94
 msgid "Enter a domain."
 msgstr "ドメインを入力してください。"
 
-#: usr/share/pulsaros-hblock/main.py:116
+#: usr/share/pulsaros-hblock/main.py:95
 msgid "This is not a valid domain. Use only the name, for example ads.example.com."
 msgstr "有効なドメインではありません。ads.example.com のように名前だけを入力してください。"
 
-#: usr/share/pulsaros-hblock/main.py:117
+#: usr/share/pulsaros-hblock/main.py:96
 msgid "This domain is already in the list."
 msgstr "このドメインはすでにリストにあります。"
 
-#: usr/share/pulsaros-hblock/main.py:118
+#: usr/share/pulsaros-hblock/main.py:97
 msgid "Authorization was cancelled."
 msgstr "認証がキャンセルされました。"
 
-#: usr/share/pulsaros-hblock/main.py:119
+#: usr/share/pulsaros-hblock/main.py:98
 msgid "The helper could not be found. Reinstall pulsaros-hblock."
 msgstr "ヘルパーが見つかりません。pulsaros-hblock を再インストールしてください。"
 
-#: usr/share/pulsaros-hblock/main.py:120
+#: usr/share/pulsaros-hblock/main.py:99
 msgid "hblock is not installed. Install the hblock package first."
 msgstr "hblock がインストールされていません。先に hblock パッケージをインストールしてください。"
 
-#: usr/share/pulsaros-hblock/main.py:121
+#: usr/share/pulsaros-hblock/main.py:100
 msgid "The operation took too long."
 msgstr "操作に時間がかかりすぎました。"
 
-#: usr/share/pulsaros-hblock/main.py:122
+#: usr/share/pulsaros-hblock/main.py:101
 msgid "Another operation is already running."
 msgstr "別の操作がすでに実行中です。"
 
-#: usr/share/pulsaros-hblock/main.py:123
+#: usr/share/pulsaros-hblock/main.py:102
 #, python-brace-format
 msgid "hblock failed: {detail}"
 msgstr "hblock が失敗しました: {detail}"
 
-#: usr/share/pulsaros-hblock/main.py:124
+#: usr/share/pulsaros-hblock/main.py:103
 msgid "hblock returned an unexpected result."
 msgstr "hblock が予期しない結果を返しました。"
 
-#: usr/share/pulsaros-hblock/main.py:125
+#: usr/share/pulsaros-hblock/main.py:104
 msgid "Protection is not on. Turn it on first."
 msgstr "保護がオンではありません。先にオンにしてください。"
 
-#: usr/share/pulsaros-hblock/main.py:126
+#: usr/share/pulsaros-hblock/main.py:105
 #, python-brace-format
 msgid "Something unexpected went wrong: {detail}"
 msgstr "予期しない問題が発生しました: {detail}"
 
-#: usr/share/pulsaros-hblock/main.py:127
+#: usr/share/pulsaros-hblock/main.py:106
 msgid "Too many entries."
 msgstr "エントリが多すぎます。"
 
-#: usr/share/pulsaros-hblock/main.py:128
+#: usr/share/pulsaros-hblock/main.py:107
 msgid "The configuration is not valid."
 msgstr "設定が無効です。"
 
-#: usr/share/pulsaros-hblock/main.py:129 usr/share/pulsaros-hblock/main.py:168
+#: usr/share/pulsaros-hblock/main.py:108 usr/share/pulsaros-hblock/main.py:147
 #, python-brace-format
 msgid "Error: {code}"
 msgstr "エラー: {code}"
+
+#~ msgid "Lists"
+#~ msgstr "リスト"
+
+#~ msgid "Overview"
+#~ msgstr "概要"
+
+#~ msgid "Rules"
+#~ msgstr "ルール"
+
+#~ msgid "Turn it on to block ads, trackers and malicious domains in every app."
+#~ msgstr "オンにすると、すべてのアプリで広告・トラッカー・悪意のあるドメインをブロックします。"
+
+#~ msgid "Active lists"
+#~ msgstr "有効なリスト"
+
+#~ msgid "Blocked domains"
+#~ msgstr "ブロック中のドメイン"
+
+#, python-brace-format
+#~ msgid "{active} of {total}"
+#~ msgstr "{active} / {total}"
+
+#~ msgid "Last update"
+#~ msgstr "最終更新"
+
+#~ msgid "Never"
+#~ msgstr "なし"
+
+#~ msgid "Next automatic update"
+#~ msgstr "次回の自動更新"
+
+#~ msgid "Not scheduled"
+#~ msgstr "予定なし"
+
+#, python-brace-format
+#~ msgid "{raw} entries in the lists became {total} unique domains."
+#~ msgstr "リストの {raw} 件のエントリが、重複を除いて {total} 件のドメインになりました。"
+
+#~ msgid "Domains each active list contributes, as of the last update from this app."
+#~ msgstr "このアプリで最後に更新した時点での、各有効リストのドメイン数です。"
+
+#~ msgid "Largest lists"
+#~ msgstr "大きいリスト"
+
+#~ msgid "Update once to see how many domains each list provides."
+#~ msgstr "一度更新すると、各リストのドメイン数が表示されます。"
+
+#~ msgid "Domains over time"
+#~ msgstr "ドメイン数の推移"
+
+#~ msgid "Total blocked domains after each update."
+#~ msgstr "更新のたびのブロック中ドメインの合計です。"
+
+#~ msgid "The history grows with every update. At least two updates are needed."
+#~ msgstr "履歴は更新のたびに増えます。2 回以上の更新が必要です。"
+
+#~ msgid "The daily automatic update ran after the last update from this app, so the per-list numbers may be older."
+#~ msgstr "このアプリでの最後の更新のあとに毎日の自動更新が実行されたため、リストごとの数値は古い可能性があります。"
+
+#~ msgid "Find out whether a domain is blocked and which list blocks it."
+#~ msgstr "ドメインがブロックされているか、どのリストでブロックされているかを調べます。"
+
+#~ msgid "The lists have not been downloaded yet, so the source cannot be shown."
+#~ msgstr "リストがまだダウンロードされていないため、ブロック元を表示できません。"
+
+#~ msgid "Blocked requests are not counted"
+#~ msgstr "ブロックしたリクエストは集計しません"
+
+#~ msgid "Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented."
+#~ msgstr "Ad Block は hosts ファイルで動作します。アプリは DNS サーバーに問い合わせる前にこれを読むため、ブロックされた問い合わせはリゾルバーに届かず、集計できる問い合わせログもありません。ブロックしたリクエストのリアルタイム表示、よく問い合わせられるドメイン、1 時間あたりの問い合わせ数を出すには、システムの DNS を置き換えるローカル DNS サーバーが必要です。Ad Block はそれを行わないため、数値を作り出すことはせず、表示していません。"
+
+#~ msgid "Search lists"
+#~ msgstr "リストを検索"
+
+#~ msgid "Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported."
+#~ msgstr "hosts ファイル (0.0.0.0 ドメイン) と単純なドメインリストが使えます。Adblock 構文 (||ドメイン^) のリストには対応していません。"
+
+#~ msgid "Address"
+#~ msgstr "アドレス"
+
+#~ msgid "My list"
+#~ msgstr "マイリスト"
+
+#~ msgid "Name (optional)"
+#~ msgstr "名前 (任意)"
+
+#~ msgid "Cancel"
+#~ msgstr "キャンセル"
+
+#~ msgid "Check and add"
+#~ msgstr "確認して追加"
+
+#~ msgid "Your lists"
+#~ msgstr "自分のリスト"
+
+#~ msgid "hblock default lists"
+#~ msgstr "hblock の既定のリスト"
+
+#~ msgid "Default lists can be turned off but not removed."
+#~ msgstr "既定のリストはオフにできますが、削除はできません。"
+
+#~ msgid "You have not added any list yet."
+#~ msgstr "まだリストを追加していません。"
+
+#~ msgid "Not downloaded yet"
+#~ msgstr "未ダウンロード"
+
+#~ msgid "No lists match your search."
+#~ msgstr "検索に一致するリストはありません。"
+
+#~ msgid "Always allow"
+#~ msgstr "常に許可"
+
+#~ msgid "Domains that are never blocked, even if a list contains them. Exact domains only."
+#~ msgstr "リストに含まれていても決してブロックしないドメインです。完全一致のドメインのみ。"
+
+#~ msgid "Always block"
+#~ msgstr "常にブロック"
+
+#~ msgid "Extra domains to block on top of the lists."
+#~ msgstr "リストに加えてブロックする追加のドメインです。"
+
+#~ msgid "No domains yet."
+#~ msgstr "まだドメインはありません。"
