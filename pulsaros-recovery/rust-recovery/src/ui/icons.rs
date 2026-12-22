@@ -1,17 +1,16 @@
 //! Iconos Lucide y Apple SF Symbols en PNG/SVG para PulsarOS Recovery.
-use gtk4::prelude::*;
-use gtk4::{Align, Box as GtkBox, Button, Image, Label, Orientation};
+use gtk4::Image;
 use std::fs;
 use std::path::Path;
 
-const PULSAR_WHITE_SF_PNG: &[u8] = include_bytes!("../assets/sf-symbols/pulsar-white-sf.png");
-const SF_WIFI_PNG: &[u8] = include_bytes!("../assets/sf-symbols/wifi.png");
-const SF_WIFI_SLASH_PNG: &[u8] = include_bytes!("../assets/sf-symbols/wifi.slash.png");
-const SF_BATTERY_100_PNG: &[u8] = include_bytes!("../assets/sf-symbols/battery.100percent.png");
-const SF_BATTERY_50_PNG: &[u8] = include_bytes!("../assets/sf-symbols/battery.50percent.png");
-const SF_BATTERY_25_PNG: &[u8] = include_bytes!("../assets/sf-symbols/battery.25percent.png");
-const SF_BATTERY_BOLT_PNG: &[u8] = include_bytes!("../assets/sf-symbols/battery.100percent.bolt.png");
-const SF_KEYBOARD_PNG: &[u8] = include_bytes!("../assets/sf-symbols/keyboard.png");
+const PULSAR_WHITE_SF_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/pulsar-white-sf.png");
+const SF_WIFI_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/wifi.png");
+const SF_WIFI_SLASH_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/wifi.slash.png");
+const SF_BATTERY_100_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.100percent.png");
+const SF_BATTERY_50_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.50percent.png");
+const SF_BATTERY_25_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.25percent.png");
+const SF_BATTERY_BOLT_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.100percent.bolt.png");
+const SF_KEYBOARD_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/keyboard.png");
 
 pub(crate) fn ensure_binary_icon(name: &str, data: &[u8]) -> String {
     let dir = "/tmp/pulsar_recovery_icons";
@@ -206,20 +205,4 @@ pub(crate) fn create_icon_widget(file_path: &str, fallback_icon_name: &str, size
         img.set_pixel_size(size);
         img
     }
-}
-
-pub(crate) fn create_button_with_icon(label: &str, icon_name: &str, icon_size: i32, css_class: &str) -> Button {
-    let btn = Button::new();
-    if !css_class.is_empty() {
-        btn.add_css_class(css_class);
-    }
-    let h_box = GtkBox::new(Orientation::Horizontal, 6);
-    h_box.set_halign(Align::Center);
-    h_box.set_valign(Align::Center);
-    let icon = create_icon_widget("", icon_name, icon_size);
-    h_box.append(&icon);
-    let lbl = Label::new(Some(label));
-    h_box.append(&lbl);
-    btn.set_child(Some(&h_box));
-    btn
 }

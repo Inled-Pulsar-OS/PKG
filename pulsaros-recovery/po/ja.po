@@ -9,11 +9,804 @@ msgstr ""
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Pulsar OS translators\n"
 "Language-Team: Japanese\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: rust-recovery/src/ui/flows.rs:73
+msgid "Could not open the system terminal. See the logs."
+msgstr "システムターミナルを開けませんでした。ログを確認してください。"
+
+#: rust-recovery/src/ui/menubar.rs:68
+msgid "Restart…"
+msgstr "再起動…"
+
+#: rust-recovery/src/ui/menubar.rs:69
+msgid "Shut Down…"
+msgstr "システム終了…"
+
+#: rust-recovery/src/ui/menubar.rs:155
+msgid "Spanish (ES)"
+msgstr "スペイン語 (ES)"
+
+#: rust-recovery/src/ui/menubar.rs:156
+msgid "English (US)"
+msgstr "英語 (US)"
+
+#: rust-recovery/src/ui/menubar.rs:157
+msgid "Spanish (LatAm)"
+msgstr "スペイン語 (中南米)"
+
+#: rust-recovery/src/ui/menubar.rs:158
+msgid "English (UK)"
+msgstr "英語 (UK)"
+
+#: rust-recovery/src/ui/menubar.rs:159
+msgid "French (FR)"
+msgstr "フランス語 (FR)"
+
+#: rust-recovery/src/ui/menubar.rs:160
+msgid "German (DE)"
+msgstr "ドイツ語 (DE)"
+
+#: rust-recovery/src/ui/menubar.rs:161
+msgid "Italian (IT)"
+msgstr "イタリア語 (IT)"
+
+#: rust-recovery/src/ui/menubar.rs:162
+msgid "Portuguese (PT)"
+msgstr "ポルトガル語 (PT)"
+
+#: rust-recovery/src/ui/menubar.rs:220
+msgid "Network and Wi-Fi"
+msgstr "ネットワークと Wi-Fi"
+
+#: rust-recovery/src/ui/menubar.rs:251
+msgid "Connect to Hidden Network…"
+msgstr "非公開ネットワークに接続…"
+
+#: rust-recovery/src/ui/menubar.rs:301
+#, rust-format
+msgid "Ethernet — {name}"
+msgstr "Ethernet — {name}"
+
+#: rust-recovery/src/ui/menubar.rs:350
+msgid "Connect to Hidden Network"
+msgstr "非公開ネットワークに接続"
+
+#: rust-recovery/src/ui/menubar.rs:350
+#, rust-format
+msgid "Join “{name}”"
+msgstr "「{name}」に接続"
+
+#: rust-recovery/src/ui/menubar.rs:361
+msgid "Network name"
+msgstr "ネットワーク名"
+
+#: rust-recovery/src/ui/menubar.rs:366 rust-recovery/src/ui/pages/wifi.rs:40
+msgid "Password"
+msgstr "パスワード"
+
+#: rust-recovery/src/ui/menubar.rs:371
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: rust-recovery/src/ui/menubar.rs:372 rust-recovery/src/ui/pages/wifi.rs:41
+msgid "Connect"
+msgstr "接続"
+
+#: rust-recovery/src/ui/mod.rs:27 rust-recovery/src/ui/pages/utilities.rs:68
+msgid "Pulsar OS Recovery"
+msgstr "Pulsar OS リカバリ"
+
+#: rust-recovery/src/ui/mod.rs:27
+msgid "Pulsar OS Recovery (demo, nothing is changed)"
+msgstr "Pulsar OS リカバリ (デモ、何も変更されません)"
+
+#: rust-recovery/src/ui/pages/apps.rs:12
+msgid "Applications and drivers"
+msgstr "アプリとドライバ"
+
+#: rust-recovery/src/ui/pages/apps.rs:12
+msgid "These will be reinstalled after the restore. Untick what you don't want."
+msgstr "復元後に再インストールされます。不要なものはチェックを外してください。"
+
+#: rust-recovery/src/ui/pages/apps.rs:15
+msgid "Select all"
+msgstr "すべて選択"
+
+#: rust-recovery/src/ui/pages/apps.rs:16
+msgid "Select none"
+msgstr "選択を解除"
+
+#: rust-recovery/src/ui/pages/apps.rs:29
+#: rust-recovery/src/ui/pages/browser.rs:29
+#: rust-recovery/src/ui/pages/internet.rs:73
+#: rust-recovery/src/ui/pages/logs.rs:26
+#: rust-recovery/src/ui/pages/no_image.rs:14
+#: rust-recovery/src/ui/pages/progress.rs:116
+#: rust-recovery/src/ui/pages/rescue.rs:80
+#: rust-recovery/src/ui/pages/share.rs:55
+#: rust-recovery/src/ui/pages/snapshots.rs:46
+#: rust-recovery/src/ui/pages/target.rs:58
+#: rust-recovery/src/ui/pages/unlock.rs:33 rust-recovery/src/ui/pages/usb.rs:28
+#: rust-recovery/src/ui/pages/wifi.rs:50
+msgid "Back"
+msgstr "戻る"
+
+#: rust-recovery/src/ui/pages/apps.rs:30
+#: rust-recovery/src/ui/pages/target.rs:59
+msgid "Restore System"
+msgstr "システムを復元"
+
+#: rust-recovery/src/ui/pages/apps.rs:42
+#, rust-format
+msgid "{n} found"
+msgstr "{n} 件見つかりました"
+
+#: rust-recovery/src/ui/pages/apps.rs:52
+msgid "Driver"
+msgstr "ドライバ"
+
+#: rust-recovery/src/ui/pages/apps.rs:53
+msgid "App"
+msgstr "アプリ"
+
+#: rust-recovery/src/ui/pages/browser.rs:16
+msgid "Choose a system image"
+msgstr "システムイメージを選択"
+
+#: rust-recovery/src/ui/pages/browser.rs:30
+msgid "Use this image"
+msgstr "このイメージを使う"
+
+#: rust-recovery/src/ui/pages/browser.rs:44
+msgid "Parent folder"
+msgstr "上のフォルダ"
+
+#: rust-recovery/src/ui/pages/browser.rs:71
+msgid "Pulsar OS system image"
+msgstr "Pulsar OS システムイメージ"
+
+#: rust-recovery/src/ui/pages/browser.rs:71
+msgid "Smaller than a full system image"
+msgstr "完全なシステムイメージより小さいです"
+
+#: rust-recovery/src/ui/pages/browser.rs:105
+#, rust-format
+msgid "Image ({file})"
+msgstr "イメージ ({file})"
+
+#: rust-recovery/src/ui/pages/internet.rs:29
+msgid "Automatic (fastest)"
+msgstr "自動 (最速)"
+
+#: rust-recovery/src/ui/pages/internet.rs:37
+#: rust-recovery/src/ui/pages/no_image.rs:16
+#: rust-recovery/src/ui/pages/utilities.rs:51
+msgid "Download from the Internet"
+msgstr "インターネットからダウンロード"
+
+#: rust-recovery/src/ui/pages/internet.rs:37
+msgid "Download the official system image and reinstall. Only the system (@) is replaced; /home stays."
+msgstr "公式システムイメージをダウンロードして再インストールします。置き換えられるのはシステム (@) だけで、/home は残ります。"
+
+#: rust-recovery/src/ui/pages/internet.rs:47
+msgid "System"
+msgstr "システム"
+
+#: rust-recovery/src/ui/pages/internet.rs:48
+msgid "Version"
+msgstr "バージョン"
+
+#: rust-recovery/src/ui/pages/internet.rs:50
+msgid "Reload the list of images"
+msgstr "イメージの一覧を再読み込み"
+
+#: rust-recovery/src/ui/pages/internet.rs:54
+msgid "Mirror"
+msgstr "ミラー"
+
+#: rust-recovery/src/ui/pages/internet.rs:59
+msgid "Checking the connection…"
+msgstr "接続を確認しています…"
+
+#: rust-recovery/src/ui/pages/internet.rs:61
+msgid "Wi-Fi…"
+msgstr "Wi-Fi…"
+
+#: rust-recovery/src/ui/pages/internet.rs:65
+msgid "Connection"
+msgstr "接続"
+
+#: rust-recovery/src/ui/pages/internet.rs:69
+msgid "Ready to download (about 3 GB)."
+msgstr "ダウンロードの準備ができました (約 3 GB)。"
+
+#: rust-recovery/src/ui/pages/internet.rs:74
+msgid "Cancel download"
+msgstr "ダウンロードをキャンセル"
+
+#: rust-recovery/src/ui/pages/internet.rs:76
+msgid "Download and restore"
+msgstr "ダウンロードして復元"
+
+#: rust-recovery/src/ui/pages/internet.rs:85
+msgid "Reloading the list of images…"
+msgstr "イメージの一覧を再読み込みしています…"
+
+#: rust-recovery/src/ui/pages/internet.rs:93
+msgid "Image list updated."
+msgstr "イメージの一覧を更新しました。"
+
+#: rust-recovery/src/ui/pages/internet.rs:95
+msgid "Could not reload the list; using the built-in one."
+msgstr "一覧を再読み込みできませんでした。内蔵の一覧を使用します。"
+
+#: rust-recovery/src/ui/pages/internet.rs:126
+msgid "Offline"
+msgstr "オフライン"
+
+#: rust-recovery/src/ui/pages/internet.rs:130
+msgid "No Internet connection. Connect to Wi-Fi or Ethernet first."
+msgstr "インターネットに接続されていません。先に Wi-Fi か Ethernet に接続してください。"
+
+#: rust-recovery/src/ui/pages/internet.rs:163
+msgid "Download cancelled."
+msgstr "ダウンロードをキャンセルしました。"
+
+#: rust-recovery/src/ui/pages/internet.rs:192
+msgid "Connecting…"
+msgstr "接続しています…"
+
+#: rust-recovery/src/ui/pages/internet.rs:204
+#, rust-format
+msgid "{done} of {total} MB · {speed} MB/s · {eta} left"
+msgstr "{done} / {total} MB · {speed} MB/s · 残り {eta}"
+
+#: rust-recovery/src/ui/pages/internet.rs:216
+msgid "Verifying the download (SHA-256)…"
+msgstr "ダウンロードを検証しています (SHA-256)…"
+
+#: rust-recovery/src/ui/pages/internet.rs:221
+msgid "Download complete and verified."
+msgstr "ダウンロードが完了し、検証されました。"
+
+#: rust-recovery/src/ui/pages/internet.rs:223
+msgid "Downloaded image"
+msgstr "ダウンロード済みイメージ"
+
+#: rust-recovery/src/ui/pages/internet.rs:229
+#, rust-format
+msgid "Download failed: {error}"
+msgstr "ダウンロードに失敗しました: {error}"
+
+#: rust-recovery/src/ui/pages/logs.rs:11
+msgid "Installer, partitioning and system events."
+msgstr "インストーラ、パーティション、システムのイベント。"
+
+#: rust-recovery/src/ui/pages/logs.rs:11
+#: rust-recovery/src/ui/pages/utilities.rs:61
+msgid "Logs"
+msgstr "ログ"
+
+#: rust-recovery/src/ui/pages/logs.rs:27 rust-recovery/src/ui/pages/logs.rs:66
+#: rust-recovery/src/ui/pages/rescue.rs:81
+msgid "Copy"
+msgstr "コピー"
+
+#: rust-recovery/src/ui/pages/logs.rs:28
+msgid "Share…"
+msgstr "共有…"
+
+#: rust-recovery/src/ui/pages/logs.rs:36
+msgid "Reading logs…"
+msgstr "ログを読み込んでいます…"
+
+#: rust-recovery/src/ui/pages/logs.rs:64
+msgid "Copied"
+msgstr "コピーしました"
+
+#: rust-recovery/src/ui/pages/no_image.rs:11
+msgid "No system image on this computer"
+msgstr "このコンピュータにはシステムイメージがありません"
+
+#: rust-recovery/src/ui/pages/no_image.rs:12
+msgid "This computer did not keep a copy of the system to reinstall from. Restore from a USB drive that has one, or download it from the Internet (about 3 GB). Your accounts and /home are kept either way."
+msgstr "このコンピュータには再インストール用のシステムのコピーが保存されていません。イメージが入った USB ドライブから復元するか、インターネットからダウンロードしてください (約 3 GB)。どちらの場合も、アカウントと /home は残ります。"
+
+#: rust-recovery/src/ui/pages/no_image.rs:15
+msgid "Use a USB drive"
+msgstr "USB ドライブを使う"
+
+#: rust-recovery/src/ui/pages/progress.rs:15
+msgid "Do not turn off the computer."
+msgstr "コンピュータの電源を切らないでください。"
+
+#: rust-recovery/src/ui/pages/progress.rs:15
+msgid "Restoring Pulsar OS…"
+msgstr "Pulsar OS を復元しています…"
+
+#: rust-recovery/src/ui/pages/progress.rs:16
+#: rust-recovery/src/ui/pages/progress.rs:41
+msgid "Starting…"
+msgstr "開始しています…"
+
+#: rust-recovery/src/ui/pages/progress.rs:28
+msgid "Details"
+msgstr "詳細"
+
+#: rust-recovery/src/ui/pages/progress.rs:97
+msgid "Restoration complete"
+msgstr "復元が完了しました"
+
+#: rust-recovery/src/ui/pages/progress.rs:98
+msgid "Pulsar OS was restored. Your files, settings and apps in /home are intact. Restart to start the restored system."
+msgstr "Pulsar OS を復元しました。/home のファイル、設定、アプリはそのままです。再起動して復元したシステムを起動してください。"
+
+#: rust-recovery/src/ui/pages/progress.rs:100
+msgid "Restart"
+msgstr "再起動"
+
+#: rust-recovery/src/ui/pages/progress.rs:109
+msgid "The restore failed"
+msgstr "復元に失敗しました"
+
+#: rust-recovery/src/ui/pages/progress.rs:117
+msgid "View logs"
+msgstr "ログを表示"
+
+#: rust-recovery/src/ui/pages/progress.rs:118
+msgid "Share logs"
+msgstr "ログを共有"
+
+#: rust-recovery/src/ui/pages/progress.rs:119
+msgid "Try another image"
+msgstr "別のイメージを試す"
+
+#: rust-recovery/src/ui/pages/progress.rs:127
+#, rust-format
+msgid ""
+"{error}\n"
+"See the logs for details."
+msgstr ""
+"{error}\n"
+"詳細はログを確認してください。"
+
+#: rust-recovery/src/ui/pages/rescue.rs:34
+#, rust-format
+msgid "Everything in /home/{user}"
+msgstr "/home/{user} のすべて"
+
+#: rust-recovery/src/ui/pages/rescue.rs:63
+msgid "Copy a folder from your installed system to a USB drive."
+msgstr "インストール済みシステムのフォルダを USB ドライブにコピーします。"
+
+#: rust-recovery/src/ui/pages/rescue.rs:63
+#: rust-recovery/src/ui/pages/utilities.rs:58
+msgid "Rescue Files"
+msgstr "ファイルのレスキュー"
+
+#: rust-recovery/src/ui/pages/rescue.rs:67
+msgid "Copy from"
+msgstr "コピー元"
+
+#: rust-recovery/src/ui/pages/rescue.rs:68
+msgid "Copy to"
+msgstr "コピー先"
+
+#: rust-recovery/src/ui/pages/rescue.rs:69
+msgid "Refresh drives"
+msgstr "ドライブを更新"
+
+#: rust-recovery/src/ui/pages/rescue.rs:90
+msgid "Looking for folders and drives…"
+msgstr "フォルダとドライブを探しています…"
+
+#: rust-recovery/src/ui/pages/rescue.rs:94
+msgid "No user folders found"
+msgstr "ユーザフォルダが見つかりません"
+
+#: rust-recovery/src/ui/pages/rescue.rs:95
+msgid "No USB drive found"
+msgstr "USB ドライブが見つかりません"
+
+#: rust-recovery/src/ui/pages/rescue.rs:97
+msgid "Plug in a USB drive and choose Refresh drives."
+msgstr "USB ドライブを接続して「ドライブを更新」を選んでください。"
+
+#: rust-recovery/src/ui/pages/rescue.rs:125
+msgid "Copying…"
+msgstr "コピーしています…"
+
+#: rust-recovery/src/ui/pages/rescue.rs:139
+msgid "The copy finished."
+msgstr "コピーが完了しました。"
+
+#: rust-recovery/src/ui/pages/rescue.rs:140
+#, rust-format
+msgid "The copy failed: {error}"
+msgstr "コピーに失敗しました: {error}"
+
+#: rust-recovery/src/ui/pages/share.rs:26
+msgid "Open qrs.inled.es on another device and point its camera at this code."
+msgstr "別のデバイスで qrs.inled.es を開き、このコードにカメラを向けてください。"
+
+#: rust-recovery/src/ui/pages/share.rs:26
+msgid "Share the logs"
+msgstr "ログを共有"
+
+#: rust-recovery/src/ui/pages/share.rs:43
+#, rust-format
+msgid "Slow ({n} fps)"
+msgstr "低速 ({n} fps)"
+
+#: rust-recovery/src/ui/pages/share.rs:44
+#, rust-format
+msgid "Normal ({n} fps)"
+msgstr "標準 ({n} fps)"
+
+#: rust-recovery/src/ui/pages/share.rs:45
+#, rust-format
+msgid "Fast ({n} fps)"
+msgstr "高速 ({n} fps)"
+
+#: rust-recovery/src/ui/pages/share.rs:52
+msgid "Send with FlyDrop"
+msgstr "FlyDrop で送信"
+
+#: rust-recovery/src/ui/pages/share.rs:117
+#, rust-format
+msgid "Frame {frame} · {blocks} blocks · {fps} fps"
+msgstr "フレーム {frame} · {blocks} ブロック · {fps} fps"
+
+#: rust-recovery/src/ui/pages/share.rs:151
+msgid "FlyDrop is opening so you can pick a device."
+msgstr "FlyDrop を開いています。デバイスを選んでください。"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:16
+#, rust-format
+msgid "State before restoring {name}"
+msgstr "{name} を復元する前の状態"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:19
+msgid "Before a system update"
+msgstr "システムアップデートの前"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:20
+msgid "Taken manually"
+msgstr "手動で作成"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:21
+msgid "Initial state"
+msgstr "初期状態"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:33
+#: rust-recovery/src/ui/pages/utilities.rs:34
+msgid "System Snapshots"
+msgstr "システムスナップショット"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:34
+msgid "Pulsar OS takes a snapshot before each update. Restoring one brings the system back to that moment; your files in /home are not touched, and the current state is kept as a snapshot too."
+msgstr "Pulsar OS はアップデートの前にスナップショットを作成します。スナップショットを復元すると、システムはその時点に戻ります。/home のファイルには触れず、現在の状態もスナップショットとして保存されます。"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:62
+#: rust-recovery/src/ui/pages/utilities.rs:151
+msgid "No Pulsar OS system was found on this computer."
+msgstr "このコンピュータに Pulsar OS が見つかりませんでした。"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:65
+msgid "Reading snapshots…"
+msgstr "スナップショットを読み込んでいます…"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:72
+msgid "The snapshot tool (pulsaros-snapshot) is not installed in this Recovery system."
+msgstr "スナップショットツール (pulsaros-snapshot) がこのリカバリシステムにインストールされていません。"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:81
+#, rust-format
+msgid "Could not read the snapshots: {error}"
+msgstr "スナップショットを読み込めませんでした: {error}"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:83
+msgid "There are no snapshots yet. The next update will create one."
+msgstr "まだスナップショットはありません。次のアップデートで作成されます。"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:97
+msgid "kept"
+msgstr "保持"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:103
+msgid "Start"
+msgstr "起動"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:104
+msgid "Boot into this snapshot without changing anything"
+msgstr "何も変更せずにこのスナップショットを起動します"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:105
+#: rust-recovery/src/ui/pages/snapshots.rs:124
+#: rust-recovery/src/ui/pages/snapshots.rs:144
+#: rust-recovery/src/ui/pages/utilities.rs:93
+msgid "Restore"
+msgstr "復元"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:119
+msgid "Confirm restore"
+msgstr "復元を確定"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:130
+msgid "Restoring…"
+msgstr "復元しています…"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:136
+msgid "Restored. Restarting…"
+msgstr "復元しました。再起動しています…"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:142
+#, rust-format
+msgid "The restore failed and nothing was changed: {error}"
+msgstr "復元に失敗しました。何も変更されていません: {error}"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:155
+msgid "Starting the snapshot…"
+msgstr "スナップショットを起動しています…"
+
+#: rust-recovery/src/ui/pages/snapshots.rs:163
+#, rust-format
+msgid "Could not start it from here ({error}). Choose it in the boot menu (rEFInd or GRUB) instead."
+msgstr "ここからは起動できませんでした ({error})。代わりにブートメニュー (rEFInd または GRUB) で選んでください。"
+
+#: rust-recovery/src/ui/pages/target.rs:50
+msgid "Choose the system to restore"
+msgstr "復元するシステムを選択"
+
+#: rust-recovery/src/ui/pages/target.rs:51
+msgid "The system (@) is replaced with a clean copy. Your accounts and the files in /home are kept."
+msgstr "システム (@) はクリーンなコピーに置き換えられます。アカウントと /home のファイルは残ります。"
+
+#: rust-recovery/src/ui/pages/target.rs:70
+#, rust-format
+msgid "Source: {source}"
+msgstr "ソース: {source}"
+
+#: rust-recovery/src/ui/pages/target.rs:74
+msgid "Looking for Pulsar OS installations…"
+msgstr "Pulsar OS のインストールを探しています…"
+
+#: rust-recovery/src/ui/pages/target.rs:79
+msgid "No Pulsar OS installation was found (Btrfs or encrypted). Use Disk Utility to inspect your drives."
+msgstr "Pulsar OS のインストールが見つかりませんでした (Btrfs または暗号化)。ディスクユーティリティでドライブを確認してください。"
+
+#: rust-recovery/src/ui/pages/target.rs:87
+#, rust-format
+msgid "Encrypted disk ({size})"
+msgstr "暗号化ディスク ({size})"
+
+#: rust-recovery/src/ui/pages/target.rs:88
+#, rust-format
+msgid "{part} · locked, click to unlock"
+msgstr "{part} · ロック中、クリックで解除"
+
+#: rust-recovery/src/ui/pages/unlock.rs:14
+msgid "Unlock the encrypted disk"
+msgstr "暗号化ディスクのロックを解除"
+
+#: rust-recovery/src/ui/pages/unlock.rs:22
+msgid "Disk passphrase"
+msgstr "ディスクのパスフレーズ"
+
+#: rust-recovery/src/ui/pages/unlock.rs:34
+msgid "Unlock"
+msgstr "ロック解除"
+
+#: rust-recovery/src/ui/pages/unlock.rs:44
+#, rust-format
+msgid "Partition {part} · {size}"
+msgstr "パーティション {part} · {size}"
+
+#: rust-recovery/src/ui/pages/unlock.rs:46
+msgid "Enter the passphrase to open the system terminal."
+msgstr "システムターミナルを開くにはパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/unlock.rs:47
+msgid "Enter the passphrase to rescue files from your home folder."
+msgstr "ホームフォルダのファイルをレスキューするにはパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/unlock.rs:48
+msgid "Enter the passphrase to read the system logs."
+msgstr "システムログを読むにはパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/unlock.rs:49
+msgid "Enter the passphrase to see the system snapshots."
+msgstr "システムスナップショットを表示するにはパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/unlock.rs:50
+msgid "Enter the passphrase to use this disk for the restore."
+msgstr "このディスクを復元に使うにはパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/unlock.rs:76
+msgid "Enter the disk passphrase."
+msgstr "ディスクのパスフレーズを入力してください。"
+
+#: rust-recovery/src/ui/pages/usb.rs:16
+msgid "Plug in the drive with the system image (.squashfs) and choose it."
+msgstr "システムイメージ (.squashfs) が入ったドライブを接続して選択してください。"
+
+#: rust-recovery/src/ui/pages/usb.rs:16
+#: rust-recovery/src/ui/pages/utilities.rs:46
+msgid "Restore from a USB drive"
+msgstr "USB ドライブから復元"
+
+#: rust-recovery/src/ui/pages/usb.rs:19 rust-recovery/src/ui/pages/wifi.rs:21
+msgid "Scan again"
+msgstr "再検索"
+
+#: rust-recovery/src/ui/pages/usb.rs:20
+msgid "Browse files…"
+msgstr "ファイルを参照…"
+
+#: rust-recovery/src/ui/pages/usb.rs:29
+msgid "Continue"
+msgstr "続ける"
+
+#: rust-recovery/src/ui/pages/usb.rs:39
+msgid "Looking for images…"
+msgstr "イメージを探しています…"
+
+#: rust-recovery/src/ui/pages/usb.rs:44
+msgid "No .squashfs images found on the connected drives. Plug one in and scan again, or browse the files."
+msgstr "接続されたドライブに .squashfs イメージが見つかりません。ドライブを接続して再検索するか、ファイルを参照してください。"
+
+#: rust-recovery/src/ui/pages/usb.rs:48
+#, rust-format
+msgid "On {device} · {path}"
+msgstr "{device} 上 · {path}"
+
+#: rust-recovery/src/ui/pages/usb.rs:80
+#, rust-format
+msgid "USB image ({file})"
+msgstr "USB イメージ ({file})"
+
+#: rust-recovery/src/ui/pages/utilities.rs:35
+msgid "Go back to how the system was before an update."
+msgstr "アップデート前のシステムの状態に戻します。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:42
+msgid "Reinstall Pulsar OS"
+msgstr "Pulsar OS を再インストール"
+
+#: rust-recovery/src/ui/pages/utilities.rs:43
+msgid "Use the system image stored on this computer. Your accounts and /home are kept."
+msgstr "このコンピュータに保存されたシステムイメージを使います。アカウントと /home は残ります。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:46
+msgid "Use a system image (.squashfs) from a USB drive."
+msgstr "USB ドライブのシステムイメージ (.squashfs) を使います。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:52
+msgid "Download the official system image and reinstall."
+msgstr "公式システムイメージをダウンロードして再インストールします。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:57
+msgid "Disk Utility"
+msgstr "ディスクユーティリティ"
+
+#: rust-recovery/src/ui/pages/utilities.rs:57
+msgid "Inspect, repair, format or resize partitions."
+msgstr "パーティションの確認、修復、フォーマット、サイズ変更。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:58
+msgid "Copy your folders to a USB drive."
+msgstr "フォルダを USB ドライブにコピーします。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:59
+msgid "A root terminal inside your installed system."
+msgstr "インストール済みシステム内の root ターミナル。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:59
+msgid "System Terminal"
+msgstr "システムターミナル"
+
+#: rust-recovery/src/ui/pages/utilities.rs:60
+msgid "A root terminal for this recovery system."
+msgstr "このリカバリシステム用の root ターミナル。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:60
+msgid "Terminal"
+msgstr "ターミナル"
+
+#: rust-recovery/src/ui/pages/utilities.rs:61
+msgid "Installer and system logs, to read or share."
+msgstr "インストーラとシステムのログを読む、または共有します。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:62
+msgid "Browse the web to look for help."
+msgstr "ウェブを閲覧してヘルプを探します。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:62
+msgid "Seafari"
+msgstr "Seafari"
+
+#: rust-recovery/src/ui/pages/utilities.rs:68
+msgid "Choose what you want to do."
+msgstr "実行する操作を選んでください。"
+
+#: rust-recovery/src/ui/pages/utilities.rs:94
+msgid "Tools"
+msgstr "ツール"
+
+#: rust-recovery/src/ui/pages/utilities.rs:97
+msgid "Looking for the system image…"
+msgstr "システムイメージを探しています…"
+
+#: rust-recovery/src/ui/pages/utilities.rs:132
+msgid "System image on this computer"
+msgstr "このコンピュータ上のシステムイメージ"
+
+#: rust-recovery/src/ui/pages/utilities.rs:164
+msgid "Could not open a terminal."
+msgstr "ターミナルを開けませんでした。"
+
+#: rust-recovery/src/ui/pages/wifi.rs:18
+msgid "Choose a network to get this computer online."
+msgstr "このコンピュータをインターネットに接続するネットワークを選んでください。"
+
+#: rust-recovery/src/ui/pages/wifi.rs:18
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: rust-recovery/src/ui/pages/wifi.rs:22
+msgid "Network settings…"
+msgstr "ネットワーク設定…"
+
+#: rust-recovery/src/ui/pages/wifi.rs:62
+msgid "Scanning for networks…"
+msgstr "ネットワークを探しています…"
+
+#: rust-recovery/src/ui/pages/wifi.rs:67
+msgid "No networks found. Scan again or open the network settings."
+msgstr "ネットワークが見つかりません。再検索するか、ネットワーク設定を開いてください。"
+
+#: rust-recovery/src/ui/pages/wifi.rs:77
+msgid "Open"
+msgstr "オープン"
+
+#: rust-recovery/src/ui/pages/wifi.rs:79
+#, rust-format
+msgid "Connected · {security}"
+msgstr "接続済み · {security}"
+
+#: rust-recovery/src/ui/pages/wifi.rs:81
+#, rust-format
+msgid "Signal {signal}% · {security}"
+msgstr "信号 {signal}% · {security}"
+
+#: rust-recovery/src/ui/pages/wifi.rs:105
+#, rust-format
+msgid "Connect to “{name}”"
+msgstr "「{name}」に接続"
+
+#: rust-recovery/src/ui/pages/wifi.rs:105
+#, rust-format
+msgid "Password for “{name}”"
+msgstr "「{name}」のパスワード"
+
+#: rust-recovery/src/ui/pages/wifi.rs:128
+#, rust-format
+msgid "Connecting to “{name}”…"
+msgstr "「{name}」に接続しています…"
+
+#: rust-recovery/src/ui/pages/wifi.rs:136
+msgid "Connected."
+msgstr "接続しました。"
+
+#: rust-recovery/src/ui/pages/wifi.rs:139
+#, rust-format
+msgid "Could not connect: {error}"
+msgstr "接続できませんでした: {error}"
 
 #: usr/share/applications/pulsaros-recovery.desktop:4
 msgid "Install Pulsar OS"
@@ -30,4 +823,3 @@ msgstr "お使いのコンピューターに Pulsar OS をインストールま�
 #: usr/share/applications/pulsaros-recovery.desktop:11
 msgid "install;recovery;installer;setup;backup;restore;"
 msgstr "インストール;リカバリ;インストーラ;セットアップ;バックアップ;復元;"
-

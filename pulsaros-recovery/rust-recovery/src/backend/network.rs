@@ -1,5 +1,5 @@
 //! Detección de red y gestión de Wi-Fi vía nmcli.
-use crate::models::{NetConnType, NetworkStatus, WifiNetwork};
+use crate::backend::models::{NetConnType, NetworkStatus, WifiNetwork};
 use std::collections::HashMap;
 use std::process::Command;
 pub fn get_network_status() -> NetworkStatus {

@@ -8,11 +8,806 @@ msgstr ""
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Pulsar OS translators\n"
 "Language-Team: Arabic\n"
+"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: ar\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: rust-recovery/src/ui/flows.rs:73
+msgid "Could not open the system terminal. See the logs."
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:68
+msgid "Restart…"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:69
+msgid "Shut Down…"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:155
+msgid "Spanish (ES)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:156
+msgid "English (US)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:157
+msgid "Spanish (LatAm)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:158
+msgid "English (UK)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:159
+msgid "French (FR)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:160
+msgid "German (DE)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:161
+msgid "Italian (IT)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:162
+msgid "Portuguese (PT)"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:220
+msgid "Network and Wi-Fi"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:251
+msgid "Connect to Hidden Network…"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:301
+#, rust-format
+msgid "Ethernet — {name}"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:350
+msgid "Connect to Hidden Network"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:350
+#, rust-format
+msgid "Join “{name}”"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:361
+msgid "Network name"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:366 rust-recovery/src/ui/pages/wifi.rs:40
+msgid "Password"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:371
+msgid "Cancel"
+msgstr ""
+
+#: rust-recovery/src/ui/menubar.rs:372 rust-recovery/src/ui/pages/wifi.rs:41
+msgid "Connect"
+msgstr ""
+
+#: rust-recovery/src/ui/mod.rs:27 rust-recovery/src/ui/pages/utilities.rs:68
+msgid "Pulsar OS Recovery"
+msgstr ""
+
+#: rust-recovery/src/ui/mod.rs:27
+msgid "Pulsar OS Recovery (demo, nothing is changed)"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:12
+msgid "Applications and drivers"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:12
+msgid "These will be reinstalled after the restore. Untick what you don't want."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:15
+msgid "Select all"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:16
+msgid "Select none"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:29
+#: rust-recovery/src/ui/pages/browser.rs:29
+#: rust-recovery/src/ui/pages/internet.rs:73
+#: rust-recovery/src/ui/pages/logs.rs:26
+#: rust-recovery/src/ui/pages/no_image.rs:14
+#: rust-recovery/src/ui/pages/progress.rs:116
+#: rust-recovery/src/ui/pages/rescue.rs:80
+#: rust-recovery/src/ui/pages/share.rs:55
+#: rust-recovery/src/ui/pages/snapshots.rs:46
+#: rust-recovery/src/ui/pages/target.rs:58
+#: rust-recovery/src/ui/pages/unlock.rs:33 rust-recovery/src/ui/pages/usb.rs:28
+#: rust-recovery/src/ui/pages/wifi.rs:50
+msgid "Back"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:30
+#: rust-recovery/src/ui/pages/target.rs:59
+msgid "Restore System"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:42
+#, rust-format
+msgid "{n} found"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:52
+msgid "Driver"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/apps.rs:53
+msgid "App"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:16
+msgid "Choose a system image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:30
+msgid "Use this image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:44
+msgid "Parent folder"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:71
+msgid "Pulsar OS system image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:71
+msgid "Smaller than a full system image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/browser.rs:105
+#, rust-format
+msgid "Image ({file})"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:29
+msgid "Automatic (fastest)"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:37
+#: rust-recovery/src/ui/pages/no_image.rs:16
+#: rust-recovery/src/ui/pages/utilities.rs:51
+msgid "Download from the Internet"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:37
+msgid "Download the official system image and reinstall. Only the system (@) is replaced; /home stays."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:47
+msgid "System"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:48
+msgid "Version"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:50
+msgid "Reload the list of images"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:54
+msgid "Mirror"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:59
+msgid "Checking the connection…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:61
+msgid "Wi-Fi…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:65
+msgid "Connection"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:69
+msgid "Ready to download (about 3 GB)."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:74
+msgid "Cancel download"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:76
+msgid "Download and restore"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:85
+msgid "Reloading the list of images…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:93
+msgid "Image list updated."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:95
+msgid "Could not reload the list; using the built-in one."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:126
+msgid "Offline"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:130
+msgid "No Internet connection. Connect to Wi-Fi or Ethernet first."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:163
+msgid "Download cancelled."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:192
+msgid "Connecting…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:204
+#, rust-format
+msgid "{done} of {total} MB · {speed} MB/s · {eta} left"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:216
+msgid "Verifying the download (SHA-256)…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:221
+msgid "Download complete and verified."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:223
+msgid "Downloaded image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/internet.rs:229
+#, rust-format
+msgid "Download failed: {error}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:11
+msgid "Installer, partitioning and system events."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:11
+#: rust-recovery/src/ui/pages/utilities.rs:61
+msgid "Logs"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:27 rust-recovery/src/ui/pages/logs.rs:66
+#: rust-recovery/src/ui/pages/rescue.rs:81
+msgid "Copy"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:28
+msgid "Share…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:36
+msgid "Reading logs…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/logs.rs:64
+msgid "Copied"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/no_image.rs:11
+msgid "No system image on this computer"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/no_image.rs:12
+msgid "This computer did not keep a copy of the system to reinstall from. Restore from a USB drive that has one, or download it from the Internet (about 3 GB). Your accounts and /home are kept either way."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/no_image.rs:15
+msgid "Use a USB drive"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:15
+msgid "Do not turn off the computer."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:15
+#, fuzzy
+#| msgid "Install Pulsar OS"
+msgid "Restoring Pulsar OS…"
+msgstr "تثبيت Pulsar OS"
+
+#: rust-recovery/src/ui/pages/progress.rs:16
+#: rust-recovery/src/ui/pages/progress.rs:41
+msgid "Starting…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:28
+msgid "Details"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:97
+msgid "Restoration complete"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:98
+msgid "Pulsar OS was restored. Your files, settings and apps in /home are intact. Restart to start the restored system."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:100
+msgid "Restart"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:109
+msgid "The restore failed"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:117
+msgid "View logs"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:118
+msgid "Share logs"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:119
+msgid "Try another image"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/progress.rs:127
+#, rust-format
+msgid ""
+"{error}\n"
+"See the logs for details."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:34
+#, rust-format
+msgid "Everything in /home/{user}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:63
+msgid "Copy a folder from your installed system to a USB drive."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:63
+#: rust-recovery/src/ui/pages/utilities.rs:58
+msgid "Rescue Files"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:67
+msgid "Copy from"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:68
+msgid "Copy to"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:69
+msgid "Refresh drives"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:90
+msgid "Looking for folders and drives…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:94
+msgid "No user folders found"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:95
+msgid "No USB drive found"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:97
+msgid "Plug in a USB drive and choose Refresh drives."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:125
+msgid "Copying…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:139
+msgid "The copy finished."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/rescue.rs:140
+#, rust-format
+msgid "The copy failed: {error}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:26
+msgid "Open qrs.inled.es on another device and point its camera at this code."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:26
+msgid "Share the logs"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:43
+#, rust-format
+msgid "Slow ({n} fps)"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:44
+#, rust-format
+msgid "Normal ({n} fps)"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:45
+#, rust-format
+msgid "Fast ({n} fps)"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:52
+msgid "Send with FlyDrop"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:117
+#, rust-format
+msgid "Frame {frame} · {blocks} blocks · {fps} fps"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/share.rs:151
+msgid "FlyDrop is opening so you can pick a device."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:16
+#, rust-format
+msgid "State before restoring {name}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:19
+msgid "Before a system update"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:20
+msgid "Taken manually"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:21
+msgid "Initial state"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:33
+#: rust-recovery/src/ui/pages/utilities.rs:34
+msgid "System Snapshots"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:34
+msgid "Pulsar OS takes a snapshot before each update. Restoring one brings the system back to that moment; your files in /home are not touched, and the current state is kept as a snapshot too."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:62
+#: rust-recovery/src/ui/pages/utilities.rs:151
+msgid "No Pulsar OS system was found on this computer."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:65
+msgid "Reading snapshots…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:72
+msgid "The snapshot tool (pulsaros-snapshot) is not installed in this Recovery system."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:81
+#, rust-format
+msgid "Could not read the snapshots: {error}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:83
+msgid "There are no snapshots yet. The next update will create one."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:97
+msgid "kept"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:103
+msgid "Start"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:104
+msgid "Boot into this snapshot without changing anything"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:105
+#: rust-recovery/src/ui/pages/snapshots.rs:124
+#: rust-recovery/src/ui/pages/snapshots.rs:144
+#: rust-recovery/src/ui/pages/utilities.rs:93
+msgid "Restore"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:119
+msgid "Confirm restore"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:130
+msgid "Restoring…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:136
+msgid "Restored. Restarting…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:142
+#, rust-format
+msgid "The restore failed and nothing was changed: {error}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:155
+msgid "Starting the snapshot…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/snapshots.rs:163
+#, rust-format
+msgid "Could not start it from here ({error}). Choose it in the boot menu (rEFInd or GRUB) instead."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:50
+msgid "Choose the system to restore"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:51
+msgid "The system (@) is replaced with a clean copy. Your accounts and the files in /home are kept."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:70
+#, rust-format
+msgid "Source: {source}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:74
+msgid "Looking for Pulsar OS installations…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:79
+msgid "No Pulsar OS installation was found (Btrfs or encrypted). Use Disk Utility to inspect your drives."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:87
+#, rust-format
+msgid "Encrypted disk ({size})"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/target.rs:88
+#, rust-format
+msgid "{part} · locked, click to unlock"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:14
+msgid "Unlock the encrypted disk"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:22
+msgid "Disk passphrase"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:34
+msgid "Unlock"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:44
+#, rust-format
+msgid "Partition {part} · {size}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:46
+msgid "Enter the passphrase to open the system terminal."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:47
+msgid "Enter the passphrase to rescue files from your home folder."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:48
+msgid "Enter the passphrase to read the system logs."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:49
+msgid "Enter the passphrase to see the system snapshots."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:50
+msgid "Enter the passphrase to use this disk for the restore."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/unlock.rs:76
+msgid "Enter the disk passphrase."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:16
+msgid "Plug in the drive with the system image (.squashfs) and choose it."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:16
+#: rust-recovery/src/ui/pages/utilities.rs:46
+msgid "Restore from a USB drive"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:19 rust-recovery/src/ui/pages/wifi.rs:21
+msgid "Scan again"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:20
+msgid "Browse files…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:29
+msgid "Continue"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:39
+msgid "Looking for images…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:44
+msgid "No .squashfs images found on the connected drives. Plug one in and scan again, or browse the files."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:48
+#, rust-format
+msgid "On {device} · {path}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/usb.rs:80
+#, rust-format
+msgid "USB image ({file})"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:35
+msgid "Go back to how the system was before an update."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:42
+#, fuzzy
+#| msgid "Install Pulsar OS"
+msgid "Reinstall Pulsar OS"
+msgstr "تثبيت Pulsar OS"
+
+#: rust-recovery/src/ui/pages/utilities.rs:43
+msgid "Use the system image stored on this computer. Your accounts and /home are kept."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:46
+msgid "Use a system image (.squashfs) from a USB drive."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:52
+msgid "Download the official system image and reinstall."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:57
+msgid "Disk Utility"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:57
+msgid "Inspect, repair, format or resize partitions."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:58
+msgid "Copy your folders to a USB drive."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:59
+msgid "A root terminal inside your installed system."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:59
+msgid "System Terminal"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:60
+msgid "A root terminal for this recovery system."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:60
+msgid "Terminal"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:61
+msgid "Installer and system logs, to read or share."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:62
+msgid "Browse the web to look for help."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:62
+msgid "Seafari"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:68
+msgid "Choose what you want to do."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:94
+msgid "Tools"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:97
+msgid "Looking for the system image…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:132
+msgid "System image on this computer"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/utilities.rs:164
+msgid "Could not open a terminal."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:18
+msgid "Choose a network to get this computer online."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:18
+msgid "Wi-Fi"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:22
+msgid "Network settings…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:62
+msgid "Scanning for networks…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:67
+msgid "No networks found. Scan again or open the network settings."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:77
+msgid "Open"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:79
+#, rust-format
+msgid "Connected · {security}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:81
+#, rust-format
+msgid "Signal {signal}% · {security}"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:105
+#, rust-format
+msgid "Connect to “{name}”"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:105
+#, rust-format
+msgid "Password for “{name}”"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:128
+#, rust-format
+msgid "Connecting to “{name}”…"
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:136
+msgid "Connected."
+msgstr ""
+
+#: rust-recovery/src/ui/pages/wifi.rs:139
+#, rust-format
+msgid "Could not connect: {error}"
+msgstr ""
 
 #: usr/share/applications/pulsaros-recovery.desktop:4
 msgid "Install Pulsar OS"
@@ -28,5 +823,4 @@ msgstr "قم بتثبيت أو استرداد Pulsar OS على جهاز الكم
 
 #: usr/share/applications/pulsaros-recovery.desktop:11
 msgid "install;recovery;installer;setup;backup;restore;"
-
 msgstr "install;recovery;installer;setup;backup;restore;تثبيت;"

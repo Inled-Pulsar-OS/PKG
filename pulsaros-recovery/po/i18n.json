@@ -1,5 +1,5 @@
 {
   "domain": "pulsaros-recovery",
-  "sources": [],
+  "sources": [ {"kind": "rust", "files": ["rust-recovery/src/**/*.rs"]} ],
   "desktop": ["usr/share/applications/*.desktop"]
 }

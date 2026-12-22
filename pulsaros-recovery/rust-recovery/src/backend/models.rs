@@ -170,9 +170,11 @@ pub struct EncryptedTarget {
 #[derive(Clone, Debug, PartialEq)]
 pub enum UnlockCaller {
     Chroot,
-    RescueFiles,
+    Rescue,
     Logs,
-    TargetSelect(String),
+    Snapshots,
+    /// Unlocking a disk to pick it as the restore target.
+    Target,
 }
 
 #[derive(Clone, Debug)]
@@ -233,4 +235,13 @@ pub struct PreservedSettings {
     pub vconsole_conf: Option<String>,
     pub default_keyboard: Option<String>,
     pub x11_keyboard: Option<String>,
+}
+
+/// An image found on this computer by [`crate::backend::images::detect_local_image`].
+#[derive(Debug, Clone, PartialEq)]
+pub enum LocalImage {
+    /// `btrfs send | zstd` stream (fast, offline reinstall).
+    BtrfsStream(String),
+    /// Full root filesystem as squashfs.
+    Squashfs(String),
 }

@@ -4,8 +4,8 @@
 //! esquema `latest_edition` + `editions` (ver `models::ManifestData`).
 //! Se descarga con curl (ya disponible en el sistema de recuperación) y se
 //! valida con serde; el primer URL que responda con JSON correcto gana.
-use crate::models::{EditionInfo, ManifestData, MirrorInfo, TargetImageInfo, VersionEntry};
-use crate::system::log_msg;
+use crate::backend::models::{EditionInfo, ManifestData, MirrorInfo, TargetImageInfo, VersionEntry};
+use crate::backend::host::log_msg;
 use std::collections::HashMap;
 use std::fs;
 use std::process::Command;
