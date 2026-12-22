@@ -1,4 +1,0 @@
-{
-  "domain": "notchnux",
-  "sources": [ {"kind": "js", "files": ["usr/share/gnome-shell/extensions/notchnux@adityasah.programs/*.js", "usr/share/gnome-shell/extensions/notchnux@adityasah.programs/src/**/*.js"]} ]
-}

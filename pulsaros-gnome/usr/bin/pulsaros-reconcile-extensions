@@ -55,6 +55,7 @@ contains() {
 DEPRECATED_EXTENSIONS=(
     "macos-control-centre@pulsar.local"
     "pulsar-island@inled.es"
+    "notchnux@adityasah.programs"
     "pulsaros-control-center-button@inled.es"
     "gaze@gundulabs.com"
     "ding@rastersoft.com"

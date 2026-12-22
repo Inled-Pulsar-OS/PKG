@@ -1,0 +1,65 @@
+# Maintainer: Jaime <info@inled.es>
+# Isle (https://github.com/zickrian/isle, GPL-3.0-or-later, (c) zickrian) as Pulsar OS's notch island.
+# The service (isled) and the file-shelf helper (isle-shelf) are built from upstream's source at a pinned
+# commit; the GNOME Shell extension is the copy in PKG/pulsaros-isle/gnome-extension, patched for Pulsar OS
+# (see PULSAR-CHANGES.md): the AI assistant button opens Sayri and the Shelf sends with FlyDrop.
+pkgname=pulsaros-isle
+pkgver=1.9.0
+pkgrel=1
+_commit=214af1e925b5c85cc896ab2d64aff30aaa862cef
+pkgdesc="Isle: notch-style island for the GNOME top bar (music, timer, calendar, shelf); Sayri and FlyDrop integrated"
+arch=(x86_64)
+url="https://github.com/zickrian/isle"
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=(gnome-shell dconf gtk4 glib2 pango gdk-pixbuf2 gcc-libs glibc bash)
+makedepends=(cargo)
+optdepends=('sayri: opened by the ✦ button of the island'
+            'pulsaros-flydrop: the Shelf sends its files with FlyDrop')
+provides=(pulsaros-notchnux)
+conflicts=(pulsaros-notchnux)
+replaces=(pulsaros-notchnux)
+options=(!strip !debug)
+source=("isle-$_commit.tar.gz::https://github.com/zickrian/isle/archive/$_commit.tar.gz")
+sha256sums=('d205509f8f8751620a94466a4903d5dff2a7e976e9b9b5c4df4d22a37e84655f')
+
+prepare() {
+    cd "$srcdir/isle-$_commit"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$srcdir/isle-$_commit"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    cargo build --release --frozen -p isle-daemon -p isle-shelf
+}
+
+package() {
+    _pkg="$(cd "$startdir"/../../../pulsaros-isle && pwd)"
+    cd "$srcdir/isle-$_commit"
+    local uuid=isle@zickrian.github.io
+
+    install -Dm755 -t "$pkgdir/usr/bin" target/release/isled target/release/isle-shelf scripts/isle-charge-limit
+
+    local ext="$pkgdir/usr/share/gnome-shell/extensions/$uuid"
+    install -d "$ext"
+    cp -r --no-preserve=ownership "$_pkg/gnome-extension/." "$ext/"
+    # The settings schema goes where the system compiles it (pacman's glib-compile-schemas hook).
+    install -Dm644 -t "$pkgdir/usr/share/glib-2.0/schemas" "$ext"/schemas/*.gschema.xml
+    rm -r "$ext/schemas"
+    chmod -R u=rwX,go=rX "$ext"
+
+    local service
+    for service in io.github.zickrian.isle.Daemon.service io.github.zickrian.isle.ShelfWindow.service isled.service; do
+        sed -e 's|@BINDIR@|/usr/bin|' -e 's|file://%h/.local/share/doc/isle|file:///usr/share/doc/isle|' \
+            "$_pkg/data/$service" > "$srcdir/$service"
+    done
+    install -Dm644 -t "$pkgdir/usr/share/dbus-1/services" \
+        "$srcdir/io.github.zickrian.isle.Daemon.service" "$srcdir/io.github.zickrian.isle.ShelfWindow.service"
+    install -Dm644 -t "$pkgdir/usr/lib/systemd/user" "$srcdir/isled.service"
+
+    install -Dm644 -t "$pkgdir/usr/share/fonts/isle" data/fonts/InterVariable.ttf
+    install -Dm644 -t "$pkgdir/usr/share/licenses/$pkgname" LICENSE data/fonts/Inter-LICENSE.txt
+    install -Dm644 "$_pkg/PULSAR-CHANGES.md" "$pkgdir/usr/share/doc/$pkgname/PULSAR-CHANGES.md"
+    install -Dm644 -t "$pkgdir/usr/share/doc/$pkgname" README.md
+}

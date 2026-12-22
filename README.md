@@ -62,7 +62,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `Pulsar-CC-27-Gnome` | Modular macOS-style **Control Center** for GNOME Shell with quick toggles for Wi-Fi, Bluetooth, AirDrop/FlyDrop, Display Brightness, and Sound. |
 | `Pulsar-Notification-Center` | Native macOS-styled **Notification Center** for GNOME Shell with grouped alerts, widgets, and clean dismissal. |
 | `pulsaros-global-menu` | Large in-house GNOME Shell extension (Wayland): **Mac-style global application menus** in the top bar (Apple menu, File/Edit/View…, power-off/restart dialogs with countdown) plus a full-screen **custom lock screen**. |
-| `pulsaros-notchnux` | **macOS-style dynamic notch** for GNOME Shell, customized for Pulsar OS with multi-monitor support, AMOLED-black styling, media controls, system information, and interactive notifications. |
+| `pulsaros-isle` | **Isle**, a notch-style island for the GNOME top bar (music with lyrics, timer, calendar, clipboard/file shelf, app usage). Its ✦ button opens Sayri and its Shelf sends files with FlyDrop. Replaces `pulsaros-notchnux`. |
 | `pulsaros-control-center` | Custom compile of **GNOME Control Center** with Pulsar OS patches: Appearance panel with Live Wallpaper engine, Liquid Glass effects, macOS-style accent colors and custom layout. |
 | `pulsar-desktop-icons` | Fluid, minimalist desktop icon manager designed specifically for Pulsar OS. |
 | `no-overview` | Lightweight GNOME extension that prevents the Activities Overview from launching at login, booting directly with the desktop focused. |
@@ -132,7 +132,7 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `nautilus` (Finder) | **GNOME Files / Nautilus** (GNOME Project) — custom macOS-inspired fork, GPL-3.0. Built from the Inled fork repo (git submodule `Inled-Pulsar-OS/finder`). |
 | `pulsaros-control-center` | **GNOME Control Center** (GNOME Project) — recompiled from upstream GNOME source with Pulsar OS patches (same overlay as the Arch edition). |
 | `pulsaros-circle-to-search` | **Shotzy** by *SamkitJain660* (EGO extension #9707) — fork that adds the Sayri AI query box, Google Lens/visual search and screenshot uploader. Keeps Shotzy's GPL-3.0 license. |
-| `pulsaros-notchnux` → `notchnux@adityasah.programs` | **NotchNux** by *Aditya Sah* (`Adityasah2004/NotchNux`, MIT) — an existing third-party notch/dashboard extension that Inled packages as-is and then customizes for Pulsar OS (multi-monitor notch, AMOLED-black styling, Wayland drag & drop helper, Notch section in Control Center). Upstream code is not original Inled work. |
+| `pulsaros-isle` → `isle@zickrian.github.io` | **Isle** by *zickrian* (`zickrian/isle`, GPL-3.0-or-later) — an existing third-party notch/island extension. Inled builds its service from upstream's source and ships the extension with small Pulsar OS changes (see `pulsaros-isle/PULSAR-CHANGES.md`). Upstream code is not original Inled work. |
 | `hblock` | **hblock** v3.5.1 by *Héctor Molinero Fernández* (`hectorm/hblock`, MIT) — repackaged verbatim for Pulsar OS with the extra `hblock.service` / `hblock.timer` systemd units and the Pulsar blocklist defaults. |
 | `pulsaros-hblock` | Original Inled GTK4/Libadwaita switch & statistics UI built **around hblock**; the blocking engine itself is upstream `hectorm/hblock`. |
 | `pulsaros-flydrop` | Original Inled **Python/GTK4 + GNOME Shell** code, written as an independent reimplementation of the **LocalSend v2 wire protocol** so FlyDrop interoperates with LocalSend devices. **No LocalSend source is bundled.** The "AirDrop" side is an in-house UI/concept over the same LocalSend transport — Apple's real AWDL/BLE AirDrop protocol is *not* implemented and no Apple asset is used. |
@@ -178,7 +178,7 @@ of their upstream, as required by it. Notable examples:
 - `apple-hello` — **MIT** (© steef, CodePen).
 - `hblock` — **MIT** (© Héctor Molinero Fernández, `hectorm/hblock`), upstream
   v3.5.1 redistributed with our systemd units.
-- `pulsaros-notchnux` — **MIT** (© Aditya Sah, `Adityasah2004/NotchNux`),
+- `pulsaros-isle` — **GPL-3.0-or-later** (© zickrian, `zickrian/isle`; Inter font under OFL-1.1),
   Pulsar OS modifications applied on top.
 - `pulsaros-flydrop` — the package code is original Inled code, **MIT-INLED**;
   it implements the **LocalSend** v2 protocol specification to interoperate with

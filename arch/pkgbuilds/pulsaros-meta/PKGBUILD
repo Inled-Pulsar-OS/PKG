@@ -27,7 +27,7 @@ depends=(
   pulsaros-feedback
   pulsaros-flydrop
   pulsaros-global-menu
-  pulsaros-notchnux
+  pulsaros-isle
   pulsaros-gnome
   pulsaros-hibernate
   pulsaros-live-wallpaper

@@ -1,0 +1,20 @@
+{
+  "uuid": "isle@zickrian.github.io",
+  "name": "Isle",
+  "description": "A notch-style island for the top bar: music with synced lyrics, calls, a focus timer beside your reminders, a calendar, a file shelf, app usage, a system monitor, charging and system alerts, and a voice assistant that works with Claude Code, Codex, Grok, opencode, Antigravity or Pi.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "session-modes": [
+    "user",
+    "unlock-dialog"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.isle",
+  "url": "https://github.com/zickrian/isle",
+  "version-name": "1.9.0"
+}
