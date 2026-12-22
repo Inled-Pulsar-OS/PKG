@@ -1,140 +1,195 @@
-#!/bin/bash
-# ==============================================================================
-# Pulsar OS - macOS Wallpapers Downloader & Installer
-# ==============================================================================
-# Downloads official 5K/6K macOS wallpapers on-demand into
-# /usr/share/backgrounds/macos/ and enables them in GNOME Settings.
-# Outputs PROGRESS:<fraction>:<current>/<total>:<filename> to stdout.
-# ==============================================================================
+#!/usr/bin/env python3
+"""Pulsar OS - macOS wallpapers downloader.
 
-set -e
+Downloads EVERYTHING that is in the wallpapers repository (the list is read from
+the repository itself, not hard-coded), into /usr/share/backgrounds/macos/ and the
+GNOME picker list into /usr/share/gnome-background-properties/.
+A file that is already installed is replaced only when it differs from the
+repository copy (git blob hash), so running it again is cheap.
 
-# Disable line buffering for real-time progress parsing
-export PYTHONUNBUFFERED=1
+Output (one line each, read by system-settings):
+  PROGRESS:<fraction>:<done>/<total>:<file>
+  RESULT:<new>:<replaced>:<unchanged>:<failed>
+  ERROR:<offline|ratelimit|nothing|permission|other>
+Environment (tests): PULSAR_WALLPAPERS_DEST / _PROPS override the target dirs;
+PULSAR_WALLPAPERS_GIT forces the git fallback from another repository URL.
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 
-REPO_RAW_URL="https://raw.githubusercontent.com/InledLabs/pulsaros-wallpapers/main"
-REPO_GIT_URL="https://github.com/InledLabs/pulsaros-wallpapers.git"
-DEST_DIR="/usr/share/backgrounds/macos"
-PROP_DIR="/usr/share/gnome-background-properties"
-XML_FILE="pulsar-macos-wallpapers.xml"
+REPO = "InledLabs/pulsaros-wallpapers"
+BRANCH = "main"
+API = f"https://api.github.com/repos/{REPO}/git/trees/{BRANCH}?recursive=1"
+RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/"
+GIT_URL = os.environ.get("PULSAR_WALLPAPERS_GIT", f"https://github.com/{REPO}.git")
+DEST = os.environ.get("PULSAR_WALLPAPERS_DEST", "/usr/share/backgrounds/macos")
+PROPS = os.environ.get("PULSAR_WALLPAPERS_PROPS", "/usr/share/gnome-background-properties")
+XML = "pulsar-macos-wallpapers.xml"
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".heic")
+UA = {"User-Agent": "pulsaros-download-wallpapers"}
 
-WALLPAPERS=(
-  "cheetah.jpg"
-  "jaguar.jpg"
-  "panther.jpg"
-  "tiger.jpg"
-  "leopard.jpg"
-  "leopard-server.jpg"
-  "snow-leopard.jpg"
-  "snow-leopard-server.jpg"
-  "lion.jpg"
-  "mountain-lion.jpg"
-  "mavericks.jpg"
-  "yosemite.jpg"
-  "el-capitan.jpg"
-  "sierra.jpg"
-  "high-sierra.jpg"
-  "mojave.jpg"
-  "mojave-dark.jpg"
-  "catalina.jpg"
-  "catalina-dark.jpg"
-  "big-sur.jpg"
-  "big-sur-dark.jpg"
-  "big-sur-graphic.jpg"
-  "big-sur-graphic-dark.jpg"
-  "monterey.jpg"
-  "monterey-dark.jpg"
-  "ventura.jpg"
-  "ventura-dark.jpg"
-  "sonoma.jpg"
-  "sonoma-dark.jpg"
-  "sonoma-horizon.png"
-  "sequoia.jpg"
-  "sequoia-dark.jpg"
-  "sequoia-sunrise.png"
-  "tahoe.png"
-  "tahoe-dark.png"
-  "tahoe-beach-dawn.png"
-  "tahoe-beach-day.png"
-  "tahoe-beach-dusk.png"
-  "tahoe-beach-night.png"
-  "golden-gate.png"
-  "golden-gate-dark.png"
-  "golden-gate-bridge.jpg"
-  "pulsar-macos-wallpapers.xml"
-)
 
-TOTAL="${#WALLPAPERS[@]}"
+def out(line):
+    print(line, flush=True)
 
-# Helper for desktop notifications
-notify() {
-    local title="$1"
-    local msg="$2"
-    local icon="${3:-folder-download-symbolic}"
-    if command -v notify-send >/dev/null 2>&1; then
-        notify-send "$title" "$msg" -i "$icon" -a "Pulsar OS" 2>/dev/null || true
-    fi
-}
 
-echo "PROGRESS:0.00:0/$TOTAL:Starting download..."
-notify "macOS Wallpapers" "Downloading wallpapers from repository..." "folder-download-symbolic"
+def fail(kind):
+    out("ERROR:" + kind)
+    sys.exit(1)
 
-# Elevate privileges if /usr/share/backgrounds/macos is not writable
-if [ "$EUID" -ne 0 ] && [ ! -w "$DEST_DIR" ]; then
-    if sudo -n true 2>/dev/null; then
-        exec sudo "$0" "$@"
-    elif command -v pkexec >/dev/null 2>&1; then
-        exec pkexec "$0" "$@"
-    fi
-fi
 
-mkdir -p "$DEST_DIR" "$PROP_DIR"
+def blob_sha(path):
+    """Same hash git uses for a file, so it can be compared with the repo tree."""
+    h = hashlib.sha1()
+    h.update(b"blob %d\0" % os.path.getsize(path))
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
-CURRENT=0
-FAILED=0
 
-for item in "${WALLPAPERS[@]}"; do
-    CURRENT=$((CURRENT + 1))
-    FRACTION=$(awk "BEGIN { printf \"%.2f\", $CURRENT / $TOTAL }")
+def target_for(name):
+    return os.path.join(PROPS if name == XML else DEST, name)
 
-    echo "PROGRESS:$FRACTION:$CURRENT/$TOTAL:$item"
 
-    if [ "$item" = "$XML_FILE" ]; then
-        TARGET="$PROP_DIR/$item"
-    else
-        TARGET="$DEST_DIR/$item"
-    fi
+def wanted(name):
+    return name == XML or (("/" not in name) and name.lower().endswith(IMAGE_EXT))
 
-    # Download file using curl with timeout and retry
-    if ! curl -fsSL --connect-timeout 10 --retry 2 "$REPO_RAW_URL/$item" -o "$TARGET.tmp"; then
-        echo "WARN: Failed to download $item directly, fallback will be used." >&2
-        FAILED=$((FAILED + 1))
-    else
-        mv -f "$TARGET.tmp" "$TARGET"
-    fi
-done
 
-# If multiple files failed via raw CDN, attempt shallow git clone fallback
-if [ "$FAILED" -gt 3 ]; then
-    echo "PROGRESS:0.50:CLONE:Cloning repository fallback..."
-    TEMP_DIR="$(mktemp -d /tmp/pulsaros-wallpapers-git.XXXXXX)"
-    if git clone --depth 1 "$REPO_GIT_URL" "$TEMP_DIR"; then
-        for item in "${WALLPAPERS[@]}"; do
-            if [ "$item" = "$XML_FILE" ]; then
-                [ -f "$TEMP_DIR/$item" ] && cp -f "$TEMP_DIR/$item" "$PROP_DIR/"
-            else
-                [ -f "$TEMP_DIR/$item" ] && cp -f "$TEMP_DIR/$item" "$DEST_DIR/"
-            fi
-        done
-        rm -rf "$TEMP_DIR"
-    fi
-fi
+def list_remote():
+    """[(name, size, sha)] via the GitHub tree API (one request)."""
+    try:
+        req = urllib.request.Request(API, headers=UA)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            tree = json.load(r)["tree"]
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            return None  # rate limited: fall back to git
+        return None
+    except (urllib.error.URLError, OSError, ValueError, KeyError):
+        return None
+    return [(t["path"], t.get("size", 0), t["sha"]) for t in tree
+            if t.get("type") == "blob" and wanted(t["path"])]
 
-# Ensure correct permissions
-chmod -R 755 "$DEST_DIR" 2>/dev/null || true
-chmod 644 "$PROP_DIR/$XML_FILE" 2>/dev/null || true
 
-echo "PROGRESS:1.00:$TOTAL/$TOTAL:DONE"
-notify "macOS Wallpapers Installed" "All $TOTAL wallpapers have been downloaded and are ready in Settings." "preferences-desktop-wallpaper"
+def clone_fallback():
+    """Shallow clone into a temp dir; returns (dir, [(name, size, sha)]) or None."""
+    tmp = tempfile.mkdtemp(prefix="pulsaros-wallpapers-")
+    try:
+        subprocess.run(["git", "clone", "--depth", "1", "-q", GIT_URL, tmp],
+                       check=True, timeout=1800, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except (subprocess.SubprocessError, OSError):
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None
+    items = []
+    for n in sorted(os.listdir(tmp)):
+        p = os.path.join(tmp, n)
+        if os.path.isfile(p) and wanted(n):
+            items.append((n, os.path.getsize(p), blob_sha(p)))
+    return tmp, items
 
-exit 0
+
+def download(name, dest_path, expect_sha, progress):
+    part = dest_path + ".part"
+    req = urllib.request.Request(RAW + urllib.parse.quote(name), headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r, open(part, "wb") as f:
+        while True:
+            chunk = r.read(256 * 1024)
+            if not chunk:
+                break
+            f.write(chunk)
+            progress(len(chunk))
+    if blob_sha(part) != expect_sha:
+        os.unlink(part)
+        raise OSError("hash mismatch")
+    os.chmod(part, 0o644)
+    os.replace(part, dest_path)
+
+
+def main():
+    try:
+        os.makedirs(DEST, exist_ok=True)
+        os.makedirs(PROPS, exist_ok=True)
+    except PermissionError:
+        # Not root: re-run elevated (pkexec shows the usual password dialog).
+        if os.geteuid() != 0:
+            for cmd in (["sudo", "-n"], ["pkexec"]):
+                if shutil.which(cmd[0]):
+                    if cmd[0] == "sudo" and subprocess.run(["sudo", "-n", "true"]).returncode != 0:
+                        continue
+                    os.execvp(cmd[0], cmd + [os.path.realpath(__file__)] + sys.argv[1:])
+        fail("permission")
+
+    out("PROGRESS:0.00:0/0:")
+    items = None if os.environ.get("PULSAR_WALLPAPERS_GIT") else list_remote()
+    clone_dir = None
+    if items is None:
+        got = clone_fallback()
+        if got is None:
+            fail("offline")
+        clone_dir, items = got
+    if not [i for i in items if i[0] != XML]:
+        fail("nothing")
+
+    todo = []
+    unchanged = 0
+    for name, size, sha in items:
+        p = target_for(name)
+        if os.path.isfile(p) and os.path.getsize(p) == size and blob_sha(p) == sha:
+            unchanged += 1
+        else:
+            todo.append((name, size, sha, os.path.isfile(p)))
+
+    total_bytes = sum(t[1] for t in todo) or 1
+    done_bytes = 0
+    new = replaced = failed = 0
+    for idx, (name, size, sha, existed) in enumerate(todo, 1):
+        state = {"b": 0}
+
+        def progress(n, name=name, idx=idx):
+            nonlocal done_bytes
+            done_bytes += n
+            state["b"] += n
+            out(f"PROGRESS:{min(done_bytes / total_bytes, 0.999):.3f}:{idx}/{len(todo)}:{name}")
+
+        p = target_for(name)
+        try:
+            if clone_dir:
+                src = os.path.join(clone_dir, name)
+                shutil.copyfile(src, p + ".part")
+                os.chmod(p + ".part", 0o644)
+                os.replace(p + ".part", p)
+                progress(size)
+            else:
+                download(name, p, sha, progress)
+            if existed:
+                replaced += 1
+            else:
+                new += 1
+        except (OSError, urllib.error.URLError) as e:
+            done_bytes -= state["b"]  # keep the bar honest on a retry-less failure
+            done_bytes += size
+            failed += 1
+            print(f"WARN: {name}: {e}", file=sys.stderr, flush=True)
+            try:
+                os.unlink(p + ".part")
+            except OSError:
+                pass
+
+    if clone_dir:
+        shutil.rmtree(clone_dir, ignore_errors=True)
+    out("PROGRESS:1.000:%d/%d:" % (len(todo), len(todo)))
+    out(f"RESULT:{new}:{replaced}:{unchanged}:{failed}")
+    sys.exit(1 if failed and not (new or replaced or unchanged) else 0)
+
+
+if __name__ == "__main__":
+    main()

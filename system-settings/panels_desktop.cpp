@@ -430,10 +430,35 @@ Element backgroundSection(Context& ctx) {
                 return;
             }
             char buffer[256];
+            std::string finalText;  // set from the script's RESULT:/ERROR: line
             while (fgets(buffer, sizeof(buffer), pipe) != nullptr) {
                 std::string line(buffer);
                 while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.pop_back();
-                if (line.rfind("PROGRESS:", 0) == 0) {
+                if (line.rfind("ERROR:", 0) == 0) {
+                    const std::string kind = line.substr(6);
+                    if (kind == "offline")
+                        finalText = uikit::i18n::tr("Can't reach the wallpaper repository. Check your connection.");
+                    else if (kind == "nothing")
+                        finalText = uikit::i18n::tr("The wallpaper repository is empty.");
+                    else if (kind == "permission")
+                        finalText = uikit::i18n::tr("Administrator permission is needed to install the wallpapers.");
+                    else
+                        finalText = uikit::i18n::tr("The wallpapers could not be downloaded.");
+                } else if (line.rfind("RESULT:", 0) == 0) {
+                    int added = 0, replaced = 0, same = 0, failed = 0;
+                    std::sscanf(line.c_str() + 7, "%d:%d:%d:%d", &added, &replaced, &same, &failed);
+                    if (failed > 0)
+                        finalText = uikit::i18n::tr("%d wallpapers failed to download. Try again.");
+                    else if (added + replaced == 0)
+                        finalText = uikit::i18n::tr("Everything is already up to date.");
+                    else
+                        finalText = uikit::i18n::tr("Done: %d new, %d updated.");
+                    if (failed > 0) {
+                        char b[200]; std::snprintf(b, sizeof b, finalText.c_str(), failed); finalText = b;
+                    } else if (added + replaced > 0) {
+                        char b[200]; std::snprintf(b, sizeof b, finalText.c_str(), added, replaced); finalText = b;
+                    }
+                } else if (line.rfind("PROGRESS:", 0) == 0) {
                     auto p1 = line.find(':', 9);
                     if (p1 != std::string::npos) {
                         float fraction = static_cast<float>(std::atof(line.substr(9, p1 - 9).c_str()));
@@ -448,17 +473,20 @@ Element backgroundSection(Context& ctx) {
                     }
                 }
             }
-            pclose(pipe);
-            app->post([downloadAppleBtn, downloadProgress, downloadStatus]() mutable {
-                downloadProgress.setValue(1.0f);
-                downloadStatus.setText("Download completed!");
+            const int rc = pclose(pipe);
+            if (finalText.empty())
+                finalText = rc == 0 ? uikit::i18n::tr("Download completed!")
+                                    : uikit::i18n::tr("The wallpapers could not be downloaded.");
+            app->post([downloadAppleBtn, downloadProgress, downloadStatus, finalText, rc]() mutable {
+                downloadProgress.setValue(rc == 0 ? 1.0f : 0.0f);
+                downloadStatus.setText(finalText);
                 downloadAppleBtn.setDisabled(false);
             });
         }).detach();
     });
 
     auto downloadAppleRow = FormRow("macOS Wallpaper Collection", downloadAppleBtn,
-                                    "Official dynamic Apple 5K/6K wallpapers");
+                                    uikit::i18n::tr("Downloads every wallpaper in the collection and replaces the ones that changed"));
     auto progressRow = FormRow(progressStack);
 
     return ui::section("Background", {FormRow(grid).padding(Insets(10, 8)), picker, liveRow, liveStopRow, downloadAppleRow, progressRow, FormRow(HStack({Spacer(), add}))});
