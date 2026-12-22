@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Ad Block
-Comment=Enable or disable hblock ad and tracker blocking
+Comment=Block ads, trackers and malicious domains with hblock and your own lists
 Exec=/usr/bin/pulsaros-hblock
 Icon=pulsaros-hblock
 Terminal=false

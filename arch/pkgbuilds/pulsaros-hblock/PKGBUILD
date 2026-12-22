@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname='pulsaros-hblock'
 pkgver=1.0.1
-pkgrel=2
-pkgdesc='Visual switch and statistics for the hblock DNS ad-blocker'
+pkgrel=3
+pkgdesc='Visual switch, blocklists and statistics for the hblock ad-blocker'
 arch=('any')
 url='https://inled.es'
 license=('GPL3')
-depends=('hblock' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit')
+depends=('hblock' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'webkitgtk-6.0' 'polkit')
 makedepends=('gettext' 'python')
 options=('!strip')
 
@@ -18,10 +18,13 @@ package() {
     install -Dm755 usr/bin/pulsaros-hblock "$pkgdir/usr/bin/pulsaros-hblock"
 
     mkdir -p "$pkgdir/usr/lib/pulsaros-hblock"
-    install -Dm755 usr/lib/pulsaros-hblock/hblock-helper.sh "$pkgdir/usr/lib/pulsaros-hblock/hblock-helper.sh"
+    install -Dm755 usr/lib/pulsaros-hblock/hblock-helper "$pkgdir/usr/lib/pulsaros-hblock/hblock-helper"
+
+    install -Dm644 usr/share/polkit-1/actions/es.inled.pulsaros-hblock.policy "$pkgdir/usr/share/polkit-1/actions/es.inled.pulsaros-hblock.policy"
 
     mkdir -p "$pkgdir/usr/share/pulsaros-hblock"
     cp -r usr/share/pulsaros-hblock/. "$pkgdir/usr/share/pulsaros-hblock/"
+    find "$pkgdir/usr/share/pulsaros-hblock" -name '__pycache__' -prune -exec rm -rf {} +
 
     mkdir -p "$pkgdir/usr/share/applications"
     install -Dm644 usr/share/applications/es.inled.PulsarHBlock.desktop "$pkgdir/usr/share/applications/es.inled.PulsarHBlock.desktop"

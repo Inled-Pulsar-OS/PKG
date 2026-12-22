@@ -1,0 +1,360 @@
+#!/usr/bin/python3 -I
+# -*- coding: utf-8 -*-
+"""
+Pulsar HBlock - root helper
+---------------------------
+Privileged operations for the Pulsar HBlock app. It is started through
+pkexec, so it runs as root. The last line it prints on stdout is always a
+JSON object: {"ok": bool, "code": str, "data": {...}} (the app translates
+the code; this script never produces text meant for people).
+
+  status            managed | clean
+  enable            back up /etc/hosts (first time), enable the timer, update
+  disable           stop the timer, restore the backup (or strip the block)
+  update            download the enabled lists, merge them with hblock and
+                    write /etc/hosts
+  apply             read a configuration (JSON on stdin), validate it, save it
+                    and, if protection is on, update straight away
+
+What it writes (all outside /home):
+  /etc/pulsaros-hblock/config.json   lists (url, name, enabled)
+  /etc/hblock/{sources,allow,deny}.list, /etc/hblock/environment
+                                     the files hblock itself reads, so the
+                                     daily hblock.timer applies the same setup
+  /var/lib/pulsaros-hblock/state.json  per-list counts and update history
+  /var/cache/pulsaros-hblock/lists/    cleaned copy of every downloaded list
+  /etc/hosts                           the result (original kept in
+                                     /etc/hosts.pulsar-hblock-backup)
+
+Test hook: PULSAR_HBLOCK_ROOT re-roots those paths and disables systemctl.
+It is ignored when running under pkexec.
+"""
+import fcntl
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+if os.geteuid() == 0 and "PKEXEC_UID" in os.environ:
+    os.environ.pop("PULSAR_HBLOCK_ROOT", None)
+    os.environ.pop("PULSAR_HBLOCK_BIN", None)
+
+_here = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.normpath(os.path.join(_here, "..", "..", "share", "pulsaros-hblock")))
+import hblock_lists as L  # noqa: E402
+
+TESTING = bool(L.root())
+HISTORY_MAX = 60
+
+
+class Fail(Exception):
+    def __init__(self, code, data=None):
+        super().__init__(code)
+        self.code = code
+        self.data = data or {}
+
+
+def emit(ok, code="ok", data=None):
+    sys.stdout.write("\n" + json.dumps({"ok": ok, "code": code, "data": data or {}}) + "\n")
+    sys.stdout.flush()
+
+
+# -- small file helpers -----------------------------------------------------
+
+def write_atomic(path, text, mode=0o644):
+    d = os.path.dirname(path)
+    os.makedirs(d, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".tmp-", dir=d)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+        os.chmod(tmp, mode)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def hosts_managed():
+    try:
+        with open(L.hosts_path(), encoding="utf-8", errors="replace") as f:
+            head = f.read()
+    except OSError:
+        return False
+    return bool(re.search(r"^# Generated with hBlock|^# *BEGIN BLOCKLIST", head, re.M))
+
+
+def systemctl(*args):
+    if TESTING:
+        return
+    subprocess.run(["systemctl", *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+
+
+# -- configuration ---------------------------------------------------------
+
+def write_config_files(cfg, save_json):
+    """cfg: sanitized {"lists","allow","deny"}."""
+    if save_json:
+        write_atomic(L.config_path(), json.dumps({"version": 1, "lists": cfg["lists"]}, indent=1) + "\n")
+    write_atomic(L.sources_path(),
+                 "# Managed by Pulsar HBlock\n" + "".join(l["url"] + "\n" for l in cfg["lists"] if l["enabled"]))
+    write_atomic(L.allow_path(), "# Managed by Pulsar HBlock\n" + "".join(d + "\n" for d in cfg["allow"]))
+    write_atomic(L.deny_path(),
+                 "# Managed by Pulsar HBlock\n# Special domain that hBlock uses to check that it is enabled.\n"
+                 + L.CHECK_DOMAIN + "\n" + "".join(d + "\n" for d in cfg["deny"] if d != L.CHECK_DOMAIN))
+    env = L.env_path()
+    if not os.path.exists(env):
+        # So a dead list does not abort the daily hblock.timer run.
+        write_atomic(env, "# Managed by Pulsar HBlock\nHBLOCK_CONTINUE=true\nHBLOCK_RETRY=2\n")
+
+
+def current_config():
+    cfg = L.load_config()
+    clean, errors = L.sanitize_config(cfg)
+    return clean if clean is not None else {"lists": [], "allow": [], "deny": []}
+
+
+# -- update ----------------------------------------------------------------
+
+def read_state():
+    try:
+        with open(L.state_path(), encoding="utf-8") as f:
+            st = json.load(f)
+        return st if isinstance(st, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def do_update():
+    hb = L.hblock_binary()
+    if not hb:
+        raise Fail("no_hblock")
+    cfg = current_config()
+    write_config_files(cfg, save_json=False)
+    enabled = [l for l in cfg["lists"] if l["enabled"]]
+    os.makedirs(L.cache_dir(), exist_ok=True)
+    os.chmod(L.cache_dir(), 0o755)
+
+    old = read_state().get("lists", {})
+    now = int(time.time())
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        fetched = list(ex.map(lambda l: L.fetch_list(l["url"], tries=3), enabled))
+
+    per_list, srcs = {}, []
+    for l, r in zip(enabled, fetched):
+        cf = L.cache_file(l["url"])
+        if r["ok"]:
+            write_atomic(cf, "".join(d + "\n" for d in r["domains"]))
+            per_list[l["url"]] = {"ok": True, "count": r["count"], "fetched": now}
+            srcs.append(cf)
+        else:
+            prev = old.get(l["url"], {}) if isinstance(old.get(l["url"]), dict) else {}
+            if os.path.exists(cf) and prev.get("count"):
+                # keep using the last good copy, but say so
+                per_list[l["url"]] = {"ok": False, "error": r["error"], "stale": True,
+                                      "count": prev.get("count", 0), "fetched": prev.get("fetched", 0)}
+                srcs.append(cf)
+            else:
+                per_list[l["url"]] = {"ok": False, "error": r["error"], "count": 0, "fetched": 0}
+
+    tmpdir = tempfile.mkdtemp(prefix="pulsar-hblock-")
+    try:
+        sf = os.path.join(tmpdir, "sources")
+        with open(sf, "w", encoding="utf-8") as f:
+            f.write("".join("file://" + c + "\n" for c in srcs))
+        out = os.path.join(tmpdir, "hosts")
+        cmd = [hb, "-q", "-x", "false", "-S", sf if srcs else "none",
+               "-A", L.allow_path(), "-D", L.deny_path(), "-O", out]
+        env = {"PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "LC_ALL": "C", "HOME": tmpdir}
+        if TESTING:
+            env["ETCDIR"] = L.rp("/etc")
+        p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=600)
+        if p.returncode != 0 or not os.path.exists(out):
+            raise Fail("hblock_failed", {"detail": (p.stderr or p.stdout or "")[-300:]})
+        with open(out, encoding="utf-8", errors="replace") as f:
+            result = f.read()
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
+    m = re.search(r"^#\s*Blocked domains:\s*([0-9]+)\s*$", result, re.M)
+    if not re.search(r"^# Generated with hBlock", result, re.M) or not m:
+        raise Fail("hblock_bad_output")
+    total = int(m.group(1))
+
+    write_hosts(keep_custom_entries(result))
+
+    # drop caches of lists that no longer exist
+    keep = {L.cache_file(l["url"]) for l in cfg["lists"]}
+    try:
+        for fn in os.listdir(L.cache_dir()):
+            fp = os.path.join(L.cache_dir(), fn)
+            if fp not in keep and fn.endswith(".txt"):
+                os.unlink(fp)
+    except OSError:
+        pass
+
+    st = read_state()
+    hist = [h for h in st.get("history", []) if isinstance(h, dict)]
+    if not hist or hist[-1].get("total") != total or now - hist[-1].get("t", 0) > 3600:
+        hist.append({"t": now, "total": total})
+    raw = sum(v.get("count", 0) for v in per_list.values())
+    new_state = {"version": 1, "updated": now, "total": total, "raw_total": raw,
+                 "lists": per_list, "history": hist[-HISTORY_MAX:]}
+    write_atomic(L.state_path(), json.dumps(new_state) + "\n")
+    failed = sum(1 for v in per_list.values() if not v["ok"])
+    return {"total": total, "raw_total": raw, "lists": len(enabled), "failed": failed}
+
+
+def keep_custom_entries(result):
+    """hblock rewrites the whole file: re-add the user's own lines (e.g.
+    "192.168.1.5 nas") from the original /etc/hosts saved on enable."""
+    try:
+        with open(L.backup_path(), encoding="utf-8", errors="replace") as f:
+            original = f.read().splitlines()
+    except OSError:
+        return result
+    known = {}
+    for ln in result.splitlines():
+        parts = ln.split("#", 1)[0].split()
+        if len(parts) >= 2:
+            known.setdefault(parts[0], set()).update(n.lower() for n in parts[1:])
+    extras = []
+    for ln in original:
+        parts = ln.split("#", 1)[0].split()
+        if len(parts) < 2:
+            continue
+        if any(n.lower() not in known.get(parts[0], ()) for n in parts[1:]):
+            extras.append(ln.strip())
+    if not extras:
+        return result
+    block = "# BEGIN CUSTOM ENTRIES (kept from your original /etc/hosts)\n" + "\n".join(extras) + "\n# END CUSTOM ENTRIES\n\n"
+    marker = "# BEGIN BLOCKLIST"
+    i = result.find(marker)
+    return result[:i] + block + result[i:] if i >= 0 else result + "\n" + block
+
+
+def write_hosts(content):
+    hosts = L.hosts_path()
+    try:
+        st = os.stat(hosts)
+        mode, uid, gid = st.st_mode & 0o7777, st.st_uid, st.st_gid
+    except OSError:
+        mode, uid, gid = 0o644, None, None
+    d = os.path.dirname(hosts)
+    try:
+        fd, tmp = tempfile.mkstemp(prefix=".hosts-", dir=d)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.chmod(tmp, mode)
+        if uid is not None and os.geteuid() == 0:
+            os.chown(tmp, uid, gid)
+        os.replace(tmp, hosts)
+    except OSError:
+        # /etc/hosts may be a bind mount or a symlink: write in place instead
+        with open(hosts, "w", encoding="utf-8") as f:
+            f.write(content)
+
+
+# -- actions ---------------------------------------------------------------
+
+def cmd_enable():
+    if not L.hblock_binary():
+        raise Fail("no_hblock")
+    hosts, backup = L.hosts_path(), L.backup_path()
+    if not hosts_managed() and not os.path.exists(backup) and os.path.exists(hosts):
+        shutil.copy2(hosts, backup)
+    systemctl("enable", "--now", "hblock.timer")
+    return do_update()
+
+
+def cmd_disable():
+    systemctl("disable", "--now", "hblock.timer", "hblock.service")
+    hosts, backup = L.hosts_path(), L.backup_path()
+    if os.path.exists(backup):
+        with open(backup, encoding="utf-8", errors="replace") as f:
+            write_hosts(f.read())
+        os.unlink(backup)
+    elif hosts_managed():
+        with open(hosts, encoding="utf-8", errors="replace") as f:
+            lines = f.read().split("\n")
+        # hblock writes the whole tail of the file: drop from its banner to
+        # the end of its footer (or to the end of the file without footer).
+        out, skip = [], False
+        for ln in lines:
+            if ln.startswith("# Generated with hBlock"):
+                skip = True
+            if not skip:
+                out.append(ln)
+            elif ln.startswith("# END FOOTER"):
+                skip = False
+        text = "\n".join(out).rstrip("\n")
+        if not text.strip():
+            text = "127.0.0.1\tlocalhost\n::1\t\tlocalhost ip6-localhost ip6-loopback"
+        write_hosts(text + "\n")
+    return {}
+
+
+def cmd_apply():
+    raw = sys.stdin.read(4 * 1024 * 1024)
+    try:
+        cfg = json.loads(raw)
+    except ValueError:
+        raise Fail("config_invalid")
+    clean, errors = L.sanitize_config(cfg)
+    if clean is None:
+        raise Fail("validation", {"errors": errors})
+    write_config_files(clean, save_json=True)
+    if hosts_managed():
+        data = do_update()
+        data["updated"] = True
+        return data
+    return {"updated": False}
+
+
+def main(argv):
+    action = argv[1] if len(argv) > 1 else ""
+    if action == "status":
+        emit(True, "ok", {"managed": hosts_managed()})
+        return 0
+    if action not in ("enable", "disable", "update", "apply"):
+        emit(False, "usage")
+        return 2
+    os.umask(0o022)
+    os.makedirs(L.state_dir(), exist_ok=True)
+    lock = open(os.path.join(L.state_dir(), "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        emit(False, "busy")
+        return 1
+    try:
+        if action == "enable":
+            data = cmd_enable()
+        elif action == "disable":
+            data = cmd_disable()
+        elif action == "update":
+            if not hosts_managed():
+                raise Fail("not_enabled")
+            data = do_update()
+        else:
+            data = cmd_apply()
+        emit(True, "ok", data)
+        return 0
+    except Fail as e:
+        emit(False, e.code, e.data)
+        return 1
+    except Exception as e:  # noqa: BLE001
+        emit(False, "internal", {"detail": "%s: %s" % (type(e).__name__, e)})
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

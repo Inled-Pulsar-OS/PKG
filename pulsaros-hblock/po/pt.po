@@ -10,35 +10,458 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: pt\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: usr/share/applications/es.inled.PulsarHBlock.desktop:3
-msgid "Enable or disable hblock ad and tracker blocking"
-msgstr "Ativar ou desativar o bloqueio de anúncios e rastreadores do hblock"
+msgid "Block ads, trackers and malicious domains with hblock and your own lists"
+msgstr "Bloqueie anúncios, rastreadores e domínios maliciosos com o hblock e as suas próprias listas"
 
 #: usr/share/applications/es.inled.PulsarHBlock.desktop:11
 msgid "Block;Blocker;Ads;Tracker;Privacy;Security;Hosts;Hblock;"
 msgstr "Bloquear;Bloqueador;Anúncios;Rastreador;Privacidade;Segurança;Hosts;Hblock;"
 
-#: usr/share/pulsaros-hblock/main.py:23 usr/share/pulsaros-hblock/main.py:31
+#: usr/share/pulsaros-hblock/main.py:52 usr/share/pulsaros-hblock/main.py:180
 msgid "Ad Block"
 msgstr "Bloqueio de Anúncios"
 
-#: usr/share/pulsaros-hblock/main.py:48 usr/share/pulsaros-hblock/main.py:83
-msgid "NOT PROTECTED"
-msgstr "NÃO PROTEGIDO"
+#: usr/share/pulsaros-hblock/main.py:53
+msgid "Lists"
+msgstr "Listas"
+
+#: usr/share/pulsaros-hblock/main.py:53
+msgid "Overview"
+msgstr "Resumo"
+
+#: usr/share/pulsaros-hblock/main.py:53
+msgid "Rules"
+msgstr "Regras"
+
+#: usr/share/pulsaros-hblock/main.py:54
+msgid "Protection is off"
+msgstr "A proteção está desativada"
+
+#: usr/share/pulsaros-hblock/main.py:54
+msgid "Protection is on"
+msgstr "A proteção está ativada"
+
+#: usr/share/pulsaros-hblock/main.py:55
+#, python-brace-format
+msgid "{count} domains are blocked on this computer."
+msgstr "{count} domínios estão bloqueados neste computador."
+
+#: usr/share/pulsaros-hblock/main.py:56
+msgid "Turn it on to block ads, trackers and malicious domains in every app."
+msgstr "Ative-a para bloquear anúncios, rastreadores e domínios maliciosos em todos os aplicativos."
+
+#: usr/share/pulsaros-hblock/main.py:57
+msgid "hblock is not installed."
+msgstr "O hblock não está instalado."
+
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Update now"
+msgstr "Atualizar agora"
+
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Updating lists..."
+msgstr "Atualizando listas…"
+
+#: usr/share/pulsaros-hblock/main.py:58
+msgid "Working..."
+msgstr "Em andamento…"
+
+#: usr/share/pulsaros-hblock/main.py:59
+msgid "Active lists"
+msgstr "Listas ativas"
+
+#: usr/share/pulsaros-hblock/main.py:59
+msgid "Blocked domains"
+msgstr "Domínios bloqueados"
+
+#: usr/share/pulsaros-hblock/main.py:59
+#, python-brace-format
+msgid "{active} of {total}"
+msgstr "{active} de {total}"
+
+#: usr/share/pulsaros-hblock/main.py:60
+msgid "Last update"
+msgstr "Última atualização"
+
+#: usr/share/pulsaros-hblock/main.py:60
+msgid "Never"
+msgstr "Nunca"
+
+#: usr/share/pulsaros-hblock/main.py:60
+msgid "Next automatic update"
+msgstr "Próxima atualização automática"
+
+#: usr/share/pulsaros-hblock/main.py:60
+msgid "Not scheduled"
+msgstr "Não agendada"
+
+#: usr/share/pulsaros-hblock/main.py:61
+#, python-brace-format
+msgid "{raw} entries in the lists became {total} unique domains."
+msgstr "{raw} entradas das listas viraram {total} domínios únicos."
+
+#: usr/share/pulsaros-hblock/main.py:62
+msgid "Domains each active list contributes, as of the last update from this app."
+msgstr "Domínios fornecidos por cada lista ativa, conforme a última atualização feita neste aplicativo."
+
+#: usr/share/pulsaros-hblock/main.py:62
+msgid "Largest lists"
+msgstr "Maiores listas"
+
+#: usr/share/pulsaros-hblock/main.py:63
+msgid "Update once to see how many domains each list provides."
+msgstr "Atualize uma vez para ver quantos domínios cada lista fornece."
+
+#: usr/share/pulsaros-hblock/main.py:64
+msgid "Domains over time"
+msgstr "Domínios ao longo do tempo"
+
+#: usr/share/pulsaros-hblock/main.py:64
+msgid "Total blocked domains after each update."
+msgstr "Total de domínios bloqueados após cada atualização."
+
+#: usr/share/pulsaros-hblock/main.py:65
+msgid "The history grows with every update. At least two updates are needed."
+msgstr "O histórico cresce a cada atualização. São necessárias pelo menos duas."
+
+#: usr/share/pulsaros-hblock/main.py:66
+msgid "The daily automatic update ran after the last update from this app, so the per-list numbers may be older."
+msgstr "A atualização automática diária ocorreu depois da última atualização feita neste aplicativo, então os números por lista podem estar desatualizados."
+
+#: usr/share/pulsaros-hblock/main.py:67
+msgid "Check a domain"
+msgstr "Verificar um domínio"
+
+#: usr/share/pulsaros-hblock/main.py:67
+msgid "Find out whether a domain is blocked and which list blocks it."
+msgstr "Descubra se um domínio está bloqueado e qual lista o bloqueia."
+
+#: usr/share/pulsaros-hblock/main.py:68
+msgid "Check"
+msgstr "Verificar"
+
+#: usr/share/pulsaros-hblock/main.py:69
+#, python-brace-format
+msgid "{domain} is blocked."
+msgstr "{domain} está bloqueado."
+
+#: usr/share/pulsaros-hblock/main.py:69
+#, python-brace-format
+msgid "{domain} is not blocked."
+msgstr "{domain} não está bloqueado."
+
+#: usr/share/pulsaros-hblock/main.py:70
+#, python-brace-format
+msgid "Blocked by: {names}"
+msgstr "Bloqueado por: {names}"
+
+#: usr/share/pulsaros-hblock/main.py:71
+msgid "It is in your \"Always block\" rules."
+msgstr "Está nas suas regras «Sempre bloquear»."
+
+#: usr/share/pulsaros-hblock/main.py:72
+msgid "It is in your \"Always allow\" rules, so it is let through."
+msgstr "Está nas suas regras «Sempre permitir», então é deixado passar."
+
+#: usr/share/pulsaros-hblock/main.py:73
+msgid "Protection is off, so nothing is blocked right now."
+msgstr "A proteção está desativada, então nada está sendo bloqueado agora."
+
+#: usr/share/pulsaros-hblock/main.py:74
+msgid "The lists have not been downloaded yet, so the source cannot be shown."
+msgstr "As listas ainda não foram baixadas, então a origem não pode ser mostrada."
+
+#: usr/share/pulsaros-hblock/main.py:75
+#, python-brace-format
+msgid "It appears in a list that is currently turned off: {names}"
+msgstr "Aparece em uma lista que está desativada no momento: {names}"
+
+#: usr/share/pulsaros-hblock/main.py:76
+msgid "Blocked requests are not counted"
+msgstr "Solicitações bloqueadas não são contadas"
+
+#: usr/share/pulsaros-hblock/main.py:77
+msgid "Ad Block works through the hosts file. Apps read it before they ask any DNS server, so blocked lookups never reach a resolver and there is no query log to count. Showing live blocked requests, top queried domains or queries per hour would need a local DNS server that replaces your system DNS. Ad Block does not do that, so those numbers are not shown instead of being invented."
+msgstr "O Ad Block funciona pelo arquivo hosts. Os aplicativos o leem antes de perguntar a qualquer servidor DNS, então as consultas bloqueadas nunca chegam a um resolvedor e não há registro de consultas para contar. Mostrar solicitações bloqueadas em tempo real, domínios mais consultados ou consultas por hora exigiria um servidor DNS local que substituísse o DNS do sistema. O Ad Block não faz isso, por isso esses números não são mostrados em vez de serem inventados."
+
+#: usr/share/pulsaros-hblock/main.py:78
+msgid "Add list"
+msgstr "Adicionar lista"
+
+#: usr/share/pulsaros-hblock/main.py:78
+msgid "Search lists"
+msgstr "Pesquisar listas"
+
+#: usr/share/pulsaros-hblock/main.py:79
+msgid "Add a blocklist"
+msgstr "Adicionar uma lista de bloqueio"
+
+#: usr/share/pulsaros-hblock/main.py:80
+msgid "Hosts files (0.0.0.0 domain) and plain domain lists work. Lists in Adblock syntax (||domain^) are not supported."
+msgstr "Arquivos hosts (0.0.0.0 domínio) e listas simples de domínios funcionam. Listas em sintaxe Adblock (||domínio^) não são compatíveis."
 
 #: usr/share/pulsaros-hblock/main.py:81
-#, python-brace-format
-msgid "{count} blocked domain"
-msgid_plural "{count} blocked domains"
-msgstr[0] "{count} domínio bloqueado"
-msgstr[1] "{count} domínios bloqueados"
+msgid "Address"
+msgstr "Endereço"
+
+#: usr/share/pulsaros-hblock/main.py:82
+msgid "My list"
+msgstr "Minha lista"
+
+#: usr/share/pulsaros-hblock/main.py:82
+msgid "Name (optional)"
+msgstr "Nome (opcional)"
 
 #: usr/share/pulsaros-hblock/main.py:83
-msgid "PROTECTED"
-msgstr "PROTEGIDO"
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: usr/share/pulsaros-hblock/main.py:83
+msgid "Check and add"
+msgstr "Verificar e adicionar"
+
+#: usr/share/pulsaros-hblock/main.py:83
+msgid "Checking..."
+msgstr "Verificando…"
+
+#: usr/share/pulsaros-hblock/main.py:84
+#, python-brace-format
+msgid "Found {count} domains in this list."
+msgstr "Foram encontrados {count} domínios nesta lista."
+
+#: usr/share/pulsaros-hblock/main.py:85
+msgid "Your lists"
+msgstr "Suas listas"
+
+#: usr/share/pulsaros-hblock/main.py:85
+msgid "hblock default lists"
+msgstr "Listas padrão do hblock"
+
+#: usr/share/pulsaros-hblock/main.py:86
+msgid "Default lists can be turned off but not removed."
+msgstr "As listas padrão podem ser desativadas, mas não removidas."
+
+#: usr/share/pulsaros-hblock/main.py:87
+msgid "You have not added any list yet."
+msgstr "Você ainda não adicionou nenhuma lista."
+
+#: usr/share/pulsaros-hblock/main.py:88
+msgid "Not downloaded yet"
+msgstr "Ainda não baixada"
+
+#: usr/share/pulsaros-hblock/main.py:88
+msgid "Using the last good copy"
+msgstr "Usando a última cópia válida"
+
+#: usr/share/pulsaros-hblock/main.py:88
+#, python-brace-format
+msgid "{count} domains"
+msgstr "{count} domínios"
+
+#: usr/share/pulsaros-hblock/main.py:89
+msgid "No lists match your search."
+msgstr "Nenhuma lista corresponde à sua pesquisa."
+
+#: usr/share/pulsaros-hblock/main.py:89
+msgid "Not applied yet"
+msgstr "Ainda não aplicado"
+
+#: usr/share/pulsaros-hblock/main.py:89
+msgid "Remove"
+msgstr "Remover"
+
+#: usr/share/pulsaros-hblock/main.py:90
+msgid "Apply"
+msgstr "Aplicar"
+
+#: usr/share/pulsaros-hblock/main.py:90
+msgid "Discard"
+msgstr "Descartar"
+
+#: usr/share/pulsaros-hblock/main.py:90
+#, python-brace-format
+msgid "{count} unapplied changes"
+msgstr "{count} alterações não aplicadas"
+
+#: usr/share/pulsaros-hblock/main.py:91
+msgid "Always allow"
+msgstr "Sempre permitir"
+
+#: usr/share/pulsaros-hblock/main.py:91
+msgid "Domains that are never blocked, even if a list contains them. Exact domains only."
+msgstr "Domínios que nunca são bloqueados, mesmo que uma lista os contenha. Somente domínios exatos."
+
+#: usr/share/pulsaros-hblock/main.py:92
+msgid "Always block"
+msgstr "Sempre bloquear"
+
+#: usr/share/pulsaros-hblock/main.py:92
+msgid "Extra domains to block on top of the lists."
+msgstr "Domínios extras a bloquear além dos das listas."
+
+#: usr/share/pulsaros-hblock/main.py:93
+msgid "Add"
+msgstr "Adicionar"
+
+#: usr/share/pulsaros-hblock/main.py:93
+msgid "No domains yet."
+msgstr "Ainda não há domínios."
+
+#: usr/share/pulsaros-hblock/main.py:94
+#, python-brace-format
+msgid "Applied. {count} domains are blocked."
+msgstr "Aplicado. {count} domínios estão bloqueados."
+
+#: usr/share/pulsaros-hblock/main.py:95
+msgid "Saved. The changes will be used the next time protection is turned on."
+msgstr "Salvo. As alterações serão usadas na próxima vez que a proteção for ativada."
+
+#: usr/share/pulsaros-hblock/main.py:96
+#, python-brace-format
+msgid "Updated: {total} domains from {lists} lists."
+msgstr "Atualizado: {total} domínios de {lists} listas."
+
+#: usr/share/pulsaros-hblock/main.py:97
+#, python-brace-format
+msgid "{failed} lists could not be downloaded."
+msgstr "Não foi possível baixar {failed} listas."
+
+#: usr/share/pulsaros-hblock/main.py:98
+msgid "Protection turned off."
+msgstr "Proteção desativada."
+
+#: usr/share/pulsaros-hblock/main.py:98
+#, python-brace-format
+msgid "Protection turned on: {total} domains blocked."
+msgstr "Proteção ativada: {total} domínios bloqueados."
+
+#: usr/share/pulsaros-hblock/main.py:99
+msgid "The first update downloads about 50 lists and can take a minute."
+msgstr "A primeira atualização baixa cerca de 50 listas e pode levar um minuto."
+
+#: usr/share/pulsaros-hblock/main.py:101
+msgid "Only http:// and https:// addresses are supported."
+msgstr "Somente endereços http:// e https:// são compatíveis."
+
+#: usr/share/pulsaros-hblock/main.py:102
+msgid "Enter an address."
+msgstr "Digite um endereço."
+
+#: usr/share/pulsaros-hblock/main.py:103
+msgid "The address is too long."
+msgstr "O endereço é muito longo."
+
+#: usr/share/pulsaros-hblock/main.py:104
+msgid "The address cannot contain spaces."
+msgstr "O endereço não pode conter espaços."
+
+#: usr/share/pulsaros-hblock/main.py:105
+msgid "This is not a valid address."
+msgstr "Este endereço não é válido."
+
+#: usr/share/pulsaros-hblock/main.py:106
+msgid "Addresses with a user name or password are not accepted."
+msgstr "Endereços com nome de usuário ou senha não são aceitos."
+
+#: usr/share/pulsaros-hblock/main.py:107
+msgid "This list is already in your lists."
+msgstr "Esta lista já está entre as suas listas."
+
+#: usr/share/pulsaros-hblock/main.py:108
+msgid "Could not reach the server."
+msgstr "Não foi possível alcançar o servidor."
+
+#: usr/share/pulsaros-hblock/main.py:109
+msgid "The server took too long to answer."
+msgstr "O servidor demorou demais para responder."
+
+#: usr/share/pulsaros-hblock/main.py:110
+msgid "The list was not found (error 404)."
+msgstr "A lista não foi encontrada (erro 404)."
+
+#: usr/share/pulsaros-hblock/main.py:111 usr/share/pulsaros-hblock/main.py:167
+#, python-brace-format
+msgid "The server answered with error {code}."
+msgstr "O servidor respondeu com o erro {code}."
+
+#: usr/share/pulsaros-hblock/main.py:112
+msgid "The list is too big (over 80 MB)."
+msgstr "A lista é grande demais (mais de 80 MB)."
+
+#: usr/share/pulsaros-hblock/main.py:113
+msgid "This list uses Adblock syntax (||domain^), which hblock cannot read. Look for its hosts or domains version."
+msgstr "Esta lista usa sintaxe Adblock (||domínio^), que o hblock não consegue ler. Procure a versão dela em formato hosts ou de domínios."
+
+#: usr/share/pulsaros-hblock/main.py:114
+msgid "No domains were found in this list."
+msgstr "Nenhum domínio foi encontrado nesta lista."
+
+#: usr/share/pulsaros-hblock/main.py:115
+msgid "Enter a domain."
+msgstr "Digite um domínio."
+
+#: usr/share/pulsaros-hblock/main.py:116
+msgid "This is not a valid domain. Use only the name, for example ads.example.com."
+msgstr "Este domínio não é válido. Use apenas o nome, por exemplo ads.example.com."
+
+#: usr/share/pulsaros-hblock/main.py:117
+msgid "This domain is already in the list."
+msgstr "Este domínio já está na lista."
+
+#: usr/share/pulsaros-hblock/main.py:118
+msgid "Authorization was cancelled."
+msgstr "A autorização foi cancelada."
+
+#: usr/share/pulsaros-hblock/main.py:119
+msgid "The helper could not be found. Reinstall pulsaros-hblock."
+msgstr "O auxiliar não foi encontrado. Reinstale o pulsaros-hblock."
+
+#: usr/share/pulsaros-hblock/main.py:120
+msgid "hblock is not installed. Install the hblock package first."
+msgstr "O hblock não está instalado. Instale primeiro o pacote hblock."
+
+#: usr/share/pulsaros-hblock/main.py:121
+msgid "The operation took too long."
+msgstr "A operação demorou demais."
+
+#: usr/share/pulsaros-hblock/main.py:122
+msgid "Another operation is already running."
+msgstr "Outra operação já está em andamento."
+
+#: usr/share/pulsaros-hblock/main.py:123
+#, python-brace-format
+msgid "hblock failed: {detail}"
+msgstr "O hblock falhou: {detail}"
+
+#: usr/share/pulsaros-hblock/main.py:124
+msgid "hblock returned an unexpected result."
+msgstr "O hblock retornou um resultado inesperado."
+
+#: usr/share/pulsaros-hblock/main.py:125
+msgid "Protection is not on. Turn it on first."
+msgstr "A proteção não está ativada. Ative-a primeiro."
+
+#: usr/share/pulsaros-hblock/main.py:126
+#, python-brace-format
+msgid "Something unexpected went wrong: {detail}"
+msgstr "Algo inesperado deu errado: {detail}"
+
+#: usr/share/pulsaros-hblock/main.py:127
+msgid "Too many entries."
+msgstr "Entradas demais."
+
+#: usr/share/pulsaros-hblock/main.py:128
+msgid "The configuration is not valid."
+msgstr "A configuração não é válida."
+
+#: usr/share/pulsaros-hblock/main.py:129 usr/share/pulsaros-hblock/main.py:168
+#, python-brace-format
+msgid "Error: {code}"
+msgstr "Erro: {code}"

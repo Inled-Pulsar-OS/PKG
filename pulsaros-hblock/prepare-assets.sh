@@ -18,9 +18,11 @@ mkdir -p "$STAGE_DIR/usr/bin" \
 cp -f usr/bin/pulsaros-hblock "$STAGE_DIR/usr/bin/pulsaros-hblock"
 chmod 755 "$STAGE_DIR/usr/bin/pulsaros-hblock"
 
-# Root helper
-cp -f usr/lib/pulsaros-hblock/hblock-helper.sh "$STAGE_DIR/usr/lib/pulsaros-hblock/hblock-helper.sh"
-chmod 755 "$STAGE_DIR/usr/lib/pulsaros-hblock/hblock-helper.sh"
+# Root helper (run through pkexec) and its polkit policy
+cp -f usr/lib/pulsaros-hblock/hblock-helper "$STAGE_DIR/usr/lib/pulsaros-hblock/hblock-helper"
+chmod 755 "$STAGE_DIR/usr/lib/pulsaros-hblock/hblock-helper"
+mkdir -p "$STAGE_DIR/usr/share/polkit-1/actions"
+cp -f usr/share/polkit-1/actions/*.policy "$STAGE_DIR/usr/share/polkit-1/actions/"
 
 # App itself
 cp -rf usr/share/pulsaros-hblock/. "$STAGE_DIR/usr/share/pulsaros-hblock/"

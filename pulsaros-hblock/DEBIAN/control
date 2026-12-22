@@ -1,11 +1,11 @@
 Package: pulsaros-hblock
-Version: 1.0.9
+Version: 1.1.0
 Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, policykit-1 | polkitd | pkexec
+Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-webkit-6.0, policykit-1 | polkitd | pkexec
 Recommends: hblock
-Description: Visual switch and statistics for the hblock DNS ad-blocker
- Enable or disable hblock, trigger on-demand updates and inspect blocking
- statistics from a simple Libadwaita interface.
+Description: Visual switch, blocklists and statistics for the hblock ad-blocker
+ Turn hblock on or off, add and manage blocklists and allow/block rules,
+ update on demand and see real counts per list, from a single window.

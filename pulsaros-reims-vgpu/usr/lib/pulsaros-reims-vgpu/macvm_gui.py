@@ -9,6 +9,7 @@ creates new ones; the diagnosis runs by itself and only shows up when something
 fails, with its output kept in the settings.
 """
 
+import os
 import re
 import sys
 
@@ -375,7 +376,8 @@ class MacVmWindow(Adw.ApplicationWindow):
 
         def done(result):
             if isinstance(result, Exception):
-                self.toast(str(result))
+                self.toast(_("%(name)s did not start: %(reason)s") % {"name": name, "reason": backend.error_summary(str(result))})
+                self.show_logs(vm, serial=False)
             else:
                 self.toast(_("%s started") % name)
             self.refresh_vms()
@@ -526,7 +528,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         common.run_async(backend.doctor, done)
 
     def _report_doctor(self, status, output):
-        lines = (output or "").splitlines()
+        lines = backend.adapt_doctor((output or "").splitlines())
         if backend.is_bundled():
             # This copy has no git checkout behind it: it comes from the package.
             lines = [
@@ -684,6 +686,7 @@ class NewVmDialog:
         self.window = window
         self.versions = list(backend.FALLBACK_VERSIONS)
         self.graphics = backend.graphics_default()
+        self.local = backend.local_installers()
 
         self.stack = Gtk.Stack()
         self.stack.add_named(self._build_form(), "form")
@@ -736,8 +739,16 @@ class NewVmDialog:
 
         group = Adw.PreferencesGroup(
             title=_("macOS"),
-            description=_("reims-ctl downloads the installer from Apple and installs it."),
+            description=_(
+                "Use an installer that is already on this computer, or let reims-ctl "
+                "download one from Apple."
+            ),
         )
+        self.source_row = Adw.ComboRow(title=_("Installer"))
+        self._fill_sources()
+        self.source_row.connect("notify::selected", self._source_changed)
+        group.add(self.source_row)
+
         self.version_row = self._combo_row(
             _("Version"),
             _("the macOS that reims-ctl downloads from Apple and installs"),
@@ -762,6 +773,7 @@ class NewVmDialog:
             pass
         group.add(self.name_row)
         page.add(group)
+        self._source_changed()
 
         resources = Adw.PreferencesGroup(title=_("Resources"))
         self.cpus_row = self._spin_row(
@@ -831,6 +843,7 @@ class NewVmDialog:
         footer_box.append(self.create_button)
         footer.add(footer_box)
         page.add(footer)
+        self._source_changed()
         return page
 
     def _build_progress(self):
@@ -873,6 +886,111 @@ class NewVmDialog:
     def _back(self, *_args):
         self.stack.set_visible_child_name("form")
 
+    # ---- where the installer comes from
+    def _source_labels(self):
+        labels = [_("Download from Apple")]
+        for entry in self.local:
+            labels.append(
+                _("%(name)s \u2013 already downloaded, %(size)s")
+                % {"name": entry["label"] + (" " + _("offline") if entry["offline"] else " " + _("online")),
+                   "size": backend.format_bytes(entry["size"])}
+            )
+        labels.append(_("Choose a file\u2026"))
+        return labels
+
+    def _fill_sources(self, select=None):
+        self._filling = True
+        self.source_row.set_model(Gtk.StringList.new(self._source_labels()))
+        # Prefer what is already on disk: nothing to download.
+        if select is None:
+            select = 1 if self.local else 0
+        self.source_row.set_selected(select)
+        self._filling = False
+        self._last_source = select
+
+    def _installer_path(self):
+        """The chosen installer file, or None when it is to be downloaded."""
+        index = self.source_row.get_selected()
+        if 1 <= index <= len(self.local):
+            return self.local[index - 1]["path"]
+        return None
+
+    def _source_changed(self, *_args):
+        if getattr(self, "_filling", False):
+            return
+        index = self.source_row.get_selected()
+        if index == len(self.local) + 1:
+            # "Choose a file...": go back to the previous choice until a file is picked.
+            self._fill_sources(self._last_source)
+            self._choose_file()
+            return
+        self._last_source = index
+        path = self._installer_path()
+        self.version_row.set_visible(path is None)
+        self.offline_row.set_visible(path is None)
+        if path is None:
+            self.source_row.set_subtitle(
+                _("downloaded once and kept for the next VM; one already downloaded is reused")
+            )
+            return
+        entry = self.local[index - 1]
+        self.source_row.set_subtitle(
+            _("used where it is: nothing is downloaded or copied")
+        )
+        if hasattr(self, "name_row") and not self.name_row.get_text().strip():
+            self.name_row.set_text(self._free_name(backend.default_vm_name(path)))
+        if hasattr(self, "network_row") and entry["offline"]:
+            # An offline installer is best installed with no network, so it downloads no update.
+            self.network_row.set_active(False)
+
+    def _free_name(self, base):
+        taken = {vm.get("name") for vm in self.window.vms}
+        name, number = base, 2
+        while name in taken:
+            name = "%s-%d" % (base, number)
+            number += 1
+        return name
+
+    def _choose_file(self):
+        def picked(path):
+            entry = backend.installer_entry(path)
+            if not entry:
+                self.window.toast(_("That file cannot be read."))
+                return
+            for index, known in enumerate(self.local):
+                if known["path"] == entry["path"]:
+                    self._fill_sources(index + 1)
+                    self._source_changed()
+                    return
+            self.local.append(entry)
+            self._fill_sources(len(self.local))
+            self._source_changed()
+
+        if hasattr(Gtk, "FileDialog"):
+            dialog = Gtk.FileDialog(title=_("Choose a macOS installer"))
+            filters = Gio.ListStore.new(Gtk.FileFilter)
+            installer_filter = Gtk.FileFilter()
+            installer_filter.set_name(_("macOS installers (.img, .dmg)"))
+            for pattern in ("*.img", "*.dmg", "*.IMG", "*.DMG"):
+                installer_filter.add_pattern(pattern)
+            filters.append(installer_filter)
+            dialog.set_filters(filters)
+            start = backend.installers_dir()
+            if os.path.isdir(start):
+                dialog.set_initial_folder(Gio.File.new_for_path(start))
+
+            def finished(source, result):
+                try:
+                    chosen = source.open_finish(result)
+                except GLib.Error:
+                    return
+                if chosen and chosen.get_path():
+                    picked(chosen.get_path())
+
+            dialog.open(self.window, None, finished)
+        else:  # pragma: no cover - GTK older than 4.10
+            self.window.toast(_("Put the installer in %s and open this window again.") % backend.installers_dir())
+
     def _load_versions(self):
         def done(result):
             if isinstance(result, Exception):
@@ -896,7 +1014,11 @@ class NewVmDialog:
 
     def create_vm(self, *_args):
         version = self._selected_version()
-        name = self.name_row.get_text().strip() or version["slug"]
+        installer = self._installer_path()
+        if installer:
+            name = self.name_row.get_text().strip() or self._free_name(backend.default_vm_name(installer))
+        else:
+            name = self.name_row.get_text().strip() or version["slug"]
         if not name:
             self.window.toast(_("Name is required."))
             return
@@ -921,14 +1043,16 @@ class NewVmDialog:
             offline=self.offline_row.get_active(),
             start=self.start_row.get_active(),
             graphics=self.graphics,
+            installer=installer,
         )
 
         self.stack.set_visible_child_name("progress")
         self.progress_spinner.start()
         self.progress_label.set_text(_("Creating %s\u2026") % name)
-        self.progress_label.set_tooltip_text(
-            _("The installer is downloaded from Apple: this can take a while.")
-        )
+        if not installer:
+            self.progress_label.set_tooltip_text(
+                _("The installer is downloaded from Apple: this can take a while.")
+            )
         self.back_button.set_visible(False)
         common.set_text(self.progress_view, "")
 
@@ -942,7 +1066,10 @@ class NewVmDialog:
                 self.dialog.close()
                 self.window.refresh_vms()
                 return
-            self.progress_label.set_text(_("reims-ctl failed"))
+            reason = backend.error_summary(output)
+            self.progress_label.set_text(
+                _("Could not create the VM: %s") % reason if reason else _("reims-ctl failed")
+            )
             self.window.toast(_("reims-ctl failed"))
             if not output.strip():
                 common.append_line(self.progress_view, "reims-ctl exited with %s" % status)

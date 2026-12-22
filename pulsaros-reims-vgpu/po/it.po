@@ -9,10 +9,10 @@ msgstr ""
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Pulsar OS translators\n"
 "Language-Team: Spanish\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: it\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_common.py:30
@@ -29,489 +29,558 @@ msgstr "arrestata"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_common.py:138
 #: usr/lib/pulsaros-reims-vgpu/macvm_common.py:152
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:696
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1033
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:699
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1160
 msgid "Cancel"
 msgstr "Annulla"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:43
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:44
 msgid "reims-vgpu on the host's Vulkan driver, accelerated"
 msgstr "reims-vgpu sul driver Vulkan del computer, accelerata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:45
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:46
 msgid "QEMU's VMware SVGA: no acceleration on this computer, whose QEMU does not carry reims-vgpu's GPU device"
 msgstr "VMware SVGA di QEMU: nessuna accelerazione su questo computer, il cui QEMU non include il dispositivo GPU di reims-vgpu"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:58
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:59
 msgid "macOS decides it: with no driver for VMware SVGA the guest keeps the size it boots with"
 msgstr "lo decide macOS: senza driver per VMware SVGA l'ospite mantiene la dimensione con cui si avvia"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:61
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:62
 msgid "the size the window opens at; the guest follows the window"
 msgstr "la dimensione con cui si apre la finestra; l'ospite segue la finestra"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:66
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:67
 msgid "borderless fills the whole screen, with no title bar or borders (Ctrl+Alt+F leaves it)"
 msgstr "senza bordi occupa tutto lo schermo, senza barra del titolo né bordi (Ctrl+Alt+F per uscirne)"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:71
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:72
 msgid "the guest keeps its own size, so fullscreen scales the picture and may leave black bars"
 msgstr "l'ospite mantiene la propria dimensione, quindi lo schermo intero scala l'immagine e può lasciare bande nere"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:79
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:104
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1080
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:80
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:105
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1207
 msgid "MacOS"
 msgstr "MacOS"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:107
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:324
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:361
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:621
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:108
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:325
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:362
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:623
 msgid "Settings"
 msgstr "Impostazioni"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:112
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:113
 msgid "New VM"
 msgstr "Nuova VM"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:148
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:149
 msgid "The diagnosis found problems"
 msgstr "La diagnostica ha trovato problemi"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:151
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:152
 msgid "See details"
 msgstr "Vedi dettagli"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:171
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:172
 msgid "A newer reims engine is available"
 msgstr "È disponibile un motore reims più recente"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:174
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:175
 msgid "The engine in use is out of date compared with the official reims-vgpu repository."
 msgstr "Il motore in uso è obsoleto rispetto al repository ufficiale di reims-vgpu."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:182
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:183
 msgid "Later"
 msgstr "Più tardi"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:186
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:187
 msgid "Update engine"
 msgstr "Aggiorna il motore"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:211
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:212
 #, python-format
 msgid "Updating needs git, cargo and patch (missing: %s)"
 msgstr "L'aggiornamento richiede git, cargo e patch (mancano: %s)"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:215
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:216
 msgid "Updating the engine…"
 msgstr "Aggiornamento del motore…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:227
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:228
 msgid "Engine updated. New VM starts use it."
 msgstr "Motore aggiornato. Gli avvii successivi delle VM lo useranno."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:229
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:230
 msgid "Engine update failed; the current engine was kept"
 msgstr "Aggiornamento non riuscito; il motore attuale è stato mantenuto"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:239
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:240
 msgid "No virtual machines yet"
 msgstr "Nessuna macchina virtuale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:240
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:241
 msgid "Create a macOS virtual machine to get started."
 msgstr "Crea una macchina virtuale macOS per iniziare."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:242
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:243
 msgid "Create a virtual machine"
 msgstr "Crea una macchina virtuale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:254
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:255
 msgid "Virtual machines"
 msgstr "Macchine virtuali"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:255
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:256
 msgid "started and configured through reims-ctl"
 msgstr "avviate e configurate tramite reims-ctl"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:259
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:260
 msgid "Refresh"
 msgstr "Aggiorna"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:303
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:799
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1003
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:304
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:811
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1130
 msgid "Borderless fullscreen"
 msgstr "Schermo intero senza bordi"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:305
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:799
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1003
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:306
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:811
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1130
 msgid "Normal window"
 msgstr "Finestra normale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:317
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:318
 msgid "Start"
 msgstr "Avvia"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:317
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:318
 msgid "Stop"
 msgstr "Arresta"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:332
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:333
 msgid "More"
 msgstr "Altro"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:358
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:445
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:359
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:447
 msgid "QEMU log"
 msgstr "Registro di QEMU"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:359
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:445
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:360
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:447
 msgid "Serial console"
 msgstr "Console seriale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:360
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:462
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:361
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:464
 msgid "QEMU command"
 msgstr "Comando QEMU"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:363
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:364
 msgid "Power off now"
 msgstr "Spegni subito"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:364
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:365
 msgid "Delete…"
 msgstr "Elimina…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:374
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:375
 #, python-format
 msgid "Starting %s…"
 msgstr "Avvio di %s…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:380
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:379
+#, python-format
+msgid "%(name)s did not start: %(reason)s"
+msgstr "%(name)s non si è avviata: %(reason)s"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:382
 #, python-format
 msgid "%s started"
 msgstr "%s avviata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:387
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:389
 #, python-format
 msgid "Stopping %s…"
 msgstr "Arresto di %s…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:393
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:406
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:395
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:408
 #, python-format
 msgid "%s stopped"
 msgstr "%s arrestata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:413
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:415
 msgid "Power off now?"
 msgstr "Spegnere subito?"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:415
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:417
 msgid "The guest is powered off at once, as if the cable were pulled. Unsaved work in macOS is lost."
 msgstr "Il sistema ospite viene spento subito, come staccando la corrente. Il lavoro non salvato in macOS va perso."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:418
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:420
 msgid "Power off"
 msgstr "Spegni"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:430
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:432
 #, python-format
 msgid "%s deleted"
 msgstr "%s eliminata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:437
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:439
 #, python-format
 msgid "Delete “%s”?"
 msgstr "Eliminare «%s»?"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:438
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:440
 msgid "Its disk and settings are deleted too. This cannot be undone."
 msgstr "Vengono eliminati anche il disco e le impostazioni. L'operazione è irreversibile."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:439
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:441
 msgid "Delete"
 msgstr "Elimina"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:480
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:512
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:482
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:514
 msgid "reims-ctl is not installed"
 msgstr "reims-ctl non è installato"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:524
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:526
 msgid "Diagnosis finished"
 msgstr "Diagnostica completata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:533
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:535
 msgid "bundled with the app (updated with Pulsar OS)"
 msgstr "incluso con l'app (aggiornato con Pulsar OS)"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:546
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:643
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:646
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:548
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:645
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:648
 msgid "Running diagnosis…"
 msgstr "Diagnostica in corso…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:548
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:592
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:550
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:594
 msgid "Diagnosis not run yet"
 msgstr "Diagnostica non ancora eseguita"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:550
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:552
 msgid "Everything is ready: this computer can run macOS VMs."
 msgstr "Tutto pronto: questo computer può eseguire macchine virtuali macOS."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:552
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:554
 #, python-format
 msgid "%d check failed."
 msgid_plural "%d checks failed."
 msgstr[0] "%d controllo non riuscito."
 msgstr[1] "%d controlli non riusciti."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:553
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:555
 msgid "The diagnosis reported problems."
 msgstr "La diagnostica ha segnalato problemi."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:565
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:567
 msgid "The built-in reims-ctl is missing"
 msgstr "Manca il reims-ctl incluso"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:567
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:569
 msgid "reims-ctl and reims-util come inside this package, so nothing is downloaded at run time. If they do not appear, the installation is incomplete: reinstall MacOS from Pulsar Store."
 msgstr "reims-ctl e reims-util sono inclusi in questo pacchetto, quindi non viene scaricato nulla all'avvio. Se mancano, l'installazione è incompleta: reinstalla MacOS da Pulsar Store."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:577
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:579
 msgid "Search again"
 msgstr "Cerca di nuovo"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:586
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:588
 msgid "System diagnosis"
 msgstr "Diagnostica del sistema"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:588
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:590
 msgid "Checks that this computer can run macOS with graphics acceleration: KVM, Vulkan, the GPU, udmabuf, QEMU and reims-util."
 msgstr "Verifica che questo computer possa eseguire macOS con accelerazione grafica: KVM, Vulkan, la GPU, udmabuf, QEMU e reims-util."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:592
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:594
 msgid "Status"
 msgstr "Stato"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:595
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:650
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:597
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:652
 msgid "Run diagnosis"
 msgstr "Esegui diagnostica"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:603
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:605
 msgid "Output"
 msgstr "Risultato"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:613
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:615
 msgid "Engine"
 msgstr "Motore"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:616
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:787
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:618
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:799
 msgid "Graphics"
 msgstr "Grafica"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:637
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:639
 msgid "reims-ctl found"
 msgstr "reims-ctl trovato"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:695
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:698
 msgid "New virtual machine"
 msgstr "Nuova macchina virtuale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:738
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:741
 msgid "macOS"
 msgstr "macOS"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:739
-msgid "reims-ctl downloads the installer from Apple and installs it."
-msgstr "reims-ctl scarica il programma di installazione da Apple e lo installa."
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:743
+msgid "Use an installer that is already on this computer, or let reims-ctl download one from Apple."
+msgstr "Usa un programma di installazione già presente su questo computer, oppure lascia che reims-ctl ne scarichi uno da Apple."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:742
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:747
+msgid "Installer"
+msgstr "Programma di installazione"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:753
 msgid "Version"
 msgstr "Versione"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:743
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:754
 msgid "the macOS that reims-ctl downloads from Apple and installs"
 msgstr "il macOS che reims-ctl scarica da Apple e installa"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:750
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:761
 msgid "Offline installer"
 msgstr "Installatore offline"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:751
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:762
 msgid "one whole release (13 to 20 GB) that installs without a network"
 msgstr "una versione completa (13-20 GB) che si installa senza rete"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:755
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:766
 msgid "Name"
 msgstr "Nome"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:757
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:768
 msgid "letters, digits, - _ and . ; empty names it after the macOS version"
 msgstr "lettere, cifre, - _ e . ; vuoto la nomina dalla versione di macOS"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:766
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:973
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:778
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1100
 msgid "Resources"
 msgstr "Risorse"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:768
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:975
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:780
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1102
 msgid "CPU cores"
 msgstr "Core CPU"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:772
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:979
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:784
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1106
 msgid "Memory"
 msgstr "Memoria"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:773
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:980
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:785
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1107
 #, python-format
 msgid "in GB; this host has %d GB"
 msgstr "in GB; questo computer ha %d GB"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:781
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:793
 msgid "Disk size"
 msgstr "Dimensione disco"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:781
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:793
 msgid "in GB; it only takes what the guest writes"
 msgstr "in GB; occupa solo ciò che scrive l'ospite"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:786
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:993
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:798
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1120
 msgid "Display"
 msgstr "Schermo"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:791
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:995
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:803
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1122
 msgid "Resolution"
 msgstr "Risoluzione"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:797
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1001
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:809
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1128
 msgid "Window mode"
 msgstr "Modalità finestra"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:805
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1009
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:817
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1136
 msgid "Devices"
 msgstr "Dispositivi"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:807
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1011
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:819
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1138
 msgid "Audio"
 msgstr "Audio"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:807
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1011
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:819
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1138
 msgid "Sound and microphone in the guest"
 msgstr "Audio e microfono nell'ospite"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:812
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1016
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:824
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1143
 msgid "Network"
 msgstr "Rete"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:812
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1016
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:824
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1143
 msgid "user-mode networking (NAT)"
 msgstr "rete in modalità utente (NAT)"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:816
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:828
 msgid "Start it once created"
 msgstr "Avviarla appena creata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:826
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:838
 msgid "Create virtual machine"
 msgstr "Crea macchina virtuale"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:838
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:851
 msgid "Progress"
 msgstr "Avanzamento"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:858
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:871
 msgid "Details"
 msgstr "Dettagli"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:863
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:876
 msgid "Back"
 msgstr "Indietro"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:901
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:891
+msgid "Download from Apple"
+msgstr "Scarica da Apple"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:894
+#, python-format
+msgid "%(name)s – already downloaded, %(size)s"
+msgstr "%(name)s – già scaricato, %(size)s"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:895
+msgid "offline"
+msgstr "offline"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:895
+msgid "online"
+msgstr "online"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:898
+msgid "Choose a file…"
+msgstr "Scegli un file…"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:933
+msgid "downloaded once and kept for the next VM; one already downloaded is reused"
+msgstr "scaricato una volta e conservato per la prossima VM; se ne esiste già uno scaricato, viene riutilizzato"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:938
+msgid "used where it is: nothing is downloaded or copied"
+msgstr "usato dove si trova: non viene scaricato né copiato nulla"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:958
+msgid "That file cannot be read."
+msgstr "Impossibile leggere quel file."
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:970
+msgid "Choose a macOS installer"
+msgstr "Scegli un programma di installazione di macOS"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:973
+msgid "macOS installers (.img, .dmg)"
+msgstr "Programmi di installazione macOS (.img, .dmg)"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:992
+msgid "Put the installer in %s and open this window again."
+msgstr "Metti il programma di installazione in %s e riapri questa finestra."
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1023
 msgid "Name is required."
 msgstr "Il nome è obbligatorio."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:904
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1026
 msgid "The name can only hold letters, digits, - _ and ."
 msgstr "Il nome può contenere solo lettere, cifre, - _ e ."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:907
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1029
 msgid "A VM with that name already exists."
 msgstr "Esiste già una VM con questo nome."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:928
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1051
 #, python-format
 msgid "Creating %s…"
 msgstr "Creazione di %s…"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:930
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1054
 msgid "The installer is downloaded from Apple: this can take a while."
 msgstr "L'installatore viene scaricato da Apple: può richiedere tempo."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:941
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1065
 msgid "VM created"
 msgstr "VM creata"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:945
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:946
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1072
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1071
+#, python-format
+msgid "Could not create the VM: %s"
+msgstr "Impossibile creare la VM: %s"
+
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1071
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1073
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1199
 msgid "reims-ctl failed"
 msgstr "reims-ctl ha fallito"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1023
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1065
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1150
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1192
 msgid "Saved. They apply at the next start."
 msgstr "Salvato. Si applica al prossimo avvio."
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1030
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1157
 #, python-format
 msgid "Settings of %s"
 msgstr "Impostazioni di %s"
 
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1036
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1163
 msgid "Save"
 msgstr "Salva"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:240
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:276
 msgid "reims-ctl list failed"
 msgstr "reims-ctl list non è riuscito"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:244
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:280
 #, python-format
 msgid "unexpected output from reims-ctl list: %s"
 msgstr "output imprevisto di reims-ctl list: %s"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:317
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:366
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:405
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:368
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:418
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:459
 msgid "reims-ctl not found"
 msgstr "reims-ctl non trovato"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:320
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:371
 #, python-format
 msgid "reims-ctl %s failed"
 msgstr "reims-ctl %s non è riuscito"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:675
+#, python-format
+msgid "%s: not needed, this app creates x86-64 macOS VMs only"
+msgstr "%s: non necessario, questa app crea solo VM macOS x86-64"
+
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:681
+#, python-format
+msgid "using the system's QEMU (%s) through the adapter; reims-ctl's own build is not needed"
+msgstr "uso del QEMU di sistema (%s) tramite l'adattatore; quello di reims-ctl non serve"
 
 #: usr/share/applications/es.pulsaros.MacVM.desktop:3
 msgid "macOS Virtual Machines"
@@ -524,3 +593,6 @@ msgstr "Crea ed esegui macchine virtuali macOS con accelerazione grafica"
 #: usr/share/applications/es.pulsaros.MacVM.desktop:10
 msgid "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;virtual machine;"
 msgstr "Mac;VM;Virtuale;QEMU;reims;vgpu;Vulkan;Apple;macchina virtuale;"
+
+#~ msgid "reims-ctl downloads the installer from Apple and installs it."
+#~ msgstr "reims-ctl scarica il programma di installazione da Apple e lo installa."

@@ -12,6 +12,7 @@ the GTK interface never has to build shell strings itself.
 import gettext
 import json
 import os
+import re
 import shutil
 import subprocess
 
@@ -152,8 +153,43 @@ def child_env():
     if qemu and not accelerated_qemu():
         # Through the adapter, which spells reims-ctl's QEMU arguments the way the installed QEMU wants them.
         env["PULSAR_REAL_QEMU"] = qemu
-        env["REIMS_CTL_QEMU"] = QEMU_WRAPPER if os.access(QEMU_WRAPPER, os.X_OK) else qemu
+        shim = qemu_shim()
+        if shim:
+            env["REIMS_CTL_QEMU"] = shim
+        else:
+            env["REIMS_CTL_QEMU"] = QEMU_WRAPPER if os.access(QEMU_WRAPPER, os.X_OK) else qemu
     return env
+
+
+def qemu_shim():
+    """A directory shaped like reims-ctl's own QEMU install, built from the distro's QEMU.
+
+    reims-ctl looks for qemu-img (and the other QEMU tools) next to the QEMU binary it is given, and
+    fails with "<dir>/qemu-img is missing" otherwise. The adapter lives in this package's directory,
+    which has none of those, so creating a VM died right after the installer was downloaded. This
+    directory holds the adapter under the QEMU binary's name plus links to the distro's tools.
+    Returns the path of the x86-64 binary (the adapter), or None when it cannot be set up.
+    """
+    if not os.access(QEMU_WRAPPER, os.X_OK):
+        return None
+    directory = os.path.join(_data_home(), "pulsar-macvm", "qemu-shim")
+    try:
+        os.makedirs(directory, exist_ok=True)
+        links = {"qemu-system-x86_64": QEMU_WRAPPER}
+        for tool in ("qemu-img", "qemu-io", "qemu-nbd", "qemu-storage-daemon", "qemu-system-aarch64"):
+            found = shutil.which(tool)
+            if found:
+                links[tool] = found
+        for name, target in links.items():
+            link = os.path.join(directory, name)
+            if os.path.islink(link) and os.readlink(link) == target:
+                continue
+            if os.path.lexists(link):
+                os.remove(link)
+            os.symlink(target, link)
+        return os.path.join(directory, "qemu-system-x86_64")
+    except OSError:
+        return None
 
 
 def host_defaults():
@@ -257,6 +293,28 @@ def list_vms():
     return out
 
 
+def parse_version_list(text):
+    """The macOS versions in `reims-util online-installer list`: text rows `slug  name`, or JSON."""
+    parsed = []
+    text = text or ""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        data = None
+    if isinstance(data, dict):
+        data = data.get("result")
+    if isinstance(data, list):
+        for item in data:
+            if isinstance(item, dict) and item.get("slug"):
+                parsed.append({"slug": item["slug"], "name": item.get("name") or item["slug"]})
+        return parsed
+    for line in text.splitlines():
+        match = re.match(r"^([a-z0-9][a-z0-9.-]*)\s{2,}(\S.*)$", line.strip())
+        if match:
+            parsed.append({"slug": match.group(1), "name": match.group(2).strip()})
+    return parsed
+
+
 def versions():
     """macOS versions reims-util offers. Returns (list, note)."""
     note = None
@@ -265,14 +323,7 @@ def versions():
         try:
             result = run([util, "online-installer", "list"], timeout=120)
             if result.returncode == 0:
-                data = json.loads(result.stdout or "[]")
-                parsed = []
-                for item in data:
-                    if not isinstance(item, dict):
-                        continue
-                    slug = item.get("slug") or ""
-                    if slug:
-                        parsed.append({"slug": slug, "name": item.get("name") or slug})
+                parsed = parse_version_list(result.stdout)
                 if parsed:
                     return parsed, None
             else:
@@ -360,16 +411,19 @@ def create_command(
     offline=False,
     start=False,
     graphics=None,
+    installer=None,
 ):
     ctl = ctl_path()
     if not ctl:
         raise RuntimeError(_("reims-ctl not found"))
+    # An installer already on disk is used where it is (nothing is downloaded or copied);
+    # otherwise reims-ctl downloads it, reusing a file it finds in its installers folder.
+    source = ["--installer", installer] if installer else ["--macos", version]
     args = [
         ctl,
         "create",
         name,
-        "--macos",
-        version,
+        *source,
         "--cpus",
         str(cpus),
         "--memory",
@@ -384,7 +438,7 @@ def create_command(
     ]
     if graphics:
         args.extend(["--graphics", graphics])
-    if offline:
+    if offline and not installer:
         args.append("--offline")
     if start:
         args.append("--start")
@@ -502,3 +556,131 @@ def update_engine(on_line):
     else:
         shutil.rmtree(staging, ignore_errors=True)
     return status, "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- installers on disk
+INSTALLER_EXTENSIONS = (".img", ".dmg")
+
+
+def installers_dir():
+    """Where reims-ctl keeps the macOS installers it downloads."""
+    return os.path.join(_data_home(), "reims-ctl", "installers")
+
+
+def describe_installer(filename):
+    """(label, offline) for an installer file name, as reims-util names them."""
+    stem = os.path.splitext(filename)[0]
+    offline = "offline" in stem.lower()
+    match = re.match(r"^macOS-(.+?)-(\d+(?:\.\d+)*)-([0-9A-Za-z]+)-offline-installer$", stem)
+    if match:
+        return "macOS %s %s (%s)" % (match.group(1).replace("-", " "), match.group(2), match.group(3)), True
+    match = re.match(r"^macOS-(.+?)-(online|offline)-installer$", stem)
+    if match:
+        return "macOS %s" % match.group(1).replace("-", " "), match.group(2) == "offline"
+    return stem, offline
+
+
+def default_vm_name(path):
+    """A VM name from an installer's file name, such as tahoe or tahoe-26.7.4."""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    match = re.match(r"^macOS-(.+?)-(\d+(?:\.\d+)*)-[0-9A-Za-z]+-offline-installer$", stem)
+    if match:
+        raw = "%s-%s" % (match.group(1), match.group(2))
+    else:
+        match = re.match(r"^macOS-(.+?)-(?:online|offline)-installer$", stem)
+        raw = match.group(1) if match else stem
+    return re.sub(r"[^A-Za-z0-9_.-]+", "-", raw).strip("-").lower() or "macos"
+
+
+def installer_entry(path):
+    try:
+        size = os.path.getsize(path)
+    except OSError:
+        return None
+    label, offline = describe_installer(os.path.basename(path))
+    return {"path": path, "label": label, "offline": offline, "size": size}
+
+
+def local_installers():
+    """macOS installers already on this computer: reims-ctl's downloads and likewise-named files in Downloads.
+
+    Read only: nothing is moved, copied or deleted. Files still being downloaded (not named .img/.dmg)
+    are not listed. Offline installers come first, then by name (newest release last in the name sort,
+    so they are reversed to put it first).
+    """
+    found = []
+    seen = set()
+    candidates = []
+    directory = installers_dir()
+    try:
+        for name in os.listdir(directory):
+            candidates.append(os.path.join(directory, name))
+    except OSError:
+        pass
+    downloads = os.path.expanduser("~/Downloads")
+    try:
+        for name in os.listdir(downloads):
+            lowered = name.lower()
+            if any(word in lowered for word in ("installer", "basesystem", "installassistant", "macos")):
+                candidates.append(os.path.join(downloads, name))
+    except OSError:
+        pass
+    for path in candidates:
+        if not path.lower().endswith(INSTALLER_EXTENSIONS) or not os.path.isfile(path):
+            continue
+        real = os.path.realpath(path)
+        if real in seen:
+            continue
+        seen.add(real)
+        entry = installer_entry(path)
+        if entry and entry["size"] > 100 * 1024 * 1024:
+            found.append(entry)
+    found.sort(key=lambda e: e["label"], reverse=True)
+    found.sort(key=lambda e: not e["offline"])
+    return found
+
+
+def format_bytes(size):
+    value = float(size)
+    for unit in ("B", "KB", "MB", "GB"):
+        if value < 1000 or unit == "GB":
+            return ("%.1f %s" % (value, unit)) if unit in ("GB",) or value >= 10 else ("%d %s" % (value, unit))
+        value /= 1000
+    return "%d B" % size
+
+
+def error_summary(output, limit=300):
+    """The line of a failed command's output that says what went wrong."""
+    lines = [line.strip() for line in (output or "").splitlines() if line.strip()]
+    if not lines:
+        return ""
+    for line in reversed(lines):
+        low = line.lower()
+        if "error" in low or "failed" in low or "missing" in low or "cannot" in low or "refus" in low:
+            return line[:limit]
+    return lines[-1][:limit]
+
+
+# --------------------------------------------------------------------------- diagnosis
+# Doctor checks about things this app never uses: it creates x86-64 (q35) VMs only, with the
+# distro's QEMU, and gives no USB devices to a guest.
+def adapt_doctor(lines):
+    """Rewrite `reims-ctl doctor` lines so failures that do not apply to this app are not shown as failures."""
+    out = []
+    qemu_ok = system_qemu() is not None
+    for line in lines:
+        if line.startswith("FAIL arm64 bundle") or line.startswith("FAIL qemu for vmapple-arm64"):
+            out.append(
+                "--   "
+                + _("%s: not needed, this app creates x86-64 macOS VMs only")
+                % line.split(":", 1)[0][5:].strip()
+            )
+        elif line.startswith("FAIL qemu:") and qemu_ok and not accelerated_qemu():
+            out.append(
+                "ok   qemu: "
+                + _("using the system's QEMU (%s) through the adapter; reims-ctl's own build is not needed")
+                % system_qemu()
+            )
+        else:
+            out.append(line)
+    return out
