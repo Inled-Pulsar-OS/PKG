@@ -5,7 +5,17 @@
 #
 #, fuzzy
 msgid ""
-msgstr "Project-Id-Version: pulsaros-welcome\nReport-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\nPO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\nLast-Translator: FULL NAME <EMAIL@ADDRESS>\nLanguage-Team: LANGUAGE <LL@li.org>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: es\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr ""
+"Project-Id-Version: pulsaros-welcome\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "A gorgeous, translucent material design that flows across the UI. Depth, light, and refinement in every surface. Made by our contributor Angelo, expert in UI"
 msgstr "Un diseño de material translúcido y espectacular que fluye por toda la interfaz. Profundidad, luz y refinamiento en cada superficie. Creado por nuestro colaborador Angelo, experto en interfaces."
@@ -291,6 +301,10 @@ msgstr "Se abrirán las utilidades de instalación y recuperación de Pulsar OS.
 #: usr/share/pulsaros-welcome/src/modules/recovery/pages/index.tsx:50
 msgid "Continue without installing"
 msgstr "Continuar sin instalar"
+
+#: usr/share/pulsaros-welcome/src/modules/release/pages/index.tsx:32
+msgid "Enjoy it"
+msgstr "Disfrútalo"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:40
 msgid "Sayri, your Personal AI Assistant"
@@ -631,221 +645,221 @@ msgstr "Finalizar"
 msgid "Pulsar OS Welcome"
 msgstr "Bienvenida a Pulsar OS"
 
-#: usr/share/pulsaros/welcome_ootb.py:962
+#: usr/share/pulsaros/welcome_ootb.py:969
 msgid "Pulsar OS Setup Assistant"
 msgstr "Asistente de configuración de Pulsar OS"
 
-#: usr/share/pulsaros/welcome_ootb.py:1310
-#: usr/share/pulsaros/welcome_ootb.py:1371
+#: usr/share/pulsaros/welcome_ootb.py:1286
+#: usr/share/pulsaros/welcome_ootb.py:1347
 msgid "Express Setup"
 msgstr "Configuración rápida"
 
-#: usr/share/pulsaros/welcome_ootb.py:1314
-#: usr/share/pulsaros/welcome_ootb.py:1373
+#: usr/share/pulsaros/welcome_ootb.py:1290
+#: usr/share/pulsaros/welcome_ootb.py:1349
 msgid "Pulsar OS has configured these settings based on your location:"
 msgstr "Pulsar OS ha configurado estos ajustes según tu ubicación:"
 
-#: usr/share/pulsaros/welcome_ootb.py:1335
+#: usr/share/pulsaros/welcome_ootb.py:1311
 msgid "Edit"
 msgstr "Editar"
 
-#: usr/share/pulsaros/welcome_ootb.py:1348
-#: usr/share/pulsaros/welcome_ootb.py:1377
+#: usr/share/pulsaros/welcome_ootb.py:1324
+#: usr/share/pulsaros/welcome_ootb.py:1353
 msgid "Country / Region:"
 msgstr "País o región:"
 
-#: usr/share/pulsaros/welcome_ootb.py:1349
-#: usr/share/pulsaros/welcome_ootb.py:1379
+#: usr/share/pulsaros/welcome_ootb.py:1325
+#: usr/share/pulsaros/welcome_ootb.py:1355
 #: usr/share/pulsaros/welcome_ootb_beta.py:230
 msgid "Language:"
 msgstr "Idioma:"
 
-#: usr/share/pulsaros/welcome_ootb.py:1350
-#: usr/share/pulsaros/welcome_ootb.py:1381
+#: usr/share/pulsaros/welcome_ootb.py:1326
+#: usr/share/pulsaros/welcome_ootb.py:1357
 #: usr/share/pulsaros/welcome_ootb_beta.py:234
 msgid "Keyboard:"
 msgstr "Teclado:"
 
-#: usr/share/pulsaros/welcome_ootb.py:1351
-#: usr/share/pulsaros/welcome_ootb.py:1383
+#: usr/share/pulsaros/welcome_ootb.py:1327
+#: usr/share/pulsaros/welcome_ootb.py:1359
 msgid "Time Zone:"
 msgstr "Zona horaria:"
 
-#: usr/share/pulsaros/welcome_ootb.py:1360
-#: usr/share/pulsaros/welcome_ootb.py:1375
+#: usr/share/pulsaros/welcome_ootb.py:1336
+#: usr/share/pulsaros/welcome_ootb.py:1351
 msgid "Customize Settings"
 msgstr "Personalizar ajustes"
 
-#: usr/share/pulsaros/welcome_ootb.py:1415
+#: usr/share/pulsaros/welcome_ootb.py:1391
 msgid "Select Your Country or Region"
 msgstr "Selecciona tu país o región"
 
-#: usr/share/pulsaros/welcome_ootb.py:1420
+#: usr/share/pulsaros/welcome_ootb.py:1396
 msgid "Search..."
 msgstr "Buscar..."
 
-#: usr/share/pulsaros/welcome_ootb.py:1463
+#: usr/share/pulsaros/welcome_ootb.py:1439
 msgid "Select System Language"
 msgstr "Selecciona el idioma del sistema"
 
-#: usr/share/pulsaros/welcome_ootb.py:1468
+#: usr/share/pulsaros/welcome_ootb.py:1444
 msgid "Search language..."
 msgstr "Buscar idioma..."
 
-#: usr/share/pulsaros/welcome_ootb.py:1571
+#: usr/share/pulsaros/welcome_ootb.py:1547
 msgid "Wi-Fi Connection"
 msgstr "Conexión Wi-Fi"
 
-#: usr/share/pulsaros/welcome_ootb.py:1575
+#: usr/share/pulsaros/welcome_ootb.py:1551
 msgid "Connect to the internet to download language packages and system components."
 msgstr "Conéctate a internet para descargar paquetes de idioma y componentes del sistema."
 
-#: usr/share/pulsaros/welcome_ootb.py:1583
+#: usr/share/pulsaros/welcome_ootb.py:1559
 msgid "Checking network status..."
 msgstr "Comprobando el estado de la red..."
 
-#: usr/share/pulsaros/welcome_ootb.py:1596
+#: usr/share/pulsaros/welcome_ootb.py:1572
 msgid "Open Wi-Fi Settings"
 msgstr "Abrir ajustes de Wi-Fi"
 
-#: usr/share/pulsaros/welcome_ootb.py:1607
+#: usr/share/pulsaros/welcome_ootb.py:1583
 msgid "Check connection status"
 msgstr "Comprobar el estado de la conexión"
 
-#: usr/share/pulsaros/welcome_ootb.py:1614
+#: usr/share/pulsaros/welcome_ootb.py:1590
 msgid "Configure your network in GNOME Settings and click Continue."
 msgstr "Configura tu red en los Ajustes de GNOME y pulsa Continuar."
 
-#: usr/share/pulsaros/welcome_ootb.py:1643
+#: usr/share/pulsaros/welcome_ootb.py:1619
 msgid "Ethernet"
 msgstr "Ethernet"
 
-#: usr/share/pulsaros/welcome_ootb.py:1645
+#: usr/share/pulsaros/welcome_ootb.py:1621
 #, python-brace-format
 msgid "✓ Connected to {name} ({connection_type})"
 msgstr "✓ Conectado a {name} ({connection_type})"
 
-#: usr/share/pulsaros/welcome_ootb.py:1649
+#: usr/share/pulsaros/welcome_ootb.py:1625
 msgid "Not connected — You can connect via Settings or skip"
 msgstr "Sin conexión: puedes conectarte desde Ajustes u omitir este paso"
 
-#: usr/share/pulsaros/welcome_ootb.py:1665
+#: usr/share/pulsaros/welcome_ootb.py:1641
 msgid "Keyboard Layout"
 msgstr "Distribución del teclado"
 
-#: usr/share/pulsaros/welcome_ootb.py:1670
+#: usr/share/pulsaros/welcome_ootb.py:1646
 msgid "Search keyboard..."
 msgstr "Buscar teclado..."
 
-#: usr/share/pulsaros/welcome_ootb.py:1735
+#: usr/share/pulsaros/welcome_ootb.py:1711
 msgid "Time Zone"
 msgstr "Zona horaria"
 
-#: usr/share/pulsaros/welcome_ootb.py:1740
+#: usr/share/pulsaros/welcome_ootb.py:1716
 msgid "Search timezone..."
 msgstr "Buscar zona horaria..."
 
-#: usr/share/pulsaros/welcome_ootb.py:1807
+#: usr/share/pulsaros/welcome_ootb.py:1783
 msgid "Create a Pulsar Account"
 msgstr "Crea una cuenta de Pulsar"
 
-#: usr/share/pulsaros/welcome_ootb.py:1811
+#: usr/share/pulsaros/welcome_ootb.py:1787
 msgid "The password you create here will be used to log in to this computer."
 msgstr "La contraseña que crees aquí se usará para iniciar sesión en este equipo."
 
-#: usr/share/pulsaros/welcome_ootb.py:1872
+#: usr/share/pulsaros/welcome_ootb.py:1848
 msgid "Full name"
 msgstr "Nombre completo"
 
-#: usr/share/pulsaros/welcome_ootb.py:1876
+#: usr/share/pulsaros/welcome_ootb.py:1852
 msgid "Account name"
 msgstr "Nombre de la cuenta"
 
-#: usr/share/pulsaros/welcome_ootb.py:1876
+#: usr/share/pulsaros/welcome_ootb.py:1852
 msgid "This will be the name of your home folder."
 msgstr "Este será el nombre de tu carpeta personal."
 
-#: usr/share/pulsaros/welcome_ootb.py:1880
+#: usr/share/pulsaros/welcome_ootb.py:1856
 msgid "Password"
 msgstr "Contraseña"
 
-#: usr/share/pulsaros/welcome_ootb.py:1884
+#: usr/share/pulsaros/welcome_ootb.py:1860
 msgid "Verify"
 msgstr "Verificar"
 
-#: usr/share/pulsaros/welcome_ootb.py:1894
+#: usr/share/pulsaros/welcome_ootb.py:1870
 msgid "Hint"
 msgstr "Pista"
 
-#: usr/share/pulsaros/welcome_ootb.py:1914
+#: usr/share/pulsaros/welcome_ootb.py:1890
 msgid "Passwords do not match"
 msgstr "Las contraseñas no coinciden"
 
-#: usr/share/pulsaros/welcome_ootb.py:1916
+#: usr/share/pulsaros/welcome_ootb.py:1892
 msgid "Password must be at least 4 characters"
 msgstr "La contraseña debe tener al menos 4 caracteres"
 
-#: usr/share/pulsaros/welcome_ootb.py:1918
+#: usr/share/pulsaros/welcome_ootb.py:1894
 msgid "Passwords match"
 msgstr "Las contraseñas coinciden"
 
-#: usr/share/pulsaros/welcome_ootb.py:1954
+#: usr/share/pulsaros/welcome_ootb.py:1930
 msgid "Touch ID"
 msgstr "Huella dactilar"
 
-#: usr/share/pulsaros/welcome_ootb.py:1958
+#: usr/share/pulsaros/welcome_ootb.py:1934
 msgid "Use your fingerprint to unlock your device and authorize system tasks quickly and securely."
 msgstr "Usa tu huella dactilar para desbloquear tu equipo y autorizar tareas del sistema de forma rápida y segura."
 
-#: usr/share/pulsaros/welcome_ootb.py:1978
+#: usr/share/pulsaros/welcome_ootb.py:1954
 msgid "Place your finger on the sensor when you start setup."
 msgstr "Coloca tu dedo en el sensor cuando inicies la configuración."
 
-#: usr/share/pulsaros/welcome_ootb.py:1994
+#: usr/share/pulsaros/welcome_ootb.py:1970
 msgid "Set Up Touch ID"
 msgstr "Configurar huella dactilar"
 
-#: usr/share/pulsaros/welcome_ootb.py:1999
-#: usr/share/pulsaros/welcome_ootb.py:2228
+#: usr/share/pulsaros/welcome_ootb.py:1975
+#: usr/share/pulsaros/welcome_ootb.py:2204
 msgid "Set Up Later"
 msgstr "Configurar más tarde"
 
-#: usr/share/pulsaros/welcome_ootb.py:2014
-#: usr/share/pulsaros/welcome_ootb.py:2054
+#: usr/share/pulsaros/welcome_ootb.py:1990
+#: usr/share/pulsaros/welcome_ootb.py:2030
 msgid "Place your finger on the sensor..."
 msgstr "Coloca tu dedo en el sensor..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2034
+#: usr/share/pulsaros/welcome_ootb.py:2010
 msgid "Lift your finger and place it again..."
 msgstr "Levanta el dedo y vuelve a colocarlo..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2058
+#: usr/share/pulsaros/welcome_ootb.py:2034
 msgid "Lift and place your finger again"
 msgstr "Levanta el dedo y vuelve a colocarlo"
 
-#: usr/share/pulsaros/welcome_ootb.py:2070
+#: usr/share/pulsaros/welcome_ootb.py:2046
 msgid "Reposition your finger firmly..."
 msgstr "Vuelve a colocar el dedo firmemente..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2080
+#: usr/share/pulsaros/welcome_ootb.py:2056
 msgid "Keep your finger longer on the sensor..."
 msgstr "Mantén el dedo más tiempo..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2090
+#: usr/share/pulsaros/welcome_ootb.py:2066
 msgid "Center your finger on the sensor..."
 msgstr "Centra tu dedo en el sensor..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2101
+#: usr/share/pulsaros/welcome_ootb.py:2077
 msgid "Touch ID configured successfully!"
 msgstr "¡Touch ID configurado con éxito!"
 
-#: usr/share/pulsaros/welcome_ootb.py:2129
+#: usr/share/pulsaros/welcome_ootb.py:2105
 msgid "Touch ID configured successfully"
 msgstr "Touch ID configurado con éxito"
 
-#: usr/share/pulsaros/welcome_ootb.py:2131
-#: usr/share/pulsaros/welcome_ootb.py:2278
-#: usr/share/pulsaros/welcome_ootb.py:2352
+#: usr/share/pulsaros/welcome_ootb.py:2107
+#: usr/share/pulsaros/welcome_ootb.py:2254
+#: usr/share/pulsaros/welcome_ootb.py:2328
 #: usr/share/pulsaros/welcome_ootb_beta.py:242
 #: usr/share/pulsaros/welcome_ootb_beta.py:268
 #: usr/share/pulsaros/welcome_ootb_beta.py:302
@@ -853,237 +867,251 @@ msgstr "Touch ID configurado con éxito"
 msgid "Continue"
 msgstr "Continuar"
 
-#: usr/share/pulsaros/welcome_ootb.py:2146
+#: usr/share/pulsaros/welcome_ootb.py:2122
 msgid "Could not complete fingerprint registration. You can retry or set up later."
 msgstr "No se pudo completar el registro de huella dactilar. Puedes reintentar o configurar más tarde."
 
-#: usr/share/pulsaros/welcome_ootb.py:2183
+#: usr/share/pulsaros/welcome_ootb.py:2159
 msgid "Face ID"
 msgstr "Reconocimiento facial"
 
-#: usr/share/pulsaros/welcome_ootb.py:2187
+#: usr/share/pulsaros/welcome_ootb.py:2163
 msgid "Log in and unlock your Pulsar OS instantly just by looking at the screen."
 msgstr "Inicia sesión y desbloquea tu Pulsar OS al instante con solo mirar a la pantalla."
 
-#: usr/share/pulsaros/welcome_ootb.py:2207
+#: usr/share/pulsaros/welcome_ootb.py:2183
 msgid "Center your face in front of the screen with good lighting."
 msgstr "Centra tu rostro frente a la pantalla con iluminación adecuada."
 
-#: usr/share/pulsaros/welcome_ootb.py:2223
+#: usr/share/pulsaros/welcome_ootb.py:2199
 msgid "Set Up Face ID"
 msgstr "Configurar reconocimiento facial"
 
-#: usr/share/pulsaros/welcome_ootb.py:2244
+#: usr/share/pulsaros/welcome_ootb.py:2220
 msgid "Looking at camera. Keep your face centered..."
 msgstr "Mirando a la cámara. Mantén el rostro centrado..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2253
+#: usr/share/pulsaros/welcome_ootb.py:2229
 msgid "Analyzing facial features..."
 msgstr "Analizando rasgos faciales..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2276
+#: usr/share/pulsaros/welcome_ootb.py:2252
 msgid "Face ID configured successfully"
 msgstr "Face ID configurado con éxito"
 
-#: usr/share/pulsaros/welcome_ootb.py:2285
+#: usr/share/pulsaros/welcome_ootb.py:2261
 msgid "Could not detect face clearly. Try with better lighting."
 msgstr "No se pudo detectar el rostro con claridad. Intenta con más iluminación."
 
-#: usr/share/pulsaros/welcome_ootb.py:2305
+#: usr/share/pulsaros/welcome_ootb.py:2281
 msgid "Presence Detection"
 msgstr "Detección de presencia"
 
-#: usr/share/pulsaros/welcome_ootb.py:2309
+#: usr/share/pulsaros/welcome_ootb.py:2285
 msgid "Protect your privacy by automatically locking your computer when you walk away from the screen."
 msgstr "Protege tu privacidad bloqueando el equipo automáticamente cuando te alejes de la pantalla."
 
-#: usr/share/pulsaros/welcome_ootb.py:2321
+#: usr/share/pulsaros/welcome_ootb.py:2297
 msgid "Auto-lock on absence"
 msgstr "Bloqueo automático al alejarse"
 
-#: usr/share/pulsaros/welcome_ootb.py:2322
+#: usr/share/pulsaros/welcome_ootb.py:2298
 msgid "Lock screen when not in front of the computer"
 msgstr "Bloquear la pantalla cuando te alejes del equipo"
 
-#: usr/share/pulsaros/welcome_ootb.py:2327
+#: usr/share/pulsaros/welcome_ootb.py:2303
 msgid "Lock timeout"
 msgstr "Tiempo de espera"
 
-#: usr/share/pulsaros/welcome_ootb.py:2328
+#: usr/share/pulsaros/welcome_ootb.py:2304
 msgid "Time of absence before locking"
 msgstr "Tiempo de ausencia antes de bloquear"
 
-#: usr/share/pulsaros/welcome_ootb.py:2330
+#: usr/share/pulsaros/welcome_ootb.py:2306
 msgid "15 seconds (High security)"
 msgstr "15 segundos (Máxima seguridad)"
 
-#: usr/share/pulsaros/welcome_ootb.py:2331
+#: usr/share/pulsaros/welcome_ootb.py:2307
 msgid "30 seconds (Recommended)"
 msgstr "30 segundos (Recomendado)"
 
-#: usr/share/pulsaros/welcome_ootb.py:2332
+#: usr/share/pulsaros/welcome_ootb.py:2308
 msgid "1 minute"
 msgstr "1 minuto"
 
-#: usr/share/pulsaros/welcome_ootb.py:2333
+#: usr/share/pulsaros/welcome_ootb.py:2309
 msgid "2 minutes"
 msgstr "2 minutos"
 
-#: usr/share/pulsaros/welcome_ootb.py:2342
+#: usr/share/pulsaros/welcome_ootb.py:2318
 msgid "Processing is 100% on-device and private. You can change this later in Settings."
 msgstr "El procesamiento es 100% local y privado. Puedes cambiarlo más adelante en Ajustes."
 
-#: usr/share/pulsaros/welcome_ootb.py:2380
+#: usr/share/pulsaros/welcome_ootb.py:2356
 msgid "Choose Your Look"
 msgstr "Elige tu aspecto"
 
-#: usr/share/pulsaros/welcome_ootb.py:2384
+#: usr/share/pulsaros/welcome_ootb.py:2360
 msgid "Select an appearance style for Pulsar OS."
 msgstr "Selecciona un estilo de apariencia para Pulsar OS."
 
-#: usr/share/pulsaros/welcome_ootb.py:2405
+#: usr/share/pulsaros/welcome_ootb.py:2381
 msgid "Dark"
 msgstr "Oscuro"
 
-#: usr/share/pulsaros/welcome_ootb.py:2409
+#: usr/share/pulsaros/welcome_ootb.py:2385
 msgid "(Recommended)"
 msgstr "(Recomendado)"
 
-#: usr/share/pulsaros/welcome_ootb.py:2428
+#: usr/share/pulsaros/welcome_ootb.py:2404
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
-#: usr/share/pulsaros/welcome_ootb.py:2432
+#: usr/share/pulsaros/welcome_ootb.py:2408
 msgid "(Dark + Glass)"
 msgstr "(Oscuro + cristal)"
 
-#: usr/share/pulsaros/welcome_ootb.py:2451
+#: usr/share/pulsaros/welcome_ootb.py:2427
 msgid "Light"
 msgstr "Claro"
 
-#: usr/share/pulsaros/welcome_ootb.py:2602
+#: usr/share/pulsaros/welcome_ootb.py:2578
 msgid "Configuring your system..."
 msgstr "Configurando tu sistema..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2607
+#: usr/share/pulsaros/welcome_ootb.py:2583
 msgid "Please wait while Pulsar OS sets up your user account and system files."
 msgstr "Espera mientras Pulsar OS prepara tu cuenta de usuario y los archivos del sistema."
 
-#: usr/share/pulsaros/welcome_ootb.py:2623
-#: usr/share/pulsaros/welcome_ootb.py:3116
+#: usr/share/pulsaros/welcome_ootb.py:2599
+#: usr/share/pulsaros/welcome_ootb.py:3092
 msgid "Starting configuration..."
 msgstr "Iniciando la configuración..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2633
-#: usr/share/pulsaros/welcome_ootb.py:2670
+#: usr/share/pulsaros/welcome_ootb.py:2609
+#: usr/share/pulsaros/welcome_ootb.py:2646
 msgid "Show Configuration Log"
 msgstr "Mostrar registro de configuración"
 
-#: usr/share/pulsaros/welcome_ootb.py:2670
+#: usr/share/pulsaros/welcome_ootb.py:2646
 msgid "Hide Configuration Log"
 msgstr "Ocultar registro de configuración"
 
-#: usr/share/pulsaros/welcome_ootb.py:2705
+#: usr/share/pulsaros/welcome_ootb.py:2681
 msgid "All Set"
 msgstr "Todo listo"
 
-#: usr/share/pulsaros/welcome_ootb.py:2709
+#: usr/share/pulsaros/welcome_ootb.py:2685
 msgid "Your computer is ready to use."
 msgstr "Tu equipo está listo para usarse."
 
-#: usr/share/pulsaros/welcome_ootb.py:2714
+#: usr/share/pulsaros/welcome_ootb.py:2690
 msgid "Restart Now"
 msgstr "Reiniciar ahora"
 
-#: usr/share/pulsaros/welcome_ootb.py:2731
-#: usr/share/pulsaros/welcome_ootb.py:2833
-#: usr/share/pulsaros/welcome_ootb.py:2836
+#: usr/share/pulsaros/welcome_ootb.py:2707
+#: usr/share/pulsaros/welcome_ootb.py:2809
+#: usr/share/pulsaros/welcome_ootb.py:2812
 msgid "Copy Setup Log"
 msgstr "Copiar registro"
 
-#: usr/share/pulsaros/welcome_ootb.py:2736
-#: usr/share/pulsaros/welcome_ootb.py:2799
+#: usr/share/pulsaros/welcome_ootb.py:2712
+#: usr/share/pulsaros/welcome_ootb.py:2775
 msgid "Optimize Drivers"
 msgstr "Optimizar drivers"
 
-#: usr/share/pulsaros/welcome_ootb.py:2737
+#: usr/share/pulsaros/welcome_ootb.py:2713
 msgid "Remove unused GPU drivers and CPU microcode to free disk space"
 msgstr "Elimina drivers de GPU y microcódigo de CPU no usados en este equipo"
 
-#: usr/share/pulsaros/welcome_ootb.py:2748
+#: usr/share/pulsaros/welcome_ootb.py:2724
 msgid "Optimizing..."
 msgstr "Optimizando..."
 
-#: usr/share/pulsaros/welcome_ootb.py:2797
+#: usr/share/pulsaros/welcome_ootb.py:2773
 msgid "✓ Drivers optimized"
 msgstr "✓ Drivers optimizados"
 
-#: usr/share/pulsaros/welcome_ootb.py:2832
+#: usr/share/pulsaros/welcome_ootb.py:2808
 msgid "Copied!"
 msgstr "¡Copiado!"
 
-#: usr/share/pulsaros/welcome_ootb.py:2835
+#: usr/share/pulsaros/welcome_ootb.py:2811
 msgid "No logs found"
 msgstr "No se encontraron registros"
 
-#: usr/share/pulsaros/welcome_ootb.py:2848
+#: usr/share/pulsaros/welcome_ootb.py:2824
 #, python-brace-format
 msgid "Error reading log: {error}"
 msgstr "Error al leer el registro: {error}"
 
-#: usr/share/pulsaros/welcome_ootb.py:2850
+#: usr/share/pulsaros/welcome_ootb.py:2826
 msgid "Log file not found."
 msgstr "No se encontró el archivo de registro."
 
-#: usr/share/pulsaros/welcome_ootb.py:2933
+#: usr/share/pulsaros/welcome_ootb.py:2909
 msgid "Setup Error"
 msgstr "Error de configuración"
 
-#: usr/share/pulsaros/welcome_ootb.py:2936
+#: usr/share/pulsaros/welcome_ootb.py:2912
 msgid "OK"
 msgstr "Aceptar"
 
-#: usr/share/pulsaros/welcome_ootb.py:2937
+#: usr/share/pulsaros/welcome_ootb.py:2913
 msgid "View Log"
 msgstr "Ver registro"
 
-#: usr/share/pulsaros/welcome_ootb.py:3057
+#: usr/share/pulsaros/welcome_ootb.py:3033
 msgid "All fields are required."
 msgstr "Todos los campos son obligatorios."
 
-#: usr/share/pulsaros/welcome_ootb.py:3060
+#: usr/share/pulsaros/welcome_ootb.py:3036
 msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
-#: usr/share/pulsaros/welcome_ootb.py:3063
+#: usr/share/pulsaros/welcome_ootb.py:3039
 msgid "Account name must be 3-16 characters and alphanumeric."
 msgstr "El nombre de la cuenta debe tener de 3 a 16 caracteres alfanuméricos."
 
-#: usr/share/pulsaros/welcome_ootb.py:3749
+#: usr/share/pulsaros/welcome_ootb.py:3725
 msgid "Configuration complete!"
 msgstr "¡Configuración completada!"
 
-#: usr/share/pulsaros/welcome_ootb.py:3761
+#: usr/share/pulsaros/welcome_ootb.py:3737
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Error: {error}"
 
-#: usr/share/pulsaros/welcome_ootb.py:3871
-#: usr/share/pulsaros/welcome_ootb.py:3875
+#: usr/share/pulsaros/welcome_ootb.py:3847
+#: usr/share/pulsaros/welcome_ootb.py:3851
 #, python-brace-format
-msgid "Error during cleanup:\n{error}"
-msgstr "Error durante la limpieza:\n{error}"
+msgid ""
+"Error during cleanup:\n"
+"{error}"
+msgstr ""
+"Error durante la limpieza:\n"
+"{error}"
 
-#: usr/share/pulsaros/welcome_ootb.py:3903
+#: usr/share/pulsaros/welcome_ootb.py:3879
 msgid "Initialization Error"
 msgstr "Error de inicialización"
 
-#: usr/share/pulsaros/welcome_ootb.py:3904
+#: usr/share/pulsaros/welcome_ootb.py:3880
 #, python-brace-format
-msgid "Failed to start Pulsar OS Setup Assistant:\n\n{error}\n\nThis setup cannot continue."
-msgstr "No se pudo iniciar el Asistente de configuración de Pulsar OS:\n\n{error}\n\nLa configuración no puede continuar."
+msgid ""
+"Failed to start Pulsar OS Setup Assistant:\n"
+"\n"
+"{error}\n"
+"\n"
+"This setup cannot continue."
+msgstr ""
+"No se pudo iniciar el Asistente de configuración de Pulsar OS:\n"
+"\n"
+"{error}\n"
+"\n"
+"La configuración no puede continuar."
 
-#: usr/share/pulsaros/welcome_ootb.py:3906
+#: usr/share/pulsaros/welcome_ootb.py:3882
 msgid "Exit"
 msgstr "Salir"
 

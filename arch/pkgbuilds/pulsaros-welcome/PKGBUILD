@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-welcome
 pkgver=2.0.6
-pkgrel=7
+pkgrel=8
 pkgdesc="Welcome and onboarding app for Pulsar OS (Tauri + Python fallback)"
 arch=(any)
 url="https://inled.es"
@@ -24,7 +24,12 @@ prepare() {
     for _sub in bin lib share/applications share/icons share/pulsaros; do
         [ -e "$_src/usr/$_sub" ] && mkdir -p "$srcdir/staging/usr/$(dirname "$_sub")" && cp -a "$_src/usr/$_sub" "$srcdir/staging/usr/$_sub"
     done
-    if [ -x "$_src/usr/lib/pulsaros-welcome/pulsaros-welcome" ] && [ -f "$_src/usr/lib/pulsaros-welcome/RELEASE_BUILD" ]; then
+    # The Tauri binary embeds the React frontend: reuse the committed binary only when
+    # nothing in the frontend sources is newer than it (otherwise it would ship a stale UI).
+    _bin="$_src/usr/lib/pulsaros-welcome/pulsaros-welcome"
+    _ui="$_src/usr/share/pulsaros-welcome"
+    if [ -x "$_bin" ] && [ -f "$_src/usr/lib/pulsaros-welcome/RELEASE_BUILD" ] \
+       && [ -z "$(find "$_ui/src" "$_ui/public" "$_ui/index.html" "$_ui/src-tauri/src" -type f -newer "$_bin" -not -path '*/i18n/*' 2>/dev/null | head -1)" ]; then
         PULSAR_WELCOME_SKIP_BUILD=1 bash prepare-assets.sh "$srcdir/staging"
     else
         bash prepare-assets.sh "$srcdir/staging"

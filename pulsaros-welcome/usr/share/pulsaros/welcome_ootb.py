@@ -869,6 +869,16 @@ def detect_system_defaults():
             if len(part) == 2:
                 alpha2 = part.upper()
 
+    # Keyboard layout -> country, only for layouts that name a single country.
+    # 'us' (the installer default) and 'latam' (many countries) say nothing, so they are skipped.
+    if not alpha2 and system_layout:
+        layout_to_cc = {
+            'es': 'ES', 'fr': 'FR', 'de': 'DE', 'it': 'IT', 'pt': 'PT', 'br': 'BR', 'gb': 'GB',
+            'be': 'BE', 'nl': 'NL', 'se': 'SE', 'no': 'NO', 'dk': 'DK', 'fi': 'FI', 'pl': 'PL',
+            'cz': 'CZ', 'ru': 'RU', 'jp': 'JP', 'tr': 'TR', 'gr': 'GR', 'hu': 'HU', 'ro': 'RO',
+        }
+        alpha2 = layout_to_cc.get(system_layout.split(',')[0].strip())
+
     # 6. Map alpha2 to Country Name in iso_3166-1.json
     if alpha2:
         try:
@@ -909,26 +919,23 @@ def detect_system_defaults():
     else:
         final_locale = system_locale if system_locale else (c_def.get('locale') or 'en_US.UTF-8')
 
-    # Success condition: Must have reliable online GeoIP or non-UTC system timezone + concrete country
-    is_success = bool((online_success or (tz and tz != 'UTC')) and country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
+    # Success condition: a real signal (GeoIP, non-UTC time zone, or a country-specific
+    # locale / keyboard layout / Wi-Fi regulatory domain, i.e. alpha2 found) + a concrete country
+    is_success = bool((online_success or (tz and tz != 'UTC') or alpha2) and country and final_tz and final_tz != 'UTC' and final_layout and final_locale)
 
-    # Offline / VM fallback: never skip Express Setup. Use sensible presets (editable by the user)
-    # and let the UI refine them in the background once GeoIP becomes reachable.
-    is_fallback = False
+    # Without a reliable signal (no network, UTC time zone, default locale and
+    # keyboard) the country is NOT guessed: Express Setup is skipped and the user
+    # picks the country on the (searchable) country page. The neutral values below
+    # only keep the later pages working; picking a country overwrites them.
     if not is_success:
-        is_fallback = True
-        fb_code = alpha2 if alpha2 in country_defaults else 'US'
-        fb = country_defaults[fb_code]
-        alpha2 = fb_code
-        country = country or fb['name']
-        final_tz = final_tz if (final_tz and final_tz != 'UTC') else fb['tz']
-        final_layout = final_layout or fb['layout']
-        final_locale = final_locale or fb['locale']
-        is_success = True
+        country = None
+        alpha2 = None
+        final_tz = final_tz if (final_tz and final_tz != 'UTC') else 'UTC'
+        final_layout = final_layout or 'us'
+        final_locale = final_locale or 'en_US.UTF-8'
 
     return {
         'success': is_success,
-        'fallback': is_fallback,
         'country': country,
         'country_code': alpha2,
         'timezone': final_tz,
@@ -1111,8 +1118,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         if self.detection_successful:
             self.update_quick_setup_summary()
             self.stack.set_visible_child_name("quick_setup")
-            if self.defaults.get('fallback'):
-                self._start_express_refinement()
         else:
             self.stack.set_visible_child_name("country_select")
             # Retry GeoIP detection briefly in background in case Wi-Fi/DHCP finished after launch
@@ -1149,35 +1154,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Connect stack changes to dynamically update button sensitivity & states
         self.stack.connect("notify::visible-child-name", lambda *args: self.update_nav_buttons())
         self.update_nav_buttons()
-
-    def _start_express_refinement(self):
-        """Offline fallback was used: keep retrying GeoIP and refresh the Express card
-        until the user touches it or detection succeeds (up to ~2 minutes)."""
-        def _worker():
-            for _ in range(24):
-                time.sleep(5)
-                if getattr(self, "is_customizing", False) or getattr(self, "_express_touched", False):
-                    return
-                if self.stack.get_visible_child_name() != "quick_setup":
-                    return
-                if not get_active_network():
-                    continue
-                d = detect_system_defaults()
-                if d.get("success") and not d.get("fallback"):
-                    def _apply():
-                        if getattr(self, "is_customizing", False) or getattr(self, "_express_touched", False):
-                            return False
-                        self.defaults = d
-                        self.selected_country = d.get("country")
-                        self.selected_language = d.get("locale")
-                        self.selected_keymap = d.get("layout")
-                        self.selected_timezone = d.get("timezone")
-                        self.preselect_defaults()
-                        self.update_quick_setup_summary()
-                        return False
-                    GLib.idle_add(_apply)
-                    return
-        threading.Thread(target=_worker, daemon=True).start()
 
     def set_next_button_arrow(self):
         if not hasattr(self, "btn_next") or self.btn_next is None:
