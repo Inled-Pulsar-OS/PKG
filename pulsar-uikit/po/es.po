@@ -1959,7 +1959,7 @@ msgstr "Ajustes del Finder"
 msgid "Last Visited Folder"
 msgstr "Última carpeta visitada"
 
-#: main.cpp:2123 panels_desktop.cpp:821 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2123 panels_desktop.cpp:831 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "General"
 
@@ -2312,7 +2312,7 @@ msgstr "Teclado"
 msgid "Mouse & Touchpad"
 msgstr "Ratón y panel táctil"
 
-#: panels.cpp:46 panels_desktop.cpp:1019
+#: panels.cpp:46 panels_desktop.cpp:1029
 msgid "Sayri"
 msgstr "Sayri"
 
@@ -2617,608 +2617,640 @@ msgstr "Espacios a pantalla completa de macOS"
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "Mover aplicaciones maximizadas a espacios dedicados"
 
-#: panels_desktop.cpp:670 panels_desktop.cpp:716 panels_system.cpp:68
+#: panels_desktop.cpp:670 panels_desktop.cpp:726 panels_system.cpp:68
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "Configurar…"
 
 #: panels_desktop.cpp:674
-msgid "Notch Dynamic Island"
-msgstr "Isla dinámica Notch"
+msgid "Isle"
+msgstr "Isle"
 
 #: panels_desktop.cpp:675
-msgid "Dynamic island and drop shelf in top bar"
-msgstr "Isla dinámica y estante de archivos en la barra superior"
+msgid "Island in the top bar: music, alerts, timer and file shelf"
+msgstr "Isla en la barra superior: música, avisos, temporizador y estante de archivos"
 
-#: panels_desktop.cpp:676
-msgid "Notch Preferences"
-msgstr "Ajustes de Notch"
+#: panels_desktop.cpp:678
+msgid "Volume and brightness in the island"
+msgstr "Volumen y brillo en la isla"
 
-#: panels_desktop.cpp:677
-msgid "Configure size, media controls and behavior"
-msgstr "Configurar tamaño, controles multimedia y comportamiento"
+#: panels_desktop.cpp:679
+msgid "Show the volume and brightness changes in the island"
+msgstr "Muestra los cambios de volumen y brillo en la isla"
 
-#: panels_desktop.cpp:711
+#: panels_desktop.cpp:680
+msgid "System alerts"
+msgstr "Avisos del sistema"
+
+#: panels_desktop.cpp:681
+msgid "Battery, network, Bluetooth and Caps Lock alerts"
+msgstr "Avisos de batería, red, Bluetooth y Bloq Mayús"
+
+#: panels_desktop.cpp:682
+msgid "Album covers"
+msgstr "Carátulas de álbum"
+
+#: panels_desktop.cpp:683
+msgid "Show the cover of the song that is playing"
+msgstr "Muestra la carátula de la canción que suena"
+
+#: panels_desktop.cpp:684
+msgid "Synced lyrics"
+msgstr "Letras sincronizadas"
+
+#: panels_desktop.cpp:685
+msgid "Look up lyrics online by title and artist"
+msgstr "Busca la letra en Internet por título y artista"
+
+#: panels_desktop.cpp:686
+msgid "Isle Preferences"
+msgstr "Preferencias de Isle"
+
+#: panels_desktop.cpp:687
+msgid "All the island's options: size, pages, alerts and behavior"
+msgstr "Todas las opciones de la isla: tamaño, páginas, avisos y comportamiento"
+
+#: panels_desktop.cpp:721
 msgid "Classic (Frosted)"
 msgstr "Clásico (Esmerilado)"
 
-#: panels_desktop.cpp:711
+#: panels_desktop.cpp:721
 msgid "Vibrant (Tahoe)"
 msgstr "Vibrante (Tahoe)"
 
-#: panels_desktop.cpp:720
+#: panels_desktop.cpp:730
 msgid "Liquid Glass Desktop Effects"
 msgstr "Efectos de escritorio Liquid Glass"
 
-#: panels_desktop.cpp:721
+#: panels_desktop.cpp:731
 msgid "Translucent frosted blur for desktop elements"
 msgstr "Efecto translúcido esmerilado para elementos del escritorio"
 
-#: panels_desktop.cpp:722
+#: panels_desktop.cpp:732
 msgid "Liquid Glass Style"
 msgstr "Estilo de Liquid Glass"
 
-#: panels_desktop.cpp:723
+#: panels_desktop.cpp:733
 msgid "Choose between Tahoe vibrancy and classic frosted blur"
 msgstr "Elegir entre la vivacidad de Tahoe y el difuminado clásico"
 
-#: panels_desktop.cpp:724
+#: panels_desktop.cpp:734
 msgid "Liquid Glass Preferences"
 msgstr "Ajustes de Liquid Glass"
 
-#: panels_desktop.cpp:725
+#: panels_desktop.cpp:735
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "Ajustar opacidad, radio de esquinas y sombras"
 
-#: panels_desktop.cpp:730
+#: panels_desktop.cpp:740
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita (GNOME)"
 
-#: panels_desktop.cpp:730
+#: panels_desktop.cpp:740
 msgid "Tahoe (macOS)"
 msgstr "Tahoe (macOS)"
 
-#: panels_desktop.cpp:735
+#: panels_desktop.cpp:745
 msgid "Mouse & Trackpad Cursors"
 msgstr "Cursores de ratón y trackpad"
 
-#: panels_desktop.cpp:736
+#: panels_desktop.cpp:746
 msgid "Tahoe cursor with drop shadow or classic Adwaita"
 msgstr "Cursor Tahoe con sombra o Adwaita clásico"
 
-#: panels_desktop.cpp:744
+#: panels_desktop.cpp:754
 msgid "macOS 26 Tahoe (Default)"
 msgstr "macOS 26 Tahoe (Predeterminado)"
 
-#: panels_desktop.cpp:744
+#: panels_desktop.cpp:754
 msgid "macOS 27 Golden Gate"
 msgstr "macOS 27 Golden Gate"
 
-#: panels_desktop.cpp:756
+#: panels_desktop.cpp:766
 msgid "Icon Theme"
 msgstr "Tema de iconos"
 
-#: panels_desktop.cpp:757
+#: panels_desktop.cpp:767
 msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
 msgstr "Elegir entre macOS 26 Tahoe (Predeterminado) y macOS 27 Golden Gate"
 
-#: panels_desktop.cpp:761
+#: panels_desktop.cpp:771
 msgid "Smooth Cursor Glide"
 msgstr "Desplazamiento suave del cursor"
 
-#: panels_desktop.cpp:771
+#: panels_desktop.cpp:781
 msgid "Separate Menu Bar Icons"
 msgstr "Iconos individuales en la barra de menú"
 
-#: panels_desktop.cpp:772
+#: panels_desktop.cpp:782
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "Mostrar iconos individuales de Wi-Fi, Bluetooth y Centro de control"
 
-#: panels_desktop.cpp:775
+#: panels_desktop.cpp:785
 msgid "Restore Layout"
 msgstr "Restaurar diseño"
 
-#: panels_desktop.cpp:779
+#: panels_desktop.cpp:789
 msgid "Shell Layout & Desktop"
 msgstr "Diseño de la shell y escritorio"
 
-#: panels_desktop.cpp:780
+#: panels_desktop.cpp:790
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "Restablecer barra superior, reloj y diseño a valores por defecto"
 
-#: panels_desktop.cpp:782
+#: panels_desktop.cpp:792
 msgid "Desktop Experience & macOS Style"
 msgstr "Experiencia de escritorio y estilo macOS"
 
-#: panels_desktop.cpp:822 panels_kde.cpp:817
+#: panels_desktop.cpp:832 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "Esquina activa"
 
-#: panels_desktop.cpp:823
+#: panels_desktop.cpp:833
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "Toca la esquina superior izquierda para abrir la vista de actividades"
 
-#: panels_desktop.cpp:824
+#: panels_desktop.cpp:834
 msgid "Active Screen Edges"
 msgstr "Bordes activos de pantalla"
 
-#: panels_desktop.cpp:825
+#: panels_desktop.cpp:835
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "Arrastra las ventanas contra los bordes superior, izquierdo y derecho de la pantalla para redimensionarlas"
 
-#: panels_desktop.cpp:826 panels_desktop.cpp:827
+#: panels_desktop.cpp:836 panels_desktop.cpp:837
 msgid "Workspaces"
 msgstr "Espacios de trabajo"
 
-#: panels_desktop.cpp:827
+#: panels_desktop.cpp:837
 msgid "Dynamic"
 msgstr "Dinámicos"
 
-#: panels_desktop.cpp:827
+#: panels_desktop.cpp:837
 msgid "Fixed Number"
 msgstr "Número fijo"
 
-#: panels_desktop.cpp:828
+#: panels_desktop.cpp:838
 msgid "Dynamic workspaces are removed when empty"
 msgstr "Los espacios de trabajo dinámicos se eliminan cuando están vacíos"
 
-#: panels_desktop.cpp:829
+#: panels_desktop.cpp:839
 msgid "Number of Workspaces"
 msgstr "Número de espacios de trabajo"
 
-#: panels_desktop.cpp:830
+#: panels_desktop.cpp:840
 msgid "Multi-Monitor"
 msgstr "Varios monitores"
 
-#: panels_desktop.cpp:831
+#: panels_desktop.cpp:841
 msgid "All Displays"
 msgstr "Todas las pantallas"
 
-#: panels_desktop.cpp:831
+#: panels_desktop.cpp:841
 msgid "Primary Display Only"
 msgstr "Solo la pantalla principal"
 
-#: panels_desktop.cpp:832
+#: panels_desktop.cpp:842
 msgid "Where workspaces switch"
 msgstr "Dónde se cambia de espacio de trabajo"
 
-#: panels_desktop.cpp:833
+#: panels_desktop.cpp:843
 msgid "App Switching"
 msgstr "Cambio de aplicaciones"
 
-#: panels_desktop.cpp:834 panels_kde.cpp:829
+#: panels_desktop.cpp:844 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "Cambiar entre"
 
-#: panels_desktop.cpp:835
+#: panels_desktop.cpp:845
 msgid "Apps on All Workspaces"
 msgstr "Aplicaciones en todos los espacios de trabajo"
 
-#: panels_desktop.cpp:835
+#: panels_desktop.cpp:845
 msgid "Apps on the Current Workspace"
 msgstr "Aplicaciones en el espacio de trabajo actual"
 
-#: panels_desktop.cpp:836 panels_kde.cpp:833
+#: panels_desktop.cpp:846 panels_kde.cpp:833
 msgid "Windows"
 msgstr "Ventanas"
 
-#: panels_desktop.cpp:837 panels_kde.cpp:834
+#: panels_desktop.cpp:847 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "Botones de la barra de título"
 
-#: panels_desktop.cpp:838
+#: panels_desktop.cpp:848
 msgid "Close"
 msgstr "Cerrar"
 
-#: panels_desktop.cpp:839
+#: panels_desktop.cpp:849
 msgid "Minimize, Close"
 msgstr "Minimizar, cerrar"
 
-#: panels_desktop.cpp:840
+#: panels_desktop.cpp:850
 msgid "Minimize, Maximize, Close"
 msgstr "Minimizar, maximizar, cerrar"
 
-#: panels_desktop.cpp:841
+#: panels_desktop.cpp:851
 msgid "Close on the Left"
 msgstr "Cerrar a la izquierda"
 
-#: panels_desktop.cpp:842
+#: panels_desktop.cpp:852
 msgid "All on the Left"
 msgstr "Todo a la izquierda"
 
-#: panels_desktop.cpp:843 panels_kde.cpp:837
+#: panels_desktop.cpp:853 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "Doble clic en la barra de título"
 
-#: panels_desktop.cpp:844
+#: panels_desktop.cpp:854
 msgid "Lower"
 msgstr "Bajar"
 
-#: panels_desktop.cpp:844
+#: panels_desktop.cpp:854
 msgid "Maximize"
 msgstr "Maximizar"
 
-#: panels_desktop.cpp:844
+#: panels_desktop.cpp:854
 msgid "Minimize"
 msgstr "Minimizar"
 
-#: panels_desktop.cpp:845
+#: panels_desktop.cpp:855
 msgid "Nothing"
 msgstr "Nada"
 
-#: panels_desktop.cpp:846 panels_kde.cpp:840
+#: panels_desktop.cpp:856 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "Foco de ventana"
 
-#: panels_desktop.cpp:847
+#: panels_desktop.cpp:857
 msgid "Click to Focus"
 msgstr "Clic para enfocar"
 
-#: panels_desktop.cpp:847
+#: panels_desktop.cpp:857
 msgid "Focus on Hover"
 msgstr "Enfocar al pasar el puntero"
 
-#: panels_desktop.cpp:848
+#: panels_desktop.cpp:858
 msgid "Focus Follows Mouse"
 msgstr "El foco sigue al ratón"
 
-#: panels_desktop.cpp:849
+#: panels_desktop.cpp:859
 msgid "Center New Windows"
 msgstr "Centrar las ventanas nuevas"
 
-#: panels_desktop.cpp:850
+#: panels_desktop.cpp:860
 msgid "Attach Modal Dialogs"
 msgstr "Fijar los diálogos modales"
 
-#: panels_desktop.cpp:851
+#: panels_desktop.cpp:861
 msgid "Dialogs move with their parent window"
 msgstr "Los diálogos se mueven con su ventana principal"
 
-#: panels_desktop.cpp:869
+#: panels_desktop.cpp:879
 msgid "App Notifications"
 msgstr "Notificaciones de aplicaciones"
 
-#: panels_desktop.cpp:869
+#: panels_desktop.cpp:879
 msgid "No apps have sent notifications yet."
 msgstr "Ninguna aplicación ha enviado notificaciones todavía."
 
-#: panels_desktop.cpp:892
+#: panels_desktop.cpp:902
 msgid "Sound Alerts"
 msgstr "Alertas sonoras"
 
-#: panels_desktop.cpp:893
+#: panels_desktop.cpp:903
 msgid "Notification Popups"
 msgstr "Ventanas emergentes de notificaciones"
 
-#: panels_desktop.cpp:894 panels_desktop.cpp:910 panels_system.cpp:62
+#: panels_desktop.cpp:904 panels_desktop.cpp:920 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "Notificaciones en la pantalla de bloqueo"
 
-#: panels_desktop.cpp:895
+#: panels_desktop.cpp:905
 msgid "Show Message Content on Lock Screen"
 msgstr "Mostrar el contenido de los mensajes en la pantalla de bloqueo"
 
-#: panels_desktop.cpp:908 panels_kde.cpp:915
+#: panels_desktop.cpp:918 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "No molestar"
 
-#: panels_desktop.cpp:909
+#: panels_desktop.cpp:919
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "Las ventanas emergentes de notificaciones están ocultas; siguen apareciendo en la bandeja de mensajes"
 
-#: panels_desktop.cpp:936
+#: panels_desktop.cpp:946
 msgid "Shell Search Provider"
 msgstr "Proveedor de búsqueda del shell"
 
-#: panels_desktop.cpp:1004
+#: panels_desktop.cpp:1014
 msgid "Open Sayri"
 msgstr "Abrir Sayri"
 
-#: panels_desktop.cpp:1007
+#: panels_desktop.cpp:1017
 msgid "Test Voice"
 msgstr "Probar voz"
 
-#: panels_desktop.cpp:1010
+#: panels_desktop.cpp:1020
 msgid "Restart Daemon"
 msgstr "Reiniciar demonio"
 
-#: panels_desktop.cpp:1027 panels_desktop.cpp:1034
+#: panels_desktop.cpp:1037 panels_desktop.cpp:1044
 msgid "Install"
 msgstr "Instalar"
 
-#: panels_desktop.cpp:1030
+#: panels_desktop.cpp:1040
 msgid "Error: "
 msgstr "Error: "
 
-#: panels_desktop.cpp:1041 panels_desktop.cpp:1048
+#: panels_desktop.cpp:1051 panels_desktop.cpp:1058
 msgid "Download"
 msgstr "Descargar"
 
-#: panels_desktop.cpp:1055
+#: panels_desktop.cpp:1065
 msgid "Check Status"
 msgstr "Comprobar estado"
 
-#: panels_desktop.cpp:1064
+#: panels_desktop.cpp:1074
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI (binario STT)"
 
-#: panels_desktop.cpp:1065
+#: panels_desktop.cpp:1075
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS (binario TTS)"
 
-#: panels_desktop.cpp:1066
+#: panels_desktop.cpp:1076
 msgid "Speech Model (STT)"
 msgstr "Modelo de voz (STT)"
 
-#: panels_desktop.cpp:1067
+#: panels_desktop.cpp:1077
 msgid "Neural Voice (TTS)"
 msgstr "Voz neuronal (TTS)"
 
-#: panels_desktop.cpp:1068
+#: panels_desktop.cpp:1078
 msgid "Component Status"
 msgstr "Estado de los componentes"
 
-#: panels_desktop.cpp:1071
+#: panels_desktop.cpp:1081
 msgid "Generate PIN"
 msgstr "Generar PIN"
 
-#: panels_desktop.cpp:1081
+#: panels_desktop.cpp:1091
 msgid "View Status"
 msgstr "Ver estado"
 
-#: panels_desktop.cpp:1090
+#: panels_desktop.cpp:1100
 msgid "Enable Remote API Server"
 msgstr "Activar servidor de API remoto"
 
-#: panels_desktop.cpp:1093
+#: panels_desktop.cpp:1103
 msgid "Gateway Host Mode"
 msgstr "Modo de host de la pasarela"
 
-#: panels_desktop.cpp:1095
+#: panels_desktop.cpp:1105
 msgid "Mobile Pairing (OTP)"
 msgstr "Emparejamiento móvil (OTP)"
 
-#: panels_desktop.cpp:1096
+#: panels_desktop.cpp:1106
 msgid "Gateways Overview"
 msgstr "Resumen de pasarelas"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1110
 msgid "Enable Sayri Voice Assistant"
 msgstr "Activar asistente de voz Sayri"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1111
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "Interacción por voz y capacidades de asistente inteligente"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1112
 msgid "Listening Mode"
 msgstr "Modo de escucha"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1113
 msgid "Wakeword (Hey Sayri)"
 msgstr "Palabra clave (Oye Sayri)"
 
-#: panels_desktop.cpp:1104
+#: panels_desktop.cpp:1114
 msgid "Always Listening"
 msgstr "Siempre escuchando"
 
-#: panels_desktop.cpp:1105
+#: panels_desktop.cpp:1115
 msgid "Manual (Push-to-Talk)"
 msgstr "Manual (Pulsar para hablar)"
 
-#: panels_desktop.cpp:1106
+#: panels_desktop.cpp:1116
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: panels_desktop.cpp:1107
+#: panels_desktop.cpp:1117
 msgid "How Sayri listens for voice input"
 msgstr "Cómo escucha Sayri las entradas de voz"
 
-#: panels_desktop.cpp:1108
+#: panels_desktop.cpp:1118
 msgid "Phrase to trigger Sayri"
 msgstr "Frase para activar a Sayri"
 
-#: panels_desktop.cpp:1108
+#: panels_desktop.cpp:1118
 msgid "Wake Word"
 msgstr "Palabra de activación"
 
-#: panels_desktop.cpp:1109
+#: panels_desktop.cpp:1119
 msgid "Live Transcript"
 msgstr "Transcripción en vivo"
 
-#: panels_desktop.cpp:1111
+#: panels_desktop.cpp:1121
 msgid "Assistant Voice"
 msgstr "Voz del asistente"
 
-#: panels_desktop.cpp:1120
+#: panels_desktop.cpp:1130
 msgid "Text-to-speech voice model"
 msgstr "Modelo de síntesis de voz"
 
-#: panels_desktop.cpp:1121
+#: panels_desktop.cpp:1131
 msgid "Voice Quality"
 msgstr "Calidad de voz"
 
-#: panels_desktop.cpp:1125
+#: panels_desktop.cpp:1135
 msgid "Speech Speed"
 msgstr "Velocidad de voz"
 
-#: panels_desktop.cpp:1130
+#: panels_desktop.cpp:1140
 msgid "Recognition Model (STT)"
 msgstr "Modelo de reconocimiento (STT)"
 
-#: panels_desktop.cpp:1136
+#: panels_desktop.cpp:1146
 msgid "Whisper speech recognition model size"
 msgstr "Tamaño del modelo de reconocimiento Whisper"
 
-#: panels_desktop.cpp:1137
+#: panels_desktop.cpp:1147
 msgid "Recognition Language"
 msgstr "Idioma de reconocimiento"
 
-#: panels_desktop.cpp:1147
+#: panels_desktop.cpp:1157
 msgid "Spoken language for speech-to-text"
 msgstr "Idioma hablado para voz a texto"
 
-#: panels_desktop.cpp:1151
+#: panels_desktop.cpp:1161
 msgid "AI Model"
 msgstr "Modelo de IA"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1162
 msgid "API Base URL"
 msgstr "URL de la API"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1162
 msgid "OpenAI-compatible server URL"
 msgstr "URL del servidor compatible con OpenAI"
 
-#: panels_desktop.cpp:1153
+#: panels_desktop.cpp:1163
 msgid "API Key"
 msgstr "Clave de API"
 
-#: panels_desktop.cpp:1153
+#: panels_desktop.cpp:1163
 msgid "Leave blank for local servers"
 msgstr "Dejar en blanco para servidores locales"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1164
 msgid "Agent & System Tools"
 msgstr "Herramientas del agente y del sistema"
 
-#: panels_desktop.cpp:1163
+#: panels_desktop.cpp:1173
 msgid "Interface Style"
 msgstr "Estilo de interfaz"
 
-#: panels_desktop.cpp:1164
+#: panels_desktop.cpp:1174
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass (macOS / iOS 27)"
 
-#: panels_desktop.cpp:1166
+#: panels_desktop.cpp:1176
 msgid "Floating Orb"
 msgstr "Orbe flotante"
 
-#: panels_desktop.cpp:1167
+#: panels_desktop.cpp:1177
 msgid "Visual interface overlay style"
 msgstr "Estilo visual de la interfaz"
 
-#: panels_desktop.cpp:1168
+#: panels_desktop.cpp:1178
 msgid "Startup Behavior"
 msgstr "Comportamiento al inicio"
 
-#: panels_desktop.cpp:1169
+#: panels_desktop.cpp:1179
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "Iniciar interfaz Liquid Glass y demonio al entrar"
 
-#: panels_desktop.cpp:1170
+#: panels_desktop.cpp:1180
 msgid "Start background daemon only"
 msgstr "Iniciar solo demonio en segundo plano"
 
-#: panels_desktop.cpp:1171
+#: panels_desktop.cpp:1181
 msgid "Do not start automatically"
 msgstr "No iniciar automáticamente"
 
-#: panels_desktop.cpp:1172
+#: panels_desktop.cpp:1182
 msgid "When Sayri automatically launches"
 msgstr "Cuándo se inicia Sayri automáticamente"
 
-#: panels_desktop.cpp:1173
+#: panels_desktop.cpp:1183
 msgid "Always on Top"
 msgstr "Siempre visible"
 
-#: panels_desktop.cpp:1175
+#: panels_desktop.cpp:1185
 msgid "Dismiss on Click Outside"
 msgstr "Cerrar al hacer clic fuera"
 
-#: panels_desktop.cpp:1181
+#: panels_desktop.cpp:1191
 msgid "Sayri Gateways & Connect"
 msgstr "Pasarelas y conexión de Sayri"
 
-#: panels_desktop.cpp:1182
+#: panels_desktop.cpp:1192
 msgid "Sayri Downloads & Models"
 msgstr "Descargas y modelos de Sayri"
 
-#: panels_desktop.cpp:1183
+#: panels_desktop.cpp:1193
 msgid "Sayri Voice & Interaction"
 msgstr "Voz e interacción de Sayri"
 
-#: panels_desktop.cpp:1184
+#: panels_desktop.cpp:1194
 msgid "Language Model (LLM Provider)"
 msgstr "Modelo de lenguaje (Proveedor LLM)"
 
-#: panels_desktop.cpp:1185
+#: panels_desktop.cpp:1195
 msgid "Interface & Behavior"
 msgstr "Interfaz y comportamiento"
 
-#: panels_desktop.cpp:1203
+#: panels_desktop.cpp:1213
 msgid "Web"
 msgstr "Web"
 
-#: panels_desktop.cpp:1204
+#: panels_desktop.cpp:1214
 msgid "Mail"
 msgstr "Correo"
 
-#: panels_desktop.cpp:1205
+#: panels_desktop.cpp:1215
 msgid "Calendar"
 msgstr "Calendario"
 
-#: panels_desktop.cpp:1208
+#: panels_desktop.cpp:1218
 msgid "Photos"
 msgstr "Fotos"
 
-#: panels_desktop.cpp:1210
+#: panels_desktop.cpp:1220
 msgid "Text Editor"
 msgstr "Editor de texto"
 
-#: panels_desktop.cpp:1244
+#: panels_desktop.cpp:1254
 msgid "Couldn't change the default app"
 msgstr "No se pudo cambiar la aplicación predeterminada"
 
-#: panels_desktop.cpp:1263
+#: panels_desktop.cpp:1273
 msgid "No apps are installed."
 msgstr "No hay aplicaciones instaladas."
 
-#: panels_desktop.cpp:1297 panels_kde.cpp:1163
+#: panels_desktop.cpp:1307 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "Medios extraíbles"
 
-#: panels_desktop.cpp:1298
+#: panels_desktop.cpp:1308
 msgid "Automatically Open Media"
 msgstr "Abrir medios automáticamente"
 
-#: panels_desktop.cpp:1299
+#: panels_desktop.cpp:1309
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "Preguntar qué hacer al conectar un disco o una cámara"
 
-#: panels_desktop.cpp:1300
+#: panels_desktop.cpp:1310
 msgid "Mount Drives Automatically"
 msgstr "Montar unidades automáticamente"
 
-#: panels_desktop.cpp:1325
+#: panels_desktop.cpp:1335
 msgid "Templates"
 msgstr "Plantillas"
 
-#: panels_desktop.cpp:1374
+#: panels_desktop.cpp:1384
 msgid "No folders are configured."
 msgstr "No hay carpetas configuradas."
 
-#: panels_desktop.cpp:1374
+#: panels_desktop.cpp:1384
 msgid "Personal Folders"
 msgstr "Carpetas personales"
 
-#: panels_desktop.cpp:1375
+#: panels_desktop.cpp:1385
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "Las aplicaciones usan estas carpetas para documentos, música e imágenes."
 
-#: panels_desktop.cpp:1383
+#: panels_desktop.cpp:1393
 msgid "Not set"
 msgstr "Sin establecer"
 
-#: panels_desktop.cpp:1384
+#: panels_desktop.cpp:1394
 msgid "Choose…"
 msgstr "Elegir…"
 
-#: panels_desktop.cpp:1392
+#: panels_desktop.cpp:1402
 msgid "Reset"
 msgstr "Restablecer"
 
-#: panels_desktop.cpp:1392
+#: panels_desktop.cpp:1402
 msgid "Use the default folder"
 msgstr "Usar la carpeta predeterminada"
 
@@ -6891,6 +6923,15 @@ msgstr "Copiar PID"
 #: widgets.cpp:499
 msgid "Copy Command"
 msgstr "Copiar comando"
+
+#~ msgid "Notch Dynamic Island"
+#~ msgstr "Isla dinámica Notch"
+
+#~ msgid "Dynamic island and drop shelf in top bar"
+#~ msgstr "Isla dinámica y estante de archivos en la barra superior"
+
+#~ msgid "Configure size, media controls and behavior"
+#~ msgstr "Configurar tamaño, controles multimedia y comportamiento"
 
 #~ msgid "Official dynamic Apple 5K/6K wallpapers"
 #~ msgstr "Fondos dinámicos oficiales de Apple en 5K/6K"

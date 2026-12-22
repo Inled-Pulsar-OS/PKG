@@ -13,3 +13,7 @@ the service `isled` and `isle-shelf` are built from upstream's source unchanged 
   "FlyDrop": it opens FlyDrop (`es.pulsaros.FlyDrop` `SendFilesUI`) with the Shelf's files, or its send page
   if the Shelf is empty. (Upstream has no LocalSend.)
 - `check-updates` defaults to off: updates come with the Pulsar OS packages.
+- **No Isle update notices (updates come with Pulsar OS).** The controller always tells isled `updates.SetEnabled(false)`
+  (isled's daily GitHub check never runs), the "Isle X is out" alert (`Alerts.update`) and its handler are removed, and
+  the Update/Download/"Check for new versions" rows of Settings > About (`updateRows`) are removed. The `check-updates`
+  key stays in the schema, off, and is ignored.

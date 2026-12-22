@@ -729,20 +729,6 @@ export function agentRefused(provider, reason) {
     };
 }
 
-/** A newer Isle is out; `open` shows Settings' Update. `packaged`: installed system-wide (.deb, .rpm, AUR). */
-export function update(version, open, packaged = false) {
-    return {
-        key: 'update',
-        icon: 'software-update-available-symbolic',
-        motion: 'bounce',
-        title: `Isle ${version} is out`,
-        subtitle: packaged ? 'Update its package to get it' : 'Update in a click; your things stay',
-        tone: 'good',
-        action: {label: 'Update', callback: open},
-        duration: REMINDER_DURATION,
-    };
-}
-
 /** isled is not running: the island's music, timer, reminders and assistant wait for it. */
 export function serviceDown(restart) {
     return {

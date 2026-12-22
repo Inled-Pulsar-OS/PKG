@@ -820,7 +820,7 @@ export class Controller {
             if (name === 'usage')
                 this._syncUsage();
             else if (name === 'updates')
-                this._syncUpdates();
+                this._syncUpdates();  // Pulsar OS: always tells isled to stay off
             else if (name === 'media')
                 this._syncLyrics();
             else if (name === 'calendar')
@@ -844,9 +844,7 @@ export class Controller {
                 () => this._openVoice({typing: true}))));
         this._expanded.pageNamed('calendar').connect('event-soon', (_page, json) => this._onEventSoon(JSON.parse(json)));
         daemon.connect('changed', (_daemon, key) => {
-            if (key === 'updates')
-                this._onLatest();
-            else if (key === 'agents')
+            if (key === 'agents')
                 this._agentsUnsynced ? this._syncAgents() : this._hookNewAgents();
             // Back online: an "Offline" still waiting its turn, or on screen, is no longer so.
             else if (key === 'system' && daemon.state.system?.network?.connected)
@@ -854,7 +852,6 @@ export class Controller {
             else if (key === 'share')
                 this._onShare();
         });
-        this._settingsChanged.push(this._settings.connect('changed::check-updates', () => this._syncUpdates()));
         for (const key of ['lyrics-online', 'lyrics-netease'])
             this._settingsChanged.push(this._settings.connect(`changed::${key}`, () => this._syncLyrics()));
         this._voice.connect('orb-clicked', () => this._onVoiceKey());
@@ -3103,22 +3100,9 @@ export class Controller {
 
     // Updates
 
-    /** Tells isled whether to look for new versions. */
+    /** Pulsar OS: Isle is updated with Pulsar OS, so isled is always told not to look for new versions. */
     _syncUpdates() {
-        this._daemon.call('updates', 'SetEnabled', this._settings.get_boolean('check-updates'));
-    }
-
-    /** A newer Isle is out: said once per version; in Do Not Disturb, next time Isle starts. */
-    _onLatest() {
-        const latest = this._daemon.state.updates;
-        if (!latest || latest === this._settings.get_string('update-shown') || this._notifications.dnd)
-            return;
-        this._settings.set_string('update-shown', latest);
-        // Settings' About page has the Update button (or, for a package, how to update it).
-        this._post(Alerts.update(latest, () => {
-            this._settings.set_string('prefs-page', 'about');
-            this._extension.openPreferences();
-        }, this._extension.path.startsWith('/usr/')));
+        this._daemon.call('updates', 'SetEnabled', false);
     }
 
     // Usage

@@ -656,9 +656,9 @@ Element pulsarFeaturesSection() {
     rows.push_back(ui::toggleRow("macOS Fullscreen Spaces", fsSpacesKey,
                                  "Move maximized apps to dedicated workspaces"));
 
-    // 3. Notch (NotchNux Dynamic Island)
+    // 3. Isle (the island in the top bar; replaces NotchNux)
     bool notchActive = false;
-    std::string notchUuid = "notchnux@adityasah.programs";
+    std::string notchUuid = "isle@zickrian.github.io";
     auto notchRes = gx::runSync({"/bin/sh", "-c", "gnome-extensions list --enabled 2>/dev/null"});
     if (notchRes.out.find(notchUuid) != std::string::npos) notchActive = true;
 
@@ -671,10 +671,20 @@ Element pulsarFeaturesSection() {
     notchPrefsBtn.onClick([notchUuid] {
         gx::run({"gnome-extensions", "prefs", notchUuid});
     });
-    rows.push_back(FormRow("Notch Dynamic Island", notchToggle,
-                           "Dynamic island and drop shelf in top bar"));
-    rows.push_back(FormRow("Notch Preferences", notchPrefsBtn,
-                           "Configure size, media controls and behavior"));
+    rows.push_back(FormRow("Isle", notchToggle,
+                           uikit::i18n::tr("Island in the top bar: music, alerts, timer and file shelf")));
+    // The main options, bound to Isle's own settings (a missing schema gives disabled rows).
+    const std::string isleSchema = "org.gnome.shell.extensions.isle";
+    rows.push_back(ui::toggleRow("Volume and brightness in the island", gx::Key(isleSchema, "replace-osd"),
+                                 uikit::i18n::tr("Show the volume and brightness changes in the island")));
+    rows.push_back(ui::toggleRow("System alerts", gx::Key(isleSchema, "system-alerts"),
+                                 uikit::i18n::tr("Battery, network, Bluetooth and Caps Lock alerts")));
+    rows.push_back(ui::toggleRow("Album covers", gx::Key(isleSchema, "album-covers"),
+                                 uikit::i18n::tr("Show the cover of the song that is playing")));
+    rows.push_back(ui::toggleRow("Synced lyrics", gx::Key(isleSchema, "lyrics-online"),
+                                 uikit::i18n::tr("Look up lyrics online by title and artist")));
+    rows.push_back(FormRow("Isle Preferences", notchPrefsBtn,
+                           uikit::i18n::tr("All the island's options: size, pages, alerts and behavior")));
 
     // 4. Liquid Glass Desktop Effects
     bool lgActive = false;
