@@ -284,6 +284,12 @@ class FlyDropDaemon:
         self.client = LocalSendClient()
 
     def _setup_indicator(self):
+        # On GNOME (Pulsar OS) FlyDrop lives in the Control Center, optionally
+        # pinned to the top bar as its own button: no second tray icon.
+        desktop = os.environ.get("XDG_CURRENT_DESKTOP", "").lower()
+        if "gnome" in desktop:
+            logger.info("GNOME session: FlyDrop UI is in the Control Center, no tray icon")
+            return
         if not AppIndicator or not Gtk:
             logger.warning("AyatanaAppIndicator3 / AppIndicator3 / Gtk not available, skipping panel tray indicator")
             return

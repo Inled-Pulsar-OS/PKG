@@ -261,27 +261,15 @@ export const CONTROL_IDS = Object.keys(CONTROLS);
 const CC_UUID = 'macos-control-centre-lg@pulsar.local';
 
 /* The input/output button at the end of the sound and microphone sliders opens a
- * detail view that lives inside the Control Center's panel. From a pinned popup
- * there is no such panel on screen, so the button hands over to it: the popup
- * closes and the Control Center opens, already on that view (the control's own
- * handler has set the view up by the time this one runs). */
-function wireTrail(holder, menu, release) {
+ * detail view. From a pinned popup there is no Control Center panel on screen, so
+ * `onTrail` is told: the popup shows that same view (the Control Center's own
+ * sound page, built into the popup) and comes back to the slider with its back
+ * row. */
+function wireTrail(holder, onTrail) {
     const walk = actor => {
         if (actor.has_style_class_name?.('mac-airplay') && !actor._pulsarTrail) {
             actor._pulsarTrail = true;
-            actor.connect('clicked', () => {
-                menu.close();
-                // The control goes back to its panel NOW: the detail view is in that
-                // panel, and the delayed return would reset it after it opened.
-                release();
-                const qs = Main.panel.statusArea.quickSettings;
-                GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
-                    try {
-                        qs?.menu?.open();
-                    } catch (e) {}
-                    return GLib.SOURCE_REMOVE;
-                });
-            });
+            actor.connect('clicked', () => onTrail());
         }
         for (const c of actor.get_children?.() ?? [])
             walk(c);
@@ -308,8 +296,79 @@ export function buildPopup(ctx, id) {
     item.visible = false;
     ctx.menu.addMenuItem(item);
 
+    /* The sound page of the Control Center, shown inside this popup in place of
+     * the slider. */
+    const soundItem = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false, activate: false});
+    soundItem.add_style_class_name('pulsar-hosted-item');
+    soundItem.visible = false;
+    ctx.menu.addMenuItem(soundItem);
+    let soundBox = null;
+
     let pan = null;
     let lent = false;
+    const frame = (kind, page) => {
+        /* The control is the glass: the popup's frame shrinks to its exact shape
+         * (see .pulsar-hosted-menu) instead of framing it. A page is the sheet of
+         * the Control Center: same corners, no padding of the popup's own. */
+        for (const k of ['slider', 'toggle', 'circle', 'media'])
+            ctx.menu.box.remove_style_class_name(`pulsar-hosted-${k}`);
+        const on = Boolean(kind) || page;
+        if (kind && !page)
+            ctx.menu.box.add_style_class_name(`pulsar-hosted-menu pulsar-hosted-${kind}`);
+        else
+            ctx.menu.box.remove_style_class_name('pulsar-hosted-menu');
+        if (page)
+            ctx.menu.box.add_style_class_name('mac-hosted-page');
+        else
+            ctx.menu.box.remove_style_class_name('mac-hosted-page');
+        /* Inline: no theme rule can put the frame's padding back. */
+        ctx.menu._pulsarGlassExpand = on ? 0 : undefined;
+        ctx.menu._pulsarNoMorph = on;
+        ctx.menu._pulsarGlassRadius = on ? (page ? 32.5 : ({slider: 32.5, toggle: 36, circle: 35}[kind] ?? 30)) : undefined;
+        ctx.menu.box.set_style(on ? 'padding: 0; margin: 0; width: auto; min-width: 0;' : null);
+        ctx.menu.actor.set_style(on ? 'min-width: 0; width: auto;' : null);
+    };
+    let ctlKind = false;
+    const hideSound = () => {
+        if (soundBox) {
+            try { soundBox.destroy(); } catch (e) {}
+            soundBox = null;
+        }
+        soundItem.visible = false;
+    };
+    const showControl = () => {
+        hideSound();
+        frame(ctlKind, false);
+        item.visible = lent;
+        fallback.actor.visible = !lent;
+    };
+    const showSound = () => {
+        if (!pan?.buildHostedPage || soundBox)
+            return Boolean(soundBox);
+        const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL,
+            style_class: 'mac-cc-detail', x_expand: true});
+        try {
+            if (Main.panel.statusArea.quickSettings?.menu?.box?.has_style_class_name?.('mac-light'))
+                box.add_style_class_name('mac-light');
+        } catch (e) {}
+        let ok = false;
+        try {
+            soundItem.add_child(box);
+            ok = pan.buildHostedPage('sound', box, {close: () => ctx.menu.close(), back: () => showControl()});
+        } catch (e) {
+            console.warn(`[pulsar-bar] sound page: ${e}`);
+        }
+        if (!ok) {
+            try { box.destroy(); } catch (e) {}
+            return false;
+        }
+        soundBox = box;
+        item.visible = false;
+        fallback.actor.visible = false;
+        frame(ctlKind, true);
+        soundItem.visible = true;
+        return true;
+    };
     const give = () => {
         try {
             pan = Main.extensionManager.lookup(CC_UUID)?.stateObj?._pan ?? null;
@@ -318,25 +377,23 @@ export function buildPopup(ctx, id) {
         }
         const kind = pan?.takeControl?.(id, holder);
         lent = Boolean(kind);
+        ctlKind = lent ? kind : false;
         if (lent)
-            wireTrail(holder, ctx.menu, () => {
+            wireTrail(holder, () => {
+                if (showSound())
+                    return;
+                // An older Control Center without the hosted sound page: open it.
+                ctx.menu.close();
                 cancelBack();
                 back();
+                const qs = Main.panel.statusArea.quickSettings;
+                GLib.timeout_add(GLib.PRIORITY_DEFAULT, 120, () => {
+                    try { qs?.menu?.open(); } catch (e) {}
+                    return GLib.SOURCE_REMOVE;
+                });
             });
-        /* The control is the glass: the popup's frame shrinks to its exact shape
-         * (see .pulsar-hosted-menu) instead of framing it. */
-        for (const k of ['slider', 'toggle', 'circle', 'media'])
-            ctx.menu.box.remove_style_class_name(`pulsar-hosted-${k}`);
-        if (lent)
-            ctx.menu.box.add_style_class_name(`pulsar-hosted-menu pulsar-hosted-${kind}`);
-        else
-            ctx.menu.box.remove_style_class_name('pulsar-hosted-menu');
-        /* Inline: no theme rule can put the frame's padding back. */
-        ctx.menu._pulsarGlassExpand = lent ? 0 : undefined;
-        ctx.menu._pulsarNoMorph = lent;
-        ctx.menu._pulsarGlassRadius = lent ? ({slider: 32.5, toggle: 36, circle: 35}[kind] ?? 30) : undefined;
-        ctx.menu.box.set_style(lent ? 'padding: 0; margin: 0; width: auto; min-width: 0;' : null);
-        ctx.menu.actor.set_style(lent ? 'min-width: 0; width: auto;' : null);
+        hideSound();
+        frame(ctlKind, false);
         item.set_style(lent ? 'padding: 0; margin: 0; min-height: 0; spacing: 0;' : null);
         item.visible = lent;
         fallback.actor.visible = !lent;
@@ -344,6 +401,7 @@ export function buildPopup(ctx, id) {
             part?.sync?.();
     };
     const back = () => {
+        hideSound();
         if (!lent)
             return;
         lent = false;
@@ -353,6 +411,11 @@ export function buildPopup(ctx, id) {
         try {
             pan.returnControl(id);
         } catch (e) {}
+        /* A popup with no visible item does not open at all (PopupMenu.isEmpty):
+         * after the sound page every item was hidden, so the pill never opened
+         * again. The (now empty, zero-size) item is shown again; give() decides
+         * what is visible when the popup next opens. */
+        item.visible = true;
     };
     /* The control goes back to the Control Center only after the popup has
      * finished closing: taken out at once, the popup was empty while its glass
@@ -369,6 +432,8 @@ export function buildPopup(ctx, id) {
         if (open) {
             if (!lent)
                 give();
+            else if (soundBox)
+                showControl();
             return;
         }
         backTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 600, () => {
