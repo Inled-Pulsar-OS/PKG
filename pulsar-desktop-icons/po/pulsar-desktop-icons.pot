@@ -17,149 +17,149 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: pulsar-desktop-icons@inled.es/extension.js:517
+#: pulsar-desktop-icons@inled.es/extension.js:523
 msgid "Folder"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:553
+#: pulsar-desktop-icons@inled.es/extension.js:559
 msgid "Volume"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:565
-#: pulsar-desktop-icons@inled.es/extension.js:566
+#: pulsar-desktop-icons@inled.es/extension.js:571
 #: pulsar-desktop-icons@inled.es/extension.js:572
+#: pulsar-desktop-icons@inled.es/extension.js:578
 msgid "Trash"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1387
+#: pulsar-desktop-icons@inled.es/extension.js:1415
 msgid "untitled folder"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1423
+#: pulsar-desktop-icons@inled.es/extension.js:1451
 msgid "copy"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1487
+#: pulsar-desktop-icons@inled.es/extension.js:1515
 msgid "Are you sure you want to permanently erase the items in the Trash?"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1488
+#: pulsar-desktop-icons@inled.es/extension.js:1516
 msgid "You cannot undo this action."
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1492
+#: pulsar-desktop-icons@inled.es/extension.js:1520
 msgid "Cancel"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1494
-#: pulsar-desktop-icons@inled.es/extension.js:1648
+#: pulsar-desktop-icons@inled.es/extension.js:1522
+#: pulsar-desktop-icons@inled.es/extension.js:1676
 msgid "Empty Trash"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1646
-#: pulsar-desktop-icons@inled.es/extension.js:1651
+#: pulsar-desktop-icons@inled.es/extension.js:1674
+#: pulsar-desktop-icons@inled.es/extension.js:1679
 msgid "Open"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1652
+#: pulsar-desktop-icons@inled.es/extension.js:1680
 msgid "Show in Files"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1662
+#: pulsar-desktop-icons@inled.es/extension.js:1690
 msgid "Move to Trash"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1663
+#: pulsar-desktop-icons@inled.es/extension.js:1691
 msgid "Move {count} Item to Trash"
 msgid_plural "Move {count} Items to Trash"
 msgstr[0] ""
 msgstr[1] ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1667
-#: pulsar-desktop-icons@inled.es/extension.js:1687
+#: pulsar-desktop-icons@inled.es/extension.js:1695
+#: pulsar-desktop-icons@inled.es/extension.js:1715
 msgid "Get Info"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1669
+#: pulsar-desktop-icons@inled.es/extension.js:1697
 msgid "Rename"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1671
+#: pulsar-desktop-icons@inled.es/extension.js:1699
 msgid "Copy"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1672
+#: pulsar-desktop-icons@inled.es/extension.js:1700
 msgid "Cut"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1676
+#: pulsar-desktop-icons@inled.es/extension.js:1704
 msgid "Eject"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1684
+#: pulsar-desktop-icons@inled.es/extension.js:1712
 msgid "New Folder"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1685
+#: pulsar-desktop-icons@inled.es/extension.js:1713
 msgid "Paste"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1688
+#: pulsar-desktop-icons@inled.es/extension.js:1716
 msgid "Change Wallpaper…"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1691
+#: pulsar-desktop-icons@inled.es/extension.js:1719
 msgid "Sort By"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1693
+#: pulsar-desktop-icons@inled.es/extension.js:1721
 msgid "Date Modified"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1693
+#: pulsar-desktop-icons@inled.es/extension.js:1721
 msgid "Kind"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1693
+#: pulsar-desktop-icons@inled.es/extension.js:1721
 msgid "Name"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1694
+#: pulsar-desktop-icons@inled.es/extension.js:1722
 msgid "Date Added"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1694
+#: pulsar-desktop-icons@inled.es/extension.js:1722
 msgid "Size"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1699
+#: pulsar-desktop-icons@inled.es/extension.js:1727
 msgid "Snap to Grid"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1709
+#: pulsar-desktop-icons@inled.es/extension.js:1737
 msgid "Clean Up"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1711
+#: pulsar-desktop-icons@inled.es/extension.js:1739
 msgid "Show View Options"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1719
+#: pulsar-desktop-icons@inled.es/extension.js:1747
 msgid "Icon size: {value} px"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1720
+#: pulsar-desktop-icons@inled.es/extension.js:1748
 msgid "Grid spacing: {value} px"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1721
+#: pulsar-desktop-icons@inled.es/extension.js:1749
 msgid "Text size: {value} pt"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1741
+#: pulsar-desktop-icons@inled.es/extension.js:1769
 msgid "Show Trash"
 msgstr ""
 
-#: pulsar-desktop-icons@inled.es/extension.js:1742
+#: pulsar-desktop-icons@inled.es/extension.js:1770
 msgid "Show External Disks"
 msgstr ""
