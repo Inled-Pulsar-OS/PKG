@@ -72,26 +72,8 @@ fi
 # Home directory permissions are dynamically managed by live-config during boot
 # Los permisos del directorio home son gestionados dinámicamente por live-config en el arranque
 
-# ==============================================================================
-# INSTALACIÓN DE HOMEBREW (LINUXBREW) DE SERIE / FACTORY-INSTALLED HOMEBREW
-# ==============================================================================
-# English: Install Homebrew (Linuxbrew) system-wide so Pulsar OS ships with
-# `brew` available out of the box, mirroring the macOS experience.
-# Español: Instalar Homebrew (Linuxbrew) a nivel de sistema para que Pulsar OS
-# incluya `brew` de serie, replicando la experiencia de macOS.
-echo "🍺 Instalando Homebrew (Linuxbrew) de serie..."
-if [ ! -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-    mkdir -p /home/linuxbrew
-    # Non-interactive install; falls back gracefully if the network or GitHub
-    # is unreachable so the package installation never fails.
-    NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" \
-        || echo "⚠️ Advertencia: No se pudo instalar Homebrew ahora; el usuario podrá hacerlo después."
-fi
-if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-    # Update PATH cache and ensure brew owns its prefix
-    chown -R linuxbrew:linuxbrew /home/linuxbrew/.linuxbrew 2>/dev/null || true
-    /home/linuxbrew/.linuxbrew/bin/brew --version || true
-fi
+# Homebrew: NOT installed or touched here (no network, no curl|bash).
+# Opt in with `pulsaros-brew-setup --install`.
 
 # English: Register Flathub repository globally
 # Español: Registrar el repositorio de Flathub de forma global

@@ -1,0 +1,39 @@
+#!/bin/bash
+# Pulsar OS: Homebrew is NEVER installed or updated automatically.
+# Run this as a normal user (not root) only if you want Homebrew.
+#   pulsaros-brew-setup            show what would be done
+#   pulsaros-brew-setup --install  install Homebrew if missing (asks for sudo itself)
+#   pulsaros-brew-setup --packages install ONLY the formulae listed in
+#                                  /usr/share/pulsaros/brew-packages.txt
+# The installer is pinned to a commit and verified by sha256 before running.
+set -eu
+INSTALLER_COMMIT="6e00322e1cb8d4a9f048a35857771ab8a3f4eb00"
+INSTALLER_SHA256="1a3e980f037257256f665a6dd3a67091d6f760e62459ea73c1bbd2e454c6530b"
+BREW=/home/linuxbrew/.linuxbrew/bin/brew
+LIST=/usr/share/pulsaros/brew-packages.txt
+
+formulae() { grep -vE '^\s*(#|$)' "$LIST" 2>/dev/null || true; }
+
+install_brew() {
+    [ -x "$BREW" ] && { echo "Homebrew is already installed: $BREW"; return 0; }
+    [ "$(id -u)" -ne 0 ] || { echo "Do not run as root (Homebrew refuses)." >&2; exit 1; }
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    curl -fsSL "https://raw.githubusercontent.com/Homebrew/install/$INSTALLER_COMMIT/install.sh" -o "$tmp/install.sh"
+    echo "$INSTALLER_SHA256  $tmp/install.sh" | sha256sum -c - >/dev/null \
+        || { echo "Installer checksum mismatch; aborting." >&2; exit 1; }
+    /bin/bash "$tmp/install.sh"
+}
+
+case "${1:-}" in
+    --install) install_brew ;;
+    --packages)
+        [ -x "$BREW" ] || { echo "Homebrew is not installed (run with --install)." >&2; exit 1; }
+        list=$(formulae)
+        [ -n "$list" ] || { echo "$LIST lists no formulae; nothing to install."; exit 0; }
+        # shellcheck disable=SC2086
+        HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_ANALYTICS=1 "$BREW" install $list ;;
+    *)
+        if [ -x "$BREW" ]; then echo "Homebrew: installed ($BREW)"; else echo "Homebrew: not installed"; fi
+        echo "Formulae listed in $LIST:"; formulae | sed 's/^/  /'
+        echo "Nothing is installed automatically. Use --install / --packages." ;;
+esac

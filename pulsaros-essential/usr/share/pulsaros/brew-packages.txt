@@ -1,0 +1,3 @@
+# Homebrew formulae that `pulsaros-brew-setup --packages` may install.
+# One per line. Empty on purpose: Pulsar OS installs nothing through Homebrew
+# by itself. Add a line here only to ship a formula deliberately.
