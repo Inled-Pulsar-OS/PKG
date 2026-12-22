@@ -782,10 +782,10 @@ class NewVmDialog:
         resources.add(self.cpus_row)
         self.memory_row = self._spin_row(
             _("Memory"),
-            _("in GB; this host has %d GB") % host["host_memory_gb"],
+            _("in GB; reserved as soon as the VM starts. This host has %d GB") % host["host_memory_gb"],
             host["memory_gb"],
             1,
-            max(4, host["host_memory_gb"]),
+            max(4, host["host_memory_gb"] * 3 // 4),
             1,
         )
         resources.add(self.memory_row)

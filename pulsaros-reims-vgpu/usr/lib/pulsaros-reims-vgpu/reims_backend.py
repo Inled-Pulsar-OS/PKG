@@ -193,12 +193,12 @@ def qemu_shim():
 
 
 def host_defaults():
-    """The defaults reims-ctl itself picks: half the host's CPUs and RAM."""
+    """The defaults reims-ctl itself picks: a modest share of the host's CPUs and RAM."""
     try:
         cpus = len(os.sched_getaffinity(0))
     except AttributeError:  # pragma: no cover
         cpus = os.cpu_count() or 4
-    cpus = max(2, min(8, cpus // 2))
+    cpus = max(2, min(4, cpus // 2))
 
     memory_mib = 16 * 1024
     try:
@@ -209,7 +209,9 @@ def host_defaults():
                     break
     except OSError:
         pass
-    memory_gb = max(4, min(16, (memory_mib // 2) // 1024))
+    # The VM's memory is reserved up front (reims-ctl preallocates it), so a big default starves the
+    # host: 8 GB is plenty for macOS and leaves the computer usable while it runs.
+    memory_gb = max(4, min(8, (memory_mib // 4) // 1024))
     return {
         "cpus": cpus,
         "memory_gb": memory_gb,

@@ -384,10 +384,9 @@ msgid "Memory"
 msgstr "Mémoire"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:785
-#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1107
 #, python-format
-msgid "in GB; this host has %d GB"
-msgstr "en Go ; cet ordinateur a %d Go"
+msgid "in GB; reserved as soon as the VM starts. This host has %d GB"
+msgstr "en Go ; réservée dès le démarrage de la VM. Cet ordinateur a %d Go"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:793
 msgid "Disk size"
@@ -499,6 +498,7 @@ msgid "macOS installers (.img, .dmg)"
 msgstr "Installateurs macOS (.img, .dmg)"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:992
+#, python-format
 msgid "Put the installer in %s and open this window again."
 msgstr "Placez l'installateur dans %s et rouvrez cette fenêtre."
 
@@ -538,6 +538,11 @@ msgstr "Impossible de créer la VM : %s"
 msgid "reims-ctl failed"
 msgstr "reims-ctl a échoué"
 
+#: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1107
+#, python-format
+msgid "in GB; this host has %d GB"
+msgstr "en Go ; cet ordinateur a %d Go"
+
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1150
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1192
 msgid "Saved. They apply at the next start."
@@ -552,32 +557,32 @@ msgstr "Paramètres de %s"
 msgid "Save"
 msgstr "Enregistrer"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:276
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:278
 msgid "reims-ctl list failed"
 msgstr "reims-ctl list a échoué"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:280
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:282
 #, python-format
 msgid "unexpected output from reims-ctl list: %s"
 msgstr "sortie inattendue de reims-ctl list : %s"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:368
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:418
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:459
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:370
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:420
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:461
 msgid "reims-ctl not found"
 msgstr "reims-ctl est introuvable"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:371
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:373
 #, python-format
 msgid "reims-ctl %s failed"
 msgstr "reims-ctl %s a échoué"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:675
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:677
 #, python-format
 msgid "%s: not needed, this app creates x86-64 macOS VMs only"
 msgstr "%s : inutile, cette application ne crée que des VM macOS x86-64"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:681
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:683
 #, python-format
 msgid "using the system's QEMU (%s) through the adapter; reims-ctl's own build is not needed"
 msgstr "utilisation du QEMU du système (%s) via l'adaptateur ; celui de reims-ctl n'est pas nécessaire"
