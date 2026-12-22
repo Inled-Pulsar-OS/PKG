@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(uikit VERSION 0.4.1 LANGUAGES C CXX)
+project(uikit VERSION 0.4.2 LANGUAGES C CXX)
 
 set(UIKIT_IS_TOP_LEVEL ${PROJECT_IS_TOP_LEVEL})
 
