@@ -3,9 +3,15 @@
   <schema id="org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com" path="/org/gnome/shell/extensions/liquid-glass/">
 
     <key name="preferences-advanced" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Show advanced preferences</summary>
       <description>Choose between shared controls and individual surface settings.</description>
+    </key>
+
+    <key name="enable-lockscreen-glass" type="b">
+      <default>true</default>
+      <summary>Enable glass effect on the lock screen</summary>
+      <description>Whether the Pulsar OS lock screen draws its password field and buttons as Liquid Glass.</description>
     </key>
 
     <key name="enable-dock-glass" type="b">
@@ -42,15 +48,15 @@
       <summary>Bottom margin</summary>
     </key>
     <key name="dock-tint-color" type="s">
-      <default>"#241f31"</default>
+      <default>'#deddda'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="dock-tint-strength" type="d">
-      <default>0.10112359550561797</default>
+      <default>0.20000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="dock-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="dock-brightness" type="d">
@@ -59,17 +65,17 @@
       <description>Adjusts the overall brightness of the dock.</description>
     </key>
     <key name="dock-contrast" type="d">
-      <default>0.9975124378109452</default>
+      <default>1.0</default>
       <summary>Contrast</summary>
       <description>Adjusts the contrast of the dock.</description>
     </key>
     <key name="dock-saturation" type="d">
-      <default>1.0</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the dock.</description>
     </key>
     <key name="dock-corner-radius" type="d">
-      <default>20.0</default>
+      <default>18.5</default>
       <summary>Corner radius</summary>
     </key>
 
@@ -116,7 +122,7 @@
       <default>17</default> <summary>Y offset</summary>
     </key>
     <key name="menu-enable-adaptive-text-color" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Enable adaptive text color</summary>
     </key>
     <key name="menu-adaptive-text-preference" type="s">
@@ -133,15 +139,15 @@
       <summary>Sample interval (ms)</summary>
     </key>
     <key name="menu-tint-color" type="s">
-      <default>"#000000"</default>
+      <default>'#101012'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="menu-tint-strength" type="d">
-      <default>0.09999999999999999</default>
+      <default>0.17999999999999999</default>
       <summary>Tint strength</summary>
     </key>
     <key name="menu-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="enable-keyboard-menu-glass" type="b">
@@ -165,7 +171,7 @@
       <description>Registers dump-loop-keybinding (Ctrl+Alt+L by default). Off by default so it cannot collide with the user's own shortcuts; turn it on only when capturing a problem for a bug report.</description>
     </key>
     <key name="dump-loop-keybinding" type="as">
-      <default><![CDATA[['<Control><Alt>l']]]></default>
+      <default>['&lt;Control&gt;&lt;Alt&gt;l']</default>
       <summary>Toggle the periodic diagnostic dump</summary>
       <description>Starts a 100 ms interval dump of every live glass into the journal for 60 seconds, or stops one already running.</description>
     </key>
@@ -180,7 +186,7 @@
       <description>Written by the shell at runtime so the preferences window can warn that Blur my Shell's popup blur shows through the glass.</description>
     </key>
     <key name="detected-extra-menus" type="as">
-      <default>[]</default>
+      <default>['a11y', 'appindicator-:1.213@/StatusNotifierItem', 'appindicator-:1.68@/org/ayatana/NotificationItem/flydrop_indicator', 'appindicator-org.freedesktop.StatusNotifierItem-100381-1@/StatusNotifierItem', 'dwellClick', 'keyboard', 'pulsar-bluetooth', 'pulsar-wifi', 'pulsaros-apple-menu', 'pulsaros-global-menu@inled.es-fallback-0', 'pulsaros-global-menu@inled.es-fallback-1', 'pulsaros-global-menu@inled.es-fallback-2', 'pulsaros-global-menu@inled.es-fallback-3', 'pulsaros-global-menu@inled.es-fallback-4', 'pulsaros-global-menu@inled.es-shortcut-0', 'pulsaros-global-menu@inled.es-shortcut-1', 'pulsaros-global-menu@inled.es-shortcut-2', 'pulsaros-global-menu@inled.es-shortcut-3', 'pulsaros-global-menu@inled.es-shortcut-4', 'pulsaros-global-menu@inled.es-shortcut-5']</default>
       <summary>Detected optional panel menus</summary>
       <description>Written by the shell at runtime so the preferences window can offer a toggle only for menus that actually exist.</description>
     </key>
@@ -212,15 +218,15 @@
       <description>Minimum time between open/close animation updates. The animation is driven by the frame clock, so anything up to one frame (16) means every frame; 33 and 50 cap it at 30 and 20 fps.</description>
     </key>
     <key name="panel-menu-tint-color" type="s">
-      <default>"#77767b"</default>
+      <default>'#101012'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="panel-menu-tint-strength" type="d">
-      <default>0.09999999999999996</default>
+      <default>0.17999999999999999</default>
       <summary>Tint strength</summary>
     </key>
     <key name="panel-menu-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="panel-menu-brightness" type="d">
@@ -232,7 +238,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="panel-menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
     </key>
     <key name="panel-menu-corner-radius" type="d">
@@ -267,7 +273,7 @@
       <description>Scales the panel menu so its opened height matches the Quick Settings menu, so the two panel dropdowns line up. Overrides the manual scale.</description>
     </key>
     <key name="panel-menu-enable-adaptive-text-color" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Enable adaptive text color</summary>
     </key>
     <key name="panel-menu-adaptive-text-preference" type="s">
@@ -309,7 +315,7 @@
       <description>Adjusts the contrast of the menu.</description>
     </key>
     <key name="menu-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the menu.</description>
     </key>
@@ -319,11 +325,11 @@
       <summary>Enable glass effect for Notifications</summary>
     </key>
     <key name="notification-enable-adaptive-text-color" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Enable adaptive text color</summary>
     </key>
     <key name="notification-adaptive-text-preference" type="s">
-      <default>"light"</default>
+      <default>'auto'</default>
       <summary>Preferred text color</summary>
       <description>Which text color to settle on when the background does not clearly favour either one: "auto", "light" or "dark".</description>
     </key>
@@ -340,11 +346,11 @@
       <summary>Hide safety margin</summary>
     </key>
     <key name="notification-tint-color" type="s">
-      <default>"#77767b"</default>
+      <default>'#101012'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="notification-tint-strength" type="d">
-      <default>0.08</default>
+      <default>0.17999999999999999</default>
       <summary>Tint strength</summary>
     </key>
     <key name="notification-blur-radius" type="i">
@@ -352,7 +358,7 @@
       <summary>Blur radius</summary>
     </key>
     <key name="notification-corner-radius" type="d">
-      <default>30.0</default>
+      <default>36.0</default>
       <summary>Corner radius</summary>
     </key>
     <key name="notification-glass-expand" type="i">
@@ -374,7 +380,7 @@
       <description>Adjusts the contrast of the notifications.</description>
     </key>
     <key name="notification-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the notifications.</description>
     </key>
@@ -423,11 +429,11 @@
       <summary>Sample interval (ms)</summary>
     </key>
     <key name="quick-settings-tint-color" type="s">
-      <default>"#000000"</default>
+      <default>'#101012'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="quick-settings-tint-strength" type="d">
-      <default>0.10000000000000002</default>
+      <default>0.17999999999999999</default>
       <summary>Custom color strength</summary>
       <description>How strongly quick-settings-tint-color is applied. Independent of quick-settings-toggle-tint-strength.</description>
     </key>
@@ -477,7 +483,7 @@
       <description>How strongly each toggle's own original color is applied, independently of quick-settings-tint-strength. 0 applies none of it, 1 applies it fully. Only used when quick-settings-apply-to is Toggles.</description>
     </key>
     <key name="quick-settings-toggle-corner-radius" type="d">
-      <default>32.5</default>
+      <default>34.0</default>
       <summary>Toggle corner radius</summary>
       <description>Corner radius applied to each individual toggle's glass shape. Only used when quick-settings-apply-to is Toggles.</description>
     </key>
@@ -504,11 +510,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="osd-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="osd-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="osd-corner-radius" type="d">
@@ -534,7 +540,7 @@
       <description>Adjusts the contrast of the on-screen displays.</description>
     </key>
     <key name="osd-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the on-screen displays.</description>
     </key>
@@ -555,7 +561,7 @@
       <description>WM_CLASS names (from xprop) that receive the glass effect. Only listed windows are affected when "apply to all windows" is off.</description>
     </key>
     <key name="application-window-blacklist" type="as">
-      <default>[]</default>
+      <default>['es.pulsaros.NotchNuxHelper']</default>
       <summary>Blacklisted window classes</summary>
       <description>WM_CLASS names that never receive the glass effect. Only consulted when "apply to all windows" is on.</description>
     </key>
@@ -564,11 +570,11 @@
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="application-tint-strength" type="d">
-      <default>0.2988505747126437</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="application-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="application-corner-radius" type="d">
@@ -591,7 +597,7 @@
       <description>Adjusts the contrast of the glass effect behind application windows.</description>
     </key>
     <key name="application-saturation" type="d">
-      <default>2.0</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind application windows.</description>
     </key>
@@ -599,20 +605,20 @@
          application windows, with smaller corners and a more opaque body so
          it stays readable. -->
     <key name="enable-desktop-menu-glass" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Enable glass effect for the desktop menu</summary>
       <description>Apply the liquid glass effect to the menu that opens when you right-click the desktop. Independent of the application window glass.</description>
     </key>
     <key name="desktop-menu-tint-color" type="s">
-      <default>"#ffffff"</default>
+      <default>'#000000'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-menu-tint-strength" type="d">
-      <default>0.20</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-menu-blur-radius" type="i">
-      <default>8</default>
+      <default>7</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-menu-corner-radius" type="d">
@@ -635,13 +641,13 @@
       <description>Adjusts the contrast of the glass effect behind the desktop menu.</description>
     </key>
     <key name="desktop-menu-saturation" type="d">
-      <default>1.0</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
       <description>Adjusts the saturation of the glass effect behind the desktop menu.</description>
     </key>
 
     <key name="glass-blur-downscale" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur resolution</summary>
       <description>Divisor for the resolution the background blur is computed at. 1 = full resolution: the blur runs at the screen's own resolution, so fine detail behind the glass survives and the backdrop stays crisp, at about four times the fill rate and texture memory of 2. 2 = half resolution (default). 4 = quarter resolution: every blur pass touches a quarter as many pixels and uses a quarter of the texture memory, but the blur becomes visibly coarser and fine detail behind the glass is lost. Any other value is treated as 2.</description>
     </key>
@@ -653,13 +659,13 @@
     </key>
 
     <key name="glass-max-z" type="d">
-      <default>12.0</default>
+      <default>18.0</default>
       <summary>Maximum Z depth (Thickness)</summary>
       <description>Controls the physical thickness or depth of the glass effect.</description>
     </key>
 
     <key name="glass-displacement-scale" type="d">
-      <default>105.0</default>
+      <default>65.0</default>
       <summary>Displacement scale</summary>
       <description>Controls the strength of the light refraction distortion.</description>
     </key>
@@ -677,7 +683,7 @@
     </key>
 
     <key name="glass-ior" type="d">
-      <default>4.0</default>
+      <default>1.7</default>
       <summary>Index of Refraction (IOR)</summary>
       <description>Simulates the material's optical density (glass is typically 1.5 - 2.4).</description>
     </key>
@@ -687,6 +693,11 @@
       <default>0.0</default>
       <summary>Chromatic aberration strength</summary>
       <description>RGB color separation caused by refraction, as a fraction of the refraction's displacement: blue is shifted that much further than green, and red that much less.</description>
+    </key>
+    <key name="glass-cursor-light" type="b">
+      <default>true</default>
+      <summary>Edge light follows the cursor</summary>
+      <description>Brightens the rim, the specular and the corner glow where the pointer is, instead of lighting the whole edge evenly.</description>
     </key>
 
     <key name="glass-corner-smoothing" type="d">
@@ -703,13 +714,13 @@
     </key>
 
     <key name="glass-specular-intensity" type="d">
-      <default>0.46</default>
+      <default>0.69999999999999996</default>
       <summary>Specular intensity</summary>
       <description>The brightness of specular highlights on the glass surface.</description>
     </key>
     
     <key name="glass-shininess" type="d">
-      <default>40.0</default>
+      <default>30.0</default>
       <summary>Shininess</summary>
       <description>Controls the sharpness of the specular reflections.</description>
     </key>
@@ -721,7 +732,7 @@
     </key>
 
     <key name="glass-rim-intensity" type="d">
-      <default>0.7</default>
+      <default>0.55000000000000004</default>
       <summary>Rim light intensity</summary>
       <description>The overall brightness of the rim lighting.</description>
     </key>
@@ -745,7 +756,7 @@
     </key>
 
     <key name="glass-sheen-intensity" type="d">
-      <default>0.1</default>
+      <default>0.040000000000000001</default>
       <summary>Sheen intensity</summary>
       <description>The intensity of the background sheen across the glass surface.</description>
     </key>
@@ -756,6 +767,38 @@
       <description>The directional angle of the virtual light source illuminating the glass.</description>
     </key>
 
+    <key name="glass-rim-tilt-mode" type="s">
+      <choices>
+        <choice value="time"/>
+        <choice value="light"/>
+        <choice value="fixed"/>
+      </choices>
+      <default>'fixed'</default>
+      <summary>Edge light tilt mode</summary>
+      <description>Time swings the edge light angle up and down over time. Screen light uses the display brightness. Fixed uses the chosen angle.</description>
+    </key>
+
+    <key name="glass-rim-tilt-deg" type="d">
+      <range min="-90.0" max="90.0"/>
+      <default>0.0</default>
+      <summary>Fixed edge light tilt (degrees)</summary>
+      <description>Rotation of the edge light when the tilt mode is Fixed. From -90 to 90 degrees; 0 is the original horizontal look.</description>
+    </key>
+
+    <key name="glass-rim-tilt-max-deg" type="d">
+      <range min="0.0" max="90.0"/>
+      <default>40.0</default>
+      <summary>Maximum edge light tilt (degrees)</summary>
+      <description>Largest angle the edge light reaches in Time and Screen light modes, and the upper limit for the Fixed angle. 0 keeps the edge light horizontal.</description>
+    </key>
+
+    <key name="glass-rim-tilt-period-min" type="i">
+      <range min="1" max="1440"/>
+      <default>10</default>
+      <summary>Edge light swing period (minutes)</summary>
+      <description>Time in minutes for one full swing of the edge light in Time mode. From 1 minute to 24 hours (1440 minutes).</description>
+    </key>
+
     <key name="shadow-radius" type="d">
       <default>5.0</default>
       <summary>Drop shadow radius (px)</summary>
@@ -763,14 +806,14 @@
     </key>
 
     <key name="shadow-intensity" type="d">
-      <default>0.19852941176470587</default>
+      <default>0.0</default>
       <summary>Drop shadow intensity</summary>
       <description>How dark the drop shadow is. 0.0 = invisible, 1.0 = maximum darkness. Helps the glass stay visible on light backgrounds (e.g. white).</description>
     </key>
 
     <key name="glass-ao-intensity" type="d">
       <range min="0.0" max="1.0"/>
-      <default>0.22058823529411764</default>
+      <default>0.0</default>
       <summary>Inner edge AO darkening intensity</summary>
     </key>
     <key name="glass-ao-radius" type="d">
@@ -797,15 +840,15 @@
       <description>"off" keeps the top bar as the theme draws it, "pill" puts one glass pill across it, "islands" puts a pill behind each of its three groups of buttons.</description>
     </key>
     <key name="top-bar-tint-color" type="s">
-      <default>"#ffffff"</default>
+      <default>'#000000'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="top-bar-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="top-bar-blur-radius" type="i">
-      <default>2</default>
+      <default>1</default>
       <summary>Blur radius</summary>
     </key>
     <key name="top-bar-corner-radius" type="d">
@@ -822,7 +865,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="top-bar-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
     </key>
     <key name="top-bar-margin-top" type="i">
@@ -912,7 +955,7 @@
       <description>JSON: widget id to "top-left", "top-right", "bottom-left", "bottom-right" or "center", for the widgets put somewhere other than desktop-widgets-position from their menu.</description>
     </key>
     <key name="desktop-item-positions" type="s">
-      <default>"{}"</default>
+      <default>'{"clock":[0.500297619047619,0.2632612966601179,290]}'</default>
       <summary>Where desktop items were dragged</summary>
       <description>JSON: item id to the fraction [x, y] of the work area its center was dropped at.</description>
     </key>
@@ -927,15 +970,15 @@
       <description>"auto", "celsius" or "fahrenheit".</description>
     </key>
     <key name="desktop-widget-tint-color" type="s">
-      <default>"#ffffff"</default>
+      <default>'#000000'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="desktop-widget-tint-strength" type="d">
-      <default>0.12</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="desktop-widget-blur-radius" type="i">
-      <default>8</default>
+      <default>7</default>
       <summary>Blur radius</summary>
     </key>
     <key name="desktop-widget-corner-radius" type="d">
@@ -951,7 +994,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="desktop-widget-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
     </key>
     <key name="desktop-widget-enable-adaptive-text-color" type="b">
@@ -977,7 +1020,7 @@
       <description>"top-left", "top-right", "bottom-left", "bottom-right" or "center" of the primary monitor, unless it was dragged.</description>
     </key>
     <key name="glass-clock-font" type="s">
-      <default>"Antonio SemiBold"</default>
+      <default>''</default>
       <summary>Font of the glass clock</summary>
       <description>A font description without a size, such as "Cantarell Bold": one of the fonts the extension ships (Antonio, Barlow Condensed, Saira Extra Condensed, Sofia Sans Extra Condensed) with a weight (Light, Regular, SemiBold, Bold), or any installed font. Empty uses the interface font in bold.</description>
     </key>
@@ -988,7 +1031,7 @@
     </key>
     <key name="glass-clock-stretch" type="d">
       <range min="0.3" max="4.0"/>
-      <default>1.0</default>
+      <default>0.98999999999999999</default>
       <summary>Width of the glass clock's digits, relative to their height</summary>
     </key>
     <key name="glass-clock-tall-style" type="s">
@@ -996,13 +1039,13 @@
         <choice value="even"/>
         <choice value="upright"/>
       </choices>
-      <default>"upright"</default>
+      <default>'even'</default>
       <summary>How the glass clock's digits are made taller</summary>
       <description>"even": the digits grow evenly, every stroke keeping its width. "upright": mostly their straight upright strokes grow, while curves, bars and the colon's dots keep their shape; the parts above and below a join in the middle grow alike.</description>
     </key>
     <key name="glass-clock-height" type="d">
       <range min="1.0" max="3.0"/>
-      <default>1.65</default>
+      <default>1.0</default>
       <summary>Height of the glass clock's digits, relative to the font</summary>
       <description>Above 1 the digits are made taller as glass-clock-tall-style says, every stroke keeping its width.</description>
     </key>
@@ -1016,19 +1059,19 @@
       <summary>Show the date above the glass clock</summary>
     </key>
     <key name="glass-clock-tint-color" type="s">
-      <default>"#ffffff"</default>
+      <default>'#000000'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="glass-clock-tint-strength" type="d">
-      <default>0.1</default>
+      <default>0.0</default>
       <summary>Tint strength</summary>
     </key>
     <key name="glass-clock-blur-radius" type="i">
-      <default>10</default>
+      <default>4</default>
       <summary>Blur radius</summary>
     </key>
     <key name="glass-clock-brightness" type="d">
-      <default>1.15</default>
+      <default>1.0</default>
       <summary>Brightness</summary>
     </key>
     <key name="glass-clock-contrast" type="d">
@@ -1036,7 +1079,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="glass-clock-saturation" type="d">
-      <default>1.3</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
     </key>
 
@@ -1128,19 +1171,19 @@
       <description>A search field on glass in the middle of the screen, opened with the launcher shortcut. It shows the same results as the overview's search.</description>
     </key>
     <key name="launcher-shortcut" type="as">
-      <default><![CDATA[['<Super><Alt>space']]]></default>
+      <default>['&lt;Super&gt;&lt;Alt&gt;space']</default>
       <summary>Shortcut that opens the launcher</summary>
     </key>
     <key name="launcher-tint-color" type="s">
-      <default>"#ffffff"</default>
+      <default>'#000000'</default>
       <summary>Tint color (Hex)</summary>
     </key>
     <key name="launcher-tint-strength" type="d">
-      <default>0.16</default>
+      <default>0.10000000000000001</default>
       <summary>Tint strength</summary>
     </key>
     <key name="launcher-blur-radius" type="i">
-      <default>12</default>
+      <default>11</default>
       <summary>Blur radius</summary>
     </key>
     <key name="launcher-corner-radius" type="d">
@@ -1174,7 +1217,7 @@
       <summary>Contrast</summary>
     </key>
     <key name="launcher-saturation" type="d">
-      <default>1.5</default>
+      <default>1.1499999999999999</default>
       <summary>Saturation</summary>
     </key>
     <key name="launcher-enable-adaptive-text-color" type="b">
@@ -1205,11 +1248,6 @@
       <description>"morph": the glass flows into its new shape on a spring, with the content seen deep in it; "tween": the glass eases to its new shape and the content fades.</description>
     </key>
 
-    <key name="glass-cursor-light" type="b">
-      <default>true</default>
-      <summary>Edge light follows the pointer</summary>
-      <description>While enabled, the glass edge light brightens near the pointer and softens when the pointer is far.</description>
-    </key>
 
     <key name="profile-style" type="s">
       <choices>

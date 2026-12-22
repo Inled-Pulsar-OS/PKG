@@ -3,6 +3,47 @@
   <schema id="org.gnome.shell.extensions.liquidglass-widgets"
           path="/org/gnome/shell/extensions/liquidglass-widgets/">
 
+    <!-- Which widgets the Notification Centre shows, in order. The same widget
+         may live on the desktop (the <id>-enabled keys) or here, not both. -->
+    <key name="bar-controls" type="as">
+      <default>[]</default>
+      <summary>Control Center controls pinned to the top bar</summary>
+      <description>Ids of Control Center controls (sound, mic, display, dark, night, focus) shown as their own top-bar icon, in order.</description>
+    </key>
+    <key name="nc-layout" type="as">
+      <default>['calendar', 'reminders', 'system', 'weather', 'music', 'battery', 'worldclock']</default>
+      <summary>Widgets in the Notification Centre</summary>
+    </key>
+
+    <!-- Notification Centre cards placed on the desktop -->
+    <key name="nc-reminders-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-reminders-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-reminders-y" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-system-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-system-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-system-y" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-battery-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="nc-battery-x" type="i">
+      <default>-1</default>
+    </key>
+    <key name="nc-battery-y" type="i">
+      <default>-1</default>
+    </key>
+
     <!-- Analog clock -->
     <key name="clock-analog-enabled" type="b">
       <default>false</default>
