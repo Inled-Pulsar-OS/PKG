@@ -18,7 +18,7 @@ optdepends=('sayri: opened by the ✦ button of the island'
 provides=(pulsaros-notchnux)
 conflicts=(pulsaros-notchnux)
 replaces=(pulsaros-notchnux)
-options=(!strip !debug)
+options=(!strip !debug !lto)
 source=("isle-$_commit.tar.gz::https://github.com/zickrian/isle/archive/$_commit.tar.gz")
 sha256sums=('d205509f8f8751620a94466a4903d5dff2a7e976e9b9b5c4df4d22a37e84655f')
 
