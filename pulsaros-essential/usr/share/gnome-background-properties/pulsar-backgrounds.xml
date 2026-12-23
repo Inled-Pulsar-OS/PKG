@@ -2,6 +2,14 @@
 <!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
 <wallpapers>
   <wallpaper deleted="false">
+    <name>Pulsar OS</name>
+    <filename>/usr/share/backgrounds/pulsar-os-default.jpeg</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
     <name>Pulsar OS Tahoe</name>
     <filename>/usr/share/backgrounds/pulsar-os-tahoe.png</filename>
     <options>zoom</options>

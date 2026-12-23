@@ -11,7 +11,7 @@ set -e
 STAGE_DIR="$(realpath -m "$1")"
 TEMP_BUILD="/tmp/pulsaros-essential-build"
 FILDEM_REPO="https://github.com/InledGroup/Fildem"
-WALLPAPER_URL="https://raw.githubusercontent.com/Inled-Pulsar-OS/pulsar-art/refs/heads/main/pulsar-os-tahoe.png"
+WALLPAPER_URL="https://raw.githubusercontent.com/InledLabs/pulsaros-wallpapers/refs/heads/main/01-27gatepulsar.jpeg"
 
 # ==============================================================================
 # REGLAS DE SEGURIDAD (sudo y polkit sin password para entorno live)
@@ -55,13 +55,13 @@ chmod 1777 "$STAGE_DIR/usr/share/backgrounds/macos" 2>/dev/null || true
 rm -rf "$STAGE_DIR/usr/share/backgrounds/macos"/* 2>/dev/null || true
 rm -f "$STAGE_DIR/usr/share/gnome-background-properties/pulsar-macos-wallpapers.xml" 2>/dev/null || true
 
-for bg in pulsar-os-tahoe.png pulsaros-golden-gate-background.png pulsaros-golden-gate-bg-oscuro.png; do
+for bg in pulsar-os-default.jpeg pulsar-os-default-blurred.jpeg pulsaros-golden-gate-background.png pulsaros-golden-gate-bg-oscuro.png; do
     if [ -f "/usr/share/backgrounds/$bg" ]; then
         cp -n "/usr/share/backgrounds/$bg" "$STAGE_DIR/usr/share/backgrounds/"
     fi
 done
 
-[ ! -f "$STAGE_DIR/usr/share/backgrounds/pulsar-os-tahoe.png" ] && wget -q --timeout=15 --tries=3 -O "$STAGE_DIR/usr/share/backgrounds/pulsar-os-tahoe.png" "$WALLPAPER_URL" || true
+[ ! -f "$STAGE_DIR/usr/share/backgrounds/pulsar-os-default.jpeg" ] && wget -q --timeout=15 --tries=3 -O "$STAGE_DIR/usr/share/backgrounds/pulsar-os-default.jpeg" "$WALLPAPER_URL" || true
 [ ! -f "$STAGE_DIR/usr/share/backgrounds/pulsaros-golden-gate-background.png" ] && wget -q --timeout=15 --tries=3 -O "$STAGE_DIR/usr/share/backgrounds/pulsaros-golden-gate-background.png" "https://hosted.inled.es/pulsaros-golden-gate-background.png" || true
 [ ! -f "$STAGE_DIR/usr/share/backgrounds/pulsaros-golden-gate-bg-oscuro.png" ] && wget -q --timeout=15 --tries=3 -O "$STAGE_DIR/usr/share/backgrounds/pulsaros-golden-gate-bg-oscuro.png" "https://hosted.inled.es/pulsaros-golden-gate-bg-oscuro.png" || true
 

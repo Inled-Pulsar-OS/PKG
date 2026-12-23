@@ -417,7 +417,7 @@ export const LockScreen = GObject.registerClass({
         if (GLib.file_test(sddmPoster, GLib.FileTest.EXISTS)) {
             return `file://${sddmPoster}`;
         }
-        return `file:///usr/share/backgrounds/pulsar-os-tahoe.png`;
+        return `file:///usr/share/backgrounds/pulsar-os-default.jpeg`;
     }
 
     _isVideoFile(url) {

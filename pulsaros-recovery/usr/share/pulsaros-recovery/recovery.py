@@ -1711,8 +1711,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         bg_pic = Gtk.Picture()
         for wp in (
-            "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
-            "/usr/share/backgrounds/pulsar-os-tahoe.png",
+            "/usr/share/backgrounds/pulsar-os-default-blurred.jpeg",
+            "/usr/share/backgrounds/pulsar-os-default.jpeg",
             "/usr/share/pulsaros-recovery/wallpaper.png",
             "/usr/share/pulsaros-recovery/background.png",
         ):

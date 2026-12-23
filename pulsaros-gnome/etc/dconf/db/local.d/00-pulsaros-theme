@@ -6,8 +6,8 @@ color-scheme='prefer-dark'
 enable-animations=true
 
 [org/gnome/desktop/background]
-picture-uri='file:///usr/share/backgrounds/pulsar-os-tahoe.png'
-picture-uri-dark='file:///usr/share/backgrounds/pulsar-os-tahoe.png'
+picture-uri='file:///usr/share/backgrounds/pulsar-os-default.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/pulsar-os-default.jpeg'
 
 [org/gnome/desktop/screensaver]
 lock-enabled=true

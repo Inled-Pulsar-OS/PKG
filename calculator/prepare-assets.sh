@@ -13,15 +13,13 @@ DESTDIR="$STAGE_DIR" cmake --install "$WORK_DIR/build"
 
 # Standard names so the system finds the app as the default calculator.
 APPS="$STAGE_DIR/usr/share/applications"
-ICONS="$STAGE_DIR/usr/share/icons/hicolor/scalable/apps"
 cat > "$APPS/org.gnome.Calculator.desktop" <<EOD
 [Desktop Entry]
 Type=Application
 Name=Calculator
 Exec=calculator %U
-Icon=$ID
+Icon=accessories-calculator
 Terminal=false
 NoDisplay=true
 EOD
-ln -sf "$ID.svg" "$ICONS/org.gnome.Calculator.svg"
 echo "calculator prepared in staging."

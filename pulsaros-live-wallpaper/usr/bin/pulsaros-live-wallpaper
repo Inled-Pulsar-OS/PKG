@@ -18,7 +18,7 @@ CONFIG_DIR = Path.home() / ".config" / "pulsaros"
 CONFIG_FILE = CONFIG_DIR / "live-wallpaper.json"
 USER_BACKGROUNDS_DIR = Path.home() / ".local" / "share" / "backgrounds"
 SDDM_DIR = Path("/var/lib/pulsar-sddm")
-DEFAULT_WALLPAPER = "/usr/share/backgrounds/pulsar-os-tahoe.png"
+DEFAULT_WALLPAPER = "/usr/share/backgrounds/pulsar-os-default.jpeg"
 
 HIDAMARI_PATHS = [
     Path.home() / ".var" / "app" / "io.github.jeffshee.Hidamari" / "config" / "hidamari",

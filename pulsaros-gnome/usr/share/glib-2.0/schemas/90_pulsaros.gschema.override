@@ -30,12 +30,12 @@ overview-firefox-pip=true
 restore-thumbnails-background=true
 
 [org.gnome.desktop.background]
-picture-uri='file:///usr/share/backgrounds/pulsar-os-tahoe.png'
-picture-uri-dark='file:///usr/share/backgrounds/pulsar-os-tahoe.png'
+picture-uri='file:///usr/share/backgrounds/pulsar-os-default.jpeg'
+picture-uri-dark='file:///usr/share/backgrounds/pulsar-os-default.jpeg'
 picture-options='zoom'
 
 [org.gnome.desktop.screensaver]
-picture-uri='file:///usr/share/backgrounds/pulsar-os-tahoe.png'
+picture-uri='file:///usr/share/backgrounds/pulsar-os-default.jpeg'
 picture-options='zoom'
 lock-enabled=true
 
@@ -243,6 +243,10 @@ city-1-enabled=false
 city-2-enabled=false
 city-3-enabled=false
 city-digital-enabled=false
+
+# macOS-style keyboard remap (Cmd acts as Ctrl) ON by default; also set in dconf local db and by welcome OOTB.
+[org.gnome.desktop.input-sources]
+xkb-options=['ctrl:swap_lwin_lctl', 'ctrl:swap_rwin_rctl']
 
 [org.gnome.mutter]
 dynamic-workspaces=true

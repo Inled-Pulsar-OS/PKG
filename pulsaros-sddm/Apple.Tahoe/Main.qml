@@ -247,7 +247,7 @@ Rectangle {
             cache: false
             source: (config.background !== undefined && !config.background.toString().endsWith(".mp4") && !config.background.toString().endsWith(".webm") && !config.background.toString().endsWith(".mkv") && !config.background.toString().endsWith(".mov"))
                     ? config.background
-                    : (Qt.resolvedUrl("pulsar-os-tahoe.png"))
+                    : ("file:///usr/share/backgrounds/pulsar-os-default.jpeg")
         }
 
         AnimatedImage {

@@ -129,7 +129,7 @@ cargo test
 ```
 
 `cargo test` has one known failure, `thumb_generates_scaled_from_real_image`, which needs the
-Pulsar OS wallpaper at `/usr/share/backgrounds/pulsar-os-tahoe.png`.
+Pulsar OS wallpaper at `/usr/share/backgrounds/pulsar-os-default.jpeg`.
 
 The app finds its styles in `/usr/share/pulsaros-spotlight`, then `~/.local/share/pulsaros-spotlight`,
 then `data/` in the source tree, so running straight from a checkout works.

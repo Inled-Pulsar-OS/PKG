@@ -21,8 +21,8 @@ fi
 echo "🎨 Inicializando el archivo de fondo de pantalla compartido para SDDM..."
 mkdir -p /var/lib/pulsar-sddm
 chmod 777 /var/lib/pulsar-sddm || true
-if [ -f "/usr/share/backgrounds/pulsar-os-tahoe.png" ]; then
-    cp "/usr/share/backgrounds/pulsar-os-tahoe.png" /var/lib/pulsar-sddm/pulsar-wallpaper.png
+if [ -f "/usr/share/backgrounds/pulsar-os-default.jpeg" ]; then
+    cp "/usr/share/backgrounds/pulsar-os-default.jpeg" /var/lib/pulsar-sddm/pulsar-wallpaper.png
 else
     touch /var/lib/pulsar-sddm/pulsar-wallpaper.png
 fi
