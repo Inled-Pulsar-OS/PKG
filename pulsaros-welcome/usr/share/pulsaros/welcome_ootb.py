@@ -990,10 +990,16 @@ class OOTBWindow(Adw.ApplicationWindow):
         root_overlay.set_vexpand(True)
 
         bg_pic = Gtk.Picture()
-        blurred_bg = "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png"
-        if not os.path.exists(blurred_bg):
-            blurred_bg = "/usr/share/backgrounds/pulsar-os-tahoe.png"
-        if os.path.exists(blurred_bg):
+        # Default Pulsar wallpaper (01-27gatepulsar), shipped by pulsaros-essential.
+        blurred_bg = ""
+        for candidate in ("/usr/share/backgrounds/pulsar-os-default-blurred.jpeg",
+                          "/usr/share/backgrounds/pulsar-os-default.jpeg",
+                          "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
+                          "/usr/share/backgrounds/pulsar-os-tahoe.png"):
+            if os.path.exists(candidate):
+                blurred_bg = candidate
+                break
+        if blurred_bg:
             bg_pic.set_file(Gio.File.new_for_path(blurred_bg))
         bg_pic.set_content_fit(Gtk.ContentFit.COVER)
         bg_pic.set_hexpand(True)

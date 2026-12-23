@@ -32,7 +32,6 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
-  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 1.6s ease;
 }
@@ -93,7 +92,43 @@
   font-weight: 800;
   letter-spacing: 0.01em;
   cursor: pointer;
+  isolation: isolate;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+.release__button-label {
+  position: relative;
+  z-index: 1;
+}
+/* Looping light sweep across the button (reflection). */
+/* The shine layer clips the sweep to the pill; the glow lives on ::before (the button's own animation is the entrance rise). */
+.release__button-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.release__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: release-glow 3.6s ease-in-out 2.4s infinite;
+}
+.release__button-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0) 20%, rgba(150, 170, 215, 0.55) 50%, rgba(255, 255, 255, 0) 80%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: release-sheen 3.6s cubic-bezier(0.4, 0, 0.2, 1) 2.4s infinite;
+  pointer-events: none;
 }
 .release__button:hover {
   background: #e6e6ea;
@@ -104,6 +139,41 @@
 .release__button:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
+}
+
+@keyframes release-sheen {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  45%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+@keyframes release-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 0 18px 0 rgba(190, 205, 240, 0.18); }
+  45% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 0 34px 4px rgba(190, 205, 240, 0.42); }
+}
+
+/* CSS vapour used when WebGL is unavailable or too slow: soft radial clouds drifting with transforms only. */
+.release__fog {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.release__fog-cloud {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(190, 202, 228, 0.34), rgba(190, 202, 228, 0.12) 55%, transparent 100%);
+  will-change: transform;
+  animation: release-drift 18s ease-in-out infinite alternate;
+}
+.release__fog-cloud--1 { width: 90vw; height: 55vh; left: -30vw; top: 38vh; animation-duration: 17s; }
+.release__fog-cloud--2 { width: 70vw; height: 42vh; left: 5vw; top: 55vh; animation-duration: 21s; animation-delay: -9s; opacity: 0.8; }
+.release__fog-cloud--3 { width: 80vw; height: 48vh; left: 35vw; top: 30vh; animation-duration: 24s; animation-delay: -17s; opacity: 0.7; }
+.release__fog-cloud--4 { width: 60vw; height: 36vh; left: -10vw; top: 15vh; animation-duration: 19s; animation-delay: -5s; opacity: 0.55; }
+@keyframes release-drift {
+  0% { transform: translate3d(-8vw, 3vh, 0) scale(0.95); }
+  50% { transform: translate3d(14vw, -4vh, 0) scale(1.1); }
+  100% { transform: translate3d(32vw, 2vh, 0) scale(1); }
 }
 
 /* Entrance: eyebrow, numerals and button rise one after another. */
@@ -123,4 +193,5 @@
 @media (prefers-reduced-motion: reduce) {
   .release__rise { animation: none; opacity: 1; transform: none; }
   .release__smoke { transition: none; }
+  .release__button::before, .release__button-shine::after, .release__fog-cloud { animation: none; }
 }

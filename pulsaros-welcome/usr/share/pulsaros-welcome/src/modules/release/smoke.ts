@@ -14,7 +14,11 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 
 uniform vec2 uResolution;
 uniform float uTime;
@@ -40,7 +44,7 @@ float noise(vec2 p) {
 float fbm(vec2 p) {
   float value = 0.0;
   float amplitude = 0.5;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     value += amplitude * noise(p);
     p = p * 2.03 + vec2(11.7, 7.3);
     amplitude *= 0.5;
@@ -80,8 +84,12 @@ void main() {
 }
 `;
 
-const MAX_WIDTH = 1440;
-const MAX_HEIGHT = 900;
+/** Internal resolution relative to CSS pixels. The vapour is soft, so a low scale is invisible; it is lowered further when frames are slow (software GL). */
+const START_SCALE = 0.55;
+const MIN_SCALE = 0.2;
+const TARGET_FRAME_MS = 33;
+const SLOW_FRAME_MS = 70;
+const GIVE_UP_FRAME_MS = 220;
 
 function compile(gl: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
   const shader = gl.createShader(type);
@@ -119,6 +127,8 @@ export interface SmokeOptions {
   intensity?: number;
   /** Draw a single still frame instead of animating. */
   still?: boolean;
+  /** Called when WebGL is lost or far too slow to be useful, so the caller can show a cheap CSS vapour instead. */
+  onFail?: () => void;
 }
 
 export function mountSmoke(canvas: HTMLCanvasElement, options: SmokeOptions = {}): (() => void) | null {
@@ -154,11 +164,15 @@ export function mountSmoke(canvas: HTMLCanvasElement, options: SmokeOptions = {}
   const startedAt = performance.now();
   let frame = 0;
   let disposed = false;
+  let scale = START_SCALE;
+  let lastPaint = 0;
+  let lastTick = 0;
+  let avgMs = 0;
+  let samples = 0;
 
   const resize = (): void => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.min(Math.round(canvas.clientWidth * ratio), MAX_WIDTH);
-    const height = Math.min(Math.round(canvas.clientHeight * ratio), MAX_HEIGHT);
+    const width = Math.round(canvas.clientWidth * scale);
+    const height = Math.round(canvas.clientHeight * scale);
     if (width === 0 || height === 0) return;
     if (canvas.width === width && canvas.height === height) return;
     canvas.width = width;
@@ -176,10 +190,54 @@ export function mountSmoke(canvas: HTMLCanvasElement, options: SmokeOptions = {}
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 
+  const teardown = (): void => {
+    disposed = true;
+    cancelAnimationFrame(frame);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("resize", onResize);
+    canvas.removeEventListener("webglcontextlost", onLost);
+    gl.deleteBuffer(buffer);
+    gl.deleteProgram(pipeline);
+  };
+
+  const fail = (): void => {
+    teardown();
+    canvas.classList.remove("is-ready");
+    options.onFail?.();
+  };
+
+  const onLost = (e: Event): void => {
+    e.preventDefault();
+    fail();
+  };
+
+  /** Adapt the internal resolution to how long frames really take (llvmpipe/VMs are 10-50x slower than a GPU). */
+  const adapt = (now: number): void => {
+    if (lastTick) {
+      const dt = now - lastTick;
+      avgMs = samples === 0 ? dt : avgMs * 0.8 + dt * 0.2;
+      samples += 1;
+      if (samples >= 8) {
+        if (avgMs > GIVE_UP_FRAME_MS && scale <= MIN_SCALE + 0.001) {
+          fail();
+          return;
+        }
+        if (avgMs > SLOW_FRAME_MS && scale > MIN_SCALE) {
+          scale = Math.max(MIN_SCALE, scale * 0.7);
+          samples = 0;
+        }
+      }
+    }
+    lastTick = now;
+  };
+
   const loop = (now: number): void => {
     if (disposed) return;
-    draw(now);
     frame = requestAnimationFrame(loop);
+    if (now - lastPaint < TARGET_FRAME_MS - 2) return;
+    lastPaint = now;
+    draw(now);
+    adapt(now);
   };
 
   const onVisibility = (): void => {
@@ -192,6 +250,7 @@ export function mountSmoke(canvas: HTMLCanvasElement, options: SmokeOptions = {}
 
   document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("resize", onResize);
+  canvas.addEventListener("webglcontextlost", onLost);
 
   if (options.still) draw(performance.now());
   else frame = requestAnimationFrame(loop);
@@ -199,11 +258,6 @@ export function mountSmoke(canvas: HTMLCanvasElement, options: SmokeOptions = {}
   canvas.classList.add("is-ready");
 
   return () => {
-    disposed = true;
-    cancelAnimationFrame(frame);
-    document.removeEventListener("visibilitychange", onVisibility);
-    window.removeEventListener("resize", onResize);
-    gl.deleteBuffer(buffer);
-    gl.deleteProgram(pipeline);
+    if (!disposed) teardown();
   };
 }

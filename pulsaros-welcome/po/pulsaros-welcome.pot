@@ -302,7 +302,7 @@ msgid "Continue without installing"
 msgstr ""
 
 #: usr/share/pulsaros-welcome/src/modules/release/pages/index.tsx:32
-msgid "Enjoy it"
+msgid "Start using it"
 msgstr ""
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:40

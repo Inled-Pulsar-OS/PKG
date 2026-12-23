@@ -304,8 +304,8 @@ msgid "Continue without installing"
 msgstr "インストールせずに続ける"
 
 #: usr/share/pulsaros-welcome/src/modules/release/pages/index.tsx:32
-msgid "Enjoy it"
-msgstr "楽しもう"
+msgid "Start using it"
+msgstr "使い始める"
 
 #: usr/share/pulsaros-welcome/src/modules/sayri/pages/index.tsx:40
 msgid "Sayri, your Personal AI Assistant"
