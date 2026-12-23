@@ -5,7 +5,7 @@
 # (see PULSAR-CHANGES.md): the AI assistant button opens Sayri and the Shelf sends with FlyDrop.
 pkgname=pulsaros-isle
 pkgver=1.9.0
-pkgrel=2
+pkgrel=3
 _commit=214af1e925b5c85cc896ab2d64aff30aaa862cef
 pkgdesc="Isle: notch-style island for the GNOME top bar (music, timer, calendar, shelf); Sayri and FlyDrop integrated"
 arch=(x86_64)

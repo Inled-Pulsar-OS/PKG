@@ -1239,6 +1239,18 @@
 .isle-shelf-phone { padding: 5px 12px 5px 10px; }
 .isle-shelf-phone-box { spacing: 5px; }
 /* The Phone tab: one column from the top, every block 6 px under the one before (its own bottom padding). */
+.isle-flydrop { spacing: 8px; }
+.isle-flydrop-header { spacing: 8px; }
+.isle-flydrop-title { font-size: 15px; font-weight: 600; letter-spacing: -0.1px; }
+.isle-flydrop-scroll { -st-vfade-offset: 16px; }
+.isle-flydrop-list { spacing: 6px; }
+.isle-flydrop-row { height: 48px; }
+.isle-flydrop-row .isle-pill { margin-left: 6px; }
+.isle-flydrop-status { font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.7); }
+.isle-flydrop-ok { color: #30d158; }
+.isle-flydrop-error { color: #ff9f0a; }
+.isle-flydrop-message { spacing: 10px; }
+.isle-flydrop-message-text { font-size: 12px; color: rgba(255, 255, 255, 0.65); text-align: center; }
 .isle-phone { spacing: 0; }
 .isle-phone-title { font-size: 15px; font-weight: 600; letter-spacing: -0.1px; padding-bottom: 6px; }
 .isle-phone-steps { spacing: 2px; padding-bottom: 6px; }

@@ -18,12 +18,14 @@ import {icon, iconButton, label, pillButton, setEnabled, underGear} from '../wid
 import {ClipsView} from './clips.js';
 import {FilesView, SHELF_CAPACITY} from './files.js';
 import {Page} from './page.js';
+import {FlyDropView} from './flydrop.js';
 import {PhoneCode, PhoneView} from './phone.js';
 
-// Phone has a tab only while sharing.
+// Phone (Isle's own sharing) has a tab only while sharing; FlyDrop's always has one.
 const TABS = [
     {name: 'clipboard', label: 'Clipboard'},
     {name: 'files', label: 'Files'},
+    {name: 'flydrop', label: 'FlyDrop'},
     {name: 'phone', label: 'Phone'},
 ];
 const FILTERS = [
@@ -38,8 +40,6 @@ const CONFIRM_MS = 3000;
 const TAB_FADE_MS = 150;
 /** How long the hint says a file was added. */
 const ADDED_MS = 2200;
-/** How long the files hint says why sharing could not start. */
-const SHARE_ERROR_MS = 5000;
 /** The flare waits this long for a new file's colour, then lights in the shelf's own. */
 const COLOR_WAIT_MS = 400;
 /** A dragged file's colour comes from its preview, read within this long or not at all. */
@@ -105,6 +105,11 @@ export const ShelfPage = GObject.registerClass({
                 this.emit('helper-area-changed');
         });
 
+        // Pulsar OS: the devices FlyDrop finds; sends the Shelf's files or the clipboard to one.
+        this._flydrop = new FlyDropView({
+            getShelfPaths: () => this._shelfPaths(),
+            readClipboard: () => this._history.readCurrent(),
+        });
         this._phone = new PhoneView();
         this._phone.connect('answer', (_view, id, allow) => this.daemon.call('share', 'Answer', id, allow));
         this._phone.connect('remove', (_view, id) => this.daemon.call('share', 'Remove', id));
@@ -118,6 +123,7 @@ export const ShelfPage = GObject.registerClass({
         const content = new St.Widget({layout_manager: new Clutter.BinLayout(), style_class: 'isle-shelf-content', x_expand: true, y_expand: true});
         content.add_child(this._clips);
         content.add_child(this._files);
+        content.add_child(this._flydrop);
         content.add_child(this._phone);
         column.add_child(content);
         this.add_child(column);
@@ -126,6 +132,7 @@ export const ShelfPage = GObject.registerClass({
         // Copies arrive all day; the cards are only drawn while they can be seen.
         this.watch(['clipboard'], () => this._refresh('clips'));
         this.watch(['shelf'], () => {
+            this._flydrop.refreshPayload();
             this._noticeNewFiles();
             this._refresh('files');
             // Full or not any more, mid-drag.
@@ -231,10 +238,10 @@ export const ShelfPage = GObject.registerClass({
             style_class: 'isle-pill isle-pill-small isle-shelf-phone',
             child: phone,
             can_focus: true,
-            accessible_name: 'Send the Shelf with FlyDrop',
+            accessible_name: 'Send with FlyDrop',
             y_align: Clutter.ActorAlign.CENTER,
         });
-        this._phoneStart.connect('clicked', () => this._startSharing());
+        this._phoneStart.connect('clicked', () => this.showTab('flydrop'));
         bar.add_child(this._phoneStart);
 
         // Phone: Stop, at the end.
@@ -283,7 +290,7 @@ export const ShelfPage = GObject.registerClass({
             else
                 button.remove_style_pseudo_class('checked');
         }
-        const views = {clipboard: this._clips, files: this._files, phone: this._phone};
+        const views = {clipboard: this._clips, files: this._files, flydrop: this._flydrop, phone: this._phone};
         const shown = views[name];
         for (const view of Object.values(views)) {
             if (view !== shown)
@@ -303,6 +310,10 @@ export const ShelfPage = GObject.registerClass({
             shown.opacity = 255;
             shown.show();
         }
+        if (name === 'flydrop')
+            this._flydrop.activate();
+        else
+            this._flydrop.deactivate();
         this._syncControls();
         if (name !== 'files') {
             this._light.off();
@@ -325,38 +336,18 @@ export const ShelfPage = GObject.registerClass({
         const name = this._tab;
         this._clipboardControls.visible = name === 'clipboard';
         this._filesHint.visible = name === 'files';
-        this._phoneStart.visible = name === 'files' && !this._phoneSharing;
+        this._phoneStart.visible = name === 'files';
         this._phoneControls.visible = name === 'phone';
         this._code.visible = name === 'phone';
     }
 
     // Phone
 
-    /** Starts sharing with a phone; the Phone tab opens once isled says it shares. */
-    /** Pulsar OS: sends the Shelf's files with FlyDrop (es.pulsaros.FlyDrop), whose window lets the user pick the
-     * device; with nothing on the Shelf it opens FlyDrop's own send page. Replaces Isle's phone sharing. */
-    _startSharing() {
-        const paths = (this.daemon.state.shelf ?? [])
+    /** The paths of the files on the Shelf that are on this computer. */
+    _shelfPaths() {
+        return (this.daemon.state.shelf ?? [])
             .map(item => Gio.File.new_for_uri(item.uri).get_path())
             .filter(path => path);
-        const method = paths.length ? 'SendFilesUI' : 'OpenSend';
-        const args = paths.length ? new GLib.Variant('(as)', [paths]) : null;
-        Gio.DBus.session.call('es.pulsaros.FlyDrop', '/es/pulsaros/FlyDrop', 'es.pulsaros.FlyDrop', method,
-            args, null, Gio.DBusCallFlags.NONE, -1, null, (conn, result) => {
-                try {
-                    conn.call_finish(result);
-                } catch (e) {
-                    console.warn(`Isle: FlyDrop did not open: ${e.message}`);
-                    if (this._destroyed)
-                        return;
-                    this._shareError = 'FlyDrop is not running';
-                    this._updateFilesHint();
-                    this.later('share-error', SHARE_ERROR_MS, () => {
-                        this._shareError = null;
-                        this._updateFilesHint();
-                    });
-                }
-            });
     }
 
     /** The Phone tab, once, after Phone was pressed. */
@@ -534,10 +525,8 @@ export const ShelfPage = GObject.registerClass({
         const full = count >= SHELF_CAPACITY;
         const refusal = this._dropping ? this._refusal : null;
         let text;
-        if (this._shareError && !this._dropping)
-            text = this._shareError;
         // An empty shelf's drop zone says it all itself.
-        else if (count === 0 && !this._added)
+        if (count === 0 && !this._added)
             text = '';
         else if (refusal === 'local')
             text = 'Only files on this computer';

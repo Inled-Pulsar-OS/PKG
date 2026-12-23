@@ -201,6 +201,33 @@ export class ClipboardHistory {
             this._daemon.call('clipboard', 'Remove', last.id);
     }
 
+    /** What is on the clipboard now, to send it with FlyDrop (Pulsar OS): {kind: 'files', uris} | {kind: 'text', text} |
+     * {kind: 'image', bytes} | {kind: 'secret'} (a password manager's copy, never sent) | {kind: 'empty'}. */
+    async readCurrent() {
+        const mimetypes = this._clipboard.get_mimetypes(CLIPBOARD);
+        if (mimetypes.includes(SECRET_HINT))
+            return {kind: 'secret'};
+        const filesType = [FILES_TYPE, URI_LIST_TYPE].find(type => mimetypes.includes(type));
+        if (filesType) {
+            const bytes = await this._read(filesType, MAX_TEXT_BYTES);
+            const uris = bytes ? parseUris(decode(bytes), filesType) : [];
+            if (uris.length > 0)
+                return {kind: 'files', uris};
+        }
+        const textType = TEXT_TYPES.find(type => mimetypes.includes(type));
+        const textBytes = textType ? await this._read(textType, MAX_TEXT_BYTES) : null;
+        const text = textBytes ? decode(textBytes) : '';
+        const address = mimetypes.includes(IMAGE_TYPE) && /^\s*(https?|data|file):\S*\s*$/.test(text);
+        if (text.replaceAll('\0', '').trim() && !address)
+            return {kind: 'text', text};
+        if (mimetypes.includes(IMAGE_TYPE)) {
+            const png = await this._read(IMAGE_TYPE, MAX_IMAGE_BYTES);
+            if (png?.get_size())
+                return {kind: 'image', bytes: png};
+        }
+        return {kind: 'empty'};
+    }
+
     /** At most `max` bytes of the clipboard's `mimetype`; null if there is more, or it could not be read. */
     _read(mimetype, max) {
         return new Promise(resolve => {
