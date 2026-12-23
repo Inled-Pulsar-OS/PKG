@@ -1,9 +1,9 @@
 Package: pulsaros-theme
-Version: 1.0.134
+Version: 1.0.135
 Section: x11
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: gnome-themes-extra
+Depends: gnome-themes-extra, python3-numpy, python3-pil, librsvg2-bin
 Description: GTK Themes and Icons for Pulsar OS.
  Includes MacTahoe GTK theme and icon theme compiled and packaged for Pulsar OS.

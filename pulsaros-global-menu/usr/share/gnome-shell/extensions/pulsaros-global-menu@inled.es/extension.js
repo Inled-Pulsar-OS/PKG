@@ -575,7 +575,8 @@ export default class PulsarosGlobalMenuExtension extends Extension {
 				if (GLib.file_test('/usr/share/icons/PulsarSymbols', GLib.FileTest.IS_DIR)) {
 					targetIcons = 'PulsarSymbols';
 				}
-				if (currentIcons !== targetIcons) {
+				// The user's tinted icon theme (pulsaros-tint-icons) is not replaced by the default one.
+				if (currentIcons !== targetIcons && !currentIcons.startsWith('Pulsar-Tinted')) {
 					this._ifaceSettings.set_string('icon-theme', targetIcons);
 				}
 

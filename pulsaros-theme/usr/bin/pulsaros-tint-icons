@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Pulsar OS - Tinted icon theme generator.
+
+Builds a real icon theme in the style of Apple's "Tinted" icons, instead of
+putting a colour filter over the icons on screen:
+
+  * dark  : the plate becomes a deep tinted tone and the glyph a light tint
+  * light : the plate becomes a pale tinted tone and the glyph a darker tint
+
+Every icon of the base theme is rendered once, its original colours are
+dropped (only their lightness relative to the plate is kept) and it is
+repainted from the chosen tint in OKLCH, so applications, Finder, the dock,
+the launcher and the desktop all show the same icons.
+
+The theme is written to ~/.local/share/icons/<name> and inherits from the base
+theme for everything it does not redraw (symbolic icons, cursors...).
+
+  pulsaros-tint-icons --apply  --color '#0a84ff' --variant dark --strength 0.8
+  pulsaros-tint-icons --restore
+  pulsaros-tint-icons --status
+"""
+import argparse
+import base64
+import concurrent.futures
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image
+
+SIZE = 256
+CONTEXTS = [("apps", "Applications"), ("places", "Places"), ("devices", "Devices"), ("mimes", "MimeTypes")]
+STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "pulsar", "tinted-icons.json")
+ICON_HOME = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "icons")
+NAMES = ("Pulsar-Tinted-A", "Pulsar-Tinted-B")
+DEFAULT_BASE = "MacTahoe-blue-light"
+
+
+# --------------------------------------------------------------------------- colour (OKLab)
+_M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929],
+                [0.2119034982, 0.6806995451, 0.1073969566],
+                [0.0883024619, 0.2817188376, 0.6299787005]])
+_M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468],
+                [1.9779984951, -2.4285922050, 0.4505937099],
+                [0.0259040371, 0.7827717662, -0.8086757660]])
+_M1I = np.linalg.inv(_M1)
+_M2I = np.linalg.inv(_M2)
+
+
+def srgb_to_linear(c):
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def linear_to_srgb(c):
+    c = np.clip(c, 0.0, 1.0)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(c, 1 / 2.4) - 0.055)
+
+
+def rgb_to_oklab(rgb):
+    lms = np.cbrt(srgb_to_linear(rgb) @ _M1.T)
+    return lms @ _M2.T
+
+
+def oklab_to_linear(lab):
+    lms = (lab @ _M2I.T) ** 3
+    return lms @ _M1I.T
+
+
+def parse_hex(value):
+    m = re.fullmatch(r"#?([0-9a-fA-F]{6})", value.strip())
+    if not m:
+        raise SystemExit(f"invalid colour: {value!r} (expected #rrggbb)")
+    h = m.group(1)
+    return np.array([int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)])
+
+
+# --------------------------------------------------------------------------- tinting
+def tint_image(img, hue, chroma, variant, strength, plate_icon=True):
+    """img: RGBA PIL image. hue in radians, chroma = tint chroma (0..~0.3)."""
+    a = np.asarray(img.convert("RGBA"), dtype=np.float64) / 255.0
+    alpha = a[..., 3]
+    # Straight colour. Pillow keeps non-premultiplied RGBA from rsvg-convert's PNG.
+    lab = rgb_to_oklab(a[..., :3])
+    L = lab[..., 0]
+
+    solid = alpha > 0.9
+    coverage = float(solid.mean())
+    if solid.sum() < 16:
+        solid = alpha > 0.3
+    ref = float(np.median(L[solid])) if solid.any() else 0.5
+
+    d = L - ref
+    mag = np.maximum(np.abs(d) - 0.04, 0.0)
+    # Only application icons sit on a plate; folders, documents and devices keep their own tones.
+    plated = plate_icon and coverage >= 0.55
+    if variant == "dark":
+        plate, glyph = 0.25, 0.96
+        if plated:
+            # Anything that stands out from the plate becomes light, whichever way it went.
+            out = plate + 0.22 * d + 2.1 * mag
+        else:
+            out = 0.10 + 0.88 * np.clip(L, 0, 1) ** 1.15
+        out = np.clip(out, 0.06, glyph)
+    else:
+        plate, glyph = 0.94, 0.30
+        if plated:
+            out = plate + 0.22 * d - 1.9 * mag
+        else:
+            out = 0.96 - 0.55 * np.clip(L, 0, 1) ** 1.1
+        out = np.clip(out, glyph, 0.98)
+
+    # More chroma in the middle tones, none at the extremes; the plate keeps a soft cast.
+    c = chroma * strength * np.sin(np.pi * np.clip(out, 0.0, 1.0)) ** 0.5
+    c = np.where(out < 0.5 if variant == "dark" else out > 0.8, c * 0.9, c)
+    res = np.empty_like(lab)
+    res[..., 0] = out
+    # Reduce chroma until the colour fits in sRGB.
+    scale = np.ones_like(out)
+    for _ in range(7):
+        res[..., 1] = c * scale * np.cos(hue)
+        res[..., 2] = c * scale * np.sin(hue)
+        lin = oklab_to_linear(res)
+        bad = (lin < -0.002).any(axis=-1) | (lin > 1.002).any(axis=-1)
+        if not bad.any():
+            break
+        scale = np.where(bad, scale * 0.82, scale)
+    rgb = linear_to_srgb(oklab_to_linear(res))
+    outa = np.dstack([rgb, alpha])
+    return Image.fromarray((np.clip(outa, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def render(path):
+    p = subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-a", "-f", "png", path],
+                       capture_output=True)
+    if p.returncode != 0 or not p.stdout:
+        return None
+    img = Image.open(io.BytesIO(p.stdout)).convert("RGBA")
+    if img.size != (SIZE, SIZE):
+        canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+        canvas.paste(img, ((SIZE - img.width) // 2, (SIZE - img.height) // 2))
+        img = canvas
+    return img
+
+
+def work(job):
+    src, dst, hue, chroma, variant, strength, plate_icon = job
+    img = render(src)
+    if img is None:
+        return False
+    tint_image(img, hue, chroma, variant, strength, plate_icon).save(dst, "PNG", optimize=True, compress_level=9)
+    return True
+
+
+# --------------------------------------------------------------------------- theme plumbing
+def theme_dirs(name):
+    """Directories of an installed icon theme, searched like GTK does."""
+    roots = [ICON_HOME, "/usr/local/share/icons", "/usr/share/icons"]
+    return [os.path.join(r, name) for r in roots if os.path.isdir(os.path.join(r, name))]
+
+
+def resolve_theme(name):
+    dirs = theme_dirs(name)
+    return dirs[0] if dirs else None
+
+
+def gsettings_get(key):
+    try:
+        out = subprocess.run(["gsettings", "get", "org.gnome.desktop.interface", key],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return out.strip("'")
+    except Exception:
+        return ""
+
+
+def gsettings_set(key, value):
+    subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", key, value], capture_output=True, timeout=15)
+
+
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def save_state(state):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE, "w") as f:
+        json.dump(state, f, indent=2)
+
+
+def collect(base_dir):
+    """Unique SVG files to redraw, and the names that are aliases of one of them.
+
+    Returns (real, links): real = [(ctx, name, svg path)], links = [(ctx, name, name of real)].
+    Aliases are symlinks in the theme (often chains that end in another theme), so
+    they are grouped by what they finally point to.
+    """
+    real, links = [], []
+    for ctx, _ in CONTEXTS:
+        d = os.path.join(base_dir, ctx, "scalable")
+        if not os.path.isdir(d):
+            continue
+        first = {}
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".svg"):
+                continue
+            target = os.path.realpath(os.path.join(d, fn))
+            if not os.path.isfile(target):
+                continue
+            if target in first:
+                links.append((ctx, fn[:-4], first[target]))
+            else:
+                first[target] = fn[:-4]
+                real.append((ctx, fn[:-4], target))
+    return real, links
+
+
+def write_index(out_dir, name, base_name, variant):
+    sizes = ",".join(f"{c}/{SIZE}" for c, _ in CONTEXTS)
+    lines = ["[Icon Theme]", f"Name={name}", f"Comment=Pulsar OS tinted icons ({variant})",
+             f"Inherits={base_name}", f"Directories={sizes}", ""]
+    for c, ctx in CONTEXTS:
+        lines += [f"[{c}/{SIZE}]", f"Size={SIZE}", f"MinSize=16", f"MaxSize=512", f"Context={ctx}", "Type=Scalable", ""]
+    # The base theme's own directories are not listed: GTK falls through to it.
+    with open(os.path.join(out_dir, "index.theme"), "w") as f:
+        f.write("\n".join(lines))
+
+
+def generate(base_name, out_dir, name, color, variant, strength, jobs, progress):
+    base = resolve_theme(base_name)
+    if not base:
+        raise SystemExit(f"base icon theme not found: {base_name}")
+    rgb = parse_hex(color)
+    lab = rgb_to_oklab(rgb[None, :])[0]
+    hue = float(np.arctan2(lab[2], lab[1]))
+    chroma = float(np.hypot(lab[1], lab[2]))
+    if chroma >= 0.04:
+        chroma = max(chroma, 0.10)  # weak colours would give lifeless icons; greys (graphite) stay neutral
+    real, links = collect(base)
+    total = len(real)
+    tmp = out_dir + ".tmp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    for c, _ in CONTEXTS:
+        os.makedirs(os.path.join(tmp, c, str(SIZE)), exist_ok=True)
+    work_items = []
+    for ctx, name_, svg in real:
+        dst = os.path.join(tmp, ctx, str(SIZE), name_ + ".png")
+        work_items.append((svg, dst, hue, chroma, variant, strength, ctx == "apps"))
+    done = failed = 0
+    with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as ex:
+        for ok in ex.map(work, work_items, chunksize=8):
+            done += 1
+            failed += 0 if ok else 1
+            if progress and (done % 20 == 0 or done == total):
+                print(f"PROGRESS {done} {total}", flush=True)
+    for ctx, alias, orig in links:
+        link = os.path.join(tmp, ctx, str(SIZE), alias + ".png")
+        if os.path.exists(os.path.join(tmp, ctx, str(SIZE), orig + ".png")) and not os.path.lexists(link):
+            os.symlink(orig + ".png", link)
+    write_index(tmp, name, base_name, variant)
+    shutil.rmtree(out_dir, ignore_errors=True)
+    os.rename(tmp, out_dir)
+    if shutil.which("gtk-update-icon-cache"):
+        subprocess.run(["gtk-update-icon-cache", "-q", "-f", "-t", out_dir], capture_output=True)
+    return total, failed
+
+
+def cmd_apply(a):
+    state = load_state()
+    cur = gsettings_get("icon-theme")
+    if cur in NAMES:
+        base = state.get("base") or DEFAULT_BASE
+    else:
+        base = a.base or cur or DEFAULT_BASE
+        state["base"] = base
+    if a.base:
+        base = a.base
+        state["base"] = base
+    # Alternate names so GTK and the shell reload the theme when the colour changes.
+    name = NAMES[1] if cur == NAMES[0] else NAMES[0]
+    out = os.path.join(ICON_HOME, name)
+    os.makedirs(ICON_HOME, exist_ok=True)
+    total, failed = generate(base, out, name, a.color, a.variant, a.strength, a.jobs, a.progress)
+    state.update({"color": a.color, "variant": a.variant, "strength": a.strength, "theme": name})
+    save_state(state)
+    gsettings_set("icon-theme", name)
+    for other in NAMES:
+        if other != name:
+            shutil.rmtree(os.path.join(ICON_HOME, other), ignore_errors=True)
+    print(f"OK {total - failed}/{total} icons -> {name} (base {base})", flush=True)
+
+
+def cmd_restore(a):
+    state = load_state()
+    cur = gsettings_get("icon-theme")
+    base = state.get("base") or DEFAULT_BASE
+    if cur in NAMES:
+        gsettings_set("icon-theme", base)
+    for n in NAMES:
+        shutil.rmtree(os.path.join(ICON_HOME, n), ignore_errors=True)
+    state.pop("theme", None)
+    save_state(state)
+    print(f"OK restored {base}", flush=True)
+
+
+def cmd_status(a):
+    state = load_state()
+    state["active"] = gsettings_get("icon-theme") in NAMES
+    print(json.dumps(state))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Pulsar OS tinted icon theme generator")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--apply", action="store_true", help="generate the theme and make it the icon theme")
+    g.add_argument("--restore", action="store_true", help="go back to the original icon theme")
+    g.add_argument("--status", action="store_true")
+    ap.add_argument("--color", default="#0a84ff")
+    ap.add_argument("--variant", choices=("dark", "light"), default="dark")
+    ap.add_argument("--strength", type=float, default=0.85)
+    ap.add_argument("--base", help="icon theme to start from (default: the current one)")
+    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
+    ap.add_argument("--progress", action="store_true", help="print PROGRESS done total lines")
+    ap.add_argument("--out", help="write the theme to this directory without changing any setting (testing)")
+    a = ap.parse_args()
+    if not (a.apply or a.restore or a.status or a.out):
+        ap.error("one of --apply, --restore, --status or --out is required")
+    a.strength = min(1.0, max(0.0, a.strength))
+    if a.out:
+        base = a.base or gsettings_get("icon-theme") or DEFAULT_BASE
+        if base in NAMES:
+            base = load_state().get("base") or DEFAULT_BASE
+        total, failed = generate(base, a.out, os.path.basename(a.out), a.color, a.variant, a.strength, a.jobs, a.progress)
+        print(f"OK {total - failed}/{total} icons -> {a.out}")
+    elif a.apply:
+        cmd_apply(a)
+    elif a.restore:
+        cmd_restore(a)
+    else:
+        cmd_status(a)
+
+
+if __name__ == "__main__":
+    main()
