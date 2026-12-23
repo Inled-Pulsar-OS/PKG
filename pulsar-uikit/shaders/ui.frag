@@ -264,9 +264,9 @@ void main() {
         float rimMask = 0.12 + 0.88 * facing;
         float rimGain = v_gradient.z * (1.0 + 0.5 * interaction);
         float e = max(edge - 0.5, 0.0) / scale;
-        float line = exp(-e * e / 0.45);
+        float line = exp(-e * e / 0.85);
         float halo = exp(-edge / max(bezel * 0.5, 3.0 * scale));
-        float spec = rimGain * rimMask * (line + v_extra.z * 0.30 * halo);
+        float spec = rimGain * rimMask * (line + v_extra.z * 0.22 * halo);
         tinted = 1.0 - (1.0 - tinted) * (1.0 - clamp(spec, 0.0, 1.0));
 
         // Grain: also dithers the 8-bit output so wide gradients do not band.

@@ -131,21 +131,20 @@ MaterialStyle Theme::material(Material m) const {
         // legibility from a local lift/dim, not from a grey veil.
         s = MaterialStyle{};
         s.highlight = Color::transparent();
-        // Clearer, more saturated interior: a low tint and adaptive strength keep
-        // the backdrop crisp and vivid instead of a grey veil, while a wider lens
-        // band with more refraction and a thin bright rim give the glass its thickness.
+        // Same character as the Pulsar GNOME Liquid Glass extension: a calm blur, no colour boost, a light tint, a
+        // narrow lens band with moderate refraction and a faint chromatic fringe, and a soft, thin rim light.
         s.blurRadius = 8;
-        s.saturation = dark ? 1.22f : 1.28f;
+        s.saturation = dark ? 1.06f : 1.08f;
         s.noise = 0.006f;
-        s.tint = dark ? Color::black(0.06f) : Color::white(0.055f);
-        s.border = dark ? Color::white(0.06f) : Color::black(0.05f);
-        s.bezelWidth = 16;
-        s.refraction = 24;
-        s.dispersion = 0.16f;
-        s.rimStrength = dark ? 0.90f : 1.0f;
-        s.glow = 0.55f;
-        s.adaptive = 0.25f;
-        s.legibleLow = dark ? 0.0f : 0.42f;   // light glass lifts dark content ...
+        s.tint = dark ? Color::black(0.09f) : Color::white(0.10f);
+        s.border = dark ? Color::white(0.05f) : Color::black(0.04f);
+        s.bezelWidth = 18;
+        s.refraction = 14;
+        s.dispersion = 0.06f;
+        s.rimStrength = dark ? 0.50f : 0.58f;
+        s.glow = 0.20f;
+        s.adaptive = 0.15f;
+        s.legibleLow = dark ? 0.0f : 0.40f;   // light glass lifts dark content ...
         s.legibleHigh = dark ? 0.50f : 1.0f;  // ... dark glass dims bright content
         s.shadowOpacity = dark ? 0.32f : 0.14f;
         s.shadowBlur = 30;
@@ -178,7 +177,7 @@ MaterialStyle Theme::material(Material m) const {
                 s.tint = dark ? Color::black(0.03f) : Color::white(0.03f);
                 s.adaptive = 0;
                 s.dim = dark ? 0.08f : 0;
-                s.saturation = 1.12f;
+                s.saturation = 1.05f;
                 s.shadowBlur = 20;
                 s.shadowOffsetY = 6;
                 break;
@@ -188,11 +187,11 @@ MaterialStyle Theme::material(Material m) const {
                 s.tint = dark ? Color::white(0.06f) : Color::white(0.14f);
                 s.bezelWidth = 100;
                 s.refraction = 12;
-                s.dispersion = 0.20f;
+                s.dispersion = 0.10f;
                 s.magnify = 0.08f;
-                s.saturation = 1.1f;
+                s.saturation = 1.04f;
                 s.adaptive = 0;
-                s.rimStrength = 1.0f;
+                s.rimStrength = 0.75f;
                 s.shadowOpacity = dark ? 0.40f : 0.24f;
                 s.shadowBlur = 8;
                 s.shadowOffsetY = 3;
