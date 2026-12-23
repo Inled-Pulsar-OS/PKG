@@ -644,7 +644,7 @@ Element pulsarFeaturesSection() {
     // 1. macOS Keyboard Remap (Cmd as Ctrl)
     bool remapActive = false;
     auto remapRes = gx::runSync({"/bin/sh", "-c", "gsettings get org.gnome.desktop.input-sources xkb-options 2>/dev/null"});
-    if (remapRes.out.find("swap_lalt_lwin") != std::string::npos || remapRes.out.find("altwin:swap_alt_win") != std::string::npos) {
+    if (remapRes.out.find("swap_lwin_lctl") != std::string::npos || remapRes.out.find("swap_lalt_lwin") != std::string::npos || remapRes.out.find("altwin:swap_alt_win") != std::string::npos) {
         remapActive = true;
     }
     auto remapToggle = Toggle("", remapActive);
