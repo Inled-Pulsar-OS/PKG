@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pulsar OS: libvirt network hook ($1 = network, $2 = action).
+case "$2" in
+    started|reconnect|plugged) /usr/lib/pulsaros-firewall/allow-vm-bridges ;;
+esac
+exit 0

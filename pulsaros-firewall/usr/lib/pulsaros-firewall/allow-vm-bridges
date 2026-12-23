@@ -1,0 +1,14 @@
+#!/bin/sh
+# Pulsar OS: let VMs (libvirt / GNOME Boxes, virbr*) keep their network when
+# Docker is running. Docker sets the FORWARD policy to DROP and only accepts
+# its own bridges, which cuts the NAT of virbr0. DOCKER-USER is the chain
+# Docker reserves for the administrator and never flushes. Idempotent.
+for ipt in iptables ip6tables; do
+    command -v "$ipt" >/dev/null 2>&1 || continue
+    "$ipt" -nL DOCKER-USER >/dev/null 2>&1 || continue
+    for dir in -i -o; do
+        "$ipt" -C DOCKER-USER "$dir" 'virbr+' -j ACCEPT 2>/dev/null ||
+            "$ipt" -I DOCKER-USER 1 "$dir" 'virbr+' -j ACCEPT 2>/dev/null || true
+    done
+done
+exit 0
