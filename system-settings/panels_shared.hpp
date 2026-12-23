@@ -34,6 +34,8 @@ bool hasTouchpad();
 /// "Liquid Glass" section: Automatic / On / Off, stored by uikit (`~/.config/pulsar/uikit.conf`) and applied live
 /// to every uikit app.
 uikit::Element liquidGlassSection();
+/// Just the Automatic / On / Off row of that section, with a custom title (for a section that groups it with other Liquid Glass rows).
+uikit::Element liquidGlassRow(const std::string& title);
 /// "250 ms".
 std::string ms(float v);
 

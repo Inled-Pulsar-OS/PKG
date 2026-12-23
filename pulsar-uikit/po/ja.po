@@ -1958,7 +1958,7 @@ msgstr "Finder設定"
 msgid "Last Visited Folder"
 msgstr "最後に開いたフォルダ"
 
-#: main.cpp:2123 panels_desktop.cpp:831 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2123 panels_desktop.cpp:852 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "一般"
 
@@ -2291,43 +2291,47 @@ msgstr "サウンド"
 msgid "Accessibility"
 msgstr "アクセシビリティ"
 
-#: panels.cpp:36
+#: panels.cpp:36 panels_desktop.cpp:815
+msgid "Isle"
+msgstr "Isle"
+
+#: panels.cpp:37
 msgid "Displays"
 msgstr "ディスプレイ"
 
-#: panels.cpp:37 panels_devices.cpp:1763
+#: panels.cpp:38 panels_devices.cpp:1763
 msgid "Battery"
 msgstr "バッテリー"
 
-#: panels.cpp:38
+#: panels.cpp:39
 msgid "Privacy & Security"
 msgstr "プライバシーとセキュリティ"
 
-#: panels.cpp:41
+#: panels.cpp:42
 msgid "Keyboard"
 msgstr "キーボード"
 
-#: panels.cpp:42
+#: panels.cpp:43
 msgid "Mouse & Touchpad"
 msgstr "マウスとトラックパッド"
 
-#: panels.cpp:46 panels_desktop.cpp:1029
+#: panels.cpp:47 panels_desktop.cpp:1050
 msgid "Sayri"
 msgstr "Sayri"
 
-#: panels.cpp:48 panels_system.cpp:366 panels_system.cpp:375
+#: panels.cpp:49 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
 msgstr "日付と時刻"
 
-#: panels.cpp:50
+#: panels.cpp:51
 msgid "Default Apps"
 msgstr "デフォルトのアプリ"
 
-#: panels.cpp:51
+#: panels.cpp:52
 msgid "Inled Account"
 msgstr "Inledアカウント"
 
-#: panels.cpp:52
+#: panels.cpp:53
 msgid "Login Items"
 msgstr "ログイン項目"
 
@@ -2596,660 +2600,664 @@ msgstr "自動"
 msgid "On"
 msgstr "オン"
 
-#: panels_desktop.cpp:633
-msgid "Liquid Glass"
-msgstr "Liquid Glass"
-
-#: panels_desktop.cpp:651
+#: panels_desktop.cpp:655
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "macOSのキーボード再割り当て（CmdをCtrlとして使用）"
 
-#: panels_desktop.cpp:652
+#: panels_desktop.cpp:656
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "macOS標準のショートカットのために、ControlとCommandを入れ替えます"
 
-#: panels_desktop.cpp:656
+#: panels_desktop.cpp:660
 msgid "macOS Fullscreen Spaces"
 msgstr "macOSのフルスクリーンスペース"
 
-#: panels_desktop.cpp:657
+#: panels_desktop.cpp:661
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "最大化したアプリを専用のワークスペースに移動します"
 
-#: panels_desktop.cpp:670 panels_desktop.cpp:726 panels_system.cpp:68
+#: panels_desktop.cpp:669
+msgid "Adwaita (GNOME)"
+msgstr "Adwaita（GNOME）"
+
+#: panels_desktop.cpp:669
+msgid "Tahoe (macOS)"
+msgstr "Tahoe（macOS）"
+
+#: panels_desktop.cpp:674
+msgid "Mouse & Trackpad Cursors"
+msgstr "マウスとトラックパッドのカーソル"
+
+#: panels_desktop.cpp:675
+msgid "Tahoe cursor with drop shadow or classic Adwaita"
+msgstr "ドロップシャドウ付きのTahoeカーソル、またはクラシックなAdwaita"
+
+#: panels_desktop.cpp:683
+msgid "macOS 26 Tahoe (Default)"
+msgstr "macOS 26 Tahoe（デフォルト）"
+
+#: panels_desktop.cpp:683
+msgid "macOS 27 Golden Gate"
+msgstr "macOS 27 Golden Gate"
+
+#: panels_desktop.cpp:695
+msgid "Icon Theme"
+msgstr "アイコンテーマ"
+
+#: panels_desktop.cpp:696
+msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
+msgstr "macOS 26 Tahoe（デフォルト）とmacOS 27 Golden Gateから選択します"
+
+#: panels_desktop.cpp:700
+msgid "Smooth Cursor Glide"
+msgstr "滑らかなカーソルの移動"
+
+#: panels_desktop.cpp:710
+msgid "Separate Menu Bar Icons"
+msgstr "メニューバーのアイコンを分離"
+
+#: panels_desktop.cpp:711
+msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
+msgstr "Wi-Fi、Bluetooth、コントロールセンターのアイコンを個別に表示します"
+
+#: panels_desktop.cpp:714
+msgid "Restore Layout"
+msgstr "レイアウトを復元"
+
+#: panels_desktop.cpp:718
+msgid "Shell Layout & Desktop"
+msgstr "シェルのレイアウトとデスクトップ"
+
+#: panels_desktop.cpp:719
+msgid "Reset top bar, clock and desktop layout to defaults"
+msgstr "トップバー、時計、デスクトップのレイアウトを初期設定に戻します"
+
+#: panels_desktop.cpp:721
+msgid "Desktop Experience & macOS Style"
+msgstr "デスクトップ体験とmacOSスタイル"
+
+#: panels_desktop.cpp:759
+msgid "Classic (Frosted)"
+msgstr "クラシック（すりガラス）"
+
+#: panels_desktop.cpp:759
+msgid "Vibrant (Tahoe)"
+msgstr "バイブラント（Tahoe）"
+
+#: panels_desktop.cpp:764 panels_desktop.cpp:811 panels_system.cpp:68
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "設定…"
 
-#: panels_desktop.cpp:674
-msgid "Isle"
-msgstr "Isle"
-
-#: panels_desktop.cpp:675
-msgid "Island in the top bar: music, alerts, timer and file shelf"
-msgstr "トップバーのアイランド：音楽、通知、タイマー、ファイルシェルフ"
-
-#: panels_desktop.cpp:678
-msgid "Volume and brightness in the island"
-msgstr "アイランドに音量と輝度を表示"
-
-#: panels_desktop.cpp:679
-msgid "Show the volume and brightness changes in the island"
-msgstr "音量と輝度の変更をアイランドに表示します"
-
-#: panels_desktop.cpp:680
-msgid "System alerts"
-msgstr "システム通知"
-
-#: panels_desktop.cpp:681
-msgid "Battery, network, Bluetooth and Caps Lock alerts"
-msgstr "バッテリー、ネットワーク、Bluetooth、Caps Lockの通知"
-
-#: panels_desktop.cpp:682
-msgid "Album covers"
-msgstr "アルバムカバー"
-
-#: panels_desktop.cpp:683
-msgid "Show the cover of the song that is playing"
-msgstr "再生中の曲のカバーを表示します"
-
-#: panels_desktop.cpp:684
-msgid "Synced lyrics"
-msgstr "同期歌詞"
-
-#: panels_desktop.cpp:685
-msgid "Look up lyrics online by title and artist"
-msgstr "曲名とアーティスト名でオンラインから歌詞を検索します"
-
-#: panels_desktop.cpp:686
-msgid "Isle Preferences"
-msgstr "Isleの設定"
-
-#: panels_desktop.cpp:687
-msgid "All the island's options: size, pages, alerts and behavior"
-msgstr "アイランドのすべてのオプション：サイズ、ページ、通知、動作"
-
-#: panels_desktop.cpp:721
-msgid "Classic (Frosted)"
-msgstr "クラシック（すりガラス）"
-
-#: panels_desktop.cpp:721
-msgid "Vibrant (Tahoe)"
-msgstr "バイブラント（Tahoe）"
-
-#: panels_desktop.cpp:730
+#: panels_desktop.cpp:768
 msgid "Liquid Glass Desktop Effects"
 msgstr "Liquid Glass デスクトップエフェクト"
 
-#: panels_desktop.cpp:731
+#: panels_desktop.cpp:769
 msgid "Translucent frosted blur for desktop elements"
 msgstr "デスクトップの要素に半透明のすりガラスのぼかしを適用します"
 
-#: panels_desktop.cpp:732
+#: panels_desktop.cpp:770
 msgid "Liquid Glass Style"
 msgstr "Liquid Glass スタイル"
 
-#: panels_desktop.cpp:733
+#: panels_desktop.cpp:771
 msgid "Choose between Tahoe vibrancy and classic frosted blur"
 msgstr "Tahoeのバイブランシーとクラシックなすりガラスのぼかしから選択します"
 
-#: panels_desktop.cpp:734
+#: panels_desktop.cpp:772
 msgid "Liquid Glass Preferences"
 msgstr "Liquid Glass 設定"
 
-#: panels_desktop.cpp:735
+#: panels_desktop.cpp:773
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "不透明度、角の半径、影を調整します"
 
-#: panels_desktop.cpp:740
-msgid "Adwaita (GNOME)"
-msgstr "Adwaita（GNOME）"
+#: panels_desktop.cpp:775
+msgid "Liquid Glass in Pulsar apps"
+msgstr "Pulsarアプリの Liquid Glass"
 
-#: panels_desktop.cpp:740
-msgid "Tahoe (macOS)"
-msgstr "Tahoe（macOS）"
+#: panels_desktop.cpp:776
+msgid "Liquid Glass"
+msgstr "Liquid Glass"
 
-#: panels_desktop.cpp:745
-msgid "Mouse & Trackpad Cursors"
-msgstr "マウスとトラックパッドのカーソル"
+#: panels_desktop.cpp:777
+msgid "Applies to the Pulsar apps. Automatic follows the Liquid Glass Desktop Effects switch above."
+msgstr "Pulsarアプリに適用されます。「自動」は上の「Liquid Glass デスクトップ効果」スイッチに従います。"
 
-#: panels_desktop.cpp:746
-msgid "Tahoe cursor with drop shadow or classic Adwaita"
-msgstr "ドロップシャドウ付きのTahoeカーソル、またはクラシックなAdwaita"
+#: panels_desktop.cpp:816
+msgid "Island in the top bar: music, alerts, timer and file shelf"
+msgstr "トップバーのアイランド：音楽、通知、タイマー、ファイルシェルフ"
 
-#: panels_desktop.cpp:754
-msgid "macOS 26 Tahoe (Default)"
-msgstr "macOS 26 Tahoe（デフォルト）"
+#: panels_desktop.cpp:819
+msgid "Volume and brightness in the island"
+msgstr "アイランドに音量と輝度を表示"
 
-#: panels_desktop.cpp:754
-msgid "macOS 27 Golden Gate"
-msgstr "macOS 27 Golden Gate"
+#: panels_desktop.cpp:820
+msgid "Show the volume and brightness changes in the island"
+msgstr "音量と輝度の変更をアイランドに表示します"
 
-#: panels_desktop.cpp:766
-msgid "Icon Theme"
-msgstr "アイコンテーマ"
+#: panels_desktop.cpp:821
+msgid "System alerts"
+msgstr "システム通知"
 
-#: panels_desktop.cpp:767
-msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
-msgstr "macOS 26 Tahoe（デフォルト）とmacOS 27 Golden Gateから選択します"
+#: panels_desktop.cpp:822
+msgid "Battery, network, Bluetooth and Caps Lock alerts"
+msgstr "バッテリー、ネットワーク、Bluetooth、Caps Lockの通知"
 
-#: panels_desktop.cpp:771
-msgid "Smooth Cursor Glide"
-msgstr "滑らかなカーソルの移動"
+#: panels_desktop.cpp:823
+msgid "Album covers"
+msgstr "アルバムカバー"
 
-#: panels_desktop.cpp:781
-msgid "Separate Menu Bar Icons"
-msgstr "メニューバーのアイコンを分離"
+#: panels_desktop.cpp:824
+msgid "Show the cover of the song that is playing"
+msgstr "再生中の曲のカバーを表示します"
 
-#: panels_desktop.cpp:782
-msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
-msgstr "Wi-Fi、Bluetooth、コントロールセンターのアイコンを個別に表示します"
+#: panels_desktop.cpp:825
+msgid "Synced lyrics"
+msgstr "同期歌詞"
 
-#: panels_desktop.cpp:785
-msgid "Restore Layout"
-msgstr "レイアウトを復元"
+#: panels_desktop.cpp:826
+msgid "Look up lyrics online by title and artist"
+msgstr "曲名とアーティスト名でオンラインから歌詞を検索します"
 
-#: panels_desktop.cpp:789
-msgid "Shell Layout & Desktop"
-msgstr "シェルのレイアウトとデスクトップ"
+#: panels_desktop.cpp:827
+msgid "Isle Preferences"
+msgstr "Isleの設定"
 
-#: panels_desktop.cpp:790
-msgid "Reset top bar, clock and desktop layout to defaults"
-msgstr "トップバー、時計、デスクトップのレイアウトを初期設定に戻します"
+#: panels_desktop.cpp:828
+msgid "All the island's options: size, pages, alerts and behavior"
+msgstr "アイランドのすべてのオプション：サイズ、ページ、通知、動作"
 
-#: panels_desktop.cpp:792
-msgid "Desktop Experience & macOS Style"
-msgstr "デスクトップ体験とmacOSスタイル"
-
-#: panels_desktop.cpp:832 panels_kde.cpp:817
+#: panels_desktop.cpp:853 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "ホットコーナー"
 
-#: panels_desktop.cpp:833
+#: panels_desktop.cpp:854
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "左上の角にポインタを移動すると、アクティビティの概要が開きます"
 
-#: panels_desktop.cpp:834
+#: panels_desktop.cpp:855
 msgid "Active Screen Edges"
 msgstr "アクティブスクリーンエッジ"
 
-#: panels_desktop.cpp:835
+#: panels_desktop.cpp:856
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "ウインドウを画面の上端、左端、右端にドラッグして、サイズを変更します"
 
-#: panels_desktop.cpp:836 panels_desktop.cpp:837
+#: panels_desktop.cpp:857 panels_desktop.cpp:858
 msgid "Workspaces"
 msgstr "ワークスペース"
 
-#: panels_desktop.cpp:837
+#: panels_desktop.cpp:858
 msgid "Dynamic"
 msgstr "ダイナミック"
 
-#: panels_desktop.cpp:837
+#: panels_desktop.cpp:858
 msgid "Fixed Number"
 msgstr "固定数"
 
-#: panels_desktop.cpp:838
+#: panels_desktop.cpp:859
 msgid "Dynamic workspaces are removed when empty"
 msgstr "ダイナミックなワークスペースは、空になると削除されます"
 
-#: panels_desktop.cpp:839
+#: panels_desktop.cpp:860
 msgid "Number of Workspaces"
 msgstr "ワークスペースの数"
 
-#: panels_desktop.cpp:840
+#: panels_desktop.cpp:861
 msgid "Multi-Monitor"
 msgstr "複数のモニタ"
 
-#: panels_desktop.cpp:841
+#: panels_desktop.cpp:862
 msgid "All Displays"
 msgstr "すべてのディスプレイ"
 
-#: panels_desktop.cpp:841
+#: panels_desktop.cpp:862
 msgid "Primary Display Only"
 msgstr "メインディスプレイのみ"
 
-#: panels_desktop.cpp:842
+#: panels_desktop.cpp:863
 msgid "Where workspaces switch"
 msgstr "ワークスペースを切り替える範囲"
 
-#: panels_desktop.cpp:843
+#: panels_desktop.cpp:864
 msgid "App Switching"
 msgstr "アプリの切り替え"
 
-#: panels_desktop.cpp:844 panels_kde.cpp:829
+#: panels_desktop.cpp:865 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "切り替える対象"
 
-#: panels_desktop.cpp:845
+#: panels_desktop.cpp:866
 msgid "Apps on All Workspaces"
 msgstr "すべてのワークスペースのアプリ"
 
-#: panels_desktop.cpp:845
+#: panels_desktop.cpp:866
 msgid "Apps on the Current Workspace"
 msgstr "現在のワークスペースのアプリ"
 
-#: panels_desktop.cpp:846 panels_kde.cpp:833
+#: panels_desktop.cpp:867 panels_kde.cpp:833
 msgid "Windows"
 msgstr "ウインドウ"
 
-#: panels_desktop.cpp:847 panels_kde.cpp:834
+#: panels_desktop.cpp:868 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "タイトルバーのボタン"
 
-#: panels_desktop.cpp:848
+#: panels_desktop.cpp:869
 msgid "Close"
 msgstr "閉じる"
 
-#: panels_desktop.cpp:849
+#: panels_desktop.cpp:870
 msgid "Minimize, Close"
 msgstr "しまう、閉じる"
 
-#: panels_desktop.cpp:850
+#: panels_desktop.cpp:871
 msgid "Minimize, Maximize, Close"
 msgstr "しまう、最大化、閉じる"
 
-#: panels_desktop.cpp:851
+#: panels_desktop.cpp:872
 msgid "Close on the Left"
 msgstr "閉じるを左に配置"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:873
 msgid "All on the Left"
 msgstr "すべて左に配置"
 
-#: panels_desktop.cpp:853 panels_kde.cpp:837
+#: panels_desktop.cpp:874 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "タイトルバーをダブルクリック"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:875
 msgid "Lower"
 msgstr "背面へ"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:875
 msgid "Maximize"
 msgstr "最大化"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:875
 msgid "Minimize"
 msgstr "しまう"
 
-#: panels_desktop.cpp:855
+#: panels_desktop.cpp:876
 msgid "Nothing"
 msgstr "何もしない"
 
-#: panels_desktop.cpp:856 panels_kde.cpp:840
+#: panels_desktop.cpp:877 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "ウインドウのフォーカス"
 
-#: panels_desktop.cpp:857
+#: panels_desktop.cpp:878
 msgid "Click to Focus"
 msgstr "クリックでフォーカス"
 
-#: panels_desktop.cpp:857
+#: panels_desktop.cpp:878
 msgid "Focus on Hover"
 msgstr "ポインタを合わせるとフォーカス"
 
-#: panels_desktop.cpp:858
+#: panels_desktop.cpp:879
 msgid "Focus Follows Mouse"
 msgstr "フォーカスがマウスに追従"
 
-#: panels_desktop.cpp:859
+#: panels_desktop.cpp:880
 msgid "Center New Windows"
 msgstr "新規ウインドウを中央に配置"
 
-#: panels_desktop.cpp:860
+#: panels_desktop.cpp:881
 msgid "Attach Modal Dialogs"
 msgstr "モーダルダイアログを親に固定"
 
-#: panels_desktop.cpp:861
+#: panels_desktop.cpp:882
 msgid "Dialogs move with their parent window"
 msgstr "ダイアログは親ウインドウとともに移動します"
 
-#: panels_desktop.cpp:879
+#: panels_desktop.cpp:900
 msgid "App Notifications"
 msgstr "アプリの通知"
 
-#: panels_desktop.cpp:879
+#: panels_desktop.cpp:900
 msgid "No apps have sent notifications yet."
 msgstr "通知を送信したアプリはまだありません。"
 
-#: panels_desktop.cpp:902
+#: panels_desktop.cpp:923
 msgid "Sound Alerts"
 msgstr "サウンドによる通知"
 
-#: panels_desktop.cpp:903
+#: panels_desktop.cpp:924
 msgid "Notification Popups"
 msgstr "通知ポップアップ"
 
-#: panels_desktop.cpp:904 panels_desktop.cpp:920 panels_system.cpp:62
+#: panels_desktop.cpp:925 panels_desktop.cpp:941 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "ロック画面の通知"
 
-#: panels_desktop.cpp:905
+#: panels_desktop.cpp:926
 msgid "Show Message Content on Lock Screen"
 msgstr "ロック画面にメッセージの内容を表示"
 
-#: panels_desktop.cpp:918 panels_kde.cpp:915
+#: panels_desktop.cpp:939 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "おやすみモード"
 
-#: panels_desktop.cpp:919
+#: panels_desktop.cpp:940
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "通知ポップアップは非表示になりますが、メッセージトレイには表示されます"
 
-#: panels_desktop.cpp:946
+#: panels_desktop.cpp:967
 msgid "Shell Search Provider"
 msgstr "シェル検索プロバイダ"
 
-#: panels_desktop.cpp:1014
+#: panels_desktop.cpp:1035
 msgid "Open Sayri"
 msgstr "Sayriを開く"
 
-#: panels_desktop.cpp:1017
+#: panels_desktop.cpp:1038
 msgid "Test Voice"
 msgstr "音声をテスト"
 
-#: panels_desktop.cpp:1020
+#: panels_desktop.cpp:1041
 msgid "Restart Daemon"
 msgstr "デーモンを再起動"
 
-#: panels_desktop.cpp:1037 panels_desktop.cpp:1044
+#: panels_desktop.cpp:1058 panels_desktop.cpp:1065
 msgid "Install"
 msgstr "インストール"
 
-#: panels_desktop.cpp:1040
+#: panels_desktop.cpp:1061
 msgid "Error: "
 msgstr "エラー: "
 
-#: panels_desktop.cpp:1051 panels_desktop.cpp:1058
+#: panels_desktop.cpp:1072 panels_desktop.cpp:1079
 msgid "Download"
 msgstr "ダウンロード"
 
-#: panels_desktop.cpp:1065
+#: panels_desktop.cpp:1086
 msgid "Check Status"
 msgstr "状態を確認"
 
-#: panels_desktop.cpp:1074
+#: panels_desktop.cpp:1095
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI（STTバイナリ）"
 
-#: panels_desktop.cpp:1075
+#: panels_desktop.cpp:1096
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS（TTSバイナリ）"
 
-#: panels_desktop.cpp:1076
+#: panels_desktop.cpp:1097
 msgid "Speech Model (STT)"
 msgstr "音声認識モデル（STT）"
 
-#: panels_desktop.cpp:1077
+#: panels_desktop.cpp:1098
 msgid "Neural Voice (TTS)"
 msgstr "ニューラル音声（TTS）"
 
-#: panels_desktop.cpp:1078
+#: panels_desktop.cpp:1099
 msgid "Component Status"
 msgstr "コンポーネントの状態"
 
-#: panels_desktop.cpp:1081
+#: panels_desktop.cpp:1102
 msgid "Generate PIN"
 msgstr "PINを生成"
 
-#: panels_desktop.cpp:1091
+#: panels_desktop.cpp:1112
 msgid "View Status"
 msgstr "状態を表示"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1121
 msgid "Enable Remote API Server"
 msgstr "リモートAPIサーバを有効にする"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1124
 msgid "Gateway Host Mode"
 msgstr "ゲートウェイのホストモード"
 
-#: panels_desktop.cpp:1105
+#: panels_desktop.cpp:1126
 msgid "Mobile Pairing (OTP)"
 msgstr "モバイルのペアリング（OTP）"
 
-#: panels_desktop.cpp:1106
+#: panels_desktop.cpp:1127
 msgid "Gateways Overview"
 msgstr "ゲートウェイの概要"
 
-#: panels_desktop.cpp:1110
+#: panels_desktop.cpp:1131
 msgid "Enable Sayri Voice Assistant"
 msgstr "Sayri音声アシスタントを有効にする"
 
-#: panels_desktop.cpp:1111
+#: panels_desktop.cpp:1132
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "音声による対話とインテリジェントなアシスタント機能"
 
-#: panels_desktop.cpp:1112
+#: panels_desktop.cpp:1133
 msgid "Listening Mode"
 msgstr "聞き取りモード"
 
-#: panels_desktop.cpp:1113
+#: panels_desktop.cpp:1134
 msgid "Wakeword (Hey Sayri)"
 msgstr "ウェイクワード（Hey Sayri）"
 
-#: panels_desktop.cpp:1114
+#: panels_desktop.cpp:1135
 msgid "Always Listening"
 msgstr "常に聞き取る"
 
-#: panels_desktop.cpp:1115
+#: panels_desktop.cpp:1136
 msgid "Manual (Push-to-Talk)"
 msgstr "手動（プッシュトゥトーク）"
 
-#: panels_desktop.cpp:1116
+#: panels_desktop.cpp:1137
 msgid "Disabled"
 msgstr "無効"
 
-#: panels_desktop.cpp:1117
+#: panels_desktop.cpp:1138
 msgid "How Sayri listens for voice input"
 msgstr "Sayriが音声入力を聞き取る方法"
 
-#: panels_desktop.cpp:1118
+#: panels_desktop.cpp:1139
 msgid "Phrase to trigger Sayri"
 msgstr "Sayriを呼び出すフレーズ"
 
-#: panels_desktop.cpp:1118
+#: panels_desktop.cpp:1139
 msgid "Wake Word"
 msgstr "ウェイクワード"
 
-#: panels_desktop.cpp:1119
+#: panels_desktop.cpp:1140
 msgid "Live Transcript"
 msgstr "リアルタイムの文字起こし"
 
-#: panels_desktop.cpp:1121
+#: panels_desktop.cpp:1142
 msgid "Assistant Voice"
 msgstr "アシスタントの声"
 
-#: panels_desktop.cpp:1130
+#: panels_desktop.cpp:1151
 msgid "Text-to-speech voice model"
 msgstr "音声合成の音声モデル"
 
-#: panels_desktop.cpp:1131
+#: panels_desktop.cpp:1152
 msgid "Voice Quality"
 msgstr "音声の品質"
 
-#: panels_desktop.cpp:1135
+#: panels_desktop.cpp:1156
 msgid "Speech Speed"
 msgstr "話す速さ"
 
-#: panels_desktop.cpp:1140
+#: panels_desktop.cpp:1161
 msgid "Recognition Model (STT)"
 msgstr "認識モデル（STT）"
 
-#: panels_desktop.cpp:1146
+#: panels_desktop.cpp:1167
 msgid "Whisper speech recognition model size"
 msgstr "Whisper音声認識モデルのサイズ"
 
-#: panels_desktop.cpp:1147
+#: panels_desktop.cpp:1168
 msgid "Recognition Language"
 msgstr "認識する言語"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1178
 msgid "Spoken language for speech-to-text"
 msgstr "音声認識で使用する話し言葉"
 
-#: panels_desktop.cpp:1161
+#: panels_desktop.cpp:1182
 msgid "AI Model"
 msgstr "AIモデル"
 
-#: panels_desktop.cpp:1162
+#: panels_desktop.cpp:1183
 msgid "API Base URL"
 msgstr "APIのベースURL"
 
-#: panels_desktop.cpp:1162
+#: panels_desktop.cpp:1183
 msgid "OpenAI-compatible server URL"
 msgstr "OpenAI互換サーバのURL"
 
-#: panels_desktop.cpp:1163
+#: panels_desktop.cpp:1184
 msgid "API Key"
 msgstr "APIキー"
 
-#: panels_desktop.cpp:1163
+#: panels_desktop.cpp:1184
 msgid "Leave blank for local servers"
 msgstr "ローカルサーバの場合は空欄にしてください"
 
-#: panels_desktop.cpp:1164
+#: panels_desktop.cpp:1185
 msgid "Agent & System Tools"
 msgstr "エージェントとシステムツール"
 
-#: panels_desktop.cpp:1173
+#: panels_desktop.cpp:1194
 msgid "Interface Style"
 msgstr "インターフェイスのスタイル"
 
-#: panels_desktop.cpp:1174
+#: panels_desktop.cpp:1195
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass（macOS / iOS 27）"
 
-#: panels_desktop.cpp:1176
+#: panels_desktop.cpp:1197
 msgid "Floating Orb"
 msgstr "フローティングオーブ"
 
-#: panels_desktop.cpp:1177
+#: panels_desktop.cpp:1198
 msgid "Visual interface overlay style"
 msgstr "ビジュアルインターフェイスのオーバーレイのスタイル"
 
-#: panels_desktop.cpp:1178
+#: panels_desktop.cpp:1199
 msgid "Startup Behavior"
 msgstr "起動時の動作"
 
-#: panels_desktop.cpp:1179
+#: panels_desktop.cpp:1200
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "ログイン時にLiquid Glass UIとデーモンを起動"
 
-#: panels_desktop.cpp:1180
+#: panels_desktop.cpp:1201
 msgid "Start background daemon only"
 msgstr "バックグラウンドのデーモンのみ起動"
 
-#: panels_desktop.cpp:1181
+#: panels_desktop.cpp:1202
 msgid "Do not start automatically"
 msgstr "自動的に起動しない"
 
-#: panels_desktop.cpp:1182
+#: panels_desktop.cpp:1203
 msgid "When Sayri automatically launches"
 msgstr "Sayriを自動的に起動するタイミング"
 
-#: panels_desktop.cpp:1183
+#: panels_desktop.cpp:1204
 msgid "Always on Top"
 msgstr "常に手前に表示"
 
-#: panels_desktop.cpp:1185
+#: panels_desktop.cpp:1206
 msgid "Dismiss on Click Outside"
 msgstr "外側をクリックして閉じる"
 
-#: panels_desktop.cpp:1191
+#: panels_desktop.cpp:1212
 msgid "Sayri Gateways & Connect"
 msgstr "Sayriのゲートウェイと接続"
 
-#: panels_desktop.cpp:1192
+#: panels_desktop.cpp:1213
 msgid "Sayri Downloads & Models"
 msgstr "Sayriのダウンロードとモデル"
 
-#: panels_desktop.cpp:1193
+#: panels_desktop.cpp:1214
 msgid "Sayri Voice & Interaction"
 msgstr "Sayriの音声と対話"
 
-#: panels_desktop.cpp:1194
+#: panels_desktop.cpp:1215
 msgid "Language Model (LLM Provider)"
 msgstr "言語モデル（LLMプロバイダ）"
 
-#: panels_desktop.cpp:1195
+#: panels_desktop.cpp:1216
 msgid "Interface & Behavior"
 msgstr "インターフェイスと動作"
 
-#: panels_desktop.cpp:1213
+#: panels_desktop.cpp:1234
 msgid "Web"
 msgstr "Web"
 
-#: panels_desktop.cpp:1214
+#: panels_desktop.cpp:1235
 msgid "Mail"
 msgstr "メール"
 
-#: panels_desktop.cpp:1215
+#: panels_desktop.cpp:1236
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: panels_desktop.cpp:1218
+#: panels_desktop.cpp:1239
 msgid "Photos"
 msgstr "写真"
 
-#: panels_desktop.cpp:1220
+#: panels_desktop.cpp:1241
 msgid "Text Editor"
 msgstr "テキストエディタ"
 
-#: panels_desktop.cpp:1254
+#: panels_desktop.cpp:1275
 msgid "Couldn't change the default app"
 msgstr "デフォルトのアプリを変更できませんでした"
 
-#: panels_desktop.cpp:1273
+#: panels_desktop.cpp:1294
 msgid "No apps are installed."
 msgstr "インストールされているアプリはありません。"
 
-#: panels_desktop.cpp:1307 panels_kde.cpp:1163
+#: panels_desktop.cpp:1328 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "リムーバブルメディア"
 
-#: panels_desktop.cpp:1308
+#: panels_desktop.cpp:1329
 msgid "Automatically Open Media"
 msgstr "メディアを自動的に開く"
 
-#: panels_desktop.cpp:1309
+#: panels_desktop.cpp:1330
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "ディスクやカメラが接続されたときに、どうするかを確認します"
 
-#: panels_desktop.cpp:1310
+#: panels_desktop.cpp:1331
 msgid "Mount Drives Automatically"
 msgstr "ドライブを自動的にマウント"
 
-#: panels_desktop.cpp:1335
+#: panels_desktop.cpp:1356
 msgid "Templates"
 msgstr "テンプレート"
 
-#: panels_desktop.cpp:1384
+#: panels_desktop.cpp:1405
 msgid "No folders are configured."
 msgstr "設定されているフォルダはありません。"
 
-#: panels_desktop.cpp:1384
+#: panels_desktop.cpp:1405
 msgid "Personal Folders"
 msgstr "個人用フォルダ"
 
-#: panels_desktop.cpp:1385
+#: panels_desktop.cpp:1406
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "アプリケーションは、書類、ミュージック、ピクチャにこれらのフォルダを使用します。"
 
-#: panels_desktop.cpp:1393
+#: panels_desktop.cpp:1414
 msgid "Not set"
 msgstr "未設定"
 
-#: panels_desktop.cpp:1394
+#: panels_desktop.cpp:1415
 msgid "Choose…"
 msgstr "選択…"
 
-#: panels_desktop.cpp:1402
+#: panels_desktop.cpp:1423
 msgid "Reset"
 msgstr "リセット"
 
-#: panels_desktop.cpp:1402
+#: panels_desktop.cpp:1423
 msgid "Use the default folder"
 msgstr "デフォルトのフォルダを使用"
 

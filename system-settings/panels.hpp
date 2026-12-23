@@ -51,6 +51,7 @@ uikit::Element powerPanel(Context& ctx);
 // Desktop
 uikit::Element appearancePanel(Context& ctx);
 uikit::Element multitaskingPanel(Context& ctx);
+uikit::Element islePanel(Context& ctx);
 uikit::Element notificationsPanel(Context& ctx);
 uikit::Element searchPanel(Context& ctx);
 uikit::Element appsPanel(Context& ctx);
