@@ -22,6 +22,11 @@ _install_theme() {
     fi
     rm -rf "$PULSAR_THEME_SHIM_DIR"
 
+    # Fondo = wallpaper por defecto ya desenfocado (ver make-grub-background.sh)
+    if [ -f /usr/share/pulsaros-grub/background.jpg ] && [ -d "$PULSAR_GRUB_THEME_DIR" ]; then
+        cp -f /usr/share/pulsaros-grub/background.jpg "$PULSAR_GRUB_THEME_DIR/background.jpg" || true
+    fi
+
     # Crear script de GRUB para cargar las fuentes del tema en el arranque
     mkdir -p /etc/grub.d
     cat > /etc/grub.d/01_pulsar_theme << 'GRUBSCRIPT'
