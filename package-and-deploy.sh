@@ -368,6 +368,23 @@ build_single_package() {
         rm -f "$STAGING_DIR/$name/prepare-assets.sh"
     fi
 
+    # Source-built (CMake) packages: the whole source tree was copied into the staging root above and the
+    # hook only installed the real files under usr/. Ship nothing but the FHS directories, otherwise every
+    # such .deb drops CMakeLists.txt, src/, main.cpp... into "/" and two of them cannot be installed together
+    # ("trying to overwrite '/CMakeLists.txt', which is also in package pulsar-uikit").
+    if [ -f "$source_folder/CMakeLists.txt" ] && [ -f "$prepare_hook" ]; then
+        for entry in "$STAGING_DIR/$name"/* "$STAGING_DIR/$name"/.[!.]*; do
+            [ -e "$entry" ] || continue
+            case "$(basename "$entry")" in
+                DEBIAN|usr|etc|lib|lib64|bin|sbin|opt|var) ;;
+                *) rm -rf "$entry" ;;
+            esac
+        done
+    fi
+    # Stray helper files that are not part of the installed system.
+    rm -f "$STAGING_DIR/$name/what-to-say.txt" "$STAGING_DIR/$name/sync-orbit-upstream.sh" \
+          "$STAGING_DIR/$name/make-grub-background.sh" 2>/dev/null || true
+
     # EXTRA_PATHS is a build-time declaration (consumed by incremental builds);
     # it must never be shipped inside the package.
     rm -f "$STAGING_DIR/$name/EXTRA_PATHS"

@@ -1,10 +1,10 @@
 Package: pulsaros-gnome
-Version: 1.0.271
+Version: 1.0.273
 Section: gnome
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: gnome-shell, dconf-cli, pulsar-ui
+Depends: gnome-shell, dconf-cli, pulsar-ui, pulsar-thumbnailer
 Replaces: gnome-shell-extension-dashtodock
 Conflicts: gnome-shell-extension-dashtodock
 Description: GNOME Shell extensions and configurations for Pulsar OS.

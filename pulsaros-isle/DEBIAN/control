@@ -1,0 +1,16 @@
+Package: pulsaros-isle
+Version: 1.9.3
+Section: gnome
+Priority: optional
+Architecture: amd64
+Maintainer: Jaime <info@inled.es>
+Depends: gnome-shell, dconf-cli, libgtk-4-1, libglib2.0-0, libpango-1.0-0, libgdk-pixbuf-2.0-0, libc6, libgcc-s1, bash
+Suggests: sayri, pulsaros-flydrop
+Provides: pulsaros-notchnux
+Conflicts: pulsaros-notchnux
+Replaces: pulsaros-notchnux
+Description: Isle: notch-style island for the GNOME top bar
+ Isle (https://github.com/zickrian/isle, GPL-3.0-or-later) as Pulsar OS's island:
+ music, timer, calendar and file shelf. The AI button opens Sayri and the Shelf
+ sends files and the clipboard with FlyDrop. The service (isled) and the shelf
+ helper (isle-shelf) are built from upstream at a pinned commit.
