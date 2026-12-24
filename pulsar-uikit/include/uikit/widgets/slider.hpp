@@ -39,7 +39,10 @@ private:
     float m_step = 0;
     float m_grabOffset = 0;
     bool m_dragging = false;
-    Animated<float> m_visual;  // animates jumps when clicking the track
+    float m_prevF = 0.0f;
+    double m_prevT = 0.0;
+    float m_stretch = 0.0f;   // jelly stretch along the drag direction
+    Animated<float> m_visual;  // springs after the value when dragged or stepped
     std::function<void(float)> m_onChange;
 };
 

@@ -19,7 +19,7 @@ void PopupView::showFrom(Widget& anchor, PopupEdge edge) {
     m_shown = true;
     m_shownHost = host;
     m_appear.set(0.0f);
-    m_appear.animateTo(1.0f, host->time(), Transition{0.16f, Curve::EaseOut});
+    m_appear.animateTo(1.0f, host->time(), Transition{0.30f, Curve::Bouncy});
     host->showOverlay(shared_from_this());
 }
 
@@ -87,17 +87,18 @@ Rect PopupView::placePopup(Size window, Size measured) {
 }
 
 void PopupView::draw(Painter& p) {
-    const float a = std::clamp(sample(m_appear), 0.0f, 1.0f);
-    // The panel grows out of its anchor while it fades in, instead of appearing in place.
+    const float raw = sample(m_appear);
+    const float a = std::clamp(raw, 0.0f, 1.0f);
+    // The panel springs out of its anchor (jelly overshoot) while it fades in.
     if (m_appear.isAnimating(now())) requestAnimationFrame();
     Point offset{0, 0};
     if (m_edge == PopupEdge::Right) {
-        offset = {(1.0f - a) * -6.0f, 0};
+        offset = {(1.0f - raw) * -6.0f, 0};
     } else if (m_edge == PopupEdge::Left) {
-        offset = {(1.0f - a) * 6.0f, 0};
+        offset = {(1.0f - raw) * 6.0f, 0};
     } else {
         const float fromAnchor = m_edge == PopupEdge::Below ? -6.0f : 6.0f;
-        offset = {0, (1.0f - a) * fromAnchor};
+        offset = {0, (1.0f - raw) * fromAnchor};
     }
     const Rect r = frame().translated(offset);
     const float radius = cornerRadiusValue();

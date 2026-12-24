@@ -95,12 +95,12 @@ void ToggleView::draw(Painter& p) {
     // Inner shadow hint along the top edge of the well.
     p.strokeRoundedRect(track, radius, Color::black(t.isDark() ? 0.15f : 0.05f), 0.5f);
 
-    // Capsule knob that stretches while pressed (Liquid Glass switch).
+    // Capsule knob that stretches and jiggles while pressed (Liquid Glass switch).
     const float inset = 2;
-    const float knobH = track.height - inset * 2;
-    const float knobW = knobH * 1.35f + press * 4.0f;
+    const float knobH = track.height - inset * 2 + press * 2.2f;
+    const float knobW = (track.height - inset * 2) * 1.35f + press * 5.0f;
     const float travel = track.width - inset * 2 - knobW;
-    Rect knob{track.x + inset + travel * on, track.y + inset, knobW, knobH};
+    Rect knob{track.x + inset + travel * on, track.y + (track.height - knobH) * 0.5f, knobW, knobH};
     MaterialStyle lens = t.material(Material::Knob);
     lens.interaction = std::clamp(std::max(hover * 0.3f, press), 0.0f, 1.0f);
     p.drawMaterial(knob, knobH * 0.5f, lens);
@@ -147,21 +147,26 @@ void CheckboxView::draw(Painter& p) {
     const float press = pressAmount();
     const Rect box = boxRect();
     const float radius = 4;
+    // Jelly pop: the spring overshoot on check/uncheck briefly scales the box.
+    const float over = on > 1.0f ? on - 1.0f : (on < 0.0f ? -on : 0.0f);
+    const float pop = 1.0f + std::clamp(over * 1.1f, 0.0f, 0.16f);
+    const Rect drawnBox{box.center().x - box.width * pop * 0.5f, box.center().y - box.height * pop * 0.5f,
+                        box.width * pop, box.height * pop};
 
     Color offFill = dark ? Color::white(0.08f + 0.04f * hover) : Color::white();
-    offFill = offFill.mix(c.controlPressed, press * (1 - on));
+    offFill = offFill.mix(c.controlPressed, press * (1 - std::clamp(on, 0.0f, 1.0f)));
     Color onFill = c.accent.mix(c.accent.lighter(0.08f), hover).mix(c.accentPressed, press);
-    if (!dark) p.drawShadow(box, radius, Color::black(0.10f * (1 - on)), 1.5f, {0, 0.5f});
-    p.fillRoundedRect(box, radius, offFill.mix(onFill, on), Color::black(dark ? 0.0f : 0.22f).mix(onFill, on),
-                      0.5f);
-    if (dark) p.strokeRoundedRect(box, radius, Color::white(0.16f * (1 - on)), 0.5f);
+    if (!dark) p.drawShadow(drawnBox, radius, Color::black(0.10f * (1 - std::clamp(on, 0.0f, 1.0f))), 1.5f, {0, 0.5f});
+    p.fillRoundedRect(drawnBox, radius, offFill.mix(onFill, std::clamp(on, 0.0f, 1.0f)),
+                      Color::black(dark ? 0.0f : 0.22f).mix(onFill, std::clamp(on, 0.0f, 1.0f)), 0.5f);
+    if (dark) p.strokeRoundedRect(drawnBox, radius, Color::white(0.16f * (1 - std::clamp(on, 0.0f, 1.0f))), 0.5f);
 
     if (on > 0.01f) {
         // Draw the check progressively: short stroke, then the long one.
-        const float u = box.width / 20.0f;
-        Point a{box.x + 5.0f * u, box.y + 10.5f * u};
-        Point b{box.x + 8.5f * u, box.y + 14.0f * u};
-        Point e{box.x + 15.0f * u, box.y + 6.0f * u};
+        const float u = drawnBox.width / 20.0f;
+        Point a{drawnBox.x + 5.0f * u, drawnBox.y + 10.5f * u};
+        Point b{drawnBox.x + 8.5f * u, drawnBox.y + 14.0f * u};
+        Point e{drawnBox.x + 15.0f * u, drawnBox.y + 6.0f * u};
         float l1 = (b - a).length();
         float l2 = (e - b).length();
         float d = on * (l1 + l2);

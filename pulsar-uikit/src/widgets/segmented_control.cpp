@@ -21,7 +21,7 @@ void SegmentedControlView::setSelected(int index, bool notify) {
     index = std::clamp(index, 0, static_cast<int>(m_segments.size()) - 1);
     if (index == m_selected) return;
     m_selected = index;
-    m_knob.animateTo(static_cast<float>(index), now(), Transition::spring(0.32f));
+    m_knob.animateTo(static_cast<float>(index), now(), Transition{0.42f, Curve::Bouncy});
     invalidate();
     if (notify && m_onChange) m_onChange(index);
 }
@@ -68,16 +68,30 @@ void SegmentedControlView::draw(Painter& p) {
         p.fillRoundedRect(h, h.height * 0.5f, c.hover.multipliedAlpha(hoverAmount()));
     }
 
-    // Sliding knob between segments (springs, slight stretch while moving).
-    float k = sample(m_knob);
-    Rect a = segmentRect(static_cast<int>(std::floor(k)));
-    Rect b = segmentRect(std::min(static_cast<int>(std::floor(k)) + 1, static_cast<int>(m_segments.size()) - 1));
-    Rect knob = lerp(a, b, k - std::floor(k));
+    // Sliding knob between segments (jelly spring, stretches while moving).
+    const int last = static_cast<int>(m_segments.size()) - 1;
+    const float k = std::clamp(sample(m_knob), 0.0f, static_cast<float>(last));
+    const float i0 = std::floor(k);
+    Rect a = segmentRect(static_cast<int>(i0));
+    Rect b = segmentRect(std::min(static_cast<int>(i0) + 1, last));
+    Rect knob = lerp(a, b, k - i0);
+    const float tNow = now();
+    if (m_lastT > 0.0) {
+        const float dt = static_cast<float>(std::max(1e-3, tNow - m_lastT));
+        const float v = std::abs(k - m_lastK) * a.width / dt;
+        const float target = std::clamp(v / 900.0f, 0.0f, 1.0f);
+        m_stretch += (target - m_stretch) * std::min(1.0f, dt * 20.0f);
+    }
+    m_lastK = k;
+    m_lastT = tNow;
+    if (m_stretch > 0.002f || m_knob.isAnimating(tNow)) requestAnimationFrame();
     const float press = m_pressedSegment == m_selected ? pressAmount() : 0.0f;
-    knob = knob.inset(press * 1.0f, press * 0.5f);
+    const float kw = a.width * (1.0f + 0.05f * m_stretch) - press * 2.0f;
+    const float kh = a.height * (1.0f - 0.08f * m_stretch) - press * 1.0f;
+    const Rect kk{knob.center().x - kw * 0.5f, knob.center().y - kh * 0.5f, kw, kh};
     MaterialStyle lens = t.material(Material::Knob);
     lens.interaction = std::clamp(std::max(press, hoverAmount() * 0.25f), 0.0f, 1.0f);
-    p.drawMaterial(knob, knob.height * 0.5f, lens);
+    p.drawMaterial(kk, kk.height * 0.5f, lens);
 
     const Font f = t.font(TextStyle::Body);
     for (int i = 0; i < static_cast<int>(m_segments.size()); ++i) {

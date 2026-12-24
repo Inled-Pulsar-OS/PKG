@@ -35,7 +35,11 @@ public:
     void onPointerUp(const PointerEvent& e) override;
     bool onKeyDown(const KeyEvent& e) override;
 
+protected:
+    void onPressedChanged(bool pressed) override;
+
 private:
+    Animated<float> m_squash{0.0f};  ///< press squash (0..1, release overshoots below 0)
     std::string m_title;
     Icon m_icon = Icon::None;
     ButtonStyle m_style = ButtonStyle::Default;
