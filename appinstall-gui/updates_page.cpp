@@ -82,25 +82,25 @@ private:
             ++total;
             const std::string id = p["id"].str();
             auto btn = Button("Update").onClick([this, id] { install("pulsar:" + id, id); });
-            rows.push_back(row(ui::tile(Icon::Heart, theme().colors.purple, 30), p["name"].str(),
+            rows.push_back(row(c.icons->make("", id, p["name"].str(), 30, "pulsar"), p["name"].str(),
                                "Pulsar: " + p["from"].str() + " → " + p["to"].str(), btn));
         }
         for (const auto& e : d["extensions"].array()) {
             ++total;
             const std::string uuid = e["uuid"].str();
             auto btn = Button("Update").onClick([this, uuid] { install("gnome-ext:" + uuid, uuid); });
-            rows.push_back(row(ui::tile(Icon::Bolt, theme().colors.green, 30), e["name"].str(),
+            rows.push_back(row(c.icons->make("", uuid, e["name"].str(), 30, "extension", uuid), e["name"].str(),
                                uikit::i18n::message("GNOME extension: {from} → {to}", {{"from", e["from"].str()}, {"to", e["to"].str()}}), btn));
         }
         for (const auto& f : d["flatpak"].array()) {
             ++total;
-            rows.push_back(row(ui::tile(Icon::Cloud, theme().colors.blue, 30), f.str(), "Flathub"));
+            rows.push_back(row(c.icons->make("", f.str(), f.str(), 30, "flatpak"), f.str(), "Flathub"));
         }
         for (const auto& p : d["system"].array()) {
             ++total;
             std::string desc = uikit::i18n::tr("System repositories");
             if (!p["from"].str().empty()) desc = p["from"].str() + " → " + p["to"].str();
-            rows.push_back(row(ui::tile(Icon::Library, theme().colors.gray, 30), p["name"].str(), desc));
+            rows.push_back(row(c.icons->make("", p["name"].str(), p["name"].str(), 30, "system"), p["name"].str(), desc));
         }
         if (total == 0) {
             status.setText("Your system is up to date");

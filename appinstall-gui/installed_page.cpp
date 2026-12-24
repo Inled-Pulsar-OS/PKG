@@ -99,7 +99,7 @@ private:
                         uikit::i18n::tr("The app and its package will be removed from your system."), uikit::i18n::tr("Uninstall"),
                         [this, kind, id, name] { uninstall(kind, id, name); });
         });
-        auto row = ui::ClickRow({c.icons->make(a.icon, a.id, a.name, 30),
+        auto row = ui::ClickRow({c.icons->make(a.icon, a.id, a.name, 30, a.kind),
                                  VStack({Label(a.name).verbatim().weight(FontWeight::Semibold).lineLimit(1)}).fillWidth(),
                                  kindPill(a.kind), trash});
         if (a.kind != "pwa" && a.kind != "appimage") {

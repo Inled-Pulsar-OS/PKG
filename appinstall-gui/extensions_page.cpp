@@ -83,9 +83,8 @@ private:
             });
             actions.push_back(trash);
         }
-        Color stateColor = e.state == "ERROR" ? theme().colors.red : e.state == "ENABLED" ? theme().colors.green : theme().colors.gray;
         std::string sub = e.state == "ERROR" && !e.error.empty() ? e.error : e.desc;
-        std::vector<Element> items = {ui::tile(Icon::Bolt, stateColor, 32),
+        std::vector<Element> items = {c.icons->make("", e.uuid, e.name, 32, "extension", e.uuid),
                                       VStack({Label(e.name).verbatim().weight(FontWeight::Semibold).lineLimit(1),
                                               Label(sub).verbatim().secondary().font(TextStyle::Caption).lineLimit(2)}).spacing(1).fillWidth()};
         for (auto& a : actions) items.push_back(a);
@@ -122,7 +121,7 @@ private:
                 const std::string uuid = j["uuid"].str(), name = j["name"].str();
                 auto btn = j["installed"].boolean() ? Button(Icon::Checkmark, "Installed").style(ButtonStyle::Borderless).disabled()
                                                     : Button("Get").onClick([this, uuid, name] { install(uuid, name); });
-                rows.push_back(FormRow(HStack({c.icons->make(j["icon"].str(), uuid, name, 36),
+                rows.push_back(FormRow(HStack({c.icons->make(j["icon"].str(), uuid, name, 36, "extension", uuid),
                                                VStack({Label(name).verbatim().weight(FontWeight::Semibold).lineLimit(1),
                                                        Label(j["description"].str()).verbatim().secondary().font(TextStyle::Caption).lineLimit(2),
                                                        Label(j["creator"].str()).verbatim().tertiary().font(TextStyle::Caption).lineLimit(1)}).spacing(1).fillWidth(),

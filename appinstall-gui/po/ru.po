@@ -308,22 +308,22 @@ msgstr "Совместимо с вашей версией GNOME"
 msgid "Version not verified for your GNOME"
 msgstr "Версия не проверена для вашего GNOME"
 
-#: details_page.cpp:111 details_page.cpp:281 extensions_page.cpp:124
+#: details_page.cpp:111 details_page.cpp:284 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr "Получить"
 
-#: details_page.cpp:111 details_page.cpp:186 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:189 details_page.cpp:284
 #: dialogs.cpp:100
 msgid "Install"
 msgstr "Установить"
 
-#: details_page.cpp:111 details_page.cpp:219 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:222 details_page.cpp:284
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr "Удалить"
 
-#: details_page.cpp:126 details_page.cpp:198
+#: details_page.cpp:126 details_page.cpp:201
 msgid "Format"
 msgstr "Формат"
 
@@ -336,98 +336,94 @@ msgid "Security"
 msgstr "Безопасность"
 
 #: details_page.cpp:133
-msgid "Size"
-msgstr "Размер"
-
-#: details_page.cpp:134
 msgid "Developer"
 msgstr "Разработчик"
 
-#: details_page.cpp:149
+#: details_page.cpp:152
 msgid "Screenshots and demo"
 msgstr "Снимки экрана и демо"
 
-#: details_page.cpp:156
+#: details_page.cpp:159
 msgid "Information"
 msgstr "Информация"
 
-#: details_page.cpp:162
+#: details_page.cpp:165
 msgid "Security audit"
 msgstr "Аудит безопасности"
 
-#: details_page.cpp:167
+#: details_page.cpp:170
 msgid "Loading README…"
 msgstr "Загрузка README…"
 
-#: details_page.cpp:168
+#: details_page.cpp:171
 msgid "README"
 msgstr "README"
 
-#: details_page.cpp:172
+#: details_page.cpp:175
 msgid "Could not load README: {error}"
 msgstr "Не удалось загрузить README: {error}"
 
-#: details_page.cpp:186
+#: details_page.cpp:189
 msgid "Reinstall"
 msgstr "Переустановить"
 
-#: details_page.cpp:190
+#: details_page.cpp:193
 msgid "Plugins and extensions"
 msgstr "Плагины и расширения"
 
-#: details_page.cpp:197
+#: details_page.cpp:200
 msgid "Installed size"
 msgstr "Установленный размер"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "Dependencies"
 msgstr "Зависимости"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "None"
 msgstr "Нет"
 
-#: details_page.cpp:200
+#: details_page.cpp:203
 msgid "Technical details"
 msgstr "Технические сведения"
 
-#: details_page.cpp:204
+#: details_page.cpp:207
 msgid "Review PKGBUILD…"
 msgstr "Проверить PKGBUILD…"
 
-#: details_page.cpp:205
+#: details_page.cpp:208
 msgid "PKGBUILD"
 msgstr "PKGBUILD"
 
-#: details_page.cpp:206
+#: details_page.cpp:209
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr "Этот пакет собирается из AUR. Проверьте PKGBUILD перед установкой: всё, что в нём есть, выполняется с вашими правами."
 
-#: details_page.cpp:218 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:221 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr "Удалить {name}?"
 
-#: details_page.cpp:219 installed_page.cpp:99
+#: details_page.cpp:222 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr "Приложение и его пакет будут удалены из системы."
 
-#: details_page.cpp:236 dialogs.cpp:105 extensions_page.cpp:138 main.cpp:203
+#: details_page.cpp:239 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:203
 msgid "Installing {name}…"
 msgstr "Установка {name}…"
 
-#: details_page.cpp:249 installed_page.cpp:130
+#: details_page.cpp:252 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr "Удаление {name}…"
 
-#: details_page.cpp:262
+#: details_page.cpp:265
 msgid "Installing plugin {name}…"
 msgstr "Установка плагина {name}…"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "Could not read the PKGBUILD"
 msgstr "Не удалось прочитать PKGBUILD"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "The AUR did not return it."
 msgstr "AUR его не вернул."
 
@@ -627,7 +623,7 @@ msgstr "Открыть релиз"
 msgid "Browse"
 msgstr "Обзор"
 
-#: extensions_page.cpp:21 extensions_page.cpp:123 repos_page.cpp:77
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
 msgid "Installed"
 msgstr "Установлено"
 
@@ -667,19 +663,19 @@ msgstr "Диагностика"
 msgid "The extension will be removed."
 msgstr "Расширение будет удалено."
 
-#: extensions_page.cpp:111
+#: extensions_page.cpp:110
 msgid "Searching extensions.gnome.org…"
 msgstr "Поиск на extensions.gnome.org…"
 
-#: extensions_page.cpp:117
+#: extensions_page.cpp:116
 msgid "Could not reach extensions.gnome.org"
 msgstr "Не удалось связаться с extensions.gnome.org"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "No extensions found"
 msgstr "Расширения не найдены"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "Try another search."
 msgstr "Попробуйте другой запрос."
 
@@ -915,11 +911,11 @@ msgstr "Без подключения к интернету можно уста�
 msgid "Loading suggestions…"
 msgstr "Загрузка рекомендаций…"
 
-#: ui.cpp:486
+#: ui.cpp:493
 msgid "No Results"
 msgstr "Нет результатов"
 
-#: ui.cpp:496
+#: ui.cpp:503
 msgid "OK"
 msgstr "ОК"
 
@@ -982,3 +978,6 @@ msgstr "Обновление {name}…"
 #: updates_page.cpp:126
 msgid "Updating the system…"
 msgstr "Обновление системы…"
+
+#~ msgid "Size"
+#~ msgstr "Размер"

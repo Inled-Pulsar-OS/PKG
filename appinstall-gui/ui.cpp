@@ -373,26 +373,33 @@ Canvas tile(Icon icon, Color color, float size) {
     return c;
 }
 
-Canvas letterTile(const std::string& name, float size) {
+void paintMonogram(Painter& p, const Rect& r, const std::string& name) {
     std::uint32_t h = 2166136261u;
     for (unsigned char ch : name) h = (h ^ ch) * 16777619u;
-    std::string letter = name.empty() ? "?" : name.substr(0, 1);
-    if (!letter.empty() && static_cast<unsigned char>(letter[0]) >= 0x80) {
-        // Keep the whole UTF-8 sequence of a non-ASCII first letter.
+    // First letter/digit of the name (whole UTF-8 sequence), skipping punctuation.
+    size_t i = 0;
+    while (i < name.size() && !std::isalnum(static_cast<unsigned char>(name[i])) && static_cast<unsigned char>(name[i]) < 0x80) ++i;
+    std::string letter = "?";
+    if (i < name.size()) {
         size_t n = 1;
-        while (n < name.size() && (static_cast<unsigned char>(name[n]) & 0xC0) == 0x80) ++n;
-        letter = name.substr(0, n);
-    } else if (!letter.empty()) {
-        letter[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(letter[0])));
+        while (i + n < name.size() && (static_cast<unsigned char>(name[i + n]) & 0xC0) == 0x80) ++n;
+        letter = name.substr(i, n);
+        if (n == 1) letter[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(letter[0])));
     }
-    auto c = Canvas([h, letter](Painter& p, const Rect& r) {
-        const auto& col = theme().colors;
-        const Color palette[] = {col.blue, col.purple, col.pink, col.red, col.orange, col.green, col.teal, col.indigo};
-        const Color base = palette[h % 8];
-        p.fillVerticalGradient(r, r.width * 0.26f, base.mix(Color::white(), 0.15f), base);
-        p.drawText(letter, r, theme().font(TextStyle::Callout).withWeight(FontWeight::Semibold).withSize(r.height * 0.5f),
-                   Color::white(), TextAlign::Center);
-    });
+    const auto& col = theme().colors;
+    const Color palette[] = {col.blue, col.purple, col.pink, col.red, col.orange, col.green, col.teal, col.indigo};
+    // Two palette colours picked from the hash, so neighbours with the same first letter still differ.
+    const Color a = palette[h % 8];
+    const Color b = palette[(h / 8 + 3) % 8];
+    const Color top = a.mix(Color::white(), 0.18f);
+    const Color bottom = a.mix(b, 0.45f).mix(Color::black(), 0.08f);
+    p.fillVerticalGradient(r, r.width * 0.24f, top, bottom);
+    p.drawText(letter, r, theme().font(TextStyle::Callout).withWeight(FontWeight::Semibold).withSize(r.height * 0.48f),
+               Color::white(), TextAlign::Center);
+}
+
+Canvas letterTile(const std::string& name, float size) {
+    auto c = Canvas([name](Painter& p, const Rect& r) { paintMonogram(p, r, name); });
     c.frame(size, size);
     return c;
 }

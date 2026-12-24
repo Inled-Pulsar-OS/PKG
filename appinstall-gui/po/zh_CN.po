@@ -308,22 +308,22 @@ msgstr "与你的 GNOME 版本兼容"
 msgid "Version not verified for your GNOME"
 msgstr "此版本未针对你的 GNOME 验证"
 
-#: details_page.cpp:111 details_page.cpp:281 extensions_page.cpp:124
+#: details_page.cpp:111 details_page.cpp:284 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr "获取"
 
-#: details_page.cpp:111 details_page.cpp:186 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:189 details_page.cpp:284
 #: dialogs.cpp:100
 msgid "Install"
 msgstr "安装"
 
-#: details_page.cpp:111 details_page.cpp:219 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:222 details_page.cpp:284
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr "卸载"
 
-#: details_page.cpp:126 details_page.cpp:198
+#: details_page.cpp:126 details_page.cpp:201
 msgid "Format"
 msgstr "格式"
 
@@ -336,98 +336,94 @@ msgid "Security"
 msgstr "安全"
 
 #: details_page.cpp:133
-msgid "Size"
-msgstr "大小"
-
-#: details_page.cpp:134
 msgid "Developer"
 msgstr "开发者"
 
-#: details_page.cpp:149
+#: details_page.cpp:152
 msgid "Screenshots and demo"
 msgstr "截图和演示"
 
-#: details_page.cpp:156
+#: details_page.cpp:159
 msgid "Information"
 msgstr "信息"
 
-#: details_page.cpp:162
+#: details_page.cpp:165
 msgid "Security audit"
 msgstr "安全审计"
 
-#: details_page.cpp:167
+#: details_page.cpp:170
 msgid "Loading README…"
 msgstr "正在加载 README…"
 
-#: details_page.cpp:168
+#: details_page.cpp:171
 msgid "README"
 msgstr "README"
 
-#: details_page.cpp:172
+#: details_page.cpp:175
 msgid "Could not load README: {error}"
 msgstr "无法加载 README：{error}"
 
-#: details_page.cpp:186
+#: details_page.cpp:189
 msgid "Reinstall"
 msgstr "重新安装"
 
-#: details_page.cpp:190
+#: details_page.cpp:193
 msgid "Plugins and extensions"
 msgstr "插件和扩展"
 
-#: details_page.cpp:197
+#: details_page.cpp:200
 msgid "Installed size"
 msgstr "安装后大小"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "Dependencies"
 msgstr "依赖项"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "None"
 msgstr "无"
 
-#: details_page.cpp:200
+#: details_page.cpp:203
 msgid "Technical details"
 msgstr "技术详情"
 
-#: details_page.cpp:204
+#: details_page.cpp:207
 msgid "Review PKGBUILD…"
 msgstr "查看 PKGBUILD…"
 
-#: details_page.cpp:205
+#: details_page.cpp:208
 msgid "PKGBUILD"
 msgstr "PKGBUILD"
 
-#: details_page.cpp:206
+#: details_page.cpp:209
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr "此软件包从 AUR 构建。安装前请检查 PKGBUILD：其中的任何内容都将以你的权限运行。"
 
-#: details_page.cpp:218 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:221 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr "卸载 {name}？"
 
-#: details_page.cpp:219 installed_page.cpp:99
+#: details_page.cpp:222 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr "应用及其软件包将从系统中移除。"
 
-#: details_page.cpp:236 dialogs.cpp:105 extensions_page.cpp:138 main.cpp:203
+#: details_page.cpp:239 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:203
 msgid "Installing {name}…"
 msgstr "正在安装 {name}…"
 
-#: details_page.cpp:249 installed_page.cpp:130
+#: details_page.cpp:252 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr "正在卸载 {name}…"
 
-#: details_page.cpp:262
+#: details_page.cpp:265
 msgid "Installing plugin {name}…"
 msgstr "正在安装插件 {name}…"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "Could not read the PKGBUILD"
 msgstr "无法读取 PKGBUILD"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "The AUR did not return it."
 msgstr "AUR 未返回该文件。"
 
@@ -627,7 +623,7 @@ msgstr "查看发布"
 msgid "Browse"
 msgstr "浏览"
 
-#: extensions_page.cpp:21 extensions_page.cpp:123 repos_page.cpp:77
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
 msgid "Installed"
 msgstr "已安装"
 
@@ -667,19 +663,19 @@ msgstr "诊断"
 msgid "The extension will be removed."
 msgstr "该扩展将被移除。"
 
-#: extensions_page.cpp:111
+#: extensions_page.cpp:110
 msgid "Searching extensions.gnome.org…"
 msgstr "正在搜索 extensions.gnome.org…"
 
-#: extensions_page.cpp:117
+#: extensions_page.cpp:116
 msgid "Could not reach extensions.gnome.org"
 msgstr "无法连接 extensions.gnome.org"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "No extensions found"
 msgstr "未找到扩展"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "Try another search."
 msgstr "请尝试其他搜索。"
 
@@ -915,11 +911,11 @@ msgstr "没有网络连接时，只能安装本地软件包。"
 msgid "Loading suggestions…"
 msgstr "正在加载推荐…"
 
-#: ui.cpp:486
+#: ui.cpp:493
 msgid "No Results"
 msgstr "无结果"
 
-#: ui.cpp:496
+#: ui.cpp:503
 msgid "OK"
 msgstr "确定"
 
@@ -982,3 +978,6 @@ msgstr "正在更新 {name}…"
 #: updates_page.cpp:126
 msgid "Updating the system…"
 msgstr "正在更新系统…"
+
+#~ msgid "Size"
+#~ msgstr "大小"

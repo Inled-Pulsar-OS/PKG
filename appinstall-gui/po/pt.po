@@ -308,22 +308,22 @@ msgstr "Compatível com a sua versão do GNOME"
 msgid "Version not verified for your GNOME"
 msgstr "Versão não verificada para o seu GNOME"
 
-#: details_page.cpp:111 details_page.cpp:281 extensions_page.cpp:124
+#: details_page.cpp:111 details_page.cpp:284 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr "Obter"
 
-#: details_page.cpp:111 details_page.cpp:186 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:189 details_page.cpp:284
 #: dialogs.cpp:100
 msgid "Install"
 msgstr "Instalar"
 
-#: details_page.cpp:111 details_page.cpp:219 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:222 details_page.cpp:284
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr "Desinstalar"
 
-#: details_page.cpp:126 details_page.cpp:198
+#: details_page.cpp:126 details_page.cpp:201
 msgid "Format"
 msgstr "Formato"
 
@@ -336,98 +336,94 @@ msgid "Security"
 msgstr "Segurança"
 
 #: details_page.cpp:133
-msgid "Size"
-msgstr "Tamanho"
-
-#: details_page.cpp:134
 msgid "Developer"
 msgstr "Programador"
 
-#: details_page.cpp:149
+#: details_page.cpp:152
 msgid "Screenshots and demo"
 msgstr "Capturas de ecrã e demonstração"
 
-#: details_page.cpp:156
+#: details_page.cpp:159
 msgid "Information"
 msgstr "Informações"
 
-#: details_page.cpp:162
+#: details_page.cpp:165
 msgid "Security audit"
 msgstr "Auditoria de segurança"
 
-#: details_page.cpp:167
+#: details_page.cpp:170
 msgid "Loading README…"
 msgstr "A carregar o README…"
 
-#: details_page.cpp:168
+#: details_page.cpp:171
 msgid "README"
 msgstr "README"
 
-#: details_page.cpp:172
+#: details_page.cpp:175
 msgid "Could not load README: {error}"
 msgstr "Não foi possível carregar o README: {error}"
 
-#: details_page.cpp:186
+#: details_page.cpp:189
 msgid "Reinstall"
 msgstr "Reinstalar"
 
-#: details_page.cpp:190
+#: details_page.cpp:193
 msgid "Plugins and extensions"
 msgstr "Plugins e extensões"
 
-#: details_page.cpp:197
+#: details_page.cpp:200
 msgid "Installed size"
 msgstr "Tamanho instalado"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "Dependencies"
 msgstr "Dependências"
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "None"
 msgstr "Nenhuma"
 
-#: details_page.cpp:200
+#: details_page.cpp:203
 msgid "Technical details"
 msgstr "Detalhes técnicos"
 
-#: details_page.cpp:204
+#: details_page.cpp:207
 msgid "Review PKGBUILD…"
 msgstr "Rever o PKGBUILD…"
 
-#: details_page.cpp:205
+#: details_page.cpp:208
 msgid "PKGBUILD"
 msgstr "PKGBUILD"
 
-#: details_page.cpp:206
+#: details_page.cpp:209
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr "Este pacote é compilado a partir do AUR. Reveja o PKGBUILD antes de o instalar: tudo o que contém é executado com as suas permissões."
 
-#: details_page.cpp:218 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:221 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr "Desinstalar {name}?"
 
-#: details_page.cpp:219 installed_page.cpp:99
+#: details_page.cpp:222 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr "A aplicação e o seu pacote serão removidos do sistema."
 
-#: details_page.cpp:236 dialogs.cpp:105 extensions_page.cpp:138 main.cpp:203
+#: details_page.cpp:239 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:203
 msgid "Installing {name}…"
 msgstr "A instalar {name}…"
 
-#: details_page.cpp:249 installed_page.cpp:130
+#: details_page.cpp:252 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr "A desinstalar {name}…"
 
-#: details_page.cpp:262
+#: details_page.cpp:265
 msgid "Installing plugin {name}…"
 msgstr "A instalar o plugin {name}…"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "Could not read the PKGBUILD"
 msgstr "Não foi possível ler o PKGBUILD"
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "The AUR did not return it."
 msgstr "O AUR não o devolveu."
 
@@ -627,7 +623,7 @@ msgstr "Ver versão"
 msgid "Browse"
 msgstr "Explorar"
 
-#: extensions_page.cpp:21 extensions_page.cpp:123 repos_page.cpp:77
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
 msgid "Installed"
 msgstr "Instalado"
 
@@ -667,19 +663,19 @@ msgstr "Diagnóstico"
 msgid "The extension will be removed."
 msgstr "A extensão será removida."
 
-#: extensions_page.cpp:111
+#: extensions_page.cpp:110
 msgid "Searching extensions.gnome.org…"
 msgstr "A pesquisar em extensions.gnome.org…"
 
-#: extensions_page.cpp:117
+#: extensions_page.cpp:116
 msgid "Could not reach extensions.gnome.org"
 msgstr "Não foi possível contactar extensions.gnome.org"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "No extensions found"
 msgstr "Nenhuma extensão encontrada"
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "Try another search."
 msgstr "Tente outra pesquisa."
 
@@ -915,11 +911,11 @@ msgstr "Sem ligação à internet só pode instalar pacotes locais."
 msgid "Loading suggestions…"
 msgstr "A carregar sugestões…"
 
-#: ui.cpp:486
+#: ui.cpp:493
 msgid "No Results"
 msgstr "Sem resultados"
 
-#: ui.cpp:496
+#: ui.cpp:503
 msgid "OK"
 msgstr "OK"
 
@@ -982,3 +978,6 @@ msgstr "A atualizar {name}…"
 #: updates_page.cpp:126
 msgid "Updating the system…"
 msgstr "A atualizar o sistema…"
+
+#~ msgid "Size"
+#~ msgstr "Tamanho"

@@ -60,7 +60,7 @@ class DetailsPageImpl : public Page {
 public:
     DetailsPageImpl(Context& ctx, std::string identifier, bool local)
         : c(ctx), m_id(std::move(identifier)), m_local(local) {
-        body = VStack({loadingState(uikit::i18n::tr("Loading package information…"))});
+        body = VStack({loadingState(uikit::i18n::tr("Loading package information…"))}).spacing(16);
         root = ui::page({body}, nullptr);
         auto weak = std::weak_ptr<bool>(m_alive);
         c.backend->call("info", Obj().s("identifier", m_id).b("local", m_local).str(),
@@ -111,7 +111,7 @@ private:
         actionBtn = Button(removable ? uikit::i18n::tr("Uninstall") : m_local ? uikit::i18n::tr("Install") : uikit::i18n::tr("Get"))
                         .style(removable ? ButtonStyle::Destructive : ButtonStyle::Prominent);
         actionBtn.onClick([this, source, appimage, name] { onAction(source, appimage, name); });
-        auto header = HStack({c.icons->make(i["icon"].str(), name, m_name, 72), title.fillWidth(), actionBtn})
+        auto header = HStack({c.icons->make(i["icon"].str(), name, m_name, 72, source), title.fillWidth(), actionBtn})
                           .spacing(16).align(Alignment::Center);
         body.add(header);
 
@@ -130,9 +130,12 @@ private:
             std::string sc = i["security_score"].type() == Json::Type::Number ? std::to_string(static_cast<int>(i["security_score"].number())) : i["security_score"].str();
             if (!sc.empty()) metas.push_back(metaColumn(uikit::i18n::tr("Security"), metaText(sc + "/100")));
         }
-        if (!i["size"].str().empty()) metas.push_back(metaColumn(uikit::i18n::tr("Size"), metaText(i["size"].str())));
         if (!dev.empty()) metas.push_back(metaColumn(uikit::i18n::tr("Developer"), metaText(dev)));
-        if (!metas.empty()) body.add(HStack(metas).spacing(24).padding(Insets(10, 14)).background(Material::Glass).cornerRadius(CornerRadii(14)));
+        if (!metas.empty()) {
+            auto card = std::make_shared<FormCardView>();
+            card->addChild(HStack(metas).spacing(28).padding(Insets(10, 14)).node());
+            body.add(Element(card));
+        }
 
         // Screenshots
         const auto& shots = i["cached_screenshots"].array();
@@ -146,15 +149,15 @@ private:
                 imgs.push_back(Image(data).contentMode(ContentMode::Fit).height(170).cornerRadius(CornerRadii(10)));
             }
             if (!imgs.empty())
-                body.add(VStack({Label("Screenshots and demo").font(TextStyle::Headline),
+                body.add(VStack({Label("Screenshots and demo").font(TextStyle::Headline).padding(Insets(0, 4)),
                                  ScrollView(HStack(imgs).spacing(10)).axes(ScrollAxes::Horizontal).height(180)}).spacing(6));
         }
 
         // Description
         const std::string desc = i["description"].str();
         if (!desc.empty())
-            body.add(VStack({Label("Information").font(TextStyle::Headline),
-                             Label(plainText(desc)).verbatim().lineLimit(0)}).spacing(6));
+            body.add(VStack({Label("Information").font(TextStyle::Headline).padding(Insets(0, 4)),
+                             Label(plainText(desc)).verbatim().lineLimit(0).padding(Insets(0, 4))}).spacing(6));
 
         // Security audit (Pulsar repos)
         const std::string summary = i["security_summary"].str();
@@ -165,7 +168,7 @@ private:
         const std::string readme = i["readme_url"].str();
         if (!readme.empty() && source == "pulsar") {
             readmeLabel = Label("Loading README…").secondary().lineLimit(0);
-            body.add(VStack({Label("README").font(TextStyle::Headline), readmeLabel}).spacing(6));
+            body.add(VStack({Label("README").font(TextStyle::Headline).padding(Insets(0, 4)), readmeLabel}).spacing(6));
             auto weak = std::weak_ptr<bool>(m_alive);
             c.backend->call("readme", Obj().s("url", readme).str(), [this, weak](bool ok, const Json& d, const std::string& e) {
                 if (weak.expired()) return;
@@ -195,14 +198,14 @@ private:
         for (const auto& d : i["dependencies"].array()) deps += (deps.empty() ? "" : ", ") + d.str();
         std::vector<Element> tech;
         if (!i["size"].str().empty()) tech.push_back(ui::infoRow("Installed size", i["size"].str()));
-        tech.push_back(ui::infoRow("Format", fmt.empty() ? "—" : fmt));
+        if (!fmt.empty()) tech.push_back(ui::infoRow("Format", fmt));
         tech.push_back(ui::infoRow("Dependencies", deps.empty() ? uikit::i18n::tr("None") : deps));
         body.add(ui::section("Technical details", tech));
 
         // AUR
         if (i["is_aur"].boolean()) {
             auto review = Button(Icon::Document, "Review PKGBUILD…").onClick([this, name] { reviewPkgbuild(name, false); });
-            body.add(VStack({Label("PKGBUILD").font(TextStyle::Headline),
+            body.add(VStack({Label("PKGBUILD").font(TextStyle::Headline).padding(Insets(0, 4)),
                              Label("This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions.")
                                  .secondary().lineLimit(0),
                              HStack({review})}).spacing(6));

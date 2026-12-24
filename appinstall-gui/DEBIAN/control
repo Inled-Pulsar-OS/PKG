@@ -1,10 +1,10 @@
 Package: appinstall-gui
-Version: 22.29
+Version: 22.30
 Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit, appinstall (>= 22.27), python3, libc6, libstdc++6, hicolor-icon-theme
+Depends: pulsar-uikit, appinstall (>= 22.28), python3, libc6, libstdc++6, hicolor-icon-theme
 Description: Native Pulsar OS interface for AppInstall
  AppInstall front-end built on uikit (Liquid Glass): search and install apps
  from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and

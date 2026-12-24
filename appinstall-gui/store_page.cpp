@@ -121,7 +121,7 @@ private:
     }
 
     Element resultRow(const Result& r) {
-        auto row = ui::ClickRow({c.icons->make(r.icon, r.name, r.display, 36),
+        auto row = ui::ClickRow({c.icons->make(r.icon, r.name, r.display, 36, r.source),
                                  VStack({Label(r.display).verbatim().weight(FontWeight::Semibold).lineLimit(1),
                                          Label(r.desc).verbatim().secondary().font(TextStyle::Caption).lineLimit(2)}).spacing(1).fillWidth(),
                                  sourcePill(r.source)});
@@ -166,7 +166,7 @@ private:
     Element sectionView(const Section& s) {
         std::vector<Element> cards;
         for (const auto& a : s.apps) {
-            auto card = ui::ClickRow({c.icons->make(a.icon, a.name, a.display, 40),
+            auto card = ui::ClickRow({c.icons->make(a.icon, a.name, a.display, 40, a.source),
                                       VStack({Label(a.display).verbatim().weight(FontWeight::Semibold).lineLimit(1),
                                               Label(a.desc).verbatim().secondary().font(TextStyle::Caption).lineLimit(2)}).spacing(1).fillWidth()});
             const std::string id = a.identifier;

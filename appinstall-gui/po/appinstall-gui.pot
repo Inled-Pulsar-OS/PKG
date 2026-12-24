@@ -306,22 +306,22 @@ msgstr ""
 msgid "Version not verified for your GNOME"
 msgstr ""
 
-#: details_page.cpp:111 details_page.cpp:281 extensions_page.cpp:124
+#: details_page.cpp:111 details_page.cpp:284 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr ""
 
-#: details_page.cpp:111 details_page.cpp:186 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:189 details_page.cpp:284
 #: dialogs.cpp:100
 msgid "Install"
 msgstr ""
 
-#: details_page.cpp:111 details_page.cpp:219 details_page.cpp:281
+#: details_page.cpp:111 details_page.cpp:222 details_page.cpp:284
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr ""
 
-#: details_page.cpp:126 details_page.cpp:198
+#: details_page.cpp:126 details_page.cpp:201
 msgid "Format"
 msgstr ""
 
@@ -334,98 +334,94 @@ msgid "Security"
 msgstr ""
 
 #: details_page.cpp:133
-msgid "Size"
-msgstr ""
-
-#: details_page.cpp:134
 msgid "Developer"
 msgstr ""
 
-#: details_page.cpp:149
+#: details_page.cpp:152
 msgid "Screenshots and demo"
 msgstr ""
 
-#: details_page.cpp:156
+#: details_page.cpp:159
 msgid "Information"
 msgstr ""
 
-#: details_page.cpp:162
+#: details_page.cpp:165
 msgid "Security audit"
 msgstr ""
 
-#: details_page.cpp:167
+#: details_page.cpp:170
 msgid "Loading README…"
 msgstr ""
 
-#: details_page.cpp:168
+#: details_page.cpp:171
 msgid "README"
 msgstr ""
 
-#: details_page.cpp:172
+#: details_page.cpp:175
 msgid "Could not load README: {error}"
 msgstr ""
 
-#: details_page.cpp:186
+#: details_page.cpp:189
 msgid "Reinstall"
 msgstr ""
 
-#: details_page.cpp:190
+#: details_page.cpp:193
 msgid "Plugins and extensions"
 msgstr ""
 
-#: details_page.cpp:197
+#: details_page.cpp:200
 msgid "Installed size"
 msgstr ""
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "Dependencies"
 msgstr ""
 
-#: details_page.cpp:199
+#: details_page.cpp:202
 msgid "None"
 msgstr ""
 
-#: details_page.cpp:200
+#: details_page.cpp:203
 msgid "Technical details"
 msgstr ""
 
-#: details_page.cpp:204
+#: details_page.cpp:207
 msgid "Review PKGBUILD…"
 msgstr ""
 
-#: details_page.cpp:205
+#: details_page.cpp:208
 msgid "PKGBUILD"
 msgstr ""
 
-#: details_page.cpp:206
+#: details_page.cpp:209
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr ""
 
-#: details_page.cpp:218 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:221 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr ""
 
-#: details_page.cpp:219 installed_page.cpp:99
+#: details_page.cpp:222 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr ""
 
-#: details_page.cpp:236 dialogs.cpp:105 extensions_page.cpp:138 main.cpp:203
+#: details_page.cpp:239 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:203
 msgid "Installing {name}…"
 msgstr ""
 
-#: details_page.cpp:249 installed_page.cpp:130
+#: details_page.cpp:252 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr ""
 
-#: details_page.cpp:262
+#: details_page.cpp:265
 msgid "Installing plugin {name}…"
 msgstr ""
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "Could not read the PKGBUILD"
 msgstr ""
 
-#: details_page.cpp:271
+#: details_page.cpp:274
 msgid "The AUR did not return it."
 msgstr ""
 
@@ -625,7 +621,7 @@ msgstr ""
 msgid "Browse"
 msgstr ""
 
-#: extensions_page.cpp:21 extensions_page.cpp:123 repos_page.cpp:77
+#: extensions_page.cpp:21 extensions_page.cpp:122 repos_page.cpp:77
 msgid "Installed"
 msgstr ""
 
@@ -665,19 +661,19 @@ msgstr ""
 msgid "The extension will be removed."
 msgstr ""
 
-#: extensions_page.cpp:111
+#: extensions_page.cpp:110
 msgid "Searching extensions.gnome.org…"
 msgstr ""
 
-#: extensions_page.cpp:117
+#: extensions_page.cpp:116
 msgid "Could not reach extensions.gnome.org"
 msgstr ""
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "No extensions found"
 msgstr ""
 
-#: extensions_page.cpp:131
+#: extensions_page.cpp:130
 msgid "Try another search."
 msgstr ""
 
@@ -913,11 +909,11 @@ msgstr ""
 msgid "Loading suggestions…"
 msgstr ""
 
-#: ui.cpp:486
+#: ui.cpp:493
 msgid "No Results"
 msgstr ""
 
-#: ui.cpp:496
+#: ui.cpp:503
 msgid "OK"
 msgstr ""
 

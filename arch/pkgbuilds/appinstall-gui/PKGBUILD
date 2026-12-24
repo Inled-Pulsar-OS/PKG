@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=appinstall-gui
-pkgver=22.27
+pkgver=22.28
 pkgrel=1
 pkgdesc="Native Pulsar OS interface (uikit) for AppInstall"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('pulsar-uikit' 'appinstall>=22.27' 'python' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
+depends=('pulsar-uikit' 'appinstall>=22.28' 'python' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja')
 options=('!strip' '!debug')
 
