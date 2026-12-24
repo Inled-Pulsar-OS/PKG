@@ -1,0 +1,218 @@
+// AppInstall: native front-end for Pulsar OS. Talks to the Python backend (`start.py --bridge`) over JSON lines.
+//
+//   appinstall-gui                       open the store
+//   appinstall-gui --page <id>           store | repos | extensions | installed | updates | cleanup | antivirus
+//   appinstall-gui --search <text>       open the store with a search
+//   appinstall-gui --open <identifier>   package page (flatpak:id, snap:name, aur:name, pulsar:id, gnome-ext:uuid, name)
+//   appinstall-gui <file>                local package (.deb .rpm .pkg.tar.* .AppImage)
+#include "context.hpp"
+#include "icons.hpp"
+#include "jsonw.hpp"
+#include "operations.hpp"
+#include "page.hpp"
+
+#include <uikit/uikit.hpp>
+
+#include <filesystem>
+#include <map>
+
+using namespace uikit;
+
+namespace {
+
+struct Launch {
+    std::string page = "store";
+    std::string search, open, file, dialog, install;
+};
+
+Launch parseArgs(int argc, char** argv) {
+    Launch l;
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        auto next = [&]() -> std::string { return i + 1 < argc ? argv[++i] : std::string(); };
+        if (a == "--page") l.page = next();
+        else if (a == "--search") l.search = next();
+        else if (a == "--open") l.open = next();
+        else if (a == "--file") l.file = next();
+        else if (a == "--dialog") l.dialog = next();    // pwa | appimage:<path> | priority | about | sources | pkgbuild
+        else if (a == "--install") l.install = next();  // open the package and start installing it
+        else if (!a.empty() && a[0] != '-') {
+            if (std::filesystem::exists(a)) l.file = std::filesystem::absolute(a).string();
+            else l.open = a;
+        }
+    }
+    return l;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    const Launch launch = parseArgs(argc, argv);
+    App app("AppInstall", UIKIT_DESKTOP_ID);
+    i18n::addDomain("appinstall-gui");
+    auto& window = app.createWindow({.title = "AppInstall", .width = 1060, .height = 720, .minWidth = 760, .minHeight = 480,
+                                     .autosaveName = "main"});
+    window.setContent(VStack({Spacer(), HStack({Spacer(), ProgressSpinner(), Spacer()}), Spacer()}));
+
+    ai::Backend backend(app);
+    ai::Context ctx;
+    ctx.app = &app;
+    ctx.window = &window;
+    ctx.backend = &backend;
+    ai::Icons icons(ctx);
+    ai::Operations ops(ctx);
+    ctx.icons = &icons;
+    ctx.ops = &ops;
+
+    // Everything below is built once the backend says what the system offers.
+    std::map<std::string, std::shared_ptr<ai::Page>> pages;
+    std::shared_ptr<ai::Page> details;
+    std::string current, previous;
+    Sidebar sidebar(std::vector<SidebarItem>{});
+    VStack holder({});
+    Label titleLabel("AppInstall");
+    Button backButton(Icon::ChevronLeft);
+    std::shared_ptr<Element> content;
+
+    auto titleFor = [](const std::string& id) -> std::string {
+        static const std::map<std::string, std::string> titles = {
+            {"store", i18n::tr("Search")}, {"repos", i18n::tr("Repos")}, {"extensions", i18n::tr("GNOME Extensions")},
+            {"installed", i18n::tr("Installed apps")}, {"updates", i18n::tr("Updates")}, {"cleanup", i18n::tr("Cleanup")},
+            {"antivirus", i18n::tr("Antivirus")}};
+        auto it = titles.find(id);
+        return it == titles.end() ? id : it->second;
+    };
+
+    auto setHolder = [&](const Element& e) {
+        holder.clear();
+        holder.add(e);
+    };
+
+    auto show = [&](const std::string& id) {
+        auto it = pages.find(id);
+        if (it == pages.end()) return;
+        details.reset();
+        current = id;
+        previous.clear();
+        setHolder(it->second->view());
+        titleLabel.setText(titleFor(id));
+        window.setTitle(titleFor(id) + " — AppInstall");
+        backButton.setDisabled(true);
+        sidebar.selection(id);
+        it->second->onShow();
+    };
+    ctx.navigate = show;
+
+    ctx.openDetails = [&](const std::string& identifier, bool local) {
+        if (!details) previous = current;
+        details = ai::makeDetailsPage(ctx, identifier, local);
+        setHolder(details->view());
+        titleLabel.setText(identifier.rfind('/', 0) == 0 ? std::filesystem::path(identifier).filename().string() : identifier);
+        backButton.setDisabled(false);
+    };
+    backButton.onClick([&] { show(previous.empty() ? "store" : previous); });
+    backButton.setDisabled(true);
+
+    backend.call("init", "{}", [&](bool ok, const ai::Json& d, const std::string& err) {
+        if (ok) {
+            ctx.info.version = d["version"].str();
+            ctx.info.pm = d["pm"].str();
+            ctx.info.flatpak = d["flatpak"].boolean();
+            ctx.info.snap = d["snap"].boolean();
+            ctx.info.aur = d["aur"].boolean();
+            ctx.info.brew = d["brew"].boolean();
+            ctx.info.gnome = d["gnome"].boolean();
+            ctx.info.online = d["online"].boolean(true);
+            ctx.info.autoUpdate = d["auto_update"].boolean(true);
+            for (const auto& p : d["priority"].array()) ctx.info.priority.push_back(p.str());
+        } else {
+            window.setContent(VStack({Spacer(), ui::unavailable(Icon::Info, uikit::i18n::tr("AppInstall could not start"),
+                                                                 err == "backend_down" ? uikit::i18n::tr("The AppInstall service is not available. Reinstall the appinstall package.") : err),
+                                      Spacer()}));
+            return;
+        }
+
+        pages["store"] = ai::makeStorePage(ctx);
+        pages["repos"] = ai::makeReposPage(ctx);
+        if (ctx.info.gnome) pages["extensions"] = ai::makeExtensionsPage(ctx);
+        pages["installed"] = ai::makeInstalledPage(ctx);
+        pages["updates"] = ai::makeUpdatesPage(ctx);
+        pages["cleanup"] = ai::makeCleanupPage(ctx);
+        pages["antivirus"] = ai::makeAntivirusPage(ctx);
+
+        std::vector<SidebarItem> items;
+        items.push_back(SidebarItem("store", Icon::Magnifier, "Search"));
+        items.push_back(SidebarItem("repos", Icon::Cloud, "Repos"));
+        if (ctx.info.gnome) items.push_back(SidebarItem("extensions", Icon::Bolt, "GNOME Extensions"));
+        items.push_back(SidebarItem::header(""));
+        items.push_back(SidebarItem("installed", Icon::List, "Installed apps"));
+        items.push_back(SidebarItem("updates", Icon::ArrowDownCircle, "Updates"));
+        items.push_back(SidebarItem("cleanup", Icon::Trash, "Cleanup"));
+        items.push_back(SidebarItem("antivirus", Icon::Shield, "Antivirus"));
+        sidebar.setItems(std::move(items));
+        sidebar.onSelect([&](const std::string& id) { show(id); });
+
+        // Menu
+        auto menuBtn = Button(Icon::Ellipsis).style(ButtonStyle::Borderless).tooltip("Menu");
+        auto menuAnchor = ui::Anchor(menuBtn);
+        menuBtn.onClick([&ctx, menuAnchor] {
+            auto weak = std::make_shared<std::weak_ptr<PopoverView>>();
+            auto item = [&](Icon ic, const std::string& text, std::function<void()> fn) {
+                return ui::ClickRow({ui::glyph(ic, 14), Label(text).lineLimit(1)}).onClick([weak, fn] {
+                    if (auto p = weak->lock()) p->dismiss();
+                    fn();
+                });
+            };
+            auto pop = Popover(VStack({item(Icon::Sparkles, "Search priority…", [&ctx] { ai::showPriorityDialog(ctx); }),
+                                       item(Icon::ArrowDownCircle, "Check for AppInstall updates", [&ctx] {
+                                           ctx.backend->call("version.check", "{}", [&ctx](bool ok, const ai::Json& d, const std::string&) {
+                                               ai::showUpdateDialog(ctx, ok && d["newer"].boolean(), d["latest"].str(), d["url"].str(), !ok || d["error"].boolean());
+                                           });
+                                       }),
+                                       item(Icon::Globe, "Create PWA…", [&ctx] { ai::showPwaDialog(ctx); }),
+                                       item(Icon::Info, "Report an issue", [&ctx] { ctx.openUrl("https://github.com/InledGroup/appinstall/issues"); }),
+                                       item(Icon::Info, "About AppInstall", [&ctx] { ai::showAboutDialog(ctx); })})
+                               .spacing(0).width(250));
+            *weak = pop.node();
+            pop.show(menuAnchor);
+        });
+        ctx.anchorEl = menuBtn;
+        window.setToolbar(Toolbar({ToolbarGroup({backButton}), Spacer(), menuBtn}));
+
+        auto split = SplitView(sidebar, VStack({holder.flex(1), ops.view()}).spacing(0)).sidebarWidth(230).sidebarLimits(190, 320);
+        window.setContent(split);
+
+        window.onFilesDropped([&](const std::vector<std::string>& files) {
+            if (!files.empty()) ctx.openDetails(files[0], true);
+        });
+        window.onKey([&](const KeyEvent& e) {
+            if (e.primary() && e.key == Key::Q) return app.quit(), true;
+            return false;
+        });
+
+        const std::string start = pages.count(launch.page) ? launch.page : "store";
+        show(start);
+        if (!launch.search.empty()) {
+            show("store");
+            std::static_pointer_cast<ai::StorePage>(pages["store"])->search(launch.search);
+        }
+        if (!launch.open.empty()) ctx.openDetails(launch.open, false);
+        if (!launch.file.empty()) ctx.openDetails(launch.file, true);
+        if (!launch.install.empty()) {
+            ai::OperationSpec s;
+            s.title = i18n::message("Installing {name}…", {{"name", launch.install}});
+            s.op = "install";
+            s.args = ai::Obj().s("identifier", launch.install).str();
+            ops.start(std::move(s));
+        }
+        if (launch.dialog == "pwa") ai::showPwaDialog(ctx);
+        else if (launch.dialog.rfind("appimage:", 0) == 0) ai::showAppImageDialog(ctx, launch.dialog.substr(9));
+        else if (launch.dialog == "priority") ai::showPriorityDialog(ctx);
+        else if (launch.dialog == "about") ai::showAboutDialog(ctx);
+        else if (launch.dialog == "sources") ai::showSourcesDialog(ctx, [] {});
+        else if (launch.dialog == "pkgbuild") ai::showPkgbuildDialog(ctx, "demo", "pkgname=demo\npkgver=1.0\nbuild() {\n  make\n}\n", [] {});
+        else if (launch.dialog == "update") ai::showUpdateDialog(ctx, true, "22.28", "https://github.com/InledGroup/appinstall/releases", false);
+    });
+
+    return app.run();
+}
