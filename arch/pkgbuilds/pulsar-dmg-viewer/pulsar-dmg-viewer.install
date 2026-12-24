@@ -21,6 +21,12 @@ EOF
     update-desktop-database -q /usr/share/applications || true
     update-mime-database /usr/share/mime || true
 
+    # Daily check for a newer Reef (only does anything once Reef is installed)
+    systemctl enable pulsar-reef-update.timer >/dev/null 2>&1 || true
+    if [ -d /run/systemd/system ]; then
+        systemctl start pulsar-reef-update.timer >/dev/null 2>&1 || true
+    fi
+
     if command -v xdg-mime >/dev/null 2>&1; then
         xdg-mime default pulsar-dmg-viewer.desktop application/x-apple-diskimage 2>/dev/null || true
         xdg-mime default pulsar-dmg-viewer.desktop application/x-dmg 2>/dev/null || true
@@ -39,6 +45,14 @@ EOF
 
 post_upgrade() {
     post_install
+}
+
+pre_remove() {
+    # Remove the Reef files that pulsar-reef-update installed (it keeps a list of them)
+    if [ -x /usr/lib/pulsar-dmg-viewer/pulsar-reef-update ]; then
+        /usr/lib/pulsar-dmg-viewer/pulsar-reef-update --remove >/dev/null 2>&1 || true
+    fi
+    systemctl disable --now pulsar-reef-update.timer >/dev/null 2>&1 || true
 }
 
 post_remove() {

@@ -199,50 +199,20 @@ class DownloaderWindow(Adw.ApplicationWindow):
         GLib.idle_add(self.status_label.set_text, _("Querying official Cutefish OS servers…"))
 
         if os.path.exists("/etc/arch-release"):
-            # Arch Linux: download and adapt Cutefish Reef, Toolkit, and runtime libs on-the-fly
-            install_script = (
-                "set -e\n"
-                "TMPDIR=$(mktemp -d)\n"
-                "trap 'rm -rf \"$TMPDIR\"' EXIT\n"
-                "cd \"$TMPDIR\"\n"
-                "echo 'Connecting to Cutefish OS repository...'\n"
-                "PKG_REL=$(curl -sL https://download.cutefish.org/reef/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -m 1 '^Filename: ' | awk '{print $2}')\n"
-                "if [ -z \"$PKG_REL\" ]; then\n"
-                "    PKG_REL='pool/trixie-nightly/main/cutefish-reef/cutefish-reef_0.1~git20261124000526.11bd348+ci20261124000852_amd64.deb'\n"
-                "fi\n"
-                "curl -sL \"https://download.cutefish.org/reef/$PKG_REL\" -o cutefish-reef.deb\n"
-                "TOOLKIT_REL=$(curl -sL https://download.cutefish.org/debian/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -A 10 '^Package: cutefish-toolkit$' | grep '^Filename: ' | head -n 1 | awk '{print $2}')\n"
-                "WEBKIT_REL=$(curl -sL https://download.cutefish.org/debian/dists/trixie-nightly/main/binary-amd64/Packages.gz | zgrep -A 10 '^Package: cutefish-webkit$' | grep '^Filename: ' | head -n 1 | awk '{print $2}')\n"
-                "if [ -n \"$TOOLKIT_REL\" ]; then curl -sL \"https://download.cutefish.org/debian/$TOOLKIT_REL\" -o cutefish-toolkit.deb; fi\n"
-                "if [ -n \"$WEBKIT_REL\" ]; then curl -sL \"https://download.cutefish.org/debian/$WEBKIT_REL\" -o cutefish-webkit.deb; fi\n"
-                "curl -sL http://ftp.debian.org/debian/pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.0.6-4_amd64.deb -o libjpeg.deb\n"
-                "curl -sL http://ftp.debian.org/debian/pool/main/i/icu/libicu76_76.1-4+b1_amd64.deb -o libicu76.deb\n"
-                "curl -sL http://ftp.debian.org/debian/pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb -o libicu72.deb\n"
-                "curl -sL http://ftp.debian.org/debian/pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb -o libxml2.deb\n"
-                "curl -sL http://ftp.debian.org/debian/pool/main/j/jpeg-xl/libjxl0.11_0.11.2-0.1~deb13u3_amd64.deb -o libjxl.deb\n"
-                "for deb in *.deb; do\n"
-                "    if [ -f \"$deb\" ]; then\n"
-                "        bsdtar -xf \"$deb\"\n"
-                "        tar -xf data.tar.* -C / 2>/dev/null || true\n"
-                "        rm -rf data.tar.* control.tar.* debian-binary\n"
-                "    fi\n"
-                "done\n"
-                "mkdir -p /etc/ld.so.conf.d /etc/cutefish\n"
-                "echo '/usr/lib/x86_64-linux-gnu' > /etc/ld.so.conf.d/x86_64-linux-gnu.conf\n"
-                "echo 'https://download.cutefish.org/reef' > /etc/cutefish/repo.conf\n"
-                "ldconfig\n"
-                "chmod 755 /usr/bin/reef /usr/bin/reef-authhelper /usr/bin/reef-diagnose 2>/dev/null || true\n"
-            )
-            cmd = ["pkexec", "bash", "-c", install_script]
+            # Arch Linux: pulsar-reef-update downloads Reef straight from the official Cutefish
+            # servers, verifies the signed repository + SHA256 of every package, installs it and
+            # records the files. The same tool is run daily by pulsar-reef-update.timer.
+            cmd = ["pkexec", "/usr/lib/pulsar-dmg-viewer/pulsar-reef-update", "--install"]
         else:
             # Debian / Ubuntu: configure official Cutefish repository and install cutefish-reef via apt
             install_script = (
                 "set -e\n"
                 "mkdir -p /etc/apt/keyrings /etc/apt/sources.list.d\n"
                 "curl -fsSLo /etc/apt/keyrings/cutefish.asc https://download.cutefish.org/debian/cutefish.asc\n"
+                "curl -fsSLo /etc/apt/keyrings/cutefish-reef.asc https://download.cutefish.org/reef/reef.asc\n"
                 "cat << 'EOF' > /etc/apt/sources.list.d/cutefish.list\n"
                 "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/debian trixie-nightly main\n"
-                "deb [signed-by=/etc/apt/keyrings/cutefish.asc] https://download.cutefish.org/reef trixie-nightly main\n"
+                "deb [signed-by=/etc/apt/keyrings/cutefish-reef.asc] https://download.cutefish.org/reef trixie-nightly main\n"
                 "EOF\n"
                 "apt-get update -qq\n"
                 "apt-get install -y -o Dpkg::Options::='--force-overwrite' cutefish-reef\n"

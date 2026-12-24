@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+# ==============================================================================
+# Pulsar OS - Cutefish Reef installer/updater for Arch Linux
+# (c) Inled Group / Pulsar OS Project
+#
+# Reef is closed-source third-party software. Pulsar OS never ships or mirrors
+# it: this tool runs on the user's machine and downloads it straight from the
+# official Cutefish servers (download.cutefish.org), the same repository that
+# apt uses on Debian. It
+#   * verifies the signed InRelease of each repository against a PINNED key,
+#   * verifies the SHA256 of Packages.gz and of every downloaded .deb,
+#   * stages everything first and only then swaps files into place,
+#   * records every installed file so it can be updated or removed cleanly.
+# ==============================================================================
+import argparse
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+DEFAULT_BASE = "https://download.cutefish.org"
+# Each repository is signed by its own key; both fingerprints are pinned here.
+#   reef   -> https://download.cutefish.org/reef/reef.asc
+#   debian -> https://download.cutefish.org/debian/cutefish.asc ("Cutefish Archive")
+SUITE = "trixie-nightly"
+# (repository dir on the server, packages we take from it)
+REPOS = [
+    ("reef", ["cutefish-reef"], "reef/reef.asc", "2C1130F70FA55D9313D5B1FC2079923F227AD01E"),
+    ("debian", ["cutefish-toolkit", "cutefish-webkit"], "debian/cutefish.asc",
+     "5F527F0CB9764BA0AF99BAE5F4A430BC9E1091A7"),
+]
+LIBDIR = "usr/lib/x86_64-linux-gnu"
+# Old Debian libraries Reef links against. Pinned by hash: installed only when
+# the file is missing, never replaced afterwards.
+SUPPORT = [
+    ("libjpeg62-turbo", "libjpeg.so.62",
+     "pool/main/libj/libjpeg-turbo/libjpeg62-turbo_2.0.6-4_amd64.deb"),
+    ("libicu76", "libicuuc.so.76",
+     "pool/main/i/icu/libicu76_76.1-4+b1_amd64.deb"),
+    ("libicu72", "libicuuc.so.72",
+     "pool/main/i/icu/libicu72_72.1-3+deb12u1_amd64.deb"),
+    ("libxml2", "libxml2.so.2",
+     "pool/main/libx/libxml2/libxml2_2.9.14+dfsg-1.3~deb12u6_amd64.deb"),
+    ("libjxl0.11", "libjxl.so.0.11",
+     "pool/main/j/jpeg-xl/libjxl0.11_0.11.2-0.1~deb13u3_amd64.deb"),
+]
+SUPPORT_HOST = "https://deb.debian.org/debian"
+SUPPORT_SHA256 = {
+    "libjpeg62-turbo": "28de780a1605cf501c3a4ebf3e588f5110e814b208548748ab064100c32202ea",
+    "libicu76": "3ec46cf80166b12a717c9fd0bc68f0e4087cc55f55e9951109ed85c5b4e365d3",
+    "libicu72": "f7f6f99c6d7b025914df2447fc93e11d22c44c0c8bdd8b6f36691c9e7ddcef88",
+    "libxml2": "4460e39dda10a815881374217cde08474747cfa018358cd8612c14b390eff53b",
+    "libjxl0.11": "ddcb149f875b2ed6ab9160c59c1f46eef48b821005033e574dc829e6deacc26e",
+}
+ALLOWED_TOP = ("usr", "etc", "opt")
+TIMEOUT = 30
+
+
+class NetworkError(Exception):
+    pass
+
+
+class VerifyError(Exception):
+    pass
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+# ---------------------------------------------------------------- versions ---
+def _order(c):
+    if c == "~":
+        return -1
+    if c.isdigit():
+        return 0
+    if c.isalpha():
+        return ord(c)
+    return ord(c) + 256
+
+
+def _verrev(a, b):
+    i = j = 0
+    while i < len(a) or j < len(b):
+        diff = 0
+        while (i < len(a) and not a[i].isdigit()) or (j < len(b) and not b[j].isdigit()):
+            ac = _order(a[i]) if i < len(a) else 0
+            bc = _order(b[j]) if j < len(b) else 0
+            if ac != bc:
+                return ac - bc
+            i += 1
+            j += 1
+        while i < len(a) and a[i] == "0":
+            i += 1
+        while j < len(b) and b[j] == "0":
+            j += 1
+        while i < len(a) and a[i].isdigit() and j < len(b) and b[j].isdigit():
+            if not diff:
+                diff = ord(a[i]) - ord(b[j])
+            i += 1
+            j += 1
+        if i < len(a) and a[i].isdigit():
+            return 1
+        if j < len(b) and b[j].isdigit():
+            return -1
+        if diff:
+            return diff
+    return 0
+
+
+def _split(v):
+    epoch = 0
+    if ":" in v:
+        e, v = v.split(":", 1)
+        epoch = int(e) if e.isdigit() else 0
+    rev = ""
+    if "-" in v:
+        v, rev = v.rsplit("-", 1)
+    return epoch, v, rev
+
+
+def vercmp(a, b):
+    """dpkg --compare-versions semantics: <0, 0, >0."""
+    ea, ua, ra = _split(a)
+    eb, ub, rb = _split(b)
+    if ea != eb:
+        return ea - eb
+    r = _verrev(ua, ub)
+    return r if r else _verrev(ra, rb)
+
+
+# ------------------------------------------------------------------ network ---
+def fetch(url, dest=None, expect_sha=None, expect_size=None):
+    """Download url to memory (dest=None) or to a file. Verifies sha256/size."""
+    h = hashlib.sha256()
+    n = 0
+    req = urllib.request.Request(url, headers={"User-Agent": "pulsar-reef-update/1"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            out = open(dest, "wb") if dest else None
+            chunks = []
+            try:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    h.update(b)
+                    n += len(b)
+                    if out:
+                        out.write(b)
+                    else:
+                        chunks.append(b)
+            finally:
+                if out:
+                    out.close()
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            raise VerifyError(f"{url}: HTTP {e.code}")
+        raise NetworkError(f"{url}: HTTP {e.code}")
+    except (urllib.error.URLError, socket.timeout, ConnectionError, OSError) as e:
+        raise NetworkError(f"{url}: {e}")
+    if expect_size is not None and n != expect_size:
+        raise VerifyError(f"{url}: size {n} != {expect_size}")
+    if expect_sha and h.hexdigest() != expect_sha:
+        raise VerifyError(f"{url}: SHA256 mismatch")
+    return None if dest else b"".join(chunks)
+
+
+# ------------------------------------------------------------------ signing ---
+class Keyring:
+    def __init__(self, workdir, asc_path, fpr):
+        self.fpr = fpr.upper()
+        self.gnupg = os.path.join(workdir, "gnupg")
+        os.makedirs(self.gnupg, mode=0o700)
+        self.ring = os.path.join(workdir, "cutefish.gpg")
+        env = self._env()
+        info = subprocess.run(
+            ["gpg", "--batch", "--show-keys", "--with-colons", "--with-fingerprint", asc_path],
+            capture_output=True, text=True, env=env)
+        fprs = [l.split(":")[9] for l in info.stdout.splitlines() if l.startswith("fpr:")]
+        if info.returncode != 0 or fpr not in fprs:
+            raise VerifyError("the Cutefish signing key does not match the pinned fingerprint")
+        with open(asc_path, "rb") as f, open(self.ring, "wb") as o:
+            r = subprocess.run(["gpg", "--batch", "--dearmor"], stdin=f, stdout=o,
+                               stderr=subprocess.PIPE, env=env)
+        if r.returncode != 0:
+            raise VerifyError("cannot read the Cutefish signing key")
+
+    def _env(self):
+        e = dict(os.environ)
+        e["GNUPGHOME"] = self.gnupg
+        return e
+
+    def verify_clearsigned(self, signed_bytes, workdir):
+        """Return the verified text of a clearsigned InRelease.
+
+        Cutefish signs InRelease twice (an old key we do not have and the
+        published one), so gpgv may exit non-zero on the unknown signature.
+        What counts is: a VALIDSIG whose primary key is the pinned one, and no
+        BADSIG at all.
+        """
+        src = os.path.join(workdir, "InRelease")
+        with open(src, "wb") as f:
+            f.write(signed_bytes)
+        r = subprocess.run(["gpgv", "--status-fd", "1", "--keyring", self.ring, src],
+                           capture_output=True, text=True, env=self._env())
+        good = False
+        for line in r.stdout.splitlines():
+            if line.startswith("[GNUPG:] BADSIG") or line.startswith("[GNUPG:] EXPKEYSIG") \
+                    or line.startswith("[GNUPG:] REVKEYSIG"):
+                raise VerifyError("bad InRelease signature")
+            if line.startswith("[GNUPG:] VALIDSIG"):
+                f = line.split()
+                if f[-1].upper() == self.fpr:
+                    good = True
+        if not good:
+            raise VerifyError("InRelease is not signed by the pinned Cutefish key")
+        text = signed_bytes.decode("utf-8", "replace").replace("\r\n", "\n")
+        m = re.search(r"-----BEGIN PGP SIGNED MESSAGE-----\n(?:[^\n]+\n)*?\n(.*?)\n-----BEGIN PGP SIGNATURE-----",
+                      text, re.S)
+        if not m:
+            raise VerifyError("malformed InRelease")
+        return "\n".join(l[2:] if l.startswith("- ") else l for l in m.group(1).split("\n")) + "\n"
+
+
+def parse_hashes(release_text):
+    """{path: (sha256, size)} from the SHA256 block of a Release file."""
+    res = {}
+    cur = None
+    for line in release_text.splitlines():
+        if line and not line.startswith(" "):
+            cur = line.split(":", 1)[0]
+            continue
+        if cur == "SHA256":
+            p = line.split()
+            if len(p) == 3:
+                res[p[2]] = (p[0], int(p[1]))
+    return res
+
+
+def parse_packages(text):
+    pk = {}
+    for stanza in text.split("\n\n"):
+        d = {}
+        key = None
+        for line in stanza.splitlines():
+            if line.startswith(" ") and key:
+                d[key] += "\n" + line.strip()
+            elif ":" in line:
+                key, v = line.split(":", 1)
+                d[key] = v.strip()
+        name = d.get("Package")
+        if not name or "Version" not in d or "Filename" not in d:
+            continue
+        old = pk.get(name)
+        if old is None or vercmp(d["Version"], old["Version"]) > 0:
+            pk[name] = d
+    return pk
+
+
+# ------------------------------------------------------------------ deb/ar ----
+def deb_data_member(deb_path, out_dir):
+    """Extract the data.tar.* member of a .deb (an ar archive) and return its path."""
+    with open(deb_path, "rb") as f:
+        if f.read(8) != b"!<arch>\n":
+            raise VerifyError("not a .deb file")
+        while True:
+            hdr = f.read(60)
+            if len(hdr) < 60:
+                break
+            name = hdr[:16].decode().strip().rstrip("/")
+            size = int(hdr[48:58].decode().strip())
+            if name.startswith("data.tar"):
+                dest = os.path.join(out_dir, name)
+                with open(dest, "wb") as o:
+                    left = size
+                    while left:
+                        b = f.read(min(left, 1 << 20))
+                        if not b:
+                            raise VerifyError("truncated .deb")
+                        o.write(b)
+                        left -= len(b)
+                return dest
+            f.seek(size + (size & 1), 1)
+    raise VerifyError("the .deb has no data member")
+
+
+def extract_deb(deb_path, stage_dir):
+    os.makedirs(stage_dir)
+    data = deb_data_member(deb_path, os.path.dirname(stage_dir))
+    try:
+        r = subprocess.run(["bsdtar", "-xpf", data, "--no-same-owner", "-C", stage_dir],
+                           capture_output=True, text=True)
+    finally:
+        os.unlink(data)
+    if r.returncode != 0:
+        raise VerifyError("cannot extract the .deb: " + r.stderr.strip()[-200:])
+    files = []
+    for top, dirs, names in os.walk(stage_dir):
+        for n in names + [d for d in dirs if os.path.islink(os.path.join(top, d))]:
+            p = os.path.join(top, n)
+            rel = os.path.relpath(p, stage_dir)
+            if rel.split(os.sep)[0] not in ALLOWED_TOP:
+                continue
+            files.append(rel)
+    return sorted(files)
+
+
+# ------------------------------------------------------------------- state -----
+class State:
+    def __init__(self, path):
+        self.path = path
+        self.data = {"packages": {}}
+        try:
+            with open(path, encoding="utf-8") as f:
+                self.data = json.load(f)
+        except (OSError, ValueError):
+            pass
+
+    @property
+    def pkgs(self):
+        return self.data.setdefault("packages", {})
+
+    def save(self):
+        os.makedirs(os.path.dirname(self.path), exist_ok=True)
+        tmp = self.path + ".new"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(self.data, f, indent=1, sort_keys=True)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, self.path)
+
+
+def pacman_owned(root):
+    """Set of paths (relative) owned by pacman packages: we never overwrite those."""
+    owned = set()
+    base = os.path.join(root, "var/lib/pacman/local")
+    try:
+        for d in os.listdir(base):
+            try:
+                with open(os.path.join(base, d, "files"), encoding="utf-8", errors="replace") as f:
+                    sec = False
+                    for line in f:
+                        line = line.rstrip("\n")
+                        if line == "%FILES%":
+                            sec = True
+                        elif line.startswith("%"):
+                            sec = False
+                        elif sec and line and not line.endswith("/"):
+                            owned.add(line)
+            except OSError:
+                pass
+    except OSError:
+        pass
+    return owned
+
+
+def install_staged(root, stage_pkg, rel_files, owned):
+    """Move staged files into root. Each file is replaced atomically."""
+    done = []
+    for rel in rel_files:
+        if rel in owned:
+            log(f"  skipping {rel} (owned by a pacman package)")
+            continue
+        src = os.path.join(stage_pkg, rel)
+        dst = os.path.join(root, rel)
+        ddir = os.path.dirname(dst)
+        os.makedirs(ddir, exist_ok=True)
+        if os.path.isdir(dst) and not os.path.islink(dst):
+            log(f"  skipping {rel} (a directory is in the way)")
+            continue
+        tmp = dst + ".pru-new"
+        if os.path.lexists(tmp):
+            os.unlink(tmp)
+        if os.path.islink(src):
+            os.symlink(os.readlink(src), tmp)
+        else:
+            shutil.copy2(src, tmp)
+        os.replace(tmp, dst)
+        done.append(rel)
+    return done
+
+
+def prune_dirs(root, rels):
+    dirs = sorted({os.path.dirname(r) for r in rels}, key=len, reverse=True)
+    for d in dirs:
+        while d and d not in ("usr", "etc", "opt"):
+            try:
+                os.rmdir(os.path.join(root, d))
+            except OSError:
+                break
+            d = os.path.dirname(d)
+
+
+# ------------------------------------------------------------------- main ------
+class Updater:
+    def __init__(self, a):
+        self.a = a
+        self.root = a.root
+        self.state = State(os.path.join(a.state_dir, "state.json"))
+        self.work = None
+
+    # -- repository index -------------------------------------------------
+    def load_keyring(self, repo, keypath, fpr):
+        if self.a.keyfile:
+            asc = self.a.keyfile
+            fpr = self.a.fingerprint or fpr
+        else:
+            data = fetch(f"{self.a.base_url}/{keypath}")
+            asc = os.path.join(self.work, repo + ".asc")
+            with open(asc, "wb") as f:
+                f.write(data)
+        sub = os.path.join(self.work, "kr-" + repo)
+        os.makedirs(sub)
+        return Keyring(sub, asc, fpr)
+
+    def index(self):
+        """{package: stanza} verified through the signed InRelease of each repo."""
+        found = {}
+        for repo, wanted, keypath, fpr in REPOS:
+            kr = self.load_keyring(repo, keypath, fpr)
+            base = f"{self.a.base_url}/{repo}/dists/{SUITE}"
+            sub = os.path.join(self.work, repo)
+            os.makedirs(sub)
+            text = kr.verify_clearsigned(fetch(f"{base}/InRelease"), sub)
+            hashes = parse_hashes(text)
+            rel = "main/binary-amd64/Packages.gz"
+            if rel not in hashes:
+                raise VerifyError(f"{repo}: Packages.gz is not listed in InRelease")
+            sha, size = hashes[rel]
+            raw = fetch(f"{base}/{rel}", expect_sha=sha, expect_size=size)
+            pk = parse_packages(gzip.decompress(raw).decode("utf-8", "replace"))
+            for name in wanted:
+                if name not in pk:
+                    raise VerifyError(f"{name} is not in the {repo} repository")
+                st = dict(pk[name])
+                st["_repo"] = repo
+                found[name] = st
+        return found
+
+    def pending(self, found):
+        todo = []
+        for name, st in found.items():
+            cur = self.state.pkgs.get(name, {}).get("version")
+            if self.a.force or cur is None or vercmp(st["Version"], cur) > 0:
+                todo.append(name)
+        return todo
+
+    # -- actions ------------------------------------------------------------
+    def run(self):
+        os.makedirs(self.a.state_dir, exist_ok=True)
+        lock = open(os.path.join(self.a.state_dir, "lock"), "w")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            log("another pulsar-reef-update is already running")
+            return 0
+        self.work = tempfile.mkdtemp(prefix="work.", dir=self.a.state_dir)
+        try:
+            if self.a.remove:
+                return self.remove()
+            found = self.index()
+            todo = self.pending(found)
+            if self.a.status:
+                for n, st in sorted(found.items()):
+                    log(f"{n}: installed={self.state.pkgs.get(n, {}).get('version', '-')} "
+                        f"available={st['Version']}")
+                return 10 if todo else 0
+            if not todo:
+                log("Reef is up to date: " + ", ".join(
+                    f"{n} {self.state.pkgs[n]['version']}" for n in sorted(found)))
+                self.ensure_support()
+                return 0
+            if self.a.check:
+                log("updates available: " + ", ".join(todo))
+                return 10
+            return self.install(found, todo)
+        finally:
+            shutil.rmtree(self.work, ignore_errors=True)
+
+    def ensure_support(self, stage=None, owned=None):
+        """Install pinned legacy Debian libs that are missing."""
+        for pkg, probe, path in SUPPORT:
+            if os.path.lexists(os.path.join(self.root, LIBDIR, probe)):
+                continue
+            sha = SUPPORT_SHA256.get(pkg)
+            if not sha:
+                continue
+            log(f"Installing support library {pkg}")
+            deb = os.path.join(self.work, os.path.basename(path))
+            fetch(f"{self.a.support_url}/{path}", deb, expect_sha=sha)
+            stg = os.path.join(self.work, "stage-" + pkg)
+            files = extract_deb(deb, stg)
+            os.unlink(deb)
+            owned = owned if owned is not None else pacman_owned(self.root)
+            done = install_staged(self.root, stg, files, owned)
+            self.state.pkgs[pkg] = {"version": "pinned", "files": done, "support": True}
+            self.state.save()
+            shutil.rmtree(stg, ignore_errors=True)
+            self.ldconfig()
+
+    def install(self, found, todo):
+        owned = pacman_owned(self.root)
+        staged = {}
+        for name in todo:
+            st = found[name]
+            log(f"Downloading {name} {st['Version']}")
+            deb = os.path.join(self.work, name + ".deb")
+            fetch(f"{self.a.base_url}/{st['_repo']}/{st['Filename']}", deb,
+                  expect_sha=st["SHA256"].lower(), expect_size=int(st["Size"]))
+            stg = os.path.join(self.work, "stage-" + name)
+            staged[name] = (stg, extract_deb(deb, stg))
+            os.unlink(deb)
+        # Everything downloaded, verified and unpacked: now swap into place.
+        for name in todo:
+            stg, files = staged[name]
+            log(f"Installing {name} {found[name]['Version']}")
+            done = install_staged(self.root, stg, files, owned)
+            old = self.state.pkgs.get(name, {}).get("files", [])
+            keep = set(done)
+            for other, ent in self.state.pkgs.items():
+                if other != name:
+                    keep.update(ent.get("files", []))
+            stale = [f for f in old if f not in keep]
+            for f in stale:
+                try:
+                    os.unlink(os.path.join(self.root, f))
+                except OSError:
+                    pass
+            prune_dirs(self.root, stale)
+            self.state.pkgs[name] = {"version": found[name]["Version"], "files": done}
+            self.state.save()
+        self.ensure_support(owned=owned)
+        self.finish()
+        log("Reef updated: " + ", ".join(f"{n} {found[n]['Version']}" for n in todo))
+        return 0
+
+    def finish(self):
+        d = os.path.join(self.root, "etc/ld.so.conf.d")
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "x86_64-linux-gnu.conf"), "w") as f:
+            f.write("/usr/lib/x86_64-linux-gnu\n")
+        c = os.path.join(self.root, "etc/cutefish")
+        os.makedirs(c, exist_ok=True)
+        with open(os.path.join(c, "repo.conf"), "w") as f:
+            f.write(f"{self.a.base_url}/reef\n")
+        for b in ("reef", "reef-authhelper", "reef-diagnose"):
+            p = os.path.join(self.root, "usr/bin", b)
+            if os.path.isfile(p):
+                os.chmod(p, 0o755)
+        self.ldconfig()
+
+    def ldconfig(self):
+        if self.root == "/" and shutil.which("ldconfig"):
+            subprocess.run(["ldconfig"], check=False)
+
+    def remove(self):
+        files = set()
+        for ent in self.state.pkgs.values():
+            files.update(ent.get("files", []))
+        for f in sorted(files):
+            try:
+                os.unlink(os.path.join(self.root, f))
+            except OSError:
+                pass
+        prune_dirs(self.root, files)
+        for p in ("etc/cutefish/repo.conf", "etc/ld.so.conf.d/x86_64-linux-gnu.conf"):
+            try:
+                os.unlink(os.path.join(self.root, p))
+            except OSError:
+                pass
+        self.state.data = {"packages": {}}
+        self.state.save()
+        self.ldconfig()
+        log(f"Reef removed ({len(files)} files).")
+        return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Install/update Cutefish Reef (Arch Linux)")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--install", action="store_true", help="install or update Reef (default)")
+    g.add_argument("--check", action="store_true", help="exit 10 if an update is available")
+    g.add_argument("--status", action="store_true", help="show installed and available versions")
+    g.add_argument("--remove", action="store_true", help="remove every file installed by this tool")
+    ap.add_argument("--force", action="store_true", help="reinstall even if up to date")
+    ap.add_argument("--quiet", action="store_true", help="timer mode: no network is not an error")
+    ap.add_argument("--root", default="/")
+    ap.add_argument("--state-dir", default=None)
+    ap.add_argument("--base-url", default=DEFAULT_BASE)
+    ap.add_argument("--support-url", default=SUPPORT_HOST)
+    ap.add_argument("--keyfile", default=None, help="armored key file instead of downloading it")
+    ap.add_argument("--fingerprint", default=None, help="test only, with --keyfile")
+    a = ap.parse_args()
+    a.root = os.path.abspath(a.root)
+    a.base_url = a.base_url.rstrip("/")
+    if a.state_dir is None:
+        a.state_dir = os.path.join(a.root, "var/lib/pulsar-reef")
+    if a.root == "/" and not os.path.exists("/etc/arch-release"):
+        log("This tool is for Arch Linux. On Debian/Ubuntu Reef is updated with apt.")
+        return 3
+    if a.root == "/" and os.geteuid() != 0 and not (a.check or a.status):
+        log("pulsar-reef-update needs root (use pkexec).")
+        return 4
+    for tool in ("gpg", "gpgv", "bsdtar"):
+        if not shutil.which(tool):
+            log(f"missing tool: {tool} (install gnupg and libarchive)")
+            return 5
+    try:
+        return Updater(a).run()
+    except NetworkError as e:
+        log(f"No network or server unreachable, nothing changed: {e}")
+        return 0 if a.quiet else 2
+    except VerifyError as e:
+        log(f"REFUSED, nothing changed: {e}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

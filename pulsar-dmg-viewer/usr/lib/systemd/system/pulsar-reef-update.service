@@ -1,0 +1,14 @@
+[Unit]
+Description=Update the Cutefish Reef macOS compatibility layer
+Documentation=https://download.cutefish.org/reef
+ConditionPathExists=/etc/arch-release
+ConditionPathExists=/etc/cutefish/repo.conf
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/pulsar-dmg-viewer/pulsar-reef-update --quiet
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=30min
