@@ -235,6 +235,11 @@ button.apple-pill-arrow-btn:disabled:active {
     transform: none;
     opacity: 0.38;
 }
+button.apple-pill-arrow-btn image.apple-arrow-img {
+    min-width: 20px;
+    min-height: 20px;
+    -gtk-icon-size: 20px;
+}
 button.apple-pill-arrow-btn:disabled image {
     opacity: 0.30;
 }
@@ -944,6 +949,20 @@ def detect_system_defaults():
     }
 
 
+def make_arrow_image(svg_path, fallback_icon):
+    """Nav arrow with an explicit 20 px size (a bare Gtk.Image from a file/theme icon renders at the
+    icon's intrinsic/theme size, which blows up on some distros)."""
+    if os.path.exists(svg_path):
+        img = Gtk.Image.new_from_gicon(Gio.FileIcon.new(Gio.File.new_for_path(svg_path)))
+    else:
+        img = Gtk.Image.new_from_icon_name(fallback_icon)
+    img.set_pixel_size(20)
+    img.add_css_class("apple-arrow-img")
+    img.set_halign(Gtk.Align.CENTER)
+    img.set_valign(Gtk.Align.CENTER)
+    return img
+
+
 def create_hero_icon(name, fallback="preferences-desktop-locale-symbolic"):
     svg_paths = [
         f"/usr/share/pulsaros/icons/{name}.svg",
@@ -1047,11 +1066,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.btn_back = Gtk.Button()
         self.btn_back.add_css_class("apple-pill-arrow-btn")
         self.btn_back.add_css_class("secondary")
-        back_svg = "/usr/share/pulsaros/icons/arrow-left.svg"
-        if os.path.exists(back_svg):
-            self.btn_back.set_child(Gtk.Image.new_from_file(back_svg))
-        else:
-            self.btn_back.set_child(Gtk.Image.new_from_icon_name("go-previous-symbolic"))
+        self.btn_back.set_child(make_arrow_image("/usr/share/pulsaros/icons/arrow-left.svg", "go-previous-symbolic"))
         self.btn_back.connect("clicked", self.on_back_clicked)
         self.btn_back.set_visible(False)
         self.nav_box.append(self.btn_back)
@@ -1164,11 +1179,7 @@ class OOTBWindow(Adw.ApplicationWindow):
     def set_next_button_arrow(self):
         if not hasattr(self, "btn_next") or self.btn_next is None:
             return
-        next_svg = "/usr/share/pulsaros/icons/arrow-right.svg"
-        if os.path.exists(next_svg):
-            self.btn_next.set_child(Gtk.Image.new_from_file(next_svg))
-        else:
-            self.btn_next.set_child(Gtk.Image.new_from_icon_name("go-next-symbolic"))
+        self.btn_next.set_child(make_arrow_image("/usr/share/pulsaros/icons/arrow-right.svg", "go-next-symbolic"))
 
     def update_nav_buttons(self):
         self.set_next_button_arrow()
@@ -1427,7 +1438,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             row.set_selectable(True)
             row.set_activatable(True)
             lbl = Gtk.Label(label=c)
-            lbl.set_halign(Gtk.Align.CENTER)
+            lbl.set_halign(Gtk.Align.FILL)
+            lbl.set_hexpand(True)
+            lbl.set_xalign(0.5)
+            # never let a long name widen the list beyond the search bar (same width on every distro/font)
+            lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            lbl.set_max_width_chars(1)
+            lbl.set_width_chars(1)
             row.set_child(lbl)
             self.country_listbox.append(row)
 
@@ -1476,7 +1493,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             row.set_selectable(True)
             row.set_activatable(True)
             lbl = Gtk.Label(label=row.lang_label)
-            lbl.set_halign(Gtk.Align.CENTER)
+            lbl.set_halign(Gtk.Align.FILL)
+            lbl.set_hexpand(True)
+            lbl.set_xalign(0.5)
+            # never let a long name widen the list beyond the search bar (same width on every distro/font)
+            lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            lbl.set_max_width_chars(1)
+            lbl.set_width_chars(1)
             row.set_child(lbl)
             gesture = Gtk.GestureClick.new()
             gesture.connect("pressed", lambda g, n, x, y, r=row: (self.lang_listbox.select_row(r), self.on_lang_row_selected(self.lang_listbox, r)))
@@ -1677,7 +1700,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             row.set_selectable(True)
             row.set_activatable(True)
             lbl = Gtk.Label(label=k)
-            lbl.set_halign(Gtk.Align.CENTER)
+            lbl.set_halign(Gtk.Align.FILL)
+            lbl.set_hexpand(True)
+            lbl.set_xalign(0.5)
+            # never let a long name widen the list beyond the search bar (same width on every distro/font)
+            lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            lbl.set_max_width_chars(1)
+            lbl.set_width_chars(1)
             row.set_child(lbl)
             gesture = Gtk.GestureClick.new()
             gesture.connect("pressed", lambda g, n, x, y, r=row: (self.keymap_listbox.select_row(r), self.on_keymap_row_selected(self.keymap_listbox, r)))
@@ -1747,7 +1776,13 @@ class OOTBWindow(Adw.ApplicationWindow):
             row.set_selectable(True)
             row.set_activatable(True)
             lbl = Gtk.Label(label=tz)
-            lbl.set_halign(Gtk.Align.CENTER)
+            lbl.set_halign(Gtk.Align.FILL)
+            lbl.set_hexpand(True)
+            lbl.set_xalign(0.5)
+            # never let a long name widen the list beyond the search bar (same width on every distro/font)
+            lbl.set_ellipsize(Pango.EllipsizeMode.END)
+            lbl.set_max_width_chars(1)
+            lbl.set_width_chars(1)
             row.set_child(lbl)
             gesture = Gtk.GestureClick.new()
             gesture.connect("pressed", lambda g, n, x, y, r=row: (self.tz_listbox.select_row(r), self.on_tz_row_selected(self.tz_listbox, r)))
@@ -3613,7 +3648,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                         "gsettings set org.gnome.shell disabled-extensions \"['liquid-glass@thinkingcoding1231.gmail.com']\""
                     )
                     batched_dbus_cmds.append(
-                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'wiggle@mechtifs', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'flydrop@pulsaros.org', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']\""
+                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']\""
                     )
                     for bms_schema, bms_key, bms_val in [
                         ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "true"),
