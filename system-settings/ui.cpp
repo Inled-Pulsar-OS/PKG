@@ -588,6 +588,9 @@ void ChoiceGridView::draw(Painter& p) {
                        theme().font(TextStyle::Caption), theme().colors.secondaryLabel, TextAlign::Center);
         }
     }
+    if (m_animPeriod > 0) {
+        if (auto* h = host()) h->scheduleFrame(now() + m_animPeriod);
+    }
 }
 
 void ChoiceGridView::drawOverlay(Painter& p) {

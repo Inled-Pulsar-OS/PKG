@@ -53,41 +53,76 @@ def extract_poster_frame(video_path, output_png):
     except Exception:
         return False
 
-def sync_to_sddm_and_lockscreen(media_path, poster_path):
-    # 1. Update GNOME Desktop static fallback keys & single clean poster in User Backgrounds
-    if poster_path and Path(poster_path).exists():
-        USER_BACKGROUNDS_DIR.mkdir(parents=True, exist_ok=True)
-        
-        # Clean up previous timestamped/named posters to prevent duplicate entries in Settings chooser
-        for old in USER_BACKGROUNDS_DIR.glob("live-wallpaper-*.png"):
-            try:
-                old.unlink()
-            except Exception:
-                pass
-        for old in USER_BACKGROUNDS_DIR.glob("poster-*.png"):
-            try:
-                old.unlink()
-            except Exception:
-                pass
+VIDEO_EXTS = (".mp4", ".webm", ".mkv", ".mov", ".avi")
+LEGACY_POSTER = USER_BACKGROUNDS_DIR / "pulsar-live-wallpaper.png"
+THUMB_DIR = Path.home() / ".cache" / "pulsaros" / "live-thumbs"
 
-        dest_poster = USER_BACKGROUNDS_DIR / "pulsar-live-wallpaper.png"
+
+def current_static_wallpaper():
+    """Path of the static picture GNOME is configured with (never the live poster)."""
+    for key in ("picture-uri-dark", "picture-uri"):
         try:
-            shutil.copy2(poster_path, dest_poster)
-            poster_path = dest_poster
+            out = subprocess.run(["gsettings", "get", "org.gnome.desktop.background", key],
+                                 capture_output=True, text=True, timeout=5).stdout.strip().strip("'")
         except Exception:
-            pass
+            continue
+        if out.startswith("file://"):
+            from urllib.parse import unquote
+            path = unquote(out[7:])
+            if os.path.isfile(path) and "pulsar-live-wallpaper" not in path:
+                return path
+    return DEFAULT_WALLPAPER
 
-        file_uri = f"file://{Path(poster_path).resolve()}"
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri-dark", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.screensaver", "picture-uri", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.screensaver", "picture-uri-dark", file_uri], check=False)
 
-    # 2. Sync to SDDM shared folder if writable
+def repair_static_keys():
+    """Older versions replaced the user's wallpaper with the live poster; put a real picture back."""
+    static_uri = None
+    for key in ("picture-uri", "picture-uri-dark"):
+        try:
+            out = subprocess.run(["gsettings", "get", "org.gnome.desktop.background", key],
+                                 capture_output=True, text=True, timeout=5).stdout.strip().strip("'")
+        except Exception:
+            continue
+        if "pulsar-live-wallpaper" in out or "poster-live-wallpaper" in out:
+            static_uri = f"file://{DEFAULT_WALLPAPER}"
+            subprocess.run(["gsettings", "set", "org.gnome.desktop.background", key, static_uri], check=False)
+    for key in ("picture-uri", "picture-uri-dark"):
+        try:
+            out = subprocess.run(["gsettings", "get", "org.gnome.desktop.screensaver", key],
+                                 capture_output=True, text=True, timeout=5).stdout.strip().strip("'")
+        except Exception:
+            continue
+        if "pulsar-live-wallpaper" in out or "poster-live-wallpaper" in out:
+            subprocess.run(["gsettings", "set", "org.gnome.desktop.screensaver", key,
+                            static_uri or f"file://{current_static_wallpaper()}"], check=False)
+    try:
+        LEGACY_POSTER.unlink()
+    except OSError:
+        pass
+
+
+def sync_sddm_static():
+    """SDDM falls back to the plain picture: no leftover video, the current static wallpaper."""
+    try:
+        if SDDM_DIR.exists():
+            for vext in [".mp4", ".webm", ".mkv", ".mov", ".avi", ".gif", ".webp"]:
+                old = SDDM_DIR / f"pulsar-wallpaper{vext}"
+                if old.exists():
+                    old.unlink()
+            shutil.copy2(current_static_wallpaper(), SDDM_DIR / "pulsar-wallpaper.png")
+    except Exception as e:
+        print(f"[LiveWallpaper] Warning syncing static wallpaper to SDDM: {e}", file=sys.stderr)
+
+
+def sync_to_sddm_and_lockscreen(media_path, poster_path):
+    # The desktop and the lock screen play the video themselves (GNOME Shell extension) and read the
+    # poster from the config; the user's static picture-uri is left alone so disabling the live
+    # wallpaper brings it back.
+    repair_static_keys()
     try:
         if SDDM_DIR.exists():
             ext = Path(media_path).suffix.lower()
-            if ext in [".mp4", ".webm", ".mkv", ".mov", ".avi"]:
+            if ext in VIDEO_EXTS:
                 shutil.copy2(media_path, SDDM_DIR / "pulsar-wallpaper.mp4")
                 if poster_path and Path(poster_path).exists():
                     shutil.copy2(poster_path, SDDM_DIR / "pulsar-wallpaper.png")
@@ -96,24 +131,10 @@ def sync_to_sddm_and_lockscreen(media_path, poster_path):
                 shutil.copy2(media_path, SDDM_DIR / "pulsar-wallpaper.png")
             else:
                 shutil.copy2(media_path, SDDM_DIR / "pulsar-wallpaper.png")
-                # Remove residual video/animated files from previous live wallpaper
                 for vext in [".mp4", ".webm", ".mkv", ".mov", ".avi", ".gif", ".webp"]:
                     old_vid = SDDM_DIR / f"pulsar-wallpaper{vext}"
                     if old_vid.exists():
                         old_vid.unlink()
-            
-            # Update SDDM theme.conf if accessible
-            theme_conf = Path("/usr/share/sddm/themes/Apple.Tahoe/theme.conf")
-            if theme_conf.exists():
-                try:
-                    if ext in [".mp4", ".webm", ".mkv", ".mov", ".avi"]:
-                        subprocess.run(["sed", "-i", "s|^background=.*|background=file:///var/lib/pulsar-sddm/pulsar-wallpaper.mp4|", str(theme_conf)], check=False)
-                        subprocess.run(["sed", "-i", "s|^type=.*|type=video|", str(theme_conf)], check=False)
-                    else:
-                        subprocess.run(["sed", "-i", "s|^background=.*|background=file:///var/lib/pulsar-sddm/pulsar-wallpaper.png|", str(theme_conf)], check=False)
-                        subprocess.run(["sed", "-i", "s|^type=.*|type=image|", str(theme_conf)], check=False)
-                except Exception:
-                    pass
     except Exception as e:
         print(f"[LiveWallpaper] Warning syncing to SDDM: {e}", file=sys.stderr)
 
@@ -131,64 +152,13 @@ def get_connected_monitors():
     return monitors
 
 def play_video_engine(video_path):
-    data_source = {
-        "Default": str(video_path)
-    }
-    for mon in get_connected_monitors():
-        data_source[mon] = str(video_path)
-        if mon.startswith("HDMI-A-"):
-            data_source[mon.replace("HDMI-A-", "HDMI-")] = str(video_path)
-
-    # Configure Hidamari Engine
-    hidamari_cfg = {
-        "version": 4,
-        "mode": "MODE_VIDEO",
-        "data_source": data_source,
-        "is_mute": True,
-        "audio_volume": 0,
-        "is_static_wallpaper": False,
-        "static_wallpaper_blur_radius": 5,
-        "is_pause_when_maximized": True,
-        "is_mute_when_maximized": True,
-        "fade_duration_sec": 1.5,
-        "fade_interval": 0.1,
-        "is_show_systray": False,
-        "is_first_time": False
-    }
-
-    for h_dir in HIDAMARI_PATHS:
-        h_dir.mkdir(parents=True, exist_ok=True)
-        with open(h_dir / "config.json", "w") as f:
-            json.dump(hidamari_cfg, f, indent=2)
-        with open(h_dir / "hidamari.json", "w") as f:
-            json.dump(hidamari_cfg, f, indent=2)
-
-    # 1. Try DBus instant video switch
-    try:
-        res = subprocess.run([
-            "gdbus", "call", "--session",
-            "--dest", "io.github.jeffshee.Hidamari.server",
-            "--object-path", "/io/github/jeffshee/Hidamari/server",
-            "--method", "io.github.jeffshee.hidamari.server.video",
-            str(video_path), ""
-        ], capture_output=True, text=True, timeout=2)
-        if res.returncode == 0:
-            return
-    except Exception:
-        pass
-
-    # 2. If DBus server was not active, kill any stale instance and start background player
-    if shutil.which("hidamari"):
-        subprocess.run(["pkill", "-f", "hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.Popen(["hidamari", "-b"],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
-    else:
-        subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.Popen(["flatpak", "run", "io.github.jeffshee.Hidamari", "-b"],
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    """The GNOME Shell extension (pulsaros-global-menu) plays the video under the desktop widgets and on the
+    lock screen when it sees live-wallpaper.json change. A separate Hidamari window would cover the widgets,
+    so make sure none is left over from older versions."""
+    stop_video_engine()
 
 def stop_video_engine():
-    # 1. Try DBus quit
+    """Close a Hidamari window left by older versions (the shell extension plays the video now)."""
     try:
         subprocess.run([
             "gdbus", "call", "--session",
@@ -198,10 +168,12 @@ def stop_video_engine():
         ], capture_output=True, timeout=2)
     except Exception:
         pass
-    # 2. Clean kill
-    if shutil.which("hidamari"):
-        subprocess.run(["pkill", "-f", "hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["pkill", "-x", "hidamari"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if shutil.which("flatpak"):
+        running = subprocess.run(["flatpak", "ps", "--columns=application"], capture_output=True, text=True)
+        if "io.github.jeffshee.Hidamari" in running.stdout:
+            subprocess.run(["flatpak", "kill", "io.github.jeffshee.Hidamari"], check=False,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def get_hidamari_video_dir():
     try:
@@ -225,8 +197,9 @@ def copy_with_progress(src_path, dst_path):
     except Exception:
         total_size = 0
 
-    # If small (< 5MB) or in headless environment, copy directly
-    if total_size < 5 * 1024 * 1024 or not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+    # If small (< 5MB), headless or asked to stay quiet (the Settings app shows its own progress), copy directly
+    if (total_size < 5 * 1024 * 1024 or os.environ.get("PULSAR_LW_QUIET")
+            or not (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))):
         shutil.copy2(src, dst)
         return True
 
@@ -330,11 +303,16 @@ def set_wallpaper(file_path):
     else:
         poster_path = path
 
+    old = get_config()
+    library = [f for f in old.get("library", []) if f != str(path)]
+    if is_video:
+        library.append(str(path))
     cfg = {
         "enabled": True,
         "file": str(path),
         "type": "video" if is_video else ("animated" if is_animated else "image"),
         "poster": str(poster_path) if poster_path else "",
+        "library": library,
         "updated_at": time.time()
     }
     save_config(cfg)
@@ -349,23 +327,20 @@ def set_wallpaper(file_path):
     print(f"Type: {cfg['type']}")
 
 def stop_wallpaper(restore_default=False):
+    """Back to the static picture the user had: picture-uri is never touched while a live wallpaper is on,
+    so only the leftovers (SDDM video, old poster keys) are cleaned and the extensions are told through the
+    config file."""
     cfg = get_config()
     cfg["enabled"] = False
+    cfg["updated_at"] = time.time()
     save_config(cfg)
     stop_video_engine()
-    
-    # Only restore default static wallpaper if explicitly requested
+    repair_static_keys()
     if restore_default and Path(DEFAULT_WALLPAPER).exists():
         file_uri = f"file://{DEFAULT_WALLPAPER}"
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.background", "picture-uri-dark", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.screensaver", "picture-uri", file_uri], check=False)
-        subprocess.run(["gsettings", "set", "org.gnome.desktop.screensaver", "picture-uri-dark", file_uri], check=False)
-        if SDDM_DIR.exists():
-            try:
-                shutil.copy2(DEFAULT_WALLPAPER, SDDM_DIR / "pulsar-wallpaper.png")
-            except Exception:
-                pass
+        for key in ("picture-uri", "picture-uri-dark"):
+            subprocess.run(["gsettings", "set", "org.gnome.desktop.background", key, file_uri], check=False)
+    sync_sddm_static()
     print("⏹️ Live wallpaper stopped.")
 
 def restore_wallpaper():
@@ -421,6 +396,72 @@ def run_daemon():
             break
         except Exception as e:
             print(f"[LiveWallpaper Daemon] Error: {e}", file=sys.stderr)
+
+def library_items():
+    """Every video the user imported (config library, the active one, the Hidamari folder)."""
+    cfg = get_config()
+    seen, out = set(), []
+    candidates = list(cfg.get("library", []))
+    if cfg.get("file"):
+        candidates.append(cfg["file"])
+    try:
+        h_dir = get_hidamari_video_dir()
+        for ext in ("mp4", "webm", "mkv", "mov"):
+            candidates += [str(v) for v in sorted(h_dir.glob(f"*.{ext}"))]
+    except Exception:
+        pass
+    for f in candidates:
+        try:
+            real = str(Path(f).resolve())
+        except Exception:
+            continue
+        if real in seen or not Path(real).is_file():
+            continue
+        seen.add(real)
+        out.append({"name": Path(real).stem, "file": real})
+    return out
+
+
+def thumbs_dir_for(video):
+    import hashlib
+    return THUMB_DIR / hashlib.sha1(str(video).encode()).hexdigest()[:16]
+
+
+def make_thumbs(video, frames=12):
+    """A few small frames of the video's first seconds, for the looping preview in Settings. Cached."""
+    d = thumbs_dir_for(video)
+    if d.is_dir() and len(list(d.glob("f*.png"))) >= 2:
+        return d
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d.with_name(d.name + ".tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True, exist_ok=True)
+    try:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-an", "-t", "6", "-i", str(video),
+                        "-vf", "fps=2,scale=320:-2", "-frames:v", str(frames), str(tmp / "f%02d.png")],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=60)
+    except Exception:
+        shutil.rmtree(tmp, ignore_errors=True)
+        return None
+    shutil.rmtree(d, ignore_errors=True)
+    tmp.rename(d)
+    return d
+
+
+def list_library(plain=False):
+    cfg = get_config()
+    items = library_items()
+    for it in items:
+        d = thumbs_dir_for(it["file"])
+        it["frames"] = sorted(str(f) for f in d.glob("f*.png")) if d.is_dir() else []
+    if plain:
+        # First line: STATE<TAB>enabled(0/1)<TAB>active file; then NAME<TAB>FILE<TAB>frame;frame;... per video.
+        print(f"STATE\t{1 if cfg.get('enabled') else 0}\t{cfg.get('file', '')}")
+        for it in items:
+            print(f"{it['name']}\t{it['file']}\t{';'.join(it['frames'])}")
+        return
+    print(json.dumps({"enabled": bool(cfg.get("enabled")), "current": cfg.get("file", ""),
+                      "items": items}, ensure_ascii=False))
 
 def open_set_dialog():
     selected_file = None
@@ -499,17 +540,31 @@ def main():
 
     set_parser = subparsers.add_parser("set", help="Set video or animated wallpaper")
     set_parser.add_argument("file", help="Path to video or image file")
+    set_parser.add_argument("--quiet", action="store_true", help="No progress window (the caller shows progress)")
 
     subparsers.add_parser("set-dialog", help="Open GUI file picker to set wallpaper")
     subparsers.add_parser("restore", help="Restore and play previously configured live wallpaper")
     subparsers.add_parser("stop", help="Stop live wallpaper and revert to static")
     subparsers.add_parser("status", help="Get current live wallpaper status")
+    list_parser = subparsers.add_parser("list", help="List imported live wallpapers and their preview frames (JSON)")
+    list_parser.add_argument("--plain", action="store_true", help="Tab separated lines for the Settings app")
+    thumbs_parser = subparsers.add_parser("thumbs", help="Create the preview frames of a video and print the folder")
+    thumbs_parser.add_argument("file")
     subparsers.add_parser("daemon", help="Run background synchronization daemon")
 
     args = parser.parse_args()
 
     if args.command == "set":
+        if args.quiet:
+            os.environ["PULSAR_LW_QUIET"] = "1"
         set_wallpaper(args.file)
+    elif args.command == "list":
+        list_library(args.plain)
+    elif args.command == "thumbs":
+        d = make_thumbs(args.file)
+        if not d:
+            sys.exit(1)
+        print(d)
     elif args.command == "set-dialog":
         open_set_dialog()
     elif args.command == "restore":

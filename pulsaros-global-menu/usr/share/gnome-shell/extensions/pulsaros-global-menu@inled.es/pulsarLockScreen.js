@@ -1,6 +1,9 @@
 import St from 'gi://St';
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
+import Gst from 'gi://Gst';
+import GstApp from 'gi://GstApp';
+import {newVideoContent, setVideoFrame} from './liveVideoContent.js';
 import Shell from 'gi://Shell';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -68,6 +71,7 @@ export const LockScreen = GObject.registerClass({
         this._bgChangedId1 = this._bgSettings.connect('changed::picture-uri', () => this._updateWallpapers());
         this._bgChangedId2 = this._bgSettings.connect('changed::picture-uri-dark', () => this._updateWallpapers());
         this._bgChangedId3 = this._ifaceSettings.connect('changed::color-scheme', () => this._updateWallpapers());
+        this._watchLiveConfig();
 
         // Monitor screen and layout changes to remain fullscreen and handle multi-monitor layouts
         this._sizeChangedId = global.stage.connect('notify::width', () => this._onSizeChanged());
@@ -343,35 +347,7 @@ export const LockScreen = GObject.registerClass({
                 }
             }
 
-            // 2. Check Hidamari active animated/video wallpaper configuration if present
-            let hidamariPaths = [
-                GLib.build_filenamev([homeDir, '.var', 'app', 'io.github.jeffshee.Hidamari', 'config', 'hidamari', 'hidamari.json']),
-                GLib.build_filenamev([homeDir, '.config', 'hidamari', 'hidamari.json'])
-            ];
-            for (let cfgPath of hidamariPaths) {
-                let file = Gio.File.new_for_path(cfgPath);
-                if (file.query_exists(null)) {
-                    let [ok, contents] = file.load_contents(null);
-                    if (ok) {
-                        let json = JSON.parse(new TextDecoder().decode(contents));
-                        if (json && json.file) {
-                            let rawPath = json.file.startsWith('file://') ? decodeURIComponent(json.file.substring(7)) : json.file;
-                            let f = Gio.File.new_for_path(rawPath);
-                            if (f.query_exists(null)) {
-                                return f.get_uri();
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 3. Check system default live video wallpaper
-            let sddmVideo = '/var/lib/pulsar-sddm/pulsar-wallpaper.mp4';
-            if (GLib.file_test(sddmVideo, GLib.FileTest.EXISTS)) {
-                return `file://${sddmVideo}`;
-            }
-
-            // 2. Read active GNOME background settings
+            // 2. Otherwise the static GNOME background the user picked
             let colorScheme = this._ifaceSettings.get_string('color-scheme');
             let uri = (colorScheme === 'prefer-dark')
                 ? this._bgSettings.get_string('picture-uri-dark')
@@ -407,16 +383,37 @@ export const LockScreen = GObject.registerClass({
         return `file://${this._extension.path}/background.webp`;
     }
 
+    _readLiveConfig() {
+        try {
+            let f = Gio.File.new_for_path(GLib.build_filenamev([GLib.get_home_dir(), '.config', 'pulsaros', 'live-wallpaper.json']));
+            if (f.query_exists(null)) {
+                let [ok, contents] = f.load_contents(null);
+                if (ok)
+                    return JSON.parse(new TextDecoder().decode(contents));
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    _watchLiveConfig() {
+        try {
+            let dir = Gio.File.new_for_path(GLib.build_filenamev([GLib.get_home_dir(), '.config', 'pulsaros']));
+            if (!dir.query_exists(null))
+                dir.make_directory_with_parents(null);
+            this._liveMonitor = dir.monitor_directory(Gio.FileMonitorFlags.NONE, null);
+            this._liveMonitorId = this._liveMonitor.connect('changed', (mon, file) => {
+                if (file.get_basename() === 'live-wallpaper.json')
+                    this._updateWallpapers();
+            });
+        } catch (e) {
+            console.error('[LockScreen] live wallpaper config monitor failed:', e);
+        }
+    }
+
     _getPosterUrl(videoUrl) {
-        let homeDir = GLib.get_home_dir();
-        let primaryPoster = GLib.build_filenamev([homeDir, '.local', 'share', 'backgrounds', 'pulsar-live-wallpaper.png']);
-        if (GLib.file_test(primaryPoster, GLib.FileTest.EXISTS)) {
-            return `file://${primaryPoster}`;
-        }
-        let sddmPoster = '/var/lib/pulsar-sddm/pulsar-wallpaper.png';
-        if (GLib.file_test(sddmPoster, GLib.FileTest.EXISTS)) {
-            return `file://${sddmPoster}`;
-        }
+        let cfg = this._readLiveConfig();
+        if (cfg && cfg.poster && GLib.file_test(cfg.poster, GLib.FileTest.EXISTS))
+            return `file://${cfg.poster}`;
         return `file:///usr/share/backgrounds/pulsar-os-default.jpeg`;
     }
 
@@ -438,17 +435,20 @@ export const LockScreen = GObject.registerClass({
             let videoUri = file.get_uri();
             let posterUrl = this._getPosterUrl(videoPath);
 
-            this._videoContent = new Clutter.Image();
+            this._videoContent = null;
             for (let container of this._monitorContainers) {
-                if (container._videoActor) {
-                    container._videoActor.set_content(this._videoContent);
-                    container._videoActor.visible = true;
-                }
-                container.style = `background-image: none; background-color: #000000;`;
+                if (container._videoActor)
+                    container._videoActor.set_content(null);
+                container.style = `background-image: url("${posterUrl}"); background-size: cover; background-position: center; background-color: #000000;`;
             }
 
+            // Crop to the primary monitor's aspect (cover) and cap the size: every frame is copied through JS.
+            let mon = Main.layoutManager.primaryMonitor || {width: 1920, height: 1080};
+            let w = Math.min(1920, mon.width), h = Math.max(2, Math.round(w * mon.height / mon.width / 2) * 2);
             let videoSinkBin = Gst.parse_bin_from_description(
-                'videoconvert ! video/x-raw,format=RGBA ! appsink name=sink emit-signals=false max-buffers=2 drop=true sync=false',
+                `aspectratiocrop aspect-ratio=${mon.width}/${mon.height} ! videoconvert ! videoscale ! videorate ! ` +
+                `video/x-raw,format=RGBA,width=${w},height=${h},framerate=30/1 ! ` +
+                'appsink name=sink emit-signals=false max-buffers=2 drop=true sync=true',
                 true
             );
             this._videoPipeline = Gst.ElementFactory.make('playbin', 'lockscreen-player');
@@ -485,15 +485,17 @@ export const LockScreen = GObject.registerClass({
                         if (okMap) {
                             let bytes = GLib.Bytes.new(mapInfo.data);
                             buffer.unmap(mapInfo);
-                            if (this._videoContent) {
-                                this._videoContent.set_bytes(
-                                    bytes,
-                                    Cogl.PixelFormat.RGBA_8888,
-                                    width,
-                                    height,
-                                    width * 4
-                                );
+                            if (!this._videoContent) {
+                                // First frame: from now on the video covers the poster.
+                                this._videoContent = newVideoContent(width, height);
+                                for (let container of this._monitorContainers) {
+                                    if (container._videoActor) {
+                                        container._videoActor.set_content(this._videoContent);
+                                        container._videoActor.visible = true;
+                                    }
+                                }
                             }
+                            setVideoFrame(this._videoContent, bytes, width, height);
                         }
                     }
                 } catch (pullErr) {}
@@ -1939,6 +1941,12 @@ export const LockScreen = GObject.registerClass({
         if (this._bgChangedId3 && this._ifaceSettings) {
             this._ifaceSettings.disconnect(this._bgChangedId3);
             this._bgChangedId3 = 0;
+        }
+        if (this._liveMonitorId && this._liveMonitor) {
+            this._liveMonitor.disconnect(this._liveMonitorId);
+            this._liveMonitorId = 0;
+            this._liveMonitor.cancel();
+            this._liveMonitor = null;
         }
         if (this._monitorsChangedId) {
             Main.layoutManager.disconnect(this._monitorsChangedId);

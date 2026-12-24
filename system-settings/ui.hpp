@@ -119,6 +119,8 @@ public:
     void setCaption(std::function<std::string(int)> fn) { m_caption = std::move(fn); }
     /// Wrapping grids fill the available width; otherwise all items stay on one row.
     void setWraps(bool wraps);
+    /// Redraws every `seconds` while the grid is on screen (looping wallpaper previews); 0 = only when needed.
+    void setAnimationPeriod(double seconds) { m_animPeriod = seconds; }
 
     uikit::Size measureContent(uikit::Size available) override;
     [[nodiscard]] bool expandsContent(uikit::Axis axis) const override {
@@ -146,6 +148,7 @@ private:
     int m_hover = -1;
     int m_pressed = -1;
     bool m_wraps = false;
+    double m_animPeriod = 0;
     std::function<void(int)> m_onChoose;
     std::function<std::string(int)> m_caption;
 };
@@ -158,6 +161,9 @@ public:
         return apply([&](ChoiceGridView& n) { n.setOnChoose(std::move(fn)); });
     }
     ChoiceGrid& wraps(bool w = true) { return apply([&](ChoiceGridView& n) { n.setWraps(w); }); }
+    ChoiceGrid& animated(double seconds) {
+        return apply([&](ChoiceGridView& n) { n.setAnimationPeriod(seconds); });
+    }
     ChoiceGrid& caption(std::function<std::string(int)> fn) {
         return apply([&](ChoiceGridView& n) { n.setCaption(std::move(fn)); });
     }

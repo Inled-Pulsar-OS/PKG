@@ -349,7 +349,66 @@ struct Wallpaper {
     std::string options = "zoom";
     Color fallback = Color::hex(0x3071AE);
     std::shared_ptr<ImageData> thumb;
+    bool live = false;                                 // an imported video from the live wallpaper engine
+    std::string video;                                 // its file
+    std::vector<std::shared_ptr<ImageData>> frames;    // looping preview (first seconds of the video)
 };
+
+struct LiveState {
+    bool enabled = false;
+    std::string current;
+};
+
+const char* const kLiveTool = "/usr/bin/pulsaros-live-wallpaper";
+
+/// Videos the user imported (the engine keeps the list). Also tells which one is playing.
+std::vector<Wallpaper> findLiveWallpapers(LiveState& state) {
+    std::vector<Wallpaper> out;
+    const auto r = gx::runSync({kLiveTool, "list", "--plain"});
+    if (!r.ok()) return out;
+    std::stringstream ss(r.out);
+    std::string line;
+    while (std::getline(ss, line)) {
+        std::vector<std::string> f;
+        for (size_t a = 0;;) {
+            const size_t b = line.find('\t', a);
+            f.push_back(line.substr(a, b == std::string::npos ? b : b - a));
+            if (b == std::string::npos) break;
+            a = b + 1;
+        }
+        if (f[0] == "STATE" && f.size() >= 3) {
+            state.enabled = f[1] == "1";
+            state.current = f[2];
+        } else if (f.size() >= 2 && !f[1].empty()) {
+            Wallpaper w;
+            w.name = f[0];
+            w.light = f[1];
+            w.video = f[1];
+            w.live = true;
+            w.fallback = Color::hex(0x20242C);
+            out.push_back(std::move(w));
+        }
+    }
+    return out;
+}
+
+/// Preview frames of a video (made once by the engine, cached). Worker thread only.
+std::vector<std::shared_ptr<ImageData>> loadLiveFrames(const std::string& video) {
+    std::vector<std::shared_ptr<ImageData>> frames;
+    const auto r = gx::runSync({kLiveTool, "thumbs", video});
+    if (!r.ok()) return frames;
+    const fs::path dir = ui::trim(r.out);
+    std::vector<fs::path> files;
+    std::error_code ec;
+    for (const auto& e : fs::directory_iterator(dir, ec)) {
+        if (e.path().extension() == ".png") files.push_back(e.path());
+    }
+    std::sort(files.begin(), files.end());
+    for (const auto& f : files) {
+        if (auto img = ImageData::load(f.string(), 320)) frames.push_back(img);
+    }
+    return frames;
+}
 
 std::string xmlText(const std::string& block, const std::string& tag) {
     const std::string open = "<" + tag + ">";
@@ -461,35 +520,67 @@ Element backgroundSection(Context& ctx) {
     gx::Key options(kBackground, "picture-options");
     if (!uri) return Element();
 
+    auto live = std::make_shared<LiveState>();
     auto walls = std::make_shared<std::vector<Wallpaper>>(findWallpapers());
+    {
+        auto videos = findLiveWallpapers(*live);
+        for (auto& v : videos) walls->push_back(std::move(v));
+    }
     auto grid = ui::ChoiceGrid(static_cast<int>(walls->size()), {140, 88}, 12,
                                [walls](Painter& p, const Rect& cell, int i, bool selected, bool hovered) {
                                    const auto& c = theme().colors;
                                    const Wallpaper& w = (*walls)[static_cast<size_t>(i)];
-                                   if (w.thumb) {
+                                   if (w.live && !w.frames.empty()) {
+                                       // ~7 fps loop through the cached frames of the video's first seconds.
+                                       const size_t n = w.frames.size();
+                                       const size_t f = static_cast<size_t>(g_get_monotonic_time() / 150000) % n;
+                                       drawCover(p, cell, *w.frames[f], 8);
+                                   } else if (w.thumb) {
                                        drawCover(p, cell, *w.thumb, 8);
                                    } else {
                                        p.fillVerticalGradient(cell, 8, w.fallback.mix(Color::white(), 0.2f), w.fallback);
+                                   }
+                                   if (w.live) {  // small play badge: this one is a video
+                                       const Point b{cell.x + 15, cell.bottom() - 15};
+                                       p.fillCircle(b, 9, Color::black(0.55f));
+                                       p.fillTriangle({b.x - 2.5f, b.y - 4.5f}, {b.x - 2.5f, b.y + 4.5f}, {b.x + 4.5f, b.y},
+                                                      Color::white(0.95f), 0.8f);
                                    }
                                    p.strokeRoundedRect(cell, 8, Color::black(0.1f), 0.5f);
                                    if (selected) p.strokeRoundedRect(cell.outset(3.5f), 11, c.accent, 3);
                                    else if (hovered) p.strokeRoundedRect(cell.outset(3.5f), 11, c.secondaryFill, 3);
                                });
-    grid.wraps().caption([walls](int i) { return (*walls)[static_cast<size_t>(i)].name; });
+    grid.wraps().caption([walls](int i) { return (*walls)[static_cast<size_t>(i)].name; }).animated(0.15);
 
-    auto sync = [walls, grid, uri, uriDark] {
+    auto sync = [walls, grid, uri, uriDark, live] {
         const std::string light = uri.getString();
         const std::string dark = uriDark.getString();
         int sel = -1;
         for (size_t i = 0; i < walls->size(); ++i) {
             const auto& w = (*walls)[i];
-            if (fileUri(w.light) == light || (!w.dark.empty() && fileUri(w.dark) == dark)) sel = static_cast<int>(i);
+            if (w.live) {
+                if (live->enabled && w.video == live->current) sel = static_cast<int>(i);
+            } else if (!live->enabled && (fileUri(w.light) == light || (!w.dark.empty() && fileUri(w.dark) == dark))) {
+                sel = static_cast<int>(i);
+            }
         }
         grid->setSelected(sel);
     };
     auto loadThumbs = [walls, grid](size_t from) {
         for (size_t i = from; i < walls->size(); ++i) {
-            gx::background([walls, grid, i, path = (*walls)[i].light] {
+            const Wallpaper& w = (*walls)[i];
+            if (w.live) {
+                gx::background([walls, grid, i, video = w.video] {
+                    auto frames = loadLiveFrames(video);
+                    if (frames.empty()) return;
+                    gx::toUi([walls, grid, i, frames = std::move(frames)]() mutable {
+                        if (i < walls->size()) (*walls)[i].frames = std::move(frames);
+                        grid->invalidate();
+                    });
+                });
+                continue;
+            }
+            gx::background([walls, grid, i, path = w.light] {
                 auto img = makeThumbnail(path);
                 if (!img) return;
                 gx::toUi([walls, grid, i, img] {
@@ -499,14 +590,29 @@ Element backgroundSection(Context& ctx) {
             });
         }
     };
-    auto apply = [uri, uriDark, options](const Wallpaper& w) {
+    // Choosing a picture turns the video off by itself (no separate "stop"); choosing a video plays it.
+    auto apply = [uri, uriDark, options, live](const Wallpaper& w) {
+        if (live->enabled) {
+            live->enabled = false;
+            gx::background([] { (void)gx::runSync({kLiveTool, "stop"}); });
+        }
         uri.setString(fileUri(w.light));
         if (uriDark) uriDark.setString(fileUri(w.dark.empty() ? w.light : w.dark));
         if (options) options.setString(w.options);
     };
+    auto playLive = [live](const std::string& video) {
+        live->enabled = true;
+        live->current = video;
+        gx::background([video] { (void)gx::runSync({kLiveTool, "set", "--quiet", video}); });
+    };
     sync();
     loadThumbs(0);
-    grid.onChoose([walls, apply](int i) { apply((*walls)[static_cast<size_t>(i)]); });
+    grid.onChoose([walls, apply, playLive, sync](int i) {
+        const Wallpaper& w = (*walls)[static_cast<size_t>(i)];
+        if (w.live) playLive(w.video);
+        else apply(w);
+        sync();
+    });
     uri.watch(sync);
     uriDark.watch(sync);
 
@@ -539,22 +645,50 @@ Element backgroundSection(Context& ctx) {
                       &window);
     });
 
+    // Videos join the same list as the pictures; the engine copies the file and starts playing it.
+    auto videoStatus = Label("").font(TextStyle::Subheadline).secondary();
+    auto addVideo = Button(Icon::Plus, "Add Video…");
+    addVideo.onClick([&app = ctx.app, &window = ctx.window, walls, grid, live, loadThumbs, sync, addVideo,
+                      videoStatus]() mutable {
+        app.openFiles({{"Videos", "mp4;webm;mkv;mov"}}, false,
+                      [&app, walls, grid, live, loadThumbs, sync, addVideo, videoStatus](std::vector<std::string> paths) mutable {
+                          if (paths.empty() || gx::readOnly()) return;
+                          addVideo.setDisabled(true);
+                          videoStatus.setText(uikit::i18n::tr("Preparing the video…"));
+                          const std::string path = paths.front();
+                          gx::background([&app, walls, grid, live, loadThumbs, sync, addVideo, videoStatus, path]() mutable {
+                              const bool ok = gx::runSync({kLiveTool, "set", "--quiet", path}).ok();
+                              LiveState fresh;
+                              auto videos = ok ? findLiveWallpapers(fresh) : std::vector<Wallpaper>{};
+                              gx::toUi([walls, grid, live, loadThumbs, sync, addVideo, videoStatus, ok, fresh,
+                                        videos = std::move(videos)]() mutable {
+                                  addVideo.setDisabled(false);
+                                  if (!ok) {
+                                      videoStatus.setText(uikit::i18n::tr("The video could not be added."));
+                                      return;
+                                  }
+                                  videoStatus.setText("");
+                                  *live = fresh;
+                                  const size_t first = walls->size();
+                                  std::set<std::string> have;
+                                  for (const auto& w : *walls) {
+                                      if (w.live) have.insert(w.video);
+                                  }
+                                  for (auto& v : videos) {
+                                      if (!have.contains(v.video)) walls->push_back(std::move(v));
+                                  }
+                                  grid->setCount(static_cast<int>(walls->size()));
+                                  loadThumbs(first);
+                                  sync();
+                              });
+                          });
+                      },
+                      &window);
+    });
+
     auto picker = ui::pickerRow("Picture Position", options,
                                 {{"Zoom", "zoom"}, {"Centered", "centered"}, {"Scaled", "scaled"},
                                  {"Stretched", "stretched"}, {"Spanned", "spanned"}, {"Wallpaper", "wallpaper"}});
-
-    auto liveWallpaperBtn = Button("Choose Video…");
-    liveWallpaperBtn.onClick([] {
-        gx::run({"/bin/sh", "-c", "/usr/bin/pulsaros-live-wallpaper set-dialog"});
-    });
-    auto stopLiveWallpaperBtn = Button("Stop");
-    stopLiveWallpaperBtn.onClick([] {
-        gx::run({"/bin/sh", "-c", "/usr/bin/pulsaros-live-wallpaper stop"});
-    });
-    auto liveRow = FormRow("Animated & Video Wallpaper", liveWallpaperBtn,
-                           "Video wallpapers for desktop and lockscreen");
-    auto liveStopRow = FormRow("Stop Live Wallpaper", stopLiveWallpaperBtn,
-                               "Restore static picture wallpaper");
 
     auto downloadAppleBtn = Button("Download Collection…");
     auto downloadProgress = ProgressBar(0.0f);
@@ -634,7 +768,7 @@ Element backgroundSection(Context& ctx) {
                                     uikit::i18n::tr("Downloads every wallpaper in the collection and replaces the ones that changed"));
     auto progressRow = FormRow(progressStack);
 
-    return ui::section("Background", {FormRow(grid).padding(Insets(10, 8)), picker, liveRow, liveStopRow, downloadAppleRow, progressRow, FormRow(HStack({Spacer(), add}))});
+    return ui::section("Background", {FormRow(grid).padding(Insets(10, 8)), picker, downloadAppleRow, progressRow, FormRow(HStack({videoStatus, Spacer(), addVideo, add}).spacing(8))});
 }
 
 // Appearance: fonts and themes ------------------------------------------------------------------------------
