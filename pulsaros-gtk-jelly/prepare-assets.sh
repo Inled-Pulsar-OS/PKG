@@ -358,8 +358,14 @@ PYEOF
         fi
         echo "$PATCH_HASH" > "$OUT_CACHE/.stamp"
     else
-        echo "⚠️ Warning: docker not available for Debian cross-build; falling back to host build."
-        OUT_CACHE="$CACHE_DIR/out-arch"
+        # A non-Debian host (Arch) cannot build a Trixie-compatible libgtk-4 (glibc/wayland mismatch)
+        # and there is no docker: do NOT fall back to an Arch build (it would not even exist here).
+        # build-parallel.sh rebuilds this package in the Debian chroot (debian-chroot-build.sh),
+        # which overwrites this placeholder .deb.
+        echo "⚠️ No Debian host and no docker: skipping the host build of GTK Jelly (placeholder package)."
+        echo "   Build it with: PKG/debian-chroot-build.sh pulsaros-gtk-jelly"
+        mkdir -p "$STAGE_DIR/usr/lib/gtk-jelly"
+        exit 0
     fi
 else
     OUT_CACHE="$CACHE_DIR/out-arch"
