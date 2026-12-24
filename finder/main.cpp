@@ -639,6 +639,31 @@ int main(int argc, char** argv) {
         return base + "/.config/gtk-3.0/bookmarks";
     };
 
+    // GTK bookmarks format: "file:///percent%20escaped/path Title". Older Finder builds wrote the path unescaped,
+    // so a folder with a space in its name was cut at the first space on load and silently dropped.
+    auto uriEscapePath = [](const std::string& path) {
+        static const char* hex = "0123456789ABCDEF";
+        std::string out;
+        for (unsigned char c : path) {
+            if (std::isalnum(c) || c == '/' || c == '-' || c == '_' || c == '.' || c == '~') out += static_cast<char>(c);
+            else { out += '%'; out += hex[c >> 4]; out += hex[c & 15]; }
+        }
+        return out;
+    };
+    auto uriUnescape = [](const std::string& in) {
+        std::string out;
+        for (size_t i = 0; i < in.size(); ++i) {
+            if (in[i] == '%' && i + 2 < in.size() + 0 && std::isxdigit(static_cast<unsigned char>(in[i + 1])) &&
+                std::isxdigit(static_cast<unsigned char>(in[i + 2]))) {
+                out += static_cast<char>(std::stoi(in.substr(i + 1, 2), nullptr, 16));
+                i += 2;
+            } else {
+                out += in[i];
+            }
+        }
+        return out;
+    };
+
     auto loadCustomFavorites = [&] {
         customFavorites.clear();
         std::string bp = bookmarksPath();
@@ -647,27 +672,27 @@ int main(int argc, char** argv) {
             std::string line;
             while (std::getline(in, line)) {
                 if (line.empty() || line[0] == '#') continue;
+                const bool isUri = line.starts_with("file://");
+                const std::string body = isUri ? line.substr(7) : line;
                 std::string path;
                 std::string title;
-                if (line.starts_with("file://")) {
-                    size_t sp = line.find(' ');
-                    if (sp != std::string::npos) {
-                        path = line.substr(7, sp - 7);
-                        title = line.substr(sp + 1);
-                    } else {
-                        path = line.substr(7);
-                    }
+                std::error_code ec;
+                // Escaped form: the URI ends at the first space. Legacy form: the path may contain spaces, so
+                // take the longest prefix that is an existing directory.
+                size_t sp = body.find(' ');
+                std::string first = sp == std::string::npos ? body : body.substr(0, sp);
+                std::string cand = isUri ? uriUnescape(first) : first;
+                if (fs::is_directory(cand, ec)) {
+                    path = cand;
+                    if (sp != std::string::npos) title = body.substr(sp + 1);
                 } else {
-                    size_t sp = line.find(' ');
-                    if (sp != std::string::npos) {
-                        path = line.substr(0, sp);
-                        title = line.substr(sp + 1);
-                    } else {
-                        path = line;
+                    for (size_t pos = body.find(' ', sp == std::string::npos ? 0 : sp + 1); pos != std::string::npos;
+                         pos = body.find(' ', pos + 1)) {
+                        std::string c2 = isUri ? uriUnescape(body.substr(0, pos)) : body.substr(0, pos);
+                        if (fs::is_directory(c2, ec)) { path = c2; title = body.substr(pos + 1); }
                     }
                 }
-                std::error_code ec;
-                if (!path.empty() && fs::is_directory(path, ec)) {
+                if (!path.empty()) {
                     if (title.empty()) title = fs::path(path).filename().string();
                     bool dup = false;
                     for (const auto& fav : favorites) { if (fav.path == path) { dup = true; break; } }
@@ -682,12 +707,16 @@ int main(int argc, char** argv) {
         std::string bp = bookmarksPath();
         std::error_code ec;
         fs::create_directories(fs::path(bp).parent_path(), ec);
-        std::ofstream out(bp);
-        if (out.is_open()) {
-            for (const auto& f : customFavorites) {
-                out << "file://" << f.path << " " << f.title << "\n";
-            }
+        // Write to a temp file and rename so a crash or a full disk never leaves the list truncated.
+        const std::string tmp = bp + ".tmp";
+        {
+            std::ofstream out(tmp, std::ios::trunc);
+            if (!out.is_open()) return;
+            for (const auto& f : customFavorites) out << "file://" << uriEscapePath(f.path) << " " << f.title << "\n";
+            out.flush();
+            if (!out) return;
         }
+        fs::rename(tmp, bp, ec);
     };
 
     auto addFavorite = [&](const std::string& folderPath, const std::string& name = "",
@@ -2494,7 +2523,8 @@ int main(int argc, char** argv) {
         std::vector<SidebarItem> cloudItems;
         for (const auto& c : cloudVolumes()) {
             SidebarItem item(c.mountPoint, Icon::Globe, c.name);
-            item.actionIcon = Icon::Eject;
+            if (c.mounted) item.actionIcon = Icon::Eject;
+            else item.subtitle = tr("Not mounted");
             cloudItems.push_back(std::move(item));
         }
         for (auto& item : applySidebarOrder("cloud", std::move(cloudItems))) items.push_back(std::move(item));
@@ -2597,13 +2627,35 @@ int main(int argc, char** argv) {
         const std::string account = id.substr(cloudAccountsRoot.size());
         return account.find('/') == std::string::npos ? account : std::string();
     };
+    // Unmounts a cloud entry for real and reports the outcome: rclone accounts go through pulsar-cloud (stops
+    // the systemd unit and detaches the FUSE mount), GVfs mounts through gio. The list is rescanned right
+    // after, not from the 5 s cache, so a removed mount disappears at once and a failure is shown honestly.
     auto unmountCloudAccount = [&](const std::string& id, const std::string& account) {
         if (isInside(browser->path, id)) {
             quickLook->dismiss();
             navigateTo(home, {}, false);
         }
-        spawnDetached({"pulsar-cloud", "unmount", account});
-        app.after(1.5, [&] { rebuildSidebar(); });
+        const std::string label = account.empty() ? fs::path(id).filename().string() : account;
+        diskNotice(tr("Unmounting ") + "“" + label + "”…");
+        std::thread([&, id, account, label] {
+            std::string out;
+            int status;
+            if (!account.empty()) status = runCommandCapture({"pulsar-cloud", "unmount", account}, &out);
+            else status = runCommandCapture({"gio", "mount", "-u", id}, &out);
+            std::error_code ec;
+            const bool stillMounted = !account.empty() ? runCommandCapture({"mountpoint", "-q", id}, nullptr) == 0
+                                                       : fs::exists(id, ec);
+            refreshCloudVolumes();
+            app.post([&, label, out, status, stillMounted] {
+                rebuildSidebar();
+                if (status == 0 && !stillMounted) {
+                    diskNotice("“" + label + "” " + tr("was unmounted."));
+                } else {
+                    diskNotice(tr("Unmount failed"));
+                    showAlert(tr("Cannot unmount") + " “" + label + "”", out.empty() ? tr("The mount is still in use.") : out);
+                }
+            });
+        }).detach();
     };
     sidebar.node()->setOnAction([&](const std::string& id) {
         if (id == "pulsar-cloud://choose" || id == "cloud_header_add") {
@@ -2612,6 +2664,10 @@ int main(int argc, char** argv) {
         }
         if (const std::string account = cloudAccountOf(id); !account.empty()) {
             unmountCloudAccount(id, account);
+            return;
+        }
+        if (id.rfind("/run/user/", 0) == 0 && id.find("/gvfs/") != std::string::npos) {
+            unmountCloudAccount(id, "");
             return;
         }
         for (const auto& f : customFavorites) {
@@ -2705,6 +2761,22 @@ int main(int argc, char** argv) {
         }
         if (id.starts_with("tag:")) {
             navigateTo(id, {}, true);
+            return;
+        }
+        // A configured cloud account that is not mounted yet: mount it first, then open it.
+        if (const std::string account = cloudAccountOf(id); !account.empty() &&
+            runCommandCapture({"mountpoint", "-q", id}, nullptr) != 0) {
+            diskNotice(tr("Mounting ") + "“" + account + "”…");
+            std::thread([&, id, account] {
+                std::string out;
+                const int status = runCommandCapture({"pulsar-cloud", "mount", account}, &out);
+                refreshCloudVolumes();
+                app.post([&, id, account, out, status] {
+                    rebuildSidebar();
+                    if (status == 0) navigateTo(id, {}, true);
+                    else showAlert(tr("Cannot mount") + " “" + account + "”", out.empty() ? tr("Mount failed") : out);
+                });
+            }).detach();
             return;
         }
         auto selected = std::find_if(devices.begin(), devices.end(), [&](const auto& v) { return v.id == id; });

@@ -177,13 +177,13 @@ std::string lsPermissions(unsigned mode, bool dir) {
 
 std::string userLabel(uid_t uid) {
     const std::string id = std::to_string(uid);
-    if (const auto* pw = ::getpwuid(uid)) return std::string(pw->pw_name) + "（" + id + "）";
+    if (const auto* pw = ::getpwuid(uid)) return std::string(pw->pw_name) + " (" + id + ")";
     return id;
 }
 
 std::string groupLabel(gid_t gid) {
     const std::string id = std::to_string(gid);
-    if (const auto* gr = ::getgrgid(gid)) return std::string(gr->gr_name) + "（" + id + "）";
+    if (const auto* gr = ::getgrgid(gid)) return std::string(gr->gr_name) + " (" + id + ")";
     return id;
 }
 
@@ -547,7 +547,7 @@ bool OpenWithPanel::onKeyDown(const KeyEvent& e) {
 namespace {
 
 constexpr float kPropertyRow = 22;     // one row of the permission editor
-constexpr float kMenuWidth = 132;    // the permission pop-up buttons
+constexpr float kMenuWidth = 168;    // the permission pop-up buttons
 
 enum class Who : int { Owner, Group, Others };
 
@@ -560,6 +560,19 @@ std::string accessTitle(Access access) {
         case Access::None: return tr("No Access");
     }
     return "";
+}
+
+/// `text` shortened with an ellipsis so it fits `maxWidth` (the painter does not clip, so long translations
+/// used to spill out of their pop-up button).
+std::string fitText(const Painter& p, const std::string& text, const Font& font, float maxWidth) {
+    if (maxWidth <= 0 || p.measureText(text, font) <= maxWidth) return text;
+    std::string cut = text;
+    while (!cut.empty()) {
+        // drop one whole UTF-8 character
+        do { cut.pop_back(); } while (!cut.empty() && (static_cast<unsigned char>(cut.back()) & 0xC0) == 0x80);
+        if (p.measureText(cut + "…", font) <= maxWidth) return cut + "…";
+    }
+    return "…";
 }
 
 /// "Key: Value" row; `trailing` stays at the far right.
@@ -586,19 +599,21 @@ public:
         const Font f = t.font(TextStyle::Body);
         for (int i = 0; i < 3; ++i) {
             const Rect row = rowRect(i);
-            p.drawText(whoTitle(i), {row.x, row.y, row.width - kMenuWidth - 8, row.height}, f, c.label);
+            p.drawText(fitText(p, whoTitle(i), f, row.width - kMenuWidth - 12), {row.x, row.y, row.width - kMenuWidth - 8, row.height}, f, c.label);
             const Rect bezel = menuRect(i);
             p.fillRoundedRect(bezel, t.metrics.controlRadius, m_open == i ? c.controlPressed : m_hover == i ? c.controlHover : c.control,
                               c.controlBorder, 0.5f);
-            p.drawText(accessTitle(accessFor(m_mode, i)), bezel.inset(Insets(0, 0, 0, 26)), f, c.label, TextAlign::Center);
+            const Rect textBox = bezel.inset(Insets(0, 0, 0, 26));
+            p.drawText(fitText(p, accessTitle(accessFor(m_mode, i)), f, textBox.width - 8), textBox, f, c.label, TextAlign::Center);
             p.drawIcon(Icon::ChevronUpDown, {bezel.right() - 18, bezel.center().y - 5, 10, 10}, c.secondaryLabel, 1.3f);
         }
         if (!m_entry.isDir) {
             const Rect row = rowRect(3);
-            p.drawText(tr("Allow executing file as program"), {row.x, row.y, row.width - kMenuWidth - 8, row.height}, f, c.label);
+            p.drawText(fitText(p, tr("Allow executing file as program"), f, row.width - kMenuWidth - 12), {row.x, row.y, row.width - kMenuWidth - 8, row.height}, f, c.label);
             const Rect bezel = menuRect(3);
             p.fillRoundedRect(bezel, t.metrics.controlRadius, c.control, c.controlBorder, 0.5f);
-            p.drawText((m_mode & 0111) ? tr("Allowed (click to disable)") : tr("Not allowed (click to enable)"), bezel, f, c.label, TextAlign::Center);
+            p.drawText(fitText(p, (m_mode & 0111) ? tr("Allowed (click to disable)") : tr("Not allowed (click to enable)"), f, bezel.width - 12),
+                       bezel, f, c.label, TextAlign::Center);
         }
     }
     bool onPointerDown(const PointerEvent& e) override {
@@ -843,7 +858,7 @@ public:
     }
 
     void setFolderSize(std::uintmax_t bytes, size_t items) {
-        m_sizeLabel.setText(formatSize(bytes) + "（" + itemCount(items) + "）");
+        m_sizeLabel.setText(formatSize(bytes) + " (" + itemCount(items) + ")");
     }
 
 protected:

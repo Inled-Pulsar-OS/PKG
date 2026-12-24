@@ -98,10 +98,15 @@ struct Volume {
     std::string name;
     std::string mountPoint;
     bool removable = false;
+    bool mounted = true;  ///< false: a configured cloud account whose rclone mount is not running
 };
 /// Mounted user volumes (USB sticks, other disks) from /proc/self/mounts.
 std::vector<Volume> mountedVolumes();
 std::vector<Volume> cloudVolumes();
+/// Rescans cloud accounts now (blocking); cloudVolumes() otherwise serves a cache refreshed every few seconds.
+void refreshCloudVolumes();
+/// Runs argv to completion (no shell), returns its exit status (-1 if it could not start) and combined output.
+int runCommandCapture(const std::vector<std::string>& argv, std::string* output);
 
 /// A name for a new item in `folder` that doesn't exist yet: "untitled folder", "untitled folder 2", ...
 std::string uniqueName(const std::string& folder, const std::string& name);

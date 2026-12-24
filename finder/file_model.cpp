@@ -19,6 +19,7 @@ extern "C" {
 #include <algorithm>
 #include <atomic>
 #include <cctype>
+#include <cerrno>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -696,11 +697,47 @@ static std::mutex s_cloudMutex;
 static std::atomic<bool> s_cloudScanning{false};
 static std::chrono::steady_clock::time_point s_lastCloudScan{};
 
+// Mount points currently in the kernel's table (/proc/self/mountinfo escapes spaces as \040).
+static std::set<std::string> currentMountPoints() {
+    std::set<std::string> points;
+    std::ifstream in("/proc/self/mountinfo");
+    std::string line;
+    while (std::getline(in, line)) {
+        std::istringstream fields(line);
+        std::string skip, mp;
+        for (int i = 0; i < 4; ++i) fields >> skip;
+        fields >> mp;
+        std::string decoded;
+        for (size_t i = 0; i < mp.size(); ++i) {
+            if (mp[i] == '\\' && i + 3 < mp.size() + 0 && std::isdigit(static_cast<unsigned char>(mp[i + 1]))) {
+                decoded += static_cast<char>(std::stoi(mp.substr(i + 1, 3), nullptr, 8));
+                i += 3;
+            } else {
+                decoded += mp[i];
+            }
+        }
+        points.insert(decoded);
+    }
+    return points;
+}
+
+// Accounts the user has configured with rclone ([name] sections), the ones pulsar-cloud mounts under ~/Cloud.
+static std::set<std::string> configuredCloudAccounts() {
+    std::set<std::string> names;
+    std::ifstream in(homeDirectory() + "/.config/rclone/rclone.conf");
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.size() > 2 && line.front() == '[' && line.back() == ']') names.insert(line.substr(1, line.size() - 2));
+    }
+    return names;
+}
+
 static void scanCloudVolumesInternal() {
     std::vector<Volume> out;
     std::error_code ec;
+    const std::set<std::string> mounts = currentMountPoints();
 
-    // 1. Check /run/user/<uid>/gvfs/
+    // 1. GVfs mounts (/run/user/<uid>/gvfs): each directory there is a live mount.
     std::string gvfsDir = "/run/user/" + std::to_string(getuid()) + "/gvfs";
     if (fs::exists(gvfsDir, ec)) {
         for (const auto& entry : fs::directory_iterator(gvfsDir, ec)) {
@@ -723,27 +760,28 @@ static void scanCloudVolumesInternal() {
                 } else if (name.rfind("mtp:", 0) == 0) {
                     displayName = "Mobile Device (MTP)";
                 }
-                out.push_back({displayName, entry.path().string(), false});
+                out.push_back({displayName, entry.path().string(), false, true});
             }
         }
     }
 
-    // 2. Check ~/Cloud/*
-    std::string cloudDir = homeDirectory() + "/Cloud";
+    // 2. ~/Cloud/<account>: only accounts that are configured in rclone or actually mounted. Leftover empty
+    //    directories of removed accounts used to be listed forever.
+    const std::string cloudDir = homeDirectory() + "/Cloud";
+    const std::set<std::string> accounts = configuredCloudAccounts();
     if (fs::exists(cloudDir, ec)) {
         for (const auto& entry : fs::directory_iterator(cloudDir, ec)) {
-            if (entry.is_directory(ec)) {
-                out.push_back({entry.path().filename().string(), entry.path().string(), false});
-            }
+            if (!entry.is_directory(ec)) continue;
+            const std::string name = entry.path().filename().string();
+            const bool isMounted = mounts.count(entry.path().string()) > 0;
+            if (isMounted || accounts.count(name)) out.push_back({name, entry.path().string(), false, isMounted});
         }
     }
 
-    // 3. Check ~/Google Drive, ~/Nextcloud, etc.
+    // 3. Sync folders of desktop clients (~/Google Drive, ~/Nextcloud, …) that really exist.
     for (const auto& name : {"Google Drive", "Nextcloud", "OwnCloud", "Dropbox"}) {
         std::string p = homeDirectory() + "/" + name;
-        if (fs::exists(p, ec)) {
-            out.push_back({name, p, false});
-        }
+        if (fs::exists(p, ec)) out.push_back({name, p, false, true});
     }
 
     {
@@ -751,6 +789,43 @@ static void scanCloudVolumesInternal() {
         s_cachedCloudVolumes = std::move(out);
     }
     s_cloudScanning = false;
+}
+
+int runCommandCapture(const std::vector<std::string>& argv, std::string* output) {
+    if (output) output->clear();
+    if (argv.empty()) return -1;
+    int fds[2];
+    if (pipe(fds) != 0) return -1;
+    const pid_t child = fork();
+    if (child < 0) { close(fds[0]); close(fds[1]); return -1; }
+    if (child == 0) {
+        dup2(fds[1], 1);
+        dup2(fds[1], 2);
+        close(fds[0]);
+        close(fds[1]);
+        std::vector<char*> args;
+        for (const auto& a : argv) args.push_back(const_cast<char*>(a.c_str()));
+        args.push_back(nullptr);
+        execvp(args[0], args.data());
+        _exit(127);
+    }
+    close(fds[1]);
+    char buf[512];
+    ssize_t n;
+    while ((n = read(fds[0], buf, sizeof buf)) > 0) if (output) output->append(buf, static_cast<size_t>(n));
+    close(fds[0]);
+    int status = 0;
+    while (waitpid(child, &status, 0) < 0 && errno == EINTR) {}
+    return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+}
+
+void refreshCloudVolumes() {
+    while (s_cloudScanning.exchange(true)) std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    {
+        std::lock_guard lock(s_cloudMutex);
+        s_lastCloudScan = std::chrono::steady_clock::now();
+    }
+    scanCloudVolumesInternal();
 }
 
 std::vector<Volume> cloudVolumes() {
