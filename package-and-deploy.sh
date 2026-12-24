@@ -743,7 +743,7 @@ if [ "$PACKAGE_NAME" == "all" ]; then
     # Exclude build staging directories, Tube OS flavor packages and
     # packages not ready for release (excluded from automatic builds).
     # nautilus: Finder replaces it (finder Provides/Conflicts nautilus); never built or shipped.
-    EXCLUDED_PACKAGES=("dockermigrate" "pulsaros-island" "nautilus")
+    EXCLUDED_PACKAGES=("dockermigrate" "pulsaros-island" "nautilus" "pulsaros-control-center")
     PACKAGES=()
     while read -r control_path; do
         dir_name=$(basename "$(dirname "$(dirname "$control_path")")")

@@ -52,7 +52,7 @@ MANUAL_UPLOAD_ONLY=()
 # for release or managed in their own standalone repository (appinstall).
 # They can still be built explicitly by name.
 # nautilus: Finder replaces it; never built or shipped.
-EXCLUDED_PACKAGES=("pulsaros-island" "appinstall" "nautilus")
+EXCLUDED_PACKAGES=("pulsaros-island" "appinstall" "nautilus" "gnome-control-center")
 
 is_manual_upload_only() {
     local name="$1"
