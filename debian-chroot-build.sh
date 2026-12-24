@@ -25,10 +25,15 @@ BASE="${DEBIAN_BASE:-$PKG_DIR/../ISO/build/rootfs-base-stable-debian-minimal}"
 BASE="$(realpath "$BASE")"
 WORK="$PKG_DIR/build/debian-chroot"
 OWNER="$(stat -c %U "$PKG_DIR")"
+# appinstall (standalone repo; appinstall-gui is built from its gui/ folder): bind it into the chroot too
+APPINSTALL_DIR=""
+for c in "${APPINSTALL_SRC:-}" "$PKG_DIR/../../appinstall" "$PKG_DIR/../appinstall" "$(getent passwd "$OWNER" | cut -d: -f6)/Documentos/appinstall"; do
+    [ -n "$c" ] && [ -f "$c/gui/CMakeLists.txt" ] && { APPINSTALL_DIR="$(cd "$c" && pwd)"; break; }
+done
 [ -d "$BASE/usr" ] || { echo "Debian base not found: $BASE"; exit 1; }
 
 cleanup() {
-    for m in "$WORK/merged/dev/pts" "$WORK/merged/dev" "$WORK/merged/proc" "$WORK/merged/sys" "$WORK/merged$PKG_DIR" "$WORK/merged"; do
+    for m in "$WORK/merged/dev/pts" ${APPINSTALL_DIR:+"$WORK/merged$APPINSTALL_DIR"} "$WORK/merged/dev" "$WORK/merged/proc" "$WORK/merged/sys" "$WORK/merged$PKG_DIR" "$WORK/merged"; do
         mountpoint -q "$m" && umount -l "$m" || true
     done
     [ "${KEEP_OVERLAY:-0}" = 1 ] || rm -rf "$WORK/upper" "$WORK/work"
@@ -44,6 +49,10 @@ mount -t proc proc "$WORK/merged/proc"
 mount -t sysfs sysfs "$WORK/merged/sys"
 mkdir -p "$WORK/merged$PKG_DIR"
 mount --bind "$PKG_DIR" "$WORK/merged$PKG_DIR"
+if [ -n "$APPINSTALL_DIR" ]; then
+    mkdir -p "$WORK/merged$APPINSTALL_DIR"
+    mount --bind "$APPINSTALL_DIR" "$WORK/merged$APPINSTALL_DIR"
+fi
 rm -f "$WORK/merged/etc/resolv.conf"
 printf 'nameserver 1.1.1.1\nnameserver 8.8.8.8\n' > "$WORK/merged/etc/resolv.conf"
 
@@ -88,7 +97,7 @@ done
 INNER
 chmod +x "$WORK/merged/tmp/pulsar-build-inner.sh"
 
-chroot "$WORK/merged" /bin/bash /tmp/pulsar-build-inner.sh "$PKG_DIR" "$@"
+chroot "$WORK/merged" env APPINSTALL_SRC="$APPINSTALL_DIR" /bin/bash /tmp/pulsar-build-inner.sh "$PKG_DIR" "$@"
 # Files written by the root build inside the bind-mounted tree belong to the user again.
 chown -R "$OWNER:$OWNER" "$PKG_DIR/build" "$PKG_DIR"/*/DEBIAN 2>/dev/null || true
 echo "✅ Debian chroot build finished: $*"
