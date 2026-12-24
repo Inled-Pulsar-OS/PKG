@@ -34,6 +34,7 @@ const PanelInfo kPanels[] = {
     {"accessibility", "Accessibility", "accessibility", kBlue, 2, "a11y contrast large text zoom screen reader cursor sticky keys", accessibilityPanel},
     {"multitasking", "Desktop & Dock", "multitasking", kDark, 2, "workspaces hot corner edge tiling app switching dock", multitaskingPanel},
     {"isle", "Isle", "isle", kDark, 2, "island notch top bar notifications music volume alerts shelf lyrics", islePanel},
+    {"circle", "Circle to Search", "circle", kDark, 2, "circle search lens ocr text recognition screenshot shake google", circlePanel},
     {"displays", "Displays", "display", kBlue, 2, "monitor screen resolution refresh rate scale night light brightness orientation", displaysPanel},
     {"power", "Battery", "power", kGreen, 2, "battery energy suspend sleep power mode performance", powerPanel},
     {"privacy", "Privacy & Security", "privacy", kDark, 2, "screen lock location camera microphone file history trash", privacyPanel},

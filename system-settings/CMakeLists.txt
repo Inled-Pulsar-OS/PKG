@@ -12,7 +12,7 @@ target_include_directories(ss_display PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(ss_display PUBLIC cxx_std_20)
 
 uikit_app(system-settings ID es.inled.pulsar.Settings DESKTOP_FILE system-settings NO_ICON
-  SOURCES main.cpp ui.cpp panels.cpp panels_desktop.cpp panels_network.cpp
+  SOURCES main.cpp ui.cpp panels.cpp panels_desktop.cpp panels_circle.cpp panels_network.cpp
           panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp
           kconfig.cpp arrangement.cpp)
 target_link_libraries(system-settings PRIVATE ss_display)

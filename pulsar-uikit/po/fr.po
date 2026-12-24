@@ -393,6 +393,10 @@ msgstr "Propriétés"
 msgid "Other Applications"
 msgstr "Autres applications"
 
+#: archive_preview.cpp:213 panels.cpp:1011
+msgid "This archive is password protected."
+msgstr ""
+
 #: archive_preview.hpp:40
 msgid "Photos"
 msgstr "Photos"
@@ -549,7 +553,7 @@ msgstr "Cet élément est introuvable. Il a peut-être été déplacé ou suppri
 msgid "Cannot run"
 msgstr "Impossible d'exécuter"
 
-#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:811
+#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:1054
 msgid "items"
 msgstr "éléments"
 
@@ -641,7 +645,7 @@ msgstr "Compression…"
 msgid "Failed to compress: archive tool returned error"
 msgstr "Échec de la compression : l'outil d'archivage a renvoyé une erreur"
 
-#: file_ops.cpp:442
+#: file_ops.cpp:442 panels.cpp:1010 panels.cpp:1019
 msgid "Extracting…"
 msgstr "Extraction…"
 
@@ -2321,6 +2325,10 @@ msgstr "Accessibilité"
 msgid "Isle"
 msgstr "Isle"
 
+#: panels.cpp:37 panels_circle.cpp:92
+msgid "Circle to Search"
+msgstr "Circle to Search"
+
 #: panels.cpp:38
 msgid "Displays"
 msgstr "Écrans"
@@ -2361,87 +2369,127 @@ msgstr "Compte Inled"
 msgid "Login Items"
 msgstr "Éléments de démarrage"
 
-#: panels.cpp:398 views.cpp:856
+#: panels.cpp:447 views.cpp:856
 msgid "This audio file is empty."
 msgstr "Ce fichier audio est vide."
 
-#: panels.cpp:399
+#: panels.cpp:448
 msgid "Playback isn't available on this device."
 msgstr "La lecture n’est pas disponible sur cet appareil."
 
-#: panels.cpp:400
+#: panels.cpp:449
 msgid "This file can't be played. It may be damaged or in an unsupported format."
 msgstr "Ce fichier ne peut pas être lu. Il est peut-être endommagé ou dans un format non pris en charge."
 
-#: panels.cpp:687
+#: panels.cpp:527
+#, fuzzy
+#| msgid "Extract to…"
+msgid "Extracted to “%1”"
+msgstr "Extraire vers…"
+
+#: panels.cpp:531
+#, fuzzy
+#| msgid "Couldn't set the time"
+msgid "Couldn't extract this archive."
+msgstr "Impossible de régler l'heure"
+
+#: panels.cpp:851
 msgid "Mono"
 msgstr "Mono"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "Stereo"
 msgstr "Stéréo"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "channels"
 msgstr "canaux"
 
-#: panels.cpp:748
+#: panels.cpp:912
 msgid "Page %1 of %2"
 msgstr "Page %1 sur %2"
 
-#: panels_circle.cpp:57 panels_circle.cpp:75
+#: panels.cpp:946
 #, fuzzy
-#| msgid "Recognition Language"
+#| msgid "This file can't be played."
+msgid "This PDF can't be previewed."
+msgstr "Ce fichier ne peut pas être lu."
+
+#: panels.cpp:962
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This archive can't be read."
+msgstr "Ce fichier ne peut pas être lu."
+
+#: panels.cpp:1001
+#, fuzzy
+#| msgid "items"
+msgid "more items"
+msgstr "éléments"
+
+#: panels.cpp:1022
+#, fuzzy
+#| msgid "Extract Here"
+msgid "Extract"
+msgstr "Extraire ici"
+
+#: panels.cpp:1061
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This file can't be previewed."
+msgstr "Ce fichier ne peut pas être lu."
+
+#: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"
-msgstr "Langue de reconnaissance"
+msgstr "Langues de reconnaissance du texte"
 
 #: panels_circle.cpp:58
-#, fuzzy
-#| msgid "Language"
 msgid "Languages"
-msgstr "Langue"
+msgstr "Langues"
 
-#: panels_circle.cpp:92
-#, fuzzy
-#| msgid "File Search"
-msgid "Circle to Search"
-msgstr "Recherche de fichiers"
+#: panels_circle.cpp:58
+msgid "None installed"
+msgstr "Aucune installée"
+
+#: panels_circle.cpp:59
+msgid "Install Tesseract language data (tesseract-data-*) to recognise more languages."
+msgstr "Installez les données de langue de Tesseract (tesseract-data-*) pour reconnaître d’autres langues."
+
+#: panels_circle.cpp:76
+msgid "The text in the selection is read with every language that is on."
+msgstr "Le texte de la sélection est lu avec toutes les langues activées."
 
 #: panels_circle.cpp:93
 msgid "Select anything on the screen to search it or copy its text"
-msgstr ""
+msgstr "Sélectionnez n’importe quoi à l’écran pour le rechercher ou copier son texte"
 
 #: panels_circle.cpp:94
 msgid "Shake to search"
-msgstr ""
+msgstr "Secouer pour rechercher"
 
 #: panels_circle.cpp:95
 msgid "Shake the pointer quickly to open the search overlay"
-msgstr ""
+msgstr "Secouez rapidement le pointeur pour ouvrir la superposition de recherche"
 
 #: panels_circle.cpp:96
-#, fuzzy
-#| msgid "Swap Activity"
 msgid "Shake sensitivity"
-msgstr "Activité du swap"
+msgstr "Sensibilité de la secousse"
 
 #: panels_circle.cpp:97
 msgid "Higher values open it with a smaller movement"
-msgstr ""
+msgstr "Plus la valeur est haute, plus un petit mouvement suffit"
 
 #: panels_circle.cpp:98
 msgid "Ignore shakes with an external mouse"
-msgstr ""
+msgstr "Ignorer les secousses avec une souris externe"
 
 #: panels_circle.cpp:99
 msgid "Avoids opening it by accident when you are not using a touchpad"
-msgstr ""
+msgstr "Évite de l’ouvrir par erreur quand vous n’utilisez pas de pavé tactile"
 
 #: panels_circle.cpp:102
-#, fuzzy
-#| msgid "Search Languages"
 msgid "Search engine"
-msgstr "Rechercher une langue"
+msgstr "Moteur de recherche"
 
 #: panels_circle.cpp:103 panels_system.cpp:1095
 msgid "Google"
@@ -2449,49 +2497,71 @@ msgstr "Google"
 
 #: panels_circle.cpp:104
 msgid "Used to look up the text you recognise"
-msgstr ""
+msgstr "Utilisé pour rechercher le texte reconnu"
 
 #: panels_circle.cpp:105
 msgid "Google Lens button"
-msgstr ""
+msgstr "Bouton Google Lens"
 
 #: panels_circle.cpp:106
 msgid "Show the button that searches the selected image with Google Lens"
-msgstr ""
+msgstr "Affiche le bouton qui recherche l’image sélectionnée avec Google Lens"
 
 #: panels_circle.cpp:107
-#, fuzzy
-#| msgid "Power Button"
 msgid "QR code button"
-msgstr "Bouton d'alimentation"
+msgstr "Bouton de code QR"
 
 #: panels_circle.cpp:108
 msgid "Show the button that reads QR codes in the selection"
-msgstr ""
+msgstr "Affiche le bouton qui lit les codes QR de la sélection"
 
 #: panels_circle.cpp:109
 msgid "Close after copying text"
-msgstr ""
+msgstr "Fermer après la copie du texte"
 
 #: panels_circle.cpp:110
 msgid "Leave the overlay as soon as the text is copied"
-msgstr ""
+msgstr "Quitte la superposition dès que le texte est copié"
 
 #: panels_circle.cpp:113
 msgid "Highlight text"
-msgstr ""
+msgstr "Surligner le texte"
 
 #: panels_circle.cpp:114
 msgid "Recognise the text on the screen and highlight it"
-msgstr ""
+msgstr "Reconnaît le texte à l’écran et le surligne"
+
+#: panels_circle.cpp:115
+msgid "Minimum confidence"
+msgstr "Confiance minimale"
 
 #: panels_circle.cpp:117
 msgid "Text recognised with less certainty than this is ignored"
-msgstr ""
+msgstr "Le texte reconnu avec moins de certitude est ignoré"
+
+#: panels_circle.cpp:118
+msgid "Maximum image size"
+msgstr "Taille maximale de l’image"
 
 #: panels_circle.cpp:120
 msgid "Larger selections are scaled down: faster, but less exact"
-msgstr ""
+msgstr "Les grandes sélections sont réduites : plus rapide, mais moins précis"
+
+#: panels_circle.cpp:123
+msgid "Padding"
+msgstr "Marge intérieure"
+
+#: panels_circle.cpp:125
+msgid "Corner radius"
+msgstr "Rayon des coins"
+
+#: panels_circle.cpp:127
+msgid "Border width"
+msgstr "Épaisseur de la bordure"
+
+#: panels_circle.cpp:133
+msgid "Shadow"
+msgstr "Ombre"
 
 #: panels_circle.cpp:135 panels_desktop.cpp:909 panels_desktop.cpp:956
 #: panels_system.cpp:650
@@ -2500,21 +2570,19 @@ msgstr "Configurer…"
 
 #: panels_circle.cpp:137
 msgid "Fill and border colors are in the extension's preferences"
-msgstr ""
+msgstr "Les couleurs du remplissage et de la bordure sont dans les préférences de l’extension"
 
 #: panels_circle.cpp:137
 msgid "Highlight colors"
-msgstr ""
+msgstr "Couleurs du surlignage"
 
 #: panels_circle.cpp:139
 msgid "Text recognition"
-msgstr ""
+msgstr "Reconnaissance du texte"
 
 #: panels_circle.cpp:140
-#, fuzzy
-#| msgid "Night Light"
 msgid "Highlight"
-msgstr "Lumière nocturne"
+msgstr "Surlignage"
 
 #: panels_desktop.cpp:85
 msgid "Teal"

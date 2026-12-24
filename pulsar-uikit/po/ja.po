@@ -391,6 +391,10 @@ msgstr "プロパティ"
 msgid "Other Applications"
 msgstr "その他のアプリケーション"
 
+#: archive_preview.cpp:213 panels.cpp:1011
+msgid "This archive is password protected."
+msgstr ""
+
 #: archive_preview.hpp:40
 msgid "Photos"
 msgstr "写真"
@@ -547,7 +551,7 @@ msgstr "この項目が見つかりません。移動または削除された可
 msgid "Cannot run"
 msgstr "実行できません:"
 
-#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:811
+#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:1054
 msgid "items"
 msgstr "項目"
 
@@ -639,7 +643,7 @@ msgstr "圧縮中…"
 msgid "Failed to compress: archive tool returned error"
 msgstr "圧縮に失敗しました: アーカイブツールがエラーを返しました"
 
-#: file_ops.cpp:442
+#: file_ops.cpp:442 panels.cpp:1010 panels.cpp:1019
 msgid "Extracting…"
 msgstr "展開中…"
 
@@ -2319,6 +2323,10 @@ msgstr "アクセシビリティ"
 msgid "Isle"
 msgstr "Isle"
 
+#: panels.cpp:37 panels_circle.cpp:92
+msgid "Circle to Search"
+msgstr "Circle to Search"
+
 #: panels.cpp:38
 msgid "Displays"
 msgstr "ディスプレイ"
@@ -2359,87 +2367,127 @@ msgstr "Inledアカウント"
 msgid "Login Items"
 msgstr "ログイン項目"
 
-#: panels.cpp:398 views.cpp:856
+#: panels.cpp:447 views.cpp:856
 msgid "This audio file is empty."
 msgstr "このオーディオファイルは空です。"
 
-#: panels.cpp:399
+#: panels.cpp:448
 msgid "Playback isn't available on this device."
 msgstr "このデバイスでは再生できません。"
 
-#: panels.cpp:400
+#: panels.cpp:449
 msgid "This file can't be played. It may be damaged or in an unsupported format."
 msgstr "このファイルは再生できません。破損しているか、非対応の形式の可能性があります。"
 
-#: panels.cpp:687
+#: panels.cpp:527
+#, fuzzy
+#| msgid "Extract to…"
+msgid "Extracted to “%1”"
+msgstr "展開先を選択…"
+
+#: panels.cpp:531
+#, fuzzy
+#| msgid "Couldn't set the time"
+msgid "Couldn't extract this archive."
+msgstr "時刻を設定できませんでした"
+
+#: panels.cpp:851
 msgid "Mono"
 msgstr "モノラル"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "Stereo"
 msgstr "ステレオ"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "channels"
 msgstr "チャンネル"
 
-#: panels.cpp:748
+#: panels.cpp:912
 msgid "Page %1 of %2"
 msgstr "%2ページ中%1ページ"
 
-#: panels_circle.cpp:57 panels_circle.cpp:75
+#: panels.cpp:946
 #, fuzzy
-#| msgid "Recognition Language"
+#| msgid "This file can't be played."
+msgid "This PDF can't be previewed."
+msgstr "このファイルは再生できません。"
+
+#: panels.cpp:962
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This archive can't be read."
+msgstr "このファイルは再生できません。"
+
+#: panels.cpp:1001
+#, fuzzy
+#| msgid "items"
+msgid "more items"
+msgstr "項目"
+
+#: panels.cpp:1022
+#, fuzzy
+#| msgid "Extract Here"
+msgid "Extract"
+msgstr "ここに展開"
+
+#: panels.cpp:1061
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This file can't be previewed."
+msgstr "このファイルは再生できません。"
+
+#: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"
-msgstr "認識する言語"
+msgstr "テキスト認識の言語"
 
 #: panels_circle.cpp:58
-#, fuzzy
-#| msgid "Language"
 msgid "Languages"
 msgstr "言語"
 
-#: panels_circle.cpp:92
-#, fuzzy
-#| msgid "File Search"
-msgid "Circle to Search"
-msgstr "ファイル検索"
+#: panels_circle.cpp:58
+msgid "None installed"
+msgstr "インストールされていません"
+
+#: panels_circle.cpp:59
+msgid "Install Tesseract language data (tesseract-data-*) to recognise more languages."
+msgstr "さらに多くの言語を認識するには、Tesseract の言語データ (tesseract-data-*) をインストールしてください。"
+
+#: panels_circle.cpp:76
+msgid "The text in the selection is read with every language that is on."
+msgstr "選択範囲のテキストは、オンのすべての言語で読み取られます。"
 
 #: panels_circle.cpp:93
 msgid "Select anything on the screen to search it or copy its text"
-msgstr ""
+msgstr "画面上の何でも選択して、検索したりテキストをコピーしたりできます"
 
 #: panels_circle.cpp:94
 msgid "Shake to search"
-msgstr ""
+msgstr "シェイクして検索"
 
 #: panels_circle.cpp:95
 msgid "Shake the pointer quickly to open the search overlay"
-msgstr ""
+msgstr "ポインタをすばやく振って検索オーバーレイを開きます"
 
 #: panels_circle.cpp:96
-#, fuzzy
-#| msgid "Swap Activity"
 msgid "Shake sensitivity"
-msgstr "スワップのアクティビティ"
+msgstr "シェイクの感度"
 
 #: panels_circle.cpp:97
 msgid "Higher values open it with a smaller movement"
-msgstr ""
+msgstr "値が大きいほど、小さな動きで開きます"
 
 #: panels_circle.cpp:98
 msgid "Ignore shakes with an external mouse"
-msgstr ""
+msgstr "外付けマウスでのシェイクを無視"
 
 #: panels_circle.cpp:99
 msgid "Avoids opening it by accident when you are not using a touchpad"
-msgstr ""
+msgstr "タッチパッドを使っていないときの誤動作を防ぎます"
 
 #: panels_circle.cpp:102
-#, fuzzy
-#| msgid "Search Languages"
 msgid "Search engine"
-msgstr "言語を検索"
+msgstr "検索エンジン"
 
 #: panels_circle.cpp:103 panels_system.cpp:1095
 msgid "Google"
@@ -2447,49 +2495,71 @@ msgstr "Google"
 
 #: panels_circle.cpp:104
 msgid "Used to look up the text you recognise"
-msgstr ""
+msgstr "認識したテキストの検索に使用します"
 
 #: panels_circle.cpp:105
 msgid "Google Lens button"
-msgstr ""
+msgstr "Google レンズボタン"
 
 #: panels_circle.cpp:106
 msgid "Show the button that searches the selected image with Google Lens"
-msgstr ""
+msgstr "選択した画像を Google レンズで検索するボタンを表示します"
 
 #: panels_circle.cpp:107
-#, fuzzy
-#| msgid "Power Button"
 msgid "QR code button"
-msgstr "電源ボタン"
+msgstr "QR コードボタン"
 
 #: panels_circle.cpp:108
 msgid "Show the button that reads QR codes in the selection"
-msgstr ""
+msgstr "選択範囲内の QR コードを読み取るボタンを表示します"
 
 #: panels_circle.cpp:109
 msgid "Close after copying text"
-msgstr ""
+msgstr "テキストのコピー後に閉じる"
 
 #: panels_circle.cpp:110
 msgid "Leave the overlay as soon as the text is copied"
-msgstr ""
+msgstr "テキストをコピーするとすぐにオーバーレイを閉じます"
 
 #: panels_circle.cpp:113
 msgid "Highlight text"
-msgstr ""
+msgstr "テキストをハイライト"
 
 #: panels_circle.cpp:114
 msgid "Recognise the text on the screen and highlight it"
-msgstr ""
+msgstr "画面上のテキストを認識してハイライトします"
+
+#: panels_circle.cpp:115
+msgid "Minimum confidence"
+msgstr "最小信頼度"
 
 #: panels_circle.cpp:117
 msgid "Text recognised with less certainty than this is ignored"
-msgstr ""
+msgstr "これより低い確度で認識されたテキストは無視されます"
+
+#: panels_circle.cpp:118
+msgid "Maximum image size"
+msgstr "画像の最大サイズ"
 
 #: panels_circle.cpp:120
 msgid "Larger selections are scaled down: faster, but less exact"
-msgstr ""
+msgstr "大きい選択範囲は縮小されます。速くなりますが、精度は下がります"
+
+#: panels_circle.cpp:123
+msgid "Padding"
+msgstr "余白"
+
+#: panels_circle.cpp:125
+msgid "Corner radius"
+msgstr "角の丸み"
+
+#: panels_circle.cpp:127
+msgid "Border width"
+msgstr "枠線の太さ"
+
+#: panels_circle.cpp:133
+msgid "Shadow"
+msgstr "影"
 
 #: panels_circle.cpp:135 panels_desktop.cpp:909 panels_desktop.cpp:956
 #: panels_system.cpp:650
@@ -2498,21 +2568,19 @@ msgstr "設定…"
 
 #: panels_circle.cpp:137
 msgid "Fill and border colors are in the extension's preferences"
-msgstr ""
+msgstr "塗りつぶしと枠線の色は拡張機能の設定にあります"
 
 #: panels_circle.cpp:137
 msgid "Highlight colors"
-msgstr ""
+msgstr "ハイライトの色"
 
 #: panels_circle.cpp:139
 msgid "Text recognition"
-msgstr ""
+msgstr "テキスト認識"
 
 #: panels_circle.cpp:140
-#, fuzzy
-#| msgid "Night Light"
 msgid "Highlight"
-msgstr "Night Shift"
+msgstr "ハイライト"
 
 #: panels_desktop.cpp:85
 msgid "Teal"

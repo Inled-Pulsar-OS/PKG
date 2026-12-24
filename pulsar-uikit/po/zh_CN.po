@@ -393,6 +393,10 @@ msgstr "属性"
 msgid "Other Applications"
 msgstr "其他应用"
 
+#: archive_preview.cpp:213 panels.cpp:1011
+msgid "This archive is password protected."
+msgstr ""
+
 #: archive_preview.hpp:40
 msgid "Photos"
 msgstr "照片"
@@ -549,7 +553,7 @@ msgstr "找不到此项目。它可能已被移动或删除。"
 msgid "Cannot run"
 msgstr "无法运行"
 
-#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:811
+#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:1054
 msgid "items"
 msgstr "个项目"
 
@@ -641,7 +645,7 @@ msgstr "正在压缩…"
 msgid "Failed to compress: archive tool returned error"
 msgstr "压缩失败：归档工具返回错误"
 
-#: file_ops.cpp:442
+#: file_ops.cpp:442 panels.cpp:1010 panels.cpp:1019
 msgid "Extracting…"
 msgstr "正在解压…"
 
@@ -2321,6 +2325,10 @@ msgstr "辅助功能"
 msgid "Isle"
 msgstr "Isle"
 
+#: panels.cpp:37 panels_circle.cpp:92
+msgid "Circle to Search"
+msgstr "Circle to Search"
+
 #: panels.cpp:38
 msgid "Displays"
 msgstr "显示器"
@@ -2361,87 +2369,127 @@ msgstr "Inled 账户"
 msgid "Login Items"
 msgstr "登录项"
 
-#: panels.cpp:398 views.cpp:856
+#: panels.cpp:447 views.cpp:856
 msgid "This audio file is empty."
 msgstr "此音频文件为空。"
 
-#: panels.cpp:399
+#: panels.cpp:448
 msgid "Playback isn't available on this device."
 msgstr "此设备无法播放。"
 
-#: panels.cpp:400
+#: panels.cpp:449
 msgid "This file can't be played. It may be damaged or in an unsupported format."
 msgstr "无法播放此文件。文件可能已损坏或格式不受支持。"
 
-#: panels.cpp:687
+#: panels.cpp:527
+#, fuzzy
+#| msgid "Extract to…"
+msgid "Extracted to “%1”"
+msgstr "解压到…"
+
+#: panels.cpp:531
+#, fuzzy
+#| msgid "Couldn't set the time"
+msgid "Couldn't extract this archive."
+msgstr "无法设置时间"
+
+#: panels.cpp:851
 msgid "Mono"
 msgstr "单声道"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "Stereo"
 msgstr "立体声"
 
-#: panels.cpp:687
+#: panels.cpp:851
 msgid "channels"
 msgstr "声道"
 
-#: panels.cpp:748
+#: panels.cpp:912
 msgid "Page %1 of %2"
 msgstr "第 %1 页，共 %2 页"
 
-#: panels_circle.cpp:57 panels_circle.cpp:75
+#: panels.cpp:946
 #, fuzzy
-#| msgid "Recognition Language"
+#| msgid "This file can't be played."
+msgid "This PDF can't be previewed."
+msgstr "无法播放此文件。"
+
+#: panels.cpp:962
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This archive can't be read."
+msgstr "无法播放此文件。"
+
+#: panels.cpp:1001
+#, fuzzy
+#| msgid "items"
+msgid "more items"
+msgstr "个项目"
+
+#: panels.cpp:1022
+#, fuzzy
+#| msgid "Extract Here"
+msgid "Extract"
+msgstr "在此解压"
+
+#: panels.cpp:1061
+#, fuzzy
+#| msgid "This file can't be played."
+msgid "This file can't be previewed."
+msgstr "无法播放此文件。"
+
+#: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"
-msgstr "识别语言"
+msgstr "文字识别语言"
 
 #: panels_circle.cpp:58
-#, fuzzy
-#| msgid "Language"
 msgid "Languages"
 msgstr "语言"
 
-#: panels_circle.cpp:92
-#, fuzzy
-#| msgid "File Search"
-msgid "Circle to Search"
-msgstr "文件搜索"
+#: panels_circle.cpp:58
+msgid "None installed"
+msgstr "未安装"
+
+#: panels_circle.cpp:59
+msgid "Install Tesseract language data (tesseract-data-*) to recognise more languages."
+msgstr "安装 Tesseract 语言数据（tesseract-data-*）以识别更多语言。"
+
+#: panels_circle.cpp:76
+msgid "The text in the selection is read with every language that is on."
+msgstr "所选区域的文字会用所有已开启的语言来识别。"
 
 #: panels_circle.cpp:93
 msgid "Select anything on the screen to search it or copy its text"
-msgstr ""
+msgstr "选取屏幕上的任何内容进行搜索或复制其中的文字"
 
 #: panels_circle.cpp:94
 msgid "Shake to search"
-msgstr ""
+msgstr "摇动搜索"
 
 #: panels_circle.cpp:95
 msgid "Shake the pointer quickly to open the search overlay"
-msgstr ""
+msgstr "快速摇动指针即可打开搜索浮层"
 
 #: panels_circle.cpp:96
-#, fuzzy
-#| msgid "Swap Activity"
 msgid "Shake sensitivity"
-msgstr "交换活动"
+msgstr "摇动灵敏度"
 
 #: panels_circle.cpp:97
 msgid "Higher values open it with a smaller movement"
-msgstr ""
+msgstr "数值越高，越小的动作就能打开"
 
 #: panels_circle.cpp:98
 msgid "Ignore shakes with an external mouse"
-msgstr ""
+msgstr "使用外接鼠标时忽略摇动"
 
 #: panels_circle.cpp:99
 msgid "Avoids opening it by accident when you are not using a touchpad"
-msgstr ""
+msgstr "避免在不使用触控板时误触发"
 
 #: panels_circle.cpp:102
-#, fuzzy
-#| msgid "Search Languages"
 msgid "Search engine"
-msgstr "搜索语言"
+msgstr "搜索引擎"
 
 #: panels_circle.cpp:103 panels_system.cpp:1095
 msgid "Google"
@@ -2449,49 +2497,71 @@ msgstr "Google"
 
 #: panels_circle.cpp:104
 msgid "Used to look up the text you recognise"
-msgstr ""
+msgstr "用于搜索识别出的文字"
 
 #: panels_circle.cpp:105
 msgid "Google Lens button"
-msgstr ""
+msgstr "Google 智能镜头按钮"
 
 #: panels_circle.cpp:106
 msgid "Show the button that searches the selected image with Google Lens"
-msgstr ""
+msgstr "显示用 Google 智能镜头搜索所选图片的按钮"
 
 #: panels_circle.cpp:107
-#, fuzzy
-#| msgid "Power Button"
 msgid "QR code button"
-msgstr "电源按钮"
+msgstr "二维码按钮"
 
 #: panels_circle.cpp:108
 msgid "Show the button that reads QR codes in the selection"
-msgstr ""
+msgstr "显示读取所选区域中二维码的按钮"
 
 #: panels_circle.cpp:109
 msgid "Close after copying text"
-msgstr ""
+msgstr "复制文字后关闭"
 
 #: panels_circle.cpp:110
 msgid "Leave the overlay as soon as the text is copied"
-msgstr ""
+msgstr "文字复制后立即退出浮层"
 
 #: panels_circle.cpp:113
 msgid "Highlight text"
-msgstr ""
+msgstr "高亮文字"
 
 #: panels_circle.cpp:114
 msgid "Recognise the text on the screen and highlight it"
-msgstr ""
+msgstr "识别屏幕上的文字并高亮显示"
+
+#: panels_circle.cpp:115
+msgid "Minimum confidence"
+msgstr "最低置信度"
 
 #: panels_circle.cpp:117
 msgid "Text recognised with less certainty than this is ignored"
-msgstr ""
+msgstr "置信度低于此值的识别结果将被忽略"
+
+#: panels_circle.cpp:118
+msgid "Maximum image size"
+msgstr "图片最大尺寸"
 
 #: panels_circle.cpp:120
 msgid "Larger selections are scaled down: faster, but less exact"
-msgstr ""
+msgstr "较大的选区会被缩小：更快，但不够精确"
+
+#: panels_circle.cpp:123
+msgid "Padding"
+msgstr "内边距"
+
+#: panels_circle.cpp:125
+msgid "Corner radius"
+msgstr "圆角半径"
+
+#: panels_circle.cpp:127
+msgid "Border width"
+msgstr "边框宽度"
+
+#: panels_circle.cpp:133
+msgid "Shadow"
+msgstr "阴影"
 
 #: panels_circle.cpp:135 panels_desktop.cpp:909 panels_desktop.cpp:956
 #: panels_system.cpp:650
@@ -2500,21 +2570,19 @@ msgstr "配置…"
 
 #: panels_circle.cpp:137
 msgid "Fill and border colors are in the extension's preferences"
-msgstr ""
+msgstr "填充和边框颜色在扩展的偏好设置中"
 
 #: panels_circle.cpp:137
 msgid "Highlight colors"
-msgstr ""
+msgstr "高亮颜色"
 
 #: panels_circle.cpp:139
 msgid "Text recognition"
-msgstr ""
+msgstr "文字识别"
 
 #: panels_circle.cpp:140
-#, fuzzy
-#| msgid "Night Light"
 msgid "Highlight"
-msgstr "夜间模式"
+msgstr "高亮"
 
 #: panels_desktop.cpp:85
 msgid "Teal"

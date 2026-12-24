@@ -388,6 +388,10 @@ msgstr ""
 msgid "Other Applications"
 msgstr ""
 
+#: archive_preview.cpp:213 panels.cpp:1011
+msgid "This archive is password protected."
+msgstr ""
+
 #: archive_preview.hpp:40
 msgid "Photos"
 msgstr ""
@@ -544,7 +548,7 @@ msgstr ""
 msgid "Cannot run"
 msgstr ""
 
-#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:851
+#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:1054
 msgid "items"
 msgstr ""
 
@@ -636,7 +640,7 @@ msgstr ""
 msgid "Failed to compress: archive tool returned error"
 msgstr ""
 
-#: file_ops.cpp:442
+#: file_ops.cpp:442 panels.cpp:1010 panels.cpp:1019
 msgid "Extracting…"
 msgstr ""
 
@@ -2360,32 +2364,60 @@ msgstr ""
 msgid "Login Items"
 msgstr ""
 
-#: panels.cpp:438 views.cpp:856
+#: panels.cpp:447 views.cpp:856
 msgid "This audio file is empty."
 msgstr ""
 
-#: panels.cpp:439
+#: panels.cpp:448
 msgid "Playback isn't available on this device."
 msgstr ""
 
-#: panels.cpp:440
+#: panels.cpp:449
 msgid "This file can't be played. It may be damaged or in an unsupported format."
 msgstr ""
 
-#: panels.cpp:727
+#: panels.cpp:527
+msgid "Extracted to “%1”"
+msgstr ""
+
+#: panels.cpp:531
+msgid "Couldn't extract this archive."
+msgstr ""
+
+#: panels.cpp:851
 msgid "Mono"
 msgstr ""
 
-#: panels.cpp:727
+#: panels.cpp:851
 msgid "Stereo"
 msgstr ""
 
-#: panels.cpp:727
+#: panels.cpp:851
 msgid "channels"
 msgstr ""
 
-#: panels.cpp:788
+#: panels.cpp:912
 msgid "Page %1 of %2"
+msgstr ""
+
+#: panels.cpp:946
+msgid "This PDF can't be previewed."
+msgstr ""
+
+#: panels.cpp:962
+msgid "This archive can't be read."
+msgstr ""
+
+#: panels.cpp:1001
+msgid "more items"
+msgstr ""
+
+#: panels.cpp:1022
+msgid "Extract"
+msgstr ""
+
+#: panels.cpp:1061
+msgid "This file can't be previewed."
 msgstr ""
 
 #: panels_circle.cpp:57 panels_circle.cpp:75
@@ -2394,6 +2426,18 @@ msgstr ""
 
 #: panels_circle.cpp:58
 msgid "Languages"
+msgstr ""
+
+#: panels_circle.cpp:58
+msgid "None installed"
+msgstr ""
+
+#: panels_circle.cpp:59
+msgid "Install Tesseract language data (tesseract-data-*) to recognise more languages."
+msgstr ""
+
+#: panels_circle.cpp:76
+msgid "The text in the selection is read with every language that is on."
 msgstr ""
 
 #: panels_circle.cpp:93
@@ -2468,12 +2512,36 @@ msgstr ""
 msgid "Recognise the text on the screen and highlight it"
 msgstr ""
 
+#: panels_circle.cpp:115
+msgid "Minimum confidence"
+msgstr ""
+
 #: panels_circle.cpp:117
 msgid "Text recognised with less certainty than this is ignored"
 msgstr ""
 
+#: panels_circle.cpp:118
+msgid "Maximum image size"
+msgstr ""
+
 #: panels_circle.cpp:120
 msgid "Larger selections are scaled down: faster, but less exact"
+msgstr ""
+
+#: panels_circle.cpp:123
+msgid "Padding"
+msgstr ""
+
+#: panels_circle.cpp:125
+msgid "Corner radius"
+msgstr ""
+
+#: panels_circle.cpp:127
+msgid "Border width"
+msgstr ""
+
+#: panels_circle.cpp:133
+msgid "Shadow"
 msgstr ""
 
 #: panels_circle.cpp:135 panels_desktop.cpp:909 panels_desktop.cpp:956
