@@ -138,12 +138,12 @@ MaterialStyle Theme::material(Material m) const {
         s.saturation = dark ? 1.26f : 1.32f;
         s.noise = 0.006f;
         s.tint = dark ? Color::black(0.05f) : Color::white(0.045f);
-        s.border = dark ? Color::white(0.08f) : Color::black(0.06f);
+        s.border = dark ? Color::white(0.035f) : Color::black(0.045f);
         s.bezelWidth = 18;
         s.refraction = 26;
-        s.dispersion = 0.18f;
-        s.rimStrength = 1.0f;
-        s.glow = 0.65f;
+        s.dispersion = 0.16f;
+        s.rimStrength = dark ? 0.50f : 0.60f;
+        s.glow = 0.35f;
         s.adaptive = 0.25f;
         s.legibleLow = dark ? 0.0f : 0.42f;   // light glass lifts dark content ...
         s.legibleHigh = dark ? 0.50f : 1.0f;  // ... dark glass dims bright content

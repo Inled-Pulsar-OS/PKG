@@ -264,14 +264,13 @@ void main() {
         float rimMask = 0.12 + 0.88 * facing;
         float rimGain = v_gradient.z * (1.0 + 0.5 * interaction);
         float e = max(edge - 0.5, 0.0) / scale;
-        // Crisp bright hairline + soft inner glow, as in Pulsar Liquid Glass.
-        float line = exp(-e * e / 0.28);
-        float halo = exp(-edge / max(bezel * 0.45, 3.0 * scale));
-        float spec = rimGain * rimMask * (line * 1.20 + v_extra.z * 0.40 * halo);
-        // Dark inner AO ring on the edges that face away from the light: gives
-        // the glass a real thickness and a readable outline over dark content.
-        float ao = exp(-edge / max(2.2 * scale, 1.0)) * (1.0 - rimMask);
-        tinted *= 1.0 - 0.40 * ao;
+        // Thin, discreet highlight + soft inner glow, like Pulsar Liquid Glass.
+        float line = exp(-e * e / 0.16);
+        float halo = exp(-edge / max(bezel * 0.38, 3.0 * scale));
+        float spec = rimGain * rimMask * (line * 0.42 + v_extra.z * 0.18 * halo);
+        // Soft dark inner AO ring on the edges that face away from the light.
+        float ao = exp(-edge / max(2.4 * scale, 1.0)) * (1.0 - rimMask);
+        tinted *= 1.0 - 0.30 * ao;
         tinted = 1.0 - (1.0 - tinted) * (1.0 - clamp(spec, 0.0, 1.0));
 
         // Grain: also dithers the 8-bit output so wide gradients do not band.
