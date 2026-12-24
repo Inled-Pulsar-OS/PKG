@@ -4,6 +4,9 @@
 #include "operations.hpp"
 #include "page.hpp"
 
+#include <algorithm>
+#include <cstdio>
+
 using namespace uikit;
 
 namespace ai {
@@ -137,20 +140,32 @@ private:
             body.add(Element(card));
         }
 
-        // Screenshots
+        // Screenshots: small, tight thumbnails; a click opens the viewer with previous / next.
         const auto& shots = i["cached_screenshots"].array();
         if (!shots.empty()) {
+            std::vector<std::string> paths;
             std::vector<Element> imgs;
-            for (const auto& s : shots) {
-                const std::string path = s.str();
-                if (path.empty()) continue;
-                auto data = ImageData::load(path, 640);
-                if (!data) continue;
-                imgs.push_back(Image(data).contentMode(ContentMode::Fit).height(170).cornerRadius(CornerRadii(10)));
+            for (const auto& sh : shots)
+                if (!sh.str().empty()) paths.push_back(sh.str());
+            for (size_t n = 0; n < paths.size(); ++n) {
+                auto data = ImageData::load(paths[n], 640);
+                if (!data || data->height() <= 0) continue;
+                const float w = std::clamp(170.0f * static_cast<float>(data->width()) / static_cast<float>(data->height()), 90.0f, 420.0f);
+                auto thumb = ui::ClickRow({Image(data).contentMode(ContentMode::Fit).cornerRadius(CornerRadii(8)).flex(1)}).padding(Insets(0));
+                thumb.width(w).height(170);
+                thumb.onClick([this, paths, n] { showScreenshotViewer(paths, n); });
+                imgs.push_back(thumb);
             }
             if (!imgs.empty())
                 body.add(VStack({Label("Screenshots and demo").font(TextStyle::Headline).padding(Insets(0, 4)),
-                                 ScrollView(HStack(imgs).spacing(10)).axes(ScrollAxes::Horizontal).height(180)}).spacing(6));
+                                 ScrollView(HStack(imgs).spacing(4)).axes(ScrollAxes::Horizontal).height(180)}).spacing(6));
+        }
+
+        // Ratings and reviews (flatpak: ODRS, GNOME extensions: extensions.gnome.org; nothing for other sources)
+        if (!m_local && (sourceBucket(source) == "flatpak" || sourceBucket(source) == "gnome-extension")) {
+            reviewsHolder = VStack({}).spacing(8);
+            body.add(reviewsHolder);
+            loadReviews(source, i["app_id"].str(), i["uuid"].str());
         }
 
         // Description
@@ -210,6 +225,128 @@ private:
                                  .secondary().lineLimit(0),
                              HStack({review})}).spacing(6));
         }
+    }
+
+    static std::string stars(double v) {
+        const int full = static_cast<int>(v + 0.5);
+        std::string out;
+        for (int n = 1; n <= 5; ++n) out += n <= full ? "★" : "☆";
+        return out;
+    }
+
+    static std::string oneDecimal(double v) {
+        char buf[16];
+        std::snprintf(buf, sizeof buf, "%.1f", v);
+        return buf;
+    }
+
+    void loadReviews(const std::string& source, const std::string& appId, const std::string& uuid) {
+        reviewsHolder.add(loadingState(uikit::i18n::tr("Loading ratings and reviews…")));
+        auto weak = std::weak_ptr<bool>(m_alive);
+        c.backend->call("reviews", Obj().s("source", source).s("app_id", appId).s("uuid", uuid).str(),
+                        [this, weak](bool ok, const Json& d, const std::string&) {
+                            if (weak.expired()) return;
+                            reviewsHolder.clear();
+                            if (!ok) {
+                                reviewsHolder.add(Label(uikit::i18n::tr("Could not load ratings and reviews.")).secondary());
+                                return;
+                            }
+                            if (!d["supported"].boolean()) return;
+                            showReviews(d);
+                        });
+    }
+
+    void showReviews(const Json& d) {
+        reviewsHolder.add(Label("Ratings and reviews").font(TextStyle::Headline).padding(Insets(0, 4)));
+        const long count = static_cast<long>(d["count"].number());
+        std::vector<Element> rows;
+        if (count > 0) {
+            const double avg = d["rating"].number();
+            auto big = VStack({Label(oneDecimal(avg)).verbatim().font(TextStyle::Title1).weight(FontWeight::Bold),
+                               Label(stars(avg)).verbatim().foreground(theme().colors.orange),
+                               Label(uikit::i18n::message("{count} ratings", {{"count", std::to_string(count)}})).secondary().font(TextStyle::Caption)})
+                           .spacing(2).align(Alignment::Center).minWidth(110);
+            std::vector<Element> bars;
+            const auto& hist = d["histogram"].array();
+            long peak = 1;
+            for (const auto& h : hist) peak = std::max(peak, static_cast<long>(h.number()));
+            for (int n = 5; n >= 1; --n) {
+                const long v = static_cast<size_t>(n - 1) < hist.size() ? static_cast<long>(hist[static_cast<size_t>(n - 1)].number()) : 0;
+                const float frac = static_cast<float>(v) / static_cast<float>(peak);
+                auto bar = Canvas([frac](Painter& p, const Rect& r) {
+                    p.fillRoundedRect(r, r.height / 2, theme().colors.fill);
+                    if (frac > 0) p.fillRoundedRect({r.x, r.y, std::max(r.height, r.width * frac), r.height}, r.height / 2, theme().colors.orange);
+                });
+                bar.frame(180, 6);
+                bars.push_back(HStack({Label(std::to_string(n)).verbatim().secondary().font(TextStyle::Caption).minWidth(10), bar,
+                                       Label(std::to_string(v)).verbatim().secondary().font(TextStyle::Caption)})
+                                   .spacing(8).align(Alignment::Center));
+            }
+            rows.push_back(FormRow(HStack({big, VStack(bars).spacing(3)}).spacing(20).align(Alignment::Center)));
+        }
+        const auto& list = d["reviews"].array();
+        for (const auto& r : list) {
+            const std::string author = r["author"].str(), date = r["date"].str(), title = r["title"].str(), text = r["text"].str();
+            const double rate = r["rating"].number();
+            std::vector<Element> head;
+            head.push_back(Label(author.empty() ? uikit::i18n::tr("Anonymous") : author).verbatim().weight(FontWeight::Semibold).lineLimit(1));
+            if (rate > 0) head.push_back(Label(stars(rate)).verbatim().foreground(theme().colors.orange));
+            head.push_back(Spacer());
+            if (!date.empty()) head.push_back(Label(date).verbatim().secondary().font(TextStyle::Caption));
+            auto col = VStack({HStack(head).spacing(8).align(Alignment::Center)}).spacing(3);
+            if (!title.empty()) col.add(Label(title).verbatim().weight(FontWeight::Medium).lineLimit(2));
+            if (!text.empty() && text != title) col.add(Label(text).verbatim().lineLimit(8));
+            rows.push_back(FormRow(col));
+        }
+        if (count == 0 && list.empty()) {
+            rows.push_back(FormRow(Label(uikit::i18n::tr("There are no ratings or reviews for this app yet.")).secondary()));
+        } else if (list.empty()) {
+            rows.push_back(FormRow(Label(uikit::i18n::tr("There are no written reviews yet.")).secondary()));
+        }
+        reviewsHolder.add(ui::section("", rows));
+        reviewsHolder.add(Label(uikit::i18n::message("Source: {source}", {{"source", d["source"].str()}})).verbatim().secondary()
+                              .font(TextStyle::Caption).padding(Insets(0, 4)));
+    }
+
+    /// Larger view of the screenshots with previous / next buttons (and the arrow keys).
+    void showScreenshotViewer(const std::vector<std::string>& paths, size_t start) {
+        auto& win = c.app->createWindow({.title = m_name, .width = 980, .height = 680, .minWidth = 420, .minHeight = 320});
+        Window* w = &win;
+        auto index = std::make_shared<size_t>(start);
+        auto holder = std::make_shared<VStack>(VStack({}));
+        auto counter = std::make_shared<Label>(Label("").verbatim().secondary());
+        auto prev = std::make_shared<Button>(Button(Icon::ChevronLeft));
+        auto next = std::make_shared<Button>(Button(Icon::ChevronRight));
+        auto render = std::make_shared<std::function<void()>>();
+        *render = [=] {
+            holder->clear();
+            if (auto img = ImageData::load(paths[*index], 2000))
+                holder->add(Image(img).contentMode(ContentMode::Fit).flex(1));
+            counter->setText(std::to_string(*index + 1) + " / " + std::to_string(paths.size()));
+            prev->setDisabled(*index == 0);
+            next->setDisabled(*index + 1 >= paths.size());
+        };
+        auto go = [index, render, n = paths.size()](int delta) {
+            const long v = static_cast<long>(*index) + delta;
+            if (v < 0 || v >= static_cast<long>(n)) return;
+            *index = static_cast<size_t>(v);
+            (*render)();
+        };
+        prev->onClick([go] { go(-1); });
+        next->onClick([go] { go(1); });
+        win.onKey([go, w](const KeyEvent& e) {
+            if (e.key == Key::Left) return go(-1), true;
+            if (e.key == Key::Right) return go(1), true;
+            if (e.key == Key::Escape) return w->close(), true;
+            return false;
+        });
+        if (paths.size() < 2) {
+            prev->setHidden(true);
+            next->setHidden(true);
+        }
+        win.setContent(VStack({holder->flex(1), HStack({Spacer(), *prev, *counter, *next, Spacer()}).spacing(12).align(Alignment::Center)})
+                           .spacing(10).padding(14));
+        (*render)();
     }
 
     void onAction(const std::string& source, bool appimage, const std::string& name) {
@@ -295,6 +432,7 @@ private:
     Element root;
     Button actionBtn{"Get"};
     Label readmeLabel{""};
+    VStack reviewsHolder{{}};
 };
 
 }  // namespace

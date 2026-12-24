@@ -15,6 +15,7 @@ namespace {
 
 struct Result {
     std::string name, display, desc, source, icon, identifier;
+    int rank = 0;
 };
 
 Result parseResult(const Json& j) {
@@ -52,6 +53,8 @@ public:
         m_text = q;
         if (q.empty()) {
             ++m_gen;
+            if (m_call) m_call->cancel();
+            m_searching = false;
             m_query.clear();
             showSuggestions();
             return;
@@ -60,17 +63,30 @@ public:
         m_filter.clear();
         const long gen = ++m_gen;
         if (m_call) m_call->cancel();
+        m_results.clear();
+        m_error.clear();
+        m_searching = true;
         body.clear();
         body.add(loadingState(uikit::i18n::tr("Searching…")));
-        m_call = c.backend->call("search", Obj().s("query", q).str(),
-                                 [this, gen](bool ok, const Json& data, const std::string& err) {
-                                     if (gen != m_gen) return;
-                                     m_results.clear();
-                                     if (ok)
-                                         for (const auto& j : data.array()) m_results.push_back(parseResult(j));
-                                     m_error = ok ? std::string() : err;
-                                     showResults();
-                                 });
+        // Rows are shown as each source answers; the call ends when the slowest one is done.
+        Handlers h;
+        h.item = [this, gen](const Json& data) {
+            if (gen != m_gen) return;
+            for (const auto& j : data["batch"].array()) {
+                Result r = parseResult(j);
+                r.rank = static_cast<int>(j["rank"].number());
+                m_results.push_back(std::move(r));
+            }
+            std::stable_sort(m_results.begin(), m_results.end(), [](const Result& a, const Result& b) { return a.rank < b.rank; });
+            showResults();
+        };
+        h.done = [this, gen](bool ok, const Json&, const std::string& err) {
+            if (gen != m_gen) return;
+            m_searching = false;
+            m_error = ok ? std::string() : err;
+            showResults();
+        };
+        m_call = c.backend->call("search", Obj().s("query", q).str(), std::move(h));
     }
 
 private:
@@ -111,12 +127,15 @@ private:
             rows.push_back(resultRow(r));
             if (rows.size() >= 150) break;
         }
-        if (!m_error.empty() && rows.empty()) {
+        if (rows.empty() && m_searching) {
+            body.add(loadingState(uikit::i18n::tr("Searching…")));
+        } else if (!m_error.empty() && rows.empty()) {
             body.add(emptyState(Icon::Info, uikit::i18n::tr("Search failed"), m_error == "backend_down" ? uikit::i18n::tr("The AppInstall service is not running.") : m_error));
         } else if (rows.empty()) {
             body.add(emptyState(Icon::Magnifier, uikit::i18n::tr("No results"), uikit::i18n::tr("Try another name, or ask Google AI Mode above.")));
         } else {
             body.add(ui::section(uikit::i18n::tr("Results"), rows));
+            if (m_searching) body.add(loadingState(uikit::i18n::tr("Searching…")));
         }
     }
 
@@ -213,6 +232,7 @@ private:
     std::vector<Section> m_sections;
     std::shared_ptr<Call> m_call;
     long m_gen = 0;
+    bool m_searching = false;
     bool m_recsRequested = false;
 };
 

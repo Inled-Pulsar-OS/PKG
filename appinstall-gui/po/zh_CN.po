@@ -91,7 +91,7 @@ msgstr "整个系统（可能需要很长时间）"
 msgid "Pick the folder you want to scan"
 msgstr "选择要扫描的文件夹"
 
-#: antivirus_page.cpp:64 main.cpp:148
+#: antivirus_page.cpp:64
 msgid "installed"
 msgstr "已安装"
 
@@ -275,155 +275,187 @@ msgstr "系统"
 msgid "Extension"
 msgstr "扩展"
 
-#: context.hpp:45 main.cpp:144
+#: context.hpp:45
 msgid "store"
 msgstr "商店"
 
-#: details_page.cpp:63
+#: details_page.cpp:66
 msgid "Loading package information…"
 msgstr "正在加载软件包信息…"
 
-#: details_page.cpp:71
+#: details_page.cpp:74
 msgid "Package information is not available"
 msgstr "无法获取软件包信息"
 
-#: details_page.cpp:72 installed_page.cpp:73 repos_page.cpp:55
-#: store_page.cpp:115
+#: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
+#: store_page.cpp:133
 msgid "The AppInstall service is not running."
 msgstr "AppInstall 服务未运行。"
 
-#: details_page.cpp:73
+#: details_page.cpp:76
 msgid "I could not read this package."
 msgstr "无法读取此软件包。"
 
-#: details_page.cpp:102
+#: details_page.cpp:105
 msgid "Verified author"
 msgstr "已验证的作者"
 
-#: details_page.cpp:105
+#: details_page.cpp:108
 msgid "Compatible with your GNOME version"
 msgstr "与你的 GNOME 版本兼容"
 
-#: details_page.cpp:105
+#: details_page.cpp:108
 msgid "Version not verified for your GNOME"
 msgstr "此版本未针对你的 GNOME 验证"
 
-#: details_page.cpp:111 details_page.cpp:284 extensions_page.cpp:123
+#: details_page.cpp:114 details_page.cpp:421 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr "获取"
 
-#: details_page.cpp:111 details_page.cpp:189 details_page.cpp:284
+#: details_page.cpp:114 details_page.cpp:204 details_page.cpp:421
 #: dialogs.cpp:100
 msgid "Install"
 msgstr "安装"
 
-#: details_page.cpp:111 details_page.cpp:222 details_page.cpp:284
+#: details_page.cpp:114 details_page.cpp:359 details_page.cpp:421
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr "卸载"
 
-#: details_page.cpp:126 details_page.cpp:201
+#: details_page.cpp:129 details_page.cpp:216
 msgid "Format"
 msgstr "格式"
 
-#: details_page.cpp:127 details_page.cpp:128
+#: details_page.cpp:130 details_page.cpp:131
 msgid "Downloads"
 msgstr "下载量"
 
-#: details_page.cpp:131
+#: details_page.cpp:134
 msgid "Security"
 msgstr "安全"
 
-#: details_page.cpp:133
+#: details_page.cpp:136
 msgid "Developer"
 msgstr "开发者"
 
-#: details_page.cpp:152
+#: details_page.cpp:160
 msgid "Screenshots and demo"
 msgstr "截图和演示"
 
-#: details_page.cpp:159
+#: details_page.cpp:174
 msgid "Information"
 msgstr "信息"
 
-#: details_page.cpp:165
+#: details_page.cpp:180
 msgid "Security audit"
 msgstr "安全审计"
 
-#: details_page.cpp:170
+#: details_page.cpp:185
 msgid "Loading README…"
 msgstr "正在加载 README…"
 
-#: details_page.cpp:171
+#: details_page.cpp:186
 msgid "README"
 msgstr "README"
 
-#: details_page.cpp:175
+#: details_page.cpp:190
 msgid "Could not load README: {error}"
 msgstr "无法加载 README：{error}"
 
-#: details_page.cpp:189
+#: details_page.cpp:204
 msgid "Reinstall"
 msgstr "重新安装"
 
-#: details_page.cpp:193
+#: details_page.cpp:208
 msgid "Plugins and extensions"
 msgstr "插件和扩展"
 
-#: details_page.cpp:200
+#: details_page.cpp:215
 msgid "Installed size"
 msgstr "安装后大小"
 
-#: details_page.cpp:202
+#: details_page.cpp:217
 msgid "Dependencies"
 msgstr "依赖项"
 
-#: details_page.cpp:202
+#: details_page.cpp:217
 msgid "None"
 msgstr "无"
 
-#: details_page.cpp:203
+#: details_page.cpp:218
 msgid "Technical details"
 msgstr "技术详情"
 
-#: details_page.cpp:207
+#: details_page.cpp:222
 msgid "Review PKGBUILD…"
 msgstr "查看 PKGBUILD…"
 
-#: details_page.cpp:208
+#: details_page.cpp:223
 msgid "PKGBUILD"
 msgstr "PKGBUILD"
 
-#: details_page.cpp:209
+#: details_page.cpp:224
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr "此软件包从 AUR 构建。安装前请检查 PKGBUILD：其中的任何内容都将以你的权限运行。"
 
-#: details_page.cpp:221 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:244
+msgid "Loading ratings and reviews…"
+msgstr "正在加载评分和评论…"
+
+#: details_page.cpp:251
+msgid "Could not load ratings and reviews."
+msgstr "无法加载评分和评论。"
+
+#: details_page.cpp:260
+msgid "Ratings and reviews"
+msgstr "评分和评论"
+
+#: details_page.cpp:267
+msgid "{count} ratings"
+msgstr "{count} 个评分"
+
+#: details_page.cpp:292
+msgid "Anonymous"
+msgstr "匿名"
+
+#: details_page.cpp:302
+msgid "There are no ratings or reviews for this app yet."
+msgstr "此应用还没有评分或评论。"
+
+#: details_page.cpp:304
+msgid "There are no written reviews yet."
+msgstr "还没有文字评论。"
+
+#: details_page.cpp:307
+msgid "Source: {source}"
+msgstr "来源：{source}"
+
+#: details_page.cpp:358 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr "卸载 {name}？"
 
-#: details_page.cpp:222 installed_page.cpp:99
+#: details_page.cpp:359 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr "应用及其软件包将从系统中移除。"
 
-#: details_page.cpp:239 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:203
+#: details_page.cpp:376 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:220
 msgid "Installing {name}…"
 msgstr "正在安装 {name}…"
 
-#: details_page.cpp:252 installed_page.cpp:130
+#: details_page.cpp:389 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr "正在卸载 {name}…"
 
-#: details_page.cpp:265
+#: details_page.cpp:402
 msgid "Installing plugin {name}…"
 msgstr "正在安装插件 {name}…"
 
-#: details_page.cpp:274
+#: details_page.cpp:411
 msgid "Could not read the PKGBUILD"
 msgstr "无法读取 PKGBUILD"
 
-#: details_page.cpp:274
+#: details_page.cpp:411
 msgid "The AUR did not return it."
 msgstr "AUR 未返回该文件。"
 
@@ -503,7 +535,7 @@ msgstr "保存"
 msgid "Choose which source appears first in search results."
 msgstr "选择哪个来源优先显示在搜索结果中。"
 
-#: dialogs.cpp:155 main.cpp:174
+#: dialogs.cpp:155 main.cpp:187
 msgid "About AppInstall"
 msgstr "关于 AppInstall"
 
@@ -515,7 +547,7 @@ msgstr "关闭"
 msgid "GitHub"
 msgstr "GitHub"
 
-#: dialogs.cpp:159 main.cpp:173
+#: dialogs.cpp:159 main.cpp:186
 msgid "Report an issue"
 msgstr "报告问题"
 
@@ -707,75 +739,75 @@ msgstr "没有与该名称匹配的已安装应用。"
 msgid "Show more"
 msgstr "显示更多"
 
-#: main.cpp:79
+#: main.cpp:82
 msgid "GNOME Extensions"
 msgstr "GNOME 扩展"
 
-#: main.cpp:79 repos_page.cpp:28
+#: main.cpp:82 repos_page.cpp:28
 msgid "Repos"
 msgstr "仓库"
 
-#: main.cpp:79
+#: main.cpp:82
 msgid "Search"
 msgstr "搜索"
 
-#: main.cpp:80
-msgid "Cleanup"
-msgstr "清理"
-
-#: main.cpp:80
-msgid "Installed apps"
-msgstr "已安装应用"
-
-#: main.cpp:80
-msgid "Updates"
-msgstr "更新"
-
-#: main.cpp:81
-msgid "Antivirus"
-msgstr "杀毒"
-
-#: main.cpp:129
-msgid "AppInstall could not start"
-msgstr "无法启动 AppInstall"
-
-#: main.cpp:130
-msgid "The AppInstall service is not available. Reinstall the appinstall package."
-msgstr "AppInstall 服务不可用。请重新安装 appinstall 软件包。"
-
-#: main.cpp:145
-msgid "repos"
-msgstr "仓库"
-
-#: main.cpp:146
+#: main.cpp:82
 msgid "extensions"
 msgstr "扩展"
 
-#: main.cpp:149
-msgid "updates"
+#: main.cpp:82
+msgid "repos"
+msgstr "仓库"
+
+#: main.cpp:83
+msgid "Cleanup"
+msgstr "清理"
+
+#: main.cpp:83
+msgid "Installed apps"
+msgstr "已安装应用"
+
+#: main.cpp:83
+msgid "Updates"
 msgstr "更新"
 
-#: main.cpp:150
+#: main.cpp:83
 msgid "cleanup"
 msgstr "清理"
 
-#: main.cpp:151
+#: main.cpp:83
+msgid "updates"
+msgstr "更新"
+
+#: main.cpp:84
+msgid "Antivirus"
+msgstr "杀毒"
+
+#: main.cpp:84
 msgid "antivirus"
 msgstr "杀毒"
 
-#: main.cpp:156
+#: main.cpp:133
+msgid "AppInstall could not start"
+msgstr "无法启动 AppInstall"
+
+#: main.cpp:134
+msgid "The AppInstall service is not available. Reinstall the appinstall package."
+msgstr "AppInstall 服务不可用。请重新安装 appinstall 软件包。"
+
+#: main.cpp:169
 msgid "Menu"
 msgstr "菜单"
 
-#: main.cpp:166
+#: main.cpp:179
 msgid "Search priority…"
 msgstr "搜索优先级…"
 
-#: main.cpp:167
+#: main.cpp:180
 msgid "Check for AppInstall updates"
 msgstr "检查 AppInstall 更新"
 
-#: main.cpp:172 store_page.cpp:143
+#: main.cpp:185 store_page.cpp:162
 msgid "Create PWA…"
 msgstr "创建 PWA…"
 
@@ -847,75 +879,75 @@ msgstr "无法加载目录"
 msgid "No package in your repos matches that search."
 msgstr "你的仓库中没有匹配此搜索的软件包。"
 
-#: store_page.cpp:35
+#: store_page.cpp:36
 msgid "Search apps, extensions and packages…"
 msgstr "搜索应用、扩展和软件包…"
 
-#: store_page.cpp:64
+#: store_page.cpp:70 store_page.cpp:131 store_page.cpp:138
 msgid "Searching…"
 msgstr "正在搜索…"
 
-#: store_page.cpp:79
+#: store_page.cpp:95
 msgid "Search with Google AI Mode"
 msgstr "使用 Google AI 模式搜索"
 
-#: store_page.cpp:80
+#: store_page.cpp:96
 msgid "Describe what you need and let the AI suggest packages."
 msgstr "描述你的需求，让 AI 推荐软件包。"
 
-#: store_page.cpp:103
+#: store_page.cpp:119
 msgid "All"
 msgstr "全部"
 
-#: store_page.cpp:115
+#: store_page.cpp:133
 msgid "Search failed"
 msgstr "搜索失败"
 
-#: store_page.cpp:117
+#: store_page.cpp:135
 msgid "No results"
 msgstr "无结果"
 
-#: store_page.cpp:117
+#: store_page.cpp:135
 msgid "Try another name, or ask Google AI Mode above."
 msgstr "试试其他名称，或在上方询问 Google AI 模式。"
 
-#: store_page.cpp:119
+#: store_page.cpp:137
 msgid "Results"
 msgstr "结果"
 
-#: store_page.cpp:138
+#: store_page.cpp:157
 msgid "Select file…"
 msgstr "选择文件…"
 
-#: store_page.cpp:139
+#: store_page.cpp:158
 msgid "Packages"
 msgstr "软件包"
 
-#: store_page.cpp:144
+#: store_page.cpp:163
 msgid "Do you have a local package file?"
 msgstr "你有本地软件包文件吗？"
 
-#: store_page.cpp:145
+#: store_page.cpp:164
 msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
 msgstr "安装 .deb、.rpm、.pkg.tar.zst 或 AppImage 文件，或将网站变成应用。"
 
-#: store_page.cpp:150
+#: store_page.cpp:169
 msgid "Suggested apps could not be loaded"
 msgstr "无法加载推荐应用"
 
-#: store_page.cpp:151
+#: store_page.cpp:170
 msgid "Without an internet connection you can only install local packages."
 msgstr "没有网络连接时，只能安装本地软件包。"
 
-#: store_page.cpp:155
+#: store_page.cpp:174
 msgid "Loading suggestions…"
 msgstr "正在加载推荐…"
 
-#: ui.cpp:493
+#: ui.cpp:479
 msgid "No Results"
 msgstr "无结果"
 
-#: ui.cpp:503
+#: ui.cpp:489
 msgid "OK"
 msgstr "确定"
 

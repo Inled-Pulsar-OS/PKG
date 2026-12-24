@@ -12,6 +12,7 @@
 #include "page.hpp"
 
 #include <uikit/uikit.hpp>
+#include <uikit/app_icons.hpp>
 
 #include <filesystem>
 #include <map>
@@ -73,6 +74,8 @@ int main(int argc, char** argv) {
     Label titleLabel("AppInstall");
     Button backButton(Icon::ChevronLeft);
     std::shared_ptr<Element> content;
+    bool backVisible = false;
+    std::function<void()> refreshToolbar;  // the back button (and its capsule) exists only when it can be used
 
     auto titleFor = [](const std::string& id) -> std::string {
         static const std::map<std::string, std::string> titles = {
@@ -96,8 +99,9 @@ int main(int argc, char** argv) {
         previous.clear();
         setHolder(it->second->view());
         titleLabel.setText(titleFor(id));
-        window.setTitle(titleFor(id) + " — AppInstall");
-        backButton.setDisabled(true);
+        window.setTitle(titleFor(id) + " - AppInstall");
+        backVisible = false;
+        if (refreshToolbar) refreshToolbar();
         sidebar.selection(id);
         it->second->onShow();
     };
@@ -108,10 +112,10 @@ int main(int argc, char** argv) {
         details = ai::makeDetailsPage(ctx, identifier, local);
         setHolder(details->view());
         titleLabel.setText(identifier.rfind('/', 0) == 0 ? std::filesystem::path(identifier).filename().string() : identifier);
-        backButton.setDisabled(false);
+        backVisible = true;
+        if (refreshToolbar) refreshToolbar();
     };
-    backButton.onClick([&] { show(previous.empty() ? "store" : previous); });
-    backButton.setDisabled(true);
+    backButton.onClick([&] { app.post([&] { show(previous.empty() ? "store" : previous); }); });
 
     backend.call("init", "{}", [&](bool ok, const ai::Json& d, const std::string& err) {
         if (ok) {
@@ -140,15 +144,24 @@ int main(int argc, char** argv) {
         pages["cleanup"] = ai::makeCleanupPage(ctx);
         pages["antivirus"] = ai::makeAntivirusPage(ctx);
 
+        // Each section gets a coloured tile with a glyph that says what is inside it.
+        auto sect = [](const char* id, Icon icon, const char* title, std::uint32_t tint, const char* symbolic = nullptr) {
+            SidebarItem it(id, icon, title);
+            it.withTile(Color::hex(tint));
+            if (symbolic)
+                if (auto img = uikit::themedIconTinted(symbolic, 40, 0xFFFFFF)) it.image = img;
+            return it;
+        };
         std::vector<SidebarItem> items;
-        items.push_back(SidebarItem("store", Icon::Magnifier, "Search"));
-        items.push_back(SidebarItem("repos", Icon::Cloud, "Repos"));
-        if (ctx.info.gnome) items.push_back(SidebarItem("extensions", Icon::Bolt, "GNOME Extensions"));
+        items.push_back(sect("store", Icon::Magnifier, "Search", 0x0A84FF));
+        items.push_back(sect("repos", Icon::Library, "Repos", 0x5E5CE6));
+        if (ctx.info.gnome)
+            items.push_back(sect("extensions", Icon::Grid, "GNOME Extensions", 0xAF52DE, "application-x-addon-symbolic"));
         items.push_back(SidebarItem::header(""));
-        items.push_back(SidebarItem("installed", Icon::List, "Installed apps"));
-        items.push_back(SidebarItem("updates", Icon::ArrowDownCircle, "Updates"));
-        items.push_back(SidebarItem("cleanup", Icon::Trash, "Cleanup"));
-        items.push_back(SidebarItem("antivirus", Icon::Shield, "Antivirus"));
+        items.push_back(sect("installed", Icon::HardDrive, "Installed apps", 0x30B0C7));
+        items.push_back(sect("updates", Icon::ArrowDownCircle, "Updates", 0x34C759));
+        items.push_back(sect("cleanup", Icon::Trash, "Cleanup", 0xFF9F0A));
+        items.push_back(sect("antivirus", Icon::Shield, "Antivirus", 0xFF3B30));
         sidebar.setItems(std::move(items));
         sidebar.onSelect([&](const std::string& id) { show(id); });
 
@@ -177,7 +190,11 @@ int main(int argc, char** argv) {
             pop.show(menuAnchor);
         });
         ctx.anchorEl = menuBtn;
-        window.setToolbar(Toolbar({ToolbarGroup({backButton}), Spacer(), menuBtn}));
+        refreshToolbar = [&window, &backButton, &backVisible, menuBtn] {
+            if (backVisible) window.setToolbar(Toolbar({ToolbarGroup({backButton}), Spacer(), menuBtn}));
+            else window.setToolbar(Toolbar({Spacer(), menuBtn}));
+        };
+        refreshToolbar();
 
         auto split = SplitView(sidebar, VStack({holder.flex(1), ops.view()}).spacing(0)).sidebarWidth(230).sidebarLimits(190, 320);
         window.setContent(split);
