@@ -51,7 +51,8 @@ MANUAL_UPLOAD_ONLY=()
 # Packages excluded from the automatic "all" build because they are not ready
 # for release or managed in their own standalone repository (appinstall).
 # They can still be built explicitly by name.
-EXCLUDED_PACKAGES=("pulsaros-island" "appinstall")
+# nautilus: Finder replaces it; never built or shipped.
+EXCLUDED_PACKAGES=("pulsaros-island" "appinstall" "nautilus")
 
 is_manual_upload_only() {
     local name="$1"
