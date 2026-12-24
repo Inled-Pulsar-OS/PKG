@@ -47,3 +47,8 @@ cmake --build /tmp/opencode/build --target finder -j4
 - Pruebas por captura: `UIKIT_DEMO="select:<nombre>,quicklook"` (o `columns,select:<nombre>`) +
   `UIKIT_SCREENSHOT=...`. Hook solo de pruebas: `FINDER_TEST_WHEEL=<n>` envía n muescas de rueda al
   preview PDF abierto y escribe en stderr `FINDER_TEST wheel notches=... moved=... px`.
+  `FINDER_TEST_EXTRACT=1` pulsa «Extraer» solo en el preview de un archivo comprimido.
+- Quick Look: GIF/WebP/APNG animados se decodifican con FFmpeg (`animated_image.cpp`, tope ~192 MB, resize a
+  960 px) y se reproducen sobre un único `ImageData`; los archivos comprimidos se listan y extraen con libarchive
+  (`archive_preview.cpp`, nombres sin flag UTF-8 se leen como CP437); todas las previews asíncronas muestran el
+  spinner de `spinner.cpp` mientras cargan.

@@ -4,11 +4,14 @@
 
 #include <uikit/uikit.hpp>
 
+#include <atomic>
 #include <functional>
 #include <memory>
 #include <string>
 #include <vector>
 
+#include "animated_image.hpp"
+#include "archive_preview.hpp"
 #include "browser.hpp"
 #include <uikit/media_player.hpp>
 
@@ -99,6 +102,18 @@ protected:
 
 private:
     void updateVideoFrame();
+    void updateAnimation();
+    void resetLoadState();
+    void beginJob();   // a background read starts: the spinner shows
+    void finishJob();  // …ends: the spinner stops, and 'unavailable' shows if nothing arrived
+    void startAnimation();
+    void startArchiveListing();
+    void startExtraction();
+    struct ArchiveLayout {
+        uikit::Rect summary, list, extract, status;
+    };
+    [[nodiscard]] ArchiveLayout archiveLayout() const;
+    [[nodiscard]] float archiveMaxScroll() const;
     // PDF pages stacked in a column: page tops/heights in content coordinates.
     struct PdfLayout {
         std::vector<float> top, height;
@@ -149,7 +164,28 @@ private:
     std::vector<std::shared_ptr<uikit::ImageData>> m_pdfPages;
     std::string m_pdfTempDir;
 
+    // Something is being read in the background (image, PDF page, archive listing…): the spinner shows until it lands.
+    bool m_loading = false;
+    bool m_loadFailed = false;
+    int m_pendingJobs = 0;
+    std::shared_ptr<std::atomic<bool>> m_cancel = std::make_shared<std::atomic<bool>>(false);
+
+    // Animated picture (GIF, animated WebP, APNG): the frames play on one image whose pixels are replaced.
+    std::shared_ptr<AnimatedImage> m_anim;
+    std::shared_ptr<uikit::ImageData> m_animImage;
+    std::size_t m_animFrame = 0;
+    double m_animNext = -1.0;
+
+    // Archive: the contents list and the Extract button.
+    enum class ExtractState : std::uint8_t { Idle, Running, Done, Failed };
+    bool m_isArchive = false;
+    std::shared_ptr<ArchiveListing> m_archive;
+    ExtractState m_extractState = ExtractState::Idle;
+    std::string m_extractMessage;
+    bool m_hoverExtract = false;
+
     bool m_isVideo = false;
+    bool m_videoFinished = false;  // played to the end: the clock stops and the button replays
     bool m_loaded = false;  // the current entry's player/pages exist (cleared by willDismiss)
     bool m_videoPaused = false;
     float m_videoHoverX = -1.0f;

@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit, pulsar-thumbnailer, libglib2.0-0, libavformat61, libwebp7, libc6, libstdc++6, hicolor-icon-theme, xdg-utils, zip, unzip, python3, python3-gi
+Depends: pulsar-uikit, pulsar-thumbnailer, libglib2.0-0, libavformat61, libwebp7, libarchive13t64, libc6, libstdc++6, hicolor-icon-theme, xdg-utils, zip, unzip, python3, python3-gi
 Recommends: libvulkan1, ffmpeg, poppler-utils
 Suggests: pulsaros-flydrop
 Replaces: nautilus, gnome-session-common

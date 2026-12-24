@@ -60,7 +60,7 @@ apt-get install -y --no-install-recommends \
     python3 gettext xz-utils zstd unzip zip libarchive-tools libglib2.0-bin rsync imagemagick librsvg2-bin \
     libsdl3-dev libsdl3-ttf-dev libfreetype-dev libfontconfig-dev libdbus-1-dev \
     libwayland-dev wayland-protocols libgl-dev libegl-dev libvulkan-dev glslang-tools \
-    libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libwebp-dev \
+    libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libwebp-dev libarchive-dev \
     libglib2.0-dev libgdk-pixbuf-2.0-dev libgtk-4-dev libpango1.0-dev libcairo2-dev libpoppler-glib-dev libadwaita-1-dev libgraphene-1.0-dev \
     librsvg2-dev libheif-dev libjxl-dev libraw-dev libzip-dev libxml2-dev \
     cargo-web rustc-web

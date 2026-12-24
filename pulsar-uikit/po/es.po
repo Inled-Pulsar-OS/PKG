@@ -394,7 +394,7 @@ msgstr "Otras aplicaciones"
 
 #: archive_preview.cpp:269 panels.cpp:1015
 msgid "This archive is password protected."
-msgstr ""
+msgstr "Este archivo comprimido está protegido con contraseña."
 
 #: archive_preview.hpp:40
 msgid "Photos"
@@ -2381,16 +2381,12 @@ msgid "This file can't be played. It may be damaged or in an unsupported format.
 msgstr "Este archivo no se puede reproducir. Puede estar dañado o en un formato no compatible."
 
 #: panels.cpp:527
-#, fuzzy
-#| msgid "Extract to…"
 msgid "Extracted to “%1”"
-msgstr "Extraer en…"
+msgstr "Extraído en “%1”"
 
 #: panels.cpp:531
-#, fuzzy
-#| msgid "Couldn't set the time"
 msgid "Couldn't extract this archive."
-msgstr "No se pudo establecer la hora"
+msgstr "No se pudo extraer este archivo comprimido."
 
 #: panels.cpp:854
 msgid "Mono"
@@ -2409,34 +2405,24 @@ msgid "Page %1 of %2"
 msgstr "Página %1 de %2"
 
 #: panels.cpp:949
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This PDF can't be previewed."
-msgstr "Este archivo no se puede reproducir."
+msgstr "No se puede previsualizar este PDF."
 
 #: panels.cpp:965
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This archive can't be read."
-msgstr "Este archivo no se puede reproducir."
+msgstr "No se puede leer este archivo comprimido."
 
 #: panels.cpp:1004
-#, fuzzy
-#| msgid "items"
 msgid "%1 more items"
-msgstr "elementos"
+msgstr "%1 elementos más"
 
 #: panels.cpp:1026
-#, fuzzy
-#| msgid "Extract Here"
 msgid "Extract"
-msgstr "Descomprimir aquí"
+msgstr "Extraer"
 
 #: panels.cpp:1065
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This file can't be previewed."
-msgstr "Este archivo no se puede reproducir."
+msgstr "No se puede previsualizar este archivo."
 
 #: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"

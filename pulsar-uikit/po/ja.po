@@ -393,7 +393,7 @@ msgstr "その他のアプリケーション"
 
 #: archive_preview.cpp:269 panels.cpp:1015
 msgid "This archive is password protected."
-msgstr ""
+msgstr "このアーカイブはパスワードで保護されています。"
 
 #: archive_preview.hpp:40
 msgid "Photos"
@@ -2380,16 +2380,12 @@ msgid "This file can't be played. It may be damaged or in an unsupported format.
 msgstr "このファイルは再生できません。破損しているか、非対応の形式の可能性があります。"
 
 #: panels.cpp:527
-#, fuzzy
-#| msgid "Extract to…"
 msgid "Extracted to “%1”"
-msgstr "展開先を選択…"
+msgstr "“%1” に展開しました"
 
 #: panels.cpp:531
-#, fuzzy
-#| msgid "Couldn't set the time"
 msgid "Couldn't extract this archive."
-msgstr "時刻を設定できませんでした"
+msgstr "このアーカイブを展開できませんでした。"
 
 #: panels.cpp:854
 msgid "Mono"
@@ -2408,34 +2404,24 @@ msgid "Page %1 of %2"
 msgstr "%2ページ中%1ページ"
 
 #: panels.cpp:949
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This PDF can't be previewed."
-msgstr "このファイルは再生できません。"
+msgstr "このPDFをプレビューできません。"
 
 #: panels.cpp:965
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This archive can't be read."
-msgstr "このファイルは再生できません。"
+msgstr "このアーカイブを読み込めません。"
 
 #: panels.cpp:1004
-#, fuzzy
-#| msgid "items"
 msgid "%1 more items"
-msgstr "項目"
+msgstr "ほか %1 件の項目"
 
 #: panels.cpp:1026
-#, fuzzy
-#| msgid "Extract Here"
 msgid "Extract"
-msgstr "ここに展開"
+msgstr "展開"
 
 #: panels.cpp:1065
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This file can't be previewed."
-msgstr "このファイルは再生できません。"
+msgstr "このファイルをプレビューできません。"
 
 #: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"

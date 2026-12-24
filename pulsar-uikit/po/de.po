@@ -393,7 +393,7 @@ msgstr "Andere Apps"
 
 #: archive_preview.cpp:269 panels.cpp:1015
 msgid "This archive is password protected."
-msgstr ""
+msgstr "Dieses Archiv ist passwortgeschützt."
 
 #: archive_preview.hpp:40
 msgid "Photos"
@@ -2380,16 +2380,12 @@ msgid "This file can't be played. It may be damaged or in an unsupported format.
 msgstr "Diese Datei kann nicht wiedergegeben werden. Sie ist möglicherweise beschädigt oder hat ein nicht unterstütztes Format."
 
 #: panels.cpp:527
-#, fuzzy
-#| msgid "Extract to…"
 msgid "Extracted to “%1”"
-msgstr "Entpacken nach …"
+msgstr "Entpackt nach „%1“"
 
 #: panels.cpp:531
-#, fuzzy
-#| msgid "Couldn't set the time"
 msgid "Couldn't extract this archive."
-msgstr "Die Uhrzeit konnte nicht eingestellt werden"
+msgstr "Dieses Archiv konnte nicht entpackt werden."
 
 #: panels.cpp:854
 msgid "Mono"
@@ -2408,34 +2404,24 @@ msgid "Page %1 of %2"
 msgstr "Seite %1 von %2"
 
 #: panels.cpp:949
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This PDF can't be previewed."
-msgstr "Diese Datei kann nicht wiedergegeben werden."
+msgstr "Für dieses PDF ist keine Vorschau möglich."
 
 #: panels.cpp:965
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This archive can't be read."
-msgstr "Diese Datei kann nicht wiedergegeben werden."
+msgstr "Dieses Archiv kann nicht gelesen werden."
 
 #: panels.cpp:1004
-#, fuzzy
-#| msgid "items"
 msgid "%1 more items"
-msgstr "Objekte"
+msgstr "%1 weitere Objekte"
 
 #: panels.cpp:1026
-#, fuzzy
-#| msgid "Extract Here"
 msgid "Extract"
-msgstr "Hier entpacken"
+msgstr "Entpacken"
 
 #: panels.cpp:1065
-#, fuzzy
-#| msgid "This file can't be played."
 msgid "This file can't be previewed."
-msgstr "Diese Datei kann nicht wiedergegeben werden."
+msgstr "Für diese Datei ist keine Vorschau möglich."
 
 #: panels_circle.cpp:57 panels_circle.cpp:75
 msgid "Text recognition languages"

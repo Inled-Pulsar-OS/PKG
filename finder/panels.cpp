@@ -12,6 +12,7 @@
 #include <uikit/i18n.hpp>
 
 #include "file_icons.hpp"
+#include "spinner.hpp"
 
 namespace fs = std::filesystem;
 using namespace uikit;
@@ -204,7 +205,40 @@ static std::string shellEscape(const std::string& s) {
 QuickLookView::QuickLookView(std::shared_ptr<Browser> browser)
     : CenteredPanel(Material::Popover), m_browser(std::move(browser)) {}
 
+void QuickLookView::resetLoadState() {
+    m_cancel->store(true);  // background work for the previous file stops; its results are ignored anyway
+    m_cancel = std::make_shared<std::atomic<bool>>(false);
+    m_loading = m_loadFailed = false;
+    m_pendingJobs = 0;
+    m_anim.reset();
+    m_animImage.reset();
+    m_animFrame = 0;
+    m_animNext = -1.0;
+    m_isArchive = false;
+    m_archive.reset();
+    m_extractState = ExtractState::Idle;
+    m_extractMessage.clear();
+    m_hoverExtract = false;
+    m_videoFinished = false;
+}
+
+void QuickLookView::beginJob() {
+    ++m_pendingJobs;
+    m_loading = true;
+    m_loadFailed = false;
+    requestAnimationFrame();
+}
+
+void QuickLookView::finishJob() {
+    m_pendingJobs = std::max(0, m_pendingJobs - 1);
+    m_loading = m_pendingJobs > 0;
+    if (!m_loading && !m_image && !m_animImage && m_pdfPages.empty() && !m_archive) m_loadFailed = true;
+    invalidateLayout();
+    invalidate();
+}
+
 void QuickLookView::willDismiss() {
+    resetLoadState();
     m_loaded = false;  // reopening the same file must set the player up again (it is torn down below)
     if (m_player) {
         m_player->pause();
@@ -243,6 +277,7 @@ void QuickLookView::setEntry(const FileEntry& e) {
     m_videoTextures[1].reset();
     m_shownFrame = {};
     m_prevFrame = {};
+    resetLoadState();
     m_isVideo = false;
     m_videoPaused = false;
     m_isAudio = false;
@@ -284,12 +319,14 @@ void QuickLookView::setEntry(const FileEntry& e) {
         }
     } else if (e.kind == FileKind::Pdf) {
         m_isPdf = true;
+        beginJob();  // the pdftoppm pages
         if (m_browser->previews) {
             std::weak_ptr<Widget> weak = weak_from_this();
             m_browser->previews->loadLarge(e.path, 1600, [this, weak, path = e.path](std::shared_ptr<ImageData> img) {
                 if (!weak.lock() || m_entry.path != path) return;
                 if (m_pdfPages.empty() && img) {
                     m_pdfPages.push_back(img);
+                    invalidateLayout();
                     invalidate();
                 }
             });
@@ -335,10 +372,17 @@ void QuickLookView::setEntry(const FileEntry& e) {
                 std::string cmd1 = "pdftoppm -png -r 110 -f 1 -l 5 " + escPdf + " " + escOut + " 2>/dev/null";
                 (void)std::system(cmd1.c_str());
                 auto initialPages = loadPages();
-                if (!initialPages.empty()) {
+                if (initialPages.empty()) {
+                    // pdftoppm produced nothing (damaged, password protected, or not installed): stop the spinner.
+                    App::current().post([this, weak, pdfPath] {
+                        if (!weak.lock() || m_entry.path != pdfPath) return;
+                        finishJob();
+                    });
+                } else {
                     App::current().post([this, weak, pages = std::move(initialPages), pdfPath] {
                         if (!weak.lock() || m_entry.path != pdfPath) return;
                         m_pdfPages = std::move(pages);
+                        finishJob();
                         invalidateLayout();
                         invalidate();
                     });
@@ -358,13 +402,18 @@ void QuickLookView::setEntry(const FileEntry& e) {
                 }
             }).detach();
         }
+    } else if (e.kind == FileKind::Archive) {
+        m_isArchive = true;
+        startArchiveListing();
     } else if (hasPagePreview(e)) {
         std::weak_ptr<Widget> weak = weak_from_this();
         if (m_browser->previews) {
+            beginJob();
+            if (e.kind == FileKind::Image && mayBeAnimated(e.path)) startAnimation();
             m_browser->previews->loadLarge(e.path, 2560, [this, weak, path = e.path](std::shared_ptr<ImageData> img) {
                 if (!weak.lock() || m_entry.path != path) return;
-                m_image = std::move(img);
-                invalidateLayout();
+                if (img) m_image = std::move(img);
+                finishJob();
             });
         }
     } else if (isTextLike(e) || e.size < 256 * 1024) {
@@ -399,6 +448,108 @@ void QuickLookView::setupAudio(bool playerOpened, const std::string& /*error*/) 
         else if (m_media.ok) m_mediaError = tr("Playback isn't available on this device.");
         else m_mediaError = tr("This file can't be played. It may be damaged or in an unsupported format.");
     }
+}
+
+// --- Animated pictures -------------------------------------------------------------------------------------
+
+void QuickLookView::startAnimation() {
+    beginJob();
+    std::weak_ptr<Widget> weak = weak_from_this();
+    std::thread([this, weak, path = m_entry.path, cancel = m_cancel] {
+        std::shared_ptr<AnimatedImage> anim = decodeAnimation(path, *cancel);
+        App::current().post([this, weak, path, anim = std::move(anim)]() mutable {
+            if (!weak.lock() || m_entry.path != path) return;
+            if (anim) {
+                m_animImage = ImageData::create(anim->width, anim->height);
+                m_animImage->update(anim->frames[0]);
+                if (!m_image) m_image = m_animImage;  // lays the panel out for the picture
+                m_anim = std::move(anim);
+                m_animFrame = 0;
+                m_animNext = -1.0;
+            }
+            finishJob();
+        });
+    }).detach();
+}
+
+// Advances to the frame due now. The host is woken for the next change instead of redrawing at the display rate.
+void QuickLookView::updateAnimation() {
+    if (!m_anim || !m_animImage || m_anim->frames.size() < 2) return;
+    const double t = now();
+    if (m_animNext < 0) m_animNext = t + m_anim->delays[0];
+    bool changed = false;
+    int guard = 0;
+    while (t >= m_animNext && guard++ < 64) {
+        m_animFrame = (m_animFrame + 1) % m_anim->frames.size();
+        m_animNext += m_anim->delays[m_animFrame];
+        changed = true;
+    }
+    if (t >= m_animNext) m_animNext = t + m_anim->delays[m_animFrame];  // fell far behind (window hidden): resync
+    if (changed) m_animImage->update(m_anim->frames[m_animFrame]);
+    if (host()) host()->scheduleFrame(m_animNext);
+}
+
+// --- Archives ----------------------------------------------------------------------------------------------
+
+namespace {
+constexpr float kArchiveRow = 24;
+constexpr std::size_t kArchiveMaxItems = 4000;
+}  // namespace
+
+void QuickLookView::startArchiveListing() {
+    beginJob();
+    std::weak_ptr<Widget> weak = weak_from_this();
+    std::thread([this, weak, path = m_entry.path, cancel = m_cancel] {
+        auto listing = std::make_shared<ArchiveListing>(listArchive(path, kArchiveMaxItems, *cancel));
+        App::current().post([this, weak, path, listing] {
+            if (!weak.lock() || m_entry.path != path) return;
+            m_archive = listing;
+            m_scroll = 0;
+            m_physics.setOffset({});
+            finishJob();
+        });
+    }).detach();
+}
+
+void QuickLookView::startExtraction() {
+    if (m_extractState == ExtractState::Running || !m_archive || !m_archive->ok) return;
+    m_extractState = ExtractState::Running;
+    m_extractMessage.clear();
+    requestAnimationFrame();
+    std::weak_ptr<Widget> weak = weak_from_this();
+    std::thread([this, weak, path = m_entry.path, cancel = m_cancel] {
+        const ExtractResult r = extractArchive(path, *cancel);
+        App::current().post([this, weak, path, r] {
+            if (!weak.lock() || m_entry.path != path) return;
+            m_extractState = r.ok ? ExtractState::Done : ExtractState::Failed;
+            if (r.ok) {
+                std::string name = fs::path(r.destination).filename().string();
+                m_extractMessage = tr("Extracted to “%1”");
+                if (auto at = m_extractMessage.find("%1"); at != std::string::npos) m_extractMessage.replace(at, 2, name);
+            } else {
+                m_extractMessage = r.error == "cancelled" ? std::string() : r.error;
+                if (m_extractMessage.empty() && r.error != "cancelled") m_extractMessage = tr("Couldn't extract this archive.");
+            }
+            invalidate();
+        });
+    }).detach();
+}
+
+QuickLookView::ArchiveLayout QuickLookView::archiveLayout() const {
+    const Rect b = body();
+    ArchiveLayout l;
+    l.summary = {b.x + 20, b.y + 10, b.width - 40, 20};
+    const float footer = 56;
+    l.list = {b.x, b.y + 40, b.width, std::max(40.0f, b.height - 40 - footer)};
+    const float btnW = 132;
+    l.extract = {b.right() - 20 - btnW, b.bottom() - footer + 14, btnW, 30};
+    l.status = {b.x + 20, b.bottom() - footer + 14, std::max(40.0f, b.width - btnW - 60), 30};
+    return l;
+}
+
+float QuickLookView::archiveMaxScroll() const {
+    const std::size_t rows = m_archive ? m_archive->items.size() + (m_archive->totalCount > m_archive->items.size() ? 1 : 0) : 0;
+    return std::max(0.0f, static_cast<float>(rows) * kArchiveRow + 8 - archiveLayout().list.height);
 }
 
 QuickLookView::AudioLayout QuickLookView::audioLayout() const {
@@ -467,6 +618,7 @@ Size QuickLookView::measureContent(Size /*available*/) {
         return {std::max(360.0f, iw * k), std::max(240.0f, ih * k + kHeader)};
     }
     if (m_isText) return {std::min(maxW, 760.0f), std::min(maxH, 640.0f)};
+    if (m_isArchive) return {std::min(maxW, 620.0f), std::min(maxH, 520.0f)};
     return {std::min(maxW, 520.0f), std::min(maxH, 400.0f)};
 }
 
@@ -526,7 +678,11 @@ void QuickLookView::runScrollTestHook() {
 
 void QuickLookView::draw(Painter& p) {
     runScrollTestHook();
+    // Test-only (documented in NOTES.md): FINDER_TEST_EXTRACT=1 presses "Extract" once the archive listing is shown.
+    static const bool testExtract = std::getenv("FINDER_TEST_EXTRACT") != nullptr;
+    if (testExtract && m_isArchive && m_archive && m_archive->ok && m_extractState == ExtractState::Idle) startExtraction();
     updateVideoFrame();
+    updateAnimation();
     CenteredPanel::draw(p);
 }
 
@@ -571,6 +727,9 @@ void QuickLookView::drawPanel(Painter& p) {
             const float k = std::min(b.width / iw, b.height / ih);
             Rect pic{b.center().x - iw * k * 0.5f, b.center().y - ih * k * 0.5f, iw * k, ih * k};
             p.drawImage(pic, *m_image);
+        } else {
+            drawSpinner(p, b.center(), 16.0f, Color::white(0.8f), now());
+            requestAnimationFrame();
         }
 
         // Floating Liquid Glass video HUD controls (QuickTime Player design)
@@ -585,7 +744,15 @@ void QuickLookView::drawPanel(Painter& p) {
         p.fillRoundedRect(hudRect.inset(1.0f), hudR - 1.0f, Color::rgb8(28, 28, 32, 0.78f));
 
         double pos = m_player ? m_player->position() : 0;
-        double dur = m_player ? m_player->duration() : 0;
+        const double dur = m_player ? m_player->duration() : 0;
+        // Reached the end: freeze the clock (a silent video's wall clock would keep counting past the duration),
+        // show the full bar and let the play button start it over.
+        if (m_player && !m_videoFinished && (m_player->ended() || (dur > 0 && pos >= dur - 0.05))) {
+            m_videoFinished = true;
+            m_videoPaused = true;
+            m_player->pause();
+        }
+        if (dur > 0) pos = m_videoFinished ? dur : std::min(pos, dur);
 
         // Skip back (-10s) button
         Rect backBtn{hudRect.x + 16.0f, hudRect.center().y - 14.0f, 28.0f, 28.0f};
@@ -646,7 +813,7 @@ void QuickLookView::drawPanel(Painter& p) {
         Rect remRect{hudRect.right() - 56.0f, hudRect.center().y - 8.0f, 44.0f, 16.0f};
         p.drawText(remBuf, remRect, t.font(TextStyle::Caption), Color::white(0.85f), TextAlign::Leading);
 
-        if (m_player && (m_player->isPlaying() || m_player->isSeeking())) {
+        if (m_player && ((m_player->isPlaying() && !m_videoFinished) || m_player->isSeeking())) {
             requestAnimationFrame();
         }
     } else if (m_isAudio) {
@@ -682,9 +849,9 @@ void QuickLookView::drawPanel(Painter& p) {
         if (m_media.sampleRate > 0) {
             char rate[24];
             std::snprintf(rate, sizeof(rate), "%.1f kHz", m_media.sampleRate / 1000.0);
-            fmt += (fmt.empty() ? "" : " \xC2\xB7 ") + std::string(rate);
+            fmt += (fmt.empty() ? "" : " · ") + std::string(rate);
         }
-        if (m_media.channels > 0) fmt += (fmt.empty() ? "" : " \xC2\xB7 ") + (m_media.channels == 1 ? tr("Mono") : m_media.channels == 2 ? tr("Stereo") : std::to_string(m_media.channels) + " " + tr("channels"));
+        if (m_media.channels > 0) fmt += (fmt.empty() ? "" : " · ") + (m_media.channels == 1 ? tr("Mono") : m_media.channels == 2 ? tr("Stereo") : std::to_string(m_media.channels) + " " + tr("channels"));
         if (!fmt.empty() && y + 18 < l.play.y) {
             p.drawText(truncateEnd(p, fmt, small, textW), {b.x + 24, y, textW, 18}, small, c.tertiaryLabel, TextAlign::Center);
         }
@@ -775,13 +942,90 @@ void QuickLookView::drawPanel(Painter& p) {
             p.drawShadow(pic, 4.0f, Color::black(0.12f), 8.0f, {0, 2});
             p.fillRoundedRect(pic, 4.0f, Color::white());
             p.drawImage(pic, *m_image);
+        } else if (m_loading) {
+            drawSpinner(p, b.center(), 16.0f, c.secondaryLabel, now());
+            requestAnimationFrame();
+        } else if (m_loadFailed) {
+            p.drawText(tr("This PDF can't be previewed."), {b.x + 20, b.center().y - 10, b.width - 40, 20}, t.font(TextStyle::Subheadline),
+                       c.secondaryLabel, TextAlign::Center);
         }
     } else if (m_image && m_image->width() > 0) {
         const float iw = static_cast<float>(m_image->originalWidth());
         const float ih = static_cast<float>(m_image->originalHeight());
         const float k = std::min(b.width / iw, b.height / ih);
         Rect pic{b.center().x - iw * k * 0.5f, b.center().y - ih * k * 0.5f, iw * k, ih * k};
-        p.drawImage(pic, *m_image);
+        p.drawImage(pic, m_animImage ? *m_animImage : *m_image);
+    } else if (m_isArchive) {
+        const ArchiveLayout l = archiveLayout();
+        p.fillRect(b, c.contentBackground);
+        if (m_loading) {
+            drawSpinner(p, b.center(), 16.0f, c.secondaryLabel, now());
+            requestAnimationFrame();
+        } else if (!m_archive || !m_archive->ok) {
+            const std::string msg = tr("This archive can't be read.");
+            p.drawText(msg, {b.x + 20, b.center().y - 24, b.width - 40, 20}, t.font(TextStyle::Headline), c.label, TextAlign::Center);
+            if (m_archive && !m_archive->error.empty() && m_archive->error != "cancelled") {
+                const Font small = t.font(TextStyle::Subheadline);
+                p.drawText(truncateEnd(p, m_archive->error, small, b.width - 40), {b.x + 20, b.center().y, b.width - 40, 18}, small,
+                           c.secondaryLabel, TextAlign::Center);
+            }
+        } else {
+            // Summary.
+            std::string summary = std::to_string(m_archive->totalCount) + " " + tr("items") + " · " + formatSize(m_archive->totalSize);
+            const Font sumFont = t.font(TextStyle::Subheadline);
+            p.drawText(summary, l.summary, sumFont, c.secondaryLabel);
+            // Contents.
+            if (m_physics.isAnimating()) {
+                if (m_physics.step(now())) requestAnimationFrame();
+                else if (host() && m_physics.deadline() >= 0) host()->scheduleFrame(m_physics.deadline());
+                m_scroll = m_physics.offset().y;
+            }
+            p.fillRect({l.list.x, l.list.y - 1.0f, l.list.width, px}, c.separator);
+            p.pushClip(l.list);
+            const Font rowFont = t.font(TextStyle::Callout);
+            const float sizeW = 78;
+            const float iconX = l.list.x + 20;
+            const float nameX = iconX + 24;
+            const float nameW = std::max(40.0f, l.list.width - 40 - 24 - sizeW - 8);
+            const std::size_t shown = m_archive->items.size();
+            for (std::size_t i = 0; i < shown; ++i) {
+                const float y = l.list.y + 4 + static_cast<float>(i) * kArchiveRow - m_scroll;
+                if (y + kArchiveRow < l.list.y || y > l.list.bottom()) continue;
+                const ArchiveItem& it = m_archive->items[i];
+                const Rect icon{iconX, y + 4, 16, 16};
+                if (it.isDir) drawFolderIcon(p, icon);
+                else p.drawIcon(Icon::Document, icon, c.secondaryLabel);
+                p.drawText(truncateMiddle(p, it.path, rowFont, nameW), {nameX, y, nameW, kArchiveRow}, rowFont, c.label);
+                if (!it.isDir)
+                    p.drawText(formatSize(it.size), {l.list.right() - 20 - sizeW, y, sizeW, kArchiveRow}, rowFont, c.secondaryLabel, TextAlign::Trailing);
+            }
+            if (m_archive->totalCount > shown) {
+                const float y = l.list.y + 4 + static_cast<float>(shown) * kArchiveRow - m_scroll;
+                std::string more = tr("%1 more items");
+                if (auto at = more.find("%1"); at != std::string::npos) more.replace(at, 2, std::to_string(m_archive->totalCount - shown));
+                p.drawText(more, {nameX, y, nameW, kArchiveRow}, rowFont, c.secondaryLabel);
+            }
+            p.popClip();
+            // Footer: extraction state and the button.
+            p.fillRect({b.x, l.list.bottom(), b.width, px}, c.separator);
+            const Font small = t.font(TextStyle::Subheadline);
+            std::string status = m_extractMessage;
+            Color statusColor = m_extractState == ExtractState::Failed ? c.red : c.secondaryLabel;
+            if (m_extractState == ExtractState::Running) status = tr("Extracting…");
+            else if (status.empty() && m_archive->encrypted) status = tr("This archive is password protected.");
+            if (!status.empty()) p.drawText(truncateEnd(p, status, small, l.status.width), l.status, small, statusColor);
+            const bool running = m_extractState == ExtractState::Running;
+            const Color fill = running ? c.accent.multipliedAlpha(0.45f) : (m_hoverExtract ? c.accent.multipliedAlpha(0.85f) : c.accent);
+            p.fillRoundedRect(l.extract, l.extract.height * 0.5f, fill);
+            if (running) {
+                drawSpinner(p, {l.extract.x + 20, l.extract.center().y}, 8.0f, Color::white(0.9f), now());
+                requestAnimationFrame();
+                p.drawText(tr("Extracting…"), {l.extract.x + 34, l.extract.y, l.extract.width - 40, l.extract.height}, t.font(TextStyle::Body),
+                           Color::white(), TextAlign::Center);
+            } else {
+                p.drawText(tr("Extract"), l.extract, t.font(TextStyle::Body), Color::white(), TextAlign::Center);
+            }
+        }
     } else if (m_isText) {
         if (m_physics.isAnimating()) {
             if (m_physics.step(now())) requestAnimationFrame();
@@ -800,7 +1044,10 @@ void QuickLookView::drawPanel(Painter& p) {
     } else {
         float y = b.center().y - 60;
         Rect ic{b.center().x - 32, y, 64, 64};
-        if (m_entry.isDir) drawFolderIcon(p, ic);
+        if (m_loading) {
+            drawSpinner(p, ic.center(), 16.0f, c.secondaryLabel, now());
+            requestAnimationFrame();
+        } else if (m_entry.isDir) drawFolderIcon(p, ic);
         else p.drawIcon(Icon::Document, ic, c.secondaryLabel);
         y += 74;
         const Font sub = t.font(TextStyle::Headline);
@@ -815,6 +1062,7 @@ void QuickLookView::drawPanel(Painter& p) {
         }
         const Font small = t.font(TextStyle::Subheadline);
         p.drawText(detail, {b.x + 20, y, b.width - 40, 18}, small, c.secondaryLabel, TextAlign::Center);
+        if (m_loadFailed) p.drawText(tr("This file can't be previewed."), {b.x + 20, y + 22, b.width - 40, 18}, small, c.tertiaryLabel, TextAlign::Center);
     }
     p.popClip();
 }
@@ -864,6 +1112,11 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
         if (onOpen) onOpen(m_entry);
         return true;
     }
+    if (m_isArchive && m_archive && m_archive->ok && archiveLayout().extract.contains(e.position)) {
+        startExtraction();
+        invalidate();
+        return true;
+    }
     if (m_isAudio && m_player && m_mediaError.empty()) {
         const AudioLayout l = audioLayout();
         if (l.play.contains(e.position)) {
@@ -892,20 +1145,30 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
             Rect track{hudRect.x + 174.0f, hudRect.center().y - 10.0f, 180.0f, 20.0f};
 
             if (playBtn.contains(e.position)) {
-                m_videoPaused = !m_videoPaused;
-                if (m_player) {
-                    if (m_videoPaused) m_player->pause();
-                    else m_player->play();
+                if (m_player && m_videoFinished) {
+                    // Played to the end: the button replays from the start.
+                    m_player->seek(0);
+                    m_player->play();
+                    m_videoFinished = false;
+                    m_videoPaused = false;
+                } else {
+                    m_videoPaused = !m_videoPaused;
+                    if (m_player) {
+                        if (m_videoPaused) m_player->pause();
+                        else m_player->play();
+                    }
                 }
                 requestAnimationFrame();
             } else if (backBtn.contains(e.position)) {
                 if (m_player) {
                     m_player->seek(std::max(0.0, m_player->position() - 10.0));
+                    m_videoFinished = false;
                     requestAnimationFrame();
                 }
             } else if (fwdBtn.contains(e.position)) {
                 if (m_player) {
                     m_player->seek(std::min(m_player->duration(), m_player->position() + 10.0));
+                    m_videoFinished = false;
                     requestAnimationFrame();
                 }
             } else if (track.contains(e.position)) {
@@ -913,6 +1176,7 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
                     m_videoDragging = true;
                     float frac = std::clamp((e.position.x - track.x) / track.width, 0.0f, 1.0f);
                     m_player->seek(frac * m_player->duration());
+                    m_videoFinished = false;
                     requestAnimationFrame();
                 }
             }
@@ -947,8 +1211,10 @@ void QuickLookView::onPointerMove(const PointerEvent& e) {
         Rect track{hudRect.x + 174.0f, hudRect.center().y - 10.0f, 180.0f, 20.0f};
         float frac = std::clamp((e.position.x - track.x) / track.width, 0.0f, 1.0f);
         m_player->seek(frac * m_player->duration());
+        m_videoFinished = false;
         requestAnimationFrame();
     }
+    m_hoverExtract = m_isArchive && m_archive && m_archive->ok && archiveLayout().extract.contains(e.position);
     int next = closeRect().contains(e.position) ? 0 : openRect().contains(e.position) ? 1 : -1;
     if (next != m_hover) {
         m_hover = next;
@@ -962,6 +1228,7 @@ void QuickLookView::onPointerLeave() {
     m_videoDragging = false;
     m_seekDragging = m_volumeDragging = false;
     m_hover = -1;
+    m_hoverExtract = false;
     invalidate();
 }
 
@@ -1015,6 +1282,16 @@ bool QuickLookView::onScroll(const ScrollEvent& e) {
         // touchpad follows the fingers 1:1 and coasts. The window already turned notches / touchpad units
         // into points, so the event delta is used as is (no private multiplier).
         m_physics.setLimits({0, pdfMaxScroll(pdfLayout())}, body().size());
+        if (!m_physics.handle(e, now())) return true;
+        m_scroll = m_physics.offset().y;
+        if (m_physics.isAnimating()) requestAnimationFrame();
+        if (host() && m_physics.deadline() >= 0) host()->scheduleFrame(m_physics.deadline());
+        invalidate();
+        return true;
+    }
+    if (m_isArchive) {
+        if (!m_archive || !m_archive->ok) return false;
+        m_physics.setLimits({0, archiveMaxScroll()}, archiveLayout().list.size());
         if (!m_physics.handle(e, now())) return true;
         m_scroll = m_physics.offset().y;
         if (m_physics.isAnimating()) requestAnimationFrame();
