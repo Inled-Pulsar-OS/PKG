@@ -67,7 +67,6 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsar-desktop-icons` | Fluid, minimalist desktop icon manager designed specifically for Pulsar OS. |
 | `no-overview` | Lightweight GNOME extension that prevents the Activities Overview from launching at login, booting directly with the desktop focused. |
 | `pulsaros-ui-tweaks` | Fine-grained shell configuration suite: startup behavior, icon sizes, panel margins, and fluid animations. |
-| `wiggle` | Cursor shake effect: shakes and briefly enlarges the mouse pointer when moved rapidly, making it effortless to locate on large or multiple monitors. |
 | `pulsaros-spotlight-launcher` | **Spotlight-like search**: native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
 | `nautilus` | **Finder**, the Pulsar OS file manager: custom build of GNOME Files with macOS layout, real-time **folder color tagging** and per-color filters in the sidebar. |
 | `pulsaros-live-wallpaper` | **Animated / video wallpaper engine and daemon**: plays MP4, WebM, GIF, MKV and WebP wallpapers natively through the Hidamari engine, synchronized across desktop, lock screen, and SDDM login screen. |
@@ -86,7 +85,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-hblock` | System-wide ad, tracking, and malware blocker with interactive GTK4 management interface. |
 | `pulsaros-timemachine` | **Continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
 | `pulsaros-circle-to-search` | **Circle to Search**: shake mouse or press shortcut, select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. |
-| `pulsaros-flydrop` | **FlyDrop: AirDrop-style local file sharing.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, dynamic shelf GNOME extension, and Nautilus right-click integration. |
+| `pulsaros-flydrop` | **FlyDrop: AirDrop-style local file sharing.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
 | `pulsaros-flyplay` | **FlyPlay: AirPlay-style screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
 | `sayri` | **Siri-like AI assistant**: floating orb (GTK4 layer-shell), local speech-to-text with whisper.cpp, Piper TTS, and agentic integrations. |
 | `pulsaros-update` | Graphical system update assistant for scheduled and on-demand maintenance of Arch and Debian packages. |

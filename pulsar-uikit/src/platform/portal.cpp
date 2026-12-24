@@ -31,6 +31,7 @@ constexpr int kTypeString = 's';
 constexpr int kTypeVariant = 'v';
 constexpr int kTypeStruct = 'r';
 constexpr int kTypeDouble = 'd';
+constexpr int kTypeUInt32 = 'u';
 constexpr int kBusSession = 0;
 
 struct DBus {
@@ -86,7 +87,7 @@ struct DBus {
     }
 
     /// Calls Settings.ReadOne (or the older Read) and leaves `iter` on the value inside the variant(s).
-    DBusMessage* read(const char* ns, const char* key, DBusMessageIter& iter) {
+    DBusMessage* read(const char* ns, const char* key, DBusMessageIter& iter, int timeoutMs = 250) {
         for (const char* method : {"ReadOne", "Read"}) {
             DBusMessage* msg = newMethodCall("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
                                              "org.freedesktop.portal.Settings", method);
@@ -95,7 +96,7 @@ struct DBus {
             DBusError err;
             errorInit(&err);
             // Short timeout: this runs on the UI thread, and a missing portal must not stall startup.
-            DBusMessage* reply = sendWithReplyAndBlock(connection, msg, 250, &err);
+            DBusMessage* reply = sendWithReplyAndBlock(connection, msg, timeoutMs, &err);
             errorFree(&err);
             messageUnref(msg);
             if (!reply) continue;
@@ -137,6 +138,26 @@ std::optional<Color> Platform::systemAccentColor() {
         bool valid = true;
         for (double v : rgb) valid = valid && v >= 0 && v <= 1;
         if (valid) out = Color{static_cast<float>(rgb[0]), static_cast<float>(rgb[1]), static_cast<float>(rgb[2]), 1};
+    }
+    d->messageUnref(reply);
+    return out;
+}
+
+std::optional<int> Platform::portalColorScheme() {
+    DBus* d = DBus::get();
+    if (!d) return std::nullopt;
+    // The portal is started by the bus on first use; on a cold session (a freshly booted live system) that takes
+    // longer than the usual timeout, and a missed answer would leave every app in the light theme.
+    static bool warmedUp = false;
+    DBusMessageIter iter;
+    DBusMessage* reply = d->read("org.freedesktop.appearance", "color-scheme", iter, warmedUp ? 250 : 4000);
+    warmedUp = true;
+    if (!reply) return std::nullopt;
+    std::optional<int> out;
+    if (d->iterArgType(&iter) == kTypeUInt32) {
+        uint32_t v = 0;
+        d->iterGetBasic(&iter, &v);
+        out = static_cast<int>(v);
     }
     d->messageUnref(reply);
     return out;

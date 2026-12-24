@@ -25,13 +25,13 @@ msgid "Waiting for you"
 msgstr "Aguardando sua resposta"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:267
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:656
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:664
 msgid "Receiving off"
 msgstr "Recebimento desativado"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:269
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:647
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:734
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:655
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:742
 msgid "FlyDrop"
 msgstr "FlyDrop"
 
@@ -40,65 +40,65 @@ msgid "wants to send you {summary} ({size})"
 msgstr "quer enviar {summary} ({size}) para você"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:411
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:714
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:722
 msgid "Text from {sender}"
 msgstr "Texto de {sender}"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:415
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:717
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:725
 msgid "Copy"
 msgstr "Copiar"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:494
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:502
 msgid "Choose files to send"
 msgstr "Escolha os arquivos para enviar"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:507
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:561
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:515
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:569
 msgid "The file chooser is not available"
 msgstr "O seletor de arquivos não está disponível"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:527
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:535
 msgid "Could not send"
 msgstr "Não foi possível enviar"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:650
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:658
 msgid "The FlyDrop service is not running."
 msgstr "O serviço do FlyDrop não está em execução."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:651
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:659
 msgid "Start FlyDrop"
 msgstr "Iniciar o FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:655
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:663
 msgid "Visible as {name}"
 msgstr "Visível como {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:674
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:682
 msgid "Send Files…"
 msgstr "Enviar arquivos…"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:676
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:684
 msgid "Send Text or Clipboard"
 msgstr "Enviar texto ou área de transferência"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:682
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:690
 msgid "{count} file ready. Choose a device."
 msgid_plural "{count} files ready. Choose a device."
 msgstr[0] "{count} arquivo pronto. Escolha um dispositivo."
 msgstr[1] "{count} arquivos prontos. Escolha um dispositivo."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:684
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:692
 msgid "Text ready ({count} character). Choose a device."
 msgid_plural "Text ready ({count} characters). Choose a device."
 msgstr[0] "Texto pronto ({count} caractere). Escolha um dispositivo."
 msgstr[1] "Texto pronto ({count} caracteres). Escolha um dispositivo."
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:692
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:700
 msgid "Clear"
 msgstr "Limpar"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:719
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:727
 msgid "Copied"
 msgstr "Copiado"
 
@@ -145,11 +145,11 @@ msgstr "Dispositivos"
 msgid "Stop Casting"
 msgstr "Parar transmissão"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:107
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:144
 msgid "Not available"
 msgstr "Indisponível"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:299
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:369
 msgid "Show in Menu Bar"
 msgstr "Mostrar na barra de menus"
 
@@ -245,40 +245,40 @@ msgstr "sem dados"
 msgid "No data from the device. Is the phone screen on?"
 msgstr "Nenhum dado do dispositivo. A tela do celular está ligada?"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:325
+#: usr/share/flydrop/daemon/flydrop_daemon.py:331
 #: usr/share/flydrop/ui/send_dialog.py:60
 #: usr/share/flydrop/ui/send_dialog.py:77
 msgid "Send..."
 msgstr "Enviar..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:332
+#: usr/share/flydrop/daemon/flydrop_daemon.py:338
 msgid "Receive without asking"
 msgstr "Receber sem perguntar"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:341
+#: usr/share/flydrop/daemon/flydrop_daemon.py:347
 msgid "Open Downloads"
 msgstr "Abrir Downloads"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:346
+#: usr/share/flydrop/daemon/flydrop_daemon.py:352
 msgid "Settings..."
 msgstr "Configurações..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:354
+#: usr/share/flydrop/daemon/flydrop_daemon.py:360
 msgid "Quit"
 msgstr "Sair"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:470
-#: usr/share/flydrop/daemon/flydrop_daemon.py:621
+#: usr/share/flydrop/daemon/flydrop_daemon.py:476
+#: usr/share/flydrop/daemon/flydrop_daemon.py:627
 msgid "LocalSend device"
 msgstr "Dispositivo LocalSend"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:472
+#: usr/share/flydrop/daemon/flydrop_daemon.py:478
 msgid "File"
 msgstr "Arquivo"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:534
-#: usr/share/flydrop/daemon/flydrop_daemon.py:685
-#: usr/share/flydrop/daemon/flydrop_daemon.py:774
+#: usr/share/flydrop/daemon/flydrop_daemon.py:540
+#: usr/share/flydrop/daemon/flydrop_daemon.py:691
+#: usr/share/flydrop/daemon/flydrop_daemon.py:780
 #: usr/share/flydrop/ui/send_dialog.py:288
 #: usr/share/flydrop/ui/settings_dialog.py:205
 #: usr/share/flydrop/ui/transfer_window.py:424
@@ -286,22 +286,22 @@ msgstr "Arquivo"
 msgid "Device"
 msgstr "Dispositivo"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:534
+#: usr/share/flydrop/daemon/flydrop_daemon.py:540
 msgid "Remote device"
 msgstr "Dispositivo remoto"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:535
+#: usr/share/flydrop/daemon/flydrop_daemon.py:541
 msgid "Receiving files..."
 msgstr "Recebendo arquivos..."
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:686
+#: usr/share/flydrop/daemon/flydrop_daemon.py:692
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} arquivo"
 msgstr[1] "{count} arquivos"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:775
+#: usr/share/flydrop/daemon/flydrop_daemon.py:781
 #, python-brace-format
 msgid "Text ({count} character)"
 msgid_plural "Text ({count} characters)"
@@ -589,57 +589,6 @@ msgstr "Falha na transferência: {message}"
 msgid "Transferring..."
 msgstr "Transferindo..."
 
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:107
-msgid "Drop here to hold"
-msgstr "Solte aqui para reter"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:244
-msgid "Saved item"
-msgstr "Item salvo"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:57
-msgid "FlyDrop: Active"
-msgstr "FlyDrop: Ativo"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:62
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:166
-msgid "Visible as: {name}"
-msgstr "Visível como: {name}"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:71
-msgid "Accept direct downloads"
-msgstr "Aceitar downloads diretos"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:82
-msgid "Change device name..."
-msgstr "Alterar o nome do dispositivo..."
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:89
-msgid "Send files..."
-msgstr "Enviar arquivos..."
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:96
-msgid "Open Downloads folder"
-msgstr "Abrir a pasta Downloads"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:105
-msgid "Searching for devices..."
-msgstr "Buscando dispositivos..."
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:195
-msgid "No nearby devices"
-msgstr "Nenhum dispositivo por perto"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:197
-msgid "1 device: {name}"
-msgstr "1 dispositivo: {name}"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:199
-msgid "{count} device detected"
-msgid_plural "{count} devices detected"
-msgstr[0] "{count} dispositivo detectado"
-msgstr[1] "{count} dispositivos detectados"
-
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:43
 msgid "Share with FlyDrop"
 msgstr "Compartilhar com o FlyDrop"
@@ -660,6 +609,44 @@ msgstr "Buscar dispositivos..."
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:90
 msgid "Open FlyDrop device selector"
 msgstr "Abrir o seletor de dispositivos do FlyDrop"
+
+#~ msgid "Drop here to hold"
+#~ msgstr "Solte aqui para reter"
+
+#~ msgid "Saved item"
+#~ msgstr "Item salvo"
+
+#~ msgid "FlyDrop: Active"
+#~ msgstr "FlyDrop: Ativo"
+
+#~ msgid "Visible as: {name}"
+#~ msgstr "Visível como: {name}"
+
+#~ msgid "Accept direct downloads"
+#~ msgstr "Aceitar downloads diretos"
+
+#~ msgid "Change device name..."
+#~ msgstr "Alterar o nome do dispositivo..."
+
+#~ msgid "Send files..."
+#~ msgstr "Enviar arquivos..."
+
+#~ msgid "Open Downloads folder"
+#~ msgstr "Abrir a pasta Downloads"
+
+#~ msgid "Searching for devices..."
+#~ msgstr "Buscando dispositivos..."
+
+#~ msgid "No nearby devices"
+#~ msgstr "Nenhum dispositivo por perto"
+
+#~ msgid "1 device: {name}"
+#~ msgstr "1 dispositivo: {name}"
+
+#~ msgid "{count} device detected"
+#~ msgid_plural "{count} devices detected"
+#~ msgstr[0] "{count} dispositivo detectado"
+#~ msgstr[1] "{count} dispositivos detectados"
 
 #~ msgid "Search again"
 #~ msgstr "Buscar novamente"

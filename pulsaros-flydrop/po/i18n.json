@@ -2,7 +2,7 @@
   "domain": "flydrop",
   "sources": [
     {"kind": "python", "files": ["usr/share/flydrop/ui/*.py", "usr/share/flydrop/daemon/*.py", "usr/share/nautilus-python/extensions/*.py", "usr/bin/flydrop"]},
-    {"kind": "js", "files": ["usr/share/gnome-shell/extensions/flydrop@pulsaros.org/*.js", "../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/fly*.js", "../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js"]}
+    {"kind": "js", "files": ["../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/fly*.js", "../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js"]}
   ],
   "desktop": ["usr/share/applications/*.desktop"],
   "exclude": ["i18n\\.py$"]

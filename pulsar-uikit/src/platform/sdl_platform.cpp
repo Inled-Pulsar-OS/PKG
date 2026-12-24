@@ -4,6 +4,7 @@
 
 #include <array>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -764,11 +765,32 @@ PlatformWindow* Platform::windowFromId(WindowId id) {
 }
 
 std::optional<Appearance> Platform::systemAppearance() {
+    // SDL's own answer is not always there (Debian's older SDL, a portal that started late): when it does not say
+    // "dark", ask the portal directly and then GSettings before settling for light, so apps never open in the
+    // wrong scheme just because a lookup missed.
+    std::optional<Appearance> sdl;
     switch (SDL_GetSystemTheme()) {
         case SDL_SYSTEM_THEME_DARK: return Appearance::Dark;
-        case SDL_SYSTEM_THEME_LIGHT: return Appearance::Light;
-        default: return std::nullopt;
+        case SDL_SYSTEM_THEME_LIGHT: sdl = Appearance::Light; break;
+        default: break;
     }
+    if (const auto portal = portalColorScheme()) {
+        if (*portal == 1) return Appearance::Dark;
+        if (*portal == 2) return Appearance::Light;
+        return sdl;
+    }
+    if (FILE* pipe = popen("gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null", "r")) {
+        char buf[64] = {};
+        const bool got = std::fgets(buf, sizeof buf, pipe) != nullptr;
+        pclose(pipe);
+        if (got) {
+            const std::string v = buf;
+            if (v.find("prefer-dark") != std::string::npos) return Appearance::Dark;
+            if (v.find("prefer-light") != std::string::npos) return Appearance::Light;
+            return sdl ? sdl : std::optional<Appearance>(Appearance::Light);
+        }
+    }
+    return sdl;
 }
 
 void Platform::setGraphicsApi(GraphicsApi api) {

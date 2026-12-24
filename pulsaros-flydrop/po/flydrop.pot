@@ -590,14 +590,6 @@ msgstr ""
 msgid "Transferring..."
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:107
-msgid "Drop here to hold"
-msgstr ""
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:244
-msgid "Saved item"
-msgstr ""
-
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:43
 msgid "Share with FlyDrop"
 msgstr ""

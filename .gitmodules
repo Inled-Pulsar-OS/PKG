@@ -28,6 +28,3 @@
 [submodule "no-overview"]
 	path = no-overview
 	url = git@github.com:Inled-Pulsar-OS/no-overview.git
-[submodule "wiggle"]
-	path = wiggle
-	url = git@github.com:Inled-Pulsar-OS/wiggle.git

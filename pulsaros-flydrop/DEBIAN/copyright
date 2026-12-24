@@ -12,7 +12,6 @@ Files: usr/share/flydrop/ui/assets/airdrop.svg
        usr/share/icons/hicolor/scalable/apps/flydrop.svg
        usr/share/icons/hicolor/scalable/apps/flydrop-symbolic.svg
        usr/share/icons/hicolor/scalable/status/flydrop-symbolic.svg
-       usr/share/gnome-shell/extensions/flydrop@pulsaros.org/icons/*
 Copyright: 2025-2026 Inled <info@inled.es>
 License: MIT-INLED
 Comment: Icons drawn from scratch for Pulsar OS. They are not copies of any

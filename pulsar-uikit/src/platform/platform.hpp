@@ -160,6 +160,8 @@ public:
     static float doubleClickTime();  // seconds
     /// The desktop's light/dark preference, if it has one (xdg-desktop-portal on Linux, via SDL).
     static std::optional<Appearance> systemAppearance();
+    /// Portal `org.freedesktop.appearance color-scheme` (0 none, 1 dark, 2 light), if the portal answers.
+    static std::optional<int> portalColorScheme();
     /// The desktop's accent colour, if it publishes one (portal `org.freedesktop.appearance accent-color`).
     static std::optional<Color> systemAccentColor();
 

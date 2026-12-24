@@ -128,17 +128,6 @@ if [ -d "$NO_SRC" ]; then
     cp "$NO_SRC/extension.js" "$NO_SRC/metadata.json" "$NO_DEST/" 2>/dev/null || true
 fi
 
-# 10. Wiggle
-echo "📦 Instalando Wiggle..."
-WIGGLE_SRC="$PKG_ROOT/wiggle"
-if [ -d "$WIGGLE_SRC" ]; then
-    WIGGLE_DEST="$EXT_DIR/wiggle@mechtifs"
-    rm -rf "$WIGGLE_DEST"
-    mkdir -p "$WIGGLE_DEST"
-    cp -r "$WIGGLE_SRC"/* "$WIGGLE_DEST/"
-    rm -rf "$WIGGLE_DEST/.git" "$WIGGLE_DEST/.github"
-fi
-
 # 11. Pulsar Idle Guard
 echo "📦 Instalando Pulsar Idle Guard..."
 IDLE_SRC="$PKG_ROOT/pulsaros-gnome/usr/share/gnome-shell/extensions/pulsaros-idle-guard@inled.es"

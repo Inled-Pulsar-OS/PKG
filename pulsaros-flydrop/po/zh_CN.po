@@ -25,13 +25,13 @@ msgid "Waiting for you"
 msgstr "正在等待你的回应"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:267
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:656
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:664
 msgid "Receiving off"
 msgstr "接收已关闭"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:269
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:647
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:734
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:655
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:742
 msgid "FlyDrop"
 msgstr "FlyDrop"
 
@@ -40,63 +40,63 @@ msgid "wants to send you {summary} ({size})"
 msgstr "想要向你发送 {summary}（{size}）"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:411
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:714
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:722
 msgid "Text from {sender}"
 msgstr "来自 {sender} 的文本"
 
 #: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:415
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:717
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:725
 msgid "Copy"
 msgstr "复制"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:494
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:502
 msgid "Choose files to send"
 msgstr "选择要发送的文件"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:507
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:561
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:515
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:569
 msgid "The file chooser is not available"
 msgstr "文件选择器不可用"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:527
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:535
 msgid "Could not send"
 msgstr "无法发送"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:650
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:658
 msgid "The FlyDrop service is not running."
 msgstr "FlyDrop 服务未运行。"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:651
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:659
 msgid "Start FlyDrop"
 msgstr "启动 FlyDrop"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:655
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:663
 msgid "Visible as {name}"
 msgstr "显示为 {name}"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:674
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:682
 msgid "Send Files…"
 msgstr "发送文件…"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:676
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:684
 msgid "Send Text or Clipboard"
 msgstr "发送文本或剪贴板"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:682
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:690
 msgid "{count} file ready. Choose a device."
 msgid_plural "{count} files ready. Choose a device."
 msgstr[0] "已准备好 {count} 个文件。请选择设备。"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:684
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:692
 msgid "Text ready ({count} character). Choose a device."
 msgid_plural "Text ready ({count} characters). Choose a device."
 msgstr[0] "文本已准备好（{count} 个字符）。请选择设备。"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:692
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:700
 msgid "Clear"
 msgstr "清除"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:719
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/flydrop.js:727
 msgid "Copied"
 msgstr "已复制"
 
@@ -143,11 +143,11 @@ msgstr "设备"
 msgid "Stop Casting"
 msgstr "停止投屏"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:107
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:144
 msgid "Not available"
 msgstr "不可用"
 
-#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:299
+#: ../Pulsar-CC-27-Gnome/macos-control-centre-lg@pulsar.local/pinned.js:369
 msgid "Show in Menu Bar"
 msgstr "在菜单栏中显示"
 
@@ -241,40 +241,40 @@ msgstr "无数据"
 msgid "No data from the device. Is the phone screen on?"
 msgstr "设备没有数据。手机屏幕是否已亮起？"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:325
+#: usr/share/flydrop/daemon/flydrop_daemon.py:331
 #: usr/share/flydrop/ui/send_dialog.py:60
 #: usr/share/flydrop/ui/send_dialog.py:77
 msgid "Send..."
 msgstr "发送…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:332
+#: usr/share/flydrop/daemon/flydrop_daemon.py:338
 msgid "Receive without asking"
 msgstr "无需询问直接接收"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:341
+#: usr/share/flydrop/daemon/flydrop_daemon.py:347
 msgid "Open Downloads"
 msgstr "打开“下载”"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:346
+#: usr/share/flydrop/daemon/flydrop_daemon.py:352
 msgid "Settings..."
 msgstr "设置…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:354
+#: usr/share/flydrop/daemon/flydrop_daemon.py:360
 msgid "Quit"
 msgstr "退出"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:470
-#: usr/share/flydrop/daemon/flydrop_daemon.py:621
+#: usr/share/flydrop/daemon/flydrop_daemon.py:476
+#: usr/share/flydrop/daemon/flydrop_daemon.py:627
 msgid "LocalSend device"
 msgstr "LocalSend 设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:472
+#: usr/share/flydrop/daemon/flydrop_daemon.py:478
 msgid "File"
 msgstr "文件"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:534
-#: usr/share/flydrop/daemon/flydrop_daemon.py:685
-#: usr/share/flydrop/daemon/flydrop_daemon.py:774
+#: usr/share/flydrop/daemon/flydrop_daemon.py:540
+#: usr/share/flydrop/daemon/flydrop_daemon.py:691
+#: usr/share/flydrop/daemon/flydrop_daemon.py:780
 #: usr/share/flydrop/ui/send_dialog.py:288
 #: usr/share/flydrop/ui/settings_dialog.py:205
 #: usr/share/flydrop/ui/transfer_window.py:424
@@ -282,21 +282,21 @@ msgstr "文件"
 msgid "Device"
 msgstr "设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:534
+#: usr/share/flydrop/daemon/flydrop_daemon.py:540
 msgid "Remote device"
 msgstr "远程设备"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:535
+#: usr/share/flydrop/daemon/flydrop_daemon.py:541
 msgid "Receiving files..."
 msgstr "正在接收文件…"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:686
+#: usr/share/flydrop/daemon/flydrop_daemon.py:692
 #, python-brace-format
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
 
-#: usr/share/flydrop/daemon/flydrop_daemon.py:775
+#: usr/share/flydrop/daemon/flydrop_daemon.py:781
 #, python-brace-format
 msgid "Text ({count} character)"
 msgid_plural "Text ({count} characters)"
@@ -580,56 +580,6 @@ msgstr "传输失败：{message}"
 msgid "Transferring..."
 msgstr "正在传输…"
 
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:107
-msgid "Drop here to hold"
-msgstr "拖放到此处暂存"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/dynamicIsland.js:244
-msgid "Saved item"
-msgstr "已存储的项目"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:57
-msgid "FlyDrop: Active"
-msgstr "FlyDrop：已启用"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:62
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:166
-msgid "Visible as: {name}"
-msgstr "显示为：{name}"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:71
-msgid "Accept direct downloads"
-msgstr "接受直接下载"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:82
-msgid "Change device name..."
-msgstr "更改设备名称…"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:89
-msgid "Send files..."
-msgstr "发送文件…"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:96
-msgid "Open Downloads folder"
-msgstr "打开“下载”文件夹"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:105
-msgid "Searching for devices..."
-msgstr "正在搜索设备…"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:195
-msgid "No nearby devices"
-msgstr "附近没有设备"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:197
-msgid "1 device: {name}"
-msgstr "1 台设备：{name}"
-
-#: usr/share/gnome-shell/extensions/flydrop@pulsaros.org/indicator.js:199
-msgid "{count} device detected"
-msgid_plural "{count} devices detected"
-msgstr[0] "检测到 {count} 台设备"
-
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:43
 msgid "Share with FlyDrop"
 msgstr "通过 FlyDrop 共享"
@@ -650,6 +600,43 @@ msgstr "搜索设备…"
 #: usr/share/nautilus-python/extensions/flydrop_nautilus.py:90
 msgid "Open FlyDrop device selector"
 msgstr "打开 FlyDrop 设备选择器"
+
+#~ msgid "Drop here to hold"
+#~ msgstr "拖放到此处暂存"
+
+#~ msgid "Saved item"
+#~ msgstr "已存储的项目"
+
+#~ msgid "FlyDrop: Active"
+#~ msgstr "FlyDrop：已启用"
+
+#~ msgid "Visible as: {name}"
+#~ msgstr "显示为：{name}"
+
+#~ msgid "Accept direct downloads"
+#~ msgstr "接受直接下载"
+
+#~ msgid "Change device name..."
+#~ msgstr "更改设备名称…"
+
+#~ msgid "Send files..."
+#~ msgstr "发送文件…"
+
+#~ msgid "Open Downloads folder"
+#~ msgstr "打开“下载”文件夹"
+
+#~ msgid "Searching for devices..."
+#~ msgstr "正在搜索设备…"
+
+#~ msgid "No nearby devices"
+#~ msgstr "附近没有设备"
+
+#~ msgid "1 device: {name}"
+#~ msgstr "1 台设备：{name}"
+
+#~ msgid "{count} device detected"
+#~ msgid_plural "{count} devices detected"
+#~ msgstr[0] "检测到 {count} 台设备"
 
 #~ msgid "Search again"
 #~ msgstr "重新搜索"
