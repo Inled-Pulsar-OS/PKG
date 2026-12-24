@@ -135,8 +135,11 @@ def tint_image(img, hue, chroma, variant, strength, plate_icon=True):
 
 
 def render(path):
-    p = subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-a", "-f", "png", path],
-                       capture_output=True)
+    try:
+        p = subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-a", "-f", "png", path],
+                           capture_output=True)
+    except OSError:
+        return None
     if p.returncode != 0 or not p.stdout:
         return None
     img = Image.open(io.BytesIO(p.stdout)).convert("RGBA")
@@ -178,7 +181,10 @@ def gsettings_get(key):
 
 
 def gsettings_set(key, value):
-    subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", key, value], capture_output=True, timeout=15)
+    try:
+        subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", key, value], capture_output=True, timeout=15)
+    except (OSError, subprocess.SubprocessError):
+        pass
 
 
 def load_state():
@@ -282,12 +288,24 @@ def generate(base_name, out_dir, name, color, variant, strength, jobs, progress)
         dst = os.path.join(tmp, ctx, str(SIZE), name_ + ".png")
         work_items.append((svg, dst, hue, chroma, variant, strength, ctx == "apps"))
     done = failed = 0
-    with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as ex:
-        for ok in ex.map(work, work_items, chunksize=8):
-            done += 1
-            failed += 0 if ok else 1
-            if progress and (done % 20 == 0 or done == total):
-                print(f"PROGRESS {done} {total}", flush=True)
+    def results():
+        try:
+            ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
+        except (OSError, ImportError, NotImplementedError):
+            # No usable /dev/shm or semaphores (minimal chroot, odd sandbox): draw in threads instead.
+            ex = concurrent.futures.ThreadPoolExecutor(max_workers=jobs)
+        with ex:
+            yield from ex.map(work, work_items, chunksize=8) if isinstance(ex, concurrent.futures.ProcessPoolExecutor) \
+                else ex.map(work, work_items)
+
+    for ok in results():
+        done += 1
+        failed += 0 if ok else 1
+        if progress and (done % 20 == 0 or done == total):
+            print(f"PROGRESS {done} {total}", flush=True)
+    if failed * 2 > total:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise SystemExit(f"rsvg-convert could not draw {failed} of {total} icons (is librsvg installed?)")
     for ctx, alias, orig in links:
         link = os.path.join(tmp, ctx, str(SIZE), alias + ".png")
         if os.path.exists(os.path.join(tmp, ctx, str(SIZE), orig + ".png")) and not os.path.lexists(link):

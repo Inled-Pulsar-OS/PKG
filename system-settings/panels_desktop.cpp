@@ -144,6 +144,7 @@ void runTintJob(std::shared_ptr<TintJob> job) {
     std::thread([job, cmd] {
         FILE* pipe = popen(cmd.c_str(), "r");
         bool ok = false;
+        std::string lastLine;  // what the generator said last: shown when it fails so the cause is visible
         if (pipe) {
             char buf[512];
             while (fgets(buf, sizeof buf, pipe)) {
@@ -157,14 +158,18 @@ void runTintJob(std::shared_ptr<TintJob> job) {
                     }
                 } else if (line.rfind("OK ", 0) == 0) {
                     ok = true;
+                } else if (!line.empty()) {
+                    lastLine = line;
                 }
             }
             ok = (pclose(pipe) == 0) && ok;
         }
-        job->app->post([job, ok]() mutable {
+        job->app->post([job, ok, lastLine]() mutable {
             job->busy = false;
             job->progress.setValue(ok ? 1.0f : 0.0f);
-            job->status.setText(ok ? uikit::i18n::tr("Icons ready.") : uikit::i18n::tr("The tinted icons could not be generated."));
+            std::string msg = ok ? uikit::i18n::tr("Icons ready.") : uikit::i18n::tr("The tinted icons could not be generated.");
+            if (!ok && !lastLine.empty()) msg += " (" + lastLine.substr(0, 140) + ")";
+            job->status.setText(msg);
             if (job->pending) runTintJob(job);
         });
     }).detach();
