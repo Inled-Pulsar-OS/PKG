@@ -88,6 +88,15 @@ if ! printf '%s\n' "$@" | grep -qx pulsar-uikit; then
 fi
 for p in "$@"; do
     echo "################ $p (Debian trixie chroot) ################"
+    # Packages that declare their own build dependencies (<pkg>/build-deps.txt, "debian: ..." line)
+    if [ -f "$p/build-deps.txt" ]; then
+        deps=$(sed -n 's/^debian:[[:space:]]*//p' "$p/build-deps.txt" | head -1)
+        if [ -n "$deps" ]; then
+            echo "   installing build-deps of $p: $deps"
+            # shellcheck disable=SC2086
+            apt-get install -y --no-install-recommends $deps
+        fi
+    fi
     ./package-and-deploy.sh "$p" --no-arch
     # Later packages link against the freshly built library/headers.
     if [ "$p" = pulsar-uikit ]; then
