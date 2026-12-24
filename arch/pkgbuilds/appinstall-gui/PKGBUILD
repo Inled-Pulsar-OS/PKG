@@ -1,6 +1,6 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=appinstall-gui
-pkgver=22.28
+pkgver=22.29
 pkgrel=1
 pkgdesc="Native Pulsar OS interface (uikit) for AppInstall"
 arch=('x86_64')

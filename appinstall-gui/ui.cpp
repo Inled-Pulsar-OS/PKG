@@ -373,40 +373,26 @@ Canvas tile(Icon icon, Color color, float size) {
     return c;
 }
 
-void paintMonogram(Painter& p, const Rect& r, const std::string& name) {
-    std::uint32_t h = 2166136261u;
-    for (unsigned char ch : name) h = (h ^ ch) * 16777619u;
-    // First letter/digit of the name (whole UTF-8 sequence), skipping punctuation.
-    size_t i = 0;
-    while (i < name.size() && !std::isalnum(static_cast<unsigned char>(name[i])) && static_cast<unsigned char>(name[i]) < 0x80) ++i;
-    std::string letter = "?";
-    if (i < name.size()) {
-        size_t n = 1;
-        while (i + n < name.size() && (static_cast<unsigned char>(name[i + n]) & 0xC0) == 0x80) ++n;
-        letter = name.substr(i, n);
-        if (n == 1) letter[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(letter[0])));
-    }
-    const auto& col = theme().colors;
-    const Color palette[] = {col.blue, col.purple, col.pink, col.red, col.orange, col.green, col.teal, col.indigo};
-    // Two palette colours picked from the hash, so neighbours with the same first letter still differ.
-    const Color a = palette[h % 8];
-    const Color b = palette[(h / 8 + 3) % 8];
-    const Color top = a.mix(Color::white(), 0.18f);
-    const Color bottom = a.mix(b, 0.45f).mix(Color::black(), 0.08f);
-    p.fillVerticalGradient(r, r.width * 0.24f, top, bottom);
-    p.drawText(letter, r, theme().font(TextStyle::Callout).withWeight(FontWeight::Semibold).withSize(r.height * 0.48f),
-               Color::white(), TextAlign::Center);
-}
-
-Canvas letterTile(const std::string& name, float size) {
-    auto c = Canvas([name](Painter& p, const Rect& r) { paintMonogram(p, r, name); });
-    c.frame(size, size);
-    return c;
+std::shared_ptr<ImageData> genericIcon(const std::string& kind, int size) {
+    // Native names of the active icon theme, most specific first. Checked against MacTahoe-blue(-dark) and
+    // Adwaita: the first one the theme (with its inherited themes) really has is used.
+    static const std::vector<std::string> extension = {"application-x-addon", "extension", "org.gnome.Extensions", "preferences-plugin", "application-x-executable"};
+    static const std::vector<std::string> package = {"package-x-generic", "application-x-executable"};
+    static const std::vector<std::string> program = {"application-x-executable", "application-default-icon", "package-x-generic"};
+    const auto& chain = kind == "extension" ? extension : (kind == "system" || kind == "aur" || kind == "pulsar" || kind == "brew") ? package : program;
+    for (const auto& n : chain)
+        if (auto image = uikit::themedIcon(n, size)) return image;
+    return nullptr;
 }
 
 Canvas appTile(const std::string& name, float size) {
     auto image = uikit::appIconForName(name);
-    if (!image) return letterTile(name, size);
+    if (!image) image = genericIcon("", static_cast<int>(size * 2));
+    if (!image) {
+        auto empty = Canvas([](Painter&, const Rect&) {});
+        empty.frame(size, size);
+        return empty;
+    }
     auto c = Canvas([image](Painter& p, const Rect& r) { p.drawImage(r, *image); });
     c.frame(size, size);
     return c;

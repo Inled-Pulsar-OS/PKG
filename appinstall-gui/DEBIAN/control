@@ -1,5 +1,5 @@
 Package: appinstall-gui
-Version: 22.30
+Version: 22.31
 Section: utils
 Priority: optional
 Architecture: amd64

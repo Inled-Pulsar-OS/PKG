@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(appinstall-gui VERSION 22.28 LANGUAGES CXX)
+project(appinstall-gui VERSION 22.29 LANGUAGES CXX)
 find_package(uikit REQUIRED)
 include(GNUInstallDirs)
 

@@ -74,9 +74,8 @@ public:
 };
 
 uikit::Canvas tile(uikit::Icon icon, uikit::Color color, float size = 22);
-/// Generated icon for things without one: initial on a name-derived gradient squircle.
-void paintMonogram(uikit::Painter& p, const uikit::Rect& r, const std::string& name);
-uikit::Canvas letterTile(const std::string& name, float size = 22);
+/// Generic icon of the active theme for something without its own icon (kind: extension, system, flatpak...).
+std::shared_ptr<uikit::ImageData> genericIcon(const std::string& kind, int size = 64);
 /// The application's icon from the system theme (by name), falling back to a letter tile.
 uikit::Canvas appTile(const std::string& name, float size = 22);
 /// An icon from a file (cached download or desktop icon path), falling back to the letter tile.
