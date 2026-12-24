@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+SVC=/usr/share/dbus-1/services/org.gnome.Shell.Extensions.service
+case "$1" in
+    remove|purge)
+        rm -f "$SVC"
+        if dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
+            dpkg-divert --package pulsaros-gtk-jelly --remove --rename "$SVC"
+        fi
+        ;;
+esac
+exit 0

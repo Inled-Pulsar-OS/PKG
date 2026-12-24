@@ -13,4 +13,15 @@ if [ "$1" = "configure" ]; then
         chown -R "$user_name:$user_name" "$home_dir/.config/gtk-4.0" 2>/dev/null || true
     done
     ldconfig || true
+
+    # Debian 13 (GNOME Shell 48): keep gnome-extensions working despite the global LD_LIBRARY_PATH (see preinst).
+    SVC=/usr/share/dbus-1/services/org.gnome.Shell.Extensions.service
+    if dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
+        cat > "$SVC" <<'SVCEOF'
+[D-BUS Service]
+Name=org.gnome.Shell.Extensions
+Exec=/usr/bin/env -u LD_LIBRARY_PATH /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Extensions
+SVCEOF
+        chmod 644 "$SVC"
+    fi
 fi

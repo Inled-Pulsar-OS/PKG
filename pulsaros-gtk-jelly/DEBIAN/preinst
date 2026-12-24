@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# GNOME Shell 48 (Debian 13) runs org.gnome.Shell.Extensions as a GTK3 gjs service. The session-wide
+# LD_LIBRARY_PATH=/usr/lib/gtk-jelly (patched libgtk-4) breaks GTK3 gjs modules there, so
+# `gnome-extensions` stops working. We divert the stock service file and ship one that unsets it.
+SVC=/usr/share/dbus-1/services/org.gnome.Shell.Extensions.service
+case "$1" in
+    install|upgrade)
+        if ! dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
+            dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$SVC.distrib" "$SVC"
+        fi
+        ;;
+esac
+exit 0
