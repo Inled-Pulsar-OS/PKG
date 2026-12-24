@@ -233,6 +233,29 @@ def write_index(out_dir, name, base_name, variant):
         f.write("\n".join(lines))
 
 
+def collect_from_chain(name, real, links, seen=None):
+    """First theme in the Inherits chain of `name` that has icons to redraw."""
+    seen = seen or set()
+    if name in seen:
+        return real, links, name
+    seen.add(name)
+    d = resolve_theme(name)
+    if d:
+        r, l = collect(d)
+        if r:
+            return r, l, name
+        try:
+            for line in open(os.path.join(d, "index.theme"), encoding="utf-8", errors="replace"):
+                if line.startswith("Inherits="):
+                    for parent in line.split("=", 1)[1].strip().split(","):
+                        r, l, n = collect_from_chain(parent.strip(), real, links, seen)
+                        if r:
+                            return r, l, n
+        except OSError:
+            pass
+    return real, links, name
+
+
 def generate(base_name, out_dir, name, color, variant, strength, jobs, progress):
     base = resolve_theme(base_name)
     if not base:
@@ -244,6 +267,11 @@ def generate(base_name, out_dir, name, color, variant, strength, jobs, progress)
     if chroma >= 0.04:
         chroma = max(chroma, 0.10)  # weak colours would give lifeless icons; greys (graphite) stay neutral
     real, links = collect(base)
+    if not real:
+        # An overlay theme (e.g. PulsarSymbols) ships no app icons: walk its Inherits chain to the theme that does.
+        real, links, base_name = collect_from_chain(base_name, real, links)
+    if not real:
+        raise SystemExit(f"base icon theme {base_name} has no scalable icons to redraw")
     total = len(real)
     tmp = out_dir + ".tmp"
     shutil.rmtree(tmp, ignore_errors=True)
