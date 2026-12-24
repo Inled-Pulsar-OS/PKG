@@ -1427,6 +1427,10 @@ class MenuBarIcons {
         this._island = null;
         this._pinned = new Map();
         this._pinSettings = null;
+
+        this._fitTimer = 0;
+        this._fitting = false;
+        this._fitIds = [];
     }
 
     enable() {
@@ -1489,6 +1493,7 @@ class MenuBarIcons {
 
         this._watchPinned();
         this._watchHover();
+        this._watchFit();
 
         this._syncPhone();
         this._syncWifi(true);
@@ -1501,6 +1506,7 @@ class MenuBarIcons {
 
         this._unwatchPinned();
         this._unwatchHover();
+        this._unwatchFit();
 
         for (const [object, id] of this._ids) {
             try {
@@ -1757,6 +1763,180 @@ class MenuBarIcons {
             }
         } catch (e) {
             console.warn(`pulsar-bar: reposition error: ${e}`);
+        }
+        this._scheduleFit();
+    }
+
+    /* ---------- Fit the bar to the screen ----------
+     * When the pinned controls and status icons do not fit, the date and time
+     * must still be there. Priority, last to hide first:
+     *   date/time  >  Control Center  >  battery  >  Bluetooth, Wi-Fi  >  phone
+     *   >  other status icons  >  the controls pinned from the Control Center
+     * (a pinned popup farther from the clock goes before a nearer one).
+     * Widths come from each actor's own natural size, so an actor hidden here
+     * still counts when deciding whether it fits again; a margin (hysteresis)
+     * stops the bar from flickering at the limit. Nothing is destroyed: an
+     * actor is only hidden and put back when there is room. */
+    _watchFit() {
+        const track = (obj, sig) => {
+            try {
+                this._fitIds.push([obj, obj.connect(sig, () => this._scheduleFit())]);
+            } catch (e) {}
+        };
+        track(Main.panel, 'notify::allocation');
+        track(Main.panel._leftBox, 'notify::allocation');
+        track(Main.panel._leftBox, 'actor-added');
+        track(Main.panel._leftBox, 'actor-removed');
+        track(Main.layoutManager, 'monitors-changed');
+        try {
+            track(St.ThemeContext.get_for_stage(global.stage), 'notify::scale-factor');
+        } catch (e) {}
+        const clock = Main.panel.statusArea.dateMenu?._clockDisplay;
+        if (clock)
+            track(clock, 'notify::text');
+        this._scheduleFit();
+        later(400, () => this._scheduleFit());
+        later(1500, () => this._scheduleFit());
+    }
+
+    _unwatchFit() {
+        for (const [obj, id] of this._fitIds) {
+            try { obj.disconnect(id); } catch (e) {}
+        }
+        this._fitIds = [];
+        if (this._fitTimer) {
+            GLib.source_remove(this._fitTimer);
+            this._fitTimer = 0;
+        }
+        /* Put back what the fit collapsed: the bar must be whole again once disabled. */
+        try {
+            for (const child of Main.panel._rightBox.get_children())
+                this._fitExpand(child);
+        } catch (e) {}
+    }
+
+    /* An actor is collapsed (width 0, invisible, not clickable) instead of hidden: its
+     * owner keeps deciding whether it is visible at all, and our collapse never fights it. */
+    _fitCollapse(child) {
+        if (child._pulsarFitHidden)
+            return;
+        child._pulsarFitHidden = {reactive: child.reactive, clip: child.clip_to_allocation};
+        child.clip_to_allocation = true;
+        child.reactive = false;
+        child.opacity = 0;
+        child.set_width(0);
+    }
+
+    _fitExpand(child) {
+        const saved = child._pulsarFitHidden;
+        if (!saved)
+            return;
+        delete child._pulsarFitHidden;
+        child.set_width(-1);
+        child.opacity = 255;
+        child.reactive = saved.reactive;
+        child.clip_to_allocation = saved.clip;
+    }
+
+    _scheduleFit() {
+        if (!this._alive || this._fitTimer)
+            return;
+        this._fitTimer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 30, () => {
+            this._fitTimer = 0;
+            try {
+                this._fitBar();
+            } catch (e) {
+                console.warn(`pulsar-bar: fit error: ${e}`);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    /* Hide priority of a right-box child: bigger = stays longer. */
+    _fitPriority(child, roleOf, index) {
+        const role = roleOf.get(child) ?? '';
+        if (role === 'dateMenu')
+            return 1000;
+        if (role === 'pulsar-control-center')
+            return 900;
+        if (role === 'pulsar-battery')
+            return 800;
+        if (role === 'pulsar-bluetooth')
+            return 610;
+        if (role === 'pulsar-wifi')
+            return 600;
+        if (role === 'pulsar-phone')
+            return 500;
+        if (role.startsWith('pulsar-cc-') || role.startsWith('pulsar-ctl-'))
+            return 100 + index;           /* pinned popups: the leftmost goes first */
+        return 300 + index;               /* tray / indicator icons */
+    }
+
+    _fitBar() {
+        if (!this._alive || this._fitting)
+            return;
+        const box = Main.panel._rightBox;
+        const dateMenu = Main.panel.statusArea.dateMenu;
+        if (!box || !dateMenu)
+            return;
+        this._fitting = true;
+        try {
+            const MARGIN = 4;         /* a little room so the last icon never touches the screen edge */
+            const HYSTERESIS = 24;    /* extra room an actor needs before it comes back */
+            const total = Main.panel.get_width();
+            if (!(total > 0))
+                return;
+            const natural = actor => Math.ceil(actor.get_preferred_width(-1)[1]);
+
+            /* The shell's panel gives each side at most half of what the centre box leaves
+             * (the date lives in the right box, so the centre is empty): that half, not what
+             * the left side happens to leave over, is the room of the right side. */
+            const centre = Main.panel._centerBox.visible ? natural(Main.panel._centerBox) : 0;
+            const available = Math.floor((total - centre) / 2) - MARGIN;
+
+            const roleOf = new Map();
+            for (const [role, ind] of Object.entries(Main.panel.statusArea)) {
+                const c = ind?.container ?? ind;
+                if (c)
+                    roleOf.set(c, role);
+            }
+
+            const items = [];
+            box.get_children().forEach((child, index) => {
+                /* Not visible = its owner does not want it (no phone, stock Quick Settings...). */
+                if (!child.visible)
+                    return;
+                let w;
+                if (child._pulsarFitHidden) {
+                    child.set_width(-1);          /* measure its real size, then collapse it again */
+                    w = natural(child);
+                    child.set_width(0);
+                } else {
+                    w = natural(child);
+                }
+                if (w <= 0)
+                    return;
+                items.push({child, w, p: this._fitPriority(child, roleOf, index)});
+            });
+
+            items.sort((a, b) => b.p - a.p);
+            let used = 0;
+            let full = false;
+            for (const it of items) {
+                const must = it.p >= 1000;
+                const slack = it.child._pulsarFitHidden ? HYSTERESIS : 0;
+                const show = must || (!full && used + it.w <= available - slack);
+                if (show)
+                    used += it.w;
+                else
+                    full = true;          /* lower priorities stay collapsed too: no gaps */
+                if (show)
+                    this._fitExpand(it.child);
+                else
+                    this._fitCollapse(it.child);
+            }
+        } finally {
+            this._fitting = false;
         }
     }
 
