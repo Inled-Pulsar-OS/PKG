@@ -1,0 +1,19 @@
+{
+  "title": "Uso de IA",
+  "session": "Sesión",
+  "weekly": "Semanal",
+  "resets": "Se reinicia %s",
+  "left": "restante",
+  "used": "usado",
+  "loading": "Leyendo el uso…",
+  "not_installed": "CLI de CodexBar no instalada",
+  "not_installed_hint": "Instálala con Homebrew: brew install steipete/tap/codexbar",
+  "no_data": "Sin datos de uso",
+  "no_data_hint": "Inicia sesión en un proveedor con la CLI de CodexBar.",
+  "error": "No se pudo leer el uso",
+  "stale": "Actualizado hace %s",
+  "in_h": "en %dh %dm",
+  "in_m": "en %dm",
+  "in_d": "en %dd %dh",
+  "now": "ya"
+}

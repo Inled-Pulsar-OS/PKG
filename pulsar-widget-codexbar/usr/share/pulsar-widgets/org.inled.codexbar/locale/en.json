@@ -1,0 +1,19 @@
+{
+  "title": "AI usage",
+  "session": "Session",
+  "weekly": "Weekly",
+  "resets": "Resets %s",
+  "left": "left",
+  "used": "used",
+  "loading": "Reading usage…",
+  "not_installed": "CodexBar CLI not installed",
+  "not_installed_hint": "Install it with Homebrew: brew install steipete/tap/codexbar",
+  "no_data": "No usage data",
+  "no_data_hint": "Sign in to a provider with the CodexBar CLI.",
+  "error": "Could not read usage",
+  "stale": "Updated %s ago",
+  "in_h": "in %dh %dm",
+  "in_m": "in %dm",
+  "in_d": "in %dd %dh",
+  "now": "now"
+}

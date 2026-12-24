@@ -373,6 +373,15 @@
       <summary>Hide the widget 30 seconds after playback stops</summary>
     </key>
 
+    <!-- Pulsar WidgetKit (docs/widgetkit-spec.md): ids of the installed widget
+         packages that are on the desktop, and where each one sits ({id: [x, y]} as JSON). -->
+    <key name="plugin-widgets" type="as">
+      <default>[]</default>
+    </key>
+    <key name="plugin-widget-positions" type="s">
+      <default>'{}'</default>
+    </key>
+
     <key name="lock-position" type="b">
       <default>false</default>
     </key>

@@ -1,0 +1,21 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsar-widget-codexbar
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="AI usage widget (CodexBar CLI) for Pulsar WidgetKit: desktop and Notification Centre"
+arch=(any)
+url="https://inled.es"
+license=(GPL3)
+depends=(pulsaros-gnome)
+optdepends=('codexbar: CodexBar CLI (Homebrew: steipete/tap/codexbar) that provides the usage data')
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsar-widget-codexbar && pwd)"
+    cd "$_src/usr/share/pulsar-widgets/org.inled.codexbar"
+    _dest="$pkgdir/usr/share/pulsar-widgets/org.inled.codexbar"
+    install -Dm644 widget.json "$_dest/widget.json"
+    install -Dm644 widget.js "$_dest/widget.js"
+    install -Dm644 icon.svg "$_dest/icon.svg"
+    install -Dm644 locale/en.json "$_dest/locale/en.json"
+    install -Dm644 locale/es.json "$_dest/locale/es.json"
+}

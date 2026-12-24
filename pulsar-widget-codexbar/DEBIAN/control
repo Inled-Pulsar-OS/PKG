@@ -1,0 +1,8 @@
+Package: pulsar-widget-codexbar
+Version: 1.0.0
+Section: gnome
+Priority: optional
+Architecture: all
+Maintainer: Inled Group <info@inled.es>
+Depends: pulsaros-gnome
+Description: AI usage widget (CodexBar CLI) for Pulsar WidgetKit: desktop and Notification Centre

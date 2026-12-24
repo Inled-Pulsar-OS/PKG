@@ -1,0 +1,19 @@
+{
+  "spec": 1,
+  "id": "org.inled.codexbar",
+  "name": { "en": "AI usage", "es": "Uso de IA" },
+  "description": {
+    "en": "Session and weekly usage of your AI providers, read from the CodexBar CLI.",
+    "es": "Uso de sesión y semanal de tus proveedores de IA, leído de la CLI de CodexBar."
+  },
+  "version": "1.0.0",
+  "author": "Inled Group <info@inled.es>",
+  "license": "GPL-3.0-or-later",
+  "entry": "widget.js",
+  "hosts": {
+    "desktop": { "size": [230, 170], "resizable": false },
+    "nc": { "size": "full" }
+  },
+  "category": "all",
+  "permissions": ["exec:codexbar", "gsettings:org.gnome.shell.extensions.codexbar (read)"]
+}
