@@ -144,12 +144,11 @@ int main(int argc, char** argv) {
         pages["cleanup"] = ai::makeCleanupPage(ctx);
         pages["antivirus"] = ai::makeAntivirusPage(ctx);
 
-        // Each section gets a coloured tile with a glyph that says what is inside it.
-        auto sect = [](const char* id, Icon icon, const char* title, std::uint32_t tint, const char* symbolic = nullptr) {
+        // Each section gets a plain outlined blue glyph (no tile) that says what is inside it.
+        auto sect = [](const char* id, Icon icon, const char* title, std::uint32_t, const char* symbolic = nullptr) {
             SidebarItem it(id, icon, title);
-            it.withTile(Color::hex(tint));
             if (symbolic)
-                if (auto img = uikit::themedIconTinted(symbolic, 40, 0xFFFFFF)) it.image = img;
+                if (auto img = uikit::themedIconTinted(symbolic, 40, 0x0A84FF)) it.image = img;
             return it;
         };
         std::vector<SidebarItem> items;
