@@ -42,7 +42,9 @@ int main(int argc, char** argv) {
                                      .height = 680,
                                      .minWidth = 720,
                                      .minHeight = 460,
-                                     .autosaveName = "main"});
+                                     .autosaveName = "main",
+                                     .backgroundBlur = true,
+                                     .backgroundOpacity = 0.70f});
     window.setTitleVisible(false);  // the toolbar shows the panel title after the navigation buttons
 
     auto titleLabel = Label("").font(TextStyle::Title3).lineLimit(1);

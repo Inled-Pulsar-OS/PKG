@@ -135,15 +135,15 @@ MaterialStyle Theme::material(Material m) const {
         // the backdrop crisp and vivid instead of a grey veil, while a wider lens
         // band with more refraction and a thin bright rim give the glass its thickness.
         s.blurRadius = 8;
-        s.saturation = dark ? 1.22f : 1.28f;
+        s.saturation = dark ? 1.26f : 1.32f;
         s.noise = 0.006f;
-        s.tint = dark ? Color::black(0.06f) : Color::white(0.055f);
-        s.border = dark ? Color::white(0.06f) : Color::black(0.05f);
-        s.bezelWidth = 16;
-        s.refraction = 24;
-        s.dispersion = 0.16f;
-        s.rimStrength = dark ? 0.90f : 1.0f;
-        s.glow = 0.55f;
+        s.tint = dark ? Color::black(0.05f) : Color::white(0.045f);
+        s.border = dark ? Color::white(0.08f) : Color::black(0.06f);
+        s.bezelWidth = 18;
+        s.refraction = 26;
+        s.dispersion = 0.18f;
+        s.rimStrength = 1.0f;
+        s.glow = 0.65f;
         s.adaptive = 0.25f;
         s.legibleLow = dark ? 0.0f : 0.42f;   // light glass lifts dark content ...
         s.legibleHigh = dark ? 0.50f : 1.0f;  // ... dark glass dims bright content

@@ -1,5 +1,7 @@
 #include "uikit/widgets/form.hpp"
 
+#include "uikit/glass.hpp"
+
 #include "uikit/app.hpp"
 #include "uikit/painter.hpp"
 
@@ -15,8 +17,15 @@ void FormCardView::draw(Painter& p) {
     const auto& c = t.colors;
     const Rect r = frame();
     const float radius = 12;
-    Color fill = t.isDark() ? Color::white(0.05f) : Color::black(0.028f);
-    p.fillRoundedRect(r, radius, fill, c.separator.multipliedAlpha(0.6f), 0.5f);
+    if (liquidGlassActive()) {
+        // Cards are real Liquid Glass panes like macOS 27: same lens, rim,
+        // inner AO and soft shadow as the rest of the glass.
+        MaterialStyle glass = t.material(Material::Glass);
+        p.drawMaterial(r, radius, glass);
+    } else {
+        Color fill = t.isDark() ? Color::white(0.05f) : Color::black(0.028f);
+        p.fillRoundedRect(r, radius, fill, c.separator.multipliedAlpha(0.6f), 0.5f);
+    }
     const auto& rows = children();
     const float px = 1.0f / p.scale();
     for (size_t i = 0; i + 1 < rows.size(); ++i) {

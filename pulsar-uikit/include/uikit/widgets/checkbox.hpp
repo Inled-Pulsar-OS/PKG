@@ -12,7 +12,7 @@ public:
 
 protected:
     void focusRingShape(Rect& rect, CornerRadii& radii) const override;
-    Transition transition() const override { return Transition{0.18f, Curve::EaseOut}; }
+    Transition transition() const override { return Transition{0.42f, Curve::Bouncy}; }
 
 private:
     [[nodiscard]] Rect boxRect() const;

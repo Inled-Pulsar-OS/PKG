@@ -63,11 +63,23 @@ Size ButtonView::measureContent(Size /*available*/) {
     return {std::max(w + pad * 2, h * 2.2f), h};
 }
 
+void ButtonView::onPressedChanged(bool pressed) {
+    ControlView::onPressedChanged(pressed);
+    // Jelly: fast squash while held, underdamped bounce back on release.
+    m_squash.animateTo(pressed ? 1.0f : 0.0f, now(),
+                       pressed ? Transition{0.09f, Curve::EaseOut} : Transition{0.46f, Curve::Bouncy});
+    invalidate();
+}
+
 void ButtonView::draw(Painter& p) {
     const Theme& t = theme();
     const auto& c = t.colors;
     const bool dark = t.isDark();
-    const Rect r = frame();
+    const float sq = sample(m_squash);
+    const float sc = std::clamp(1.0f - 0.065f * sq, 0.80f, 1.15f);
+    const Rect base = frame();
+    const Rect r{base.x + base.width * (1.0f - sc) * 0.5f, base.y + base.height * (1.0f - sc) * 0.5f,
+                 base.width * sc, base.height * sc};
     const float radius = r.height * 0.5f;
     const float hover = hoverAmount();
     const float press = pressAmount();
@@ -119,8 +131,9 @@ void ButtonView::draw(Painter& p) {
     }
     if (!enabled) text = text.multipliedAlpha(0.8f);
 
-    const Font f = buttonFont(m_controlSize, m_style);
-    const float is = iconSize(m_controlSize);
+    Font f = buttonFont(m_controlSize, m_style);
+    if (std::abs(sc - 1.0f) > 0.002f) f = f.withSize(f.size * sc);
+    const float is = iconSize(m_controlSize) * sc;
     float contentW = (m_icon != Icon::None ? is : 0.0f);
     float titleW = m_title.empty() ? 0.0f : p.measureText(m_title, f);
     if (!m_title.empty()) contentW += (contentW > 0 ? 5.0f : 0.0f) + titleW;

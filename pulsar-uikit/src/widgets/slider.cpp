@@ -15,7 +15,7 @@ void SliderView::setValue(float value, bool notify) {
     if (m_step > 0) value = m_min + std::round((value - m_min) / m_step) * m_step;
     if (value == m_value) return;
     m_value = value;
-    m_visual.set(value);
+    m_visual.animateTo(value, now(), Transition{0.34f, Curve::Spring});
     invalidate();
     if (notify && m_onChange) m_onChange(m_value);
 }
@@ -74,10 +74,26 @@ void SliderView::draw(Painter& p) {
     Rect filled{track.x, track.y, knob.center().x - track.x, track.height};
     p.fillRoundedRect(filled, track.height * 0.5f, c.accent);
 
-    // Knob grows slightly while dragged.
-    Rect k = knob.outset(press * 1.5f);
+    // Jelly knob: small pill at rest, grows into a capsule while pressed or
+    // dragged, stretches along the movement and springs after the pointer.
+    const float tNow = now();
+    const float travel = std::max(1.0f, track.width - t.metrics.sliderKnobWidth);
+    if (m_prevT > 0.0) {
+        const float dt = static_cast<float>(std::max(1e-3, tNow - m_prevT));
+        const float v = std::abs(f - m_prevF) * travel / dt;
+        const float target = std::clamp(v / 650.0f, 0.0f, 1.0f);
+        m_stretch += (target - m_stretch) * std::min(1.0f, dt * 20.0f);
+    }
+    m_prevF = f;
+    m_prevT = tNow;
+    const float active = std::max(press, m_dragging ? 1.0f : 0.0f);
+    if (active > 0.01f || m_stretch > 0.002f || m_visual.isAnimating(tNow)) requestAnimationFrame();
+    const float grow = active * 2.6f;
+    const float kw = knob.width + grow * 2.0f + m_stretch * 7.0f;
+    const float kh = std::max(8.0f, knob.height + grow * 2.0f - m_stretch * 3.0f);
+    const Rect k{knob.center().x - kw * 0.5f, knob.center().y - kh * 0.5f, kw, kh};
     MaterialStyle lens = t.material(Material::Knob);
-    lens.interaction = std::clamp(std::max(hover * 0.3f, press), 0.0f, 1.0f);
+    lens.interaction = std::clamp(std::max(hover * 0.3f, active), 0.0f, 1.0f);
     p.drawMaterial(k, k.height * 0.5f, lens);
 }
 
@@ -86,9 +102,14 @@ void SliderView::setFromPosition(float x) {
     Rect c = contentRect();
     float travel = std::max(1.0f, c.width - m.sliderKnobWidth);
     float f = (x - c.x - m.sliderKnobWidth * 0.5f) / travel;
-    float before = m_value;
-    setValue(m_min + std::clamp(f, 0.0f, 1.0f) * (m_max - m_min));
-    if (m_value != before && m_onChange) m_onChange(m_value);
+    float value = std::clamp(m_min + std::clamp(f, 0.0f, 1.0f) * (m_max - m_min), std::min(m_min, m_max),
+                             std::max(m_min, m_max));
+    if (m_step > 0) value = m_min + std::round((value - m_min) / m_step) * m_step;
+    if (value == m_value) return;
+    m_value = value;
+    m_visual.animateTo(value, now(), Transition{0.24f, Curve::Spring});
+    invalidate();
+    if (m_onChange) m_onChange(m_value);
 }
 
 bool SliderView::onPointerDown(const PointerEvent& e) {
@@ -98,13 +119,9 @@ bool SliderView::onPointerDown(const PointerEvent& e) {
     if (knob.outset(3).contains(e.position)) {
         m_grabOffset = knob.center().x - e.position.x;
     } else {
-        // Jump to the click with a short glide.
+        // Jump to the click with the same spring follow as a drag.
         m_grabOffset = 0;
-        float from = m_visual.value(now());
         setFromPosition(e.position.x);
-        Animated<float> glide(from);
-        glide.animateTo(m_value, now(), Transition{0.12f, Curve::EaseOut});
-        m_visual = glide;
     }
     return true;
 }

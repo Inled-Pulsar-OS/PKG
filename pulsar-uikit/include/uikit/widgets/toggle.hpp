@@ -24,7 +24,7 @@ public:
 protected:
     void toggle();
     [[nodiscard]] float progress() { return sample(m_progress); }
-    virtual Transition transition() const { return Transition::spring(); }
+    virtual Transition transition() const { return Transition{0.46f, Curve::Bouncy}; }
 
     std::string m_label;
     bool m_on;
