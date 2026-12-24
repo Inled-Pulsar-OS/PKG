@@ -107,55 +107,63 @@ msgstr "ClamAV ist nicht installiert"
 msgid "Installing ClamAV…"
 msgstr "ClamAV wird installiert …"
 
-#: antivirus_page.cpp:83
+#: antivirus_page.cpp:83 antivirus_page.cpp:85
 msgid "Updating virus definitions…"
 msgstr "Virendefinitionen werden aktualisiert …"
 
-#: antivirus_page.cpp:92
+#: antivirus_page.cpp:90
+msgid "The virus definitions were not updated."
+msgstr "Die Virendefinitionen wurden nicht aktualisiert."
+
+#: antivirus_page.cpp:90
+msgid "Virus definitions are up to date."
+msgstr "Die Virendefinitionen sind aktuell."
+
+#: antivirus_page.cpp:98
 msgid "Choose a folder"
 msgstr "Ordner wählen"
 
-#: antivirus_page.cpp:92
+#: antivirus_page.cpp:98
 msgid "Pick the folder you want me to scan first."
 msgstr "Wählen Sie zuerst den Ordner, den ich scannen soll."
 
-#: antivirus_page.cpp:120
+#: antivirus_page.cpp:126
 msgid "Scanning for viruses…"
 msgstr "Suche nach Viren …"
 
-#: antivirus_page.cpp:137
+#: antivirus_page.cpp:143
 msgid "Scan cancelled"
 msgstr "Scan abgebrochen"
 
-#: antivirus_page.cpp:137
+#: antivirus_page.cpp:143
 msgid "The scan failed: {error}"
 msgstr "Der Scan ist fehlgeschlagen: {error}"
 
-#: antivirus_page.cpp:141
+#: antivirus_page.cpp:147
 msgid "Scan finished. Files scanned: {files} · threats: {threats}"
 msgstr "Scan beendet. Geprüfte Dateien: {files} · Bedrohungen: {threats}"
 
-#: antivirus_page.cpp:152
+#: antivirus_page.cpp:158
 msgid "Threats found"
 msgstr "Gefundene Bedrohungen"
 
-#: antivirus_page.cpp:153
+#: antivirus_page.cpp:159
 msgid "Quarantine"
 msgstr "Quarantäne"
 
-#: antivirus_page.cpp:154
+#: antivirus_page.cpp:160
 msgid "Delete"
 msgstr "Löschen"
 
-#: antivirus_page.cpp:165
+#: antivirus_page.cpp:171
 msgid "{n} files deleted"
 msgstr "{n} Dateien gelöscht"
 
-#: antivirus_page.cpp:165
+#: antivirus_page.cpp:171
 msgid "{n} files moved to quarantine"
 msgstr "{n} Dateien in Quarantäne verschoben"
 
-#: antivirus_page.cpp:166
+#: antivirus_page.cpp:172
 msgid "{n} failed"
 msgstr "{n} fehlgeschlagen"
 
@@ -288,7 +296,7 @@ msgid "Package information is not available"
 msgstr "Paketinformationen sind nicht verfügbar"
 
 #: details_page.cpp:75 installed_page.cpp:73 repos_page.cpp:55
-#: store_page.cpp:133
+#: store_page.cpp:137
 msgid "The AppInstall service is not running."
 msgstr "Der AppInstall-Dienst läuft nicht."
 
@@ -308,154 +316,158 @@ msgstr "Kompatibel mit Ihrer GNOME-Version"
 msgid "Version not verified for your GNOME"
 msgstr "Version für Ihr GNOME nicht geprüft"
 
-#: details_page.cpp:114 details_page.cpp:421 extensions_page.cpp:123
+#: details_page.cpp:114 details_page.cpp:437 extensions_page.cpp:123
 #: repos_page.cpp:78
 msgid "Get"
 msgstr "Laden"
 
-#: details_page.cpp:114 details_page.cpp:204 details_page.cpp:421
-#: dialogs.cpp:100
+#: details_page.cpp:114 details_page.cpp:210 details_page.cpp:437
+#: dialogs.cpp:106
 msgid "Install"
 msgstr "Installieren"
 
-#: details_page.cpp:114 details_page.cpp:359 details_page.cpp:421
+#: details_page.cpp:114 details_page.cpp:375 details_page.cpp:437
 #: extensions_page.cpp:78
 msgid "Uninstall"
 msgstr "Deinstallieren"
 
-#: details_page.cpp:129 details_page.cpp:216
+#: details_page.cpp:135 details_page.cpp:222
 msgid "Format"
 msgstr "Format"
 
-#: details_page.cpp:130 details_page.cpp:131
+#: details_page.cpp:136 details_page.cpp:137
 msgid "Downloads"
 msgstr "Downloads"
 
-#: details_page.cpp:134
+#: details_page.cpp:140
 msgid "Security"
 msgstr "Sicherheit"
 
-#: details_page.cpp:136
+#: details_page.cpp:142
 msgid "Developer"
 msgstr "Entwickler"
 
-#: details_page.cpp:160
+#: details_page.cpp:166
 msgid "Screenshots and demo"
 msgstr "Screenshots und Demo"
 
-#: details_page.cpp:174
+#: details_page.cpp:180
 msgid "Information"
 msgstr "Informationen"
 
-#: details_page.cpp:180
+#: details_page.cpp:186
 msgid "Security audit"
 msgstr "Sicherheitsaudit"
 
-#: details_page.cpp:185
+#: details_page.cpp:191
 msgid "Loading README…"
 msgstr "README wird geladen …"
 
-#: details_page.cpp:186
+#: details_page.cpp:192
 msgid "README"
 msgstr "README"
 
-#: details_page.cpp:190
+#: details_page.cpp:196
 msgid "Could not load README: {error}"
 msgstr "README konnte nicht geladen werden: {error}"
 
-#: details_page.cpp:204
+#: details_page.cpp:210
 msgid "Reinstall"
 msgstr "Neu installieren"
 
-#: details_page.cpp:208
+#: details_page.cpp:214
 msgid "Plugins and extensions"
 msgstr "Plugins und Erweiterungen"
 
-#: details_page.cpp:215
+#: details_page.cpp:221
 msgid "Installed size"
 msgstr "Installierte Größe"
 
-#: details_page.cpp:217
+#: details_page.cpp:223
 msgid "Dependencies"
 msgstr "Abhängigkeiten"
 
-#: details_page.cpp:217
+#: details_page.cpp:223
 msgid "None"
 msgstr "Keine"
 
-#: details_page.cpp:218
+#: details_page.cpp:224
 msgid "Technical details"
 msgstr "Technische Details"
 
-#: details_page.cpp:222
+#: details_page.cpp:228
 msgid "Review PKGBUILD…"
 msgstr "PKGBUILD prüfen …"
 
-#: details_page.cpp:223
+#: details_page.cpp:229
 msgid "PKGBUILD"
 msgstr "PKGBUILD"
 
-#: details_page.cpp:224
+#: details_page.cpp:230
 msgid "This package is built from the AUR. Review the PKGBUILD before installing it: anything in it runs with your permissions."
 msgstr "Dieses Paket wird aus dem AUR gebaut. Prüfen Sie das PKGBUILD vor der Installation: Alles darin wird mit Ihren Rechten ausgeführt."
 
-#: details_page.cpp:244
+#: details_page.cpp:250
 msgid "Loading ratings and reviews…"
 msgstr "Bewertungen und Rezensionen werden geladen…"
 
-#: details_page.cpp:251
+#: details_page.cpp:257
 msgid "Could not load ratings and reviews."
 msgstr "Bewertungen und Rezensionen konnten nicht geladen werden."
 
-#: details_page.cpp:260
+#: details_page.cpp:266
 msgid "Ratings and reviews"
 msgstr "Bewertungen und Rezensionen"
 
-#: details_page.cpp:267
+#: details_page.cpp:271
+msgid "Rating"
+msgstr "Bewertung"
+
+#: details_page.cpp:283
 msgid "{count} ratings"
 msgstr "{count} Bewertungen"
 
-#: details_page.cpp:292
+#: details_page.cpp:308
 msgid "Anonymous"
 msgstr "Anonym"
 
-#: details_page.cpp:302
+#: details_page.cpp:318
 msgid "There are no ratings or reviews for this app yet."
 msgstr "Für diese App gibt es noch keine Bewertungen oder Rezensionen."
 
-#: details_page.cpp:304
+#: details_page.cpp:320
 msgid "There are no written reviews yet."
 msgstr "Es gibt noch keine geschriebenen Rezensionen."
 
-#: details_page.cpp:307
+#: details_page.cpp:323
 msgid "Source: {source}"
 msgstr "Quelle: {source}"
 
-#: details_page.cpp:358 extensions_page.cpp:80 installed_page.cpp:98
+#: details_page.cpp:374 extensions_page.cpp:80 installed_page.cpp:98
 msgid "Uninstall {name}?"
 msgstr "{name} deinstallieren?"
 
-#: details_page.cpp:359 installed_page.cpp:99
+#: details_page.cpp:375 installed_page.cpp:99
 msgid "The app and its package will be removed from your system."
 msgstr "Die App und ihr Paket werden vom System entfernt."
 
-#: details_page.cpp:376 dialogs.cpp:105 extensions_page.cpp:137 main.cpp:220
+#: details_page.cpp:392 dialogs.cpp:111 extensions_page.cpp:137 main.cpp:221
 msgid "Installing {name}…"
 msgstr "{name} wird installiert …"
 
-#: details_page.cpp:389 installed_page.cpp:130
+#: details_page.cpp:405 installed_page.cpp:130
 msgid "Uninstalling {name}…"
 msgstr "{name} wird deinstalliert …"
 
-#: details_page.cpp:402
+#: details_page.cpp:418
 msgid "Installing plugin {name}…"
 msgstr "Plugin {name} wird installiert …"
 
-#: details_page.cpp:411
+#: details_page.cpp:427
 msgid "Could not read the PKGBUILD"
 msgstr "PKGBUILD konnte nicht gelesen werden"
 
-#: details_page.cpp:411
+#: details_page.cpp:427
 msgid "The AUR did not return it."
 msgstr "Das AUR hat es nicht geliefert."
 
@@ -463,7 +475,7 @@ msgstr "Das AUR hat es nicht geliefert."
 msgid "Create PWA"
 msgstr "PWA erstellen"
 
-#: dialogs.cpp:33 dialogs.cpp:89
+#: dialogs.cpp:33 dialogs.cpp:95
 msgid "App name"
 msgstr "App-Name"
 
@@ -475,179 +487,179 @@ msgstr "Geben Sie eine Webadresse ein, dann hole ich Name und Symbol."
 msgid "Fetch name and icon"
 msgstr "Name und Symbol abrufen"
 
-#: dialogs.cpp:48
+#: dialogs.cpp:49
 msgid "Fetching…"
 msgstr "Wird abgerufen …"
 
-#: dialogs.cpp:55
+#: dialogs.cpp:56
 msgid "Ready. You can adjust the name before creating it."
 msgstr "Fertig. Sie können den Namen vor dem Erstellen ändern."
 
-#: dialogs.cpp:60 dialogs.cpp:97
+#: dialogs.cpp:66 dialogs.cpp:103
 msgid "Choose icon…"
 msgstr "Symbol wählen …"
 
-#: dialogs.cpp:61 dialogs.cpp:98
+#: dialogs.cpp:67 dialogs.cpp:104
 msgid "Images"
 msgstr "Bilder"
 
-#: dialogs.cpp:66
+#: dialogs.cpp:72
 msgid "Creating PWA {name}…"
 msgstr "PWA {name} wird erstellt …"
 
-#: dialogs.cpp:75 dialogs.cpp:112 dialogs.cpp:145 dialogs.cpp:237
+#: dialogs.cpp:81 dialogs.cpp:118 dialogs.cpp:151 dialogs.cpp:243
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: dialogs.cpp:76
+#: dialogs.cpp:82
 msgid "Create a PWA"
 msgstr "Eine PWA erstellen"
 
-#: dialogs.cpp:77
+#: dialogs.cpp:83 local_page.cpp:69
 msgid "Turn a website into an app with its own window and icon."
 msgstr "Machen Sie eine Website zur App mit eigenem Fenster und Symbol."
 
-#: dialogs.cpp:78
+#: dialogs.cpp:84
 msgid "Address"
 msgstr "Adresse"
 
-#: dialogs.cpp:78 dialogs.cpp:115
+#: dialogs.cpp:84 dialogs.cpp:121
 msgid "Name"
 msgstr "Name"
 
-#: dialogs.cpp:87
+#: dialogs.cpp:93
 msgid "Install AppImage"
 msgstr "AppImage installieren"
 
-#: dialogs.cpp:113
+#: dialogs.cpp:119
 msgid "Install an AppImage"
 msgstr "Ein AppImage installieren"
 
-#: dialogs.cpp:124 dialogs.cpp:146
+#: dialogs.cpp:130 dialogs.cpp:152
 msgid "Search priority"
 msgstr "Suchpriorität"
 
-#: dialogs.cpp:140
+#: dialogs.cpp:146
 msgid "Save"
 msgstr "Speichern"
 
-#: dialogs.cpp:147
+#: dialogs.cpp:153
 msgid "Choose which source appears first in search results."
 msgstr "Legen Sie fest, welche Quelle in den Suchergebnissen zuerst erscheint."
 
-#: dialogs.cpp:155 main.cpp:187
+#: dialogs.cpp:161 main.cpp:188
 msgid "About AppInstall"
 msgstr "Über AppInstall"
 
-#: dialogs.cpp:157 dialogs.cpp:220 dialogs.cpp:256 operations.cpp:121
+#: dialogs.cpp:163 dialogs.cpp:226 dialogs.cpp:262 operations.cpp:121
 msgid "Close"
 msgstr "Schließen"
 
-#: dialogs.cpp:158
+#: dialogs.cpp:164
 msgid "GitHub"
 msgstr "GitHub"
 
-#: dialogs.cpp:159 main.cpp:186
+#: dialogs.cpp:165 main.cpp:187
 msgid "Report an issue"
 msgstr "Problem melden"
 
-#: dialogs.cpp:160
+#: dialogs.cpp:166
 msgid "AppInstall"
 msgstr "AppInstall"
 
-#: dialogs.cpp:162
+#: dialogs.cpp:168
 msgid "Install apps from system repositories, Flatpak, Snap, AUR, Homebrew, GNOME extensions and Pulsar repos."
 msgstr "Installieren Sie Apps aus Systemquellen, Flatpak, Snap, AUR, Homebrew, GNOME-Erweiterungen und Pulsar-Repos."
 
-#: dialogs.cpp:172 dialogs.cpp:221
+#: dialogs.cpp:178 dialogs.cpp:227
 msgid "Repo sources"
 msgstr "Repo-Quellen"
 
-#: dialogs.cpp:185
+#: dialogs.cpp:191
 msgid "{n} packages"
 msgstr "{n} Pakete"
 
-#: dialogs.cpp:190
+#: dialogs.cpp:196
 msgid "Remove"
 msgstr "Entfernen"
 
-#: dialogs.cpp:204
+#: dialogs.cpp:210
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: dialogs.cpp:207
+#: dialogs.cpp:213
 msgid "Adding repo…"
 msgstr "Repo wird hinzugefügt …"
 
-#: dialogs.cpp:209
+#: dialogs.cpp:215
 msgid "Repo added."
 msgstr "Repo hinzugefügt."
 
-#: dialogs.cpp:213
+#: dialogs.cpp:219
 msgid "Refresh all"
 msgstr "Alle aktualisieren"
 
-#: dialogs.cpp:214
+#: dialogs.cpp:220
 msgid "Refreshing…"
 msgstr "Wird aktualisiert …"
 
-#: dialogs.cpp:216
+#: dialogs.cpp:222
 msgid "Catalogues refreshed."
 msgstr "Kataloge aktualisiert."
 
-#: dialogs.cpp:222
+#: dialogs.cpp:228
 msgid "Add or remove repositories of apps, extensions and plugins."
 msgstr "Fügen Sie Repositories für Apps, Erweiterungen und Plugins hinzu oder entfernen Sie sie."
 
-#: dialogs.cpp:231
+#: dialogs.cpp:237
 msgid "Review PKGBUILD"
 msgstr "PKGBUILD prüfen"
 
-#: dialogs.cpp:234
+#: dialogs.cpp:240
 msgid "Analyse with AI"
 msgstr "Mit KI analysieren"
 
-#: dialogs.cpp:239
+#: dialogs.cpp:245
 msgid "Install anyway"
 msgstr "Trotzdem installieren"
 
-#: dialogs.cpp:240
+#: dialogs.cpp:246
 msgid "Review the PKGBUILD"
 msgstr "PKGBUILD prüfen"
 
-#: dialogs.cpp:241
+#: dialogs.cpp:247
 msgid "Anything in a PKGBUILD runs with your permissions. Read it before you continue."
 msgstr "Alles in einem PKGBUILD wird mit Ihren Rechten ausgeführt. Lesen Sie es, bevor Sie fortfahren."
 
-#: dialogs.cpp:250
+#: dialogs.cpp:256
 msgid "AppInstall updates"
 msgstr "AppInstall-Updates"
 
-#: dialogs.cpp:252
+#: dialogs.cpp:258
 msgid "A new version is available"
 msgstr "Eine neue Version ist verfügbar"
 
-#: dialogs.cpp:252 updates_page.cpp:52
+#: dialogs.cpp:258 updates_page.cpp:52
 msgid "Could not check for updates"
 msgstr "Updates konnten nicht geprüft werden"
 
-#: dialogs.cpp:252
+#: dialogs.cpp:258
 msgid "You are up to date"
 msgstr "Sie sind auf dem neuesten Stand"
 
-#: dialogs.cpp:253
+#: dialogs.cpp:259
 msgid "Check your internet connection and try again."
 msgstr "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
-#: dialogs.cpp:254
+#: dialogs.cpp:260
 msgid "Version {latest} is available. You have {current}."
 msgstr "Version {latest} ist verfügbar. Sie haben {current}."
 
-#: dialogs.cpp:255
+#: dialogs.cpp:261
 msgid "You have the latest version: {current}"
 msgstr "Sie haben die neueste Version: {current}"
 
-#: dialogs.cpp:257 updates_page.cpp:73
+#: dialogs.cpp:263 updates_page.cpp:73
 msgid "View release"
 msgstr "Release ansehen"
 
@@ -739,6 +751,50 @@ msgstr "Keine installierte App passt zu diesem Namen."
 msgid "Show more"
 msgstr "Mehr anzeigen"
 
+#: local_page.cpp:53 store_page.cpp:161
+msgid "Select file…"
+msgstr "Datei auswählen …"
+
+#: local_page.cpp:54 store_page.cpp:162
+msgid "Packages"
+msgstr "Pakete"
+
+#: local_page.cpp:59
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+#: local_page.cpp:60
+msgid "Install a package file"
+msgstr "Paketdatei installieren"
+
+#: local_page.cpp:61
+msgid "Install .deb, .rpm, .pkg.tar.zst, AppImage, Flatpak or Snap files. You can also drop a file on this window."
+msgstr "Installiere .deb-, .rpm-, .pkg.tar.zst-, AppImage-, Flatpak- oder Snap-Dateien. Du kannst auch eine Datei auf dieses Fenster ziehen."
+
+#: local_page.cpp:67 main.cpp:186 store_page.cpp:166
+msgid "Create PWA…"
+msgstr "PWA erstellen …"
+
+#: local_page.cpp:68
+msgid "Web apps (PWA)"
+msgstr "Web-Apps (PWA)"
+
+#: local_page.cpp:73
+msgid "Downloaded packages"
+msgstr "Heruntergeladene Pakete"
+
+#: local_page.cpp:88
+msgid "Looking for downloaded packages…"
+msgstr "Heruntergeladene Pakete werden gesucht…"
+
+#: local_page.cpp:94
+msgid "No downloaded packages"
+msgstr "Keine heruntergeladenen Pakete"
+
+#: local_page.cpp:95
+msgid "Package files in your Downloads folder will show up here."
+msgstr "Paketdateien aus deinem Downloads-Ordner erscheinen hier."
+
 #: main.cpp:82
 msgid "GNOME Extensions"
 msgstr "GNOME-Erweiterungen"
@@ -768,6 +824,10 @@ msgid "Installed apps"
 msgstr "Installierte Apps"
 
 #: main.cpp:83
+msgid "Local packages"
+msgstr "Lokale Pakete"
+
+#: main.cpp:83
 msgid "Updates"
 msgstr "Aktualisierungen"
 
@@ -795,21 +855,17 @@ msgstr "AppInstall konnte nicht gestartet werden"
 msgid "The AppInstall service is not available. Reinstall the appinstall package."
 msgstr "Der AppInstall-Dienst ist nicht verfügbar. Installieren Sie das Paket appinstall neu."
 
-#: main.cpp:169
+#: main.cpp:170
 msgid "Menu"
 msgstr "Menü"
 
-#: main.cpp:179
+#: main.cpp:180
 msgid "Search priority…"
 msgstr "Suchpriorität …"
 
-#: main.cpp:180
+#: main.cpp:181
 msgid "Check for AppInstall updates"
 msgstr "Nach AppInstall-Updates suchen"
-
-#: main.cpp:185 store_page.cpp:162
-msgid "Create PWA…"
-msgstr "PWA erstellen …"
 
 #: operations.cpp:31
 msgid "Working…"
@@ -883,63 +939,55 @@ msgstr "Kein Paket in Ihren Repos passt zu dieser Suche."
 msgid "Search apps, extensions and packages…"
 msgstr "Apps, Erweiterungen und Pakete suchen …"
 
-#: store_page.cpp:70 store_page.cpp:131 store_page.cpp:138
+#: store_page.cpp:74 store_page.cpp:135 store_page.cpp:142
 msgid "Searching…"
 msgstr "Suche läuft …"
 
-#: store_page.cpp:95
+#: store_page.cpp:99
 msgid "Search with Google AI Mode"
 msgstr "Mit dem KI-Modus von Google suchen"
 
-#: store_page.cpp:96
+#: store_page.cpp:100
 msgid "Describe what you need and let the AI suggest packages."
 msgstr "Beschreiben Sie, was Sie brauchen, und lassen Sie die KI Pakete vorschlagen."
 
-#: store_page.cpp:119
+#: store_page.cpp:123
 msgid "All"
 msgstr "Alle"
 
-#: store_page.cpp:133
+#: store_page.cpp:137
 msgid "Search failed"
 msgstr "Suche fehlgeschlagen"
 
-#: store_page.cpp:135
+#: store_page.cpp:139
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
-#: store_page.cpp:135
+#: store_page.cpp:139
 msgid "Try another name, or ask Google AI Mode above."
 msgstr "Versuchen Sie einen anderen Namen oder fragen Sie oben den KI-Modus von Google."
 
-#: store_page.cpp:137
+#: store_page.cpp:141
 msgid "Results"
 msgstr "Ergebnisse"
 
-#: store_page.cpp:157
-msgid "Select file…"
-msgstr "Datei auswählen …"
-
-#: store_page.cpp:158
-msgid "Packages"
-msgstr "Pakete"
-
-#: store_page.cpp:163
+#: store_page.cpp:167
 msgid "Do you have a local package file?"
 msgstr "Haben Sie eine lokale Paketdatei?"
 
-#: store_page.cpp:164
+#: store_page.cpp:168
 msgid "Install .deb, .rpm, .pkg.tar.zst or AppImage files, or turn a website into an app."
 msgstr "Installieren Sie .deb-, .rpm-, .pkg.tar.zst- oder AppImage-Dateien oder machen Sie eine Website zur App."
 
-#: store_page.cpp:169
+#: store_page.cpp:173
 msgid "Suggested apps could not be loaded"
 msgstr "Vorgeschlagene Apps konnten nicht geladen werden"
 
-#: store_page.cpp:170
+#: store_page.cpp:174
 msgid "Without an internet connection you can only install local packages."
 msgstr "Ohne Internetverbindung können Sie nur lokale Pakete installieren."
 
-#: store_page.cpp:174
+#: store_page.cpp:178
 msgid "Loading suggestions…"
 msgstr "Vorschläge werden geladen …"
 

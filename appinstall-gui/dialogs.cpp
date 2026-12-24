@@ -25,7 +25,7 @@ std::string stem(const std::string& path) {
 
 // ---- PWA -----------------------------------------------------------------------------------------------
 
-void showPwaDialog(Context& ctx) {
+void showPwaDialog(Context& ctx, const std::string& initialUrl) {
     Context* c = &ctx;
     auto& win = openWindow(ctx, uikit::i18n::tr("Create PWA"), 520, 440);
     Window* w = &win;
@@ -42,7 +42,8 @@ void showPwaDialog(Context& ctx) {
         previewBox.clear();
         previewBox.add(ui::fileTile(p, "PWA", 56));
     };
-    fetch.onClick([c, url, name, status, fetch, create, setIcon]() mutable {
+    auto doFetch = std::make_shared<std::function<void()>>();
+    *doFetch = [c, url, name, status, fetch, create, setIcon]() mutable {
         const std::string u = ui::trim(url->text());
         if (u.empty()) return;
         status.setText("Fetching…");
@@ -55,8 +56,13 @@ void showPwaDialog(Context& ctx) {
             status.setText("Ready. You can adjust the name before creating it.");
             create.setDisabled(false);
         });
-    });
+    };
+    fetch.onClick([doFetch] { (*doFetch)(); });
     url.onSubmit([fetch](const std::string&) mutable {});
+    if (!initialUrl.empty()) {
+        url.setText(initialUrl);
+        c->app->post([doFetch] { (*doFetch)(); });
+    }
     auto chooseIcon = Button(Icon::Photo, "Choose icon…").onClick([c, setIcon]() mutable {
         c->app->openFiles({FileFilter{uikit::i18n::tr("Images"), "png;svg;jpg;jpeg"}}, false, [setIcon](std::vector<std::string> f) mutable { if (!f.empty()) setIcon(f[0]); }, c->window);
     });

@@ -120,6 +120,12 @@ private:
 
         // Metadata
         std::vector<Element> metas;
+        const bool hasReviews = !m_local && (sourceBucket(source) == "flatpak" || sourceBucket(source) == "gnome-extension");
+        if (hasReviews) {  // the overall rating goes first in the quick-details bar once it has loaded
+            ratingSlot = VStack({});
+            ratingSlot.setHidden(true);
+            metas.push_back(ratingSlot);
+        }
         std::string fmt = i["ext"].str();
         if (m_local) {
             for (auto& ch : fmt) ch = static_cast<char>(std::toupper(static_cast<unsigned char>(ch)));
@@ -259,6 +265,16 @@ private:
     void showReviews(const Json& d) {
         reviewsHolder.add(Label("Ratings and reviews").font(TextStyle::Headline).padding(Insets(0, 4)));
         const long count = static_cast<long>(d["count"].number());
+        if (count > 0) {
+            const double avg = d["rating"].number();
+            ratingSlot.clear();
+            ratingSlot.add(metaColumn(uikit::i18n::tr("Rating"),
+                                      HStack({Label("★").verbatim().foreground(theme().colors.orange),
+                                              Label(oneDecimal(avg)).verbatim().weight(FontWeight::Semibold),
+                                              Label("(" + std::to_string(count) + ")").verbatim().secondary()})
+                                          .spacing(4).align(Alignment::Center)));
+            ratingSlot.setHidden(false);
+        }
         std::vector<Element> rows;
         if (count > 0) {
             const double avg = d["rating"].number();
@@ -433,6 +449,7 @@ private:
     Button actionBtn{"Get"};
     Label readmeLabel{""};
     VStack reviewsHolder{{}};
+    VStack ratingSlot{{}};
 };
 
 }  // namespace

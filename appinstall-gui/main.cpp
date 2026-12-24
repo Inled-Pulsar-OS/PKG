@@ -80,7 +80,7 @@ int main(int argc, char** argv) {
     auto titleFor = [](const std::string& id) -> std::string {
         static const std::map<std::string, std::string> titles = {
             {"store", i18n::tr("Search")}, {"repos", i18n::tr("Repos")}, {"extensions", i18n::tr("GNOME Extensions")},
-            {"installed", i18n::tr("Installed apps")}, {"updates", i18n::tr("Updates")}, {"cleanup", i18n::tr("Cleanup")},
+            {"local", i18n::tr("Local packages")}, {"installed", i18n::tr("Installed apps")}, {"updates", i18n::tr("Updates")}, {"cleanup", i18n::tr("Cleanup")},
             {"antivirus", i18n::tr("Antivirus")}};
         auto it = titles.find(id);
         return it == titles.end() ? id : it->second;
@@ -139,6 +139,7 @@ int main(int argc, char** argv) {
         pages["store"] = ai::makeStorePage(ctx);
         pages["repos"] = ai::makeReposPage(ctx);
         if (ctx.info.gnome) pages["extensions"] = ai::makeExtensionsPage(ctx);
+        pages["local"] = ai::makeLocalPage(ctx);
         pages["installed"] = ai::makeInstalledPage(ctx);
         pages["updates"] = ai::makeUpdatesPage(ctx);
         pages["cleanup"] = ai::makeCleanupPage(ctx);
@@ -156,6 +157,7 @@ int main(int argc, char** argv) {
         items.push_back(sect("repos", Icon::Library, "Repos", 0x5E5CE6));
         if (ctx.info.gnome)
             items.push_back(sect("extensions", Icon::Grid, "GNOME Extensions", 0xAF52DE, "application-x-addon-symbolic"));
+        items.push_back(sect("local", Icon::Import, "Local packages", 0x0A84FF));
         items.push_back(SidebarItem::header(""));
         items.push_back(sect("installed", Icon::HardDrive, "Installed apps", 0x30B0C7));
         items.push_back(sect("updates", Icon::ArrowDownCircle, "Updates", 0x34C759));

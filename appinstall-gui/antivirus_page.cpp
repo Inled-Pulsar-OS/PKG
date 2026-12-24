@@ -82,8 +82,14 @@ private:
         OperationSpec s;
         s.title = uikit::i18n::tr("Updating virus definitions…");
         s.op = "antivirus.update";
-        s.cancellable = false;
-        s.onFinish = [next](bool ok, const Json&) { if (ok && next) next(); };
+        status.setText(uikit::i18n::tr("Updating virus definitions…"));
+        updateBtn.setDisabled(true);
+        s.onFinish = [this, next](bool ok, const Json&) {
+            updateBtn.setDisabled(!m_installed);
+            // The operation row disappears when it ends: leave the outcome written on the page.
+            status.setText(ok ? uikit::i18n::tr("Virus definitions are up to date.") : uikit::i18n::tr("The virus definitions were not updated."));
+            if (ok && next) next();
+        };
         c.ops->start(std::move(s));
     }
 
@@ -117,7 +123,7 @@ private:
         m_infected.clear();
         m_logText.clear();
         logLabel.setText("");
-        status.setText("Scanning for viruses…");
+        status.setText(uikit::i18n::tr("Scanning for viruses…"));
         Handlers h;
         h.progress = [this](double v) { bar.setValue(static_cast<float>(v)); };
         h.log = [this](const std::string& line) {

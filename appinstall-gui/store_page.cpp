@@ -34,7 +34,11 @@ class StorePageImpl : public StorePage {
 public:
     explicit StorePageImpl(Context& ctx) : c(ctx) {
         field = SearchField("Search apps, extensions and packages…");
-        field.onChange([this](const std::string& q) { m_text = q; });
+        field.onChange([this](const std::string& q) {
+            m_text = q;
+            // Clearing the box goes back to the home (suggestions), whatever was on screen.
+            if (ui::trim(q).empty() && (!m_query.empty() || m_searching)) search("");
+        });
         field.onSubmit([this](const std::string& q) { search(q); });
         body = VStack({}).spacing(18);
         root = ui::page({HStack({field}), body}, nullptr);

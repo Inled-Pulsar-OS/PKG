@@ -18,6 +18,7 @@ std::shared_ptr<Page> makeUpdatesPage(Context& ctx);
 std::shared_ptr<Page> makeCleanupPage(Context& ctx);
 std::shared_ptr<Page> makeAntivirusPage(Context& ctx);
 std::shared_ptr<Page> makeReposPage(Context& ctx);
+std::shared_ptr<Page> makeLocalPage(Context& ctx);
 std::shared_ptr<Page> makeExtensionsPage(Context& ctx);
 std::shared_ptr<Page> makeDetailsPage(Context& ctx, const std::string& identifier, bool local);
 
@@ -28,7 +29,7 @@ public:
 };
 
 // Dialogs (dialogs.cpp)
-void showPwaDialog(Context& ctx);
+void showPwaDialog(Context& ctx, const std::string& initialUrl = {});
 void showAppImageDialog(Context& ctx, const std::string& path, std::function<void()> afterInstall = {});
 void showPriorityDialog(Context& ctx);
 void showAboutDialog(Context& ctx);
