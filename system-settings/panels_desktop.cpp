@@ -945,7 +945,7 @@ Element pulsarFeaturesSection() {
                                  "Move maximized apps to dedicated workspaces"));
 
     // Extensions currently enabled (Liquid Glass and the top bar toggles below).
-    auto notchRes = gx::runSync({"/bin/sh", "-c", "gnome-extensions list --enabled 2>/dev/null"});
+    auto notchRes = gx::runSync({"/bin/sh", "-c", "gsettings get org.gnome.shell enabled-extensions 2>/dev/null"});
 
     // 5. Cursors
     std::string curCursor = gx::Key(kInterface, "cursor-theme").getString();
@@ -1008,7 +1008,7 @@ Element pulsarFeaturesSection() {
 // Liquid Glass: the desktop-wide effect first, then the setting for the Pulsar (uikit) apps that builds on it.
 Element desktopGlassSection() {
     std::vector<Element> rows;
-    auto enabledRes = gx::runSync({"/bin/sh", "-c", "gnome-extensions list --enabled 2>/dev/null"});
+    auto enabledRes = gx::runSync({"/bin/sh", "-c", "gsettings get org.gnome.shell enabled-extensions 2>/dev/null"});
     bool lgActive = false;
     std::string lgUuid = "liquid-glass@thinkingcoding1231.gmail.com";
     if (enabledRes.out.find(lgUuid) != std::string::npos) lgActive = true;
@@ -1084,7 +1084,7 @@ Element islePanel(Context&) {
     std::vector<Element> rows;
     bool notchActive = false;
     std::string notchUuid = "isle@zickrian.github.io";
-    auto notchRes = gx::runSync({"/bin/sh", "-c", "gnome-extensions list --enabled 2>/dev/null"});
+    auto notchRes = gx::runSync({"/bin/sh", "-c", "gsettings get org.gnome.shell enabled-extensions 2>/dev/null"});
     if (notchRes.out.find(notchUuid) != std::string::npos) notchActive = true;
 
     auto notchToggle = Toggle("", notchActive);

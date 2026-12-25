@@ -409,6 +409,12 @@ build_single_package() {
                 to_install+=("$dep")
             fi
         done
+        # Only install what is really missing. `pacman -S --needed` on an installed package that
+        # is also in the online repo still reinstalls it from there and DOWNGRADES local newer builds
+        # (finder, system-settings, calculator... went back to 0.1.0 on the build host).
+        if [ ${#to_install[@]} -gt 0 ]; then
+            mapfile -t to_install < <(pacman -T "${to_install[@]}" 2>/dev/null)
+        fi
         if [ ${#to_install[@]} -gt 0 ]; then
             echo "📦 Installing official build dependencies for $name..."
             local auth_cmd=""

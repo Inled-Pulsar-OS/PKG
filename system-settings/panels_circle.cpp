@@ -83,7 +83,7 @@ Element circlePanel(Context&) {
     std::vector<Element> general;
 
     bool active = false;
-    const auto enabled = gx::runSync({"/bin/sh", "-c", "gnome-extensions list --enabled 2>/dev/null"});
+    const auto enabled = gx::runSync({"/bin/sh", "-c", "gsettings get org.gnome.shell enabled-extensions 2>/dev/null"});
     if (enabled.out.find(kExtensionUuid) != std::string::npos) active = true;
     auto extToggle = Toggle("", active);
     extToggle.onChange([](bool on) {
