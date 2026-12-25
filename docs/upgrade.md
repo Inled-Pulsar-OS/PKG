@@ -27,6 +27,7 @@ first (`dconf dump`, `/etc`, `~/.config`, `~/.local/share`, package list).
 | `mkinitcpio` plymouth hook failed (`/usr/share/pixmaps/archlinux-logo.png` missing) after the upgrade | `pulsaros-plymouth` restores the file in `post_install`/`post_upgrade` |
 | Dock kept `org.gnome.Nautilus.desktop` (launcher no longer exists) | reconcile script maps it to `pulsar-files.desktop` |
 | Top bar / dock icons looked different (plain fallback icons): `pulsaros-symbols` (PulsarSymbols icon theme) was never installed because the Arch `pulsaros-meta` did not depend on it | `pulsaros-meta` (Arch) depends on `pulsaros-symbols` like the Debian one |
+| After the upgrade the machine no longer logged in by itself: `pulsaros-live-autologin.service` deleted `/etc/sddm.conf.d/autologin.conf` at every boot (in 1.x the unit was failing, so it never got that far) | The unit only removes the live user's autologin and the installer's one-time one (marked `# pulsar-once`); an autologin the user set up stays |
 | 2.0 packages are *older* than the installed ones for users on the unstable channel: `1.0.123.unstable-1` > `1.0.123-11` | Publish 2.0 on the **same channel** the machine uses (unstable → `*.unstable-N`, higher `pkgrel`). Moving a machine unstable → stable needs `epoch` or `pacman -U` |
 | `gazed` fails after the upgrade (`libopencv_imgproc.so.500`): package built against an older `opencv` than the repo's | Build packages in an up-to-date Arch chroot right before publishing (Arch is rolling; soname-dependent packages must match) |
 
