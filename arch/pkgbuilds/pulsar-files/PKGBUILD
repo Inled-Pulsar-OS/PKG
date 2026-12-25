@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-files
 pkgver=0.2.0
-pkgrel=8
+pkgrel=9
 pkgdesc="Files (formerly Finder): file manager and native file chooser portal for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
@@ -12,9 +12,9 @@ optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'poppler: PDF thumbnail and preview rendering'
             'pulsaros-flydrop: share files with nearby devices through FlyDrop'
             'pulsaros-cloud: cloud drive manager via rclone')
-provides=('finder')
-conflicts=('finder')
-replaces=('finder' 'mayo-finder')
+provides=('finder' 'nautilus')
+conflicts=('finder' 'nautilus')
+replaces=('finder' 'mayo-finder' 'nautilus')
 options=('!strip' '!debug')
 
 prepare() {
