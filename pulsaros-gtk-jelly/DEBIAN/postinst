@@ -22,4 +22,9 @@ if [ "$1" = "configure" ]; then
             chmod 644 "$SVC"
         fi
     done
+    F=/usr/libexec/mutter-x11-frames
+    if dpkg-divert --list "$F" | grep -q pulsaros-gtk-jelly && [ -f "$F.distrib" ]; then
+        printf '#!/bin/sh\nexec /usr/bin/env -u LD_LIBRARY_PATH %s.distrib "$@"\n' "$F" > "$F"
+        chmod 755 "$F"
+    fi
 fi

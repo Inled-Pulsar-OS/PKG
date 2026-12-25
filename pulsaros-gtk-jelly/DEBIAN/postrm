@@ -9,6 +9,11 @@ case "$1" in
                 dpkg-divert --package pulsaros-gtk-jelly --remove --rename "$SVC"
             fi
         done
+        F=/usr/libexec/mutter-x11-frames
+        if dpkg-divert --list "$F" | grep -q pulsaros-gtk-jelly; then
+            rm -f "$F"
+            dpkg-divert --package pulsaros-gtk-jelly --remove --rename "$F"
+        fi
         ;;
 esac
 exit 0

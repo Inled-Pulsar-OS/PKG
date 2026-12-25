@@ -14,6 +14,14 @@ case "$1" in
                 dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$SVC.distrib" "$SVC"
             fi
         done
+        # mutter-x11-frames (server-side decorations for X11 windows) is a GTK 4 program of the stock 4.18 build:
+        # with the jelly libgtk it segfaults on start and gnome-shell respawns it in a loop (hundreds of crashes).
+        F=/usr/libexec/mutter-x11-frames
+        if [ -f "$F" ] || [ -f "$F.distrib" ]; then
+            if ! dpkg-divert --list "$F" | grep -q pulsaros-gtk-jelly; then
+                dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$F.distrib" "$F"
+            fi
+        fi
         ;;
 esac
 exit 0
