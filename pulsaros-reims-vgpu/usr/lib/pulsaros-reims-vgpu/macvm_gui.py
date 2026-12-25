@@ -23,7 +23,7 @@ import reims_backend as backend  # noqa: E402
 import macvm_common as common  # noqa: E402
 from macvm_common import _, ngettext  # noqa: E402
 
-APP_ID = "es.pulsaros.MacVM"
+APP_ID = "es.pulsaros.OsVM"
 
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -1203,10 +1203,10 @@ class VmSettingsDialog:
 
 
 def main():
-    GLib.set_prgname("pulsar-macvm")
+    GLib.set_prgname("pulsar-osvm")
     GLib.set_application_name(_("OS VM"))
     try:
-        Gtk.Window.set_default_icon_name("pulsar-macvm")
+        Gtk.Window.set_default_icon_name("pulsar-osvm")
     except Exception:  # noqa: BLE001
         pass
     app = MacVmApplication()

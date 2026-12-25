@@ -1,0 +1,66 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsar-files
+pkgver=0.2.0
+pkgrel=7
+pkgdesc="Files (formerly Finder): file manager and native file chooser portal for Pulsar OS"
+arch=('x86_64')
+url="https://inled.es"
+license=('GPL-3.0-only')
+depends=('pulsar-uikit' 'pulsar-thumbnailer' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'libarchive' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject')
+makedepends=('cmake' 'ninja')
+optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
+            'poppler: PDF thumbnail and preview rendering'
+            'pulsaros-flydrop: share files with nearby devices through FlyDrop'
+            'pulsaros-cloud: cloud drive manager via rclone')
+provides=('finder')
+conflicts=('finder')
+replaces=('finder' 'mayo-finder')
+options=('!strip' '!debug')
+
+prepare() {
+    _src="$(cd "$startdir"/../../../pulsar-files && pwd)"
+    rm -rf "$srcdir/staging"
+    mkdir -p "$srcdir/staging"
+    bash "$_src/prepare-assets.sh" "$srcdir/staging"
+}
+
+package() {
+    if [ -d "$srcdir/staging" ]; then
+        cp -r "$srcdir/staging"/* "$pkgdir/"
+    fi
+
+    # org.freedesktop.FileManager1 ("Show in folder" from Kdenlive, file-roller, browsers...) must be served by
+    # Files, but a Nautilus package may own the same D-Bus service file (a pacman file conflict). So the file is
+    # not shipped in place: a hook installs it after every transaction that touches either package, which also
+    # takes the interface over from a Nautilus that is installed (or later installed/updated) on the system.
+    install -Dm644 "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service" \
+        "$pkgdir/usr/share/pulsar-files-portal/org.freedesktop.FileManager1.service"
+    rm -f "$pkgdir/usr/share/dbus-1/services/org.freedesktop.FileManager1.service"
+    install -Dm755 /dev/stdin "$pkgdir/usr/lib/pulsar-files-portal/install-filemanager1-service" << 'EOF_SCRIPT'
+#!/bin/sh
+# Make Files the owner of org.freedesktop.FileManager1 (see the pulsar-files PKGBUILD).
+SRC=/usr/share/pulsar-files-portal/org.freedesktop.FileManager1.service
+DST=/usr/share/dbus-1/services/org.freedesktop.FileManager1.service
+if [ -x /usr/lib/pulsar-files-portal/pulsar-filemanager1 ] && [ -f "$SRC" ]; then
+    cmp -s "$SRC" "$DST" || install -Dm644 "$SRC" "$DST"
+elif [ -f "$DST" ] && grep -q pulsar-filemanager1 "$DST"; then
+    rm -f "$DST"   # Files was removed: do not leave a service that points to nothing
+fi
+exit 0
+EOF_SCRIPT
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/libalpm/hooks/pulsar-files-filemanager1.hook" << 'EOF_HOOK'
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Path
+Target = usr/share/dbus-1/services/org.freedesktop.FileManager1.service
+Target = usr/share/pulsar-files-portal/org.freedesktop.FileManager1.service
+Target = usr/lib/pulsar-files-portal/pulsar-filemanager1
+
+[Action]
+Description = Files: serving org.freedesktop.FileManager1 ...
+When = PostTransaction
+Exec = /usr/lib/pulsar-files-portal/install-filemanager1-service
+EOF_HOOK
+}

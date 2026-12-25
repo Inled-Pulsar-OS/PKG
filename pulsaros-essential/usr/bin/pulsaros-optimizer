@@ -164,7 +164,7 @@ CORE_DESKTOP_PROCESSES = {
     "gnome-shell", "mutter", "mutter-x11-fram", "mutter-x11-frames",
     "Xwayland", "kwin_wayland", "kwin_x11", "sway", "wayfire", "weston",
     "pipewire", "wireplumber", "pipewire-pulse", "pulseaudio", "pipewire-jack",
-    "rtkit-daemon", "pulsaros-spotli", "pulsaros-spotlight", "pulsaros-dock", "plank",
+    "rtkit-daemon", "pulsaros-spotli", "pulsaros-spotlight", "pulsaros-search-hub", "pulsaros-dock", "plank",
     "global-menu", "pulsaros-global"
 }
 

@@ -1,0 +1,46 @@
+# Maintainer: Pulsar OS Team <info@inled.es>
+pkgname=pulsaros-flashback-machine
+pkgver=2.0.2
+pkgrel=3
+pkgdesc="Pulsar OS Flashback Machine (formerly Time Machine) - system snapshots (view, create, restore, delete)"
+arch=('any')
+url="https://github.com/pulsar-os"
+license=('GPL3')
+provides=('pulsaros-timemachine')
+conflicts=('pulsaros-timemachine')
+replaces=('pulsaros-timemachine')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'polkit' 'pulsaros-snapshots')
+makedepends=('gettext' 'python')
+source=()
+install=pulsaros-flashback-machine.install
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-flashback-machine && pwd)"
+    
+    mkdir -p "$pkgdir/usr/bin"
+    install -m 755 "$_src/usr/bin/pulsaros-flashback-machine" "$pkgdir/usr/bin/pulsaros-flashback-machine"
+    
+    mkdir -p "$pkgdir/usr/share/pulsaros-flashback-machine"
+    cp -rf "$_src/usr/share/pulsaros-flashback-machine/." "$pkgdir/usr/share/pulsaros-flashback-machine/"
+    chmod -R 755 "$pkgdir/usr/share/pulsaros-flashback-machine"
+    
+    mkdir -p "$pkgdir/usr/share/applications"
+    install -m 644 "$_src/usr/share/applications/pulsaros-flashback-machine.desktop" "$pkgdir/usr/share/applications/"
+
+    if [ -d "$_src/usr/share/icons" ]; then
+        mkdir -p "$pkgdir/usr/share/icons"
+        cp -rf "$_src/usr/share/icons/." "$pkgdir/usr/share/icons/"
+    fi
+
+    if [ -d "$_src/usr/share/pixmaps" ]; then
+        mkdir -p "$pkgdir/usr/share/pixmaps"
+        cp -rf "$_src/usr/share/pixmaps/." "$pkgdir/usr/share/pixmaps/"
+    fi
+    
+    mkdir -p "$pkgdir/usr/lib/systemd/system"
+    install -m 644 "$_src/usr/lib/systemd/system/pulsaros-flashback-machine.service" "$pkgdir/usr/lib/systemd/system/" 2>/dev/null || true
+    install -m 644 "$_src/usr/lib/systemd/system/pulsaros-flashback-machine.timer" "$pkgdir/usr/lib/systemd/system/" 2>/dev/null || true
+
+    ln -s pulsaros-flashback-machine "$pkgdir/usr/bin/pulsaros-timemachine"
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsaros-flashback-machine "$pkgdir"
+}

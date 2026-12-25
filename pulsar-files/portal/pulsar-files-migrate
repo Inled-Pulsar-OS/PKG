@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Pulsar OS Files: one-time per-user migration from the old app names (Finder) to Files.
+
+- ~/.config/uikit/finder  -> ~/.config/uikit/files (sidebar order, folder views, tags...)
+- dock favourites: finder.desktop / es.inled.pulsar.Finder.desktop -> pulsar-files.desktop
+- ~/.config/mimeapps.list and ~/.local/share/applications/mimeapps.list: finder.desktop -> pulsar-files.desktop
+Idempotent; runs at login and leaves a marker so it only does work once.
+"""
+import ast
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+OLD_IDS = ("finder.desktop", "es.inled.pulsar.Finder.desktop")
+NEW_ID = "pulsar-files.desktop"
+home = os.path.expanduser("~")
+state = os.environ.get("XDG_STATE_HOME", os.path.join(home, ".local", "state"))
+marker = os.path.join(state, "pulsar-files", "migrated-from-finder")
+
+
+def move_config():
+    old = os.path.join(home, ".config", "uikit", "finder")
+    new = os.path.join(home, ".config", "uikit", "files")
+    if os.path.isdir(old) and not os.path.exists(new):
+        try:
+            shutil.move(old, new)
+        except OSError as e:
+            print(f"pulsar-files-migrate: cannot move {old}: {e}", file=sys.stderr)
+
+
+def fix_mimeapps(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return
+    new = text
+    for old in OLD_IDS:
+        new = new.replace(old, NEW_ID)
+    if new != text:
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(new)
+        os.replace(tmp, path)
+
+
+def gsettings(*args):
+    return subprocess.run(["gsettings", *args], capture_output=True, text=True, timeout=10)
+
+
+def fix_favorites():
+    r = gsettings("get", "org.gnome.shell", "favorite-apps")
+    if r.returncode != 0:
+        return False
+    try:
+        favs = ast.literal_eval(re.sub(r"^@as\s*", "", r.stdout.strip()))
+    except (ValueError, SyntaxError):
+        return False
+    out = []
+    changed = False
+    for a in favs:
+        if a in OLD_IDS:
+            a = NEW_ID
+            changed = True
+        if a not in out:
+            out.append(a)
+    if changed:
+        gsettings("set", "org.gnome.shell", "favorite-apps", str(out))
+    return True
+
+
+def main():
+    if os.path.exists(marker):
+        return 0
+    move_config()
+    fix_mimeapps(os.path.join(home, ".config", "mimeapps.list"))
+    fix_mimeapps(os.path.join(home, ".local", "share", "applications", "mimeapps.list"))
+    if not fix_favorites():
+        return 0  # gsettings not ready yet: try again next login
+    os.makedirs(os.path.dirname(marker), exist_ok=True)
+    open(marker, "w").close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

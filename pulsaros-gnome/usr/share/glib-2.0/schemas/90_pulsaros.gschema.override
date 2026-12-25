@@ -1,8 +1,8 @@
 [org.gnome.shell]
 disable-user-extensions=false
-enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'isle@zickrian.github.io', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'liquid-glass@thinkingcoding1231.gmail.com', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']
+enabled-extensions=['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'isle@zickrian.github.io', 'pulsaros-search-hub@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'liquid-glass@thinkingcoding1231.gmail.com', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'overview@pulsar.local']
 disabled-extensions=@as []
-favorite-apps=['finder.desktop', 'pulsaros-recovery.desktop', 'pulsaros-spotlight.desktop', 'brave-browser.desktop', 'seafari.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'calculator.desktop', 'com.github.xournalpp.xournalpp.desktop', 'org.gnome.Loupe.desktop', 'io.bassi.Amberol.desktop', 'org.gnome.clocks.desktop', 'org.gnome.Weather.desktop', 'es.inled.PulsarStore.desktop', 'es.inled.AppInstall.desktop', 'system-settings.desktop']
+favorite-apps=['pulsar-files.desktop', 'pulsaros-recovery.desktop', 'pulsaros-search-hub.desktop', 'brave-browser.desktop', 'seafari.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'calculator.desktop', 'com.github.xournalpp.xournalpp.desktop', 'org.gnome.Loupe.desktop', 'io.bassi.Amberol.desktop', 'org.gnome.clocks.desktop', 'org.gnome.Weather.desktop', 'es.inled.PulsarStore.desktop', 'es.inled.AppInstall.desktop', 'system-settings.desktop']
 disable-extension-version-validation=true
 
 [org.gnome.shell.extensions.pulsaros-ui-tweaks]
@@ -376,12 +376,12 @@ custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybin
 
 [org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/]
 name='Search Hub'
-command='pulsaros-spotlight'
+command='pulsaros-search-hub'
 binding='<Ctrl>space'
 
 [org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/]
 name='Search Hub'
-command='pulsaros-spotlight'
+command='pulsaros-search-hub'
 binding='<Super>space'
 
 [org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/]

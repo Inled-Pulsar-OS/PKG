@@ -1,0 +1,15 @@
+{
+  "uuid": "pulsaros-search-hub@inled.es",
+  "name": "Pulsar OS Search Hub",
+  "description": "Adds a Search Hub icon to the GNOME top bar that launches pulsaros-search-hub.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "url": "https://inled.es"
+}

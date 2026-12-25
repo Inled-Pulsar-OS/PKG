@@ -43,12 +43,12 @@ export const FEATURE_SLIDES: FeatureSlide[] = [
     video: "./videos/sayri.webp",
   },
   {
-    id: "finder-providers",
+    id: "files-providers",
     title: "Files & 55 Cloud Providers",
     subtitle:
       "A file manager with Mac-style navigation, previews, tags and sidebar. Up to 55 cloud storage providers supported natively.",
     providers: [
-      { name: "Files", src: "./logos/providers/finder.png" },
+      { name: "Files", src: "./logos/providers/files.png" },
       { name: "Google Drive", src: "./logos/providers/googledrive.svg" },
       { name: "Dropbox", src: "./logos/providers/dropbox.svg" },
       { name: "OneDrive", src: "./logos/providers/onedrive.svg" },

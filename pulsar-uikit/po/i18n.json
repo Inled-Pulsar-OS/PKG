@@ -3,7 +3,7 @@
   "sources": [
     {"kind": "uikit", "files": [
       "src/**/*.cpp", "include/**/*.hpp",
-      "../finder/*.cpp", "../finder/*.hpp",
+      "../pulsar-files/*.cpp", "../pulsar-files/*.hpp",
       "../system-settings/*.cpp", "../system-settings/*.hpp",
       "../system-monitor/*.cpp", "../system-monitor/*.hpp",
       "../video-player/*.cpp", "../video-player/*.hpp",
@@ -12,7 +12,7 @@
     ]}
   ],
   "desktop": [
-    "../finder/data/*.desktop", "../system-settings/data/*.desktop", "../system-monitor/data/*.desktop",
+    "../pulsar-files/data/*.desktop", "../system-settings/data/*.desktop", "../system-monitor/data/*.desktop",
     "../video-player/data/*.desktop", "../calculator/data/*.desktop"
   ]
 }

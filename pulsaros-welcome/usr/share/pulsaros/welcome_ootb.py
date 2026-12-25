@@ -3551,7 +3551,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 spotlight_path_ctrl = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
                 for key, value in [
                     ("name", "'Search Hub'"),
-                    ("command", "'pulsaros-spotlight'"),
+                    ("command", "'pulsaros-search-hub'"),
                     ("binding", "'<Ctrl>space'"),
                 ]:
                     batched_dbus_cmds.append(
@@ -3561,7 +3561,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                 spotlight_path_super = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
                 for key, value in [
                     ("name", "'Search Hub'"),
-                    ("command", "'pulsaros-spotlight'"),
+                    ("command", "'pulsaros-search-hub'"),
                     ("binding", "'<Super>space'"),
                 ]:
                     batched_dbus_cmds.append(
@@ -3651,7 +3651,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                         "gsettings set org.gnome.shell disabled-extensions \"['liquid-glass@thinkingcoding1231.gmail.com']\""
                     )
                     batched_dbus_cmds.append(
-                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-spotlight-launcher@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'mission-control-overview@pulsar.local']\""
+                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-search-hub@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'overview@pulsar.local']\""
                     )
                     for bms_schema, bms_key, bms_val in [
                         ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "true"),

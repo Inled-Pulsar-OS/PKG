@@ -370,7 +370,7 @@ class UpdateCore:
             "pulsaros-essential",
             "pulsaros-gnome",
             "pulsaros-global-menu",
-            "pulsaros-spotlight-launcher",
+            "pulsaros-search-hub",
             "pulsaros-control-center-button",
             "pulsaros-circle-to-search",
             "pulsaros-live-wallpaper",
@@ -576,7 +576,7 @@ class UpdateCore:
             "pulsaros-global-menu@inled.es",
             "pulsar-dock@inled.es",
             "pulsaros-control-center-button@inled.es",
-            "pulsaros-spotlight-launcher@inled.es",
+            "pulsaros-search-hub@inled.es",
             "pulsar-circle-to-search@inled.es"
         ]
         for ext in pulsar_extensions:
@@ -979,7 +979,7 @@ class UpdateCore:
         status["sound_theme_ok"] = ("pulsar" in out.lower() or "pear" in out.lower() or "apple" in out.lower())
 
         status["bootsound_ok"] = os.path.exists("/etc/systemd/system/pulsaros-bootsound.service") or os.path.exists("/usr/bin/pulsaros-bootsound")
-        status["spotlight_ok"] = os.path.exists("/usr/bin/pulsaros-toggle-launcher") or os.path.exists("/usr/share/applications/pulsaros-spotlight.desktop")
+        status["spotlight_ok"] = os.path.exists("/usr/bin/pulsaros-toggle-launcher") or os.path.exists("/usr/share/applications/pulsaros-search-hub.desktop")
         status["keybindings_ok"] = os.path.exists("/usr/bin/gnome-macos-remap") or os.path.exists("/etc/xdg/autostart/autokey.desktop")
 
         return status

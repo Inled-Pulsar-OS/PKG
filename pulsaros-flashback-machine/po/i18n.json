@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-flashback-machine",
+  "sources": [ {"kind": "python", "files": ["usr/share/pulsaros-flashback-machine/**/*.py"]} ],
+  "desktop": ["usr/share/applications/*.desktop"]
+}

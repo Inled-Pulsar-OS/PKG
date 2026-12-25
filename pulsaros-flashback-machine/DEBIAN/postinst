@@ -1,0 +1,23 @@
+#!/bin/sh
+# Flashback Machine 2.0 (formerly Time Machine) replaced the restic backups with the system snapshots: the
+# old timer and service are removed, and a marker tells the app to say so once.
+set -e
+if [ "$1" = "configure" ]; then
+    # Settings kept under the previous package name move to the new one.
+    if [ -d /var/lib/pulsaros-timemachine ] && [ ! -e /var/lib/pulsaros-flashback-machine ]; then
+        mv /var/lib/pulsaros-timemachine /var/lib/pulsaros-flashback-machine || true
+    fi
+    # Old (restic) timer and service, if they are still there.
+    if [ -e /etc/systemd/system/pulsaros-timemachine.timer ] || [ -e /etc/systemd/system/pulsaros-timemachine.service ]; then
+        if [ -d /run/systemd/system ]; then
+            systemctl disable --now pulsaros-timemachine.timer >/dev/null 2>&1 || true
+            systemctl stop pulsaros-timemachine.service >/dev/null 2>&1 || true
+        fi
+        rm -f /etc/systemd/system/pulsaros-timemachine.timer /etc/systemd/system/pulsaros-timemachine.service
+        rm -f /etc/systemd/system/timers.target.wants/pulsaros-timemachine.timer
+        [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1 || true
+        mkdir -p /var/lib/pulsaros-flashback-machine
+        : > /var/lib/pulsaros-flashback-machine/migrated-v2
+    fi
+fi
+exit 0

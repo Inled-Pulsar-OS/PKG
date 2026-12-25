@@ -29,6 +29,23 @@ done
 
 log() { [ "$QUIET" -eq 1 ] || echo "pulsaros-reconcile-extensions: $*"; }
 
+# Apps that changed their name: the dock keeps pointing to the new launcher.
+migrate_favorites() {
+    local cur new
+    cur="$(gsettings get org.gnome.shell favorite-apps 2>/dev/null || true)"
+    [ -n "$cur" ] || return 0
+    new="$(printf '%s' "$cur" \
+        | sed -e "s/'finder\.desktop'/'pulsar-files.desktop'/g" \
+              -e "s/'es\.inled\.pulsar\.Finder\.desktop'/'pulsar-files.desktop'/g" \
+              -e "s/'pulsaros-spotlight\.desktop'/'pulsaros-search-hub.desktop'/g" \
+              -e "s/'pulsaros-timemachine\.desktop'/'pulsaros-flashback-machine.desktop'/g")"
+    if [ "$new" != "$cur" ]; then
+        log "  · actualizando nombres de apps en el dock"
+        [ "$DRY_RUN" -eq 1 ] || gsettings set org.gnome.shell favorite-apps "$new" 2>/dev/null || true
+    fi
+}
+migrate_favorites
+
 parse_list() {
     printf '%s' "$1" \
         | sed -e 's/^@as //' -e 's/^\[//' -e 's/\]$//' \
@@ -54,6 +71,8 @@ contains() {
 
 DEPRECATED_EXTENSIONS=(
     "macos-control-centre@pulsar.local"
+    "pulsaros-spotlight-launcher@inled.es"
+    "mission-control-overview@pulsar.local"
     "pulsar-island@inled.es"
     "notchnux@adityasah.programs"
     "pulsaros-control-center-button@inled.es"

@@ -174,12 +174,12 @@ EXTRA_PACKAGES_ITEMS = [
         "debian_pkgs": ["pulsaros-cloud"],
     },
     {
-        "id": "pulsaros-timemachine",
+        "id": "pulsaros-flashback-machine",
         "name": "Pulsar OS Flashback Machine",
         "desc": "macOS-style incremental backups and restores.",
         "required": True,
-        "arch_pkgs": ["pulsaros-timemachine"],
-        "debian_pkgs": ["pulsaros-timemachine"],
+        "arch_pkgs": ["pulsaros-flashback-machine"],
+        "debian_pkgs": ["pulsaros-flashback-machine"],
     },
     {
         "id": "pulsaros-flydrop",
@@ -2474,7 +2474,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             return
             
         if self.selected_action == "backup":
-            subprocess.Popen("pulsaros-timemachine gui || pulsaros-timemachine || python3 /usr/share/pulsaros-timemachine/cli.py gui", shell=True)
+            subprocess.Popen("pulsaros-flashback-machine gui || pulsaros-flashback-machine || python3 /usr/share/pulsaros-flashback-machine/cli.py gui", shell=True)
         elif self.selected_action == "try_live":
             self.on_try_live_clicked(btn)
         elif self.selected_action == "install":
@@ -2664,7 +2664,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             is_arch = os.path.exists(os.path.join(target_root, "etc/pacman.conf")) if target_root else os.path.exists("/etc/pacman.conf")
             is_debian = os.path.exists(os.path.join(target_root, "etc/apt/sources.list")) if target_root else os.path.exists("/etc/apt/sources.list")
 
-            next_pkgs = ["finder", "video-player", "system-settings", "system-monitor", "calculator"]
+            next_pkgs = ["pulsar-files", "video-player", "system-settings", "system-monitor", "calculator"]
             gnome_pkgs = ["nautilus", "totem", "gnome-control-center", "gnome-system-monitor"]
 
             if is_arch:
@@ -2845,14 +2845,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
         # Desktop Application Suite selection:
         suite = getattr(self, "selected_app_suite", "pulsar_next")
         if suite == "pulsar_next":
-            for next_app in ["finder", "video-player", "system-settings", "system-monitor", "calculator"]:
+            for next_app in ["pulsar-files", "video-player", "system-settings", "system-monitor", "calculator"]:
                 if next_app not in pkgs:
                     pkgs.append(next_app)
             for gnome_app in ["gnome-system-monitor", "totem", "nautilus", "gnome-control-center"]:
                 if gnome_app in pkgs:
                     pkgs.remove(gnome_app)
         elif suite == "gnome_classic":
-            for next_app in ["finder", "video-player", "system-settings", "system-monitor", "calculator"]:
+            for next_app in ["pulsar-files", "video-player", "system-settings", "system-monitor", "calculator"]:
                 if next_app in pkgs:
                     pkgs.remove(next_app)
             for gnome_app in ["gnome-control-center", "nautilus", "totem", "gnome-system-monitor"]:

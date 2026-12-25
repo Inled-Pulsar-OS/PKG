@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+Name[es]=Files
+Name[it]=Files
+Name[fr]=Files
+GenericName=File Manager
+GenericName[es]=Gestor de archivos
+GenericName[it]=Gestore di file
+GenericName[fr]=Gestionnaire de fichiers
+Comment=Browse and manage files
+Comment[es]=Explorar y gestionar archivos
+Comment[it]=Sfoglia e gestisci file
+Comment[fr]=Parcourir et gérer les fichiers
+Exec=pulsar-files %f
+StartupWMClass=es.inled.pulsar.Files
+Icon=pulsar-files
+Terminal=false
+StartupNotify=true
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;browser;trash;archivos;carpetas;
+MimeType=inode/directory;x-scheme-handler/trash;

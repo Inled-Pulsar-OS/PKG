@@ -67,7 +67,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsar-desktop-icons` | Fluid, minimalist desktop icon manager designed specifically for Pulsar OS. |
 | `no-overview` | Lightweight GNOME extension that prevents the Activities Overview from launching at login, booting directly with the desktop focused. |
 | `pulsaros-ui-tweaks` | Fine-grained shell configuration suite: startup behavior, icon sizes, panel margins, and fluid animations. |
-| `pulsaros-spotlight-launcher` | **Search Hub** (formerly Spotlight): native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
+| `pulsaros-search-hub` | **Search Hub** (formerly Spotlight): native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
 | `nautilus` | **Files**, the Pulsar OS file manager: custom build of GNOME Files with macOS layout, real-time **folder color tagging** and per-color filters in the sidebar. |
 | `pulsaros-live-wallpaper` | **Animated / video wallpaper engine and daemon**: plays MP4, WebM, GIF, MKV and WebP wallpapers natively through the Hidamari engine, synchronized across desktop, lock screen, and SDDM login screen. |
 | `pulsaros-cloud` | **Cloud drives in Files sidebar**: wrapper around `rclone` that mounts cloud accounts (Google Drive, OneDrive, iCloud or any rclone backend) under `~/Cloud/<name>`. |
@@ -83,7 +83,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-feedback` | User feedback and bug reporting assistant for submitting diagnostics and improvement suggestions. |
 | `pulsaros-whatsnew` | Interactive release notes and update showcase dialog displayed automatically after system upgrades. |
 | `pulsaros-hblock` | System-wide ad, tracking, and malware blocker with interactive GTK4 management interface. |
-| `pulsaros-timemachine` | **Flashback Machine** (formerly Time Machine): **continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
+| `pulsaros-flashback-machine` | **Flashback Machine** (formerly Time Machine): **continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
 | `pulsaros-circle-to-search` | **Circle to Search**: shake mouse or press shortcut, select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. |
 | `pulsaros-flydrop` | **FlyDrop: local file sharing with nearby devices.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
 | `pulsaros-flyplay` | **FlyPlay: screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
@@ -147,9 +147,9 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `pulsaros-refind` | **macOS rEFInd theme**, maintained by Inled (`Inled-Pulsar-OS/refind-mac-theme`), applied on top of **rEFInd** (rEFInd project). |
 | `pulsaros-plymouth` | **macOS-like Plymouth theme**, maintained by Inled (`Inled-Pulsar-OS/plymouth-macoslike`), on **Plymouth** (Canonical/Red Hat boot splash). |
 | `tube-os-dash` | **CasaOS** by *IceWhale* — rebranded/adapted as the Tube OS dashboard (UI and backend are CasaOS-based; its app store pulls from the **Inled CasaOS app store** and the **big-bear-casaos** store). |
-| `pulsaros-spotlight-launcher` | Original **Rust/GTK4** application and extension; search backend is **GNOME Tracker / TinySPARQL** (`localsearch`). Shown in the UI as *Search Hub* (formerly Spotlight). |
+| `pulsaros-search-hub` | Original **Rust/GTK4** application and extension; search backend is **GNOME Tracker / TinySPARQL** (`localsearch`). Shown in the UI as *Search Hub* (formerly Spotlight). |
 | `pulsaros-cloud` | Wrapper around **rclone** (rclone project) — original UI/sidebar integration. |
-| `pulsaros-timemachine` | Original Pulsar OS application; engine built on **Btrfs** snapshots + **restic** + **rclone**. Concept mirrors macOS Time Machine. Shown in the UI as *Flashback Machine* (formerly Time Machine). |
+| `pulsaros-flashback-machine` | Original Pulsar OS application; engine built on **Btrfs** snapshots + **restic** + **rclone**. Concept mirrors macOS Time Machine. Shown in the UI as *Flashback Machine* (formerly Time Machine). |
 | `pulsaros-hibernate` | Original Pulsar OS logic on **Plymouth** and **systemd**; also keeps the NVIDIA hibernate requirements in mind. |
 | `pulsaros-welcome` | Original **Tauri (Rust + React)** application. Its "hello" animation is the **hello** CodePen original by *steef* (see below). |
 | `sayri` | Original **Python/GTK4** assistant by Inled. Speech stack: **whisper.cpp** (STT) and **Piper** (TTS); designed as a lighter, sandboxed alternative to OpenClaw-style agents for any OpenAI-compatible API. |
@@ -185,7 +185,7 @@ of their upstream, as required by it. Notable examples:
   its source is *not* redistributed inside this package.
 - `calculator`, `finder` — from **Mayonnaise**, **GPL-3.0** (the toolkit
   embeds the OFL-1.1 licensed Inter font; its OFL text ships with both packages).
-- `pulsaros-spotlight-launcher`, `sayri` and the rest of the in-house apps —
+- `pulsaros-search-hub`, `sayri` and the rest of the in-house apps —
   original Inled code, **MIT-INLED**.
 
 When in doubt, read the `LICENSE` / `DEBIAN/copyright` files shipped inside each

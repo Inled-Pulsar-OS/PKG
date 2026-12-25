@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Flashback Machine
+GenericName=System Snapshots
+Comment=See, create, restore and delete system snapshots
+Exec=pulsaros-flashback-machine
+Icon=pulsaros-flashback-machine
+Terminal=false
+Type=Application
+Categories=GNOME;GTK;System;Archiving;Utility;Settings;
+Keywords=backup;restore;flashback;timemachine;time machine;btrfs;snapshot;
+StartupNotify=true
+StartupWMClass=org.pulsaros.TimeMachine

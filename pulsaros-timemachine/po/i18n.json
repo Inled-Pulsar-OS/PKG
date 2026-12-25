@@ -1,5 +1,0 @@
-{
-  "domain": "pulsaros-timemachine",
-  "sources": [ {"kind": "python", "files": ["usr/share/pulsaros-timemachine/**/*.py"]} ],
-  "desktop": ["usr/share/applications/*.desktop"]
-}

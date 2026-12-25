@@ -3,21 +3,21 @@
 Pulsar OS has its own identity, and its apps and features carry names of their own. This page lists the names
 used in the interface and the names they replace in older documents, packages and conversations.
 
-Package names, binaries, D-Bus names and settings keys are kept as they are, so updates keep working.
+Packages, commands and app ids carry the new names too (see [Package names](#package-names-old--new)). The old names stay as aliases, so updates, shortcuts and settings keep working.
 
 | Former name | Pulsar OS name | Notes |
 |---|---|---|
-| Time Machine | **Flashback Machine** | Package `pulsaros-timemachine`. Keyword `timemachine` still finds it in search. |
-| Spotlight, Spotlight Search | **Search Hub** | Package `pulsaros-spotlight-launcher`, binary `pulsaros-spotlight`. Keyword `spotlight` still finds it in search. |
+| Time Machine | **Flashback Machine** | Package `pulsaros-flashback-machine`. Keyword `timemachine` still finds it in search. |
+| Spotlight, Spotlight Search | **Search Hub** | Package `pulsaros-search-hub`, binary `pulsaros-search-hub`. Keyword `spotlight` still finds it in search. |
 | SF Pro Display, SF Pro Text, SF UI Text (interface font) | **Inter** (SIL OFL) | Installed through `inter-font` (Arch) / `fonts-inter` (Debian), a dependency of `pulsaros-essential`. The login screen bundles its own copy. |
 | SF Pro Rounded (rounded digits and labels) | **Open Runde** (SIL OFL) | Already shipped by `pulsaros-global-menu` and the login theme. |
 | SF Mono (monospaced text) | **JetBrains Mono** (SIL OFL) | Recovery tools. |
 | New York (serif clock digits) | **Newsreader** (SIL OFL) | Bundled in `pulsaros-gnome` with the other clock fonts. The clock font setting keeps its five choices: Soft, Rounded, Rails, Serif, Stencil. |
 | SF Pro "Rails" and "Stencil" clock digits | **Barlow Condensed** and **Big Shoulders Stencil Display** (SIL OFL) | Same place. |
 | SF Symbols font in the AirPods daemon | removed | The daemon already drew its icons with Nerd Font glyphs. |
-| Finder | **Files** | Package `finder`, binary `finder`, app id `es.inled.pulsar.Finder`. The window, menus, cloud drives and settings all say Files. |
+| Finder | **Files** | Package `pulsar-files`, binary `pulsar-files`, app id `es.inled.pulsar.Files`. The window, menus, cloud drives and settings all say Files. |
 | QuickTime Player | **Player** | Package `video-player`. The `.mov` format is shown as "MOV Video". |
-| Mission Control | **Overview** | Extension `mission-control-overview@pulsar.local`; the workspace and window overview. |
+| Mission Control | **Overview** | Extension `overview@pulsar.local`; the workspace and window overview. |
 | MacOS (virtual machine app) | **OS VM** | Package `pulsaros-reims-vgpu`, binary `pulsar-macvm`, app id `es.pulsaros.MacVM`. macOS versions are listed by number ("macOS 26"). |
 | Apple.Tahoe (login theme) | **Pulsar** | Package `pulsaros-sddm`, theme folder `/usr/share/sddm/themes/Pulsar`. Updates move `Current=Apple.Tahoe` to `Current=Pulsar` by themselves. |
 | Touch ID | **Fingerprint login** | Biometrics settings, Welcome, lock screen, login screen and Recovery. Spanish: "acceso por huella". |
@@ -29,3 +29,17 @@ Package names, binaries, D-Bus names and settings keys are kept as they are, so 
 | `apple-hello/` (source folder) | `hello-animation/` | Source of the "hello" animation in Welcome. |
 | Pulsar OS Tahoe (wallpaper name) | **Pulsar OS** | Only the visible name; the image file keeps its file name. |
 | Dynamic Island Drop Shelf (FlyDrop) | **Isle drop shelf** | Package description only. |
+
+## Package names (old → new)
+
+Each new package declares the old one in `Provides`, `Conflicts` and `Replaces` (`provides`/`conflicts`/`replaces`
+on Arch), so installing it removes the old one in the same step.
+
+| Old | New | What moves by itself |
+|---|---|---|
+| `finder` (command `finder`, app id `es.inled.pulsar.Finder`) | `pulsar-files` (command `pulsar-files`, app id `es.inled.pulsar.Files`) | Commands `finder` and `files` still start it. On first login the settings folder `~/.config/uikit/finder` becomes `~/.config/uikit/files`, and the dock entry and default-app choices point to `pulsar-files.desktop`. |
+| `pulsaros-timemachine` | `pulsaros-flashback-machine` | Command `pulsaros-timemachine` still works. The state folder in `/var/lib` moves with the package. |
+| `pulsaros-spotlight-launcher` (command `pulsaros-spotlight`, extension `pulsaros-spotlight-launcher@inled.es`) | `pulsaros-search-hub` (command `pulsaros-search-hub`, extension `pulsaros-search-hub@inled.es`) | Command `pulsaros-spotlight` still works, so existing keyboard shortcuts keep working. The app moves its settings, history, scripts and caches to the `pulsaros-search-hub` folders on first run. The dock entry and the enabled extension are updated at login. |
+| extension `mission-control-overview@pulsar.local` (inside `pulsaros-gnome`) | `overview@pulsar.local` | The enabled-extensions list is updated at login. |
+| `pulsar-macvm` (app id `es.pulsaros.MacVM`) inside `pulsaros-reims-vgpu` | `pulsar-osvm` (app id `es.pulsaros.OsVM`) | Command `pulsar-macvm` still works. Virtual machines and the engine stay where they are. |
+| icon `quicktime-player` of `video-player` | `video-player` | Same package. |

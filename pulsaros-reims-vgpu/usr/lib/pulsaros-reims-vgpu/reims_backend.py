@@ -80,6 +80,7 @@ def find_binary(name):
 
 def user_engine_dir():
     """Where an engine updated from the app lives (it wins over the packaged one)."""
+    # The folder keeps its old name on purpose: the engine and the virtual machines already live there.
     return os.path.join(_data_home(), "pulsar-macvm", "engine")
 
 

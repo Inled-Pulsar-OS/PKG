@@ -1,0 +1,13 @@
+Package: pulsaros-flashback-machine
+Version: 2.0.4
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Pulsar OS Team <info@inled.es>
+Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, pulsaros-snapshots, pkexec
+Provides: pulsaros-timemachine
+Conflicts: pulsaros-timemachine
+Replaces: pulsaros-timemachine
+Description: Pulsar OS Flashback Machine (formerly Time Machine) - system snapshots
+ See, create, protect, restore and delete the btrfs system snapshots of
+ Pulsar OS. Instant and cheap: nothing is copied elsewhere.

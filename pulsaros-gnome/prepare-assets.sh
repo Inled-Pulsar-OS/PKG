@@ -208,9 +208,9 @@ fi
 
 # 16. Overview (formerly Mission Control): the full-screen Overview experience
 echo "📦 Instalando Overview..."
-MCO_SRC="$PKG_ROOT/mission-control-overview"
+MCO_SRC="$PKG_ROOT/pulsar-overview"
 if [ -d "$MCO_SRC" ]; then
-    MCO_DEST="$EXT_DIR/mission-control-overview@pulsar.local"
+    MCO_DEST="$EXT_DIR/overview@pulsar.local"
     rm -rf "$MCO_DEST"
     mkdir -p "$MCO_DEST"
     cp -r "$MCO_SRC"/* "$MCO_DEST/"
@@ -226,7 +226,7 @@ echo "🌐 Compilando traducciones de las extensiones..."
 I18N_TOOL="$PKG_ROOT/i18n/pulsar-i18n"
 if [ -f "$I18N_TOOL" ] && command -v python3 >/dev/null 2>&1 && command -v msgfmt >/dev/null 2>&1; then
     for I18N_PKG in pulsaros-gnome pulsar-menu-bar pulsar-desktop-icons Pulsar-Notification-Center \
-                    mission-control-overview pulsaros-ui-tweaks Pulsar-Liquid-Glass Pulsar-Dock; do
+                    pulsar-overview pulsaros-ui-tweaks Pulsar-Liquid-Glass Pulsar-Dock; do
         if [ -f "$PKG_ROOT/$I18N_PKG/po/i18n.json" ]; then
             python3 "$I18N_TOOL" build "$I18N_PKG" "$STAGE_DIR" || echo "⚠️ No se pudieron compilar las traducciones de $I18N_PKG"
         fi
@@ -237,7 +237,7 @@ fi
 # Las carpetas po/ (fuentes de traducción) no viajan en el paquete
 for I18N_COPY in "Pulsar-Liquid-Glass:liquid-glass@thinkingcoding1231.gmail.com" \
                  "pulsaros-ui-tweaks:pulsaros-ui-tweaks@inled.es" \
-                 "mission-control-overview:mission-control-overview@pulsar.local"; do
+                 "pulsar-overview:overview@pulsar.local"; do
     if [ -f "$PKG_ROOT/${I18N_COPY%%:*}/po/i18n.json" ]; then
         rm -rf "$EXT_DIR/${I18N_COPY#*:}/po"
     fi

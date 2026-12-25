@@ -100,8 +100,8 @@ EOF
 mkdir -p "$STAGE_DIR/etc/xdg"
 cat <<EOF > "$STAGE_DIR/etc/xdg/mimeapps.list"
 [Default Applications]
-inode/directory=finder.desktop
-x-scheme-handler/trash=finder.desktop
+inode/directory=pulsar-files.desktop
+x-scheme-handler/trash=pulsar-files.desktop
 text/html=seafari.desktop
 x-scheme-handler/http=seafari.desktop
 x-scheme-handler/https=seafari.desktop

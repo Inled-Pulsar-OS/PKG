@@ -1,0 +1,7 @@
+#!/bin/bash
+# Pulsar OS - Flashback Machine (formerly Time Machine) (window for the system snapshots)
+APP_SCRIPT="/usr/share/pulsaros-flashback-machine/cli.py"
+if [ ! -f "$APP_SCRIPT" ]; then
+    APP_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../share/pulsaros-flashback-machine/cli.py"
+fi
+exec python3 "$APP_SCRIPT" "$@"

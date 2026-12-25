@@ -10,7 +10,7 @@ const IGNORED_APPS = [
     'Plank', 'Conky', 'gjs', 'Gjs', 'gjs-console',
     'ding', 'DING', 'org.gnome.Shell.Extensions.DING',
     'sayri', 'Sayri', 'es.inled.sayri', 'sayri-overlay', 'sayri-indicator',
-    'pulsaros-spotlight', 'es.inled.PulsarStore'
+    'pulsaros-spotlight', 'pulsaros-search-hub', 'es.inled.PulsarStore'
 ];
 
 export class MacOSFullscreenManager {
