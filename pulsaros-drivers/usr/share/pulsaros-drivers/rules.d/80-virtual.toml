@@ -1,0 +1,48 @@
+# Virtual machines: guest tools (clipboard, display resize, graceful shutdown).
+
+[qemu-guest]
+desc = "QEMU/KVM guest tools"
+category = "virtual"
+bus = "virt"
+virt = ["kvm", "qemu"]
+install = "auto"
+license = "free"
+size_mb = 1
+arch.packages = ["qemu-guest-agent", "spice-vdagent"]
+debian.packages = ["qemu-guest-agent", "spice-vdagent"]
+
+[virtualbox-guest]
+desc = "VirtualBox guest tools"
+category = "virtual"
+bus = "virt"
+virt = ["oracle"]
+install = "auto"
+license = "free"
+size_mb = 1
+services = ["vboxservice.service"]
+arch.packages = ["virtualbox-guest-utils"]
+debian.aur = true
+debian.packages = ["virtualbox-guest-utils"]
+
+[vmware-guest]
+desc = "VMware guest tools"
+category = "virtual"
+bus = "virt"
+virt = ["vmware"]
+install = "auto"
+license = "free"
+size_mb = 1
+services = ["vmtoolsd.service"]
+arch.packages = ["open-vm-tools"]
+debian.packages = ["open-vm-tools"]
+
+[hyperv-guest]
+desc = "Hyper-V guest tools"
+category = "virtual"
+bus = "virt"
+virt = ["microsoft"]
+install = "auto"
+license = "free"
+size_mb = 1
+arch.packages = ["hyperv"]
+debian.packages = ["hyperv-daemons"]

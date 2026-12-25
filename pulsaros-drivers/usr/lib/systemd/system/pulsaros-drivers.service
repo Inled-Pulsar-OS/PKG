@@ -1,0 +1,18 @@
+[Unit]
+Description=Pulsar OS hardware assistant (installs drivers and firmware on demand)
+Documentation=file:///usr/share/doc/pulsaros-drivers/drivers.md
+ConditionPathExists=!/etc/pulsaros-drivers/disabled
+StartLimitIntervalSec=120
+StartLimitBurst=6
+
+[Service]
+Type=oneshot
+# Reads /sys once and exits when the hardware is the same as last time. Installs
+# only what the rules mark as automatic and need no consent (free drivers, firmware).
+ExecStart=/usr/bin/pulsaros-drivers apply
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=45min
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,40 @@
+#!/bin/bash
+# Fetch the FaceTime HD camera firmware on the user's machine.
+#
+# The firmware belongs to Apple and is NOT redistributable, so Pulsar OS never
+# ships it. This script downloads only the byte ranges that hold the camera
+# driver from Apple's own update server (about 17 MB out of a 1.9 GB file),
+# over verified TLS, extracts the firmware with the upstream facetimehd-firmware
+# tool (GPL-2.0, extract-firmware.sh) and checks every result against the
+# SHA-256 sums pinned in SHA256SUMS before installing anything.
+#
+# Run by `pulsaros-drivers install facetimehd` after the user agreed.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEST="${PULSAROS_FIRMWARE_DIR:-/usr/lib/firmware}/facetimehd"
+DMG=macOSUpdCombo10.12.6.dmg
+URL="https://updates.cdn-apple.com/2019/cert/041-90765-20191011-837e856d-b522-4865-b64c-641048ed77c4/$DMG"
+DRV_RANGE1=699186570-703316225; DRV_TAIL1=249719
+DRV_RANGE2=703316242-707986973; DRV_HEAD2=507353
+ASST_RANGE=430282546-439105037; ASST_SKIP=7477241; ASST_SIZE=515632
+
+for t in curl xzcat sha256sum install; do command -v "$t" >/dev/null || { echo "missing tool: $t" >&2; exit 2; }; done
+if [ -f "$DEST/firmware.bin" ] && [ -z "${FORCE:-}" ]; then
+    echo "camera firmware already installed in $DEST"; exit 0
+fi
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+cd "$tmp"
+fetch() { curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --retry 3 -r "$1" "$URL" | xzcat -q > "$2"; }
+echo "Downloading the camera driver from Apple (about 17 MB)..."
+fetch "$DRV_RANGE1" chunk1; fetch "$DRV_RANGE2" chunk2
+{ tail -c "$DRV_TAIL1" chunk1; head -c "$DRV_HEAD2" chunk2; } > AppleCameraInterface
+fetch "$ASST_RANGE" chunk3
+head -c $((ASST_SKIP + ASST_SIZE)) chunk3 | tail -c "$ASST_SIZE" > AppleCameraAssistant
+rm -f chunk1 chunk2 chunk3
+cp "$HERE/extract-firmware.sh" .
+bash ./extract-firmware.sh -x AppleCameraInterface -s AppleCameraAssistant >/dev/null
+cp "$HERE/SHA256SUMS" .
+sha256sum --check --quiet SHA256SUMS || { echo "checksum mismatch: nothing was installed" >&2; exit 3; }
+install -dm755 "$DEST"
+install -m644 firmware.bin ./*_01XX.dat "$DEST/"
+echo "camera firmware installed in $DEST"

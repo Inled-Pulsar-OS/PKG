@@ -1,0 +1,182 @@
+# Wi-Fi, Bluetooth and Ethernet firmware and drivers.
+#
+# Rule keys (all optional unless noted):
+#   desc, category, note           text for the interface
+#   bus = pci | usb | acpi | dmi | virt | any
+#   vendor_ids / device_ids        "*", "43a0", "1e00-21ff" (range) or "@ids/file.ids"
+#   class_ids                      PCI class prefix ("0280", "03") / USB interface class ("07")
+#   dmi.<field> = [globs]          sys_vendor, product_name, product_version, chassis_type...
+#   requires = [{...}]             other devices that must also be present
+#   group + priority               only the highest priority match of a group is proposed
+#   install = auto | ask | manual  auto: installed by itself when online; ask: notify the user
+#   consent = true                 the user must accept (licence or a download from the vendor)
+#   license = free | firmware | proprietary,  size_mb = download estimate
+#   arch.packages / debian.packages / .remove, .aur = true (only in a community repository)
+#   modprobe.blacklist / modprobe.options, services = [...], firmware_fetch = "<built-in>"
+#
+# Rules are data only: no shell commands.
+
+[broadcom-wl]
+desc = "Broadcom Wi-Fi (needs the Broadcom STA driver)"
+category = "network"
+bus = "pci"
+vendor_ids = ["14e4"]
+# Chips without a free driver: BCM4360 (43a0, 43a1), BCM4352 (43b1), BCM43142 (4365)
+device_ids = ["43a0", "43a1", "43b1", "4365"]
+class_ids = ["0280", "0200", "0282"]
+install = "auto"
+license = "proprietary"
+size_mb = 145
+reboot = true
+note = "Needs the kernel headers and a compiler once, to build the module for your kernel."
+modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmfmac", "brcmsmac", "bcma"]
+arch.packages = ["broadcom-wl-dkms", "dkms", "linux-headers", "linux-firmware-broadcom"]
+debian.packages = ["broadcom-sta-dkms", "linux-headers-amd64", "dkms"]
+
+[broadcom-wl-optional]
+desc = "Broadcom Wi-Fi (alternative driver)"
+category = "network"
+bus = "pci"
+vendor_ids = ["14e4"]
+# Chips the kernel drives with free drivers; the STA driver is only an alternative
+device_ids = ["4311", "4312", "4315", "4727", "4328", "4329", "432a", "432b", "432c", "432d", "0576", "4353", "4357", "4358", "4359", "4331"]
+class_ids = ["0280", "0200", "0282"]
+install = "manual"
+license = "proprietary"
+size_mb = 145
+reboot = true
+note = "Your Wi-Fi already works with the kernel driver. Install this only if the connection is unstable."
+modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmfmac", "brcmsmac", "bcma"]
+arch.packages = ["broadcom-wl-dkms", "dkms", "linux-headers", "linux-firmware-broadcom"]
+debian.packages = ["broadcom-sta-dkms", "linux-headers-amd64", "dkms"]
+
+[broadcom-firmware]
+desc = "Broadcom Wi-Fi and Bluetooth firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["14e4"]
+device_ids = "*"
+class_ids = ["0280", "0200", "0282"]
+group = "net-broadcom-fw"
+install = "auto"
+license = "firmware"
+size_mb = 13
+arch.packages = ["linux-firmware-broadcom"]
+debian.packages = ["firmware-brcm80211"]
+
+[realtek-firmware]
+desc = "Realtek Wi-Fi, Bluetooth and Ethernet firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["10ec"]
+device_ids = "*"
+class_ids = ["02", "0d"]
+install = "auto"
+license = "firmware"
+size_mb = 9
+arch.packages = ["linux-firmware-realtek"]
+debian.packages = ["firmware-realtek"]
+
+[realtek-firmware-usb]
+desc = "Realtek USB Wi-Fi and Bluetooth firmware"
+category = "network"
+bus = "usb"
+vendor_ids = ["0bda"]
+device_ids = "*"
+class_ids = ["e0", "ff"]
+install = "auto"
+license = "firmware"
+size_mb = 9
+arch.packages = ["linux-firmware-realtek"]
+debian.packages = ["firmware-realtek"]
+
+[realtek-usb-wifi-community]
+desc = "Realtek USB Wi-Fi adapter without a driver in the kernel"
+category = "network"
+bus = "usb"
+vendor_ids = ["0bda"]
+# RTL8821CU, RTL8812AU, RTL88x2BU and relatives
+device_ids = ["c811", "c820", "8812", "881a", "b812", "b82c", "a81a"]
+install = "manual"
+license = "free"
+note = "These adapters need a community driver that is not in the Pulsar repository yet. Use Ethernet or phone tethering meanwhile."
+arch.aur = true
+arch.packages = ["rtl8821cu-dkms"]
+
+[intel-firmware]
+desc = "Intel Wi-Fi and Bluetooth firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["8086"]
+device_ids = "*"
+class_ids = ["0280", "0d11", "0d"]
+install = "auto"
+license = "firmware"
+size_mb = 146
+note = "Arch ships all Intel firmware in one package."
+arch.packages = ["linux-firmware-intel"]
+debian.packages = ["firmware-iwlwifi"]
+
+[intel-bluetooth-usb]
+desc = "Intel Bluetooth firmware"
+category = "network"
+bus = "usb"
+vendor_ids = ["8087"]
+device_ids = "*"
+class_ids = ["e0"]
+install = "auto"
+license = "firmware"
+size_mb = 146
+arch.packages = ["linux-firmware-intel"]
+debian.packages = ["firmware-iwlwifi"]
+
+[mediatek-firmware]
+desc = "MediaTek Wi-Fi and Bluetooth firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["14c3"]
+device_ids = "*"
+install = "auto"
+license = "firmware"
+size_mb = 36
+arch.packages = ["linux-firmware-mediatek"]
+debian.packages = ["firmware-mediatek"]
+
+[mediatek-firmware-usb]
+desc = "MediaTek USB Wi-Fi and Bluetooth firmware"
+category = "network"
+bus = "usb"
+vendor_ids = ["0e8d"]
+device_ids = "*"
+class_ids = ["e0", "ff"]
+install = "auto"
+license = "firmware"
+size_mb = 36
+arch.packages = ["linux-firmware-mediatek"]
+debian.packages = ["firmware-mediatek"]
+
+[atheros-firmware]
+desc = "Qualcomm Atheros Wi-Fi firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["168c", "17cb"]
+device_ids = "*"
+class_ids = ["0280", "0200"]
+install = "auto"
+license = "firmware"
+size_mb = 55
+arch.packages = ["linux-firmware-atheros"]
+debian.packages = ["firmware-atheros"]
+
+[marvell-firmware]
+desc = "Marvell Wi-Fi firmware"
+category = "network"
+bus = "pci"
+vendor_ids = ["11ab"]
+device_ids = "*"
+class_ids = ["0280", "0200"]
+install = "auto"
+license = "firmware"
+size_mb = 78
+arch.packages = ["linux-firmware-marvell"]
+debian.packages = ["firmware-libertas"]

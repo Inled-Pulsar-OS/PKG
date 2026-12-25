@@ -1,0 +1,8 @@
+{"distro": "arch",
+ "dmi": {"sys_vendor": "Gigabyte Technology Co., Ltd.", "product_name": "B450 AORUS M", "chassis_type": "3"},
+ "cpu_vendor": "AuthenticAMD", "virt": "none", "kernel": "7.3.10-arch1-1",
+ "pci": [
+  {"vendor": "10de", "device": "1c82", "class": "030000"},
+  {"vendor": "10ec", "device": "8168", "class": "020000"},
+  {"vendor": "1022", "device": "15e2", "class": "048000"}],
+ "usb": [{"vendor": "0bda", "device": "c811", "classes": ["ff"]}]}

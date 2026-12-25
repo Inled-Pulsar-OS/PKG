@@ -1,0 +1,71 @@
+# Printers and scanners. Installed when the device is plugged in.
+
+[printer-support]
+desc = "Printer support"
+category = "printing"
+bus = "usb"
+vendor_ids = "*"
+device_ids = "*"
+class_ids = ["07"]
+install = "ask"
+license = "free"
+size_mb = 30
+services = ["cups.socket"]
+arch.packages = ["cups", "cups-filters", "ipp-usb", "ghostscript"]
+debian.packages = ["cups", "cups-filters", "ipp-usb", "ghostscript"]
+
+[printer-hp]
+desc = "HP printer and scanner driver"
+category = "printing"
+bus = "usb"
+vendor_ids = ["03f0"]
+device_ids = "*"
+class_ids = ["07"]
+install = "ask"
+license = "free"
+size_mb = 23
+arch.packages = ["hplip"]
+debian.packages = ["hplip"]
+
+[printer-epson]
+desc = "Epson printer driver"
+category = "printing"
+bus = "usb"
+vendor_ids = ["04b8"]
+device_ids = "*"
+class_ids = ["07"]
+install = "ask"
+license = "free"
+size_mb = 5
+note = "Most Epson printers also work without a driver over the network (IPP)."
+arch.aur = true
+arch.packages = ["epson-inkjet-printer-escpr"]
+debian.packages = ["printer-driver-escpr"]
+
+[printer-brother]
+desc = "Brother printer driver"
+category = "printing"
+bus = "usb"
+vendor_ids = ["04f9"]
+device_ids = "*"
+class_ids = ["07"]
+install = "ask"
+license = "free"
+size_mb = 2
+note = "Brother laser printers: install the printer from Settings; a driverless setup (IPP) usually works."
+arch.aur = true
+arch.packages = ["brlaser"]
+debian.packages = ["printer-driver-brlaser"]
+
+[scanner-support]
+desc = "Scanner support"
+category = "printing"
+bus = "usb"
+vendor_ids = ["04b8", "04a9", "03f0", "04f9", "04c5", "04a5", "1083"]
+device_ids = "*"
+class_ids = ["06", "ff"]
+install = "ask"
+license = "free"
+size_mb = 22
+arch.packages = ["sane", "sane-airscan"]
+debian.packages = ["sane-utils", "sane-airscan"]

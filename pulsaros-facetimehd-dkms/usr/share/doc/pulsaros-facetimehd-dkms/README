@@ -1,0 +1,9 @@
+FaceTime HD camera driver (Broadcom 1570 PCIe) for Apple Macs, packaged for DKMS.
+
+Source: https://github.com/patjak/facetimehd (GPL-2.0), commit 4159eef (2026-11-20),
+verified to build and run against Linux 7.3.10 without patches.
+
+The camera firmware is NOT part of this package: it belongs to Apple and is not
+redistributable. `pulsaros-drivers install facetimehd` downloads it from Apple's
+update server to this computer after the user agrees, checks its SHA-256 sums and
+installs it in /usr/lib/firmware/facetimehd/.

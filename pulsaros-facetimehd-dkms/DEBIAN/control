@@ -1,0 +1,11 @@
+Package: pulsaros-facetimehd-dkms
+Version: 0.7.0.1-1
+Section: kernel
+Priority: optional
+Architecture: all
+Maintainer: Jaime <info@inled.es>
+Depends: dkms, bash
+Description: FaceTime HD camera driver (Apple Macs), DKMS source
+ Open source driver for the Broadcom 1570 PCIe camera found in Apple Macs.
+ The firmware is not included: pulsaros-drivers downloads it from Apple on the
+ user's computer after the user agrees.

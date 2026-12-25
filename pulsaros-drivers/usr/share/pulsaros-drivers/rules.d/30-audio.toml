@@ -1,0 +1,31 @@
+# Audio firmware and sound profiles.
+
+[intel-audio-sof]
+desc = "Intel sound firmware and profiles (Sound Open Firmware)"
+category = "audio"
+bus = "pci"
+vendor_ids = ["8086"]
+# Platforms whose audio needs Sound Open Firmware (Cannon Lake and newer, Jasper/Elkhart Lake,
+# Meteor/Lunar Lake). Older Intel audio (Haswell to Kaby Lake HDA) works without it.
+# Device ids from the kernel's snd-sof-pci-intel tables; not verified on real hardware.
+device_ids = ["9dc8", "a348", "02c8", "06c8", "34c8", "a0c8", "43c8", "4dc8", "4b55", "4b58", "51c8", "51c9", "51ca", "51cb", "51cc", "51cd", "51ce", "51cf", "54c8", "7a50", "7ad0", "7e28", "7728", "a828", "a7a8", "1cc8", "ae50", "e428"]
+class_ids = ["0401", "0403", "0480"]
+install = "auto"
+license = "firmware"
+size_mb = 3
+arch.packages = ["sof-firmware", "alsa-ucm-conf"]
+debian.packages = ["firmware-sof-signed", "alsa-ucm-conf"]
+
+[amd-audio-sof]
+desc = "AMD sound firmware and profiles"
+category = "audio"
+bus = "pci"
+vendor_ids = ["1022"]
+# AMD Audio Co-Processor (ACP), not the plain HD Audio controller
+device_ids = ["15e2", "15e4", "15e6", "15e7", "1502", "15e5"]
+class_ids = ["0480"]
+install = "auto"
+license = "firmware"
+size_mb = 3
+arch.packages = ["sof-firmware", "alsa-ucm-conf"]
+debian.packages = ["firmware-sof-signed", "alsa-ucm-conf"]

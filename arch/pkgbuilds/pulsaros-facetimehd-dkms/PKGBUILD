@@ -1,0 +1,19 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname='pulsaros-facetimehd-dkms'
+pkgver=0.7.0.1
+pkgrel=1
+pkgdesc='FaceTime HD camera driver for Apple Macs (DKMS source; the firmware is fetched from Apple on the user machine)'
+arch=('any')
+url='https://github.com/patjak/facetimehd'
+license=('GPL-2.0-only')
+depends=('dkms')
+options=('!strip')
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-facetimehd-dkms && pwd)"
+    mkdir -p "$pkgdir/usr/src"
+    cp -r "$_src/usr/src/facetimehd-$pkgver" "$pkgdir/usr/src/"
+    install -Dm644 "$_src/usr/share/doc/pulsaros-facetimehd-dkms/README" "$pkgdir/usr/share/doc/$pkgname/README"
+    install -Dm644 "$_src/usr/src/facetimehd-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    chmod -R u+rwX,go+rX "$pkgdir/usr"
+}

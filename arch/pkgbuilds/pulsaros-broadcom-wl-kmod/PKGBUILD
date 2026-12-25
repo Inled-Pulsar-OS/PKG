@@ -1,0 +1,39 @@
+# Maintainer: Jaime <info@inled.es>
+#
+# Prebuilt Broadcom STA ("wl") module for the Arch kernel the ISO ships. For the ISO only: it lets a Mac with a
+# BCM4360 or BCM4352 Wi-Fi chip get online on the live system and after install WITHOUT the kernel headers and a
+# compiler (about 600 MB installed). Once the network is up, pulsaros-drivers replaces it with broadcom-wl-dkms,
+# which survives kernel updates (this package is tied to one exact kernel build).
+#
+# Build on a machine that has the target kernel's headers: the version is read from linux-headers.
+pkgname='pulsaros-broadcom-wl-kmod'
+_kpkg="$(pacman -Q linux-headers 2>/dev/null | cut -d' ' -f2)"   # 7.3.10.arch1-1
+_kver="${_kpkg/.arch/-arch}"                                       # 7.3.10-arch1-1 (uname -r)
+pkgver=6.30.223.271
+pkgrel=1
+pkgdesc="Broadcom STA wireless driver, prebuilt for Linux ${_kver} (ISO only; replaced by broadcom-wl-dkms when online)"
+arch=('x86_64')
+url='https://www.broadcom.com/support/download-search?pg=Legacy+Products&pf=Wireless+LAN'
+license=('custom')
+depends=("linux=${_kpkg}" 'linux-firmware-broadcom')
+makedepends=('linux-headers' 'broadcom-wl-dkms')
+provides=('broadcom-wl')
+conflicts=('broadcom-wl' 'broadcom-wl-dkms')
+options=('!strip')
+
+build() {
+    # The dkms package carries the patched source for current kernels.
+    rm -rf wl && cp -r /usr/src/broadcom-wl-${pkgver} wl
+    cd wl
+    make -C "/usr/lib/modules/${_kver}/build" M="$PWD" modules
+}
+
+package() {
+    cd wl
+    install -Dm644 wl.ko "$pkgdir/usr/lib/modules/${_kver}/extramodules/wl.ko"
+    zstd -19 -q --rm "$pkgdir/usr/lib/modules/${_kver}/extramodules/wl.ko"
+    install -Dm644 /usr/lib/modprobe.d/broadcom-wl-dkms.conf "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf" 2>/dev/null || \
+        printf 'blacklist b43\nblacklist b43legacy\nblacklist ssb\nblacklist bcm43xx\nblacklist brcm80211\nblacklist brcmfmac\nblacklist brcmsmac\nblacklist bcma\n' > "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf"
+    install -Dm644 lib/LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
+    # no depmod here: the install hook of the kernel package and pacman's depmod hook do it
+}

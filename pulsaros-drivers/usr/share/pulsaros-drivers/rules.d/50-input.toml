@@ -1,0 +1,27 @@
+# Fingerprint readers, sensors.
+
+[fingerprint-reader]
+desc = "Fingerprint reader"
+category = "input"
+bus = "usb"
+vendor_ids = ["045e", "0483", "04f3", "05ba", "06cb", "08ff", "0bda", "10a5", "138a", "147e", "1c7a", "2541", "27c6", "2808", "298d"]
+device_ids = ["@ids/fprint.ids"]
+install = "ask"
+license = "free"
+size_mb = 3
+note = "Some readers (several Goodix and Synaptics models) need a vendor driver that libfprint does not include."
+services = []
+arch.packages = ["fprintd"]
+debian.packages = ["fprintd", "libpam-fprintd"]
+
+[iio-sensors]
+desc = "Screen rotation and ambient light sensors"
+category = "input"
+bus = "dmi"
+dmi.chassis_type = ["30", "31", "32"]
+not_virt = true
+install = "auto"
+license = "free"
+size_mb = 1
+arch.packages = ["iio-sensor-proxy"]
+debian.packages = ["iio-sensor-proxy"]

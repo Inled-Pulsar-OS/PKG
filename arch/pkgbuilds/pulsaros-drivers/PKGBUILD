@@ -1,0 +1,32 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname='pulsaros-drivers'
+pkgver=1.0.0
+pkgrel=2
+pkgdesc='On-demand hardware assistant: detects the hardware and installs the drivers and firmware it needs'
+arch=('any')
+url='https://inled.es'
+license=('GPL-3.0-or-later')
+depends=('python' 'bash' 'curl' 'xz' 'polkit' 'libnotify' 'networkmanager')
+optdepends=('hwdata: readable device names')
+install=pulsaros-drivers.install
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsaros-drivers && pwd)"
+    cd "$_src"
+    install -Dm755 usr/bin/pulsaros-drivers "$pkgdir/usr/bin/pulsaros-drivers"
+    install -Dm755 usr/lib/pulsaros-drivers/notify "$pkgdir/usr/lib/pulsaros-drivers/notify"
+    install -Dm755 usr/lib/pulsaros-drivers/facetimehd/fetch-firmware "$pkgdir/usr/lib/pulsaros-drivers/facetimehd/fetch-firmware"
+    install -Dm755 usr/lib/pulsaros-drivers/facetimehd/extract-firmware.sh "$pkgdir/usr/lib/pulsaros-drivers/facetimehd/extract-firmware.sh"
+    install -Dm644 usr/lib/pulsaros-drivers/facetimehd/SHA256SUMS "$pkgdir/usr/lib/pulsaros-drivers/facetimehd/SHA256SUMS"
+    install -Dm644 usr/lib/pulsaros-drivers/facetimehd/COPYING-GPL-2.0 "$pkgdir/usr/share/licenses/$pkgname/COPYING-facetimehd-firmware-GPL-2.0"
+    install -Dm644 usr/lib/systemd/system/pulsaros-drivers.service "$pkgdir/usr/lib/systemd/system/pulsaros-drivers.service"
+    install -Dm644 usr/lib/udev/rules.d/90-pulsaros-drivers.rules "$pkgdir/usr/lib/udev/rules.d/90-pulsaros-drivers.rules"
+    install -Dm755 etc/NetworkManager/dispatcher.d/90-pulsaros-drivers "$pkgdir/etc/NetworkManager/dispatcher.d/90-pulsaros-drivers"
+    install -Dm644 etc/xdg/autostart/pulsaros-drivers-notify.desktop "$pkgdir/etc/xdg/autostart/pulsaros-drivers-notify.desktop"
+    install -Dm644 usr/share/polkit-1/actions/es.inled.pulsaros-drivers.policy "$pkgdir/usr/share/polkit-1/actions/es.inled.pulsaros-drivers.policy"
+    install -d "$pkgdir/usr/share/pulsaros-drivers"
+    cp -r usr/share/pulsaros-drivers/rules.d usr/share/pulsaros-drivers/ids "$pkgdir/usr/share/pulsaros-drivers/"
+    install -Dm644 ../docs/drivers.md "$pkgdir/usr/share/doc/$pkgname/drivers.md" 2>/dev/null || true
+    install -Dm644 usr/share/pulsaros-drivers/NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+    chmod -R u+rwX,go+rX "$pkgdir/usr" "$pkgdir/etc"
+}

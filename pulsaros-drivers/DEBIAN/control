@@ -1,0 +1,13 @@
+Package: pulsaros-drivers
+Version: 1.0.1
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Jaime <info@inled.es>
+Depends: python3 (>= 3.11), bash, curl, xz-utils, coreutils, polkitd, pkexec, libnotify-bin, network-manager
+Recommends: hwdata
+Description: On-demand hardware assistant for Pulsar OS
+ Detects the hardware of the computer and installs the drivers and firmware it
+ needs from the signed repositories, instead of shipping every driver in the
+ ISO. Rules are plain TOML files. Proprietary firmware is downloaded from the
+ vendor to the user's computer after the user agrees.

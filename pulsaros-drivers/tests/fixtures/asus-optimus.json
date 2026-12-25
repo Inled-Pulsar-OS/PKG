@@ -1,0 +1,9 @@
+{"distro": "arch",
+ "dmi": {"sys_vendor": "ASUSTeK COMPUTER INC.", "product_name": "ROG Zephyrus G14 GA401", "chassis_type": "10"},
+ "cpu_vendor": "GenuineIntel", "virt": "none", "kernel": "7.3.10-arch1-1",
+ "pci": [
+  {"vendor": "8086", "device": "9a49", "class": "030000"},
+  {"vendor": "10de", "device": "2560", "class": "030200"},
+  {"vendor": "8086", "device": "a0c8", "class": "040300"},
+  {"vendor": "8086", "device": "a0f0", "class": "028000"}],
+ "usb": [{"vendor": "27c6", "device": "6094", "classes": ["ff"]}]}

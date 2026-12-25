@@ -1,0 +1,5 @@
+{"distro": "debian",
+ "dmi": {"sys_vendor": "LENOVO", "product_name": "20XW", "chassis_type": "10"},
+ "cpu_vendor": "GenuineIntel", "virt": "none", "kernel": "6.12.0-amd64",
+ "pci": [{"vendor": "8086", "device": "a0f0", "class": "028000"}, {"vendor": "8086", "device": "9a49", "class": "030000"}],
+ "usb": [{"vendor": "03f0", "device": "2b17", "classes": ["07"]}]}

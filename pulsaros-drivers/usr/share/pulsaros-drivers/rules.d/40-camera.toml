@@ -1,0 +1,32 @@
+# Cameras.
+
+[facetimehd]
+desc = "FaceTime HD camera (Apple Macs)"
+category = "camera"
+bus = "pci"
+vendor_ids = ["14e4"]
+device_ids = ["1570"]
+install = "ask"
+consent = true
+license = "firmware"
+size_mb = 160
+reboot = false
+note = "The driver is open source. The camera firmware belongs to Apple: it is downloaded from Apple's servers to this computer (about 17 MB), checked, and never redistributed."
+firmware_fetch = "facetimehd"
+load_modules = ["facetimehd"]
+modprobe.blacklist = ["bdc_pci"]
+arch.packages = ["pulsaros-facetimehd-dkms", "dkms", "linux-headers"]
+debian.packages = ["pulsaros-facetimehd-dkms", "dkms", "linux-headers-amd64"]
+
+[intel-mipi-camera]
+desc = "Intel MIPI camera (IPU6)"
+category = "camera"
+bus = "pci"
+vendor_ids = ["8086"]
+# IPU6 (Tiger Lake to Meteor Lake). From the Linux IPU6 driver tables; not verified on real hardware.
+device_ids = ["9a19", "4e19", "465d", "a75d", "7d19"]
+install = "manual"
+license = "firmware"
+note = "This camera needs a community camera stack that is not in the Pulsar repository yet."
+arch.aur = true
+arch.packages = ["intel-ipu6-camera-bin"]

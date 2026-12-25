@@ -1,0 +1,15 @@
+{"distro": "arch",
+ "dmi": {"sys_vendor": "Apple Inc.", "product_name": "MacBookAir6,2", "chassis_type": "10"},
+ "cpu_vendor": "GenuineIntel", "virt": "none", "kernel": "7.3.10-arch1-1",
+ "pci": [
+  {"vendor": "8086", "device": "0a26", "class": "030000"},
+  {"vendor": "8086", "device": "0a0c", "class": "040300"},
+  {"vendor": "8086", "device": "9c20", "class": "040300"},
+  {"vendor": "14e4", "device": "1570", "class": "048000"},
+  {"vendor": "14e4", "device": "43a0", "class": "028000"},
+  {"vendor": "144d", "device": "1600", "class": "010601"},
+  {"vendor": "8086", "device": "1547", "class": "060400"}],
+ "usb": [
+  {"vendor": "05ac", "device": "0291", "classes": ["03"]},
+  {"vendor": "05ac", "device": "828f", "classes": ["e0"]}],
+ "installed": ["broadcom-wl-dkms", "dkms", "linux-headers", "linux-firmware-broadcom"]}

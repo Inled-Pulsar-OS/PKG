@@ -1,0 +1,36 @@
+#!/usr/bin/python3 -I
+# Shows one discreet notification when this computer has hardware that needs a driver,
+# at most once per set of findings. Clicking "Install" asks for the administrator
+# password and installs it. Nothing is installed without that click.
+import hashlib, json, os, subprocess, sys
+
+cache = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "pulsaros-drivers")
+try:
+    st = json.loads(subprocess.run(["/usr/bin/pulsaros-drivers", "--json", "status"], capture_output=True,
+                                   text=True, timeout=60).stdout)
+except Exception:
+    sys.exit(0)
+todo = [i for i in st["items"] if i["status"] == "available" and i["install"] in ("ask", "auto")
+        and i["category"] != "virtual"]
+if not todo:
+    sys.exit(0)
+digest = hashlib.sha256(json.dumps([i["id"] for i in todo]).encode()).hexdigest()
+seen = os.path.join(cache, "notified")
+if os.path.exists(seen) and open(seen).read().strip() == digest:
+    sys.exit(0)
+os.makedirs(cache, exist_ok=True)
+open(seen, "w").write(digest)
+first = todo[0]
+more = f" (+{len(todo) - 1})" if len(todo) > 1 else ""
+body = f"{first['desc']}: {first['size_mb']} MB download."
+if first["needs_consent"] and first["note"]:
+    body += " " + first["note"]
+try:
+    r = subprocess.run(["notify-send", "--app-name=Pulsar OS", "--icon=preferences-system-symbolic",
+                        "--action=install=Install", "--action=later=Not now", "--wait",
+                        f"Your computer can use better drivers{more}", body],
+                       capture_output=True, text=True, timeout=600)
+except Exception:
+    sys.exit(0)
+if r.stdout.strip() == "install":
+    subprocess.call(["pkexec", "/usr/bin/pulsaros-drivers", "install", first["id"], "--accept"])

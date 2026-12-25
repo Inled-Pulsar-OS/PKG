@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar OS drivers
+Exec=/usr/lib/pulsaros-drivers/notify
+NoDisplay=true
+X-GNOME-Autostart-Delay=60
+OnlyShowIn=GNOME;

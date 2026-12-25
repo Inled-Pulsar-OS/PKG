@@ -1,0 +1,4 @@
+{"distro": "arch",
+ "dmi": {"sys_vendor": "innotek GmbH", "product_name": "VirtualBox", "chassis_type": "1"},
+ "cpu_vendor": "GenuineIntel", "virt": "oracle", "kernel": "7.3.10-arch1-1",
+ "pci": [{"vendor": "80ee", "device": "beef", "class": "030000"}, {"vendor": "8086", "device": "2415", "class": "040100"}]}

@@ -1,0 +1,10 @@
+pulsaros-drivers: GPL-3.0-or-later.
+
+ids/*.ids (NVIDIA, Nouveau, Intel VA-API and libfprint device tables) and the idea
+of declarative hardware profiles come from CachyOS chwd (https://github.com/CachyOS/chwd),
+GPL-3.0. Fingerprint table source: https://fprint.freedesktop.org/supported-devices.html
+
+usr/lib/pulsaros-drivers/facetimehd/extract-firmware.sh is part of facetimehd-firmware
+(https://github.com/patjak/facetimehd-firmware), GPL-2.0, Patrik Jakobsson and contributors.
+It is run on the user's computer to extract the camera firmware from a file the user
+downloads from Apple; the firmware itself is Apple's and is never shipped by Pulsar OS.

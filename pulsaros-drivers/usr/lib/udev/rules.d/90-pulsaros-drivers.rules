@@ -1,0 +1,4 @@
+# New USB or PCI hardware (hotplug, Thunderbolt): let the hardware assistant look at it.
+# The service is a no-op when nothing changed, and systemd merges repeated starts.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", TAG+="systemd", ENV{SYSTEMD_WANTS}+="pulsaros-drivers.service"
+ACTION=="add", SUBSYSTEM=="pci", TAG+="systemd", ENV{SYSTEMD_WANTS}+="pulsaros-drivers.service"

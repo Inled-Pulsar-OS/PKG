@@ -1,0 +1,6 @@
+#!/bin/sh
+# When the network comes up, retry what the hardware assistant could not install while offline.
+[ "$2" = "up" ] || [ "$2" = "connectivity-change" ] || exit 0
+state=/var/lib/pulsaros-drivers/state.json
+[ -s "$state" ] && grep -q '"pending": \["' "$state" && systemctl start --no-block pulsaros-drivers.service
+exit 0

@@ -1,0 +1,576 @@
+#!/usr/bin/python3 -I
+# pulsaros-drivers: on-demand hardware assistant for Pulsar OS.
+#
+# Reads what hardware the machine has (PCI, USB, DMI, ACPI, CPU, virtualisation),
+# matches it against declarative rules in /usr/share/pulsaros-drivers/rules.d/*.toml
+# and installs or removes the packages those rules name. Rules are DATA ONLY:
+# a rule can name packages from the distro's signed repositories, write a
+# modprobe snippet, enable a service or run one of the built-in firmware
+# fetchers. It can never run a shell command or download a script.
+#
+# License: GPL-3.0-or-later. The rule format follows the profile idea of
+# CachyOS chwd (GPL-3.0), and the ids/*.ids tables come from chwd.
+import argparse, fnmatch, glob, hashlib, json, os, re, subprocess, sys, time
+
+try:
+    import tomllib
+except ImportError:  # pragma: no cover
+    tomllib = None
+
+DATA = os.environ.get("PULSAROS_DRIVERS_DATA", "/usr/share/pulsaros-drivers")
+LIBDIR = os.environ.get("PULSAROS_DRIVERS_LIB", "/usr/lib/pulsaros-drivers")
+STATE_DIR = os.environ.get("PULSAROS_DRIVERS_STATE", "/var/lib/pulsaros-drivers")
+CONSENT_DIR = os.environ.get("PULSAROS_DRIVERS_CONSENT", "/etc/pulsaros-drivers/consent")
+MODPROBE_DIR = os.environ.get("PULSAROS_MODPROBE_DIR", "/etc/modprobe.d")
+PKG_RE = re.compile(r"^[a-z0-9][a-z0-9+._@-]*$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
+FETCHERS = {"facetimehd": "facetimehd/fetch-firmware"}  # built-in only, no shell from rules
+SERVICE_RE = re.compile(r"^[A-Za-z0-9@._:-]+\.(service|socket|timer|path)$")
+
+
+# --------------------------------------------------------------------------- hardware facts
+def _read(path, default=""):
+    try:
+        with open(path, "r", errors="replace") as f:
+            return f.read().strip()
+    except OSError:
+        return default
+
+
+def collect_hardware(root=""):
+    sysfs = root + "/sys"
+    pci = []
+    for d in sorted(glob.glob(sysfs + "/bus/pci/devices/*")):
+        h = lambda n: _read(d + "/" + n).replace("0x", "").lower()
+        if not h("vendor"):
+            continue
+        drv = os.path.basename(os.path.realpath(d + "/driver")) if os.path.exists(d + "/driver") else ""
+        pci.append({"slot": os.path.basename(d), "vendor": h("vendor"), "device": h("device"),
+                    "subvendor": h("subsystem_vendor"), "subdevice": h("subsystem_device"),
+                    "class": h("class").rjust(6, "0"), "driver": drv})
+    usb = []
+    for d in sorted(glob.glob(sysfs + "/bus/usb/devices/*")):
+        if ":" in os.path.basename(d) or not os.path.exists(d + "/idVendor"):
+            continue
+        classes = {_read(i + "/bInterfaceClass").lower() for i in glob.glob(d + "/*:*")}
+        classes.add(_read(d + "/bDeviceClass").lower())
+        usb.append({"slot": os.path.basename(d), "vendor": _read(d + "/idVendor").lower(),
+                    "device": _read(d + "/idProduct").lower(), "classes": sorted(c for c in classes if c),
+                    "product": _read(d + "/product")})
+    dmi = {k: _read(sysfs + "/class/dmi/id/" + k) for k in
+           ("sys_vendor", "product_name", "product_version", "board_vendor", "board_name",
+            "chassis_type", "bios_vendor")}
+    acpi = sorted({_read(f) for f in glob.glob(sysfs + "/bus/acpi/devices/*/hid") if _read(f)})
+    cpu = ""
+    for line in _read(root + "/proc/cpuinfo").splitlines():
+        if line.startswith("vendor_id"):
+            cpu = line.split(":", 1)[1].strip()
+            break
+    virt = "none"
+    if not root:
+        try:
+            virt = subprocess.run(["systemd-detect-virt"], capture_output=True, text=True,
+                                  timeout=5).stdout.strip() or "none"
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return {"pci": pci, "usb": usb, "dmi": dmi, "acpi": acpi, "cpu_vendor": cpu, "virt": virt,
+            "kernel": os.uname().release}
+
+
+def detect_distro():
+    ids = ""
+    for line in _read("/etc/os-release").splitlines():
+        if line.startswith(("ID=", "ID_LIKE=")):
+            ids += " " + line.split("=", 1)[1].strip('"')
+    if "arch" in ids or os.path.exists("/usr/bin/pacman"):
+        return "arch"
+    if "debian" in ids or "ubuntu" in ids or os.path.exists("/usr/bin/apt-get"):
+        return "debian"
+    return "unknown"
+
+
+# --------------------------------------------------------------------------- rules
+def load_rules(rules_dir=None):
+    if tomllib is None:
+        raise SystemExit("pulsaros-drivers needs Python 3.11 or newer (tomllib)")
+    rules = {}
+    for f in sorted(glob.glob((rules_dir or DATA + "/rules.d") + "/*.toml")):
+        with open(f, "rb") as fh:
+            doc = tomllib.load(fh)
+        for rid, r in doc.items():
+            if not ID_RE.match(rid):
+                raise SystemExit(f"{f}: bad rule id {rid!r}")
+            r = dict(r)
+            r["id"] = rid
+            r["_file"] = os.path.basename(f)
+            rules[rid] = r
+    return rules
+
+
+_ids_cache = {}
+
+
+def _ids_file(ref):
+    if ref not in _ids_cache:
+        path = os.path.join(DATA, ref)
+        toks = set()
+        for line in _read(path).splitlines():
+            if not line.strip().startswith("#"):
+                toks.update(t.lower() for t in line.split())
+        _ids_cache[ref] = toks
+    return _ids_cache[ref]
+
+
+def _id_match(spec, value):
+    """spec: '*', '43a0', '1e00-21ff', or '@ids/file.ids'."""
+    spec = str(spec).lower()
+    if spec == "*":
+        return True
+    if spec.startswith("@"):
+        return value in _ids_file(spec[1:])
+    if "-" in spec:
+        lo, hi = spec.split("-", 1)
+        return int(lo, 16) <= int(value, 16) <= int(hi, 16)
+    return value == spec
+
+
+def _any(specs, value):
+    if specs in (None, "*"):
+        return True
+    if isinstance(specs, str):
+        specs = [specs]
+    return any(_id_match(s, value) for s in specs)
+
+
+def _glob_any(patterns, value):
+    if isinstance(patterns, str):
+        patterns = [patterns]
+    return any(fnmatch.fnmatch(value.lower(), p.lower()) for p in patterns)
+
+
+def _match_pci(m, hw):
+    out = []
+    for d in hw["pci"]:
+        if not _any(m.get("vendor_ids"), d["vendor"]):
+            continue
+        if not _any(m.get("device_ids"), d["device"]):
+            continue
+        if "class_ids" in m and not any(d["class"].startswith(c.lower()) for c in m["class_ids"]):
+            continue
+        if "subvendor_ids" in m and not _any(m["subvendor_ids"], d["subvendor"]):
+            continue
+        out.append(d)
+    return out
+
+
+def _match_usb(m, hw):
+    out = []
+    for d in hw["usb"]:
+        if not _any(m.get("vendor_ids"), d["vendor"]) or not _any(m.get("device_ids"), d["device"]):
+            continue
+        if "class_ids" in m and not set(c.lower() for c in m["class_ids"]) & set(d["classes"]):
+            continue
+        out.append(d)
+    return out
+
+
+def match_rule(r, hw):
+    """Return the list of matching devices, or None if the rule does not apply."""
+    if hw["virt"] != "none" and "virt" not in r and not r.get("allow_virt"):
+        return None         # in a virtual machine only the guest-tools rules apply
+    if r.get("not_virt") and hw["virt"] != "none":
+        return None
+    if "virt" in r and hw["virt"] not in r["virt"]:
+        return None
+    if "kernel_glob" in r and not _glob_any(r["kernel_glob"], hw["kernel"]):
+        return None
+    if "not_kernel_glob" in r and _glob_any(r["not_kernel_glob"], hw["kernel"]):
+        return None
+    if "cpu_vendor" in r and hw["cpu_vendor"] not in r["cpu_vendor"]:
+        return None
+    for field, pats in (r.get("dmi") or {}).items():
+        if not _glob_any(pats, hw["dmi"].get(field, "")):
+            return None
+    devices = []
+    bus = r.get("bus", "any")
+    if bus == "pci":
+        devices = _match_pci(r, hw)
+        if not devices:
+            return None
+    elif bus == "usb":
+        devices = _match_usb(r, hw)
+        if not devices:
+            return None
+    elif bus == "acpi":
+        devices = [{"acpi": a} for a in hw["acpi"] if _glob_any(r.get("acpi_ids", ["*"]), a)]
+        if not devices:
+            return None
+    elif bus in ("dmi", "cpu", "virt", "any"):
+        if bus == "any" and not any(k in r for k in ("dmi", "virt", "cpu_vendor", "kernel_glob")):
+            return None
+        devices = [{"system": hw["dmi"].get("product_name") or hw["cpu_vendor"] or hw["virt"]}]
+    for req in r.get("requires", []):
+        found = _match_pci(req, hw) if req.get("bus", "pci") == "pci" else _match_usb(req, hw)
+        if not found:
+            return None
+    return devices
+
+
+def evaluate(rules, hw, distro, installed, consent):
+    """Match every rule and pick one winner per group (highest priority)."""
+    hits = []
+    for r in rules.values():
+        devs = match_rule(r, hw)
+        if devs is None:
+            continue
+        hits.append((r, devs))
+    best = {}
+    for r, devs in hits:
+        g = r.get("group")
+        if g and (g not in best or r.get("priority", 0) > best[g][0].get("priority", 0)):
+            best[g] = (r, devs)
+    items = []
+    for r, devs in hits:
+        g = r.get("group")
+        if g and best[g][0]["id"] != r["id"]:
+            continue
+        items.append(describe(r, devs, distro, installed, consent))
+    return sorted(items, key=lambda i: (i["category"], i["id"]))
+
+
+def describe(r, devs, distro, installed, consent):
+    d = (r.get(distro) or {})
+    pkgs = list(d.get("packages", []))
+    remove = list(d.get("remove", []))
+    aur = bool(d.get("aur"))
+    unavailable_distro = distro == "unknown" or (not pkgs and not r.get("firmware_fetch") and not r.get("modprobe"))
+    fw_ok = True
+    if r.get("firmware_fetch"):
+        fw_ok = os.path.exists(os.path.join(os.environ.get("PULSAROS_FIRMWARE_DIR", "/usr/lib/firmware"),
+                                            r["firmware_fetch"], "firmware.bin"))
+    pkgs_ok = all(p in installed for p in pkgs)
+    needs_consent = bool(r.get("consent")) or bool(r.get("firmware_fetch"))
+    status = "ok" if (pkgs_ok and fw_ok and (pkgs or r.get("firmware_fetch"))) else "available"
+    if status != "ok":
+        if aur:
+            status = "community"        # package only in a community repository: not installed from here
+        elif unavailable_distro:
+            status = "native"           # nothing to install: the kernel already handles it
+    return {"id": r["id"], "desc": r.get("desc", r["id"]), "category": r.get("category", "other"),
+            "status": status, "install": r.get("install", "ask"), "license": r.get("license", "free"),
+            "needs_consent": needs_consent, "consent": os.path.exists(os.path.join(CONSENT_DIR, r["id"])),
+            "packages": pkgs, "remove": remove, "size_mb": r.get("size_mb", 0),
+            "note": r.get("note", ""), "reboot": bool(r.get("reboot")),
+            "devices": [describe_dev(x) for x in devs]}
+
+
+_pciids = None
+
+
+def pci_name(vendor, device):
+    global _pciids
+    if _pciids is None:
+        _pciids = {}
+        v = None
+        for p in ("/usr/share/hwdata/pci.ids", "/usr/share/misc/pci.ids"):
+            if os.path.exists(p):
+                for line in open(p, errors="replace"):
+                    if line.startswith("#") or not line.strip():
+                        continue
+                    if not line.startswith("\t"):
+                        parts = line.split(None, 1)
+                        v = parts[0]
+                        _pciids[(v, None)] = parts[1].strip() if len(parts) > 1 else v
+                    elif not line.startswith("\t\t") and v:
+                        parts = line.strip().split(None, 1)
+                        _pciids[(v, parts[0])] = parts[1].strip() if len(parts) > 1 else parts[0]
+                break
+    return _pciids.get((vendor, device)) or f"{_pciids.get((vendor, None), vendor)} {device}"
+
+
+def describe_dev(d):
+    if "vendor" in d and "class" in d:
+        return {"bus": "pci", "id": f"{d['vendor']}:{d['device']}", "name": pci_name(d["vendor"], d["device"]),
+                "driver": d.get("driver", "")}
+    if "vendor" in d:
+        return {"bus": "usb", "id": f"{d['vendor']}:{d['device']}", "name": d.get("product", ""), "driver": ""}
+    if "acpi" in d:
+        return {"bus": "acpi", "id": d["acpi"], "name": d["acpi"], "driver": ""}
+    return {"bus": "system", "id": "", "name": d.get("system", ""), "driver": ""}
+
+
+# --------------------------------------------------------------------------- package managers
+def installed_packages(distro):
+    try:
+        if distro == "arch":
+            out = subprocess.run(["pacman", "-Qq"], capture_output=True, text=True, timeout=30).stdout
+            return set(out.split())
+        if distro == "debian":
+            out = subprocess.run(["dpkg-query", "-W", "-f", "${db:Status-Abbrev} ${Package}\n"],
+                                 capture_output=True, text=True, timeout=30).stdout
+            return {l.split()[1] for l in out.splitlines() if l.startswith("ii")}
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return set()
+
+
+def run(cmd, dry, log):
+    log.append(" ".join(cmd))
+    if dry or os.environ.get("PULSAROS_DRIVERS_FAKE_PM"):      # the second one is for tests: runs nothing
+        return 0
+    return subprocess.call(cmd)
+
+
+def online():
+    if os.environ.get("PULSAROS_DRIVERS_OFFLINE"):      # tests
+        return False
+    return subprocess.call(["nm-online", "-q", "-t", "3"], stderr=subprocess.DEVNULL) == 0 \
+        if os.path.exists("/usr/bin/nm-online") else True
+
+
+# --------------------------------------------------------------------------- actions
+def install_rule(item, rule, distro, dry, log, consent_ok):
+    if item["needs_consent"] and not consent_ok:
+        return "needs-consent"
+    d = rule.get(distro) or {}
+    pkgs = d.get("packages", [])
+    for p in pkgs + d.get("remove", []):
+        if not PKG_RE.match(p):
+            raise SystemExit(f"rule {rule['id']}: refusing package name {p!r}")
+    if d.get("aur"):
+        return "community-only"
+    if d.get("remove"):
+        if distro == "arch":
+            run(["pacman", "-Rdd", "--noconfirm"] + d["remove"], dry, log)
+        elif distro == "debian":
+            run(["apt-get", "remove", "-y"] + d["remove"], dry, log)
+    if pkgs:
+        if distro == "arch":
+            rc = run(["pacman", "-S", "--needed", "--noconfirm", "--ask", "4"] + pkgs, dry, log)
+        elif distro == "debian":
+            rc = run(["apt-get", "install", "-y", "--no-install-recommends"] + pkgs, dry, log)
+        else:
+            return "unsupported-distro"
+        if rc != 0:
+            return "package-manager-failed"
+    write_modprobe(rule, dry, log)
+    for s in rule.get("services", []):
+        if not SERVICE_RE.match(s):
+            raise SystemExit(f"rule {rule['id']}: bad service name {s!r}")
+        run(["systemctl", "enable", s], dry, log)
+    if rule.get("firmware_fetch"):
+        fetcher = FETCHERS.get(rule["firmware_fetch"])
+        if not fetcher:
+            return "unknown-fetcher"
+        if run([os.path.join(LIBDIR, fetcher)], dry, log) != 0:
+            return "firmware-fetch-failed"
+    for m in rule.get("load_modules", []):          # best effort: a reboot also loads them
+        if re.match(r"^[A-Za-z0-9_-]+$", m):
+            run(["modprobe", "-q", m], dry, log)
+    return "installed"
+
+
+def write_modprobe(rule, dry, log):
+    mp = rule.get("modprobe") or {}
+    lines = [f"# written by pulsaros-drivers for rule {rule['id']}; removed with the rule"]
+    for m in mp.get("blacklist", []):
+        lines.append(f"blacklist {m}")
+    for mod, opts in (mp.get("options") or {}).items():
+        lines.append(f"options {mod} {opts}")
+    if len(lines) == 1:
+        return
+    path = os.path.join(MODPROBE_DIR, f"90-pulsaros-drivers-{rule['id']}.conf")
+    log.append(f"write {path}")
+    if not dry:
+        os.makedirs(MODPROBE_DIR, exist_ok=True)
+        with open(path, "w") as f:
+            f.write("\n".join(lines) + "\n")
+
+
+def remove_rule(rule, distro, dry, log):
+    d = rule.get(distro) or {}
+    pkgs = d.get("packages", [])
+    for p in pkgs:
+        if not PKG_RE.match(p):
+            raise SystemExit(f"refusing package name {p!r}")
+    if pkgs:
+        cmd = ["pacman", "-Rns", "--noconfirm"] if distro == "arch" else ["apt-get", "remove", "-y"]
+        run(cmd + pkgs, dry, log)
+    path = os.path.join(MODPROBE_DIR, f"90-pulsaros-drivers-{rule['id']}.conf")
+    log.append(f"remove {path}")
+    if not dry and os.path.exists(path):
+        os.remove(path)
+    return "removed"
+
+
+# --------------------------------------------------------------------------- CLI
+def build_context(args):
+    root = args.root or ""
+    if args.fake_hw:
+        fake = json.load(open(args.fake_hw))
+        hw = {"pci": [], "usb": [], "dmi": {}, "acpi": [], "cpu_vendor": "", "virt": "none",
+              "kernel": "7.0.0-arch1-1"}
+        hw.update({k: v for k, v in fake.items() if k in hw})
+        for d in hw["pci"]:
+            d.setdefault("class", "000000"); d.setdefault("subvendor", ""); d.setdefault("subdevice", "")
+        for d in hw["usb"]:
+            d.setdefault("classes", [])
+        distro = args.distro or fake.get("distro", "arch")
+        installed = set(fake.get("installed", []))
+    else:
+        hw = collect_hardware(root)
+        distro = args.distro or detect_distro()
+        installed = installed_packages(distro)
+    rules = load_rules(args.rules)
+    return hw, distro, installed, rules
+
+
+def cmd_status(args):
+    hw, distro, installed, rules = build_context(args)
+    items = evaluate(rules, hw, distro, installed, args.consent_dir)
+    if args.json:
+        json.dump({"distro": distro, "virt": hw["virt"], "items": items}, sys.stdout, indent=1)
+        print()
+        return 0
+    if args.tsv:                    # one line per item, for the Settings panel: no JSON parser needed in C++
+        clean = lambda t: re.sub(r"\s+", " ", str(t))
+        for i in items:
+            print("\t".join([i["id"], i["status"], i["install"], "1" if i["needs_consent"] else "0", str(i["size_mb"]),
+                             i["license"], i["category"], clean(i["desc"]), clean(i["note"])]))
+        return 0
+    if not items:
+        print("Nothing to install: this computer needs no extra drivers.")
+    for i in items:
+        print(f"[{i['status']:9}] {i['id']:22} {i['desc']}  ({i['size_mb']} MB, {i['license']})")
+        for d in i["devices"][:3]:
+            print(f"             {d['bus']} {d['id']} {d['name']}")
+    return 0
+
+
+def find(items, rid):
+    for i in items:
+        if i["id"] == rid:
+            return i
+    return None
+
+
+def cmd_install(args):
+    hw, distro, installed, rules = build_context(args)
+    items = evaluate(rules, hw, distro, installed, None)
+    item = find(items, args.rule)
+    if not item or args.rule not in rules:
+        print(f"{args.rule}: this computer does not need it", file=sys.stderr)
+        return 1
+    log = []
+    consent_ok = args.accept or item["consent"]
+    res = install_rule(item, rules[args.rule], distro, args.dry_run, log, consent_ok)
+    if res == "installed" and args.accept and item["needs_consent"] and not args.dry_run:
+        os.makedirs(CONSENT_DIR, exist_ok=True)
+        open(os.path.join(CONSENT_DIR, args.rule), "w").write(time.strftime("%F %T\n"))
+    out = {"rule": args.rule, "result": res, "commands": log}
+    print(json.dumps(out, indent=1) if args.json else f"{args.rule}: {res}")
+    if args.dry_run and not args.json:
+        for c in log:
+            print("  would run:", c)
+    return 0 if res == "installed" else 1
+
+
+def cmd_remove(args):
+    hw, distro, installed, rules = build_context(args)
+    if args.rule not in rules:
+        print("unknown rule", file=sys.stderr)
+        return 1
+    log = []
+    res = remove_rule(rules[args.rule], distro, args.dry_run, log)
+    print(json.dumps({"rule": args.rule, "result": res, "commands": log}, indent=1) if args.json
+          else f"{args.rule}: {res}")
+    return 0
+
+
+def cmd_apply(args):
+    """Install what the rules mark install='auto' (free drivers and firmware, no consent needed)."""
+    hw, distro, installed, rules = build_context(args)
+    items = evaluate(rules, hw, distro, installed, None)
+    digest = hashlib.sha256(json.dumps([(i["id"], i["status"]) for i in items]).encode()).hexdigest()
+    state_file = os.path.join(STATE_DIR, "state.json")
+    state = json.loads(_read(state_file, "{}") or "{}")
+    if state.get("digest") == digest and not state.get("pending") and not args.force:
+        return 0                                   # same hardware, nothing pending: costs one sysfs scan
+    todo = [i for i in items if i["status"] == "available" and i["install"] == "auto" and not i["needs_consent"]]
+    pending, log, results = [], [], {}
+    if todo and not args.dry_run and not online():
+        pending = [i["id"] for i in todo]
+    else:
+        for i in todo:
+            results[i["id"]] = install_rule(i, rules[i["id"]], distro, args.dry_run, log, False)
+    if not args.dry_run:
+        pending += [k for k, v in results.items() if v != "installed"]
+        os.makedirs(STATE_DIR, exist_ok=True)
+        json.dump({"digest": digest, "pending": pending, "time": int(time.time())}, open(state_file, "w"))
+    if args.json:
+        print(json.dumps({"results": results, "pending": pending, "commands": log}, indent=1))
+    return 0
+
+
+def cmd_rules_check(args):
+    """Validate every rule: schema, package names, and (if asked) that the package exists in the repos."""
+    rules = load_rules(args.rules)
+    bad = 0
+    for rid, r in rules.items():
+        for distro in ("arch", "debian"):
+            d = r.get(distro) or {}
+            for p in d.get("packages", []) + d.get("remove", []):
+                if not PKG_RE.match(p):
+                    print(f"{rid}: bad package name {p!r}"); bad += 1
+                elif args.repos and not d.get("aur") and not pkg_exists(distro, p):
+                    print(f"{rid}: {distro} package not found in repositories: {p}"); bad += 1
+        for key in ("vendor_ids", "device_ids"):
+            for v in ([r[key]] if isinstance(r.get(key), str) else r.get(key, [])):
+                if v.startswith("@") and not os.path.exists(os.path.join(DATA, v[1:])):
+                    print(f"{rid}: missing ids file {v}"); bad += 1
+        if r.get("firmware_fetch") and r["firmware_fetch"] not in FETCHERS:
+            print(f"{rid}: unknown fetcher"); bad += 1
+        if r.get("bus", "any") not in ("pci", "usb", "acpi", "dmi", "cpu", "virt", "any"):
+            print(f"{rid}: bad bus"); bad += 1
+    print(f"{len(rules)} rules checked, {bad} problems")
+    return 1 if bad else 0
+
+
+def pkg_exists(distro, name):
+    if distro == "arch":
+        return subprocess.call(["pacman", "-Si", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
+    return subprocess.call(["apt-cache", "show", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="pulsaros-drivers", description="On-demand hardware assistant")
+    p.add_argument("--fake-hw", help="JSON file that replaces the real hardware (tests, VMs)")
+    p.add_argument("--root", help="read /sys and /proc below this directory")
+    p.add_argument("--rules", help="rules directory (default: /usr/share/pulsaros-drivers/rules.d)")
+    p.add_argument("--distro", choices=["arch", "debian"])
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--tsv", action="store_true", help="status as tab separated lines (for the Settings panel)")
+    p.add_argument("--dry-run", action="store_true", help="show what would be installed, change nothing")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for n in ("status", "detect"):
+        sub.add_parser(n)
+    s = sub.add_parser("install"); s.add_argument("rule"); s.add_argument("--accept", action="store_true",
+                                                                           help="the user accepted the license/download")
+    s = sub.add_parser("remove"); s.add_argument("rule")
+    s = sub.add_parser("apply"); s.add_argument("--force", action="store_true")
+    s = sub.add_parser("rules-check"); s.add_argument("--repos", action="store_true")
+    args = p.parse_args(argv)
+    args.consent_dir = None
+    if args.cmd in ("status", "detect"):
+        return cmd_status(args)
+    if args.cmd == "install":
+        return cmd_install(args)
+    if args.cmd == "remove":
+        return cmd_remove(args)
+    if args.cmd == "apply":
+        return cmd_apply(args)
+    return cmd_rules_check(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

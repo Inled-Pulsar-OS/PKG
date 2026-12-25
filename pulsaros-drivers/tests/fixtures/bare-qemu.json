@@ -1,0 +1,12 @@
+{"distro": "arch",
+ "dmi": {"sys_vendor": "QEMU", "product_name": "Standard PC (Q35 + ICH9, 2009)", "chassis_type": "1"},
+ "cpu_vendor": "GenuineIntel", "virt": "kvm", "kernel": "7.3.10-arch1-1",
+ "pci": [
+  {"vendor": "8086", "device": "29c0", "class": "060000"},
+  {"vendor": "1234", "device": "1111", "class": "030000"},
+  {"vendor": "8086", "device": "10d3", "class": "020000"},
+  {"vendor": "8086", "device": "2918", "class": "060100"},
+  {"vendor": "8086", "device": "2922", "class": "010601"},
+  {"vendor": "8086", "device": "293e", "class": "040300"},
+  {"vendor": "1af4", "device": "1000", "class": "020000"}],
+ "usb": [{"vendor": "0627", "device": "0001", "classes": ["03"]}]}

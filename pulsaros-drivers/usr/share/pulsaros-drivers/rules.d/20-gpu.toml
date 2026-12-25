@@ -1,0 +1,188 @@
+# Graphics. The open drivers and Mesa come with the system; this adds firmware,
+# video acceleration and the NVIDIA driver. Several of these are large:
+# nvidia-utils alone is about 340 MB to download.
+
+# ---- NVIDIA: one rule per GPU generation, highest priority wins ------------------
+[nvidia-open]
+desc = "NVIDIA graphics (open kernel modules, Turing and newer)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = "*"
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 1
+kernel_glob = ["*-arch*"]
+install = "ask"
+consent = true
+license = "proprietary"
+size_mb = 350
+reboot = true
+note = "The kernel part is open source; the graphics libraries are NVIDIA's proprietary ones."
+modprobe.options.nvidia_drm = "modeset=1 fbdev=1"
+modprobe.options.nvidia = "NVreg_PreserveVideoMemoryAllocations=1"
+services = ["nvidia-suspend.service", "nvidia-resume.service", "nvidia-hibernate.service"]
+arch.packages = ["nvidia-open", "nvidia-utils", "nvidia-settings", "egl-wayland", "libva-nvidia-driver", "vulkan-icd-loader"]
+debian.packages = ["nvidia-driver", "nvidia-vaapi-driver", "firmware-misc-nonfree"]
+
+[nvidia-open-lts]
+desc = "NVIDIA graphics (open kernel modules, Turing and newer, LTS kernel)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = "*"
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 1
+kernel_glob = ["*-lts*"]
+install = "ask"
+consent = true
+license = "proprietary"
+size_mb = 350
+reboot = true
+modprobe.options.nvidia_drm = "modeset=1 fbdev=1"
+modprobe.options.nvidia = "NVreg_PreserveVideoMemoryAllocations=1"
+services = ["nvidia-suspend.service", "nvidia-resume.service", "nvidia-hibernate.service"]
+arch.packages = ["nvidia-open-lts", "nvidia-utils", "nvidia-settings", "egl-wayland", "libva-nvidia-driver", "vulkan-icd-loader"]
+
+[nvidia-open-dkms]
+desc = "NVIDIA graphics (open kernel modules, Turing and newer, other kernels)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = "*"
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 1
+not_kernel_glob = ["*-arch*", "*-lts*"]
+install = "ask"
+consent = true
+license = "proprietary"
+size_mb = 430
+reboot = true
+note = "Builds the module for your kernel: the headers of that kernel must be installed too."
+modprobe.options.nvidia_drm = "modeset=1 fbdev=1"
+modprobe.options.nvidia = "NVreg_PreserveVideoMemoryAllocations=1"
+services = ["nvidia-suspend.service", "nvidia-resume.service", "nvidia-hibernate.service"]
+arch.packages = ["nvidia-open-dkms", "dkms", "nvidia-utils", "nvidia-settings", "egl-wayland", "libva-nvidia-driver", "vulkan-icd-loader"]
+
+[nvidia-580]
+desc = "NVIDIA graphics (driver 580, Maxwell, Pascal and Volta)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = ["@ids/nvidia-580.ids"]
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 5
+install = "manual"
+consent = true
+license = "proprietary"
+size_mb = 400
+reboot = true
+note = "Your GPU is too old for the open modules. Driver 580 comes from a community package that is not in the Pulsar repository yet."
+arch.aur = true
+arch.packages = ["nvidia-580xx-dkms", "nvidia-580xx-utils"]
+debian.packages = ["nvidia-driver", "firmware-misc-nonfree"]
+
+[nvidia-470]
+desc = "NVIDIA graphics (driver 470, Kepler)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = ["@ids/nvidia-470.ids"]
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 6
+install = "manual"
+license = "proprietary"
+note = "Kepler GPUs: the free Nouveau driver works; the proprietary 470 driver is a community package and does not support current Wayland compositors well."
+arch.aur = true
+arch.packages = ["nvidia-470xx-dkms", "nvidia-470xx-utils"]
+
+[nvidia-390]
+desc = "NVIDIA graphics (Fermi)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = ["@ids/nvidia-390.ids"]
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 7
+install = "manual"
+license = "free"
+note = "Fermi GPUs work with the free Nouveau driver that is already installed."
+
+[nvidia-legacy-nouveau]
+desc = "Old NVIDIA graphics (free Nouveau driver)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = ["@ids/nouveau.ids"]
+class_ids = ["0300", "0302", "0380"]
+group = "gpu-nvidia"
+priority = 8
+install = "manual"
+license = "free"
+note = "The free Nouveau driver that is already installed handles this GPU."
+
+[nvidia-prime]
+desc = "Hybrid graphics (Intel or AMD plus NVIDIA)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["10de"]
+device_ids = "*"
+class_ids = ["0300", "0302", "0380"]
+requires = [ { bus = "pci", vendor_ids = ["8086", "1002"], class_ids = ["0300", "0380"] } ]
+install = "ask"
+license = "free"
+size_mb = 1
+note = "Lets you launch an app on the NVIDIA GPU with 'Launch using Discrete Graphics Card'."
+services = ["switcheroo-control.service"]
+arch.packages = ["nvidia-prime", "switcheroo-control"]
+debian.packages = ["switcheroo-control"]
+
+# ---- Intel ----------------------------------------------------------------------
+[intel-gpu-legacy]
+desc = "Intel graphics (video acceleration for older GPUs)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["8086"]
+device_ids = ["@ids/intel-vaapi.ids"]
+class_ids = ["0300", "0380"]
+group = "gpu-intel"
+priority = 5
+install = "auto"
+license = "free"
+size_mb = 10
+arch.packages = ["vulkan-intel", "libva-intel-driver", "linux-firmware-intel"]
+debian.packages = ["mesa-vulkan-drivers", "i965-va-driver", "firmware-intel-graphics"]
+
+[intel-gpu]
+desc = "Intel graphics (video acceleration and Vulkan)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["8086"]
+device_ids = "*"
+class_ids = ["0300", "0380"]
+group = "gpu-intel"
+priority = 1
+install = "auto"
+license = "free"
+size_mb = 55
+arch.packages = ["vulkan-intel", "intel-media-driver", "linux-firmware-intel"]
+debian.packages = ["mesa-vulkan-drivers", "intel-media-va-driver", "firmware-intel-graphics"]
+
+# ---- AMD ------------------------------------------------------------------------
+[amd-gpu]
+desc = "AMD graphics (firmware and Vulkan)"
+category = "gpu"
+bus = "pci"
+vendor_ids = ["1002"]
+device_ids = "*"
+class_ids = ["0300", "0302", "0380"]
+install = "auto"
+license = "free"
+size_mb = 32
+arch.packages = ["vulkan-radeon", "linux-firmware-amdgpu"]
+debian.packages = ["mesa-vulkan-drivers", "firmware-amd-graphics"]

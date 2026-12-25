@@ -1,0 +1,62 @@
+# Laptop and brand specific hardware.
+
+[apple-hardware]
+desc = "Apple Mac"
+category = "laptop"
+bus = "dmi"
+dmi.sys_vendor = ["Apple*"]
+not_virt = true
+install = "manual"
+license = "free"
+note = "Keyboard, trackpad, backlights, sound, fans and battery work with the kernel. Wi-Fi and camera are handled by their own entries."
+
+[apple-t2]
+desc = "Apple Mac with a T2 chip (2018 to 2020)"
+category = "laptop"
+bus = "pci"
+vendor_ids = ["106b"]
+device_ids = ["1801", "1802"]
+install = "manual"
+license = "free"
+note = "These Macs need a special kernel for the keyboard, trackpad and Wi-Fi. It is not in the Pulsar repository yet."
+arch.aur = true
+arch.packages = ["linux-t2"]
+
+[asus-rog]
+desc = "ASUS ROG, TUF and Zephyrus laptops"
+category = "laptop"
+bus = "dmi"
+dmi.sys_vendor = ["ASUSTeK*"]
+dmi.product_name = ["ROG *", "TUF *", "*Zephyrus*", "*Strix*", "*Flow *"]
+not_virt = true
+install = "ask"
+license = "free"
+size_mb = 7
+note = "Fan profiles, keyboard lighting and battery charge limit."
+services = ["asusd.service"]
+arch.packages = ["asusctl"]
+
+[firmware-updates]
+desc = "Firmware updates from the manufacturer"
+category = "laptop"
+bus = "dmi"
+dmi.sys_vendor = ["Dell*", "LENOVO*", "HP*", "Hewlett*", "Framework*", "Star Labs*", "System76*", "Microsoft*"]
+not_virt = true
+install = "ask"
+license = "free"
+size_mb = 9
+arch.packages = ["fwupd"]
+debian.packages = ["fwupd"]
+
+[surface]
+desc = "Microsoft Surface"
+category = "laptop"
+bus = "dmi"
+dmi.sys_vendor = ["Microsoft*"]
+dmi.product_name = ["Surface*"]
+not_virt = true
+install = "manual"
+license = "free"
+note = "Surface touch, pen and cameras need the linux-surface kernel, which is not in the Pulsar repository yet."
+arch.aur = true
+arch.packages = ["linux-surface"]
