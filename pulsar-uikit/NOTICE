@@ -14,7 +14,8 @@ Bundled third-party components keep their own licences:
   third_party/mygo/                see third_party/mygo/LICENSE and NOTICE
 
 Icons
-  uikit::Icon glyphs are Lucide icons (https://lucide.dev, lucide-static 1.96.0), licensed under the ISC licence
-  (Copyright (c) 2026 Lucide Icons and Contributors; the icons derived from Feather are MIT, Copyright (c) 2013-present
-  Cole Bemis). The source SVGs and the licence texts are in third_party/lucide/ and the glyph outlines are compiled
-  into src/widgets/lucide_icons_data.inc by tools/gen_lucide_icons.py. Redistributions must keep that notice.
+  uikit::Icon glyphs are Ionicons (https://ionic.io/ionicons, ionicons 8.1.1), licensed under the MIT licence
+  (Copyright (c) 2015-present Ionic, http://ionic.io/). The source SVGs and the licence text are in
+  third_party/ionicons/ and the glyph outlines are compiled into src/widgets/ionicons_data.inc by
+  tools/gen_ionicons.py. A few symbols Ionicons does not draw (sidebar, keyboard, eject, zoom...) are composed from
+  the same 32px round-stroke primitives. Redistributions must keep that notice.

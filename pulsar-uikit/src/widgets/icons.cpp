@@ -1,4 +1,4 @@
-// Icons are Lucide (ISC): vector outlines (generated into lucide_icons_data.inc by tools/gen_lucide_icons.py) rasterised
+// Icons are Ionicons (MIT): vector outlines (generated into ionicons_data.inc by tools/gen_ionicons.py) rasterised
 // once per (icon, pixel size) into an alpha mask and drawn tinted with the requested colour.
 #include <algorithm>
 #include <cmath>
@@ -18,10 +18,12 @@ struct SymbolDef {
     Icon icon;
     float width, height;
     const char* path;
+    float filledWidth, filledHeight;  // the filled variant (selected / active state); path "" = none, outline is used
+    const char* filledPath;
 };
 
 const SymbolDef kSymbols[] = {
-#include "lucide_icons_data.inc"
+#include "ionicons_data.inc"
 };
 
 const SymbolDef* find(Icon icon) {
@@ -147,26 +149,36 @@ std::vector<std::uint8_t> rasterise(const std::vector<Contour>& contours, int w,
 }  // namespace
 
 void Painter::drawIcon(Icon icon, const Rect& r, const Color& color, float /*weight*/) {
+    drawIcon(icon, r, color, IconStyle::Outline);
+}
+
+void Painter::drawIcon(Icon icon, const Rect& r, const Color& color, IconStyle style) {
     const SymbolDef* def = find(icon);
     if (!def) return;
+    // Icons without a filled drawing keep their outline in the Filled style.
+    const bool filled = style == IconStyle::Filled && def->filledPath && def->filledPath[0];
+    const float defW = filled ? def->filledWidth : def->width;
+    const float defH = filled ? def->filledHeight : def->height;
+    const char* defPath = filled ? def->filledPath : def->path;
     const float s = scale();
     const float side = std::min(r.width, r.height);
     // The symbol's larger dimension fills 90% of the square the caller offers, keeping its proportions.
     if (!(side > 0.0f) || !std::isfinite(side) || !(s > 0.0f)) return;
-    float k = side * 0.9f / std::max(def->width, def->height);
+    float k = side * 0.9f / std::max(defW, defH);
     // Huge requests (decorative, or a bad layout) are drawn from a capped mask instead of allocating a giant one.
     constexpr float kMaxPx = 768.0f;
-    const float biggest = std::max(def->width, def->height) * k * s;
+    const float biggest = std::max(defW, defH) * k * s;
     if (biggest > kMaxPx) k *= kMaxPx / biggest;
-    const int wpx = std::max(1, static_cast<int>(std::lround(def->width * k * s)));
-    const int hpx = std::max(1, static_cast<int>(std::lround(def->height * k * s)));
-    const std::uint64_t key = (static_cast<std::uint64_t>(icon) << 40) | (static_cast<std::uint64_t>(wpx) << 20) | hpx;
+    const int wpx = std::max(1, static_cast<int>(std::lround(defW * k * s)));
+    const int hpx = std::max(1, static_cast<int>(std::lround(defH * k * s)));
+    const std::uint64_t key = (filled ? (1ull << 62) : 0ull) | (static_cast<std::uint64_t>(icon) << 40) |
+                              (static_cast<std::uint64_t>(wpx) << 20) | hpx;
     rhi::Texture* tex = m_renderer.symbolTexture(key);
     if (!tex) {
         const int pad = 1;
         const int tw = wpx + 2 * pad, th = hpx + 2 * pad;
-        const float scalePx = static_cast<float>(wpx) / def->width;
-        auto mask = rasterise(flatten(def->path, scalePx, static_cast<float>(pad), static_cast<float>(pad)), tw, th);
+        const float scalePx = static_cast<float>(wpx) / defW;
+        auto mask = rasterise(flatten(defPath, scalePx, static_cast<float>(pad), static_cast<float>(pad)), tw, th);
         tex = m_renderer.storeSymbol(key, tw, th, mask.data());
         if (!tex) return;
     }

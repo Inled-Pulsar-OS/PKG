@@ -268,7 +268,7 @@ void SidebarView::draw(Painter& p) {
                 p.drawIcon(item.icon, tile.inset(5.0f), Color::white(), 1.05f);
             } else {
                 Color ic = onAccent ? c.onAccent : c.accent;
-                p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic);
+                p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic, isSel ? IconStyle::Filled : IconStyle::Outline);
             }
             x += 28;
         }

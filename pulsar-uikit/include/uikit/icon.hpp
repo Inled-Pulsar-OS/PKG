@@ -4,8 +4,12 @@
 
 namespace uikit {
 
-/// Built-in icons: Lucide (ISC) glyphs as vector outlines (see tools/gen_lucide_icons.py), rasterised per size and tinted by the caller.
+/// Built-in icons: Ionicons (MIT) glyphs as vector outlines (see tools/gen_ionicons.py), rasterised per size and tinted by the caller.
 /// The enumerator names are the stable API; the artwork behind them can change without recompiling applications.
+/// Drawing style of a built-in icon: Outline is the default; Filled is the solid variant meant for the selected or
+/// active state (a selected sidebar row, an active tab). Icons without a filled drawing stay outlined.
+enum class IconStyle : std::uint8_t { Outline, Filled };
+
 enum class Icon : std::uint16_t {
     None,
     Checkmark, Xmark, Plus, Minus, Ellipsis,
@@ -20,7 +24,7 @@ enum class Icon : std::uint16_t {
     Mouse, Accessibility, Network, Windows, Hourglass, Shield, Printer, Sparkles, Captions, Library,
     Shuffle, RepeatOne, Album, UsbDrive,
     Multiply, Divide, Equal, PlusMinus, DeleteLeft, Function,
-    // Sidebar / settings variants (Lucide has no filled set: most of these draw the outline).
+    // Sidebar / settings variants: the filled Ionicons are used for the selected or active state.
     GearFill, BellBadgeFill, SpeakerWave3Fill, AppearanceHalf, Dock, SunFill, HandFill, KeyboardFill, MouseFill,
     PrinterFill, People, ClockFill, GridFill, Power, PersonCircleFill,
 };

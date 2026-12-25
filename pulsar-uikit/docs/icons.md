@@ -4,11 +4,11 @@ Program that draws all of them: [`examples/icons.cpp`](examples/icons.cpp).
 
 ## Built-in icons (`uikit::Icon`)
 
-`enum class Icon` (`<uikit/icon.hpp>`) is a list of **[Lucide](https://lucide.dev)** icons (ISC licence) compiled into the library as vector outlines. They
+`enum class Icon` (`<uikit/icon.hpp>`) is a list of **[Ionicons](https://ionic.io/ionicons)** icons (MIT licence) compiled into the library as vector outlines. They
 are rasterised once per pixel size into an alpha mask and drawn tinted, so they follow the theme and stay crisp on
-HiDPI. Lucide is a uniform 2 px round-stroke set on a 24 px grid; weight is fixed (the `weight` argument of
-`drawIcon` is ignored). Lucide has no filled set, so the `...Fill` enumerators draw the outline icon (play, pause,
-skip, rewind, forward, eject and `HeartFill` are filled by the generator).
+HiDPI. The default is the outline style (a uniform round stroke); the `...Fill` enumerators (`GearFill`, `HeartFill`,
+`SunFill`...) are the filled variants, meant for the selected or active state of a sidebar item or switch. Play, pause,
+skip, rewind and forward are always solid. The weight is fixed (the `weight` argument of `drawIcon` is ignored).
 
 ```cpp
 Button(Icon::Plus, "New")                         // icon + title
@@ -16,7 +16,11 @@ Button(Icon::Gear).style(ButtonStyle::Borderless) // icon only
 SidebarItem("music", Icon::MusicNote, "Music")
 MenuItem("Delete").withIcon(Icon::Trash)
 painter.drawIcon(Icon::Star, rect, theme().colors.orange);
+painter.drawIcon(Icon::Folder, rect, theme().colors.accent, IconStyle::Filled);  // selected / active state
 ```
+
+`IconStyle::Filled` draws the solid variant of the icon (folder, document, heart, bell, gear, person, ...). Icons that
+have no filled drawing (arrows, chevrons, marks) stay outlined. `SidebarItem` already uses it for the selected row.
 
 | Group | Icons |
 |---|---|
@@ -28,11 +32,11 @@ painter.drawIcon(Icon::Star, rect, theme().colors.orange);
 | Shapes | `Square Circle` |
 
 `Icon::None` means "no icon". Using an icon that is not in the list: add it to `icon.hpp`, to the `MAP` table in
-`tools/gen_lucide_icons.py`, and regenerate `src/widgets/lucide_icons_data.inc` (maintainers; see
+`tools/gen_ionicons.py`, and regenerate `src/widgets/ionicons_data.inc` (maintainers; see
 [services](services.md)).
 
-The artwork is Lucide (ISC licence, Copyright Lucide Icons and Contributors; a few icons derive from Feather, MIT).
-The licence texts are in `third_party/lucide/LICENSE` and the attribution is in `NOTICE`: keep them when you
+The artwork is Ionicons (MIT licence, Copyright Ionic). Symbols it does not draw (sidebar, keyboard, eject, zoom...)
+are composed in the generator from the same round-stroke primitives. The licence text is in `third_party/ionicons/LICENSE` and the attribution is in `NOTICE`: keep them when you
 redistribute a build.
 
 ## Application and themed icons (`<uikit/app_icons.hpp>`)

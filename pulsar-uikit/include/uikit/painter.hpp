@@ -11,6 +11,7 @@ namespace uikit {
 class ImageData;
 class VideoTexture;
 enum class Icon : std::uint16_t;
+enum class IconStyle : std::uint8_t;
 
 namespace render {
 class Renderer2D;
@@ -62,6 +63,8 @@ public:
     /// Draws a YUV video frame (converted to RGB on the GPU) stretched into `r`.
     void drawVideo(const Rect& r, const VideoTexture& video, const CornerRadii& radii = {}, float opacity = 1);
     void drawIcon(Icon icon, const Rect& r, const Color& color, float weight = 1);
+    /// Same, in the given style (`IconStyle::Filled` for selected / active states).
+    void drawIcon(Icon icon, const Rect& r, const Color& color, IconStyle style);
 
     // Text ------------------------------------------------------------------------------
     /// Draws a single line with its baseline at `baseline.y`, starting at `baseline.x`.
