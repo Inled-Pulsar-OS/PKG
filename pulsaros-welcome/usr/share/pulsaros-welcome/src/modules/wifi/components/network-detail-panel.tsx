@@ -1,4 +1,4 @@
-import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, ShieldCheck } from "@/modules/ui/components/ionicons";
 import type { WifiNetwork, ConnectForm } from "../types";
 import { isSecured } from "../utils";
 import { SignalBars } from "./signal-bar";

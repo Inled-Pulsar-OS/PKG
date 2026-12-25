@@ -16,6 +16,7 @@ Packages, commands and app ids carry the new names too (see [Package names](#pac
 | New York (serif clock digits) | **Newsreader** (SIL OFL) | Bundled in `pulsaros-gnome` with the other clock fonts. The clock font setting keeps its five choices: Soft, Rounded, Rails, Serif, Stencil. |
 | SF Pro "Rails" and "Stencil" clock digits | **Barlow Condensed** and **Big Shoulders Stencil Display** (SIL OFL) | Same place. |
 | SF Symbols font in the AirPods daemon | removed | The daemon already drew its icons with Nerd Font glyphs. |
+| SF Symbols (interface icons) and Lucide | **Ionicons** (MIT) | `pulsar-uikit`, the `PulsarSymbols` icon theme, the menu bar, Control Center and Notification Center icons, Recovery and Welcome draw them from Ionicons. Icons that Ionicons lacks (sidebar, keyboard, zoom, text styles) are composed from its shapes. |
 | Finder | **Files** | Package `pulsar-files`, binary `pulsar-files`, app id `es.inled.pulsar.Files`. The window, menus, cloud drives and settings all say Files. |
 | QuickTime Player | **Player** | Package `video-player`. The `.mov` format is shown as "MOV Video". |
 | Mission Control | **Overview** | Extension `overview@pulsar.local`; the workspace and window overview. |

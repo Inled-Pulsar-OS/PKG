@@ -5,16 +5,16 @@ import {
   Cpu,
   Palette,
   ShoppingBag,
-} from "lucide-react";
+} from "@/modules/ui/components/ionicons";
 
-import type { LucideIcon } from "lucide-react";
+import type { IonIcon } from "@/modules/ui/components/ionicons";
 import { N_ } from "@/modules/i18n";
 
 export interface SettingsCard {
   id: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: IonIcon;
   action:
     | "wifi"
     | "driverman"

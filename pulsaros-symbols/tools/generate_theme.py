@@ -324,6 +324,10 @@ def needed_ionicons() -> set[str]:
               "lock-closed-outline", "lock-open-outline", "settings-outline", "checkmark-outline", "arrow-back-outline",
               "warning-outline", "refresh-outline", "rocket", "chatbox-ellipses", "wifi", "folder-outline", "folder-open-outline", "cube-outline",
               "checkmark-circle-outline", "alert-circle-outline", "download-outline", "power-outline", "ellipse-outline"}
+    # also used by tools/regen_welcome_icons.py
+    names |= {"chevron-back-outline", "chevron-forward-outline", "eye-outline", "eye-off-outline", "shield-checkmark-outline",
+              "hardware-chip-outline", "color-palette-outline", "bag-handle-outline", "sparkles-outline",
+              "chatbubble-ellipses-outline", "bluetooth-outline", "desktop-outline", "arrow-forward-outline", "close-outline"}
     for _ctx, key in ICONS.values():
         if key.startswith("uikit:"):
             c = uikit_icons.CUSTOM[key[len("uikit:"):]]

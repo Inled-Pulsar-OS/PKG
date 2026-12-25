@@ -1,4 +1,4 @@
-import { Sparkles, ShieldCheck, Cpu, Bot, Settings } from "lucide-react";
+import { Sparkles, ShieldCheck, Cpu, Bot, Settings } from "@/modules/ui/components/ionicons";
 import { launchApp } from "@/modules/core/api";
 import { t } from "@/modules/i18n";
 

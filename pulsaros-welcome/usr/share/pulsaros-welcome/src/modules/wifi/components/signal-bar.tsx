@@ -4,7 +4,7 @@ import {
   SignalLow,
   SignalMedium,
   SignalZero,
-} from "lucide-react";
+} from "@/modules/ui/components/ionicons";
 
 const VARIANTS = [
   { min: 0, Icon: SignalZero },
