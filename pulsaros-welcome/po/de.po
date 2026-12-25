@@ -27,14 +27,17 @@ msgstr "App-Entwicklung"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Sind Sie eher im Mac-Universum zu Hause oder bleiben Sie lieber bei den Linux- und Windows-Befehlen? Kein Problem: Alle Tastenkurzbefehle lassen sich von Mac auf Linux umstellen und umgekehrt."
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Kopien Ihres gesamten Systems, gesichert wo immer Sie möchten: auf einem Netzwerkserver, bei einem von 50 Cloud-Anbietern oder auf einem USB-Stick. Wenn Ihr Computer einmal ausfällt, spielen Sie alles wieder zurück."
 
 msgid "Desktop Dev"
 msgstr "Desktop-Entwicklung"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Zeichne mit dem Zeiger Kreise um alles auf deinem Bildschirm und suche es bei Google, frage Sayri danach oder übernimm den Text per OCR. Schüttle den Zeiger, um ihn wiederzufinden."
+
+msgid "Draw to Search"
+msgstr "Zeichnen zum Suchen"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Verschlüsseln Sie Ihr Laufwerk und schützen Sie Ihre Daten, damit bei einem Diebstahl Ihres Computers nicht das Wichtigste gestohlen wird: sein Inhalt."
@@ -113,9 +116,6 @@ msgstr "Sayri KI-Assistent"
 
 msgid "Session Restore"
 msgstr "Sitzungswiederherstellung"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Den Zeiger schütteln, irgendetwas auf dem Bildschirm einkreisen und bei Google suchen, Sayri danach fragen oder den Text per OCR erfassen."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Split View, Übersichts-Gesten, Vollbild auf dynamischen Arbeitsflächen und flüssiges Einrasten von Fenstern – gemacht für Power-User."

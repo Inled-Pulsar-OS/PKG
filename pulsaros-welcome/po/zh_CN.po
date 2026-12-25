@@ -27,14 +27,17 @@ msgstr "应用开发"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "您更喜欢 Mac 的使用习惯，还是想保留 Linux 和 Windows 的命令？没问题：可将所有快捷键在 Mac 与 Linux 之间随意切换。"
 
-msgid "Circle to Search"
-msgstr "圈选搜索"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "为整个系统创建副本，并存放在任何您喜欢的位置：网络服务器、50 家云服务商之一，或 USB 闪存盘。即使电脑损坏，也能将一切恢复原样。"
 
 msgid "Desktop Dev"
 msgstr "桌面开发"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "用光标在屏幕上的任何内容周围画圈，即可在 Google 上搜索、向 Sayri 提问，或通过 OCR 提取文字。晃动光标即可找到它。"
+
+msgid "Draw to Search"
+msgstr "画圈搜索"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "为磁盘加密并保护您的数据，这样即使电脑被盗，最重要的内容也不会被窃取。"
@@ -113,9 +116,6 @@ msgstr "Sayri AI 助手"
 
 msgid "Session Restore"
 msgstr "会话恢复"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "晃动光标，圈选屏幕上的任何内容，即可在 Google 上搜索、向 Sayri 提问，或通过 OCR 提取文字。"
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "专为高级用户打造的分屏视图、调度中心手势、动态工作区全屏以及流畅的窗口吸附。"

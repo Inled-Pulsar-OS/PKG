@@ -84,7 +84,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-whatsnew` | Interactive release notes and update showcase dialog displayed automatically after system upgrades. |
 | `pulsaros-hblock` | System-wide ad, tracking, and malware blocker with interactive GTK4 management interface. |
 | `pulsaros-flashback-machine` | **Flashback Machine** (formerly Time Machine): **continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
-| `pulsaros-circle-to-search` | **Circle to Search**: shake mouse or press shortcut, select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. |
+| `pulsaros-circle-to-search` | **Draw to Search**: draw circles with the pointer (or press the shortcut), select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. Also **Shake to find**: shaking the pointer makes the cursor grow. |
 | `pulsaros-flydrop` | **FlyDrop: local file sharing with nearby devices.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
 | `pulsaros-flyplay` | **FlyPlay: screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
 | `sayri` | **Voice AI assistant**: floating orb (GTK4 layer-shell), local speech-to-text with whisper.cpp, Piper TTS, and agentic integrations. |

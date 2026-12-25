@@ -184,38 +184,71 @@ export default class ShotzyPreferences extends ExtensionPreferences {
         actionsGroup.add(qrButtonRow);
 
         const shakePage = new Adw.PreferencesPage({
-            title: _('Shake'),
+            title: _('Gestures'),
             icon_name: 'input-mouse-symbolic',
         });
         window.add(shakePage);
 
+        const drawGroup = new Adw.PreferencesGroup({
+            title: _('Draw to Search'),
+            description: _('Draw circles with the pointer several times in a row to open the search overlay.'),
+        });
+        shakePage.add(drawGroup);
+
+        const drawEnabledRow = new Adw.SwitchRow({
+            title: _('Enable Draw to Search'),
+            subtitle: _('Circles with the pointer open the overlay. A single circle or a shake does not.'),
+        });
+        settings.bind('draw-enabled', drawEnabledRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        drawGroup.add(drawEnabledRow);
+
+        drawGroup.add(this._createSpinRow(settings, {
+            key: 'draw-circles',
+            title: _('Circles needed'),
+            subtitle: _('More circles in a row mean fewer accidental openings.'),
+            min: 2,
+            max: 4,
+            step: 1,
+        }));
+
+        const drawFullscreenRow = new Adw.SwitchRow({
+            title: _('Ignore in full screen'),
+            subtitle: _('Do not open the overlay over a game or a video in full screen.'),
+        });
+        settings.bind('draw-ignore-fullscreen', drawFullscreenRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        drawGroup.add(drawFullscreenRow);
+
         const shakeGroup = new Adw.PreferencesGroup({
-            title: _('Shake to search'),
-            description: _('Move the mouse rapidly from side to side to open the search overlay.'),
+            title: _('Shake to find'),
+            description: _('Shake the pointer quickly and the cursor grows for a moment, so it is easy to find.'),
         });
         shakePage.add(shakeGroup);
 
         const shakeEnabledRow = new Adw.SwitchRow({
-            title: _('Enable shake detection'),
-            subtitle: _('Open the overlay when the pointer is shaken quickly.'),
+            title: _('Enable shake to find'),
+            subtitle: _('The cursor grows while you shake the pointer.'),
         });
         settings.bind('shake-enabled', shakeEnabledRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         shakeGroup.add(shakeEnabledRow);
 
-        const disableWithMouseRow = new Adw.SwitchRow({
-            title: _('Disable with external mouse'),
-            subtitle: _('Only allow shaking with a touchpad to prevent accidental triggers with physical mice.'),
-        });
-        settings.bind('disable-shake-with-mouse', disableWithMouseRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-        shakeGroup.add(disableWithMouseRow);
-
         shakeGroup.add(this._createSpinRow(settings, {
             key: 'shake-sensitivity',
             title: _('Sensitivity'),
-            subtitle: _('Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard.'),
+            subtitle: _('Higher values react to a smaller movement. 10 = light shake, 1 = must shake very hard.'),
             min: 1,
             max: 10,
             step: 1,
+        }));
+
+        shakeGroup.add(this._createSpinRow(settings, {
+            key: 'shake-size',
+            title: _('Cursor size'),
+            subtitle: _('How many times bigger the cursor gets while you shake it.'),
+            min: 1.5,
+            max: 5,
+            step: 0.5,
+            digits: 1,
+            isDouble: true,
         }));
 
         window._settings = settings;

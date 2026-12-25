@@ -15,64 +15,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:3
-msgid "Circle to Search"
-msgstr "即圈即搜"
-
-#: usr/share/applications/pulsar-circle-to-search.desktop:13
+#: usr/share/applications/pulsar-circle-to-search.desktop:4
 msgid "Visual & Text Search Assistant"
 msgstr "视觉与文本搜索助手"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:23
+#: usr/share/applications/pulsar-circle-to-search.desktop:5
 msgid "Search screen content with Sayri AI, Google Lens, and OCR text extraction"
 msgstr "使用 Sayri AI、Google Lens 和 OCR 文本提取搜索屏幕内容"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:37
-msgid "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;圈选;截屏;"
+#: usr/share/applications/pulsar-circle-to-search.desktop:10
+msgid "draw;circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
+msgstr "draw;circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;画圈;"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:538
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:509
 msgid "Ask Sayri"
 msgstr "询问 Sayri"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:572
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:543
 msgid "Search with Google"
 msgstr "使用 Google 搜索"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:593
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:564
 msgid "Copy Text"
 msgstr "拷贝文本"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:749
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:720
 msgid "Opening Sayri with selection..."
 msgstr "正在使用所选内容打开 Sayri…"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:809
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:780
 msgid "Uploading screenshot..."
 msgstr "正在上传截屏…"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:812
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:783
 #, javascript-format
 msgid "Upload failed: %s"
 msgstr "上传失败：%s"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:817
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:788
 msgid "Failed to prepare screenshot for upload."
 msgstr "无法准备要上传的截屏。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:828
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:799
 msgid "Switch to selection mode to scan QR."
 msgstr "请切换到选择模式以扫描二维码。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:884
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:855
 msgid "Content copied to clipboard."
 msgstr "内容已拷贝到剪贴板。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:887
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:858
 msgid "No QR code found in selection."
 msgstr "所选内容中未找到二维码。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:892
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:863
 msgid "Failed to prepare selection for scanning."
 msgstr "无法准备所选内容以进行扫描。"
 
@@ -240,84 +236,128 @@ msgid "Display the QR scanning button in the screenshot controls."
 msgstr "在截屏控件中显示二维码扫描按钮。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:187
-msgid "Shake"
-msgstr "晃动"
+msgid "Gestures"
+msgstr "手势"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:193
-msgid "Shake to search"
-msgstr "晃动以搜索"
+msgid "Draw to Search"
+msgstr "画圈搜索"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:194
-msgid "Move the mouse rapidly from side to side to open the search overlay."
-msgstr "左右快速移动鼠标即可打开搜索浮层。"
+msgid "Draw circles with the pointer several times in a row to open the search overlay."
+msgstr "用指针连续画几个圈，即可打开搜索浮层。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:199
-msgid "Enable shake detection"
-msgstr "启用晃动检测"
+msgid "Enable Draw to Search"
+msgstr "启用画圈搜索"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:200
-msgid "Open the overlay when the pointer is shaken quickly."
-msgstr "快速晃动指针时打开浮层。"
-
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:206
-msgid "Disable with external mouse"
-msgstr "使用外接鼠标时停用"
+msgid "Circles with the pointer open the overlay. A single circle or a shake does not."
+msgstr "用指针画圈会打开浮层。只画一个圈或晃动指针不会打开。"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:207
-msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
-msgstr "仅允许通过触控板晃动，以防止实体鼠标误触发。"
+msgid "Circles needed"
+msgstr "所需圈数"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:214
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:208
+msgid "More circles in a row mean fewer accidental openings."
+msgstr "连续圈数越多，误触发越少。"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
+msgid "Ignore in full screen"
+msgstr "全屏时忽略"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:216
+msgid "Do not open the overlay over a game or a video in full screen."
+msgstr "在全屏的游戏或视频上不打开浮层。"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:222
+msgid "Shake to find"
+msgstr "晃动查找"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:223
+msgid "Shake the pointer quickly and the cursor grows for a moment, so it is easy to find."
+msgstr "快速晃动指针，光标会短暂变大，便于找到。"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:228
+msgid "Enable shake to find"
+msgstr "启用晃动查找"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:229
+msgid "The cursor grows while you shake the pointer."
+msgstr "晃动指针时，光标会变大。"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:236
 msgid "Sensitivity"
 msgstr "灵敏度"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
-msgid "Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard."
-msgstr "数值越高，较小的动作即可触发。10 = 轻轻晃动，1 = 必须用力晃动。"
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:237
+msgid "Higher values react to a smaller movement. 10 = light shake, 1 = must shake very hard."
+msgstr "数值越大，对越小的动作越敏感。10 = 轻轻晃动，1 = 需要用力晃动。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:251
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:245
+msgid "Cursor size"
+msgstr "光标大小"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:246
+msgid "How many times bigger the cursor gets while you shake it."
+msgstr "晃动时光标放大的倍数。"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
 msgid "Install to enable OCR highlighting and QR scanning."
 msgstr "请安装以启用 OCR 高亮和二维码扫描。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:253
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:286
 msgid "Install to enable OCR highlighting."
 msgstr "请安装以启用 OCR 高亮。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:255
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:288
 msgid "Install to enable QR scanning."
 msgstr "请安装以启用二维码扫描。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:258
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:291
 msgid "Runtime Dependencies"
 msgstr "运行时依赖项"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:292
 msgid "Available"
 msgstr "可用"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:292
 msgid "Missing"
 msgstr "缺少"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:263
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:296
 #, javascript-format
 msgid "Optional tool missing: %s"
 msgstr "缺少可选工具：%s"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:295
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:317
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:328
 msgid "OCR languages"
 msgstr "OCR 语言"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:285
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:318
 #, javascript-format
 msgid "No Tesseract language data found in %s."
 msgstr "在 %s 中未找到 Tesseract 语言数据。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:337
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:370
 msgid "Alpha is supported. Changes apply immediately."
 msgstr "支持 Alpha 通道。更改会立即生效。"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:351
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:384
 msgid "Reset to default"
 msgstr "恢复默认设置"
+
+#~ msgid "Shake"
+#~ msgstr "晃动"
+
+#~ msgid "Open the overlay when the pointer is shaken quickly."
+#~ msgstr "快速晃动指针时打开浮层。"
+
+#~ msgid "Disable with external mouse"
+#~ msgstr "使用外接鼠标时停用"
+
+#~ msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
+#~ msgstr "仅允许通过触控板晃动，以防止实体鼠标误触发。"

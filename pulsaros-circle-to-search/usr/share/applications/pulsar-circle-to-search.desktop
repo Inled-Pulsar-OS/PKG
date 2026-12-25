@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Circle to Search
+Name=Draw to Search
 GenericName=Visual & Text Search Assistant
 Comment=Search screen content with Sayri AI, Google Lens, and OCR text extraction
 Exec=/usr/bin/pulsar-circle-to-search
 Icon=sayri
 Terminal=false
 Categories=Utility;GNOME;GTK;
-Keywords=circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;
+Keywords=draw;circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;
 StartupNotify=false
 StartupWMClass=pulsar-circle-to-search

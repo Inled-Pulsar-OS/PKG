@@ -15,64 +15,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:3
-msgid "Circle to Search"
-msgstr "Cerchia e Cerca"
-
-#: usr/share/applications/pulsar-circle-to-search.desktop:13
+#: usr/share/applications/pulsar-circle-to-search.desktop:4
 msgid "Visual & Text Search Assistant"
 msgstr "Assistente di ricerca visiva e testo"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:23
+#: usr/share/applications/pulsar-circle-to-search.desktop:5
 msgid "Search screen content with Sayri AI, Google Lens, and OCR text extraction"
 msgstr "Cerca contenuti sullo schermo con Sayri IA, Google Lens ed estrazione testo OCR"
 
-#: usr/share/applications/pulsar-circle-to-search.desktop:37
-msgid "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
-msgstr "circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;cerchia;ricerca;schermata;搜索;検索;поиск;بحث;"
+#: usr/share/applications/pulsar-circle-to-search.desktop:10
+msgid "draw;circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
+msgstr "draw;circle;search;screenshot;lens;sayri;ai;ocr;buscar;rodea;captura;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;disegna;"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:538
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:509
 msgid "Ask Sayri"
 msgstr "Chiedi a Sayri"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:572
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:543
 msgid "Search with Google"
 msgstr "Cerca con Google"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:593
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:564
 msgid "Copy Text"
 msgstr "Copia testo"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:749
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:720
 msgid "Opening Sayri with selection..."
 msgstr "Apertura di Sayri con la selezione..."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:809
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:780
 msgid "Uploading screenshot..."
 msgstr "Caricamento della schermata..."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:812
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:783
 #, javascript-format
 msgid "Upload failed: %s"
 msgstr "Caricamento non riuscito: %s"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:817
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:788
 msgid "Failed to prepare screenshot for upload."
 msgstr "Impossibile preparare la schermata per il caricamento."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:828
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:799
 msgid "Switch to selection mode to scan QR."
 msgstr "Passa alla modalità selezione per leggere il codice QR."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:884
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:855
 msgid "Content copied to clipboard."
 msgstr "Contenuto copiato negli appunti."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:887
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:858
 msgid "No QR code found in selection."
 msgstr "Nessun codice QR trovato nella selezione."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:892
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/extension.js:863
 msgid "Failed to prepare selection for scanning."
 msgstr "Impossibile preparare la selezione per la scansione."
 
@@ -240,84 +236,128 @@ msgid "Display the QR scanning button in the screenshot controls."
 msgstr "Mostra il pulsante di scansione QR nei controlli della schermata."
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:187
-msgid "Shake"
-msgstr "Scuotimento"
+msgid "Gestures"
+msgstr "Gesti"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:193
-msgid "Shake to search"
-msgstr "Scuoti per cercare"
+msgid "Draw to Search"
+msgstr "Disegna per cercare"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:194
-msgid "Move the mouse rapidly from side to side to open the search overlay."
-msgstr "Muovi rapidamente il mouse da un lato all’altro per aprire la sovrapposizione di ricerca."
+msgid "Draw circles with the pointer several times in a row to open the search overlay."
+msgstr "Disegna cerchi con il puntatore più volte di seguito per aprire la sovrapposizione di ricerca."
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:199
-msgid "Enable shake detection"
-msgstr "Attiva il rilevamento dello scuotimento"
+msgid "Enable Draw to Search"
+msgstr "Attiva Disegna per cercare"
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:200
-msgid "Open the overlay when the pointer is shaken quickly."
-msgstr "Apre la sovrapposizione quando il puntatore viene scosso rapidamente."
-
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:206
-msgid "Disable with external mouse"
-msgstr "Disattiva con mouse esterno"
+msgid "Circles with the pointer open the overlay. A single circle or a shake does not."
+msgstr "I cerchi con il puntatore aprono la sovrapposizione. Un solo cerchio o uno scuotimento non la apre."
 
 #: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:207
-msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
-msgstr "Consente lo scuotimento solo con il trackpad, per evitare attivazioni accidentali con i mouse fisici."
+msgid "Circles needed"
+msgstr "Cerchi necessari"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:214
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:208
+msgid "More circles in a row mean fewer accidental openings."
+msgstr "Più cerchi di seguito significano meno aperture accidentali."
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
+msgid "Ignore in full screen"
+msgstr "Ignora a schermo intero"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:216
+msgid "Do not open the overlay over a game or a video in full screen."
+msgstr "Non aprire la sovrapposizione sopra un gioco o un video a schermo intero."
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:222
+msgid "Shake to find"
+msgstr "Scuoti per trovare"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:223
+msgid "Shake the pointer quickly and the cursor grows for a moment, so it is easy to find."
+msgstr "Scuoti rapidamente il puntatore e il cursore si ingrandisce per un momento, così è facile da trovare."
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:228
+msgid "Enable shake to find"
+msgstr "Attiva scuoti per trovare"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:229
+msgid "The cursor grows while you shake the pointer."
+msgstr "Il cursore si ingrandisce mentre scuoti il puntatore."
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:236
 msgid "Sensitivity"
 msgstr "Sensibilità"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:215
-msgid "Higher values trigger with smaller movements. 10 = light shake, 1 = must shake very hard."
-msgstr "Valori più alti si attivano con movimenti più piccoli. 10 = scuotimento leggero, 1 = serve uno scuotimento molto forte."
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:237
+msgid "Higher values react to a smaller movement. 10 = light shake, 1 = must shake very hard."
+msgstr "Valori più alti reagiscono a un movimento più piccolo. 10 = scossa leggera, 1 = serve una scossa molto forte."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:251
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:245
+msgid "Cursor size"
+msgstr "Dimensione del cursore"
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:246
+msgid "How many times bigger the cursor gets while you shake it."
+msgstr "Quante volte più grande diventa il cursore mentre lo scuoti."
+
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
 msgid "Install to enable OCR highlighting and QR scanning."
 msgstr "Installa per attivare l’evidenziazione OCR e la scansione QR."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:253
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:286
 msgid "Install to enable OCR highlighting."
 msgstr "Installa per attivare l’evidenziazione OCR."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:255
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:288
 msgid "Install to enable QR scanning."
 msgstr "Installa per attivare la scansione QR."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:258
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:291
 msgid "Runtime Dependencies"
 msgstr "Dipendenze di runtime"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:292
 msgid "Available"
 msgstr "Disponibile"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:259
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:292
 msgid "Missing"
 msgstr "Mancante"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:263
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:296
 #, javascript-format
 msgid "Optional tool missing: %s"
 msgstr "Strumento facoltativo mancante: %s"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:284
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:295
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:317
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:328
 msgid "OCR languages"
 msgstr "Lingue OCR"
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:285
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:318
 #, javascript-format
 msgid "No Tesseract language data found in %s."
 msgstr "Nessun dato di lingua di Tesseract trovato in %s."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:337
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:370
 msgid "Alpha is supported. Changes apply immediately."
 msgstr "La trasparenza alfa è supportata. Le modifiche si applicano subito."
 
-#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:351
+#: usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/prefs.js:384
 msgid "Reset to default"
 msgstr "Ripristina predefinito"
+
+#~ msgid "Shake"
+#~ msgstr "Scuotimento"
+
+#~ msgid "Open the overlay when the pointer is shaken quickly."
+#~ msgstr "Apre la sovrapposizione quando il puntatore viene scosso rapidamente."
+
+#~ msgid "Disable with external mouse"
+#~ msgstr "Disattiva con mouse esterno"
+
+#~ msgid "Only allow shaking with a touchpad to prevent accidental triggers with physical mice."
+#~ msgstr "Consente lo scuotimento solo con il trackpad, per evitare attivazioni accidentali con i mouse fisici."

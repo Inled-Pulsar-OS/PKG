@@ -1,0 +1,368 @@
+// Tests and cost measurement of the pointer gesture recognisers.
+//   node tests/gestures.test.js
+//   gjs -m tests/gestures.test.js
+//
+// The input is synthetic but modelled on real pointers: devices sample at 60 to 1000 Hz,
+// coordinates are rounded to whole pixels half of the time, there is hand noise, and the
+// "everyday" traces use minimum-jerk reaches with pauses and overshoot.
+
+import {
+    CircleDetector, ShakeDetector, GestureEngine,
+    GESTURE_CIRCLES, GESTURE_SHAKE,
+} from '../usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/gestures.js';
+
+const out = globalThis.print ?? console.log;
+const now = () => (globalThis.performance ? performance.now() : Date.now());
+
+function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6D2B79F5) >>> 0;
+        let t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+// ---- trace generators: arrays of [t, x, y] -------------------------------------------
+
+function sampleFn(durationMs, rateHz, fn, t0, rand, noise, round) {
+    const dt = 1000 / rateHz;
+    const pts = [];
+    for (let t = 0; t <= durationMs; t += dt * (0.9 + 0.2 * rand())) {
+        let [x, y] = fn(t);
+        if (noise) {
+            x += (rand() - 0.5) * noise * 2;
+            y += (rand() - 0.5) * noise * 2;
+        }
+        if (round) {
+            x = Math.round(x);
+            y = Math.round(y);
+        }
+        pts.push([t0 + t, x, y]);
+    }
+    return pts;
+}
+
+function circle({laps, radius, lapMs, rateHz = 125, noise = 0.6, aspect = 1, tilt = 0,
+    dir = 1, cx = 900, cy = 500, start = 0, drift = 0, seed = 1, t0 = 1000, round = true}) {
+    const rand = rng(seed);
+    const dur = laps * lapMs;
+    return sampleFn(dur, rateHz, t => {
+        const a = start + dir * 2 * Math.PI * t / lapMs;
+        const ex = radius * Math.cos(a);
+        const ey = radius * aspect * Math.sin(a);
+        return [cx + ex * Math.cos(tilt) - ey * Math.sin(tilt) + drift * t / dur,
+            cy + ex * Math.sin(tilt) + ey * Math.cos(tilt)];
+    }, t0, rand, noise, round);
+}
+
+function shake({freq, amp, durMs, rateHz = 125, angle = 0, noise = 0.6, seed = 1, t0 = 1000}) {
+    const rand = rng(seed);
+    return sampleFn(durMs, rateHz, t => {
+        const s = amp * Math.sin(2 * Math.PI * freq * t / 1000);
+        return [900 + s * Math.cos(angle), 500 + s * Math.sin(angle)];
+    }, t0, rand, noise, true);
+}
+
+// A person using a computer: reaches between random targets, pauses, small corrections.
+function everyday(seconds, seed, {speed = 1, overshoot = true} = {}) {
+    const rand = rng(seed);
+    const pts = [];
+    let t = 0;
+    let x = 960;
+    let y = 540;
+    while (t < seconds * 1000) {
+        const tx = 40 + rand() * 1840;
+        const ty = 40 + rand() * 1000;
+        const dist = Math.hypot(tx - x, ty - y);
+        const dur = (180 + dist * (0.25 + 0.25 * rand())) / speed;
+        const dt = 8 * (0.9 + 0.2 * rand());
+        const bendX = (rand() - 0.5) * dist * 0.15;
+        const bendY = (rand() - 0.5) * dist * 0.15;
+        for (let u = 0; u <= dur; u += dt) {
+            const s = u / dur;
+            const m = 10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5;
+            const bump = Math.sin(Math.PI * m);
+            pts.push([t + u, Math.round(x + (tx - x) * m + bendX * bump),
+                Math.round(y + (ty - y) * m + bendY * bump)]);
+        }
+        t += dur;
+        x = tx;
+        y = ty;
+        if (overshoot && rand() < 0.4) {
+            // a small correction right after the reach
+            const cx = x + (rand() - 0.5) * 40;
+            const cy = y + (rand() - 0.5) * 40;
+            for (let u = 0; u <= 120; u += 8) {
+                const s = u / 120;
+                pts.push([t + u, Math.round(x + (cx - x) * s), Math.round(y + (cy - y) * s)]);
+            }
+            t += 120;
+            x = cx;
+            y = cy;
+        }
+        t += 150 + rand() * 1800; // the pointer rests while the person reads or types
+    }
+    return pts;
+}
+
+// Following lines of text with the pointer, left to right, one line below the other.
+function reading(seed) {
+    const rand = rng(seed);
+    const pts = [];
+    let t = 0;
+    for (let line = 0; line < 12; line++) {
+        const y = 200 + line * 26;
+        const speed = 0.25 + rand() * 0.2; // px per ms
+        for (let x = 300; x < 1100; x += speed * 8) {
+            pts.push([t, Math.round(x), Math.round(y + (rand() - 0.5) * 3)]);
+            t += 8;
+        }
+        t += 200;
+        // quick jump back to the start of the next line
+        for (let x = 1100; x > 300; x -= 40) {
+            pts.push([t, Math.round(x), Math.round(y + 13)]);
+            t += 8;
+        }
+    }
+    return pts;
+}
+
+function zigzagScribble(seed) {
+    // sloppy selection sweeps: back and forth, slow
+    const rand = rng(seed);
+    const pts = [];
+    let t = 0;
+    for (let k = 0; k < 20; k++) {
+        const dir = k % 2 ? -1 : 1;
+        for (let i = 0; i <= 40; i++) {
+            pts.push([t, Math.round(700 + dir * (i - 20) * 10), Math.round(500 + rand() * 6)]);
+            t += 16;
+        }
+    }
+    return pts;
+}
+
+function figureEight({radius, lapMs, laps, seed = 1}) {
+    const rand = rng(seed);
+    return sampleFn(laps * lapMs, 125, t => {
+        const a = 2 * Math.PI * t / lapMs;
+        return [900 + radius * Math.sin(a), 500 + radius * Math.sin(2 * a) / 2];
+    }, 1000, rand, 0.5, true);
+}
+
+function spiral({r0, r1, laps, lapMs}) {
+    const rand = rng(3);
+    const dur = laps * lapMs;
+    return sampleFn(dur, 125, t => {
+        const a = 2 * Math.PI * t / lapMs;
+        const r = r0 + (r1 - r0) * t / dur;
+        return [900 + r * Math.cos(a), 500 + r * Math.sin(a)];
+    }, 1000, rand, 0.5, true);
+}
+
+// ---- running -------------------------------------------------------------------------
+
+function runCircle(pts, opts) {
+    const d = new CircleDetector(opts);
+    let hits = 0;
+    for (const [t, x, y] of pts)
+        if (d.push(t, x, y))
+            hits++;
+    return hits;
+}
+
+function runShake(pts, opts) {
+    const d = new ShakeDetector(opts);
+    let activations = 0;
+    let was = false;
+    let anyActive = false;
+    for (const [t, x, y] of pts) {
+        const a = d.push(t, x, y);
+        if (a && !was)
+            activations++;
+        if (a)
+            anyActive = true;
+        was = a;
+    }
+    return {activations, anyActive};
+}
+
+function runEngine(pts) {
+    const e = new GestureEngine();
+    let circles = 0;
+    let shakes = 0;
+    let was = false;
+    for (const [t, x, y] of pts) {
+        if (!e.wants(t))
+            continue;
+        const r = e.push(t, x, y);
+        if (r === GESTURE_CIRCLES)
+            circles++;
+        if (r === GESTURE_SHAKE && !was)
+            shakes++;
+        was = r === GESTURE_SHAKE;
+    }
+    return {circles, shakes};
+}
+
+// ---- tiny harness ----------------------------------------------------------------------
+
+let failed = 0;
+function check(name, ok, detail = '') {
+    out(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`);
+    if (!ok)
+        failed++;
+}
+
+function rate(trials, fn) {
+    let n = 0;
+    for (let i = 0; i < trials; i++)
+        if (fn(i))
+            n++;
+    return n / trials;
+}
+
+const pct = v => (v * 100).toFixed(1) + '%';
+
+// ---- 1. circles are recognised -----------------------------------------------------------
+
+for (const hz of [60, 125, 250, 1000]) {
+    const r = rate(200, i => {
+        const pts = circle({laps: 2.2, radius: 30 + (i % 8) * 25, lapMs: 450 + (i % 5) * 110,
+            rateHz: hz, seed: i, dir: i % 2 ? 1 : -1, start: i * 0.7, round: i % 2 === 0});
+        return runCircle(pts) === 1;
+    });
+    check(`two laps trigger at ${hz} Hz sampling`, r >= 0.95, pct(r));
+}
+
+check('three laps trigger', rate(200, i => runCircle(circle({laps: 3, radius: 40 + i % 100,
+    lapMs: 400 + (i % 5) * 80, seed: 10 + i, start: i})) >= 1) >= 0.97);
+
+check('sloppy circles (oval 0.55, tilted, drifting) trigger',
+    rate(200, i => runCircle(circle({laps: 2.3, radius: 60 + i % 80, lapMs: 520 + (i % 4) * 90,
+        aspect: 0.55, tilt: i * 0.5, drift: (i % 7) * 12 - 40, seed: 200 + i, noise: 1.2})) === 1) >= 0.9,
+    '');
+
+// ---- 2. things that must not trigger -------------------------------------------------------
+
+check('a single circle does not trigger', rate(300, i => runCircle(circle({laps: 1.05,
+    radius: 30 + i % 200, lapMs: 300 + (i % 9) * 80, seed: 400 + i, start: i})) === 0) === 1);
+
+check('a lap and a half does not trigger', rate(300, i => runCircle(circle({laps: 1.5,
+    radius: 30 + i % 150, lapMs: 350 + (i % 9) * 70, seed: 450 + i, start: i})) === 0) === 1);
+
+check('slow circles (3 s a lap) do not trigger', rate(100, i => runCircle(circle({laps: 2.5,
+    radius: 80, lapMs: 3000, seed: 500 + i})) === 0) === 1);
+
+check('tiny jitter circles (10 px) do not trigger', rate(100, i => runCircle(circle({laps: 4,
+    radius: 5, lapMs: 300, seed: 600 + i, noise: 0.3})) === 0) === 1);
+
+check('huge circles (1400 px) do not trigger', rate(50, i => runCircle(circle({laps: 2.2,
+    radius: 700, lapMs: 1200, seed: 650 + i, cx: 960})) === 0) === 1);
+
+check('figure of eight does not trigger', rate(100, i => runCircle(figureEight({radius: 90 + i % 60,
+    lapMs: 500, laps: 4, seed: i})) === 0) === 1);
+
+check('a straight drag does not trigger', runCircle(sampleFn(1500, 125,
+    t => [300 + t * 0.8, 500 + t * 0.2], 0, rng(1), 0.5, true)) === 0);
+
+check('shaking does not trigger circles', rate(200, i => runCircle(shake({freq: 5 + i % 4,
+    amp: 80 + i % 120, durMs: 2000, angle: i * 0.4, seed: 700 + i})) === 0) === 1);
+
+check('reading text with the pointer does not trigger', runCircle(reading(1)) === 0
+    && runEngine(reading(2)).circles === 0);
+
+check('slow zig-zag selection does not trigger', runCircle(zigzagScribble(1)) === 0);
+
+check('a circle that travels across the screen (1200 px drift) does not trigger',
+    rate(50, i => runCircle(circle({laps: 2.2, radius: 60, lapMs: 600, drift: 1200, seed: 1100 + i})) === 0) === 1);
+
+// ---- 3. shake to find ---------------------------------------------------------------------
+
+for (const hz of [60, 125, 1000]) {
+    const r = rate(200, i => runShake(shake({freq: 4 + i % 5, amp: 70 + (i % 6) * 30,
+        durMs: 1200, rateHz: hz, angle: (i % 3) * 0.5, seed: 800 + i, noise: 1})).anyActive);
+    check(`shaking is detected at ${hz} Hz sampling`, r >= 0.97, pct(r));
+}
+
+check('a gentle wave of the pointer is not a shake', rate(100, i => !runShake(shake({freq: 1.2,
+    amp: 150, durMs: 3000, seed: 900 + i})).anyActive) === 1);
+
+check('circles are not a shake', rate(300, i => !runShake(circle({laps: 4, radius: 25 + i % 200,
+    lapMs: 350 + (i % 7) * 100, seed: 1000 + i})).anyActive) >= 0.99);
+
+check('reading text is not a shake', !runShake(reading(5)).anyActive);
+
+{
+    // The engine keeps the two apart and reports each gesture once.
+    const e = runEngine(shake({freq: 6, amp: 120, durMs: 1500, seed: 2}));
+    check('engine: shake reports shake and no circle', e.shakes >= 1 && e.circles === 0, JSON.stringify(e));
+    const c = runEngine(circle({laps: 2.5, radius: 90, lapMs: 500, seed: 2}));
+    check('engine: circles report circle and no shake', c.circles === 1 && c.shakes === 0, JSON.stringify(c));
+}
+
+// ---- 4. false positives over long, everyday traces -----------------------------------------
+
+{
+    let circles = 0;
+    let shakes = 0;
+    let hours = 0;
+    for (const [speed, seed] of [[1, 11], [1.6, 12], [2.4, 13], [1, 14], [3, 15]]) {
+        const tr = everyday(3600, seed, {speed});
+        hours += 1;
+        const r = runEngine(tr);
+        circles += r.circles;
+        shakes += r.shakes;
+    }
+    check(`everyday pointer use, ${hours} simulated hours: no circle gesture`, circles === 0, `circles=${circles}`);
+    check(`everyday pointer use, ${hours} simulated hours: at most 1 shake per hour`, shakes <= hours,
+        `shakes=${shakes}`);
+}
+
+// ---- 5. cost ------------------------------------------------------------------------------
+
+{
+    const tr = everyday(600, 77);
+    const total = tr.length;
+    const e = new GestureEngine();
+    // warm up
+    for (let k = 0; k < 3; k++)
+        for (const [t, x, y] of tr)
+            e.wants(t) && e.push(t, x, y);
+    e.reset();
+    const loops = 30;
+    const start = now();
+    for (let k = 0; k < loops; k++) {
+        e.reset();
+        for (const [t, x, y] of tr)
+            e.wants(t) && e.push(t, x, y);
+    }
+    const ms = now() - start;
+    const per = ms * 1e6 / (loops * total);
+    out(`COST  engine.push: ${per.toFixed(0)} ns per pointer sample (${(loops * total / ms * 1000 / 1e6).toFixed(1)} M samples/s)`);
+    // At 125 Hz this is the CPU the gesture engine adds while the pointer is moving.
+    out(`COST  at 125 samples/s: ${(per * 125 / 1e9 * 100).toFixed(5)} % of one core while moving; 0 % at rest (no timer)`);
+    check('cost per sample under 2 microseconds', per < 2000, `${per.toFixed(0)} ns`);
+
+    const c = new CircleDetector();
+    const circ = circle({laps: 2.2, radius: 80, lapMs: 500, seed: 3});
+    const s2 = now();
+    const reps = 2000;
+    for (let k = 0; k < reps; k++) {
+        c.reset();
+        c._cooldownUntil = -Infinity;
+        for (const [t, x, y] of circ)
+            c.push(t, x, y);
+    }
+    const ms2 = now() - s2;
+    out(`COST  circle trace (${circ.length} samples incl. the geometry check): ${(ms2 * 1000 / reps).toFixed(1)} us per gesture`);
+}
+
+out(failed ? `\n${failed} FAILED` : '\nall passed');
+if (typeof imports !== 'undefined' && globalThis.imports?.system)
+    imports.system.exit(failed ? 1 : 0);
+else if (globalThis.process)
+    process.exit(failed ? 1 : 0);

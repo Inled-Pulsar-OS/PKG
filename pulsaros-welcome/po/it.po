@@ -27,14 +27,17 @@ msgstr "Sviluppatore di app"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Preferisci l’universo Mac o i comandi di Linux e Windows? Nessun problema: cambia tutte le scorciatoie da Mac a Linux e viceversa."
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Copie dell’intero sistema, conservate dove preferisci: un server di rete, uno dei 50 provider cloud o una chiavetta USB. Se il computer dovesse guastarsi, rimetti tutto com’era."
 
 msgid "Desktop Dev"
 msgstr "Sviluppatore del desktop"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Disegna cerchi con il cursore attorno a qualsiasi cosa sullo schermo e cercala su Google, chiedi a Sayri o copia il testo con l’OCR. Scuoti il cursore per ritrovarlo."
+
+msgid "Draw to Search"
+msgstr "Disegna per cercare"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Cifra il disco e proteggi i tuoi dati, così se il computer viene rubato non portano via la cosa più importante: il suo contenuto."
@@ -113,9 +116,6 @@ msgstr "Assistente IA Sayri"
 
 msgid "Session Restore"
 msgstr "Ripristino della sessione"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Scuoti il cursore, cerchia qualsiasi cosa sullo schermo e cercala su Google, chiedi a Sayri oppure copia il testo con l’OCR."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Split View, gesti della panoramica, schermo intero negli spazi di lavoro dinamici e aggancio fluido delle finestre pensato per gli utenti esperti."

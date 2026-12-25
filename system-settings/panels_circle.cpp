@@ -1,4 +1,4 @@
-// Circle to Search: the settings of the pulsar-circle-to-search extension (schema org.gnome.shell.extensions.shotzy),
+// Draw to Search and Shake to find: the settings of the pulsar-circle-to-search extension (schema org.gnome.shell.extensions.shotzy),
 // the same keys its own preferences window and the extension read, so a change here applies immediately.
 #include <algorithm>
 #include <cstdio>
@@ -89,14 +89,27 @@ Element circlePanel(Context&) {
     extToggle.onChange([](bool on) {
         gx::run({"gnome-extensions", on ? "enable" : "disable", kExtensionUuid});
     });
-    general.push_back(FormRow("Circle to Search", extToggle,
+    general.push_back(FormRow("Draw to Search", extToggle,
                               uikit::i18n::tr("Select anything on the screen to search it or copy its text")));
-    general.push_back(ui::toggleRow("Shake to search", shake,
-                                    uikit::i18n::tr("Shake the pointer quickly to open the search overlay")));
-    general.push_back(ui::sliderRow("Shake sensitivity", gx::Key(kSchema, "shake-sensitivity"), 1, 10, 1,
-                                    uikit::i18n::tr("Higher values open it with a smaller movement")));
-    general.push_back(ui::toggleRow("Ignore shakes with an external mouse", gx::Key(kSchema, "disable-shake-with-mouse"),
-                                    uikit::i18n::tr("Avoids opening it by accident when you are not using a touchpad")));
+    general.push_back(ui::toggleRow("Draw circles to search", gx::Key(kSchema, "draw-enabled"),
+                                    uikit::i18n::tr("Draw circles with the pointer several times in a row to open the search overlay")));
+    general.push_back(ui::sliderRow("Circles needed", gx::Key(kSchema, "draw-circles"), 2, 4, 1,
+                                    uikit::i18n::tr("More circles in a row mean fewer accidental openings")));
+    general.push_back(ui::toggleRow("Ignore in full screen", gx::Key(kSchema, "draw-ignore-fullscreen"),
+                                    uikit::i18n::tr("Do not open the overlay over a game or a video in full screen")));
+
+    std::vector<Element> find;
+    find.push_back(ui::toggleRow("Shake to find the cursor", shake,
+                                 uikit::i18n::tr("Shake the pointer quickly and the cursor grows for a moment")));
+    find.push_back(ui::sliderRow("Shake sensitivity", gx::Key(kSchema, "shake-sensitivity"), 1, 10, 1,
+                                 uikit::i18n::tr("Higher values react to a smaller movement")));
+    find.push_back(ui::sliderValueRow(uikit::i18n::tr("Cursor size"), gx::Key(kSchema, "shake-size"), 1.5f, 5.0f, 0.5f,
+                                      [](float v) {
+                                          char buf[16];
+                                          std::snprintf(buf, sizeof buf, "%.1fx", static_cast<double>(v));
+                                          return std::string(buf);
+                                      },
+                                      uikit::i18n::tr("How much bigger the cursor gets while you shake it")));
 
     std::vector<Element> search;
     search.push_back(ui::pickerRow("Search engine", gx::Key(kSchema, "search-engine"),
@@ -136,6 +149,6 @@ Element circlePanel(Context&) {
     prefs.onClick([] { gx::run({"gnome-extensions", "prefs", kExtensionUuid}); });
     look.push_back(FormRow("Highlight colors", prefs, uikit::i18n::tr("Fill and border colors are in the extension's preferences")));
 
-    return ui::page({ui::section("", general), ui::section("Search", search), ui::section("Text recognition", ocr),
+    return ui::page({ui::section("", general), ui::section("Find the cursor", find), ui::section("Search", search), ui::section("Text recognition", ocr),
                      languagesSection(), ui::section("Highlight", look)});
 }

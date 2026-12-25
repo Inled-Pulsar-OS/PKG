@@ -7,7 +7,8 @@ import Clutter from 'gi://Clutter';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
-import { getPointerWatcher } from './pointerWatcher.js';
+import { GestureEngine, GESTURE_CIRCLES, GESTURE_SHAKE } from './gestures.js';
+import { CursorFinder } from './cursorFinder.js';
 
 import { ScreenshotOCRController } from './ocr.js';
 import { LensUploader } from './uploader.js';
@@ -87,185 +88,155 @@ export default class ShotzyExtension extends Extension {
         this._overlayMessageTimeoutId = 0;
         this._areaSelectorSetCursorTypeOriginal = null;
         this._capturedEventId = 0;
-        this._lastPointerDeviceType = null;
+        this._engine = null;
+        this._finder = null;
+        this._buttonsDown = false;
+        this._lastShakeUs = 0;
 
-        try {
-            this._capturedEventId = global.stage.connect('captured-event', (_stage, event) => {
-                if (event.type() === Clutter.EventType.MOTION) {
-                    const dev = event.get_source_device() || event.get_device();
-                    if (dev) {
-                        this._lastPointerDeviceType = dev.get_device_type();
-                    }
-                }
-                return Clutter.EVENT_PROPAGATE;
-            });
-        } catch (e) {
-            console.warn('[CircleToSearch] captured-event listener warning:', e);
-        }
-
-        this._setupShakeDetector();
+        this._setupGestures();
         this._hookScreenshotUI();
         this._injectLensButton();
         this._settingsChangedId = this._settings.connect('changed', (_settings, key) => {
             if (key === 'show-google-lens-button' || key === 'show-qr-button')
                 this._syncActionButtons();
-            else if (key === 'shake-enabled' || key === 'shake-sensitivity' || key === 'disable-shake-with-mouse')
-                this._setupShakeDetector();
+            else if (['shake-enabled', 'shake-sensitivity', 'draw-enabled', 'draw-circles'].includes(key))
+                this._setupGestures();
         });
     }
 
-    _setupShakeDetector() {
-        if (this._shakeWatch) {
-            try {
-                this._shakeWatch.remove();
-            } catch (e) {}
-            this._shakeWatch = null;
-        }
+    // Pointer gestures. They are driven by the stage's motion events, so nothing runs
+    // (no timer, no polling) while the pointer rests. See gestures.js for the recognisers.
+    //
+    //   Shake to find : shake the pointer quickly, its cursor grows for a moment.
+    //   Draw to Search: draw circles with the pointer several times in a row, the
+    //                   screenshot / search overlay opens.
+    _setupGestures() {
+        this._teardownGestures();
 
-        if (!this._settings || !this._settings.get_boolean('shake-enabled'))
+        const settings = this._settings;
+        if (!settings)
             return;
 
+        const shakeOn = settings.get_boolean('shake-enabled');
+        const drawOn = settings.get_boolean('draw-enabled');
+        if (!shakeOn && !drawOn)
+            return;
+
+        // Sensitivity: 1 = hard to trigger, 10 = a light shake is enough.
+        const sens = Math.min(10, Math.max(1, settings.get_int('shake-sensitivity')));
+        let screenWidth = 1920;
         try {
-            this._pointerWatcher = getPointerWatcher();
+            const geom = global.display.get_monitor_geometry(global.display.get_current_monitor());
+            if (geom?.width)
+                screenWidth = geom.width;
+        } catch (e) {}
 
-            // Tunable sensitivity (1 = very hard shake, 10 = light shake).
-            let sens = 7;
-            try {
-                sens = Math.min(10, Math.max(1, this._settings.get_int('shake-sensitivity')));
-            } catch (e) {
-                sens = 7;
-            }
+        this._engine = new GestureEngine({
+            shake: {
+                reversals: sens >= 8 ? 3 : sens >= 5 ? 4 : 5,
+                windowMs: 600 + sens * 40,
+                minStroke: Math.max(40, Math.round(screenWidth * (0.06 - 0.003 * sens))),
+            },
+            circle: {
+                turns: Math.min(4, Math.max(2, settings.get_int('draw-circles'))),
+            },
+        });
+        this._engine.shakeEnabled = shakeOn;
+        this._engine.circleEnabled = drawOn;
 
-            let screenWidth = 1920;
-            try {
-                const monitorIndex = global.display.get_current_monitor();
-                const geom = global.display.get_monitor_geometry(monitorIndex);
-                if (geom && geom.width) screenWidth = geom.width;
-            } catch (e) {
-                screenWidth = 1920;
-            }
-
-            const minStroke = Math.max(45, Math.round(screenWidth * (0.08 - 0.005 * sens)));
-            const requiredReversals = sens >= 8 ? 3 : sens >= 5 ? 4 : 5;
-            const windowMs = 600 + sens * 40;
-            const idleResetMs = 180;
-            const cooldownMs = 2500;
-
-            const startTime = Date.now();
-            let lastX = null;
-            let lastY = null;
-            let lastMoveTime = 0;
-            let strokeStartPos = 0;
-            let strokeStartTime = 0;
-            let strokeDir = 0;
-            let reversals = [];
-            let lastTrigger = 0;
-
-            this._shakeWatch = this._pointerWatcher.addWatch(16, (x, y) => {
-                const now = Date.now();
-
-                // If disable-shake-with-mouse is enabled, ignore shakes from mouse peripherals
-                if (this._settings.get_boolean('disable-shake-with-mouse')) {
-                    if (this._lastPointerDeviceType === Clutter.InputDeviceType.POINTER_DEVICE) {
-                        return;
-                    }
-                    if (this._lastPointerDeviceType === null) {
-                        try {
-                            const seat = Clutter.get_default_backend().get_default_seat();
-                            const devices = seat ? seat.list_devices() : [];
-                            const hasTouchpad = devices.some(d => d.get_device_type() === Clutter.InputDeviceType.TOUCHPAD_DEVICE);
-                            if (!hasTouchpad) {
-                                return;
-                            }
-                        } catch (e) {}
-                    }
-                }
-
-                // 1. Startup Warmup: Ignore cursor coordinates during first 1.5s
-                if (now - startTime < 1500) {
-                    lastX = x;
-                    lastY = y;
-                    return;
-                }
-
-                if (lastX === null || lastY === null) {
-                    lastX = x;
-                    lastY = y;
-                    lastMoveTime = now;
-                    strokeStartPos = x;
-                    strokeStartTime = now;
-                    return;
-                }
-
-                const dt = now - lastMoveTime;
-                lastMoveTime = now;
-
-                // 2. Idle timeout: If the mouse stopped or stuttered, restart the gesture
-                if (dt > idleResetMs) {
-                    strokeDir = 0;
-                    reversals = [];
-                    lastX = x;
-                    lastY = y;
-                    strokeStartPos = x;
-                    strokeStartTime = now;
-                    return;
-                }
-
-                const dx = x - lastX;
-                lastX = x;
-                lastY = y;
-
-                if (Math.abs(dx) < 4) return;
-                const d = dx > 0 ? 1 : -1;
-
-                if (strokeDir === 0) {
-                    strokeDir = d;
-                    strokeStartPos = x;
-                    strokeStartTime = now;
-                    return;
-                }
-
-                // Direction reversed: a half-sweep completed
-                if (d !== strokeDir) {
-                    const strokeDist = Math.abs(x - strokeStartPos);
-                    if (strokeDist >= minStroke) {
-                        reversals.push(now);
-                        reversals = reversals.filter(r => now - r <= windowMs);
-
-                        if (reversals.length >= requiredReversals &&
-                            now - lastTrigger >= cooldownMs) {
-                            lastTrigger = now;
-                            reversals = [];
-                            strokeDir = 0;
-                            if (Main.screenshotUI && !Main.screenshotUI._isOpen) {
-                                Main.screenshotUI.open();
-                            }
-                        }
-                    }
-                    strokeDir = d;
-                    strokeStartPos = x;
-                    strokeStartTime = now;
-                }
-            });
-        } catch (e) {
-            log(`Pulsar Circle to Search shake detector error: ${e.message}`);
+        if (shakeOn) {
+            this._finder = new CursorFinder(
+                () => (GLib.get_monotonic_time() - this._lastShakeUs) < 380000);
         }
+
+        const buttonMask = Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK |
+            Clutter.ModifierType.BUTTON3_MASK;
+
+        this._capturedEventId = global.stage.connect('captured-event', (_stage, event) => {
+            if (event.type() !== Clutter.EventType.MOTION)
+                return Clutter.EVENT_PROPAGATE;
+
+            const engine = this._engine;
+            if (!engine)
+                return Clutter.EVENT_PROPAGATE;
+
+            // Dragging, selecting or painting is never a gesture.
+            if (event.get_state() & buttonMask) {
+                if (!this._buttonsDown) {
+                    this._buttonsDown = true;
+                    engine.reset();
+                    this._finder?.hide();
+                }
+                return Clutter.EVENT_PROPAGATE;
+            }
+            this._buttonsDown = false;
+
+            const t = event.get_time();
+            if (!engine.wants(t))
+                return Clutter.EVENT_PROPAGATE;
+
+            if (this._gesturesBlocked()) {
+                engine.reset();
+                return Clutter.EVENT_PROPAGATE;
+            }
+
+            const [x, y] = event.get_coords();
+            if (this._finder?.visible)
+                this._finder.follow(x, y);
+
+            const gesture = engine.push(t, x, y);
+            if (gesture === GESTURE_SHAKE) {
+                this._lastShakeUs = GLib.get_monotonic_time();
+                if (this._finder && !this._finder.showing)
+                    this._finder.show(x, y, this._settings.get_double('shake-size'));
+            } else if (gesture === GESTURE_CIRCLES) {
+                this._openSearch();
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
     }
 
-    disable() {
+    _teardownGestures() {
         if (this._capturedEventId) {
             try {
                 global.stage.disconnect(this._capturedEventId);
             } catch (e) {}
             this._capturedEventId = 0;
         }
+        this._finder?.destroy();
+        this._finder = null;
+        this._engine = null;
+        this._buttonsDown = false;
+    }
 
-        if (this._shakeWatch) {
-            try {
-                this._shakeWatch.remove();
-            } catch (e) {}
-            this._shakeWatch = null;
+    _gesturesBlocked() {
+        try {
+            if (Main.screenshotUI?._isOpen || Main.overview?.visible || Main.sessionMode?.isLocked)
+                return true;
+            // Menus, dialogs and drags hold a modal grab.
+            if (Main.modalCount > 0)
+                return true;
+        } catch (e) {}
+        return false;
+    }
+
+    _openSearch() {
+        try {
+            if (this._settings.get_boolean('draw-ignore-fullscreen')) {
+                const focus = global.display.focus_window;
+                if (focus?.is_fullscreen())
+                    return;
+            }
+            this._finder?.hide();
+            if (Main.screenshotUI && !Main.screenshotUI._isOpen)
+                Main.screenshotUI.open();
+        } catch (e) {
+            console.warn(`[Draw to Search] could not open the overlay: ${e.message}`);
         }
+    }
+
+    disable() {
+        this._teardownGestures();
 
         const ui = Main.screenshotUI;
         

@@ -25,14 +25,17 @@ msgstr "Desenvolvedor de Apps"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Você é mais do universo Mac ou prefere manter os comandos do Linux e do Windows? Sem problema: troque todos os atalhos do Mac para o Linux e vice-versa."
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Cópias de todo o seu sistema, guardadas onde você quiser: um servidor de rede, um dos 50 provedores de nuvem ou um pen drive USB. Se o seu computador quebrar, restaure tudo."
 
 msgid "Desktop Dev"
 msgstr "Desenvolvedor do Desktop"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Desenhe círculos com o cursor em volta de qualquer coisa na tela e busque no Google, pergunte ao Sayri ou copie o texto com OCR. Agite o cursor para encontrá-lo."
+
+msgid "Draw to Search"
+msgstr "Desenhe para buscar"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Criptografe seu disco e proteja seus dados, para que, se o seu computador for roubado, não levem o mais importante: o conteúdo dele."
@@ -111,9 +114,6 @@ msgstr "Assistente de IA Sayri"
 
 msgid "Session Restore"
 msgstr "Restauração de Sessão"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Agite o cursor, circule qualquer coisa na tela e busque no Google, pergunte ao Sayri sobre isso ou copie o texto com OCR."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Tela Dividida, gestos da visão geral, tela cheia em espaços de trabalho dinâmicos e encaixe fluido de janelas, feitos para usuários avançados."

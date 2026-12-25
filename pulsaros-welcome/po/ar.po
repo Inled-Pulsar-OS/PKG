@@ -26,14 +26,17 @@ msgstr ""
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr ""
 
-msgid "Circle to Search"
-msgstr ""
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr ""
 
 msgid "Desktop Dev"
 msgstr ""
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "ارسم دوائر بالمؤشر حول أي شيء على شاشتك لتبحث عنه في Google أو تسأل Sayri عنه أو تنسخ النص بتقنية OCR. حرّك المؤشر بسرعة لتجده."
+
+msgid "Draw to Search"
+msgstr "ارسم للبحث"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr ""
@@ -111,9 +114,6 @@ msgid "Sayri AI Assistant"
 msgstr ""
 
 msgid "Session Restore"
-msgstr ""
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
 msgstr ""
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."

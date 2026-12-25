@@ -11,7 +11,7 @@ Features 2.0:
 - Dynamic Notch: macOS-inspired notch, redesigned to be infinitely more functional and interactive.
 - Control & Notification Center: Refined control panel and notifications, crafted with sleek, intuitive macOS aesthetics.
 - Next-Gen Search Hub: Supercharged search: launch apps, find files, and solve calculations at lightning speed.
-- Circle to Search: The best convenience of modern mobile search, effortlessly brought to your desktop.
+- Draw to Search: The best convenience of modern mobile search, effortlessly brought to your desktop: draw circles with the pointer and search.
 - Terminal-Free Experience: Zero terminal required — explore, install, and update everything right from the App Store.
 - Trustworthy & Open: Pure open-source craftsmanship with no telemetry or slop: you are in complete control.
 - Community-Driven: Built with and for the community. You call the shots — join our Discord and Telegram.

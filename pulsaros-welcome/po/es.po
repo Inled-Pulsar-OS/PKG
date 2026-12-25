@@ -26,14 +26,17 @@ msgstr "Desarrollo de apps"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "¿Eres más del universo Mac o prefieres mantener los atajos de Linux y Windows? Sin problema: cambia todos los atajos de Mac a Linux y viceversa."
 
-msgid "Circle to Search"
-msgstr "Rodea para buscar"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Copias de todo tu sistema, guardadas donde quieras: un servidor de red, uno de los 50 proveedores en la nube o una memoria USB. Si tu equipo se estropea, lo recuperas todo."
 
 msgid "Desktop Dev"
 msgstr "Desarrollo del escritorio"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Dibuja círculos con el cursor sobre cualquier cosa de tu pantalla y búscala en Google, pregunta a Sayri sobre ella o copia el texto con OCR. Agita el cursor para encontrarlo."
+
+msgid "Draw to Search"
+msgstr "Dibuja para buscar"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Cifra tu disco y protege tus datos para que, si te roban el equipo, no se lleven lo más importante: su contenido."
@@ -112,9 +115,6 @@ msgstr "Asistente de IA Sayri"
 
 msgid "Session Restore"
 msgstr "Restauración de sesión"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Agita el cursor, rodea cualquier cosa de tu pantalla y búscala en Google, pregunta a Sayri sobre ella o copia el texto con OCR."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Vista dividida, gestos de la vista general, pantalla completa en espacios de trabajo dinámicos y ajuste fluido de ventanas pensado para usuarios avanzados."

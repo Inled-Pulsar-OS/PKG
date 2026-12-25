@@ -27,14 +27,17 @@ msgstr "Développeur d’apps"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Plutôt univers Mac, ou vous préférez garder les commandes de Linux et de Windows ? Aucun problème : passez tous les raccourcis de Mac à Linux, et inversement."
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Des copies de tout votre système, stockées où vous voulez : un serveur réseau, l’un des 50 fournisseurs cloud ou une clé USB. Si votre ordinateur tombe en panne, remettez tout en place."
 
 msgid "Desktop Dev"
 msgstr "Développeur du bureau"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Dessinez des cercles avec le curseur autour de n’importe quoi à l’écran et cherchez-le sur Google, interrogez Sayri à ce sujet ou récupérez le texte avec l’OCR. Secouez le curseur pour le retrouver."
+
+msgid "Draw to Search"
+msgstr "Dessiner pour chercher"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Chiffrez votre disque et protégez vos données : si votre ordinateur est volé, on ne vous dérobe pas le plus important, son contenu."
@@ -113,9 +116,6 @@ msgstr "Assistant IA Sayri"
 
 msgid "Session Restore"
 msgstr "Restauration de session"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Secouez le curseur, entourez n’importe quoi à l’écran et recherchez-le sur Google, interrogez Sayri à ce sujet ou récupérez le texte par OCR."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Split View, gestes de la vue d'ensemble, plein écran sur espaces dynamiques et ancrage fluide des fenêtres, conçus pour les utilisateurs avancés."

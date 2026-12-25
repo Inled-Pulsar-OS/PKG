@@ -74,19 +74,41 @@
     </key>
     <key name="shake-enabled" type="b">
       <default>true</default>
-      <summary>Enable shake to search</summary>
-      <description>Open the screenshot search overlay when the pointer is shaken quickly.</description>
+      <summary>Enable shake to find</summary>
+      <description>Shaking the pointer quickly makes the cursor grow for a moment, so it is easy to find.</description>
     </key>
     <key name="shake-sensitivity" type="i">
       <default>8</default>
       <range min="1" max="10"/>
       <summary>Shake sensitivity</summary>
-      <description>How small a mouse shake opens the overlay. Higher values trigger with smaller movements (10 = very light shake, 1 = must shake very hard).</description>
+      <description>How small a shake makes the cursor grow. Higher values react to smaller movements (10 = very light shake, 1 = must shake very hard).</description>
+    </key>
+    <key name="shake-size" type="d">
+      <default>3.0</default>
+      <range min="1.5" max="5.0"/>
+      <summary>Size of the enlarged cursor</summary>
+      <description>How many times bigger the cursor becomes while it is shaken.</description>
+    </key>
+    <key name="draw-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Draw to Search</summary>
+      <description>Drawing circles with the pointer several times in a row opens the search overlay.</description>
+    </key>
+    <key name="draw-circles" type="i">
+      <default>2</default>
+      <range min="2" max="4"/>
+      <summary>Circles needed for Draw to Search</summary>
+      <description>How many circles in a row open the search overlay. More circles mean fewer accidental triggers.</description>
+    </key>
+    <key name="draw-ignore-fullscreen" type="b">
+      <default>true</default>
+      <summary>Ignore Draw to Search in full screen</summary>
+      <description>Do not open the search overlay while a window is in full screen, for example a game or a video.</description>
     </key>
     <key name="disable-shake-with-mouse" type="b">
       <default>true</default>
-      <summary>Disable shake to search when using an external mouse</summary>
-      <description>Disable shake to search when using a physical mouse or peripheral instead of a touchpad to prevent accidental triggers.</description>
+      <summary>Unused</summary>
+      <description>No longer used: shaking only enlarges the cursor now. The key stays so that older configurations and overrides keep working.</description>
     </key>
   </schema>
 </schemalist>

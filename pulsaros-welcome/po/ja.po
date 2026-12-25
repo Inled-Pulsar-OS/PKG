@@ -27,14 +27,17 @@ msgstr "アプリ開発"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Macの世界がお好みですか？それともLinuxやWindowsのコマンドのままがよいですか？問題ありません。すべてのショートカットをMac式からLinux式に、またその逆に切り替えられます。"
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "システム全体のコピーを、ネットワークサーバ、50のクラウドプロバイダのいずれか、USBメモリなど、好きな場所に保存できます。コンピューターが故障しても、すべてを元に戻せます。"
 
 msgid "Desktop Dev"
 msgstr "デスクトップ開発"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "カーソルで画面上の何かを丸で囲んで、Googleで検索したり、Sayriに質問したり、OCRでテキストを取り込んだりできます。カーソルを振ると見つけやすくなります。"
+
+msgid "Draw to Search"
+msgstr "描いて検索"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "ドライブを暗号化してデータを守ります。コンピューターが盗まれても、最も大切な中身は盗まれません。"
@@ -113,9 +116,6 @@ msgstr "Sayri AIアシスタント"
 
 msgid "Session Restore"
 msgstr "セッションの復元"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "カーソルを揺らして、画面上の任意の場所を囲み、Googleで検索したり、Sayriに質問したり、OCRでテキストを取得したりできます。"
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "パワーユーザ向けに作られた、Split View、概要のジェスチャ、ダイナミックなワークスペースでのフルスクリーン、滑らかなウインドウのスナップ機能。"

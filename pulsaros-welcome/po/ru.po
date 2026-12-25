@@ -27,14 +27,17 @@ msgstr "Разработчик приложений"
 msgid "Are you more of a Mac universe or do you prefer to keep the Linux and Windows commands? No problem: change all shortcuts from Mac to Linux and vice versa."
 msgstr "Вам ближе мир Mac или вы привыкли к сочетаниям клавиш Linux и Windows? Не проблема: переключайте все сочетания с Mac на Linux и обратно."
 
-msgid "Circle to Search"
-msgstr "Circle to Search"
-
 msgid "Copies of your whole system, stored wherever you like: a network server, one of the 50 cloud providers, or a USB stick. If your computer ever breaks, put everything back."
 msgstr "Копии всей вашей системы, которые можно хранить где угодно: на сетевом сервере, у одного из 50 облачных провайдеров или на USB-накопителе. Если компьютер выйдет из строя, вы сможете вернуть всё на место."
 
 msgid "Desktop Dev"
 msgstr "Разработчик рабочего стола"
+
+msgid "Draw circles around anything on your screen with the cursor and search it on Google, ask Sayri about it, or grab the text with OCR. Shake the cursor to find it."
+msgstr "Рисуйте курсором круги вокруг чего угодно на экране и ищите это в Google, спрашивайте о нём Sayri или копируйте текст с помощью OCR. Встряхните курсор, чтобы найти его."
+
+msgid "Draw to Search"
+msgstr "Нарисуйте, чтобы найти"
 
 msgid "Encrypt your drive and protect your data, so that if your computer is stolen, they don't steal the most important thing: its content."
 msgstr "Зашифруйте диск и защитите свои данные: если компьютер украдут, самое важное — его содержимое — не достанется злоумышленникам."
@@ -113,9 +116,6 @@ msgstr "ИИ-ассистент Sayri"
 
 msgid "Session Restore"
 msgstr "Восстановление сеанса"
-
-msgid "Shake the cursor, circle anything on your screen and search it on Google, ask Sayri about it, or grab the text with OCR."
-msgstr "Встряхните курсор, обведите что угодно на экране и найдите это в Google, спросите о нём Sayri или скопируйте текст с помощью OCR."
 
 msgid "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users."
 msgstr "Split View, жесты обзора, полноэкранный режим на динамических рабочих столах и плавная привязка окон — для опытных пользователей."
