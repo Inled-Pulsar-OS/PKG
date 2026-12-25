@@ -1,6 +1,6 @@
 #pragma once
 
-// File system model for the Finder example: directory listings, kinds, sorting, formatting, places and the
+// File system model for the Files example: directory listings, kinds, sorting, formatting, places and the
 // freedesktop.org Trash. Pure std::filesystem + POSIX; nothing here touches the UI.
 
 #include <cstdint>
@@ -48,7 +48,7 @@ std::vector<FileEntry> listDirectory(const std::string& path, bool showHidden, s
 std::optional<FileEntry> statEntry(const std::string& path);
 void sortEntries(std::vector<FileEntry>& entries, const SortOrder& order);
 
-/// Natural, case-insensitive comparison ("file 2" < "file 10"), like the Finder.
+/// Natural, case-insensitive comparison ("file 2" < "file 10"), like the Files app.
 int compareNames(const std::string& a, const std::string& b);
 bool startsWithNoCase(const std::string& text, const std::string& prefix);
 bool containsNoCase(const std::string& text, const std::string& needle);

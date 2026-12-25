@@ -1391,7 +1391,7 @@ msgid "Window"
 msgstr "窗口"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:310
-msgid "About Finder"
+msgid "About Files"
 msgstr "关于访达"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:312

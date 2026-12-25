@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pulsar-cloud — rclone-backed cloud drives for Pulsar OS Finder.
+# pulsar-cloud — rclone-backed cloud drives for Pulsar OS Files.
 # Providers are mounted under ~/Cloud/<name> via a systemd user unit.
 
 set -u
@@ -165,7 +165,7 @@ cmd_add() {
     echo "Featured providers:"
     echo "  1) Google Drive"
     echo "  2) OneDrive"
-    echo "  3) iCloud"
+    echo "  3) Cloud drive account"
     echo
     echo "  o) Other provider (any backend supported by rclone)"
     echo "  q) Quit"

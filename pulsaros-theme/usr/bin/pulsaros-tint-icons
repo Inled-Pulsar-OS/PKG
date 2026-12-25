@@ -9,7 +9,7 @@ putting a colour filter over the icons on screen:
 
 Every icon of the base theme is rendered once, its original colours are
 dropped (only their lightness relative to the plate is kept) and it is
-repainted from the chosen tint in OKLCH, so applications, Finder, the dock,
+repainted from the chosen tint in OKLCH, so applications, Files, the dock,
 the launcher and the desktop all show the same icons.
 
 The theme is written to ~/.local/share/icons/<name> and inherits from the base

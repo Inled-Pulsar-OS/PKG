@@ -231,7 +231,7 @@ function toSpecs(items) {
 
 const MENU_DATA = [
 	{
-		label: 'Finder',
+		label: 'Files',
 		appName: true,
 		items: [
 			{label: N_('Open Files'), action: 'open-files'},
@@ -303,11 +303,11 @@ function appMenuSpecs() {
 		appName = parts[parts.length - 1];
 	}
 	if (!appName)
-		appName = 'Finder';
+		appName = 'Files';
 
-	if (!win || appName === 'Finder') {
+	if (!win || appName === 'Files') {
 		return [
-			{label: _('About Finder'), onActivate: () => executeFallbackAction('open-settings')},
+			{label: _('About Files'), onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
 			{label: _('Settings…'), onActivate: () => executeFallbackAction('open-settings')},
 			{separator: true},
@@ -400,7 +400,7 @@ export class FallbackMenu {
 			const parts = name.split('.');
 			name = parts[parts.length - 1];
 		}
-		this._appButton?.setLabel(name || 'Finder');
+		this._appButton?.setLabel(name || 'Files');
 	}
 
 	setNativeMenusPresent(present) {

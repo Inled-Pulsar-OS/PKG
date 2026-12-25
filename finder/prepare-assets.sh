@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pulsar OS - Finder package asset preparer: builds the app against the installed pulsar-uikit.
+# Pulsar OS - Files package asset preparer: builds the app against the installed pulsar-uikit.
 set -euo pipefail
 STAGE_DIR="$(realpath -m "${1:?usage: prepare-assets.sh <staging-dir>}")"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -17,7 +17,7 @@ if [ -f "$SCRIPT_DIR/portal/mimeapps.list" ]; then
 fi
 
 # gnome-session's gnome-mimeapps.list (desktop-specific, higher priority than mimeapps.list) points archives to
-# Nautilus; /etc/xdg is read first, so this keeps archives in File Roller and folders in Finder.
+# Nautilus; /etc/xdg is read first, so this keeps archives in File Roller and folders in Files.
 if [ -f "$SCRIPT_DIR/portal/gnome-mimeapps.list" ]; then
     install -Dm644 "$SCRIPT_DIR/portal/gnome-mimeapps.list" \
         "$STAGE_DIR/etc/xdg/gnome-mimeapps.list"
@@ -27,7 +27,7 @@ fi
 if [ -f "$SCRIPT_DIR/portal/pulsar-finder-portal" ]; then
     install -Dm755 "$SCRIPT_DIR/portal/pulsar-finder-portal" \
         "$STAGE_DIR/usr/lib/pulsar-finder-portal/pulsar-finder-portal"
-    # org.freedesktop.FileManager1 ("Show in folder" from Kdenlive, file-roller, browsers...) handled by Finder
+    # org.freedesktop.FileManager1 ("Show in folder" from Kdenlive, file-roller, browsers...) handled by Files
     install -Dm755 "$SCRIPT_DIR/portal/pulsar-filemanager1" \
         "$STAGE_DIR/usr/lib/pulsar-finder-portal/pulsar-filemanager1"
     install -Dm644 "$SCRIPT_DIR/portal/org.freedesktop.FileManager1.service" \
@@ -67,7 +67,7 @@ echo "GTK_USE_PORTAL=1" > "$STAGE_DIR/etc/environment.d/10-pulsar-portal.conf"
 mkdir -p "$STAGE_DIR/usr/lib/systemd/user"
 cat << "EOF_SVC" > "$STAGE_DIR/usr/lib/systemd/user/pulsar-finder-portal.service"
 [Unit]
-Description=Pulsar OS Finder Portal Backend
+Description=Pulsar OS Files Portal Backend
 PartOf=graphical-session.target
 
 [Service]

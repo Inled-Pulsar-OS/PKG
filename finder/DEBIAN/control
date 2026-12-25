@@ -10,8 +10,8 @@ Suggests: pulsaros-flydrop
 Provides: nautilus (= 48.99)
 Conflicts: nautilus
 Replaces: nautilus, gnome-session-common
-Description: Finder file manager for Pulsar OS
- macOS Finder-style file manager with Icons, List and Columns views,
+Description: Files (formerly Finder): file manager for Pulsar OS
+ macOS-style file manager with Icons, List and Columns views,
  spacebar Quick Look preview and thumbnail generation for images,
  videos and PDFs, sidebar with Applications shortcut and color tags,
  context menu with ZIP compression, Move to, FlyDrop sharing and color tags,

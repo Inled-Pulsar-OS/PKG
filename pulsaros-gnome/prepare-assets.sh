@@ -206,8 +206,8 @@ if [ -d "$CWE_SRC" ]; then
     rm -rf "$CWE_DEST/.git" "$CWE_DEST/.github"
 fi
 
-# 16. Mission Control Overview (macOS Mission Control experience)
-echo "📦 Instalando Mission Control Overview..."
+# 16. Overview (formerly Mission Control): the full-screen Overview experience
+echo "📦 Instalando Overview..."
 MCO_SRC="$PKG_ROOT/mission-control-overview"
 if [ -d "$MCO_SRC" ]; then
     MCO_DEST="$EXT_DIR/mission-control-overview@pulsar.local"

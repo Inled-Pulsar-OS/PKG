@@ -948,7 +948,7 @@ std::string mimeTypeLabel(const std::string& type) {
         {"image/webp", uikit::i18n::tr("WebP Image")}, {"image/bmp", uikit::i18n::tr("BMP Image")}, {"image/tiff", uikit::i18n::tr("TIFF Image")},
         {"image/svg+xml", uikit::i18n::tr("SVG Image")}, {"image/heic", uikit::i18n::tr("HEIC Image")}, {"image/avif", uikit::i18n::tr("AVIF Image")},
         {"video/mp4", uikit::i18n::tr("MPEG-4 Video")}, {"video/matroska", uikit::i18n::tr("Matroska Video")}, {"video/webm", uikit::i18n::tr("WebM Video")},
-        {"video/quicktime", uikit::i18n::tr("QuickTime Video")}, {"video/msvideo", uikit::i18n::tr("AVI Video")}, {"video/mpeg", uikit::i18n::tr("MPEG Video")},
+        {"video/quicktime", uikit::i18n::tr("MOV Video")}, {"video/msvideo", uikit::i18n::tr("AVI Video")}, {"video/mpeg", uikit::i18n::tr("MPEG Video")},
         {"audio/mpeg", uikit::i18n::tr("MP3 Audio")}, {"audio/flac", uikit::i18n::tr("FLAC Audio")}, {"audio/x-wav", uikit::i18n::tr("WAV Audio")},
         {"audio/ogg", uikit::i18n::tr("Ogg Audio")}, {"audio/mp4", uikit::i18n::tr("MPEG-4 Audio")}, {"application/pdf", uikit::i18n::tr("PDF Document")},
         {"text/plain", uikit::i18n::tr("Plain Text")}, {"text/markdown", uikit::i18n::tr("Markdown Document")}, {"text/html", uikit::i18n::tr("HTML Document")},

@@ -1,6 +1,6 @@
 #pragma once
 
-// Finder-style document and folder artwork, drawn with Painter primitives at any size.
+// Files-style document and folder artwork, drawn with Painter primitives at any size.
 
 #include <uikit/uikit.hpp>
 

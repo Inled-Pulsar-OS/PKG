@@ -1,4 +1,4 @@
-# Finder development notes
+# Files development notes
 
 ## dónde está el código
 

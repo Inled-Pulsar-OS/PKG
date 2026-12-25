@@ -511,7 +511,7 @@ class PulsarUpdateWindow(Adw.ApplicationWindow):
         self.row_app_mode = Adw.ComboRow(
             title=_("Application Titles Style"),
             model=Gtk.StringList.new([
-                _("macOS Standard Style (Finder, Terminal, Settings)"),
+                _("macOS Standard Style (Files, Terminal, Settings)"),
                 _("Localized Names (Files, Terminal, Settings)")
             ])
         )
@@ -694,7 +694,7 @@ class PulsarUpdateWindow(Adw.ApplicationWindow):
         )
         box.append(group)
 
-        row_sound = Adw.ActionRow(title=_("Pear / Apple Sound Theme"), subtitle=_("Enables macOS-inspired interface sound effects"))
+        row_sound = Adw.ActionRow(title=_("Pear Sound Theme"), subtitle=_("Enables macOS-inspired interface sound effects"))
         row_sound.add_prefix(Gtk.Image.new_from_icon_name("audio-volume-high-symbolic"))
         group.add(row_sound)
 

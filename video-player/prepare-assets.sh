@@ -14,7 +14,7 @@ DESTDIR="$STAGE_DIR" cmake --install "$WORK_DIR/build"
 cat << 'EOF_TOTEM' > "$STAGE_DIR/usr/share/applications/org.gnome.Totem.desktop"
 [Desktop Entry]
 Type=Application
-Name=QuickTime Player
+Name=Player
 Exec=video_player %F
 Icon=quicktime-player
 Terminal=false

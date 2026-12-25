@@ -185,8 +185,8 @@ msgid "Play movies and media files"
 msgstr "Lire des films et des fichiers multimédias"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "vidéo;film;média;lecteur;reproductor;video;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "vidéo;film;média;lecteur;reproductor;video;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -282,8 +282,8 @@ msgid "MPEG Video"
 msgstr "Vidéo MPEG"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "Vidéo QuickTime"
+msgid "MOV Video"
+msgstr "Vidéo MOV"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -910,6 +910,7 @@ msgid "No settings tool was supplied"
 msgstr "Aucun outil de paramètres fourni"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "Fichiers"
 
@@ -1263,8 +1264,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "Indisponible (PSI illisible)"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1305,10 +1306,6 @@ msgstr "Photothèque"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "Ce fichier ne peut pas être lu"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1872,8 +1869,8 @@ msgid "is executable, but lacks execute permissions."
 msgstr "est exécutable, mais n'a pas l'autorisation d'exécution."
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr "Pour des raisons de sécurité, le Finder n'exécute pas les fichiers exécutables sans autorisation d'exécution."
+msgid "For security reasons, Files will not run executable files without execute permissions."
+msgstr "Pour des raisons de sécurité, Files n'exécute pas les fichiers exécutables sans autorisation d'exécution."
 
 #: main.cpp:1437 main.cpp:1473
 msgid "Make Executable and Open"
@@ -1961,8 +1958,8 @@ msgid "Cannot open terminal."
 msgstr "Impossible d'ouvrir le terminal."
 
 #: main.cpp:2132
-msgid "Finder Settings"
-msgstr "Réglages du Finder"
+msgid "Files Settings"
+msgstr "Réglages de Files"
 
 #: main.cpp:2134
 msgid "Last Visited Folder"
@@ -6874,8 +6871,8 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "Configurez vos comptes de services et stockage cloud pour synchroniser vos données."
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
-msgstr "Ouvrir dans le Finder"
+msgid "Open in Files"
+msgstr "Ouvrir dans Files"
 
 #: panels_system.cpp:1050
 msgid "Unlink"
@@ -7242,11 +7239,11 @@ msgstr "Copier la commande"
 #~ msgid "Kernel Version"
 #~ msgstr "Version du noyau"
 
-#~ msgid "Linked drives are automatically mounted in ~/Cloud and appear in Finder."
-#~ msgstr "Les lecteurs associés sont automatiquement montés dans ~/Cloud et apparaissent dans le Finder."
+#~ msgid "Linked drives are automatically mounted in ~/Cloud and appear in Files."
+#~ msgstr "Les lecteurs associés sont automatiquement montés dans ~/Cloud et apparaissent dans Files."
 
-#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
-#~ msgstr "Les lecteurs liés sont automatiquement montés dans ~/Cloud et apparaissent dans le Finder."
+#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Files."
+#~ msgstr "Les lecteurs liés sont automatiquement montés dans ~/Cloud et apparaissent dans Files."
 
 #~ msgid "Log In"
 #~ msgstr "Connexion"

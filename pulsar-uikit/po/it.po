@@ -141,7 +141,7 @@ msgstr "calcolo;aritmetica;scientifica;matematica;calcolatrice;calculadora;"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:7
 msgid "File Manager"
-msgstr "Finder"
+msgstr "Files"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:11
 msgid "Browse and manage files"
@@ -185,8 +185,8 @@ msgid "Play movies and media files"
 msgstr "Riproduci film e file multimediali"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "video;film;multimedia;lettore;reproductor;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "video;film;multimedia;lettore;reproductor;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -282,8 +282,8 @@ msgid "MPEG Video"
 msgstr "Video MPEG"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "Video QuickTime"
+msgid "MOV Video"
+msgstr "Video MOV"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -910,6 +910,7 @@ msgid "No settings tool was supplied"
 msgstr "Nessuno strumento di impostazioni fornito"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "File"
 
@@ -1263,8 +1264,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "Non disponibile (impossibile leggere PSI)"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1305,10 +1306,6 @@ msgstr "Libreria"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "Impossibile riprodurre questo file"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1641,7 +1638,7 @@ msgstr "Riproduci dall'inizio"
 
 #: main.cpp:930
 msgid "Show in Files"
-msgstr "Mostra nel Finder"
+msgstr "Mostra in Files"
 
 #: main.cpp:934
 msgid "Remove from Recently Played"
@@ -1872,8 +1869,8 @@ msgid "is executable, but lacks execute permissions."
 msgstr "è eseguibile, ma non ha i permessi di esecuzione."
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr "Per motivi di sicurezza, il Finder non esegue file eseguibili privi dei permessi di esecuzione."
+msgid "For security reasons, Files will not run executable files without execute permissions."
+msgstr "Per motivi di sicurezza, Files non esegue file eseguibili privi dei permessi di esecuzione."
 
 #: main.cpp:1437 main.cpp:1473
 msgid "Make Executable and Open"
@@ -1961,8 +1958,8 @@ msgid "Cannot open terminal."
 msgstr "Impossibile aprire il Terminale."
 
 #: main.cpp:2132
-msgid "Finder Settings"
-msgstr "Impostazioni del Finder"
+msgid "Files Settings"
+msgstr "Impostazioni di Files"
 
 #: main.cpp:2134
 msgid "Last Visited Folder"
@@ -6874,8 +6871,8 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "Configura i tuoi account di servizi e lo spazio cloud per sincronizzare i dati."
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
-msgstr "Apri nel Finder"
+msgid "Open in Files"
+msgstr "Apri in Files"
 
 #: panels_system.cpp:1050
 msgid "Unlink"
@@ -7242,11 +7239,11 @@ msgstr "Copia comando"
 #~ msgid "Kernel Version"
 #~ msgstr "Versione del kernel"
 
-#~ msgid "Linked drives are automatically mounted in ~/Cloud and appear in Finder."
-#~ msgstr "Le unità collegate vengono montate automaticamente in ~/Cloud e mostrate nel Finder."
+#~ msgid "Linked drives are automatically mounted in ~/Cloud and appear in Files."
+#~ msgstr "Le unità collegate vengono montate automaticamente in ~/Cloud e mostrate in Files."
 
-#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
-#~ msgstr "Le unità collegate vengono montate automaticamente in ~/Cloud e appaiono nel Finder."
+#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Files."
+#~ msgstr "Le unità collegate vengono montate automaticamente in ~/Cloud e appaiono in Files."
 
 #~ msgid "Log In"
 #~ msgstr "Accedi"

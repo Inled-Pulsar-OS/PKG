@@ -147,7 +147,7 @@ msgstr "Dateien durchsuchen und verwalten"
 
 #: ../finder/data/es.inled.pulsar.Finder.desktop:21
 msgid "files;folders;browser;trash;archivos;carpetas;"
-msgstr "Dateien;Ordner;Browser;Papierkorb;Finder;archivos;carpetas;"
+msgstr "Dateien;Ordner;Browser;Papierkorb;Files;archivos;carpetas;"
 
 #: ../system-monitor/data/es.inled.pulsar.SystemMonitor.desktop:12
 msgid "See processes and CPU, memory, disk and network activity"
@@ -183,8 +183,8 @@ msgid "Play movies and media files"
 msgstr "Filme und Mediendateien wiedergeben"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "Video;Film;Medien;Player;Wiedergabe;reproductor;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "Video;Film;Medien;Player;Wiedergabe;reproductor;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -280,8 +280,8 @@ msgid "MPEG Video"
 msgstr "MPEG-Video"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "QuickTime-Film"
+msgid "MOV Video"
+msgstr "MOV-Film"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -908,6 +908,7 @@ msgid "No settings tool was supplied"
 msgstr "Es wurde kein Einstellungswerkzeug angegeben"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "Dateien"
 
@@ -1261,8 +1262,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "Nicht verfügbar (PSI kann nicht gelesen werden)"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1303,10 +1304,6 @@ msgstr "Mediathek"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "Diese Datei kann nicht wiedergegeben werden"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1870,8 +1867,8 @@ msgid "is executable, but lacks execute permissions."
 msgstr "ist ausführbar, hat aber keine Ausführungsberechtigung."
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr "Aus Sicherheitsgründen führt der Finder ausführbare Dateien ohne Ausführungsberechtigung nicht aus."
+msgid "For security reasons, Files will not run executable files without execute permissions."
+msgstr "Aus Sicherheitsgründen führt Files ausführbare Dateien ohne Ausführungsberechtigung nicht aus."
 
 #: main.cpp:1437 main.cpp:1473
 msgid "Make Executable and Open"
@@ -1959,8 +1956,8 @@ msgid "Cannot open terminal."
 msgstr "Terminal kann nicht geöffnet werden."
 
 #: main.cpp:2132
-msgid "Finder Settings"
-msgstr "Finder-Einstellungen"
+msgid "Files Settings"
+msgstr "Files-Einstellungen"
 
 #: main.cpp:2134
 msgid "Last Visited Folder"
@@ -6872,8 +6869,8 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "Dienst-Accounts und Cloud-Speicher konfigurieren, um Ihre Daten zu synchronisieren."
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
-msgstr "Im Finder öffnen"
+msgid "Open in Files"
+msgstr "Im Files öffnen"
 
 #: panels_system.cpp:1050
 msgid "Unlink"

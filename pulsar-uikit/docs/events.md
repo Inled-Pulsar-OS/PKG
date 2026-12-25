@@ -57,7 +57,7 @@ NotAllowed, Crosshair, Move, ResizeNWSE, ResizeNESW`.
   `onFilesDroppedAt(fn(paths, Point))` when the target depends on the drop position. The window draws the drop
   highlight itself.
 * Drag **files out of** your window to other apps (Wayland): from `onPointerMove`, while the button is held, call
-  `host()->startFileDrag(paths)`; it returns `false` where the platform cannot do it. Finder uses this.
+  `host()->startFileDrag(paths)`; it returns `false` where the platform cannot do it. Files uses this.
 * Reordering rows inside a `Sidebar`: `SidebarView::setOnMoveItem`.
 
 ## Handling events in a custom widget

@@ -742,7 +742,7 @@ if [ "$PACKAGE_NAME" == "all" ]; then
     # Encontrar todos los subdirectorios que tengan un DEBIAN/control
     # Exclude build staging directories, Tube OS flavor packages and
     # packages not ready for release (excluded from automatic builds).
-    # nautilus: Finder replaces it (finder Provides/Conflicts nautilus); never built or shipped.
+    # nautilus: Files replaces it (finder Provides/Conflicts nautilus); never built or shipped.
     EXCLUDED_PACKAGES=("dockermigrate" "pulsaros-island" "nautilus" "pulsaros-control-center")
     PACKAGES=()
     while read -r control_path; do

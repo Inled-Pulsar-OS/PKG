@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Pulsar OS Finder - XDG Desktop Portal FileChooser Backend
-Integrates Finder natively with browsers (Chrome, Brave, Seafari, Firefox) and apps.
+Pulsar OS Files - XDG Desktop Portal FileChooser Backend
+Integrates Files natively with browsers (Chrome, Brave, Seafari, Firefox) and apps.
 """
 
 import sys

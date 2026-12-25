@@ -2,7 +2,7 @@
 pkgname=video-player
 pkgver=0.2.0
 pkgrel=5
-pkgdesc="QuickTime video player for Pulsar OS"
+pkgdesc="Player (formerly QuickTime Player): video player for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')

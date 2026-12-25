@@ -156,12 +156,12 @@ bool RenameField::onKeyDown(const KeyEvent& e) {
         return true;
     }
     TextFieldView::onKeyDown(e);
-    return true;  // keep Finder shortcuts (Space, Delete, arrows) away from the views while editing
+    return true;  // keep Files shortcuts (Space, Delete, arrows) away from the views while editing
 }
 
 void RenameField::onFocusChanged(bool focused) {
     TextFieldView::onFocusChanged(focused);
-    if (!focused) finish(true);  // clicking elsewhere commits, like the Finder
+    if (!focused) finish(true);  // clicking elsewhere commits, like the Files app
 }
 
 void RenameField::finish(bool commit) {
@@ -614,7 +614,7 @@ bool FileView::onKeyDown(const KeyEvent& e) {
                 break;
             }
         }
-        if (!best) {  // nearest following name, like the Finder
+        if (!best) {  // nearest following name, like the Files app
             for (const FileEntry* it : items) {
                 if (compareNames(it->name, m_typed) >= 0 && (!best || compareNames(it->name, best->name) < 0)) best = it;
             }
@@ -680,7 +680,7 @@ void FileView::beginRename(const std::string& path) {
     m_rename = field;
     addChild(field);
     invalidateLayout();
-    // Select the name without its extension, like the Finder (applied after layout, see arrangeContent).
+    // Select the name without its extension, like the Files app (applied after layout, see arrangeContent).
     m_renameStem = e->isDir ? e->name.size() : e->name.rfind('.');
     if (m_renameStem == std::string::npos || m_renameStem == 0) m_renameStem = e->name.size();
     if (auto* h = host()) h->setFocus(field.get(), true);

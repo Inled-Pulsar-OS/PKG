@@ -1,5 +1,5 @@
 /**
- * Pulsar Desktop Icons - macOS Finder-style desktop for Pulsar OS
+ * Pulsar Desktop Icons - macOS-style desktop for Pulsar OS
  *
  * In-process desktop icon manager attached to Main.layoutManager._backgroundGroup
  * (above the wallpaper, below every window).
@@ -933,7 +933,7 @@ export default class PulsarDesktopIconsExtension extends Extension {
                 id: i.id, name: i.displayName, kind: i.kind, modified: i.modified, added: i.added, size: i.size,
                 mount: i.type === 'mount' ? 0 : 1,
             })), this._settings.sortBy === 'none' ? 'name' : this._settings.sortBy)
-                .sort((a, b) => a.mount - b.mount);   // volumes first, like Finder
+                .sort((a, b) => a.mount - b.mount);   // volumes first, like Files
             for (const [id, c] of L.placeSequential(g, order.map(o => o.id), occupied))
                 cells.set(id, c);
             for (const [id, c] of cells) {

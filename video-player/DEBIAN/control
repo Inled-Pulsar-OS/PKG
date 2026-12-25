@@ -8,6 +8,6 @@ Depends: pulsar-uikit, libc6, libstdc++6, hicolor-icon-theme
 Provides: totem
 Conflicts: totem
 Replaces: totem
-Description: QuickTime video player for Pulsar OS
- macOS QuickTime-style video player with gallery library, hardware accelerated
+Description: Player (formerly QuickTime Player): video player for Pulsar OS
+ Video player with gallery library, hardware accelerated
  video decoding via FFmpeg, subtitles support, and Liquid Glass controls.

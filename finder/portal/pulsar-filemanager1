@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pulsar OS Finder - org.freedesktop.FileManager1 implementation.
+Pulsar OS Files - org.freedesktop.FileManager1 implementation.
 
 Apps (Kdenlive/KIO, GTK, file-roller, browsers, ...) call this well-known
 interface for "Show in folder" / "Open containing folder". Without an owner
@@ -93,7 +93,7 @@ class Service:
 
 
 def main():
-    signal.signal(signal.SIGCHLD, signal.SIG_IGN)  # launched Finder windows are never waited for
+    signal.signal(signal.SIGCHLD, signal.SIG_IGN)  # launched Files windows are never waited for
     loop = GLib.MainLoop()
     service = Service(loop)
     node = Gio.DBusNodeInfo.new_for_xml(INTROSPECTION_XML)

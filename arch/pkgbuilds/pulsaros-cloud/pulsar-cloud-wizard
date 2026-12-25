@@ -37,7 +37,7 @@ FEATURED_BACKENDS = [
     ("drive", "Google Drive", "Almacenamiento de Google Workspace y cuentas personales", "google-drive.png"),
     ("onedrive", "Microsoft OneDrive", "Archivos de OneDrive personal y Microsoft 365", "onedrive.png"),
     ("dropbox", "Dropbox", "Sincronización en la nube y carpetas compartidas de Dropbox", "dropbox.png"),
-    ("iclouddrive", "Apple iCloud Drive", "Archivos y fotos de Apple iCloud", "icloud.png"),
+    ("iclouddrive", "Cloud drive", "Archivos y fotos de tu cuenta en la nube", "rclone.png"),
     ("webdav", "Nextcloud / WebDAV", "Nube privada Nextcloud, ownCloud o servidores WebDAV", "nextcloud.png"),
     ("box", "Box", "Almacenamiento empresarial en la nube de Box", "rclone.png"),
     ("mega", "Mega", "Almacenamiento cifrado de Mega", "rclone.png"),
@@ -487,7 +487,7 @@ def view():
                 HStack(
                     [
                         Spacer(),
-                        Button("Abrir en Finder", id="open_finder", role="prominent"),
+                        Button("Abrir en Files", id="open_finder", role="prominent"),
                         Button("Finalizar", id="quit", role="default"),
                         Spacer(),
                     ],

@@ -476,7 +476,7 @@ class UpdateCore:
 
         desktop_configs = {
             "org.gnome.Nautilus.desktop": {
-                "standard": {"Name": "Finder", f"Name[{lang_short}]": "Finder", "GenericName": "File Manager", f"GenericName[{lang_short}]": "Explorador de Archivos" if lang_short == "es" else "File Manager"},
+                "standard": {"Name": "Files", f"Name[{lang_short}]": "Files", "GenericName": "File Manager", f"GenericName[{lang_short}]": "Explorador de Archivos" if lang_short == "es" else "File Manager"},
                 "localized": {"Name": "Files", f"Name[{lang_short}]": "Archivos" if lang_short == "es" else "Files", "GenericName": "File Manager"}
             },
             "org.gnome.Settings.desktop": {
@@ -993,7 +993,7 @@ class UpdateCore:
         self.run_command(["glib-compile-schemas", "/usr/share/glib-2.0/schemas"], use_root=True)
 
         # 2. Configure Sound theme
-        self.log("[Extras] Configuring Pear/Apple sound theme...")
+        self.log("[Extras] Configuring Pear sound theme...")
         try:
             self.run_command(["gsettings", "set", "org.gnome.desktop.sound", "theme-name", "'pulsar-pear-sound-theme'"])
             self.run_command(["gsettings", "set", "org.gnome.desktop.sound", "event-sounds", "true"])

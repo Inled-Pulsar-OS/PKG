@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Finder
-Name[es]=Finder
-Name[it]=Finder
-Name[fr]=Finder
+Name=Files
+Name[es]=Files
+Name[it]=Files
+Name[fr]=Files
 GenericName=File Manager
 GenericName[es]=Gestor de archivos
 GenericName[it]=Gestore di file

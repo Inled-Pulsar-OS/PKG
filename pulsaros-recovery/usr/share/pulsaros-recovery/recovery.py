@@ -94,7 +94,7 @@ EXTRA_PACKAGES_ITEMS = [
     },
     {
         "id": "macos",
-        "name": "MacOS (KVM)",
+        "name": "OS VM (KVM)",
         "desc": "macOS virtual machine creator and installer.",
         "required": True,
         "arch_pkgs": ["pulsaros-reims-vgpu"],
@@ -102,7 +102,7 @@ EXTRA_PACKAGES_ITEMS = [
     },
     {
         "id": "biometrics",
-        "name": "Touch ID & Face ID Biometrics",
+        "name": "Fingerprint & Face login",
         "desc": "Fingerprint and presence authentication.",
         "required": True,
         "arch_pkgs": ["fprintd"],
@@ -7666,7 +7666,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     try:
                         bio_desktop = "/mnt/usr/share/applications/pulsaros-biometrics.desktop"
                         with open(bio_desktop, "w") as bf:
-                            bf.write("[Desktop Entry]\nName=Touch ID & Face ID\nName[es]=Touch ID y Face ID\nComment=Configure facial recognition, fingerprint login, and presence detection\nComment[es]=Configura el reconocimiento facial, lector de huellas y detección de presencia\nExec=pulsaros-biometrics-settings\nIcon=system-users\nTerminal=false\nType=Application\nCategories=GNOME;GTK;Settings;Security;System;\nKeywords=fingerprint;touchid;faceid;face;auth;biometrics;presencia;lock;huella;\nStartupNotify=true\n")
+                            bf.write("[Desktop Entry]\nName=Fingerprint & Face login\nName[es]=Huella y acceso facial\nComment=Configure facial recognition, fingerprint login, and presence detection\nComment[es]=Configura el reconocimiento facial, lector de huellas y detección de presencia\nExec=pulsaros-biometrics-settings\nIcon=system-users\nTerminal=false\nType=Application\nCategories=GNOME;GTK;Settings;Security;System;\nKeywords=fingerprint;touchid;faceid;face;auth;biometrics;presencia;lock;huella;\nStartupNotify=true\n")
                     except Exception:
                         pass
 

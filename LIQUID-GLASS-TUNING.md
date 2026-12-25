@@ -1,6 +1,6 @@
 # Tuning the Pulsar UI Liquid Glass
 
-Every Pulsar UI app (Finder, Settings, Calculator, Video Player, System Monitor, ...) draws its glass through one shared
+Every Pulsar UI app (Files, Settings, Calculator, Video Player, System Monitor, ...) draws its glass through one shared
 library, `pulsar-uikit`. **There is a single place to change how the glass looks, and every app follows.** This guide
 shows where it is, what each parameter does, and how to check your change without installing anything.
 
@@ -83,7 +83,7 @@ Open both PNGs and compare with an Apple screenshot of the same kind of control.
 - Judge over a **colourful, detailed background** (gradients, text, thin lines). Over flat colour a lens is invisible.
 - Check light and dark, scale 1 and 2.
 - Check both renderers: `UIKIT_RENDERER=opengl` and `UIKIT_RENDERER=vulkan` should look the same.
-- Check the real apps too (Finder sidebar and toolbar, Settings, the Video Player controls), not just the gallery.
+- Check the real apps too (Files sidebar and toolbar, Settings, the Video Player controls), not just the gallery.
 
 Run apps under a throwaway desktop session if you do not want test windows on your own screen.
 

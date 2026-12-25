@@ -185,8 +185,8 @@ msgid "Play movies and media files"
 msgstr "播放影片和媒体文件"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "视频;影片;媒体;播放器;reproductor;video;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "视频;影片;媒体;播放器;reproductor;video;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -282,8 +282,8 @@ msgid "MPEG Video"
 msgstr "MPEG 视频"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "QuickTime 视频"
+msgid "MOV Video"
+msgstr "MOV 视频"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -910,6 +910,7 @@ msgid "No settings tool was supplied"
 msgstr "未提供设置工具"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "文件"
 
@@ -1263,8 +1264,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "不可用（无法读取 PSI）"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1305,10 +1306,6 @@ msgstr "资料库"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "无法播放此文件"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "访达"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1872,7 +1869,7 @@ msgid "is executable, but lacks execute permissions."
 msgstr "是可执行文件，但没有执行权限。"
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
+msgid "For security reasons, Files will not run executable files without execute permissions."
 msgstr "出于安全原因，访达不会运行没有执行权限的可执行文件。"
 
 #: main.cpp:1437 main.cpp:1473
@@ -1961,7 +1958,7 @@ msgid "Cannot open terminal."
 msgstr "无法打开终端。"
 
 #: main.cpp:2132
-msgid "Finder Settings"
+msgid "Files Settings"
 msgstr "访达设置"
 
 #: main.cpp:2134
@@ -6874,7 +6871,7 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "配置您的服务账户与云存储以同步数据。"
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
+msgid "Open in Files"
 msgstr "在访达中打开"
 
 #: panels_system.cpp:1050
@@ -7356,7 +7353,7 @@ msgstr "复制命令"
 #~ msgid "Line spacing"
 #~ msgstr "行距"
 
-#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Finder."
+#~ msgid "Linked drives automatically mount in ~/Cloud and appear in Files."
 #~ msgstr "绑定的驱动器会自动挂载到 ~/Cloud 并在访达中显示。"
 
 #~ msgid "Log In"

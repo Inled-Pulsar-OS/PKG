@@ -1391,8 +1391,8 @@ msgid "Window"
 msgstr "Окно"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:310
-msgid "About Finder"
-msgstr "О Finder"
+msgid "About Files"
+msgstr "О Files"
 
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:312
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/fallbackMenu.js:329

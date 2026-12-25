@@ -69,7 +69,7 @@ Element privacyPanel(Context& ctx) {
     configBiometrics.onClick([] {
         gx::run({"pulsaros-biometrics-settings"});
     });
-    lock.push_back(FormRow("Touch ID & Face ID", HStack({Spacer(), configBiometrics}).spacing(8).align(Alignment::Center), "Configure fingerprint, facial recognition and presence auto-lock"));
+    lock.push_back(FormRow("Fingerprint & Face login", HStack({Spacer(), configBiometrics}).spacing(8).align(Alignment::Center), "Configure fingerprint, facial recognition and presence auto-lock"));
 
     return ui::page({
         ui::section("Screen Lock", lock),
@@ -539,7 +539,7 @@ public:
         });
 
         std::vector<Element> biometricsRows;
-        biometricsRows.push_back(FormRow("Touch ID & Face ID", HStack({Spacer(), m_configureBiometrics}).spacing(8).align(Alignment::Center), "Configure fingerprint, facial recognition and presence auto-lock"));
+        biometricsRows.push_back(FormRow("Fingerprint & Face login", HStack({Spacer(), m_configureBiometrics}).spacing(8).align(Alignment::Center), "Configure fingerprint, facial recognition and presence auto-lock"));
 
         return {m_header,
                 ui::section("Account & Password",
@@ -1039,7 +1039,7 @@ Element accountPanel(Context& ctx) {
         rowWidgets.push_back(Spacer());
 
         if (!item.isGoa) {
-            auto openBtn = Button("Open in Finder");
+            auto openBtn = Button("Open in Files");
             std::string openPath = std::string(home ? home : "") + "/Cloud/" + item.id;
             openBtn.onClick([openPath] {
                 gx::run({"xdg-open", openPath.c_str()});
@@ -1230,9 +1230,9 @@ Element accountPanel(Context& ctx) {
     });
 
     auto rcloneIcloud = ui::ClickRow({
-        brandLogo("icloud"),
+        brandLogo("rclone"),
         VStack({
-            Label("Apple iCloud Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
+            Label("Cloud drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Mount at ~/Cloud/icloud via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),
@@ -1271,7 +1271,7 @@ Element accountPanel(Context& ctx) {
     sections.push_back(ui::section("Service Accounts (GNOME Online Accounts)", goaRows,
                                    "Select a provider to sign in or manage your linked accounts."));
     sections.push_back(ui::section("Cloud Drives (Pulsar Cloud / Rclone)", rcloneRows,
-                                   "Linked drives are automatically mounted in ~/Cloud and appear in Finder."));
+                                   "Linked drives are automatically mounted in ~/Cloud and appear in Files."));
 
     return ui::page(sections);
 }

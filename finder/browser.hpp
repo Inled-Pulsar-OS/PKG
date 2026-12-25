@@ -1,6 +1,6 @@
 #pragma once
 
-// State shared by the Finder's views, and the behaviour they have in common: Finder-style selection
+// State shared by the Files app's views, and the behaviour they have in common: Files-style selection
 // (click, Ctrl-click, Shift-click, rubber band, type-to-select), inline renaming and drag and drop.
 
 #include <uikit/uikit.hpp>

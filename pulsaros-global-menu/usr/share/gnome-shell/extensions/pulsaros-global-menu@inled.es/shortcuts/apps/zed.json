@@ -12,7 +12,7 @@
       "label": "File",
       "items": [
         {"label": "Open Command Palette", "shortcut": "<Ctrl><Shift>P"},
-        {"label": "Open File Finder (Quick Open)", "shortcut": "<Ctrl>P"},
+        {"label": "Open File Files (Quick Open)", "shortcut": "<Ctrl>P"},
         {"label": "Create New Buffer / File", "shortcut": "<Ctrl>N"},
         {"label": "Open File", "shortcut": "<Ctrl>O"},
         {"label": "Save File", "shortcut": "<Ctrl>S"},

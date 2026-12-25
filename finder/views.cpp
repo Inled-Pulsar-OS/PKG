@@ -143,7 +143,7 @@ std::string IconGridView::itemAt(Point p) const {
     const int i = row * m_cols + col;
     if (i >= static_cast<int>(m_browser->entries.size())) return {};
     const std::string& path = m_browser->entries[static_cast<size_t>(i)].path;
-    // Only the icon and the label are hit areas, as in the Finder; the rest of the cell starts a rubber band.
+    // Only the icon and the label are hit areas, as in the Files app; the rest of the cell starts a rubber band.
     return itemRect(path).contains(p) ? path : std::string();
 }
 
@@ -1025,7 +1025,7 @@ std::vector<PathBarView::Segment> PathBarView::segments(Painter* p) const {
         std::reverse(chain.begin(), chain.end());
         for (const auto& c : chain) out.push_back({c, displayName(c), {}, true});
     }
-    // Like the Finder, the path continues to the selected item.
+    // Like the Files app, the path continues to the selected item.
     if (b.selection.size() == 1) {
         if (const FileEntry* e = b.find(*b.selection.begin()); e && !b.searching) out.push_back({e->path, e->name, {}, e->isDir});
     }

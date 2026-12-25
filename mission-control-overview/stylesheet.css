@@ -1,4 +1,4 @@
-/* Mission Control Overview - Pulsar OS */
+/* Overview - Pulsar OS */
 
 /* 1. Full-screen overview: transparent controls so wallpaper shows underneath */
 #overviewGroup,
@@ -60,7 +60,7 @@
     box-shadow: none !important;
 }
 
-/* macOS Mission Control Add Workspace (+) Button: a plain glass disc */
+/* Overview Add Workspace (+) Button: a plain glass disc */
 .mission-control-add-workspace-btn {
     width: 36px;
     height: 36px;

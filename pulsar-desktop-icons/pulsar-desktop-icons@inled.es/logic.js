@@ -215,7 +215,7 @@ export const compareNames = (a, b) => collator.compare(a, b);
 
 /**
  * entries: [{id, name, kind, modified, added, size}]. Returns new array.
- * Same conventions as Finder: dates and sizes are newest/largest first.
+ * Same conventions as Files: dates and sizes are newest/largest first.
  */
 export function sortEntries(entries, key) {
     const byName = (a, b) => compareNames(a.name, b.name) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

@@ -12,9 +12,9 @@ export const FEATURE_SLIDES: FeatureSlide[] = [
   },
   {
     id: "flydrop",
-    title: "Send files from any OS, like with Apple",
+    title: "Send files from any OS, in one gesture",
     subtitle:
-      "Flydrop is like AirDrop but on Pulsar OS. Seamless zero-configuration file sharing across all your devices on the local network.",
+      "Flydrop brings seamless zero-configuration file sharing across all your devices on the local network.",
   },
   {
     id: "optimizer",
@@ -44,15 +44,14 @@ export const FEATURE_SLIDES: FeatureSlide[] = [
   },
   {
     id: "finder-providers",
-    title: "Finder & 55 Cloud Providers",
+    title: "Files & 55 Cloud Providers",
     subtitle:
-      "A true Finder clone with Mac-style navigation, previews, tags and sidebar. Up to 55 cloud storage providers supported natively.",
+      "A file manager with Mac-style navigation, previews, tags and sidebar. Up to 55 cloud storage providers supported natively.",
     providers: [
-      { name: "Finder", src: "./logos/providers/finder.png" },
+      { name: "Files", src: "./logos/providers/finder.png" },
       { name: "Google Drive", src: "./logos/providers/googledrive.svg" },
       { name: "Dropbox", src: "./logos/providers/dropbox.svg" },
       { name: "OneDrive", src: "./logos/providers/onedrive.svg" },
-      { name: "iCloud", src: "./logos/providers/icloud.svg" },
       { name: "Box", src: "./logos/providers/box.svg" },
       { name: "MEGA", src: "./logos/providers/mega.svg" },
       { name: "Nextcloud", src: "./logos/providers/nextcloud.svg" },

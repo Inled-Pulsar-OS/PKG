@@ -2,7 +2,7 @@
 pkgname=pulsaros-cloud
 pkgver=1.0.0
 pkgrel=11
-pkgdesc="Cloud drives for the Pulsar OS Finder: any provider supported by rclone"
+pkgdesc="Cloud drives for Pulsar OS Files: any provider supported by rclone"
 url="https://inled.es"
 license=(GPL-3.0-or-later)
 arch=(x86_64)

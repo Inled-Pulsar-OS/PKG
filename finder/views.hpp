@@ -1,6 +1,6 @@
 #pragma once
 
-// The Finder's content views: icon grid, list (with disclosure triangles), column browser with a preview
+// The Files app's content views: icon grid, list (with disclosure triangles), column browser with a preview
 // pane, and the path bar.
 
 #include <uikit/uikit.hpp>

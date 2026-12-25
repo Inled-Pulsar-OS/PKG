@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=QuickTime Player
-Name[es]=QuickTime Player
-Name[it]=QuickTime Player
-Name[fr]=QuickTime Player
+Name=Player
+Name[es]=Player
+Name[it]=Player
+Name[fr]=Player
 GenericName=Video Player
 GenericName[es]=Reproductor de vídeo
 GenericName[it]=Riproduttore video
@@ -18,5 +18,5 @@ Icon=quicktime-player
 Terminal=false
 StartupNotify=true
 Categories=AudioVideo;Player;Video;
-Keywords=video;movie;media;player;reproductor;video;quicktime;
+Keywords=video;movie;media;player;reproductor;video;mov;
 MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/x-flv;video/ogg;

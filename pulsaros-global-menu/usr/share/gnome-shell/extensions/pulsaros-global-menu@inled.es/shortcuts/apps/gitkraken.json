@@ -12,7 +12,7 @@
     {
       "label": "File",
       "items": [
-        {"label": "Open Command Palette / Fuzzy Finder", "shortcut": "<Ctrl>P"},
+        {"label": "Open Command Palette / Fuzzy Files", "shortcut": "<Ctrl>P"},
         {"label": "Open Repository Management", "shortcut": "<Ctrl>O"},
         {"label": "Create New Tab", "shortcut": "<Ctrl>T"},
         {"label": "Close Current Tab", "shortcut": "<Ctrl>W"},

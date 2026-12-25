@@ -231,7 +231,7 @@ export default class MissionControlOverviewExtension extends Extension {
 
             this._attachBarGlass(monitor);
 
-            // Apple Mission Control Add Workspace (+) Button
+            // Overview Add Workspace (+) Button
             this._setupAddWorkspaceButton(monitor);
         } catch (e) {
             console.error('[MissionControl] Error creating top spaces bar:', e);
@@ -790,7 +790,7 @@ export default class MissionControlOverviewExtension extends Extension {
                 // index and activates the wrong workspace).
 
                 // GNOME always keeps one empty workspace at the end when
-                // dynamic-workspaces=true. In Mission Control that is just noise,
+                // dynamic-workspaces=true. In Overview that is just noise,
                 // so drop its thumbnail after GNOME creates it.
                 if (!this._origAddThumbnails && thumbnailsBox.addThumbnails) {
                     this._origAddThumbnails = thumbnailsBox.addThumbnails;

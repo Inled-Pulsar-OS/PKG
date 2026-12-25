@@ -71,7 +71,7 @@ void drawImageThumbnail(Painter& p, const Rect& r, const ImageData& img) {
     const float box = r.width * 0.92f;
     const float k = std::min(box / iw, box / ih);
     Rect pic{r.center().x - iw * k * 0.5f, r.center().y - ih * k * 0.5f, iw * k, ih * k};
-    // A white photo border scaled with the icon, like Finder's image previews.
+    // A white photo border scaled with the icon, like the Files app's image previews.
     const float border = r.width >= 48 ? std::max(1.5f, r.width * 0.025f) : 0.0f;
     Rect frame = pic.outset(border);
     p.drawShadow(frame, 1, Color::black(0.28f), std::max(1.5f, r.width * 0.035f), {0, r.width * 0.012f});

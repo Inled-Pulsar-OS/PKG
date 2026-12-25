@@ -183,8 +183,8 @@ msgid "Play movies and media files"
 msgstr "Воспроизведение фильмов и медиафайлов"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "видео;фильм;медиа;проигрыватель;video;movie;media;player;reproductor;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "видео;фильм;медиа;проигрыватель;video;movie;media;player;reproductor;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -280,8 +280,8 @@ msgid "MPEG Video"
 msgstr "Видео MPEG"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "Видео QuickTime"
+msgid "MOV Video"
+msgstr "Видео MOV"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -908,6 +908,7 @@ msgid "No settings tool was supplied"
 msgstr "Инструмент настроек не указан"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "Файлы"
 
@@ -1261,8 +1262,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "Недоступно (не удаётся прочитать PSI)"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1303,10 +1304,6 @@ msgstr "Медиатека"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "Этот файл невозможно воспроизвести"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1870,8 +1867,8 @@ msgid "is executable, but lacks execute permissions."
 msgstr "является исполняемым, но у него нет разрешения на выполнение."
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
-msgstr "В целях безопасности Finder не запускает исполняемые файлы без разрешения на выполнение."
+msgid "For security reasons, Files will not run executable files without execute permissions."
+msgstr "В целях безопасности Files не запускает исполняемые файлы без разрешения на выполнение."
 
 #: main.cpp:1437 main.cpp:1473
 msgid "Make Executable and Open"
@@ -1959,8 +1956,8 @@ msgid "Cannot open terminal."
 msgstr "Не удалось открыть терминал."
 
 #: main.cpp:2132
-msgid "Finder Settings"
-msgstr "Настройки Finder"
+msgid "Files Settings"
+msgstr "Настройки Files"
 
 #: main.cpp:2134
 msgid "Last Visited Folder"
@@ -6872,8 +6869,8 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "Настройте учётные записи сервисов и облачные хранилища для синхронизации данных."
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
-msgstr "Открыть в Finder"
+msgid "Open in Files"
+msgstr "Открыть в Files"
 
 #: panels_system.cpp:1050
 msgid "Unlink"

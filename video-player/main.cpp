@@ -1,4 +1,4 @@
-// Video Player — a QuickTime / TV app-style player on uikit, decoding with FFmpeg.
+// Player (formerly QuickTime Player) — the Pulsar OS video player on uikit, decoding with FFmpeg.
 //
 //   video_player [file...]
 //
@@ -73,7 +73,7 @@ private:
     bool m_active = false;
 };
 
-/// Thin white track used for the timeline and the volume. Grows while hovered, like QuickTime.
+/// Thin white track used for the timeline and the volume. Grows while hovered.
 class TrackBar : public Widget {
 public:
     std::function<void(float, bool)> onChange;  // value, final (pointer released)
@@ -409,7 +409,7 @@ int main(int argc, char** argv) {
     App app("video-player", "video-player");
     app.setDefaultAppearanceMode(AppearanceMode::Dark);  // a media app: dark chrome reads best around video
     auto& window = app.createWindow(
-        {.title = uikit::i18n::tr("QuickTime Player"), .width = 1100, .height = 700, .minWidth = 560, .minHeight = 380, .autosaveName = "main"});
+        {.title = uikit::i18n::tr("Player"), .width = 1100, .height = 700, .minWidth = 560, .minHeight = 380, .autosaveName = "main"});
     window.setTitleVisible(false);
     Settings& prefs = app.settings();
     const bool demo = std::getenv("UIKIT_DEMO") != nullptr;

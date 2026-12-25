@@ -1,4 +1,4 @@
-// Finder — a file manager modelled on the macOS Finder, built on uikit.
+// Files — a file manager modelled on the classic macOS file manager, built on uikit.
 //
 //   finder [folder]
 //
@@ -511,7 +511,7 @@ int main(int argc, char** argv) {
 
     App app("finder", UIKIT_DESKTOP_ID);
     auto& window = app.createWindow(
-        {.title = customTitle.empty() ? "Finder" : customTitle.c_str(), .width = 1120, .height = 720, .minWidth = 680, .minHeight = 420, .autosaveName = "main"});
+        {.title = customTitle.empty() ? "Files" : customTitle.c_str(), .width = 1120, .height = 720, .minWidth = 680, .minHeight = 420, .autosaveName = "main"});
     Settings& prefs = app.settings();
     std::function<void()> syncSettings;  // refreshes the Settings window's controls while it is open
     window.setTitleVisible(false);  // the toolbar shows the folder name after the navigation buttons
@@ -639,7 +639,7 @@ int main(int argc, char** argv) {
         return base + "/.config/gtk-3.0/bookmarks";
     };
 
-    // GTK bookmarks format: "file:///percent%20escaped/path Title". Older Finder builds wrote the path unescaped,
+    // GTK bookmarks format: "file:///percent%20escaped/path Title". Older Files builds wrote the path unescaped,
     // so a folder with a space in its name was cut at the first space on load and silently dropped.
     auto uriEscapePath = [](const std::string& path) {
         static const char* hex = "0123456789ABCDEF";
@@ -803,8 +803,8 @@ int main(int argc, char** argv) {
 
     loadFolderConfigs();
 
-    // The file chooser owns a separate "last folder" from normal Finder windows. A dedicated file
-    // survives a still-open Finder window overwriting settings.conf when it quits.
+    // The file chooser owns a separate "last folder" from normal Files windows. A dedicated file
+    // survives a still-open Files window overwriting settings.conf when it quits.
     auto pickerLocationPath = [] {
         const char* h = std::getenv("HOME");
         std::string base = h ? h : "/home/jaime";
@@ -1423,7 +1423,7 @@ int main(int argc, char** argv) {
     // Opening ---------------------------------------------------------------------------------------
     // Reacts to what actually happened, because the failure modes need a fix, not just a message:
     //   * a program whose execute bit is missing can't be started by anyone (and no launcher may add it), so
-    //     the alert offers to mark it executable, like the Finder's "trust" dialog;
+    //     the alert offers to mark it executable, like the Files app's "trust" dialog;
     //   * no application is registered for the type: offer tr("Open With");
     //   * the application is gone or can't be started: say which one and why.
     std::function<void(const std::string&)> openPath;
@@ -1432,7 +1432,7 @@ int main(int argc, char** argv) {
         const std::string name = displayName(path);
         std::make_shared<AlertView>(
             "“" + name + "” " + tr("is executable, but lacks execute permissions."),
-            tr("For security reasons, Finder will not run executable files without execute permissions."),
+            tr("For security reasons, Files will not run executable files without execute permissions."),
             std::vector<AlertButton>{{tr("Cancel"), {}},
                                      {tr("Make Executable and Open"),
                                       [&, path] {
@@ -1468,7 +1468,7 @@ int main(int argc, char** argv) {
         if (result.needsExecutableBit) {
             std::make_shared<AlertView>(
                 "“" + name + "” " + tr("is executable, but lacks execute permissions."),
-                tr("For security reasons, Finder will not run executable files without execute permissions."),
+                tr("For security reasons, Files will not run executable files without execute permissions."),
                 std::vector<AlertButton>{{tr("Cancel"), {}},
                                          {tr("Make Executable and Open"),
                                           [&, path] {
@@ -1515,7 +1515,7 @@ int main(int argc, char** argv) {
                 std::cout << e.path << std::endl;
                 std::exit(0);
             }
-            // An archive's default action is to extract it (Finder does it itself, no archive manager window),
+            // An archive's default action is to extract it (Files does it itself, no archive manager window),
             // and the result is selected; "Open With" still offers File Roller & co.
             if ((!demo || std::getenv("UIKIT_DEMO_EXTRACT")) && !pickerMode && canExtractArchives({e.path})) {
                 ops.extract({e.path}, {}, selectAfterOp);
@@ -1558,7 +1558,7 @@ int main(int argc, char** argv) {
             return;
         }
         if (!isRealFolder() && browser->path != kRecents && !browser->searching) return;
-        // Select the item after the last trashed one, as the Finder does.
+        // Select the item after the last trashed one, as the Files app does.
         std::string next;
         if (auto* v = currentView()) (void)v;
         const auto& es = browser->entries;
@@ -2129,7 +2129,7 @@ int main(int argc, char** argv) {
             settingsWindow->raise();
             return;
         }
-        auto& w = app.createWindow({.title = tr("Finder Settings").c_str(), .width = 560, .height = 620, .minWidth = 480, .minHeight = 360});
+        auto& w = app.createWindow({.title = tr("Files Settings").c_str(), .width = 560, .height = 620, .minWidth = 480, .minHeight = 360});
         const std::string where = prefs.getString("startIn", "home");
         auto startPicker = Picker({tr("Home"), tr("Recents"), tr("Last Visited Folder")}, where == "recents" ? 1 : where == "last" ? 2 : 0)
                                .onChange([&](int i) { prefs.set("startIn", i == 1 ? "recents" : i == 2 ? "last" : "home"); });

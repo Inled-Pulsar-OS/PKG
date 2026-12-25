@@ -630,7 +630,7 @@ Rect QuickLookView::openRect() const {
 
 Rect QuickLookView::body() const { return Rect::fromLTRB(frame().x, frame().y + kHeader, frame().right(), frame().bottom()); }
 
-// Like the QuickTime player, take the next decoded frame and upload it at the very start of the frame, before the
+// Like the Player app, take the next decoded frame and upload it at the very start of the frame, before the
 // panel's glass material (and the window's) blur the scene: those passes split the render pass, and uploading the
 // video in the middle of that is what made the preview show a stale frame.
 void QuickLookView::updateVideoFrame() {
@@ -732,7 +732,7 @@ void QuickLookView::drawPanel(Painter& p) {
             requestAnimationFrame();
         }
 
-        // Floating Liquid Glass video HUD controls (QuickTime Player design)
+        // Floating Liquid Glass video HUD controls (Player design)
         const float hudW = 420.0f;
         const float hudH = 50.0f;
         const float hudR = 25.0f;

@@ -183,8 +183,8 @@ msgid "Play movies and media files"
 msgstr "ムービーやメディアファイルを再生します"
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
-msgstr "ビデオ;ムービー;メディア;プレーヤー;reproductor;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
+msgstr "ビデオ;ムービー;メディア;プレーヤー;reproductor;mov;"
 
 #: appearance_settings.cpp:18
 msgid "Auto"
@@ -280,8 +280,8 @@ msgid "MPEG Video"
 msgstr "MPEGムービー"
 
 #: applications.cpp:951
-msgid "QuickTime Video"
-msgstr "QuickTimeムービー"
+msgid "MOV Video"
+msgstr "MOVムービー"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -908,6 +908,7 @@ msgid "No settings tool was supplied"
 msgstr "設定ツールが指定されていません"
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr "ファイル"
 
@@ -1261,8 +1262,8 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr "利用できません（PSIを読み込めません）"
 
 #: main.cpp:412
-msgid "QuickTime Player"
-msgstr "QuickTime Player"
+msgid "Player"
+msgstr "Player"
 
 #: main.cpp:421
 msgid "Swap in"
@@ -1303,10 +1304,6 @@ msgstr "ライブラリ"
 #: main.cpp:512
 msgid "This file can't be played"
 msgstr "このファイルは再生できません"
-
-#: main.cpp:514
-msgid "Finder"
-msgstr "Finder"
 
 #: main.cpp:521
 msgid "Quit Process (Delete)"
@@ -1870,7 +1867,7 @@ msgid "is executable, but lacks execute permissions."
 msgstr "は実行可能ですが、実行権限がありません。"
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
+msgid "For security reasons, Files will not run executable files without execute permissions."
 msgstr "セキュリティ上の理由により、Finderは実行権限のない実行ファイルを実行しません。"
 
 #: main.cpp:1437 main.cpp:1473
@@ -1959,7 +1956,7 @@ msgid "Cannot open terminal."
 msgstr "ターミナルを開けません。"
 
 #: main.cpp:2132
-msgid "Finder Settings"
+msgid "Files Settings"
 msgstr "Finder設定"
 
 #: main.cpp:2134
@@ -6872,7 +6869,7 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr "データを同期するために、サービスのアカウントとクラウドストレージを設定します。"
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
+msgid "Open in Files"
 msgstr "Finderで開く"
 
 #: panels_system.cpp:1050

@@ -1,6 +1,6 @@
 # pulsar-thumbnailer
 
-Universal thumbnail generator for Pulsar OS. Used by Finder, by the desktop-icons extension and, through
+Universal thumbnail generator for Pulsar OS. Used by Files, by the desktop-icons extension and, through
 `/usr/share/thumbnailers/pulsar-thumbnailer.thumbnailer`, by Nautilus and any freedesktop-compliant app.
 
 ## CLI contract

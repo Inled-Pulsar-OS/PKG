@@ -2,7 +2,7 @@
 """
 Pulsar OS - Native Launcher Mode Switcher
 Seamlessly toggles between macOS Spotlight Mode (Python/GTK) and native GNOME Overview (Apps Grid).
-Places Spotlight at index 1 (second icon from far left, right after Finder).
+Places Spotlight at index 1 (second icon from far left, right after Files).
 """
 
 import sys
@@ -42,7 +42,7 @@ def enable_spotlight():
     if APP_ID in favs:
         favs.remove(APP_ID)
         
-    # Ensure Finder is at index 0 if present
+    # Ensure Files is at index 0 if present
     for f_id in FINDER_IDS:
         if f_id in favs:
             favs.remove(f_id)

@@ -202,7 +202,7 @@ const std::map<std::string, KindInfo>& kindTable() {
         {"xcf", {FileKind::Image, "GIMP image"}}, {"kra", {FileKind::Image, "Krita document"}},
         {"mp4", {FileKind::Video, "MPEG-4 movie"}}, {"m4v", {FileKind::Video, "MPEG-4 movie"}},
         {"mkv", {FileKind::Video, "Matroska video"}}, {"webm", {FileKind::Video, "WebM video"}},
-        {"mov", {FileKind::Video, "QuickTime movie"}}, {"avi", {FileKind::Video, "AVI movie"}},
+        {"mov", {FileKind::Video, "MOV movie"}}, {"avi", {FileKind::Video, "AVI movie"}},
         {"wmv", {FileKind::Video, "Windows Media video"}}, {"flv", {FileKind::Video, "Flash video"}},
         {"ts", {FileKind::Video, "MPEG transport stream"}}, {"mpg", {FileKind::Video, "MPEG video"}},
         {"mpeg", {FileKind::Video, "MPEG video"}}, {"3gp", {FileKind::Video, "3GPP video"}},
@@ -213,7 +213,7 @@ const std::map<std::string, KindInfo>& kindTable() {
         {"aac", {FileKind::Audio, "AAC audio"}}, {"aiff", {FileKind::Audio, "AIFF audio"}},
         {"aif", {FileKind::Audio, "AIFF audio"}}, {"aifc", {FileKind::Audio, "AIFF audio"}},
         {"oga", {FileKind::Audio, "Ogg audio"}}, {"spx", {FileKind::Audio, "Speex audio"}},
-        {"wma", {FileKind::Audio, "Windows Media audio"}}, {"alac", {FileKind::Audio, "Apple Lossless audio"}},
+        {"wma", {FileKind::Audio, "Windows Media audio"}}, {"alac", {FileKind::Audio, "ALAC lossless audio"}},
         {"ape", {FileKind::Audio, "Monkey's Audio"}}, {"wv", {FileKind::Audio, "WavPack audio"}},
         {"mka", {FileKind::Audio, "Matroska audio"}}, {"mpc", {FileKind::Audio, "Musepack audio"}},
         {"amr", {FileKind::Audio, "AMR audio"}}, {"awb", {FileKind::Audio, "AMR-WB audio"}},
@@ -257,7 +257,7 @@ const std::map<std::string, KindInfo>& kindTable() {
         {"rar", {FileKind::Archive, "RAR archive"}}, {"deb", {FileKind::Archive, "Debian package"}},
         {"rpm", {FileKind::Archive, "RPM package"}}, {"jar", {FileKind::Archive, "Java archive"}},
         {"iso", {FileKind::DiskImage, "Disk image"}}, {"img", {FileKind::DiskImage, "Disk image"}},
-        {"dmg", {FileKind::DiskImage, "Apple disk image"}}, {"qcow2", {FileKind::DiskImage, "QEMU disk image"}},
+        {"dmg", {FileKind::DiskImage, "Disk image (DMG)"}}, {"qcow2", {FileKind::DiskImage, "QEMU disk image"}},
         {"ttf", {FileKind::Font, "TrueType font"}}, {"otf", {FileKind::Font, "OpenType font"}},
         {"woff", {FileKind::Font, "Web font"}}, {"woff2", {FileKind::Font, "Web font"}},
         {"doc", {FileKind::Document, "Word document"}}, {"docx", {FileKind::Document, "Word document"}},
@@ -1053,7 +1053,7 @@ void openWithDefaultApp(const std::string& path) {
 }
 
 std::string openTerminal(const std::string& folder) {
-    // Our own Terminal first, like Finder opens Terminal.app. It ships next to us in /usr/bin; when running from
+    // Our own Terminal first, like Files opens Terminal.app. It ships next to us in /usr/bin; when running from
     // a build tree, look for the sibling build directory.
     std::error_code ec;
     const fs::path self = fs::read_symlink("/proc/self/exe", ec);

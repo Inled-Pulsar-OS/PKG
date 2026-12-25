@@ -180,7 +180,7 @@ msgid "Play movies and media files"
 msgstr ""
 
 #: ../video-player/data/es.inled.pulsar.VideoPlayer.desktop:21
-msgid "video;movie;media;player;reproductor;video;quicktime;"
+msgid "video;movie;media;player;reproductor;video;mov;"
 msgstr ""
 
 #: appearance_settings.cpp:18
@@ -277,7 +277,7 @@ msgid "MPEG Video"
 msgstr ""
 
 #: applications.cpp:951
-msgid "QuickTime Video"
+msgid "MOV Video"
 msgstr ""
 
 #: applications.cpp:952
@@ -905,6 +905,7 @@ msgid "No settings tool was supplied"
 msgstr ""
 
 #: glib_support.hpp:209
+#: main.cpp:514
 msgid "Files"
 msgstr ""
 
@@ -1258,7 +1259,7 @@ msgid "Unavailable (PSI cannot be read)"
 msgstr ""
 
 #: main.cpp:412
-msgid "QuickTime Player"
+msgid "Player"
 msgstr ""
 
 #: main.cpp:421
@@ -1299,10 +1300,6 @@ msgstr ""
 
 #: main.cpp:512
 msgid "This file can't be played"
-msgstr ""
-
-#: main.cpp:514
-msgid "Finder"
 msgstr ""
 
 #: main.cpp:521
@@ -1867,7 +1864,7 @@ msgid "is executable, but lacks execute permissions."
 msgstr ""
 
 #: main.cpp:1435 main.cpp:1471
-msgid "For security reasons, Finder will not run executable files without execute permissions."
+msgid "For security reasons, Files will not run executable files without execute permissions."
 msgstr ""
 
 #: main.cpp:1437 main.cpp:1473
@@ -1956,7 +1953,7 @@ msgid "Cannot open terminal."
 msgstr ""
 
 #: main.cpp:2132
-msgid "Finder Settings"
+msgid "Files Settings"
 msgstr ""
 
 #: main.cpp:2134
@@ -6869,7 +6866,7 @@ msgid "Configure your service accounts and cloud storage to sync your data."
 msgstr ""
 
 #: panels_system.cpp:1042
-msgid "Open in Finder"
+msgid "Open in Files"
 msgstr ""
 
 #: panels_system.cpp:1050

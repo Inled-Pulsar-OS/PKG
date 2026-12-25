@@ -62,7 +62,7 @@ test('sanitizers reject garbage', () => {
     assert.equal(L.sanitizeSettings(null).iconSize, 64);
 });
 
-test('sorting follows Finder conventions', () => {
+test('sorting follows Files conventions', () => {
     const e = [
         {id: '1', name: 'file10', kind: 'PDF', modified: 5, added: 1, size: 10},
         {id: '2', name: 'file2', kind: 'Image', modified: 9, added: 3, size: 50},

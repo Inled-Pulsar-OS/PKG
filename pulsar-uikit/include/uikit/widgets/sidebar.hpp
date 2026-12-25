@@ -25,7 +25,7 @@ struct SidebarItem {
     std::shared_ptr<ImageData> imageSelected;
     /// When set, the icon is drawn white on a coloured rounded tile (System Settings style).
     std::optional<Color> tile;
-    /// When set, a simple circular colour dot is drawn instead of an icon (macOS Finder tag style).
+    /// When set, a simple circular colour dot is drawn instead of an icon (macOS-style tag).
     std::optional<Color> dot;
     std::string badge;
     std::string subtitle;
