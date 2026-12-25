@@ -47,6 +47,21 @@ def hw():
 
 OLD_INTEL = re.compile(r"Intel.*(HD Graphics (2|3|4|5)\d{3}\b|HD Graphics$|GMA|Atom|Bay Trail|Haswell|Ivy Bridge|Sandy Bridge|Broadwell|Baytrail|Cherry)", re.I)
 
+def screen_pixels():
+    """Pixels of every connected output at its preferred mode (the blur and glass shaders scale with them)."""
+    total = 0
+    try:
+        base = "/sys/class/drm"
+        for c in os.listdir(base):
+            d = os.path.join(base, c)
+            try:
+                if open(os.path.join(d, "status")).read().strip() != "connected": continue
+                w, h = open(os.path.join(d, "modes")).readline().strip().split("x")
+                total += int(w) * int(h.split("i")[0].split("p")[0])
+            except Exception: continue
+    except Exception: pass
+    return total
+
 def decide():
     cores, ram, gpu, render = hw()
     why = [f"{cores} CPU threads", f"{ram} MB RAM", gpu.strip() or "GPU unknown"]
@@ -56,6 +71,9 @@ def decide():
         return "lite", why + ["old Intel GPU or <=2 cores or <5 GB RAM"]
     if cores <= 4 or ram < 9000 or re.search(r"Intel", gpu) and not re.search(r"Arc|Iris Xe|UHD|Iris Plus", gpu):
         return "balanced", why + ["mid hardware"]
+    px = screen_pixels()
+    if px > 5_000_000:
+        return "balanced", why + [f"{px / 1e6:.1f} Mpx of screens: glass cost grows with pixels, so the blur runs at half resolution"]
     return "full", why + ["modern hardware"]
 
 def apply(name):
