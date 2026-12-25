@@ -82,10 +82,6 @@ uikit_embed(uikit
   ${PROJECT_SOURCE_DIR}/shaders/blur_down.frag
   ${PROJECT_SOURCE_DIR}/shaders/blur_up.frag
   ${PROJECT_SOURCE_DIR}/assets/fonts/InterVariable.ttf
-  ${PROJECT_SOURCE_DIR}/assets/fonts/OpenRunde-Regular.otf
-  ${PROJECT_SOURCE_DIR}/assets/fonts/OpenRunde-Medium.otf
-  ${PROJECT_SOURCE_DIR}/assets/fonts/OpenRunde-Semibold.otf
-  ${PROJECT_SOURCE_DIR}/assets/fonts/OpenRunde-Bold.otf
 )
 
 if(UIKIT_VULKAN)

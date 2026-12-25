@@ -21,7 +21,7 @@ QtObject {
     readonly property color colBatLow: colUrgent
     readonly property color colBatMid: colWarning
     readonly property color colBatHigh: colOnline
-    readonly property string fontFamily: "Open Runde"
+    readonly property string fontFamily: "Inter"
     // Mirror Quickshell's iconFont so chrome glyphs (settings, back, etc.)
     // render in the same Nerd Font the bar uses, which looks right next to
     // Quickshell widgets.

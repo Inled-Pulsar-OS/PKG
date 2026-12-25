@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-sddm
 pkgver=1.0.123
-pkgrel=12
+pkgrel=13
 pkgdesc="SDDM login manager with the Pulsar login theme"
 arch=(any)
 url="https://inled.es"

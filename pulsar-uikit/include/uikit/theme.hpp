@@ -24,11 +24,9 @@ enum class FontWeight : std::uint16_t {
     Bold = 700,
 };
 
-/// Font family id: 0 is the built-in Open Runde (the Pulsar OS UI face); kFontInter is the built-in Inter (a
-/// variable font with real italics-free optical sizes, used as the fallback and for dense text); others come from
-/// registerFontFamily() / systemFontFamily() (<uikit/font.hpp>).
+/// Font family id: 0 is the built-in Inter; others come from registerFontFamily() / systemFontFamily()
+/// (<uikit/font.hpp>).
 using FontFamily = std::uint16_t;
-inline constexpr FontFamily kFontInter = 0xFFFE;
 
 struct Font {
     float size = 13;                       ///< points

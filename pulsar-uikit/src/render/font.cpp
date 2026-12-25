@@ -34,22 +34,6 @@ constexpr FT_ULong tag(char a, char b, char c, char d) {
 
 int opticalSize(float size) { return static_cast<int>(std::lround(std::clamp(size, 14.0f, 32.0f))); }
 
-/// Family 0 is Open Runde (Pulsar OS's UI face, four static weights embedded); kFontInter is the embedded Inter
-/// variable font. Both get Inter's dynamic tracking (Open Runde is Inter's rounded sibling and shares its design).
-bool hasDynamicTracking(FontFamily f) { return f == 0 || f == kFontInter; }
-
-/// Open Runde ships Regular, Medium, Semibold and Bold: the nearest one serves any requested weight.
-int rundeSlot(int weight) { return weight < 450 ? 0 : weight < 550 ? 1 : weight < 650 ? 2 : 3; }
-
-std::span<const unsigned char> rundeBytes(int slot) {
-    switch (slot) {
-        case 0: return embedded::OpenRunde_Regular_otf;
-        case 1: return embedded::OpenRunde_Medium_otf;
-        case 2: return embedded::OpenRunde_Semibold_otf;
-        default: return embedded::OpenRunde_Bold_otf;
-    }
-}
-
 struct FaceDeleter {
     void operator()(FT_Face f) const { FT_Done_Face(f); }
 };
@@ -57,7 +41,7 @@ using FacePtr = std::unique_ptr<std::remove_pointer_t<FT_Face>, FaceDeleter>;
 
 /// Cache key for a style: family, weight, italic and (Inter only) optical size.
 std::uint64_t styleKey(const Font& font) {
-    const auto opsz = font.family == kFontInter ? static_cast<std::uint64_t>(opticalSize(font.size)) : 0u;
+    const auto opsz = font.family == 0 ? static_cast<std::uint64_t>(opticalSize(font.size)) : 0u;
     return (static_cast<std::uint64_t>(font.family) << 19) | (static_cast<std::uint64_t>(font.italic) << 18) |
            (static_cast<std::uint64_t>(font.weight) << 8) | opsz;
 }
@@ -73,7 +57,7 @@ struct FontLibrary::Impl {
         bool weightAxis = false;
     };
     struct Family {
-        bool embedded = false;  // Open Runde, from memory
+        bool embedded = false;  // Inter, from memory
         FontFile files[4];      // regular, bold, italic, bold italic
     };
     /// A face ready for a style, plus what has to be faked because the family lacks it.
@@ -92,7 +76,7 @@ struct FontLibrary::Impl {
     std::unordered_map<std::uint64_t, Face> faces;
     struct Advance {
         float em = 0;
-        bool inter = false;  // Open Runde / Inter glyph: gets Inter's dynamic tracking
+        bool inter = false;  // Inter glyph: gets Inter's tracking
     };
     std::unordered_map<std::uint64_t, Advance> advances;
     std::unordered_map<std::uint64_t, FontMetrics> metrics;  // per em
@@ -126,16 +110,6 @@ struct FontLibrary::Impl {
 
     Impl(const Impl&) = delete;
     Impl& operator=(const Impl&) = delete;
-
-    FacePtr openRunde(int slot) const {
-        FT_Face face = nullptr;
-        const auto bytes = rundeBytes(slot);
-        if (FT_New_Memory_Face(library, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &face)) {
-            std::fprintf(stderr, "uikit: failed to open embedded Open Runde font\n");
-            std::abort();
-        }
-        return FacePtr(face);
-    }
 
     FacePtr openInter(int weight, int opsz, bool applyAxes) const {
         FT_Face face = nullptr;
@@ -178,9 +152,8 @@ struct FontLibrary::Impl {
                                   (static_cast<std::uint64_t>(weight) << 8) | static_cast<std::uint64_t>(opsz);
         auto it = faces.find(key);
         if (it == faces.end()) {
-            Face f = family == kFontInter ? Face{openInter(weight, opsz, true), -1, true}
-                     : family == 0        ? Face{openRunde(slot), -1, false}
-                                          : openFile(families[family].files[slot], weight);
+            Face f = families[family].embedded ? Face{openInter(weight, opsz, true), -1, true}
+                                               : openFile(families[family].files[slot], weight);
             it = faces.emplace(key, std::move(f)).first;
         }
         return it->second.face ? &it->second : nullptr;
@@ -188,20 +161,17 @@ struct FontLibrary::Impl {
 
     /// The face for `font`, set to `px64` (26.6 pixels).
     Resolved resolve(const Font& font, FT_F26Dot6 px64) {
-        const FontFamily familyId = font.family == kFontInter || font.family < families.size() ? font.family : 0;
+        const FontFamily familyId = font.family < families.size() ? font.family : 0;
+        const Family& fam = families[familyId];
         const int weight = static_cast<int>(font.weight);
         const bool bold = weight >= 600;
         Resolved r;
         r.family = familyId;
         Face* f = nullptr;
-        if (familyId == 0) {
-            f = cachedFace(0, rundeSlot(weight), 0, 0);
-            r.synthItalic = font.italic;  // Open Runde has no italic faces
-        } else if (familyId == kFontInter) {
-            f = cachedFace(kFontInter, 0, weight, opticalSize(font.size));
+        if (fam.embedded) {
+            f = cachedFace(0, 0, weight, opticalSize(font.size));
             r.synthItalic = font.italic;  // Inter is embedded upright only
         } else {
-            const Family& fam = families[familyId];
             // Best available slot: exact, then without bold (synthesized), then without italic.
             const int wanted = (bold ? 1 : 0) | (font.italic ? 2 : 0);
             for (int slot : {wanted, wanted & 2, wanted & 1, 0}) {
@@ -228,14 +198,6 @@ struct FontLibrary::Impl {
         Resolved r = resolve(font, px64);
         glyph = FT_Get_Char_Index(r.face, cp);
         if (glyph != 0 || cp < 0x20) return r;
-        if (font.family == 0) {
-            // Open Runde lacks a glyph: the built-in Inter is the first fallback.
-            Resolved inter = resolve(font.withFamily(kFontInter), px64);
-            if (FT_UInt g = FT_Get_Char_Index(inter.face, cp)) {
-                glyph = g;
-                return inter;
-            }
-        }
         for (FontFamily fb : fallbacks) {
             if (fb == font.family) continue;
             Resolved alt = resolve(font.withFamily(fb), px64);
@@ -244,8 +206,8 @@ struct FontLibrary::Impl {
                 return alt;
             }
         }
-        if (font.family != 0 && font.family != kFontInter) {
-            Resolved inter = resolve(font.withFamily(kFontInter), px64);
+        if (font.family != 0) {
+            Resolved inter = resolve(font.withFamily(0), px64);
             if (FT_UInt g = FT_Get_Char_Index(inter.face, cp)) {
                 glyph = g;
                 return inter;
@@ -254,7 +216,7 @@ struct FontLibrary::Impl {
         // Ask the system for any installed font with this character (CJK, symbols, Nerd Font icons) and
         // keep it as a fallback for the characters that follow.
         if (!unavailable.count(cp)) {
-            const bool mono = font.family != 0 && font.family != kFontInter && FT_IS_FIXED_WIDTH(r.face);
+            const bool mono = font.family != 0 && FT_IS_FIXED_WIDTH(r.face);
             if (auto file = systemFontForCharacter(cp, mono)) {
                 const std::string key = file->path + "#" + std::to_string(file->index);
                 FontFamily fam = 0;
@@ -295,7 +257,7 @@ FontLibrary::FontLibrary() : m_impl(std::make_unique<Impl>()) {}
 FontLibrary::~FontLibrary() = default;
 
 float FontLibrary::tracking(float size) {
-    // https://rsms.me/inter/dynmetrics/ (also applied to Open Runde, which is Inter-derived)
+    // https://rsms.me/inter/dynmetrics/
     constexpr float a = -0.0223f;
     constexpr float b = 0.185f;
     constexpr float c = -0.1745f;
@@ -336,7 +298,7 @@ float FontLibrary::advance(char32_t cp, const Font& font) {
         FT_Fixed adv = 0;
         FT_Get_Advance(r.face, gi, FT_LOAD_NO_HINTING, &adv);
         a.em = static_cast<float>(adv) / 65536.0f / static_cast<float>(r.face->units_per_EM);
-        a.inter = hasDynamicTracking(r.family);
+        a.inter = r.family == 0;
         m_impl->advances.emplace(key, a);
     }
     return (a.em + (a.inter ? tracking(font.size) : 0.0f)) * font.size;

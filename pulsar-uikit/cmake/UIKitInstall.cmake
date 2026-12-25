@@ -11,7 +11,7 @@ install(TARGETS uikit uikit_glad ${_uikit_media_target}
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT devel
   INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(DIRECTORY include/uikit DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} COMPONENT devel)
-install(FILES assets/fonts/Inter-LICENSE.txt assets/fonts/OpenRunde-LICENSE.txt DESTINATION ${CMAKE_INSTALL_DATADIR}/uikit/licenses COMPONENT devel)
+install(FILES assets/fonts/Inter-LICENSE.txt DESTINATION ${CMAKE_INSTALL_DATADIR}/uikit/licenses COMPONENT devel)
 install(FILES third_party/mygo/LICENSE third_party/mygo/NOTICE
         DESTINATION ${CMAKE_INSTALL_DATADIR}/uikit/licenses/mygo COMPONENT devel)
 

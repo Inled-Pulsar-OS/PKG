@@ -164,13 +164,9 @@ Rectangle {
         onTriggered: cancelFadeToBlack()
     }
 
-    // Open Runde (SIL OFL 1.1) is the interface font of the login screen; Inter backs it up for missing glyphs.
+    // Inter (SIL OFL 1.1) is the interface font of the login screen.
     FontLoader {
         id: fontdisplay
-        source: "fonts/OpenRunde-Regular.otf"
-    }
-    FontLoader {
-        id: fontInterFallback
         source: "fonts/InterVariable.ttf"
     }
 
@@ -556,7 +552,7 @@ Rectangle {
                     anchors.topMargin: sizeAvatar + 16
                     anchors.horizontalCenter: parent.horizontalCenter
                     font.pixelSize: 20
-                    font.family: fontdisplay.name !== "" ? fontdisplay.name : "Open Runde"
+                    font.family: fontdisplay.name !== "" ? fontdisplay.name : "Inter"
                     font.capitalization: Font.Capitalize
                     font.weight: Font.DemiBold
                     visible: listuser.visible ? false : true
