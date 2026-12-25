@@ -10,4 +10,4 @@ Suggests: libreoffice-writer, ghostscript, imagemagick
 Description: Pulsar OS universal thumbnailer
  Generates thumbnails for images (incl. HEIC/AVIF/JXL/RAW/SVG), video, audio (cover art or generated
  cover), PDF and Word/Office documents. Provides the pulsar-thumbnailer command and a freedesktop
- thumbnailer entry so Files/Finder and any spec-following application use it.
+ thumbnailer entry so Files and any spec-following application use it.

@@ -196,7 +196,7 @@ The rule of thumb: logic goes in `src/core` with tests, widgets go in `src/ui`.
 4. Add or update tests with the code you change.
 
 Design notes and tickets are in [`docs/`](docs/), for example the
-[visual plan](docs/spotlight-tahoe-plan.md) and the [Arch packaging notes](docs/arch-packaging.md).
+[visual plan](docs/search-hub-glass-plan.md) and the [Arch packaging notes](docs/arch-packaging.md).
 
 **Known limits**
 

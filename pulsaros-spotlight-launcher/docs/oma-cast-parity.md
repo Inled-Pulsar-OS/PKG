@@ -8,14 +8,14 @@ Quickshell QML + JS, so nothing is copied. Logic is re-implemented in the langua
 ## 1. Diagnostic: this repo
 
 ### What it is
-A macOS-Spotlight-style launcher for Pulsar OS (Ubuntu/GNOME based, `.deb` packaging).
+A glass-style search launcher for Pulsar OS (Ubuntu/GNOME based, `.deb` packaging).
 
 | Piece | Path | Role |
 |---|---|---|
 | Rust app (primary) | `src/` (about 3.9k lines) | GTK4 + libadwaita UI, zbus, rusqlite. Installed as `/usr/bin/pulsaros-spotlight` by `prepare-assets.sh`. |
 | Python app (legacy / mirror) | `src_python/pulsaros_spotlight/` (about 2.7k lines) | PyGObject version of the same app. Same module split as the Rust one. |
 | GNOME Shell extension | `gnome-shell-extension/` | Top-bar icon, Super-key handling, Wayland paste via Clutter virtual keyboard. Shell 45 to 51. |
-| Helper scripts | `cli/pulsaros-toggle-launcher`, `cli/pulsaros-toggle-remap` | Switch Spotlight vs native Overview, edit dock favorites, disable `overlay-key`. |
+| Helper scripts | `cli/pulsaros-toggle-launcher`, `cli/pulsaros-toggle-remap` | Switch Search Hub vs native Overview, edit dock favorites, disable `overlay-key`. |
 | Styling | `data/*.css` | base, dark, light, liquid-glass. Switched on libadwaita color scheme. |
 | Packaging | `DEBIAN/`, `prepare-assets.sh` | Depends on gnome-shell, GTK4, libadwaita, localsearch/tracker, wl-clipboard. Recommends ydotool. |
 

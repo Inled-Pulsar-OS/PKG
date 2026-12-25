@@ -7,7 +7,7 @@ Icon=flydrop
 Terminal=false
 Type=Application
 Categories=Network;FileTransfer;Utility;
-Keywords=airdrop;localsend;share;files;transfer;flydrop;send;receive;
+Keywords=localsend;share;files;transfer;flydrop;send;receive;
 StartupNotify=true
 Actions=Settings;
 

@@ -1,6 +1,6 @@
 # pulsaros-flyplay (FlyPlay)
 
-AirPlay-style screen casting from Pulsar OS to Chromecast. Sibling of FlyDrop. No UI of its own:
+Screen casting from Pulsar OS to Chromecast. Sibling of FlyDrop. No UI of its own:
 the Control Center widget talks to the D-Bus service.
 
 ## docs

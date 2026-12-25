@@ -152,8 +152,8 @@ msgid "Show in Menu Bar"
 msgstr "Mostrar en la barra de menús"
 
 #: usr/bin/flydrop:128
-msgid "FlyDrop - LocalSend & AirDrop for Pulsar OS"
-msgstr "FlyDrop - LocalSend y AirDrop para Pulsar OS"
+msgid "FlyDrop - LocalSend file sharing for Pulsar OS"
+msgstr "FlyDrop - uso compartido de archivos con LocalSend para Pulsar OS"
 
 #: usr/bin/flydrop:132
 msgid "Send files or clipboard"
@@ -223,12 +223,12 @@ msgid "File Transfer"
 msgstr "Transferencia de archivos"
 
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:4
-msgid "Send and receive files seamlessly across devices with AirDrop & LocalSend protocol"
-msgstr "Envía y recibe archivos sin cables entre dispositivos con los protocolos AirDrop y LocalSend"
+msgid "Send and receive files seamlessly across devices on your network"
+msgstr "Envía y recibe archivos sin cables entre los dispositivos de tu red"
 
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:10
-msgid "airdrop;localsend;share;files;transfer;flydrop;send;receive;"
-msgstr "airdrop;localsend;compartir;archivos;transferencia;flydrop;enviar;recibir;"
+msgid "localsend;share;files;transfer;flydrop;send;receive;"
+msgstr "localsend;compartir;archivos;transferencia;flydrop;enviar;recibir;"
 
 #: usr/share/applications/es.pulsaros.FlyDrop.desktop:15
 msgid "Settings"

@@ -59,7 +59,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-gnome` | The Pulsar desktop extension layer: downloads and preinstalls a curated stack of GNOME Shell extensions, compiles and installs **Pulsar Dock** and **Liquid Glass**, and injects GSchema overrides + dconf databases that produce the macOS-like desktop out of the box. |
 | `Pulsar-Dock` | Inled fork of Dash-to-Dock maintained for Pulsar OS with smart dynamic autohide, macOS bottom placement, and subtle indicators. |
 | `Pulsar-Liquid-Glass` | Translucent glass effects engine for GNOME Shell, producing frosted glass visuals for dock, panels, and system popups. |
-| `Pulsar-CC-27-Gnome` | Modular macOS-style **Control Center** for GNOME Shell with quick toggles for Wi-Fi, Bluetooth, AirDrop/FlyDrop, Display Brightness, and Sound. |
+| `Pulsar-CC-27-Gnome` | Modular macOS-style **Control Center** for GNOME Shell with quick toggles for Wi-Fi, Bluetooth, FlyDrop, Display Brightness, and Sound. |
 | `Pulsar-Notification-Center` | Native macOS-styled **Notification Center** for GNOME Shell with grouped alerts, widgets, and clean dismissal. |
 | `pulsaros-global-menu` | Large in-house GNOME Shell extension (Wayland): **Mac-style global application menus** in the top bar (Pulsar menu, File/Edit/View…, power-off/restart dialogs with countdown) plus a full-screen **custom lock screen**. |
 | `pulsaros-isle` | **Isle**, a notch-style island for the GNOME top bar (music with lyrics, timer, calendar, clipboard/file shelf, app usage). Its ✦ button opens Sayri and its Shelf sends files with FlyDrop. Replaces `pulsaros-notchnux`. |
@@ -85,9 +85,9 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-hblock` | System-wide ad, tracking, and malware blocker with interactive GTK4 management interface. |
 | `pulsaros-timemachine` | **Flashback Machine** (formerly Time Machine): **continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
 | `pulsaros-circle-to-search` | **Circle to Search**: shake mouse or press shortcut, select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. |
-| `pulsaros-flydrop` | **FlyDrop: AirDrop-style local file sharing.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
-| `pulsaros-flyplay` | **FlyPlay: AirPlay-style screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
-| `sayri` | **Siri-like AI assistant**: floating orb (GTK4 layer-shell), local speech-to-text with whisper.cpp, Piper TTS, and agentic integrations. |
+| `pulsaros-flydrop` | **FlyDrop: local file sharing with nearby devices.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
+| `pulsaros-flyplay` | **FlyPlay: screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
+| `sayri` | **Voice AI assistant**: floating orb (GTK4 layer-shell), local speech-to-text with whisper.cpp, Piper TTS, and agentic integrations. |
 | `pulsaros-update` | Graphical system update assistant for scheduled and on-demand maintenance of Arch and Debian packages. |
 | `calculator` | **Calculator**: a macOS-style calculator written in C++20 on the **Mayonnaise** toolkit (SDL3, Vulkan/OpenGL) with Liquid Glass styling. Basic and scientific keypads, operator precedence and parentheses, memory, 2nd functions, degrees/radians, macOS-style percentages (`50 + 10 % = 55`), repeated `=`, keyboard/numpad input and locale-grouped numbers. Replaces `gnome-calculator`. |
 | `finder` | **Files** (formerly Finder): macOS-style file manager written in C++20 on the **Mayonnaise** toolkit with Pulsar OS customizations. Icons, List and Columns views, spacebar Quick Look + thumbnails for images, videos and PDFs, sidebar with Applications shortcut and color tags, right-click menu with ZIP compression, Move to, FlyDrop sharing and color tags, file picker mode for system file dialogs, and Liquid Glass controls. |

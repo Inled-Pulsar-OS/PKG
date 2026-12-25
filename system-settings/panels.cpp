@@ -50,7 +50,7 @@ const PanelInfo kPanels[] = {
     {"datetime", "Date & Time", "time", kGray, 4, "clock timezone ntp calendar", dateTimePanel},
     {"region", "Language & Region", "region", kGray, 4, "locale formats language region", regionPanel},
     {"apps", "Default Apps", "applications", kGray, 4, "default applications browser mail removable media autorun", appsPanel},
-    {"account", "Inled Account", "online-accounts", kBlue, -1, "apple id inled pulsar account login sync cloud", accountPanel},
+    {"account", "Inled Account", "online-accounts", kBlue, -1, "inled pulsar account login sync cloud", accountPanel},
     {"autostart", "Login Items", "system", kGray, 4, "autostart startup login apps session", autostartPanel},
 };
 

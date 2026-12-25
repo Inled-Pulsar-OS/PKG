@@ -39,7 +39,7 @@ export const FEATURE_SLIDES: FeatureSlide[] = [
     id: "sayri",
     title: "Sayri, AI Assistant",
     subtitle:
-      "An AI assistant that uses the model you want. It's not like Siri, it's smart.",
+      "An AI assistant that uses the model you want.",
     video: "./videos/sayri.webp",
   },
   {

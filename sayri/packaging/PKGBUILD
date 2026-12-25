@@ -1,5 +1,5 @@
 # Maintainer: Jaice <info@inled.es>
-# Arch build for Sayri - Siri-like voice assistant for Pulsar OS.
+# Arch build for Sayri - voice assistant for Pulsar OS.
 #
 # The repository ships the app as a Debian-style tree (usr/ + etc/). The build
 # script (build-packages.sh) tars the payload and README next to this PKGBUILD,
@@ -10,7 +10,7 @@
 pkgname=sayri
 pkgver=0.1.3
 pkgrel=1
-pkgdesc="Siri-like voice assistant for Pulsar OS with a reactive GTK4 orb"
+pkgdesc="Voice assistant for Pulsar OS with a reactive GTK4 orb"
 arch=('any')
 url="https://github.com/Inled-Pulsar-OS/sayri"
 license=('MIT')

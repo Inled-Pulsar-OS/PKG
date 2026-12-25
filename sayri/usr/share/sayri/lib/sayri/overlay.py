@@ -40,7 +40,7 @@ def _monitor_geometry() -> tuple[int, int, int, int]:
 
 
 def _overlay_metrics(width: int, height: int) -> tuple[int, int]:
-    """Return (left_margin, top_margin) for a centred Siri-style bar."""
+    """Return (left_margin, top_margin) for a centred glowing bar."""
     _mx, _my, mon_w, mon_h = _monitor_geometry()
     left = max(0, (mon_w - BUBBLE_WIDTH) // 2)
     top = int(mon_h * TOP_RATIO)

@@ -27,9 +27,8 @@ Comment: FlyDrop is an independent Python/GTK4 + GNOME Shell implementation of
  Copyright 2022-2026 Tien Do Nam and is licensed under the Apache License,
  Version 2.0 (see https://www.apache.org/licenses/LICENSE-2.0).
  .
- The "AirDrop" wording in the package description refers to the user experience
- only: this package does not implement Apple's proprietary AWDL/BLE AirDrop
- protocol, and ships no Apple asset, icon or code.
+ FlyDrop speaks the open LocalSend v2 protocol over the local network and ships
+ no third-party proprietary asset, icon or code.
 
 License: MIT-INLED
  Permission is hereby granted, free of charge, to any person obtaining a copy

@@ -1,4 +1,4 @@
-# Plan: match macOS 26 (Tahoe) Spotlight
+# Plan: Search Hub glass layout
 
 References (not copied into the repo): `~/Pictures/spotlight/Spotlight-Applications.jpg`,
 `Spotlight-Clipboard.jpg`, `Spotlight-in-macOS-26-Tahoe.webp`.
@@ -28,7 +28,7 @@ and the mode model change.
 - Rows about 56 px tall: left item icon with a small source-app badge, title in 17 px dark text (ellipsis at the end), second line muted `Text · Copied 4:19 PM` or `URL · host · Copied ...`.
 - Right: circular copy button (translucent disc, glyph inside).
 
-**Tahoe idle state (webp)**
+**Idle state (webp)**
 - Pill-shaped search bar (full radius) plus four circular glass buttons to its right: Applications, Files, Actions, Clipboard. These are the mode switchers. Glass has a specular top highlight and a colored soft shadow.
 
 ## 2. What the current app has
@@ -53,7 +53,7 @@ Rewrite `data/base.css`, `dark.css`, `light.css`, `liquid-glass.css` around toke
 Done when: empty panel screenshot matches the references' shell (radius, edge, shadow, header height).
 
 **S1. Header and mode model** (M)
-Mode glyph + big input + `...` disc. Replace the `All` chip with modes: Spotlight (root), Applications, Files, Actions, Clipboard. Mode shows glyph and placeholder; typing searches inside it. Tab or the buttons switch mode.
+Mode glyph + big input + `...` disc. Replace the `All` chip with modes: Search (root), Applications, Files, Actions, Clipboard. Mode shows glyph and placeholder; typing searches inside it. Tab or the buttons switch mode.
 Done when: switching mode changes glyph, placeholder and result view.
 
 **S2. Mode buttons row** (S)
@@ -69,7 +69,7 @@ Two-line rows (title, `Text · Copied 4:19 PM` / `URL · host · ...`), content-
 Done when: matches Spotlight-Clipboard.jpg.
 
 **S5. Root results restyle** (M)
-Root and query results use the same Tahoe rows: 17 px titles, muted second line, 44 px icons, rounded glass selection pill (low-contrast), section headers in small muted semibold. Remove the footer bar; move the primary-action hint into the selected row's right side (`Open` / `Run`) and keep Ctrl+K reachable via the `...` disc. Toasts become a floating pill under the panel.
+Root and query results use the same Search Hub rows: 17 px titles, muted second line, 44 px icons, rounded glass selection pill (low-contrast), section headers in small muted semibold. Remove the footer bar; move the primary-action hint into the selected row's right side (`Open` / `Run`) and keep Ctrl+K reachable via the `...` disc. Toasts become a floating pill under the panel.
 Done when: no footer; every previous action still reachable.
 
 **S6. Calculator card, action panel, dialogs** (S)
@@ -85,13 +85,13 @@ Done when: side-by-side with the references reviewed with you.
 ## 5. Order and size
 
 S0 -> S1 -> S5 (shell, header, rows: most of the visible change) -> S3 -> S4 -> S2 -> S6 -> S7 -> S8.
-Rough effort: about 6 to 8 working days. S0+S1+S5 alone already gives a recognizable Tahoe look.
+Rough effort: about 6 to 8 working days. S0+S1+S5 alone already gives a recognizable glass look.
 
 ## 6. Decisions needed
 
-1. **Keep the Raycast layout as a second style?** Option: ship `style = tahoe | raycast` in config. Costs extra CSS and layout branches. Default plan: replace, Tahoe only.
-2. **Mode shortcuts.** Tahoe uses Cmd+1..4. Here Ctrl+1..9 already picks a result. Default plan: Ctrl+1..9 stays; modes use Alt+1..4.
-3. **Footer.** Default plan: remove it (matches Spotlight). Hints move to Ctrl+K and the `...` button.
+1. **Keep the Raycast layout as a second style?** Option: ship `style = glass | raycast` in config. Costs extra CSS and layout branches. Default plan: replace, Tahoe only.
+2. **Mode shortcuts.** The reference uses Cmd+1..4. Here Ctrl+1..9 already picks a result. Default plan: Ctrl+1..9 stays; modes use Alt+1..4.
+3. **Footer.** Default plan: remove it (matches the reference). Hints move to Ctrl+K and the `...` button.
 
 ## 7. Risks
 

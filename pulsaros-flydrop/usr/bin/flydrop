@@ -125,7 +125,7 @@ def main():
         except Exception:
             pass
 
-    parser = argparse.ArgumentParser(description=_("FlyDrop - LocalSend & AirDrop for Pulsar OS"))
+    parser = argparse.ArgumentParser(description=_("FlyDrop - LocalSend file sharing for Pulsar OS"))
     subparsers = parser.add_subparsers(dest="command")
 
     # Send files or open send dialog

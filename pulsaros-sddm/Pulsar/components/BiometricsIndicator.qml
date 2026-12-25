@@ -330,7 +330,7 @@ Item {
                 }
             }
 
-            // ── 2. TOUCH ID FINGERPRINT ANIMATION ────────────────────
+            // ── 2. FINGERPRINT ANIMATION ────────────────────
             Item {
                 id: fpContainer
                 width: 44

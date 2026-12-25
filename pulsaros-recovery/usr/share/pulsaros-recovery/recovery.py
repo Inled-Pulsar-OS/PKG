@@ -184,7 +184,7 @@ EXTRA_PACKAGES_ITEMS = [
     {
         "id": "pulsaros-flydrop",
         "name": "Pulsar OS Flydrop",
-        "desc": "AirDrop-style file sharing with nearby devices.",
+        "desc": "File sharing with nearby devices.",
         "required": True,
         "arch_pkgs": ["pulsaros-flydrop"],
         "debian_pkgs": ["pulsaros-flydrop"],

@@ -22,7 +22,7 @@
 Name:           sayri
 Version:        0.1.36
 Release:        1%{?dist}
-Summary:        Siri-like voice assistant with a reactive orb (GTK4)
+Summary:        Voice assistant with a reactive orb (GTK4)
 
 License:        MIT
 URL:            https://github.com/Inled-Pulsar-OS/sayri
@@ -46,7 +46,7 @@ Recommends:     xdg-utils
 Recommends:     libayatana-appindicator-gtk3
 
 %description
-Sayri is an always-available Siri-style AI voice assistant for Pulsar OS. A
+Sayri is an always-available AI voice assistant for Pulsar OS. A
 reactive orb pinned to the corner of the screen reacts to your voice:
 whisper.cpp transcribes what you say, text appears in an Apple-intelligence
 style cajita next to the orb, and the query is sent to any OpenAI-compatible

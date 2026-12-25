@@ -64,7 +64,7 @@ SPEEDS = {
 
 
 class SiriOrb(Gtk.DrawingArea):
-    """Animated Siri-style glowing orb."""
+    """Animated glowing orb."""
 
     def __init__(self, size: int = 140, on_click: Optional[Callable[[], None]] = None) -> None:
         super().__init__()
