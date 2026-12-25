@@ -32,7 +32,11 @@ export default class IsleExtension extends Extension {
         // that stays off on the lock screen): the block `disable` let go is taken again before any banner can show.
         if (this._locked)
             holdBanners(true, !this._settings.get_boolean('gnome-banners'));
-        this._controller = this._locked ? null : new Controller(this);
+        // At login the island is built once the shell has finished starting and gone quiet (its widgets and
+        // style lookups are a large share of the login burst); when enabled later it is built at once.
+        this._controller = null;
+        if (!this._locked)
+            this._buildWhenSettled();
         this._sessionId = Main.sessionMode.connect('updated', () => this._syncLock());
         // Text Size, a display or Settings → Size changed what fits: at a new zoom the island is built anew, as
         // after unlocking. Icons and what code measures take the size they are built with (compat.js).
@@ -59,6 +63,26 @@ export default class IsleExtension extends Extension {
         ];
     }
 
+    /** Builds the controller once the shell has finished starting (and 2 s after), at once if it already has. */
+    _buildWhenSettled() {
+        const build = () => {
+            this._controller ??= this._locked ? null : new Controller(this);
+        };
+        if (!Main.layoutManager._startingUp) {
+            build();
+            return;
+        }
+        this._startupId = Main.layoutManager.connect('startup-complete', () => {
+            Main.layoutManager.disconnect(this._startupId);
+            this._startupId = 0;
+            this._settleId = GLib.timeout_add(GLib.PRIORITY_DEFAULT_IDLE, 2000, () => {
+                this._settleId = 0;
+                build();
+                return GLib.SOURCE_REMOVE;
+            });
+        });
+    }
+
     /** The screen locked or unlocked: no island on the lock screen, and the one built as it unlocks finds GNOME's
      * banners still blocked, so none that waited shows as GNOME's own first (#106). */
     _syncLock() {
@@ -80,6 +104,12 @@ export default class IsleExtension extends Extension {
      * in metadata.json) only to keep GNOME's banners blocked until the island is back: it shows nothing there. */
     disable() {
         Main.sessionMode.disconnect(this._sessionId);
+        if (this._startupId)
+            Main.layoutManager.disconnect(this._startupId);
+        this._startupId = 0;
+        if (this._settleId)
+            GLib.Source.remove(this._settleId);
+        this._settleId = 0;
         this._resizers.forEach(([source, id]) => source.disconnect(id));
         if (this._rebuild)
             GLib.Source.remove(this._rebuild);
