@@ -21,6 +21,12 @@ case "$1" in
             if ! dpkg-divert --list "$F" | grep -q pulsaros-gtk-jelly; then
                 dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$F.distrib" "$F"
             fi
+            # Recreate the wrapper right away: a running gnome-shell respawns this helper and crashes (SEGV)
+            # if the file is missing even for a moment while the package is upgraded in a live session.
+            if [ -f "$F.distrib" ]; then
+                printf '#!/bin/sh\nexec /usr/bin/env -u LD_LIBRARY_PATH %s.distrib "$@"\n' "$F" > "$F.new"
+                chmod 755 "$F.new"; mv -f "$F.new" "$F"
+            fi
         fi
         ;;
 esac
