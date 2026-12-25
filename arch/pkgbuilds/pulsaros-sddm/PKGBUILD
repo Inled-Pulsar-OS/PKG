@@ -2,7 +2,7 @@
 pkgname=pulsaros-sddm
 pkgver=1.0.123
 pkgrel=10
-pkgdesc="SDDM login manager with Apple Tahoe theme for Pulsar OS"
+pkgdesc="SDDM login manager with the Pulsar login theme"
 arch=(any)
 url="https://inled.es"
 license=(custom)

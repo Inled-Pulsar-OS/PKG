@@ -7,11 +7,11 @@
 set -e
 
 CHROOT_DIR="/home/jaime/Documentos/pulsar/ISO/build/rootfs-target-stable"
-LOCAL_THEME_PATH="/home/jaime/Documentos/pulsar/PKG/pulsaros-sddm/Apple.Tahoe"
-CHROOT_THEME_PATH="/usr/share/sddm/themes/Apple.Tahoe"
+LOCAL_THEME_PATH="/home/jaime/Documentos/pulsar/PKG/pulsaros-sddm/Pulsar"
+CHROOT_THEME_PATH="/usr/share/sddm/themes/Pulsar"
 
 echo "================================================================="
-echo "  Pulsar OS - SDDM Greeter Tahoe Theme Chroot Test Launcher"
+echo "  Pulsar OS - SDDM Greeter Pulsar Theme Chroot Test Launcher"
 echo "================================================================="
 
 # If not running as root, prepare authorization and escalate via pkexec

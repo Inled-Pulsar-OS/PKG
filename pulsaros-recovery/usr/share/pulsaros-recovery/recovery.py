@@ -175,7 +175,7 @@ EXTRA_PACKAGES_ITEMS = [
     },
     {
         "id": "pulsaros-timemachine",
-        "name": "Pulsar OS Time Machine",
+        "name": "Pulsar OS Flashback Machine",
         "desc": "macOS-style incremental backups and restores.",
         "required": True,
         "arch_pkgs": ["pulsaros-timemachine"],
@@ -2774,7 +2774,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                     "This will install the full set of packages that were excluded\n"
                     "from the minimal ISO:\n\n"
                     "• Pulsar OS components (always installed): hblock, Firewall, VPN,\n"
-                    "  Cloud, Time Machine, Flydrop, Feedback, What's New, DriverMan\n"
+                    "  Cloud, Flashback Machine, Flydrop, Feedback, What's New, DriverMan\n"
                     "• Docker\n• Full firmware (GPU, audio)\n• VM guest tools\n"
                     "• Multimedia apps (VLC, Totem)\n• NVIDIA drivers\n• GNOME apps\n\n"
                     "⚠️ <b>Internet connection required</b> (WiFi or Ethernet).\n"
@@ -9570,7 +9570,7 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                 except Exception as mac_err:
                     _safe_console_print(f"Warning: Non-fatal Intel Mac driver error: {mac_err}")
 
-            # ── 6. Install Pulsar OS required/selected extra packages (Time Machine, VPN, etc.) onto /mnt ──
+            # ── 6. Install Pulsar OS required/selected extra packages (Flashback Machine, VPN, etc.) onto /mnt ──
             if not getattr(self, "is_offline_install", False):
                 try:
                     has_net_target = subprocess.run(
@@ -9591,7 +9591,7 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                                 if p not in target_pkgs:
                                     target_pkgs.append(p)
                         if target_pkgs:
-                            GLib.idle_add(self.update_progress, 0.92, "Installing Pulsar OS apps (Time Machine, etc.)...")
+                            GLib.idle_add(self.update_progress, 0.92, "Installing Pulsar OS apps (Flashback Machine, etc.)...")
                             log_msg(f"Installing Pulsar OS apps in target: {' '.join(target_pkgs)}")
                             if is_arch:
                                 res_tp = subprocess.run(
@@ -9929,7 +9929,7 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                 sddm_dir = "/mnt/etc/sddm.conf.d"
                 os.makedirs(sddm_dir, exist_ok=True)
                 sddm_theme_conf = f"{sddm_dir}/theme.conf"
-                sddm_body = "[Theme]\nCurrent=Apple.Tahoe\nCursorTheme=MacTahoe-dark\nCursorSize=24\n"
+                sddm_body = "[Theme]\nCurrent=Pulsar\nCursorTheme=MacTahoe-dark\nCursorSize=24\n"
                 with open(sddm_theme_conf, "w") as sf:
                     sf.write(sddm_body)
 

@@ -1,4 +1,10 @@
 post_upgrade() {
+    # The login theme is now called "Pulsar": migrate older configurations.
+    for f in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+        [ -f "$f" ] && sed -i 's/^Current=Apple\.Tahoe$/Current=Pulsar/' "$f" 2>/dev/null || true
+    done
+    rm -rf /usr/share/sddm/themes/Apple.Tahoe 2>/dev/null || true
+
     # Older releases of this package did not ship the ensure-user-session
     # unit, so on upgrades it must be (re)enabled explicitly.
     systemctl enable pulsaros-ensure-user-session.service 2>/dev/null || true

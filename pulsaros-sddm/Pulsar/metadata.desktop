@@ -1,6 +1,6 @@
 [SddmGreeterTheme]
-Name=Apple Tahoe
-Description=apple like style
+Name=Pulsar
+Description=Pulsar OS login theme
 Author=zayronxio
 Copyright=(c) 2025, zayronxio
 License=gpl3.0
@@ -9,5 +9,5 @@ Version=1.0
 Screenshot=screenshot.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
-Theme-Id=Apple.Tahoe
+Theme-Id=Pulsar
 QtVersion=6

@@ -1,22 +1,22 @@
 #!/bin/bash
 # ==============================================================================
-# Pulsar OS - SDDM Apple Tahoe Theme Asset Preparer
+# Pulsar OS - SDDM Login Theme Asset Preparer
 # ==============================================================================
-# Configura el tema de SDDM "Apple Tahoe" utilizando la carpeta descomprimida.
+# Configura el tema de SDDM "Pulsar" utilizando la carpeta descomprimida.
 # ==============================================================================
 
 set -e
 
 STAGE_DIR="$(realpath -m "$1")"
-THEME_SRC_DIR="$STAGE_DIR/Apple.Tahoe"
-THEMES_DEST_DIR="$STAGE_DIR/usr/share/sddm/themes/Apple.Tahoe"
+THEME_SRC_DIR="$STAGE_DIR/Pulsar"
+THEMES_DEST_DIR="$STAGE_DIR/usr/share/sddm/themes/Pulsar"
 
 if [ ! -d "$THEME_SRC_DIR" ]; then
     echo "❌ Error: No se encontró la carpeta del tema $THEME_SRC_DIR."
     exit 1
 fi
 
-echo "🎨 Copiando tema SDDM Apple.Tahoe a la ruta de instalación..."
+echo "🎨 Copiando tema SDDM Pulsar a la ruta de instalación..."
 mkdir -p "$THEMES_DEST_DIR"
 cp -r "$THEME_SRC_DIR"/* "$THEMES_DEST_DIR/"
 
@@ -33,6 +33,6 @@ fi
 # para que no se empaquete doble (evita duplicar espacio en el .deb)
 echo "🧹 Limpiando archivos fuente del staging..."
 rm -rf "$THEME_SRC_DIR"
-rm -f "$STAGE_DIR/Apple.Tahoe.tar.xz"
+rm -f "$STAGE_DIR/Pulsar.tar.xz"
 
-echo "✅ Tema SDDM Apple.Tahoe preparado con éxito."
+echo "✅ Tema SDDM Pulsar preparado con éxito."

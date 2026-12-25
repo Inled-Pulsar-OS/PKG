@@ -10,6 +10,12 @@ systemctl enable sddm.service || true
 systemctl enable pulsaros-live-autologin.service || true
 systemctl enable pulsaros-ensure-user-session.service || true
 
+# Migrar configuraciones antiguas: el tema de inicio de sesión ahora se llama "Pulsar"
+for f in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+    [ -f "$f" ] && sed -i 's/^Current=Apple\.Tahoe$/Current=Pulsar/' "$f" 2>/dev/null || true
+done
+rm -rf /usr/share/sddm/themes/Apple.Tahoe 2>/dev/null || true
+
 # Actualizar fc-cache si se instalaron fuentes del tema
 if [ -d "/usr/share/fonts/truetype/tahoe-sddm" ]; then
     echo "⚙️  Actualizando caché de tipografías del sistema..."
