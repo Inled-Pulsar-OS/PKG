@@ -11,5 +11,5 @@
   <!-- Large circle -->
   <circle cx="85" cy="68" r="28" fill="url(#pulsarGrad)"/>
   <!-- Text -->
-  <text x="135" y="76" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Cantarell', sans-serif" font-size="44" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Pulsar OS</text>
+  <text x="135" y="76" font-family="'Inter', 'Cantarell', sans-serif" font-size="44" font-weight="700" fill="#FFFFFF" letter-spacing="-1">Pulsar OS</text>
 </svg>
