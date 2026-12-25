@@ -1,6 +1,6 @@
 #!/bin/bash
 # Pulsar OS - AppInstall native front-end packager. The source lives in the appinstall repo (gui/);
-# this script finds it, builds it against the installed pulsar-uikit and compiles the translations.
+# in PKG it is the `appinstall` submodule (PKG/appinstall); this script finds it, builds it against the installed pulsar-uikit and compiles the translations.
 set -euo pipefail
 STAGE_DIR="$(realpath -m "${1:?usage: prepare-assets.sh <staging-dir>}")"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -8,7 +8,7 @@ WORK_DIR="$(mktemp -d)"
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 SRC=""
-for cand in "${APPINSTALL_SRC:-}" "$SCRIPT_DIR/../../appinstall" "$SCRIPT_DIR/../../../appinstall" "$SCRIPT_DIR/../../../../appinstall" "$HOME/Documentos/appinstall"; do
+for cand in "${APPINSTALL_SRC:-}" "$SCRIPT_DIR/../appinstall" "$SCRIPT_DIR/../../appinstall" "$SCRIPT_DIR/../../../appinstall" "$SCRIPT_DIR/../../../../appinstall" "$HOME/Documentos/appinstall"; do
     [ -n "$cand" ] && [ -f "$cand/gui/CMakeLists.txt" ] && { SRC="$(cd "$cand" && pwd)"; break; }
 done
 if [ -z "$SRC" ]; then

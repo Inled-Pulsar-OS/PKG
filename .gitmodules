@@ -31,3 +31,6 @@
 [submodule "sayri"]
 	path = sayri
 	url = git@github.com:Inled-Pulsar-OS/sayri.git
+[submodule "appinstall"]
+	path = appinstall
+	url = git@github.com:InledGroup/appinstall.git
