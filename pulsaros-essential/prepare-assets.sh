@@ -123,19 +123,9 @@ application/x-msi=pulsar-windows.desktop
 application/vnd.microsoft.portable-executable=pulsar-windows.desktop
 EOF
 
-# Configurar modprobe para preservación de VRAM en NVIDIA
-mkdir -p "$STAGE_DIR/etc/modprobe.d"
-cat <<'CONF_EOF' > "$STAGE_DIR/etc/modprobe.d/pulsaros-nvidia-hibernate.conf"
-# Pulsar OS - Preservar memoria VRAM en hibernación / suspensión
-options nvidia NVreg_PreserveVideoMemoryAllocations=1 NVreg_TemporaryFilePath=/var/tmp NVreg_DynamicPowerManagement=0x02
-CONF_EOF
-
-# Configurar systemd sleep para modo shutdown directo (ACPI S5)
-mkdir -p "$STAGE_DIR/etc/systemd/sleep.conf.d"
-cat <<'CONF_EOF' > "$STAGE_DIR/etc/systemd/sleep.conf.d/pulsaros-hibernate.conf"
-[Sleep]
-HibernateMode=shutdown
-CONF_EOF
+# NOTE: /etc/modprobe.d/pulsaros-nvidia-hibernate.conf belongs to pulsaros-global-menu and
+# /etc/systemd/sleep.conf.d/pulsaros-hibernate.conf to pulsaros-hibernate. Shipping them here too made dpkg
+# refuse to upgrade this package ("trying to overwrite ... which is also in package") and pacman abort.
 
 # Limpieza
 rm -rf "$TEMP_BUILD"
