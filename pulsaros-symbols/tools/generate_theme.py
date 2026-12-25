@@ -322,7 +322,7 @@ def needed_ionicons() -> set[str]:
     names |= {"battery-full-outline", "battery-half-outline", "battery-dead-outline", "battery-charging-outline",
               "time-outline", "globe-outline", "server-outline", "terminal-outline", "git-network-outline",
               "lock-closed-outline", "lock-open-outline", "settings-outline", "checkmark-outline", "arrow-back-outline",
-              "warning-outline", "refresh-outline", "folder-outline", "folder-open-outline", "cube-outline",
+              "warning-outline", "refresh-outline", "rocket", "chatbox-ellipses", "wifi", "folder-outline", "folder-open-outline", "cube-outline",
               "checkmark-circle-outline", "alert-circle-outline", "download-outline", "power-outline", "ellipse-outline"}
     for _ctx, key in ICONS.values():
         if key.startswith("uikit:"):
