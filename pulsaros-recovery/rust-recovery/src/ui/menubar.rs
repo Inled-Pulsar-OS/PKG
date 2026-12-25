@@ -1,6 +1,6 @@
 //! The macOS-style bar at the top: power menu, battery, network, keyboard, clock.
 use super::ctx::Shared;
-use super::icons::{create_icon_widget, get_topbar_icon_path};
+use super::icons::{create_icon_widget, get_sf_symbol_path};
 use super::task;
 use super::widgets::{button, Kind};
 use crate::backend::host::{get_battery_info, set_keyboard_layout};
@@ -108,7 +108,7 @@ fn battery() -> GtkBox {
                 } else {
                     "battery-25"
                 };
-                icon.set_from_file(Some(&get_topbar_icon_path(name)));
+                icon.set_from_file(Some(&get_sf_symbol_path(name)));
             }
             None => b.set_visible(false),
         }
@@ -260,9 +260,9 @@ fn network_menu(ctx: &Shared) -> MenuButton {
             if st.is_connected && st.conn_type == NetConnType::Ethernet {
                 icon.set_icon_name(Some("network-wired-symbolic"));
             } else if st.is_connected {
-                icon.set_from_file(Some(&get_topbar_icon_path("wifi")));
+                icon.set_from_file(Some(&get_sf_symbol_path("wifi")));
             } else {
-                icon.set_from_file(Some(&get_topbar_icon_path("wifi-off")));
+                icon.set_from_file(Some(&get_sf_symbol_path("wifi-off")));
             }
         });
     }

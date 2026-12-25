@@ -1,5 +1,5 @@
 import { cn } from "@/modules/ui/utils";
-import { Check, LockKeyhole } from "@/modules/ui/components/ionicons";
+import { Check, LockKeyhole } from "lucide-react";
 import type { WifiNetwork } from "../types";
 import { isSecured } from "../utils";
 import { SignalBars } from "./signal-bar";

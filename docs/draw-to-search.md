@@ -58,8 +58,8 @@ Lens and QR buttons. The plan is to give that tool the flow people know from mac
   swipe away to save, a button to copy.
 * **Window capture** highlights the window under the pointer with a rounded overlay.
 * **Implementation:** most of the look is CSS and layout of the existing panel (`ui._panel`, the type buttons and the
-  bottom row that the extension already re-parents). Recording uses `Shell.Screencast`, as the shell does. Icons: Ionicons
-  (MIT) once the icon set decision is made, or the symbols already in the theme; nothing is drawn after an Apple icon,
+  bottom row that the extension already re-parents). Recording uses `Shell.Screencast`, as the shell does. Icons: the symbols already in the theme;
+  nothing is drawn after an Apple icon,
   and the names in the interface are the generic ones above.
 * **Open question:** a design from the KDE "Forma" project was mentioned. Nothing of it has been read or used: its
   licence has to be checked before its code or assets are looked at, and its design is only a reference for the flow.

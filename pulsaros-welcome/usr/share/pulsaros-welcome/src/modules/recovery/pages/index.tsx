@@ -1,4 +1,4 @@
-import { Download, ArrowRight } from "@/modules/ui/components/ionicons";
+import { Download, ArrowRight } from "lucide-react";
 import { launchRecovery, closeWindow, writeSentinel } from "@/modules/core/api";
 import { t } from "@/modules/i18n";
 

@@ -2,7 +2,6 @@
 mod ctx;
 mod flows;
 mod icons;
-mod ionicons_data;
 mod menubar;
 mod pages;
 mod selftest;

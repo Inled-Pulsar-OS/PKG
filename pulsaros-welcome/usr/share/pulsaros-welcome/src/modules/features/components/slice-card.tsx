@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "@/modules/ui/components/ionicons";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/modules/ui/utils";
 import { FeatureSlide, ProviderLog } from "../types";
 

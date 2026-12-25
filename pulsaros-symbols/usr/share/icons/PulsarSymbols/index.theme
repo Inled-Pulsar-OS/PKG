@@ -1,6 +1,6 @@
 [Icon Theme]
 Name=PulsarSymbols
-Comment=Ionicons-based symbolic icon theme for Pulsar OS
+Comment=Apple SF Symbols icon theme for Pulsar OS
 Inherits=MacTahoe-blue-dark,Adwaita,hicolor
 Example=folder
 

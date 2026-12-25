@@ -1875,13 +1875,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
             if not try_set_from_file(icon_path):
                 img.set_from_icon_name("utilities-terminal")
         elif icon_name in ("wifi-symbolic", "network-wireless-symbolic"):
-            ps_wifi = "/usr/share/icons/PulsarSymbols/symbolic/status/wifi-symbolic.svg"
+            sf_wifi = "/usr/share/icons/PulsarSymbols/symbolic/status/wifi-symbolic.svg"
             display = Gdk.Display.get_default()
             theme = Gtk.IconTheme.get_for_display(display) if display else None
             if theme and theme.has_icon("wifi-symbolic"):
                 img.set_from_icon_name("wifi-symbolic")
-            elif os.path.exists(ps_wifi):
-                img.set_from_file(ps_wifi)
+            elif os.path.exists(sf_wifi):
+                img.set_from_file(sf_wifi)
             else:
                 img.set_from_icon_name("network-wireless-symbolic")
         elif icon_name.endswith("-symbolic"):

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "@/modules/ui/components/ionicons";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import fallbackFeatures from "@/assets/site.json";
 import fallbackContributors from "@/assets/contributors.json";
 import type { FeatureItem, Contributor } from "../types";

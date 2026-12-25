@@ -119,12 +119,12 @@ pub(crate) fn build(ctx: &Shared) -> gtk4::Widget {
             if st.is_connected {
                 conn_lbl.add_css_class("ok");
                 conn_lbl.set_text(&st.conn_name);
-                conn_icon.set_from_file(Some(&crate::ui::icons::get_icon_path(if st.conn_type == NetConnType::Ethernet { "ethernet" } else { "wifi" })));
+                conn_icon.set_from_file(Some(&crate::ui::icons::get_lucide_icon_path(if st.conn_type == NetConnType::Ethernet { "ethernet" } else { "wifi" })));
                 go.set_sensitive(true);
             } else {
                 conn_lbl.add_css_class("warn");
                 conn_lbl.set_text(&tr("Offline"));
-                conn_icon.set_from_file(Some(&crate::ui::icons::get_icon_path("wifi-off")));
+                conn_icon.set_from_file(Some(&crate::ui::icons::get_lucide_icon_path("wifi-off")));
                 if !is_demo_mode() {
                     go.set_sensitive(false);
                     status.set_text(&tr("No Internet connection. Connect to Wi-Fi or Ethernet first."));
