@@ -44,6 +44,7 @@ uikit::Element wifiPanel(Context& ctx);
 uikit::Element networkPanel(Context& ctx);
 uikit::Element bluetoothPanel(Context& ctx);
 uikit::Element printersPanel(Context& ctx);
+uikit::Element driversPanel(Context& ctx);
 // Devices
 uikit::Element displaysPanel(Context& ctx);
 uikit::Element soundPanel(Context& ctx);

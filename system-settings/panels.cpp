@@ -43,6 +43,7 @@ const PanelInfo kPanels[] = {
     {"keyboard", "Keyboard", "keyboard", kGray, 3, "input sources layout shortcuts repeat compose", keyboardPanel},
     {"mouse", "Mouse & Touchpad", "mouse", kGray, 3, "pointer speed scrolling natural tap click acceleration trackpad", mousePanel},
     {"printers", "Printers & Scanners", "printers", kGray, 3, "print queue cups paper default printer jobs scanners", printersPanel},
+    {"drivers", "Drivers", "system", kGray, 3, "drivers hardware firmware nvidia graphics wifi camera fingerprint missing install", driversPanel},
 
     // 4. Accounts, Search & System Preferences
     {"search", "Sayri", "search", kBlue, 4, "sayri assistant voice model llm gateway", searchPanel},
