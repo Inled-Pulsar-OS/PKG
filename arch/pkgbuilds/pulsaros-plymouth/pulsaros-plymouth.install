@@ -1,4 +1,14 @@
 post_install() {
+    # Arch's mkinitcpio plymouth hook adds /usr/share/pixmaps/archlinux-logo.png
+    # to the initramfs and fails ("file not found") when it is missing. Older
+    # Pulsar OS packages left that file removed on upgrade: restore it.
+    if [ ! -e /usr/share/pixmaps/archlinux-logo.png ]; then
+        if [ -r /usr/share/pixmaps/archlinux-logo.svg ] && command -v rsvg-convert >/dev/null 2>&1; then
+            rsvg-convert -w 256 /usr/share/pixmaps/archlinux-logo.svg -o /usr/share/pixmaps/archlinux-logo.png 2>/dev/null || true
+        fi
+        [ -e /usr/share/pixmaps/archlinux-logo.png ] || \
+            cp /usr/share/pixmaps/distributor-logo.png /usr/share/pixmaps/archlinux-logo.png 2>/dev/null || true
+    fi
     # /etc/plymouth/plymouthd.conf is owned by Arch's `plymouth` package (as a
     # backup file), so pulsaros-plymouth must NOT ship it (that is a package
     # file conflict). We configure it here instead: select the Pulsar theme and
