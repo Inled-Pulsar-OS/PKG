@@ -1046,7 +1046,7 @@ export const LockScreen = GObject.registerClass({
 
             let dateLabel = new St.Label({
                 style_class: 'pulsaros-lockscreen-date-label',
-                style: 'font-size: 28px; font-weight: 600; text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10); font-family: "Inter", "Cantarell", sans-serif; color: rgba(255, 255, 255, 0.72); text-align: center;',
+                style: 'font-size: 28px; font-weight: 600; text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10); font-family: "Open Runde", "Inter", sans-serif; color: rgba(255, 255, 255, 0.72); text-align: center;',
                 text: ''
             });
             clockBox.add_child(dateLabel);
