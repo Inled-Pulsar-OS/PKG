@@ -71,6 +71,8 @@ contains() {
 
 DEPRECATED_EXTENSIONS=(
     "macos-control-centre@pulsar.local"
+    "flydrop@pulsaros.org"
+    "wiggle@mechtifs"
     "pulsaros-spotlight-launcher@inled.es"
     "mission-control-overview@pulsar.local"
     "pulsar-island@inled.es"
