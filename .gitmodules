@@ -28,3 +28,6 @@
 [submodule "no-overview"]
 	path = no-overview
 	url = git@github.com:Inled-Pulsar-OS/no-overview.git
+[submodule "sayri"]
+	path = sayri
+	url = git@github.com:Inled-Pulsar-OS/sayri.git

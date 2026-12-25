@@ -1,1 +1,0 @@
-"""Sayri Domain Core Package."""
