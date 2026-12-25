@@ -1,187 +1,105 @@
-//! Iconos Lucide y Apple SF Symbols en PNG/SVG para PulsarOS Recovery.
+//! Iconos Ionicons (MIT) en SVG para PulsarOS Recovery (los trazados salen de ionicons_data.rs, generado por
+//! tools/gen_icons.py) y el logo de Pulsar en PNG.
 use gtk4::Image;
 use std::fs;
 use std::path::Path;
 
-const PULSAR_WHITE_SF_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/pulsar-white-sf.png");
-const SF_WIFI_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/wifi.png");
-const SF_WIFI_SLASH_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/wifi.slash.png");
-const SF_BATTERY_100_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.100percent.png");
-const SF_BATTERY_50_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.50percent.png");
-const SF_BATTERY_25_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.25percent.png");
-const SF_BATTERY_BOLT_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/battery.100percent.bolt.png");
-const SF_KEYBOARD_PNG: &[u8] = include_bytes!("../../assets/sf-symbols/keyboard.png");
+use super::ionicons_data::GLYPHS;
+
+const PULSAR_WHITE_PNG: &[u8] = include_bytes!("../../assets/pulsar-white.png");
+const ICON_DIR: &str = "/tmp/pulsar_recovery_icons";
 
 pub(crate) fn ensure_binary_icon(name: &str, data: &[u8]) -> String {
-    let dir = "/tmp/pulsar_recovery_icons";
-    let _ = fs::create_dir_all(dir);
-    let p = format!("{}/{}.png", dir, name);
+    let _ = fs::create_dir_all(ICON_DIR);
+    let p = format!("{}/{}.png", ICON_DIR, name);
     if !Path::new(&p).exists() {
         let _ = fs::write(&p, data);
     }
     p
 }
 
-pub(crate) fn get_sf_symbol_path(name: &str) -> String {
-    match name {
-        "pulsar-white-sf" | "pulsar-logo" | "pulsar" => {
-            ensure_binary_icon("pulsar-white-sf", PULSAR_WHITE_SF_PNG)
-        }
-        "wifi" | "wifi-full" | "network-wireless" => {
-            ensure_binary_icon("sf-wifi", SF_WIFI_PNG)
-        }
-        "wifi-off" | "wifi-slash" | "wifi.slash" => {
-            ensure_binary_icon("sf-wifi-slash", SF_WIFI_SLASH_PNG)
-        }
-        "battery-100" | "battery" => {
-            ensure_binary_icon("sf-battery-100", SF_BATTERY_100_PNG)
-        }
-        "battery-50" => {
-            ensure_binary_icon("sf-battery-50", SF_BATTERY_50_PNG)
-        }
-        "battery-25" => {
-            ensure_binary_icon("sf-battery-25", SF_BATTERY_25_PNG)
-        }
-        "battery-charging" | "battery-bolt" => {
-            ensure_binary_icon("sf-battery-bolt", SF_BATTERY_BOLT_PNG)
-        }
-        "keyboard" => {
-            ensure_binary_icon("sf-keyboard", SF_KEYBOARD_PNG)
-        }
-        _ => get_lucide_icon_path(name),
-    }
-}
-
-pub(crate) fn ensure_lucide_icon(name: &str, svg_data: &str) -> String {
-    let dir = "/tmp/pulsar_recovery_icons";
-    let _ = fs::create_dir_all(dir);
-    let p = format!("{}/{}.svg", dir, name);
+pub(crate) fn ensure_svg_icon(name: &str, svg_data: &str) -> String {
+    let _ = fs::create_dir_all(ICON_DIR);
+    let p = format!("{}/{}.svg", ICON_DIR, name);
     if !Path::new(&p).exists() {
         let _ = fs::write(&p, svg_data);
     }
     p
 }
 
-pub(crate) fn get_lucide_icon_path(name: &str) -> String {
-    match name {
-        "pulsar-logo" | "pulsar" => ensure_lucide_icon(
-            "pulsar-logo",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="#38bdf8"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>"##,
-        ),
-        "battery" => ensure_lucide_icon(
-            "battery",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/><rect x="4" y="9" width="10" height="6" fill="#34d399" rx="1"/></svg>"##,
-        ),
-        "battery-charging" => ensure_lucide_icon(
-            "battery-charging",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7-3 5h4l-1 5 5-6h-4l2-4Z" fill="#34d399"/><rect width="16" height="10" x="2" y="7" rx="2" ry="2"/><line x1="22" x2="22" y1="11" y2="13"/></svg>"##,
-        ),
-        "restore" | "timemachine" | "rotate-ccw" => ensure_lucide_icon(
-            "restore",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>"##,
-        ),
-        "usb" | "flash-drive" => ensure_lucide_icon(
-            "usb",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5"/><path d="m21 3-3 1 2 2Z"/><path d="M9.26 7.68 5 12l2 5"/><path d="m10 14 5 2 3.5-3.5"/><circle cx="17" cy="17" r="1"/><circle cx="12" cy="12" r="1"/></svg>"##,
-        ),
-        "safari" | "globe" | "internet" => ensure_lucide_icon(
-            "globe",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>"##,
-        ),
-        "disk" | "hard-drive" | "drive-harddisk" => ensure_lucide_icon(
-            "hard-drive",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>"##,
-        ),
-        "terminal" => ensure_lucide_icon(
-            "terminal",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>"##,
-        ),
-        "wifi" | "wifi-full" | "network-wireless" => ensure_lucide_icon(
-            "wifi",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>"##,
-        ),
-        "wifi-low" => ensure_lucide_icon(
-            "wifi-low",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>"##,
-        ),
-        "wifi-off" => ensure_lucide_icon(
-            "wifi-off",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="22" y1="2" y2="22"/><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/></svg>"##,
-        ),
-        "ethernet" | "network-wired" | "cable" => ensure_lucide_icon(
-            "ethernet",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="14" x="4" y="4" rx="2"/><rect width="6" height="4" x="9" y="18"/><path d="M9 14v4"/><path d="M15 14v4"/></svg>"##,
-        ),
-        "lock" => ensure_lucide_icon(
-            "lock",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>"##,
-        ),
-        "keyboard" => ensure_lucide_icon(
-            "keyboard",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.001"/><path d="M10 8h.001"/><path d="M14 8h.001"/><path d="M18 8h.001"/><path d="M6 12h.001"/><path d="M18 12h.001"/><path d="M10 12h4"/><path d="M6 16h.001"/><path d="M10 16h.001"/><path d="M14 16h.001"/><path d="M18 16h.001"/></svg>"##,
-        ),
-        "unlock" => ensure_lucide_icon(
-            "unlock",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>"##,
-        ),
-        "settings" | "sliders" => ensure_lucide_icon(
-            "settings",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>"##,
-        ),
-        "check" => ensure_lucide_icon(
-            "check",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>"##,
-        ),
-        "arrow-left" => ensure_lucide_icon(
-            "arrow-left",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" x2="5" y1="12" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>"##,
-        ),
-        "alert-triangle" => ensure_lucide_icon(
-            "alert-triangle",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>"##,
-        ),
-        "refresh" | "refresh-cw" => ensure_lucide_icon(
-            "refresh",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>"##,
-        ),
-        "folder" => ensure_lucide_icon(
-            "folder",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>"##,
-        ),
-        "folder-up" => ensure_lucide_icon(
-            "folder-up",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="m12 10 3 3m-3-3-3 3m3-3v6"/></svg>"##,
-        ),
-        "package" | "box" => ensure_lucide_icon(
-            "package",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>"##,
-        ),
-        "complete" | "check-circle" => ensure_lucide_icon(
-            "complete",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#22c55e" stroke-width="2" fill="#22c55e" fill-opacity="0.15"/><path d="m9 12 2 2 4-4" stroke="#22c55e" stroke-width="2.5"/></svg>"##,
-        ),
-        "error" | "alert-circle" => ensure_lucide_icon(
-            "error",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>"##,
-        ),
-        "progress" => ensure_lucide_icon(
-            "progress",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>"##,
-        ),
-        "restart" => ensure_lucide_icon(
-            "restart",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>"##,
-        ),
-        "shutdown" | "power" => ensure_lucide_icon(
-            "power",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>"##,
-        ),
-        _ => ensure_lucide_icon(
-            "generic",
-            r##"<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>"##,
-        ),
+/// A filled Ionicons glyph centred in a square canvas of `size` px, painted in `color`.
+fn glyph_svg(glyph: &str, size: u32, color: &str) -> Option<String> {
+    let (_, w, h, d) = GLYPHS.iter().find(|g| g.0 == glyph)?;
+    let m = w.max(*h) * 1.12;
+    Some(format!(
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="{:.3} {:.3} {:.3} {:.3}"><path fill="{color}" fill-rule="evenodd" d="{d}"/></svg>"##,
+        (w - m) / 2.0,
+        (h - m) / 2.0,
+        m,
+        m
+    ))
+}
+
+fn glyph_icon(file: &str, glyph: &str, size: u32, color: &str) -> String {
+    match glyph_svg(glyph, size, color) {
+        Some(svg) => ensure_svg_icon(file, &svg),
+        None => String::new(),
     }
 }
+
+/// White icons for the top bar (battery, Wi-Fi, keyboard) and the logo.
+pub(crate) fn get_topbar_icon_path(name: &str) -> String {
+    match name {
+        "pulsar-white" | "pulsar-white-sf" | "pulsar-logo" | "pulsar" => ensure_binary_icon("pulsar-white", PULSAR_WHITE_PNG),
+        "wifi" | "wifi-full" | "network-wireless" => glyph_icon("top-wifi", "wifi", 24, "#ffffff"),
+        "wifi-off" | "wifi-slash" | "wifi.slash" => glyph_icon("top-wifi-off", "wifi-off", 24, "#ffffff"),
+        "battery-100" | "battery" => glyph_icon("top-battery-100", "battery", 24, "#ffffff"),
+        "battery-50" => glyph_icon("top-battery-50", "battery-half", 24, "#ffffff"),
+        "battery-25" => glyph_icon("top-battery-25", "battery-low", 24, "#ffffff"),
+        "battery-charging" | "battery-bolt" => glyph_icon("top-battery-bolt", "battery-charging", 24, "#ffffff"),
+        "keyboard" => glyph_icon("top-keyboard", "keyboard", 24, "#ffffff"),
+        _ => get_icon_path(name),
+    }
+}
+
+pub(crate) fn get_icon_path(name: &str) -> String {
+    match name {
+        "pulsar-logo" | "pulsar" => ensure_svg_icon(
+            "pulsar-logo",
+            LOGO_SVG,
+        ),
+        "battery" => glyph_icon("battery", "battery", 22, "#ffffff"),
+        "battery-charging" => glyph_icon("battery-charging", "battery-charging", 22, "#34d399"),
+        "restore" | "timemachine" | "rotate-ccw" => glyph_icon("restore", "restore", 48, "#38bdf8"),
+        "usb" | "flash-drive" => glyph_icon("usb", "usb", 48, "#34d399"),
+        "safari" | "globe" | "internet" => glyph_icon("globe", "globe", 48, "#60a5fa"),
+        "disk" | "hard-drive" | "drive-harddisk" => glyph_icon("hard-drive", "hard-drive", 48, "#a78bfa"),
+        "terminal" => glyph_icon("terminal", "terminal", 48, "#4ade80"),
+        "wifi" | "wifi-full" | "network-wireless" => glyph_icon("wifi", "wifi", 24, "#38bdf8"),
+        "wifi-low" => glyph_icon("wifi-low", "wifi-low", 24, "#f59e0b"),
+        "wifi-off" => glyph_icon("wifi-off", "wifi-off", 24, "#94a3b8"),
+        "ethernet" | "network-wired" | "cable" => glyph_icon("ethernet", "ethernet", 24, "#34d399"),
+        "lock" => glyph_icon("lock", "lock", 20, "#94a3b8"),
+        "keyboard" => glyph_icon("keyboard", "keyboard", 20, "#ffffff"),
+        "unlock" => glyph_icon("unlock", "unlock", 20, "#94a3b8"),
+        "settings" | "sliders" => glyph_icon("settings", "settings", 20, "#ffffff"),
+        "check" => glyph_icon("check", "check", 20, "#22c55e"),
+        "arrow-left" => glyph_icon("arrow-left", "arrow-left", 20, "#ffffff"),
+        "alert-triangle" => glyph_icon("alert-triangle", "alert-triangle", 20, "#f59e0b"),
+        "refresh" | "refresh-cw" => glyph_icon("refresh", "refresh", 20, "#ffffff"),
+        "folder" => glyph_icon("folder", "folder", 20, "#60a5fa"),
+        "folder-up" => glyph_icon("folder-up", "folder-up", 20, "#f59e0b"),
+        "package" | "box" => glyph_icon("package", "package", 20, "#34d399"),
+        "complete" | "check-circle" => glyph_icon("complete", "complete", 72, "#22c55e"),
+        "error" | "alert-circle" => glyph_icon("error", "error", 56, "#ef4444"),
+        "progress" => glyph_icon("progress", "progress", 56, "#38bdf8"),
+        "restart" => glyph_icon("restart", "refresh", 20, "#ffffff"),
+        "shutdown" | "power" => glyph_icon("power", "power", 20, "#ffffff"),
+        _ => glyph_icon("generic", "generic", 48, "#94a3b8"),
+    }
+}
+
+const LOGO_SVG: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="#38bdf8"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>"##;
 
 pub(crate) fn create_icon_widget(file_path: &str, fallback_icon_name: &str, size: i32) -> Image {
     if !file_path.is_empty() && Path::new(file_path).exists() {
@@ -189,7 +107,7 @@ pub(crate) fn create_icon_widget(file_path: &str, fallback_icon_name: &str, size
         img.set_pixel_size(size);
         img
     } else {
-        let icon_p = if fallback_icon_name.starts_with("sf-")
+        let icon_p = if fallback_icon_name.starts_with("top-")
             || fallback_icon_name == "pulsar-white-sf"
             || fallback_icon_name == "pulsar-logo"
             || fallback_icon_name == "pulsar"
@@ -197,9 +115,9 @@ pub(crate) fn create_icon_widget(file_path: &str, fallback_icon_name: &str, size
             || fallback_icon_name.starts_with("battery")
             || fallback_icon_name.starts_with("wifi")
         {
-            get_sf_symbol_path(fallback_icon_name)
+            get_topbar_icon_path(fallback_icon_name)
         } else {
-            get_lucide_icon_path(fallback_icon_name)
+            get_icon_path(fallback_icon_name)
         };
         let img = Image::from_file(&icon_p);
         img.set_pixel_size(size);

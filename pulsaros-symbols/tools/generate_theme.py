@@ -318,6 +318,12 @@ def needed_ionicons() -> set[str]:
     names = {"wifi-outline", "volume-high", "volume-medium", "volume-low", "volume-mute", "volume-off", "tv-outline",
              "copy-outline", "moon", "play", "pause", "play-forward", "play-back", "scan-outline", "browsers-outline",
              "partly-sunny-outline", "sunny-outline", "sunny", "contrast-outline", "options-outline"}
+    # also used by pulsaros-recovery/rust-recovery/tools/gen_icons.py
+    names |= {"battery-full-outline", "battery-half-outline", "battery-dead-outline", "battery-charging-outline",
+              "time-outline", "globe-outline", "server-outline", "terminal-outline", "git-network-outline",
+              "lock-closed-outline", "lock-open-outline", "settings-outline", "checkmark-outline", "arrow-back-outline",
+              "warning-outline", "refresh-outline", "folder-outline", "folder-open-outline", "cube-outline",
+              "checkmark-circle-outline", "alert-circle-outline", "download-outline", "power-outline", "ellipse-outline"}
     for _ctx, key in ICONS.values():
         if key.startswith("uikit:"):
             c = uikit_icons.CUSTOM[key[len("uikit:"):]]
