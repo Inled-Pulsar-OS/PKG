@@ -48,8 +48,8 @@ CONF
     mkdir -p "$STAGE_DIR/usr/share/xdg-desktop-portal"
     install -Dm644 "$SCRIPT_DIR/portal/portals.conf" \
         "$STAGE_DIR/usr/share/xdg-desktop-portal/pulsar-portals.conf"
-    install -Dm644 "$STAGE_DIR/etc/xdg/xdg-desktop-portal/gnome-portals.conf" \
-        "$STAGE_DIR/usr/share/xdg-desktop-portal/gnome-portals.conf"
+    # /usr/share/xdg-desktop-portal/gnome-portals.conf belongs to gnome-session: only
+    # the /etc copy (higher priority) is shipped, so upgrades have no file conflict.
 fi
 
 # Environment variables for GTK / Chrome / Electron to use portal file chooser
