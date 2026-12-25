@@ -32,7 +32,7 @@ All drawing goes through `Painter` (`<uikit/painter.hpp>`), valid only during a 
 | Shadows | `drawShadow(r, radius, color, blur, offset, spread, exterior)` |
 | Glass | `drawMaterial(r, radii, Material)` or with a custom `MaterialStyle` (see [Liquid Glass](liquid-glass.md)) |
 | Images | `drawImage(r, ImageData, radii, opacity, source)`, `drawVideo(r, VideoTexture)` |
-| Icons | `drawIcon(Icon, r, color)` (SF Symbols, tinted) |
+| Icons | `drawIcon(Icon, r, color)` (Lucide, tinted) |
 | Text | `drawText(text, baseline, font, color)` one line at a baseline; `drawText(text, rect, font, color, TextAlign)` vertically centred in `rect`; `measureText(text, font)` |
 | State | `pushClip(rect, radius)` / `popClip()`, `pushOpacity` / `popOpacity` |
 | Focus | `drawFocusRing(r, radii, progress)` |

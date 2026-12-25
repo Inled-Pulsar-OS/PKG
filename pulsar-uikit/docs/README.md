@@ -21,7 +21,7 @@ for people who want to **write apps with it**. Every code sample in these pages 
 | [Animation](animation.md) | `Animated<T>`, transitions, curves |
 | [Custom drawing and widgets](drawing.md) | `Canvas`, `Painter`, writing your own `Widget` |
 | [Liquid Glass](liquid-glass.md) | Materials, the lens model, switching glass on and off |
-| [Icons](icons.md) | Built-in SF Symbols, application icons, themed icons |
+| [Icons](icons.md) | Built-in Lucide icons, application icons, themed icons |
 | [Media](media.md) | `AudioOutput`, `VideoTexture`, `MediaPlayer` |
 | [Translating your app](translating.md) | gettext catalogues, `i18n::tr`, plurals, how widgets translate by themselves |
 | [App identity](app-identity.md) | App id, `.desktop` file and icon: how the dock recognises your app |
@@ -46,6 +46,6 @@ Run `uikit-gallery` (built with `-DUIKIT_BUILD_APPS=ON`) to see every component 
 
 `libuikit` is derived from the Forma / Mayonnaise C++ UI toolkit and stays under **GPL-3.0** (see
 [`../LICENSE.txt`](../LICENSE.txt) and [`../NOTICE`](../NOTICE)). Linking your application against it makes your
-application subject to the GPL-3.0 (or a compatible licence). The built-in icons are SF Symbols, which are
-Apple's: read the note in `NOTICE` before you redistribute them. The licence of this documentation text is
+application subject to the GPL-3.0 (or a compatible licence). The built-in icons are [Lucide](https://lucide.dev)
+(ISC licence): keep the notice in `NOTICE` and `third_party/lucide/LICENSE` when you redistribute. The licence of this documentation text is
 **TBD by the maintainer**.

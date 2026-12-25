@@ -1,4 +1,4 @@
-// Icons are SF Symbols: vector outlines (generated into sf_symbols_data.inc by tools/gen_sf_symbols.py) rasterised
+// Icons are Lucide (ISC): vector outlines (generated into lucide_icons_data.inc by tools/gen_lucide_icons.py) rasterised
 // once per (icon, pixel size) into an alpha mask and drawn tinted with the requested colour.
 #include <algorithm>
 #include <cmath>
@@ -21,7 +21,7 @@ struct SymbolDef {
 };
 
 const SymbolDef kSymbols[] = {
-#include "sf_symbols_data.inc"
+#include "lucide_icons_data.inc"
 };
 
 const SymbolDef* find(Icon icon) {

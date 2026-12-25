@@ -9,6 +9,6 @@ Recommends: libvulkan1
 Description: Language-agnostic declarative UI runtime for Pulsar OS.
  PulsarUI brings the SwiftUI programming model to Pulsar OS without requiring
  Swift: apps describe a view tree as newline-delimited JSON and the native
- runtime renders it with uikit's Liquid Glass widgets, fonts and SF Symbols.
+ runtime renders it with uikit's Liquid Glass widgets, fonts and Lucide icons.
  Includes the language-agnostic protocol documentation and a reference Python
  SDK. Any language can drive the same runtime.

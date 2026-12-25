@@ -495,7 +495,7 @@ void CalculatorView::drawLabel(Painter& p, const Label& l, const Rect& r, const 
 }
 
 void CalculatorView::drawGlyph(Painter& p, const Pad& k, const Rect& r, const Color& color) const {
-    // Operator glyphs are SF Symbols from the toolkit, so they match the system's symbols at any size.
+    // Operator glyphs are uikit icons (Lucide), so they match the system's symbols at any size.
     const Point o = r.center();
     const float side = r.height * 0.42f;
     const Rect box{o.x - side * 0.5f, o.y - side * 0.5f, side, side};

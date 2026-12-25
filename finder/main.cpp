@@ -2459,25 +2459,14 @@ int main(int argc, char** argv) {
         actionMenu.setItems(std::move(items));
     };
     // Sidebar ----------------------------------------------------------------------------------------------
-    auto withPlaceArt = [](SidebarItem item) {
-        PlaceArt art = placeArt(item.id);
-        item.image = std::move(art.normal);
-        item.imageSelected = std::move(art.selected);
-        return item;
-    };
-    auto withIconArt = [](SidebarItem item) {
-        PlaceArt art = placeArtForIcon(item.icon);
-        item.image = std::move(art.normal);
-        item.imageSelected = std::move(art.selected);
-        return item;
-    };
+    // Sidebar glyphs are the uikit::Icon vector icons (Lucide), tinted by the sidebar itself.
     rebuildSidebar = [&] {
         std::vector<SidebarItem> items{SidebarItem::header(tr("Favorites"))};
         std::vector<SidebarItem> favoriteItems;
-        favoriteItems.push_back(withIconArt(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications"))));
-        for (const auto& f : favorites) favoriteItems.push_back(withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title)));
+        favoriteItems.push_back(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications")));
+        for (const auto& f : favorites) favoriteItems.push_back(SidebarItem(f.path, placeIcon(f.path), f.title));
         for (const auto& f : customFavorites) {
-            SidebarItem item = withPlaceArt(SidebarItem(f.path, placeIcon(f.path), f.title));
+            SidebarItem item = SidebarItem(f.path, placeIcon(f.path), f.title);
             item.actionIcon = Icon::Minus;
             favoriteItems.push_back(std::move(item));
         }
@@ -2485,12 +2474,12 @@ int main(int argc, char** argv) {
 
         items.push_back(SidebarItem::header(tr("Locations")));
         std::vector<SidebarItem> locationItems;
-        locationItems.push_back(withIconArt(SidebarItem("/", Icon::Display, tr("Computer"))));
+        locationItems.push_back(SidebarItem("/", Icon::Display, tr("Computer")));
         for (const auto& v : mountedVolumes()) {
             if (std::none_of(devices.begin(), devices.end(), [&](const auto& d) { return d.mountPoint == v.mountPoint; }))
-                locationItems.push_back(withPlaceArt(SidebarItem(v.mountPoint, Icon::HardDrive, v.name)));
+                locationItems.push_back(SidebarItem(v.mountPoint, Icon::HardDrive, v.name));
         }
-        locationItems.push_back(withPlaceArt(SidebarItem(trashFilesDirectory(), Icon::Trash, tr("Trash"))));
+        locationItems.push_back(SidebarItem(trashFilesDirectory(), Icon::Trash, tr("Trash")));
         for (auto& item : applySidebarOrder("locations", std::move(locationItems))) items.push_back(std::move(item));
 
         const DeviceVolume* active = nullptr;
@@ -2500,9 +2489,6 @@ int main(int argc, char** argv) {
             if (!v.visible()) continue;
             const Icon volumeIcon = v.external ? Icon::UsbDrive : Icon::HardDrive;
             SidebarItem item(v.id, volumeIcon, v.name);
-            PlaceArt volumeArt = placeArtForIcon(volumeIcon);
-            item.image = std::move(volumeArt.normal);
-            item.imageSelected = std::move(volumeArt.selected);
             item.busy = diskBusy && active && sameDevice(*active, v);
             const std::string capacity = v.size ? formatSize(v.size) + " · " : "";
             item.subtitle = item.busy ? (diskStatus.find("Mount") != std::string::npos ? tr("Mounting…") : tr("Ejecting…")) : capacity + (v.mountPoint.empty() ? tr("Not mounted") :

@@ -19,7 +19,7 @@ struct SidebarItem {
     std::string id;
     std::string title;
     Icon icon = Icon::None;
-    /// Optional artwork (typically a tinted SF Symbol) drawn instead of the vector icon.
+    /// Optional artwork (typically a tinted themed icon) drawn instead of the vector icon.
     std::shared_ptr<ImageData> image;
     /// Variant drawn on the accent selection (white). Falls back to `image`.
     std::shared_ptr<ImageData> imageSelected;

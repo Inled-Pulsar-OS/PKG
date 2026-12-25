@@ -4,7 +4,8 @@
 
 namespace uikit {
 
-/// Built-in icons: SF Symbols (vector outlines, see tools/gen_sf_symbols.py), rasterised per size and tinted by the caller.
+/// Built-in icons: Lucide (ISC) glyphs as vector outlines (see tools/gen_lucide_icons.py), rasterised per size and tinted by the caller.
+/// The enumerator names are the stable API; the artwork behind them can change without recompiling applications.
 enum class Icon : std::uint16_t {
     None,
     Checkmark, Xmark, Plus, Minus, Ellipsis,
@@ -19,7 +20,7 @@ enum class Icon : std::uint16_t {
     Mouse, Accessibility, Network, Windows, Hourglass, Shield, Printer, Sparkles, Captions, Library,
     Shuffle, RepeatOne, Album, UsbDrive,
     Multiply, Divide, Equal, PlusMinus, DeleteLeft, Function,
-    // Filled variants, as used by the macOS System Settings sidebar.
+    // Sidebar / settings variants (Lucide has no filled set: most of these draw the outline).
     GearFill, BellBadgeFill, SpeakerWave3Fill, AppearanceHalf, Dock, SunFill, HandFill, KeyboardFill, MouseFill,
     PrinterFill, People, ClockFill, GridFill, Power, PersonCircleFill,
 };

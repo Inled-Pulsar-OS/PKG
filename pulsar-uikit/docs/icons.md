@@ -4,9 +4,11 @@ Program that draws all of them: [`examples/icons.cpp`](examples/icons.cpp).
 
 ## Built-in icons (`uikit::Icon`)
 
-`enum class Icon` (`<uikit/icon.hpp>`) is a list of **SF Symbols** compiled into the library as vector outlines. They
+`enum class Icon` (`<uikit/icon.hpp>`) is a list of **[Lucide](https://lucide.dev)** icons (ISC licence) compiled into the library as vector outlines. They
 are rasterised once per pixel size into an alpha mask and drawn tinted, so they follow the theme and stay crisp on
-HiDPI. Weight is regular only.
+HiDPI. Lucide is a uniform 2 px round-stroke set on a 24 px grid; weight is fixed (the `weight` argument of
+`drawIcon` is ignored). Lucide has no filled set, so the `...Fill` enumerators draw the outline icon (play, pause,
+skip, rewind, forward, eject and `HeartFill` are filled by the generator).
 
 ```cpp
 Button(Icon::Plus, "New")                         // icon + title
@@ -25,11 +27,13 @@ painter.drawIcon(Icon::Star, rect, theme().colors.orange);
 | Media | `Play Pause SkipBack SkipForward Backward Forward Expand Contract Repeat RepeatOne Shuffle ZoomIn ZoomOut` |
 | Shapes | `Square Circle` |
 
-`Icon::None` means "no icon". Using an icon that is not in the list: add it to `icon.hpp`, to the table in
-`tools/gen_sf_symbols.py`, and regenerate `src/widgets/sf_symbols_data.inc` (maintainers; see [services](services.md)).
+`Icon::None` means "no icon". Using an icon that is not in the list: add it to `icon.hpp`, to the `MAP` table in
+`tools/gen_lucide_icons.py`, and regenerate `src/widgets/lucide_icons_data.inc` (maintainers; see
+[services](services.md)).
 
-SF Symbols are Apple's artwork; check Apple's SF Symbols licence (see `NOTICE`) before redistributing builds that
-include them outside Pulsar OS.
+The artwork is Lucide (ISC licence, Copyright Lucide Icons and Contributors; a few icons derive from Feather, MIT).
+The licence texts are in `third_party/lucide/LICENSE` and the attribution is in `NOTICE`: keep them when you
+redistribute a build.
 
 ## Application and themed icons (`<uikit/app_icons.hpp>`)
 

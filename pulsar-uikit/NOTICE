@@ -13,6 +13,7 @@ Bundled third-party components keep their own licences:
   third_party/mygo/                see third_party/mygo/LICENSE and NOTICE
 
 Icons
-  uikit::Icon glyphs are SF Symbols, taken as vector (SVG) exports from the open repository
-  https://github.com/001ProMax/SF-Symbol (commit ce617cfd9307067627789fda3a9900af5598b0fe) and compiled into
-  src/widgets/sf_symbols_data.inc by tools/gen_sf_symbols.py. SF Symbols are Apple's; see Apple's SF Symbols licence.
+  uikit::Icon glyphs are Lucide icons (https://lucide.dev, lucide-static 1.96.0), licensed under the ISC licence
+  (Copyright (c) 2026 Lucide Icons and Contributors; the icons derived from Feather are MIT, Copyright (c) 2013-present
+  Cole Bemis). The source SVGs and the licence texts are in third_party/lucide/ and the glyph outlines are compiled
+  into src/widgets/lucide_icons_data.inc by tools/gen_lucide_icons.py. Redistributions must keep that notice.
