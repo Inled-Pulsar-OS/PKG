@@ -38,9 +38,8 @@ mkdir -p "$STAGE_DIR/etc/network"
 cat <<EOF > "$STAGE_DIR/etc/network/interfaces"
 auto lo
 iface lo inet loopback
-
-auto eth0
-iface eth0 inet dhcp
+# Ethernet/Wi-Fi are managed by NetworkManager. A hard-coded "eth0" made networking.service fail on every
+# machine whose NIC is not called eth0 (ens3, enp0s1...).
 EOF
 
 # ==============================================================================

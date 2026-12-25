@@ -533,6 +533,9 @@ def get_readable_locale_name(loc):
 def get_all_keymaps():
     out = subprocess.check_output(["localectl", "list-x11-keymap-layouts"], text=True)
     layouts = [line.strip() for line in out.split("\n") if line.strip()]
+    # "custom" is a placeholder for a user-written ~/.config/xkb/symbols/custom: picking it on a fresh install
+    # leaves gnome-shell without a keymap ("Couldn't find file symbols/custom"), so keep only layouts that exist.
+    layouts = [l for l in layouts if l != "custom"]
     if not layouts:
         raise ValueError("No keyboard layouts returned by localectl.")
     return sorted(list(set(layouts)))

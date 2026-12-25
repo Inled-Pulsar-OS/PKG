@@ -1,12 +1,14 @@
 #!/bin/sh
 set -e
-SVC=/usr/share/dbus-1/services/org.gnome.Shell.Extensions.service
 case "$1" in
     remove|purge)
-        rm -f "$SVC"
-        if dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
-            dpkg-divert --package pulsaros-gtk-jelly --remove --rename "$SVC"
-        fi
+        for n in Extensions Screencast; do
+            case "$n" in ScreenSaver) SVC=/usr/share/dbus-1/services/org.gnome.ScreenSaver.service ;; *) SVC=/usr/share/dbus-1/services/org.gnome.Shell.$n.service ;; esac
+            if dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
+                rm -f "$SVC"
+                dpkg-divert --package pulsaros-gtk-jelly --remove --rename "$SVC"
+            fi
+        done
         ;;
 esac
 exit 0

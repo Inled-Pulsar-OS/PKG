@@ -68,26 +68,9 @@ Rectangle {
         id: users
     }
 
-    // Inactivity timer: suspend machine after 60s of inactivity on SDDM greeter
-    Timer {
-        id: sddmInactivityTimer
-        interval: 60000 // 60s
-        running: true
-        repeat: false
-        onTriggered: {
-            if (typeof sddm !== "undefined" && sddm.canSuspend) {
-                fadeToBlack(function() { sddm.suspend() }, true)
-            }
-        }
-    }
-
-    function resetInactivity() {
-        if (sddmInactivityTimer.running) {
-            sddmInactivityTimer.restart();
-        } else {
-            sddmInactivityTimer.start();
-        }
-    }
+    // The greeter never suspends the machine by itself: a login screen that goes to sleep after a minute
+    // breaks installs, live sessions, VMs and remote setups (the display does not come back). The Suspend
+    // button of the power menu still works.
 
     function determinateNewIndex() {
         for (var j = 0; j < qmlUserModel.count; j++) {
@@ -227,17 +210,6 @@ Rectangle {
     Item {
         id: wallpaperContainer
         anchors.fill: parent
-
-        MouseArea {
-            anchors.fill: parent
-            hoverEnabled: true
-            propagateComposedEvents: true
-            onPositionChanged: resetInactivity()
-            onPressed: (mouse) => {
-                resetInactivity()
-                mouse.accepted = false
-            }
-        }
 
         Image {
             id: wallpaper

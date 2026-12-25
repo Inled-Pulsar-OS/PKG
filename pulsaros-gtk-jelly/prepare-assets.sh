@@ -417,6 +417,16 @@ export LD_LIBRARY_PATH="/usr/lib/gtk-jelly${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 EOF
 chmod 644 "$STAGE_DIR/etc/profile.d/gtk-jelly.sh"
 
+# The GNOME portal backend is built against the distribution GTK/libadwaita. With the patched libgtk-4 forced
+# by LD_LIBRARY_PATH it crashes (SEGV in g_param_spec_enum on Debian 13), and every app that reads settings
+# through the portal then waits for the 25 s D-Bus timeout. It must run with the stock libraries.
+mkdir -p "$STAGE_DIR/usr/lib/systemd/user/xdg-desktop-portal-gnome.service.d"
+cat <<'EOF2' > "$STAGE_DIR/usr/lib/systemd/user/xdg-desktop-portal-gnome.service.d/10-pulsaros-gtk-jelly.conf"
+[Service]
+UnsetEnvironment=LD_LIBRARY_PATH
+EOF2
+chmod 644 "$STAGE_DIR/usr/lib/systemd/user/xdg-desktop-portal-gnome.service.d/10-pulsaros-gtk-jelly.conf"
+
 # Clean up any source files copied into staging by package-and-deploy.sh
 rm -rf "$STAGE_DIR/css" "$STAGE_DIR/gtk-jelly-${VER}.patch" "$STAGE_DIR/prepare-assets.sh"
 

@@ -1,14 +1,19 @@
 #!/bin/sh
 set -e
-# GNOME Shell 48 (Debian 13) runs org.gnome.Shell.Extensions as a GTK3 gjs service. The session-wide
-# LD_LIBRARY_PATH=/usr/lib/gtk-jelly (patched libgtk-4) breaks GTK3 gjs modules there, so
-# `gnome-extensions` stops working. We divert the stock service file and ship one that unsets it.
-SVC=/usr/share/dbus-1/services/org.gnome.Shell.Extensions.service
+# GNOME Shell 48 (Debian 13) runs several GNOME services as gjs programs that load GTK 4 through
+# gobject-introspection (typelibs of the stock GTK 4.18). The session-wide LD_LIBRARY_PATH=/usr/lib/gtk-jelly
+# (patched libgtk-4 4.24) breaks them ("Unsupported type (null)" in Gtk.js): the Screencast service dies, and
+# org.gnome.Shell.Extensions takes 25 s (D-Bus timeout) to start, so `gnome-extensions list` returns nothing.
+# We divert the stock D-Bus service files and ship ones that unset the variable (see postinst).
 case "$1" in
     install|upgrade)
-        if ! dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
-            dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$SVC.distrib" "$SVC"
-        fi
+        for n in Extensions Screencast; do
+            case "$n" in ScreenSaver) SVC=/usr/share/dbus-1/services/org.gnome.ScreenSaver.service ;; *) SVC=/usr/share/dbus-1/services/org.gnome.Shell.$n.service ;; esac
+            [ -f "$SVC" ] || [ -f "$SVC.distrib" ] || continue
+            if ! dpkg-divert --list "$SVC" | grep -q pulsaros-gtk-jelly; then
+                dpkg-divert --package pulsaros-gtk-jelly --add --rename --divert "$SVC.distrib" "$SVC"
+            fi
+        done
         ;;
 esac
 exit 0
