@@ -11,9 +11,8 @@ project, GPL-2.0-or-later (some of the symbolic icons are also available under C
 upstream; see the upstream repository for the per-file licence).
 
 icons/svg/wifi.svg is the Wi-Fi glyph of the PulsarSymbols icon theme (package pulsaros-symbols, name
-network-wireless-symbolic), which is what Pulsar OS shows for the Wi-Fi panel in gnome-control-center.
-That theme is traced from Apple's SF Symbols glyph set (see pulsaros-symbols/README.md); check that this
-is acceptable for redistribution before publishing the package.
+network-wireless-symbolic), which is what Pulsar OS shows for the Wi-Fi panel. It is drawn from Ionicons
+(MIT licence, Copyright (c) 2015-present Ionic; see pulsaros-symbols/third_party/ionicons/LICENSE).
 
 The tile colours follow the Pulsar OS stylesheet of gnome-control-center (pulsar.css, .pulsar-icon-*).
 

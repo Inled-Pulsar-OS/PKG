@@ -1,227 +1,220 @@
 #!/usr/bin/env python3
-"""Build the PulsarSymbols icon theme from the SF Symbols glyph set.
+"""Build the PulsarSymbols icon theme from Ionicons (MIT licence).
 
-The upstream sf-symbols-online project ships the symbols as small monochrome
-PNGs. GTK and GNOME Shell only recolour *symbolic SVG* icons, so this script
-traces each bitmap into a clean SVG path (Pillow only, no external tracer),
-then maps the Linux/XDesktop icon names used by Pulsar OS to the symbols.
+GTK and GNOME Shell only recolour *symbolic SVG* icons (fills), so every Ionicons drawing is converted to a filled
+outline (strokes become polygons, see ../../pulsar-uikit/tools/ionicons_geom.py) and written as a 16x16 symbolic SVG.
+Each freedesktop icon name used by Pulsar OS is mapped to one Ionicons drawing (ICONS below):
 
-It also installs the two application icons that are part of the theme: the
-macOS Finder face and the MacTahoe Settings gear. Both are rendered at every
-fixed freedesktop size and as scalable SVGs.
+  "ionicon-name"      one Ionicons file (plain name = filled, "-outline" = outline), vendored in third_party/ionicons
+  "uikit:<Icon>"      a composition from pulsar-uikit/tools/gen_ionicons.py (sidebar, columns, keyboard, zoom...)
+  "local:<name>"      a composition defined in LOCAL below (alignment, text styles, wifi off)
 
-Usage:
-  generate_theme.py --sf-glyphs /path/to/sf-symbols-online/glyphs \
-                    --stage /path/to/staging
+Nothing here is derived from Apple's SF Symbols. Offline and reproducible:
+
+    python3 -m venv /tmp/v && /tmp/v/bin/pip install shapely svgelements
+    /tmp/v/bin/python tools/generate_theme.py --stage .          # rewrite usr/share/icons/PulsarSymbols
+    /tmp/v/bin/python tools/generate_theme.py --fetch --stage .  # (maintainers) refresh the vendored Ionicons
+
+Commit the generated theme: package builds only copy it.
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
-import math
-import shutil
-import subprocess
+import pathlib
 import sys
-from pathlib import Path
 
-from PIL import Image
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT.parent / "pulsar-uikit" / "tools"))
+from ionicons_geom import svg_geometry, custom_geometry, to_glyph, stroke, fetch_svgs  # noqa: E402
+import gen_ionicons as uikit_icons  # noqa: E402  (CUSTOM compositions shared with uikit::Icon)
+from shapely.geometry import LineString  # noqa: E402
 
-# Linux icon name -> (context, SF symbol). Contexts are the standard icon theme
-# contexts; the symbol is traced once per unique glyph and reused for aliases.
+ION_DIR = ROOT / "third_party" / "ionicons"
+ION_VERSION = "8.1.1"
+
+# Linux icon name -> (context, drawing). Contexts are the standard icon theme contexts.
 ICONS: dict[str, tuple[str, str]] = {
-    # Actions -----------------------------------------------------------------
-    "go-previous-symbolic": ("actions", "chevron.left"),
-    "go-next-symbolic": ("actions", "chevron.right"),
-    "go-up-symbolic": ("actions", "chevron.up"),
-    "go-down-symbolic": ("actions", "chevron.down"),
-    "pan-start-symbolic": ("actions", "chevron.left"),
-    "pan-end-symbolic": ("actions", "chevron.right"),
-    "pan-up-symbolic": ("actions", "chevron.up"),
-    "pan-down-symbolic": ("actions", "chevron.down"),
-    "view-refresh-symbolic": ("actions", "arrow.clockwise"),
-    "edit-copy-symbolic": ("actions", "doc.on.doc"),
-    "edit-paste-symbolic": ("actions", "doc.on.clipboard"),
-    "edit-delete-symbolic": ("actions", "trash"),
-    "edit-find-symbolic": ("actions", "magnifyingglass"),
-    "edit-undo-symbolic": ("actions", "arrow.counterclockwise"),
-    "edit-redo-symbolic": ("actions", "arrow.clockwise"),
-    "document-open-symbolic": ("actions", "folder"),
-    "document-save-symbolic": ("actions", "square.and.arrow.down"),
-    "document-new-symbolic": ("actions", "square.and.pencil"),
-    "list-add-symbolic": ("actions", "plus"),
-    "list-remove-symbolic": ("actions", "minus"),
-    "window-close-symbolic": ("actions", "xmark"),
-    "open-menu-symbolic": ("actions", "ellipsis"),
-    "view-grid-symbolic": ("actions", "square.grid.2x2"),
-    "view-list-symbolic": ("actions", "list.bullet"),
-    "view-columns-symbolic": ("actions", "square.grid.3x2"),
-    "zoom-in-symbolic": ("actions", "plus.magnifyingglass"),
-    "zoom-out-symbolic": ("actions", "minus.magnifyingglass"),
-    "media-playback-start-symbolic": ("actions", "play.fill"),
-    "media-playback-pause-symbolic": ("actions", "pause.fill"),
-    "media-playback-stop-symbolic": ("actions", "stop.fill"),
-    "media-skip-forward-symbolic": ("actions", "forward.fill"),
-    "media-skip-backward-symbolic": ("actions", "backward.fill"),
-    "sidebar-show-symbolic": ("actions", "sidebar.left"),
-    "sidebar-hide-symbolic": ("actions", "sidebar.left"),
-    "format-text-bold-symbolic": ("actions", "bold"),
-    "format-text-italic-symbolic": ("actions", "italic"),
-    "format-text-underline-symbolic": ("actions", "underline"),
-    "format-justify-left-symbolic": ("actions", "text.alignleft"),
-    "format-justify-center-symbolic": ("actions", "text.aligncenter"),
-    "format-justify-right-symbolic": ("actions", "text.alignright"),
-    "object-select-symbolic": ("actions", "checkmark"),
-    "starred-symbolic": ("actions", "star.fill"),
-    "non-starred-symbolic": ("actions", "star"),
-    "emblem-favorite-symbolic": ("actions", "heart.fill"),
-    "mail-send-symbolic": ("actions", "paperplane.fill"),
-    "share-symbolic": ("actions", "square.and.arrow.up"),
-    "window-new-symbolic": ("actions", "plus.square"),
-
-    # Status ------------------------------------------------------------------
-    "bluetooth-symbolic": ("status", "bluetooth"),
-    "bluetooth-active-symbolic": ("status", "bluetooth"),
-    "bluetooth-paired-symbolic": ("status", "bluetooth"),
-    "network-wireless-symbolic": ("status", "wifi"),
-    "network-wireless-signal-excellent-symbolic": ("status", "wifi"),
-    "network-wireless-signal-good-symbolic": ("status", "wifi"),
-    "network-wireless-signal-ok-symbolic": ("status", "wifi"),
-    "network-wireless-signal-weak-symbolic": ("status", "wifi"),
-    "network-wireless-signal-none-symbolic": ("status", "wifi.slash"),
-    "network-wireless-offline-symbolic": ("status", "wifi.slash"),
-    "network-wireless-acquiring-symbolic": ("status", "wifi.exclamationmark"),
-    "network-cellular-symbolic": ("status", "antenna.radiowaves.left.and.right"),
-    "network-cellular-3g-symbolic": ("status", "antenna.radiowaves.left.and.right"),
-    "network-cellular-4g-symbolic": ("status", "antenna.radiowaves.left.and.right"),
-    "audio-volume-high-symbolic": ("status", "speaker.3.fill"),
-    "audio-volume-medium-symbolic": ("status", "speaker.2.fill"),
-    "audio-volume-low-symbolic": ("status", "speaker.1.fill"),
-    "audio-volume-muted-symbolic": ("status", "speaker.slash.fill"),
-    "audio-input-microphone-symbolic": ("status", "mic.fill"),
-    "battery-level-0-symbolic": ("status", "battery.0"),
-    "battery-level-10-symbolic": ("status", "battery.0"),
-    "battery-level-20-symbolic": ("status", "battery.25"),
-    "battery-level-30-symbolic": ("status", "battery.25"),
-    "battery-level-50-symbolic": ("status", "battery.25"),
-    "battery-level-70-symbolic": ("status", "battery.100"),
-    "battery-level-90-symbolic": ("status", "battery.100"),
-    "battery-level-100-symbolic": ("status", "battery.100"),
-    "battery-empty-symbolic": ("status", "battery.0"),
-    "battery-full-symbolic": ("status", "battery.100"),
-    "battery-good-symbolic": ("status", "battery.100"),
-    "battery-low-symbolic": ("status", "battery.25"),
-    "battery-caution-symbolic": ("status", "battery.25"),
-    "user-available-symbolic": ("status", "person.fill"),
-    "user-away-symbolic": ("status", "person.fill"),
-    "user-busy-symbolic": ("status", "person.fill"),
-    "user-offline-symbolic": ("status", "person.fill"),
-    "user-invisible-symbolic": ("status", "person.fill"),
-    "notifications-symbolic": ("status", "bell.fill"),
-    "notification-symbolic": ("status", "bell.fill"),
-    "message-indicator-symbolic": ("status", "bell.fill"),
-    "locked-symbolic": ("status", "lock.fill"),
-    "unlocked-symbolic": ("status", "lock.open.fill"),
-    "changes-prevent-symbolic": ("status", "lock.fill"),
-    "changes-allow-symbolic": ("status", "lock.open.fill"),
+    "go-previous-symbolic": ("actions", "chevron-back-outline"),
+    "go-next-symbolic": ("actions", "chevron-forward-outline"),
+    "go-up-symbolic": ("actions", "chevron-up-outline"),
+    "go-down-symbolic": ("actions", "chevron-down-outline"),
+    "pan-start-symbolic": ("actions", "chevron-back-outline"),
+    "pan-end-symbolic": ("actions", "chevron-forward-outline"),
+    "pan-up-symbolic": ("actions", "chevron-up-outline"),
+    "pan-down-symbolic": ("actions", "chevron-down-outline"),
+    "view-refresh-symbolic": ("actions", "refresh-outline"),
+    "edit-copy-symbolic": ("actions", "copy-outline"),
+    "edit-paste-symbolic": ("actions", "clipboard-outline"),
+    "edit-delete-symbolic": ("actions", "trash-outline"),
+    "edit-find-symbolic": ("actions", "search-outline"),
+    "edit-undo-symbolic": ("actions", "arrow-undo-outline"),
+    "edit-redo-symbolic": ("actions", "arrow-redo-outline"),
+    "document-open-symbolic": ("actions", "folder-outline"),
+    "document-save-symbolic": ("actions", "download-outline"),
+    "document-new-symbolic": ("actions", "create-outline"),
+    "list-add-symbolic": ("actions", "add-outline"),
+    "list-remove-symbolic": ("actions", "remove-outline"),
+    "window-close-symbolic": ("actions", "close-outline"),
+    "open-menu-symbolic": ("actions", "ellipsis-horizontal"),
+    "view-grid-symbolic": ("actions", "grid-outline"),
+    "view-list-symbolic": ("actions", "list-outline"),
+    "view-columns-symbolic": ("actions", "uikit:Columns"),
+    "zoom-in-symbolic": ("actions", "uikit:ZoomIn"),
+    "zoom-out-symbolic": ("actions", "uikit:ZoomOut"),
+    "media-playback-start-symbolic": ("actions", "play"),
+    "media-playback-pause-symbolic": ("actions", "pause"),
+    "media-playback-stop-symbolic": ("actions", "stop"),
+    "media-skip-forward-symbolic": ("actions", "play-forward"),
+    "media-skip-backward-symbolic": ("actions", "play-back"),
+    "sidebar-show-symbolic": ("actions", "uikit:Sidebar"),
+    "sidebar-hide-symbolic": ("actions", "uikit:Sidebar"),
+    "format-justify-left-symbolic": ("actions", "local:align-left"),
+    "format-justify-center-symbolic": ("actions", "local:align-center"),
+    "format-justify-right-symbolic": ("actions", "local:align-right"),
+    "object-select-symbolic": ("actions", "checkmark-outline"),
+    "starred-symbolic": ("actions", "star"),
+    "non-starred-symbolic": ("actions", "star-outline"),
+    "emblem-favorite-symbolic": ("actions", "heart"),
+    "mail-send-symbolic": ("actions", "paper-plane"),
+    "share-symbolic": ("actions", "share-outline"),
+    "window-new-symbolic": ("actions", "duplicate-outline"),
+    "bluetooth-symbolic": ("status", "bluetooth-outline"),
+    "bluetooth-active-symbolic": ("status", "bluetooth-outline"),
+    "bluetooth-paired-symbolic": ("status", "bluetooth-outline"),
+    "network-wireless-symbolic": ("status", "wifi-outline"),
+    "network-wireless-signal-excellent-symbolic": ("status", "wifi-outline"),
+    "network-wireless-signal-good-symbolic": ("status", "wifi-outline"),
+    "network-wireless-signal-ok-symbolic": ("status", "wifi-outline"),
+    "network-wireless-signal-weak-symbolic": ("status", "wifi-outline"),
+    "network-wireless-signal-none-symbolic": ("status", "local:wifi-off"),
+    "network-wireless-offline-symbolic": ("status", "local:wifi-off"),
+    "network-wireless-acquiring-symbolic": ("status", "wifi-outline"),
+    "network-cellular-symbolic": ("status", "cellular-outline"),
+    "network-cellular-3g-symbolic": ("status", "cellular-outline"),
+    "network-cellular-4g-symbolic": ("status", "cellular-outline"),
+    "audio-volume-high-symbolic": ("status", "volume-high"),
+    "audio-volume-medium-symbolic": ("status", "volume-medium"),
+    "audio-volume-low-symbolic": ("status", "volume-low"),
+    "audio-volume-muted-symbolic": ("status", "volume-mute"),
+    "audio-input-microphone-symbolic": ("status", "mic"),
+    "battery-level-0-symbolic": ("status", "battery-dead-outline"),
+    "battery-level-10-symbolic": ("status", "battery-dead-outline"),
+    "battery-level-20-symbolic": ("status", "battery-half-outline"),
+    "battery-level-30-symbolic": ("status", "battery-half-outline"),
+    "battery-level-50-symbolic": ("status", "battery-half-outline"),
+    "battery-level-70-symbolic": ("status", "battery-full-outline"),
+    "battery-level-90-symbolic": ("status", "battery-full-outline"),
+    "battery-level-100-symbolic": ("status", "battery-full-outline"),
+    "battery-empty-symbolic": ("status", "battery-dead-outline"),
+    "battery-full-symbolic": ("status", "battery-full-outline"),
+    "battery-good-symbolic": ("status", "battery-full-outline"),
+    "battery-low-symbolic": ("status", "battery-half-outline"),
+    "battery-caution-symbolic": ("status", "battery-half-outline"),
+    "user-available-symbolic": ("status", "person"),
+    "user-away-symbolic": ("status", "person"),
+    "user-busy-symbolic": ("status", "person"),
+    "user-offline-symbolic": ("status", "person"),
+    "user-invisible-symbolic": ("status", "person"),
+    "notifications-symbolic": ("status", "notifications"),
+    "notification-symbolic": ("status", "notifications"),
+    "message-indicator-symbolic": ("status", "notifications"),
+    "locked-symbolic": ("status", "lock-closed"),
+    "unlocked-symbolic": ("status", "lock-open"),
+    "changes-prevent-symbolic": ("status", "lock-closed"),
+    "changes-allow-symbolic": ("status", "lock-open"),
     "airplane-mode-symbolic": ("status", "airplane"),
-    "night-light-symbolic": ("status", "moon.fill"),
-    "display-brightness-symbolic": ("status", "sun.max.fill"),
-    "weather-clear-symbolic": ("status", "sun.max.fill"),
-    "weather-clear-night-symbolic": ("status", "moon.stars.fill"),
-    "alarm-symbolic": ("status", "clock.fill"),
-    "appointment-soon-symbolic": ("status", "calendar"),
-    "media-playback-playing-symbolic": ("status", "play.circle.fill"),
-    "dialog-information-symbolic": ("status", "info.circle.fill"),
-    "dialog-warning-symbolic": ("status", "exclamationmark.triangle.fill"),
-    "dialog-error-symbolic": ("status", "exclamationmark.octagon.fill"),
-    "dialog-question-symbolic": ("status", "questionmark.circle.fill"),
-
-    # Devices -----------------------------------------------------------------
-    "audio-speakers-symbolic": ("devices", "speaker.fill"),
-    "audio-headphones-symbolic": ("devices", "headphones"),
-    "audio-headset-symbolic": ("devices", "headphones"),
-    "camera-web-symbolic": ("devices", "camera.fill"),
-    "camera-photo-symbolic": ("devices", "camera"),
-    "camera-video-symbolic": ("devices", "video.fill"),
-    "input-keyboard-symbolic": ("devices", "keyboard"),
-    "printer-symbolic": ("devices", "printer"),
-    "printer-network-symbolic": ("devices", "printer.fill"),
-    "phone-symbolic": ("devices", "phone"),
-    "video-display-symbolic": ("devices", "desktopcomputer"),
-    "computer-symbolic": ("devices", "desktopcomputer"),
-    "drive-harddisk-symbolic": ("devices", "desktopcomputer"),
-    "drive-removable-media-symbolic": ("devices", "archivebox"),
-    "modem-symbolic": ("devices", "antenna.radiowaves.left.and.right"),
-
-    # Places ------------------------------------------------------------------
-    "folder-symbolic": ("places", "folder"),
-    "document-open-recent-symbolic": ("places", "clock"),
-    "folder-documents-symbolic": ("places", "doc"),
-    "folder-download-symbolic": ("places", "arrow.down.circle"),
-    "folder-music-symbolic": ("places", "music.note"),
-    "folder-pictures-symbolic": ("places", "photo"),
-    "folder-videos-symbolic": ("places", "film"),
-    "folder-desktop-symbolic": ("places", "desktopcomputer"),
-    "folder-publicshare-symbolic": ("places", "person.2"),
-    "folder-templates-symbolic": ("places", "doc.on.doc"),
-    "folder-saved-search-symbolic": ("places", "magnifyingglass"),
-    "user-home-symbolic": ("places", "house"),
-    "user-trash-symbolic": ("places", "trash"),
-    "user-trash-full-symbolic": ("places", "trash.fill"),
-    "network-workgroup-symbolic": ("places", "person.2"),
-
-    # Applications ------------------------------------------------------------
-    "utilities-terminal-symbolic": ("apps", "command"),
-    "org.gnome.Terminal-symbolic": ("apps", "command"),
-    "system-settings-symbolic": ("apps", "gear"),
-    "preferences-system-symbolic": ("apps", "gear"),
-    "org.gnome.Settings-symbolic": ("apps", "gear"),
-    "web-browser-symbolic": ("apps", "globe"),
-    "accessories-text-editor-symbolic": ("apps", "doc.text"),
-    "text-editor-symbolic": ("apps", "doc.text"),
-    "accessories-calculator-symbolic": ("apps", "plus.slash.minus"),
-    "calculator-symbolic": ("apps", "plus.slash.minus"),
-    "app-store-symbolic": ("apps", "bag.fill"),
-    "multimedia-player-symbolic": ("apps", "play.rectangle.fill"),
-    "image-viewer-symbolic": ("apps", "photo"),
-    "accessories-camera-symbolic": ("apps", "camera"),
-    "mail-client-symbolic": ("apps", "envelope.fill"),
-    "x-office-calendar-symbolic": ("apps", "calendar"),
-    "x-office-address-book-symbolic": ("apps", "person.crop.circle.fill"),
-    "preferences-system-time-symbolic": ("apps", "clock.fill"),
-    "preferences-system-power-symbolic": ("apps", "power"),
-    "security-high-symbolic": ("apps", "shield.fill"),
-    "help-browser-symbolic": ("apps", "questionmark.circle"),
-    "user-info-symbolic": ("apps", "person.crop.circle.fill"),
-    "applications-system-symbolic": ("apps", "gear"),
-    "applications-internet-symbolic": ("apps", "globe"),
-    "applications-multimedia-symbolic": ("apps", "play.rectangle.fill"),
-    "applications-graphics-symbolic": ("apps", "photo"),
-    "applications-office-symbolic": ("apps", "doc.richtext"),
-    "applications-utilities-symbolic": ("apps", "wrench"),
-    "applications-development-symbolic": ("apps", "hammer"),
-    "applications-games-symbolic": ("apps", "gamecontroller"),
-    "applications-education-symbolic": ("apps", "book.fill"),
-    "preferences-desktop-symbolic": ("apps", "gear"),
-
-    "network-wired-symbolic": ("status", "globe"),
-    "system-users-symbolic": ("status", "person.crop.circle.fill"),
-
-    # MIME types --------------------------------------------------------------
-    "text-x-generic-symbolic": ("mimetypes", "doc.text"),
-    "text-plain-symbolic": ("mimetypes", "doc.text"),
-    "text-html-symbolic": ("mimetypes", "doc.richtext"),
-    "image-x-generic-symbolic": ("mimetypes", "photo"),
-    "audio-x-generic-symbolic": ("mimetypes", "music.note"),
-    "video-x-generic-symbolic": ("mimetypes", "film"),
-    "application-pdf-symbolic": ("mimetypes", "doc.richtext"),
-    "application-zip-symbolic": ("mimetypes", "archivebox"),
-    "application-x-executable-symbolic": ("mimetypes", "command"),
-    "font-x-generic-symbolic": ("mimetypes", "textformat"),
-    "x-office-document-symbolic": ("mimetypes", "doc.fill"),
-    "x-office-spreadsheet-symbolic": ("mimetypes", "square.grid.2x2.fill"),
-    "x-office-presentation-symbolic": ("mimetypes", "play.rectangle"),
+    "night-light-symbolic": ("status", "moon"),
+    "display-brightness-symbolic": ("status", "sunny"),
+    "weather-clear-symbolic": ("status", "sunny"),
+    "weather-clear-night-symbolic": ("status", "cloudy-night"),
+    "alarm-symbolic": ("status", "time"),
+    "appointment-soon-symbolic": ("status", "calendar-outline"),
+    "media-playback-playing-symbolic": ("status", "play-circle"),
+    "dialog-information-symbolic": ("status", "information-circle"),
+    "dialog-warning-symbolic": ("status", "warning"),
+    "dialog-error-symbolic": ("status", "alert-circle"),
+    "dialog-question-symbolic": ("status", "help-circle"),
+    "audio-speakers-symbolic": ("devices", "volume-high"),
+    "audio-headphones-symbolic": ("devices", "headset"),
+    "audio-headset-symbolic": ("devices", "headset"),
+    "camera-web-symbolic": ("devices", "camera"),
+    "camera-photo-symbolic": ("devices", "camera-outline"),
+    "camera-video-symbolic": ("devices", "videocam"),
+    "input-keyboard-symbolic": ("devices", "uikit:Keyboard"),
+    "printer-symbolic": ("devices", "print-outline"),
+    "printer-network-symbolic": ("devices", "print"),
+    "phone-symbolic": ("devices", "phone-portrait-outline"),
+    "video-display-symbolic": ("devices", "desktop-outline"),
+    "computer-symbolic": ("devices", "desktop-outline"),
+    "drive-harddisk-symbolic": ("devices", "desktop-outline"),
+    "drive-removable-media-symbolic": ("devices", "archive-outline"),
+    "modem-symbolic": ("devices", "cellular-outline"),
+    "folder-symbolic": ("places", "folder-outline"),
+    "document-open-recent-symbolic": ("places", "time-outline"),
+    "folder-documents-symbolic": ("places", "document-outline"),
+    "folder-download-symbolic": ("places", "arrow-down-circle-outline"),
+    "folder-music-symbolic": ("places", "musical-note-outline"),
+    "folder-pictures-symbolic": ("places", "image-outline"),
+    "folder-videos-symbolic": ("places", "film-outline"),
+    "folder-desktop-symbolic": ("places", "desktop-outline"),
+    "folder-publicshare-symbolic": ("places", "people-outline"),
+    "folder-templates-symbolic": ("places", "copy-outline"),
+    "folder-saved-search-symbolic": ("places", "search-outline"),
+    "user-home-symbolic": ("places", "home-outline"),
+    "user-trash-symbolic": ("places", "trash-outline"),
+    "user-trash-full-symbolic": ("places", "trash"),
+    "network-workgroup-symbolic": ("places", "people-outline"),
+    "utilities-terminal-symbolic": ("apps", "terminal-outline"),
+    "org.gnome.Terminal-symbolic": ("apps", "terminal-outline"),
+    "system-settings-symbolic": ("apps", "settings-outline"),
+    "preferences-system-symbolic": ("apps", "settings-outline"),
+    "org.gnome.Settings-symbolic": ("apps", "settings-outline"),
+    "web-browser-symbolic": ("apps", "globe-outline"),
+    "accessories-text-editor-symbolic": ("apps", "document-text-outline"),
+    "text-editor-symbolic": ("apps", "document-text-outline"),
+    "accessories-calculator-symbolic": ("apps", "calculator-outline"),
+    "calculator-symbolic": ("apps", "calculator-outline"),
+    "app-store-symbolic": ("apps", "bag-handle"),
+    "multimedia-player-symbolic": ("apps", "play-circle"),
+    "image-viewer-symbolic": ("apps", "image-outline"),
+    "accessories-camera-symbolic": ("apps", "camera-outline"),
+    "mail-client-symbolic": ("apps", "mail"),
+    "x-office-calendar-symbolic": ("apps", "calendar-outline"),
+    "x-office-address-book-symbolic": ("apps", "person-circle"),
+    "preferences-system-time-symbolic": ("apps", "time"),
+    "preferences-system-power-symbolic": ("apps", "power-outline"),
+    "security-high-symbolic": ("apps", "shield"),
+    "help-browser-symbolic": ("apps", "help-circle-outline"),
+    "user-info-symbolic": ("apps", "person-circle"),
+    "applications-system-symbolic": ("apps", "settings-outline"),
+    "applications-internet-symbolic": ("apps", "globe-outline"),
+    "applications-multimedia-symbolic": ("apps", "play-circle"),
+    "applications-graphics-symbolic": ("apps", "image-outline"),
+    "applications-office-symbolic": ("apps", "reader-outline"),
+    "applications-utilities-symbolic": ("apps", "construct-outline"),
+    "applications-development-symbolic": ("apps", "hammer-outline"),
+    "applications-games-symbolic": ("apps", "game-controller-outline"),
+    "applications-education-symbolic": ("apps", "book"),
+    "preferences-desktop-symbolic": ("apps", "settings-outline"),
+    "network-wired-symbolic": ("status", "globe-outline"),
+    "system-users-symbolic": ("status", "person-circle"),
+    "text-x-generic-symbolic": ("mimetypes", "document-text-outline"),
+    "text-plain-symbolic": ("mimetypes", "document-text-outline"),
+    "text-html-symbolic": ("mimetypes", "reader-outline"),
+    "image-x-generic-symbolic": ("mimetypes", "image-outline"),
+    "audio-x-generic-symbolic": ("mimetypes", "musical-note-outline"),
+    "video-x-generic-symbolic": ("mimetypes", "film-outline"),
+    "application-pdf-symbolic": ("mimetypes", "reader-outline"),
+    "application-zip-symbolic": ("mimetypes", "archive-outline"),
+    "application-x-executable-symbolic": ("mimetypes", "terminal-outline"),
+    "font-x-generic-symbolic": ("mimetypes", "text-outline"),
+    "x-office-document-symbolic": ("mimetypes", "document"),
+    "x-office-spreadsheet-symbolic": ("mimetypes", "grid"),
+    "x-office-presentation-symbolic": ("mimetypes", "play-circle-outline"),
+    "format-text-bold-symbolic": ("actions", "local:bold"),
+    "format-text-italic-symbolic": ("actions", "local:italic"),
+    "format-text-underline-symbolic": ("actions", "local:underline"),
 }
 
 CONTEXTS = ("actions", "apps", "categories", "devices", "emotes", "mimetypes", "places", "status", "ui")
@@ -239,202 +232,68 @@ CONTEXT_NAMES = {
     "ui": "UI Elements",
 }
 
-# Fixed application icon sizes required by the icon theme spec.
-APP_SIZES = (16, 24, 32, 48, 64, 128, 256, 512)
+
+def _l(x1, y1, x2, y2, w=32):
+    return stroke("M%g %gL%g %g" % (x1, y1, x2, y2), w)
 
 
-def load_mask(path: Path, target: int = 160):
-    image = Image.open(path).convert("RGBA")
-    alpha = image.getchannel("A")
-    box = alpha.getbbox()
-    if not box:
-        return None
-    alpha = alpha.crop(box)
-    width, height = alpha.size
-    scale = target / max(width, height)
-    width, height = max(1, round(width * scale)), max(1, round(height * scale))
-    alpha = alpha.resize((width, height), Image.LANCZOS)
-    pixels = alpha.load()
-    return [[pixels[x, y] > 110 for x in range(width)] for y in range(height)], width, height
+# Compositions only used by this theme (512 grid, same 32px round strokes as Ionicons).
+LOCAL = {
+    "align-left": [_l(64, 112, 448, 112), _l(64, 224, 320, 224), _l(64, 336, 448, 336), _l(64, 448, 320, 448)],
+    "align-center": [_l(64, 112, 448, 112), _l(128, 224, 384, 224), _l(64, 336, 448, 336), _l(128, 448, 384, 448)],
+    "align-right": [_l(64, 112, 448, 112), _l(192, 224, 448, 224), _l(64, 336, 448, 336), _l(192, 448, 448, 448)],
+    "bold": [stroke("M176 80 V432 M176 80 H288 C352 80 384 112 384 160 C384 208 352 240 288 240 H176 "
+                    "M176 240 H304 C368 240 400 272 400 336 C400 400 368 432 304 432 H176", 48)],
+    "italic": [_l(208, 80, 384, 80), _l(128, 432, 304, 432), _l(320, 80, 192, 432)],
+    "underline": [stroke("M160 80 V240 C160 304 200 344 256 344 C312 344 352 304 352 240 V80"), _l(128, 424, 384, 424)],
+}
 
 
-def boundary_edges(mask, width, height):
-    def filled(x, y):
-        return 0 <= x < width and 0 <= y < height and mask[y][x]
-
-    edges: dict[tuple[int, int], list[tuple[int, int]]] = {}
-
-    def add(start, end):
-        edges.setdefault(start, []).append(end)
-
-    # Each filled pixel contributes the unit edges where it touches the
-    # background. Chained together they form the outer contour and the holes.
-    for y in range(height):
-        for x in range(width):
-            if not mask[y][x]:
-                continue
-            if not filled(x, y - 1):
-                add((x, y), (x + 1, y))
-            if not filled(x + 1, y):
-                add((x + 1, y), (x + 1, y + 1))
-            if not filled(x, y + 1):
-                add((x + 1, y + 1), (x, y + 1))
-            if not filled(x - 1, y):
-                add((x, y + 1), (x, y))
-    return edges
+def read(name: str) -> str:
+    return (ION_DIR / "svg" / f"{name}.svg").read_text()
 
 
-def trace_loops(mask, width, height):
-    edges = boundary_edges(mask, width, height)
-    used: dict[tuple[tuple[int, int], int], bool] = {}
-    loops = []
-
-    for start in list(edges):
-        for first in range(len(edges[start])):
-            if used.get((start, first)):
-                continue
-            current = start
-            nxt = edges[current][first]
-            used[(current, first)] = True
-            points = [current, nxt]
-            guard = 0
-            while nxt != start and guard < 500000:
-                guard += 1
-                options = edges.get(nxt, [])
-                dx, dy = nxt[0] - current[0], nxt[1] - current[1]
-                # Keep tracing around the same filled region: straight first,
-                # then the two turns that keep the interior on the same side.
-                for direction in ((dx, dy), (-dy, dx), (dy, -dx), (-dx, -dy)):
-                    chosen = None
-                    for index, candidate in enumerate(options):
-                        if used.get((nxt, index)):
-                            continue
-                        if (candidate[0] - nxt[0], candidate[1] - nxt[1]) == direction:
-                            chosen = index
-                            break
-                    if chosen is not None:
-                        break
-                if chosen is None:
-                    break
-                used[(nxt, chosen)] = True
-                current, nxt = nxt, options[chosen]
-                points.append(nxt)
-            if len(points) > 3 and nxt == start:
-                loops.append(points[:-1])
-    return loops
+def geometry(key: str):
+    if key.startswith("uikit:"):
+        icon = key[len("uikit:"):]
+        c = uikit_icons.CUSTOM[icon]
+        if "base" in c:
+            return svg_geometry(uikit_icons._read(c["base"])).union(custom_geometry(c["adds"]))
+        return custom_geometry(c["adds"], c.get("cuts", ()), c.get("fill", False))
+    if key == "local:wifi-off":
+        g = svg_geometry(read("wifi-outline"))
+        slash = LineString([(3.2, 3.2), (20.8, 20.8)])
+        return g.difference(slash.buffer(1.9)).union(slash.buffer(0.75, cap_style="round"))
+    if key.startswith("local:"):
+        return custom_geometry(LOCAL[key[len("local:"):]])
+    return svg_geometry(read(key))
 
 
-def simplify(points, epsilon):
-    if len(points) < 3:
-        return points
-    ax, ay = points[0]
-    bx, by = points[-1]
-    dx, dy = bx - ax, by - ay
-    length = math.hypot(dx, dy)
-    best, best_distance = 0, -1.0
-    for index in range(1, len(points) - 1):
-        px, py = points[index]
-        if length == 0:
-            distance = math.hypot(px - ax, py - ay)
-        else:
-            distance = abs(dy * px - dx * py + bx * ay - by * ax) / length
-        if distance > best_distance:
-            best, best_distance = index, distance
-    if best_distance > epsilon:
-        left = simplify(points[: best + 1], epsilon)
-        right = simplify(points[best:], epsilon)
-        return left[:-1] + right
-    return [points[0], points[-1]]
-
-
-def glyph_path(glyph: Path, target: int = 160):
-    """Return (svg path data, width, height) for a monochrome symbol."""
-    loaded = load_mask(glyph, target)
-    if loaded is None:
-        return None
-    mask, width, height = loaded
-    parts = []
-    for points in trace_loops(mask, width, height):
-        points = simplify(points, 0.7)
-        if len(points) < 3:
-            continue
-        data = f"M{points[0][0]:.1f} {points[0][1]:.1f}" + "".join(
-            f"L{x:.1f} {y:.1f}" for x, y in points[1:]
-        ) + "Z"
-        parts.append(data)
-    if not parts:
-        return None
-    return " ".join(parts), width, height
-
-
-def symbolic_svg(glyph: Path, context: str = "apps") -> str:
-    data, width, height = glyph_path(glyph)
+def symbolic_svg(key: str, context: str) -> str:
+    width, height, data = to_glyph(geometry(key))
     max_dim = max(width, height)
-    # Status and device icons in the top bar and system status indicators need to fill
-    # the 16px canvas edge-to-edge (~3% margin). Other icons retain ~8% margin.
+    # Status and device icons in the top bar need to fill the 16px canvas edge-to-edge (~3% margin);
+    # the others keep ~8%.
     pad_ratio = 0.03 if context in ("status", "devices") else 0.08
-    pad = max(1, round(max_dim * pad_ratio))
-    total_dim = max_dim + 2 * pad
-    min_x = round((width - total_dim) / 2)
-    min_y = round((height - total_dim) / 2)
+    total = max_dim * (1 + 2 * pad_ratio)
+    min_x = (width - total) / 2
+    min_y = (height - total) / 2
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" '
-        f'viewBox="{min_x} {min_y} {total_dim} {total_dim}">'
+        f'viewBox="{min_x:.3f} {min_y:.3f} {total:.3f} {total:.3f}">'
         f'<path class="ColorScheme-Text" fill="currentColor" fill-rule="evenodd" d="{data}"/>'
         f'</svg>\n'
     )
 
 
-def app_tile_svg(glyph: Path, background=("#5AB0F7", "#0A64C8"), glyph_scale=0.56, radius=112) -> str:
-    data, width, height = glyph_path(glyph, 240)
-    size = 512
-    inner = size * glyph_scale
-    scale = inner / max(width, height)
-    tx = (size - width * scale) / 2
-    ty = (size - height * scale) / 2
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">
-<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="0" y2="{size}" gradientUnits="userSpaceOnUse">
-<stop stop-color="{background[0]}"/><stop offset="1" stop-color="{background[1]}"/>
-</linearGradient>
-<linearGradient id="rim" x1="0" y1="0" x2="{size}" y2="{size}" gradientUnits="userSpaceOnUse">
-<stop stop-color="white" stop-opacity=".55"/><stop offset=".5" stop-color="white" stop-opacity=".08"/>
-<stop offset="1" stop-color="black" stop-opacity=".18"/>
-</linearGradient>
-</defs>
-<rect x="16" y="16" width="480" height="480" rx="{radius}" fill="url(#bg)"/>
-<rect x="16" y="16" width="480" height="480" rx="{radius}" fill="none" stroke="url(#rim)" stroke-width="2"/>
-<rect x="28" y="28" width="456" height="228" rx="{radius - 12}" fill="white" opacity=".07"/>
-<g transform="translate({tx:.2f} {ty:.2f}) scale({scale:.5f})"><path d="{data}" fill="#ffffff" fill-rule="evenodd"/></g>
-</svg>
-'''
-
-
-def install_app_icon(icon_dir: Path, name: str, svg: str) -> None:
-    """Install one app icon as SVG plus the spec's fixed raster sizes."""
-    scalable = icon_dir / "scalable" / "apps"
-    scalable.mkdir(parents=True, exist_ok=True)
-    svg_path = scalable / f"{name}.svg"
-    svg_path.write_text(svg, encoding="utf-8")
-    for size in APP_SIZES:
-        out_dir = icon_dir / f"{size}x{size}" / "apps"
-        out_dir.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["rsvg-convert", "-w", str(size), "-h", str(size), "-o", str(out_dir / f"{name}.png"), str(svg_path)],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-
-
-def write_index(stage: Path):
+def write_index(stage: pathlib.Path) -> None:
     icon_dir = stage / "usr/share/icons/PulsarSymbols"
     icon_dir.mkdir(parents=True, exist_ok=True)
     directories = [f"symbolic/{context}" for context in CONTEXTS]
     lines = [
         "[Icon Theme]",
         "Name=PulsarSymbols",
-        "Comment=Apple SF Symbols icon theme for Pulsar OS",
+        "Comment=Ionicons-based symbolic icon theme for Pulsar OS",
         "Inherits=MacTahoe-blue-dark,Adwaita,hicolor",
         "Example=folder",
         "",
@@ -454,40 +313,40 @@ def write_index(stage: Path):
     (icon_dir / "index.theme").write_text("\n".join(lines), encoding="utf-8")
 
 
+def needed_ionicons() -> set[str]:
+    # also used by tools/regen_extension_icons.py (menu bar, Control Center, Notification Center icons)
+    names = {"wifi-outline", "volume-high", "volume-medium", "volume-low", "volume-mute", "volume-off", "tv-outline",
+             "copy-outline", "moon", "play", "pause", "play-forward", "play-back", "scan-outline", "browsers-outline",
+             "partly-sunny-outline", "sunny-outline", "sunny", "contrast-outline", "options-outline"}
+    for _ctx, key in ICONS.values():
+        if key.startswith("uikit:"):
+            c = uikit_icons.CUSTOM[key[len("uikit:"):]]
+            if "base" in c:
+                names.add(c["base"])
+        elif not key.startswith("local:"):
+            names.add(key)
+    return names
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sf-glyphs", required=True, type=Path, help="sf-symbols-online/glyphs directory")
-    parser.add_argument("--stage", required=True, type=Path, help="package staging directory")
-    parser.add_argument("--settings-icon", type=Path, help="Settings app artwork (ignored, symbolic only)")
-    parser.add_argument("--finder-icon", type=Path, help="Finder app artwork (ignored, symbolic only)")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--stage", required=True, type=pathlib.Path, help="package staging directory")
+    parser.add_argument("--fetch", action="store_true", help="re-download the pinned Ionicons release (needs network)")
     args = parser.parse_args()
 
-    glyphs = args.sf_glyphs
-    if not glyphs.is_dir():
-        parser.error(f"glyph directory not found: {glyphs}")
-
+    if args.fetch:
+        print(fetch_svgs(needed_ionicons(), ION_DIR, ION_VERSION), "Ionicons vendored in", ION_DIR)
+        # the uikit compositions read the uikit copy of the vendored SVGs
     icon_dir = args.stage / "usr/share/icons/PulsarSymbols"
-    cache: dict[str, str] = {}
-    written = 0
-    skipped = []
-
-    for name, (context, symbol) in ICONS.items():
-        glyph = glyphs / f"{symbol}.png"
-        if not glyph.is_file():
-            skipped.append(f"{name} -> {symbol}")
-            continue
-        key = f"{symbol}:{context}"
-        if key not in cache:
-            cache[key] = symbolic_svg(glyph, context)
+    cache: dict[tuple[str, str], str] = {}
+    for name, (context, key) in ICONS.items():
+        if (key, context) not in cache:
+            cache[(key, context)] = symbolic_svg(key, context)
         target = icon_dir / "symbolic" / context / f"{name}.svg"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(cache[key], encoding="utf-8")
-        written += 1
-
+        target.write_text(cache[(key, context)], encoding="utf-8")
     write_index(args.stage)
-    print(f"PulsarSymbols: {written} symbolic icons, {len(cache)} source glyphs")
-    if skipped:
-        print(f"Missing glyphs ({len(skipped)}): " + ", ".join(skipped[:12]), file=sys.stderr)
+    print(f"PulsarSymbols: {len(ICONS)} symbolic icons, {len(cache)} drawings")
     return 0
 
 
