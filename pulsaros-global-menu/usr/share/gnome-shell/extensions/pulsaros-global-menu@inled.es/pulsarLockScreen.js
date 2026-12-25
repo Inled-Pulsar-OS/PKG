@@ -1046,14 +1046,14 @@ export const LockScreen = GObject.registerClass({
 
             let dateLabel = new St.Label({
                 style_class: 'pulsaros-lockscreen-date-label',
-                style: 'font-size: 28px; font-weight: 600; text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10); font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif; color: rgba(255, 255, 255, 0.72); text-align: center;',
+                style: 'font-size: 28px; font-weight: 600; text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10); font-family: "Inter", "Cantarell", sans-serif; color: rgba(255, 255, 255, 0.72); text-align: center;',
                 text: ''
             });
             clockBox.add_child(dateLabel);
 
             let timeLabel = new St.Label({
                 style_class: 'pulsaros-lockscreen-time-label',
-                style: 'font-size: 128px; font-weight: 600; text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.10); font-family: "Open Runde", ".SF Soft Numeric", "SF Pro Display", "Inter", sans-serif; color: rgba(255, 255, 255, 0.80); text-align: center;',
+                style: 'font-size: 128px; font-weight: 600; text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.10); font-family: "Open Runde", "Inter", sans-serif; color: rgba(255, 255, 255, 0.80); text-align: center;',
                 text: '00:00'
             });
             clockBox.add_child(timeLabel);
@@ -1629,7 +1629,7 @@ export const LockScreen = GObject.registerClass({
         this._seenFp = null;
         this._fpShaking = false;
         if (!autoScanFace && this._bioStatusLabel) {
-            this._bioStatusLabel.text = _('Click to activate Face ID or use fingerprint');
+            this._bioStatusLabel.text = _('Click to activate Face login or use fingerprint');
         }
         
         // The biometrics daemon can still be re-initialising right after resume: retry
@@ -1800,9 +1800,9 @@ export const LockScreen = GObject.registerClass({
 
         if (data.face_state === 'paused') {
             if (hasFp) {
-                this._bioStatusLabel.text = _('Click to activate Face ID or use fingerprint');
+                this._bioStatusLabel.text = _('Click to activate Face login or use fingerprint');
             } else {
-                this._bioStatusLabel.text = _('Click to activate Face ID');
+                this._bioStatusLabel.text = _('Click to activate Face login');
             }
         } else if (data.status_message) {
             this._bioStatusLabel.text = data.status_message;

@@ -49,7 +49,7 @@ Plan: build option 1 so it looks right alone, then ship a documented blur rule f
 ## 4. Tickets
 
 **S0. Design tokens and glass shell** (M)
-Rewrite `data/base.css`, `dark.css`, `light.css`, `liquid-glass.css` around tokens: radius 30 px, glass fill, edge, shadow, divider, chip, disc-button, text sizes (30 / 17 / 13). Window fully transparent, panel draws the glass. Light mode is the reference look; dark mode is a tinted charcoal glass. Fonts: SF Pro if present, else Inter, else Cantarell.
+Rewrite `data/base.css`, `dark.css`, `light.css`, `liquid-glass.css` around tokens: radius 30 px, glass fill, edge, shadow, divider, chip, disc-button, text sizes (30 / 17 / 13). Window fully transparent, panel draws the glass. Light mode is the reference look; dark mode is a tinted charcoal glass. Fonts: Inter, else Cantarell.
 Done when: empty panel screenshot matches the references' shell (radius, edge, shadow, header height).
 
 **S1. Header and mode model** (M)
@@ -97,6 +97,6 @@ Rough effort: about 6 to 8 working days. S0+S1+S5 alone already gives a recogniz
 
 - Without compositor blur the panel can look flat or muddy on busy wallpapers. Mitigation: tuned fill alpha plus gradient, and the blur rule.
 - GTK CSS lacks `backdrop-filter`, `overflow` clipping on some versions (already hit once), and `mask`. Rounded clipping may need `Gtk.Overflow::Hidden` set from Rust.
-- SF Pro is not redistributable; fallback fonts will differ slightly from the references.
+- The interface font is Inter (SIL OFL); its letterforms differ slightly from the reference screenshots.
 - Source-app badge for clipboard needs focus tracking at copy time; on Wayland this is only reliable through the GNOME extension, so it may be absent.
 - Reference images are third-party screenshots; used for visual comparison only and not committed.

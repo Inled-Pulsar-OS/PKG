@@ -175,7 +175,7 @@
     font-weight: 600;
     color: rgba(255, 255, 255, 0.72);
     text-align: center;
-    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    font-family: "Inter", "Cantarell", sans-serif;
     letter-spacing: 0px;
     text-shadow: 0px 1px 8px rgba(0, 0, 0, 0.10);
 }
@@ -185,7 +185,7 @@
     font-weight: 600;
     color: rgba(255, 255, 255, 0.80);
     text-align: center;
-    font-family: "Open Runde", ".SF Soft Numeric", "SF Pro Display", "Inter", sans-serif;
+    font-family: "Open Runde", "Inter", sans-serif;
     letter-spacing: -2px;
     text-shadow: 0px 2px 16px rgba(0, 0, 0, 0.10);
 }
@@ -217,7 +217,7 @@
     font-weight: 600;
     color: rgba(255, 255, 255, 0.92);
     text-align: center;
-    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    font-family: "Inter", "Cantarell", sans-serif;
     text-shadow: 0px 1px 10px rgba(0, 0, 0, 0.28);
     margin-bottom: 4px;
 }
@@ -231,7 +231,7 @@
     color: rgba(255, 255, 255, 0.90);
     font-size: 14px;
     text-align: center;
-    font-family: "SF Pro Display", "Inter", "Cantarell", sans-serif;
+    font-family: "Inter", "Cantarell", sans-serif;
     padding: 0px 14px;
     box-shadow: 0 2px 24px rgba(0, 0, 0, 0.12);
     transition: all 150ms ease;

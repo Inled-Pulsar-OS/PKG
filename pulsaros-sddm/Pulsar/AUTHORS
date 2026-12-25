@@ -7,3 +7,7 @@ Used sources & ideas:
 - Suraj Mandal from https://github.com/surajmandalcell/Elegant-sddm
 - Breeze theme by KDE Visual Design Group
 - SDDM Team https://github.com/sddm/sddm
+
+Fonts (bundled in fonts/, SIL Open Font License 1.1):
+- Inter - https://github.com/rsms/inter (Inter-OFL.txt)
+- Open Runde - https://github.com/lauridskern/open-runde (OFL)

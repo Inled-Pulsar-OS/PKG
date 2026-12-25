@@ -164,19 +164,10 @@ Rectangle {
         onTriggered: cancelFadeToBlack()
     }
 
+    // Inter (SIL OFL 1.1) is the interface font of the login screen.
     FontLoader {
         id: fontdisplay
-        source: "fonts/SF-Pro-Display-Regular.otf"
-    }
-
-    FontLoader {
-        id: fontlight
-        source: "fonts/SF-Pro-Display-Light.otf"
-    }
-
-    FontLoader {
-        id: fontbold
-        source: "fonts/SFUIText-Semibold.otf"
+        source: "fonts/InterVariable.ttf"
     }
 
     Loader {
@@ -561,7 +552,7 @@ Rectangle {
                     anchors.topMargin: sizeAvatar + 16
                     anchors.horizontalCenter: parent.horizontalCenter
                     font.pixelSize: 20
-                    font.family: fontdisplay.name !== "" ? fontdisplay.name : (fontbold.name !== "" ? fontbold.name : "SF Pro Display")
+                    font.family: fontdisplay.name !== "" ? fontdisplay.name : "Inter"
                     font.capitalization: Font.Capitalize
                     font.weight: Font.DemiBold
                     visible: listuser.visible ? false : true

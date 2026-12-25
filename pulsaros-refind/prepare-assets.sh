@@ -57,7 +57,8 @@ if not os.path.isdir(icons_dir):
     exit(0)
 
 font_paths = [
-    '/usr/share/fonts/truetype/tahoe-sddm/SFUIText-Semibold.otf',
+    '/usr/share/fonts/truetype/tahoe-sddm/InterVariable.ttf',
+    '/usr/share/fonts/inter/InterVariable.ttf',
     '/usr/share/fonts/Adwaita/AdwaitaSans-Regular.ttf',
     '/usr/share/fonts/gnu-free/FreeSansBold.otf'
 ]

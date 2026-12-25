@@ -826,7 +826,7 @@ _HTML_PAGE = """<!DOCTYPE html>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; height: 100%; background: rgba(10,12,18,0.96);
-               color: #e6ebf2; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+               color: #e6ebf2; font: 15px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 720px; min-height: 100vh; margin: 0 auto; padding: 28px 24px 28px;
           display: flex; flex-direction: column; box-sizing: border-box; }
   header { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.08);

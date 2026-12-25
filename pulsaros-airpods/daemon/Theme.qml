@@ -21,10 +21,10 @@ QtObject {
     readonly property color colBatLow: colUrgent
     readonly property color colBatMid: colWarning
     readonly property color colBatHigh: colOnline
-    readonly property string fontFamily: "SF Pro Text"
+    readonly property string fontFamily: "Inter"
     // Mirror Quickshell's iconFont so chrome glyphs (settings, back, etc.)
-    // render in the same Nerd Font the bar uses, not the bundled SF Symbols
-    // PUA glyphs which look out of place next to Quickshell widgets.
+    // render in the same Nerd Font the bar uses, which looks right next to
+    // Quickshell widgets.
     readonly property string iconFont: "JetBrainsMono Nerd Font"
     readonly property int fontSize: 14
     readonly property int radius: 12

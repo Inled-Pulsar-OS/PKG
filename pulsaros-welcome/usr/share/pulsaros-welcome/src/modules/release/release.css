@@ -8,7 +8,7 @@
 }
 
 .release {
-  --release-font: "Manrope", "SF Pro Display", "Inter", system-ui, -apple-system, sans-serif;
+  --release-font: "Manrope", "Inter", system-ui, sans-serif;
   position: relative;
   display: flex;
   flex-direction: column;

@@ -502,7 +502,7 @@ window, .root-container {
     color: #1d1d1f;
 }
 window, .root-container, * {
-    font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 label {
     color: #1d1d1f;
@@ -908,7 +908,7 @@ textview.live-log-text {
 textview.live-log-text text {
     background-color: #121212;
     color: #30d158;
-    font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
     font-size: 11px;
 }
 .demo-banner {
@@ -954,7 +954,7 @@ textview.live-log-text text {
 .unified-top-bar > menubutton > button label,
 .unified-top-bar > box > menubutton > button label,
 .unified-top-bar-text {
-    font-family: 'SF Pro Display', 'Inter', 'Cantarell', sans-serif;
+    font-family: 'Inter', 'Cantarell', sans-serif;
     font-size: 12px;
     font-weight: 600;
     color: #ffffff;
@@ -2534,7 +2534,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         list_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         suites = [
-            ("pulsar_next", "Pulsar Next Suite", "Finder, System Settings, and Activity Monitor (Default)", True),
+            ("pulsar_next", "Pulsar Next Suite", "Files, System Settings, and Activity Monitor (Default)", True),
             ("standard_gnome", "Standard GNOME Suite", "Nautilus, GNOME Settings, and System Monitor", False),
             ("both", "Keep Both Suites", "Pulsar Next and Standard GNOME side-by-side", False),
             ("reinstall", "Repair Current Suite", "Reinstall and repair the active desktop suite", False),
@@ -4291,7 +4291,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.app_card_next = InstallModeCard(
             "pulsar_next",
             "Pulsar Next Apps",
-            "Finder, QuickTime, System Settings, Activity Monitor and the full Pulsar experience, built from scratch.",
+            "Files, Player, System Settings, Activity Monitor and the full Pulsar experience, built from scratch.",
             "applications-system",
             self.on_app_suite_selected,
         )

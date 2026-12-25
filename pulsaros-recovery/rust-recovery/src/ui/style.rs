@@ -1,7 +1,7 @@
 //! Application stylesheet. One palette, one radius, one button shape.
 pub(crate) const CSS: &str = r#"
 window, window.background { background-color: #f5f5f7; color: #1d1d1f; }
-* { font-family: 'SF Pro Display', 'Inter', 'Cantarell', sans-serif; }
+* { font-family: 'Inter', 'Cantarell', sans-serif; }
 .root-container { background: transparent; }
 
 /* card that holds the pages */

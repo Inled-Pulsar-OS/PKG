@@ -168,7 +168,7 @@ Rectangle {
                 font.pixelSize: 12
                 font.family: Theme.fontFamily
                 // Tabular numerals so percentages keep a fixed column
-                // width as the value ticks. SF Pro Text ships tnum.
+                // width as the value ticks. Inter ships tnum.
                 font.features: {
                     "tnum": 1
                 }

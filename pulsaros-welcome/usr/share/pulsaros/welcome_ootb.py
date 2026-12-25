@@ -159,7 +159,7 @@ window {
     --entry-bg: #1c1c1e;
 }
 window, window * {
-    font-family: 'SF Pro Display', 'Inter', -apple-system, sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 window, window label, window entry, window list, window list row {
     color: var(--text-color);
@@ -1971,7 +1971,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(self.ootb_fp_widget)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Touch ID')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Fingerprint login')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
@@ -2011,7 +2011,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn_start_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_start_row.set_halign(Gtk.Align.CENTER)
 
-        self.btn_start_touch_id = Gtk.Button(label=_("Set Up Touch ID"))
+        self.btn_start_touch_id = Gtk.Button(label=_("Set Up Fingerprint login"))
         self.btn_start_touch_id.add_css_class("pulsar-continue-btn")
         self.btn_start_touch_id.connect("clicked", self.on_start_touch_id_clicked)
         btn_start_row.append(self.btn_start_touch_id)
@@ -2118,7 +2118,7 @@ class OOTBWindow(Adw.ApplicationWindow):
                                     pass
                     elif "enroll-completed" in line_s:
                         completed = True
-                        GLib.idle_add(self.update_touch_id_progress, 1.0, _("Touch ID configured successfully!"))
+                        GLib.idle_add(self.update_touch_id_progress, 1.0, _("Fingerprint login configured successfully!"))
                         if hasattr(self, "ootb_fp_widget"):
                             if hasattr(self.ootb_fp_widget, "set_completed"):
                                 GLib.idle_add(self.ootb_fp_widget.set_completed)
@@ -2146,7 +2146,7 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_touch_id_success(self):
         self.touch_id_enrolled = True
         self.touch_progress_bar.set_fraction(1.0)
-        self.touch_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Touch ID configured successfully')}</b></span>")
+        self.touch_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Fingerprint login configured successfully')}</b></span>")
         self.btn_start_touch_id.set_visible(False)
         self.btn_skip_touch_id.set_label(_("Continue"))
         self.btn_skip_touch_id.remove_css_class("secondary-action")
@@ -2200,7 +2200,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(face_icon)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Face ID')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Face login')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
@@ -2240,7 +2240,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_row.set_halign(Gtk.Align.CENTER)
 
-        self.btn_start_face_id = Gtk.Button(label=_("Set Up Face ID"))
+        self.btn_start_face_id = Gtk.Button(label=_("Set Up Face login"))
         self.btn_start_face_id.add_css_class("pulsar-continue-btn")
         self.btn_start_face_id.connect("clicked", self.on_start_face_id_clicked)
         btn_row.append(self.btn_start_face_id)
@@ -2293,7 +2293,7 @@ class OOTBWindow(Adw.ApplicationWindow):
     def on_face_id_success(self):
         self.face_id_enrolled = True
         self.face_progress_bar.set_fraction(1.0)
-        self.face_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Face ID configured successfully')}</b></span>")
+        self.face_instruction_label.set_markup(f"<span color='#34c759'><b>✓ {_('Face login configured successfully')}</b></span>")
         self.btn_start_face_id.set_visible(False)
         self.btn_skip_face_id.set_label(_("Continue"))
         self.btn_skip_face_id.remove_css_class("secondary-action")

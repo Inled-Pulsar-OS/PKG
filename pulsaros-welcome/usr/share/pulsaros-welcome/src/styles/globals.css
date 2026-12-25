@@ -44,10 +44,7 @@ body {
   color: #111111;
   font-family:
     "Inter",
-    "SF Pro Display",
-    "SF Pro Text",
     system-ui,
-    -apple-system,
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
