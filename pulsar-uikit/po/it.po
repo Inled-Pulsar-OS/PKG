@@ -6946,8 +6946,8 @@ msgid "Mount at ~/Cloud/dropbox via rclone"
 msgstr "Monta in ~/Cloud/dropbox tramite rclone"
 
 #: panels_system.cpp:1235
-msgid "Cloud drive (Pulsar Cloud)"
-msgstr "Unità cloud (Pulsar Cloud)"
+msgid "iCloud Drive (Pulsar Cloud)"
+msgstr "iCloud Drive (Pulsar Cloud)"
 
 #: panels_system.cpp:1236
 msgid "Mount at ~/Cloud/icloud via rclone"

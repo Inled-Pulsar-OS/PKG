@@ -26,7 +26,6 @@ Package names, binaries, D-Bus names and settings keys are kept as they are, so 
 | Vibrant (Tahoe) | **Vibrant** | Glass style choice in System Settings. |
 | macOS 26 Tahoe (Default) / macOS 27 Golden Gate (icon sets) | **Pulsar (Default)** / **Golden Gate** | Icon set picker in System Settings. Theme ids stay the same. |
 | Tahoe (macOS) cursor | **Pulsar** | Cursor picker in System Settings. Theme ids stay the same. |
-| Apple iCloud Drive entry (Pulsar Cloud) | **Cloud drive** | Generic cloud account in the cloud wizard and System Settings; the rclone backend is unchanged, so existing mounts keep working. |
 | `apple-hello/` (source folder) | `hello-animation/` | Source of the "hello" animation in Welcome. |
 | Pulsar OS Tahoe (wallpaper name) | **Pulsar OS** | Only the visible name; the image file keeps its file name. |
 | Dynamic Island Drop Shelf (FlyDrop) | **Isle drop shelf** | Package description only. |

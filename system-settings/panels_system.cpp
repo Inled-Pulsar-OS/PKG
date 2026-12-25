@@ -1230,9 +1230,9 @@ Element accountPanel(Context& ctx) {
     });
 
     auto rcloneIcloud = ui::ClickRow({
-        brandLogo("rclone"),
+        brandLogo("icloud"),
         VStack({
-            Label("Cloud drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
+            Label("iCloud Drive (Pulsar Cloud)").font(TextStyle::Headline).lineLimit(1),
             Label("Mount at ~/Cloud/icloud via rclone").secondary().font(TextStyle::Caption)
         }).spacing(1),
         Spacer(),

@@ -70,7 +70,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-spotlight-launcher` | **Search Hub** (formerly Spotlight): native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
 | `nautilus` | **Files**, the Pulsar OS file manager: custom build of GNOME Files with macOS layout, real-time **folder color tagging** and per-color filters in the sidebar. |
 | `pulsaros-live-wallpaper` | **Animated / video wallpaper engine and daemon**: plays MP4, WebM, GIF, MKV and WebP wallpapers natively through the Hidamari engine, synchronized across desktop, lock screen, and SDDM login screen. |
-| `pulsaros-cloud` | **Cloud drives in Files sidebar**: wrapper around `rclone` that mounts cloud accounts (Google Drive, OneDrive or any rclone backend) under `~/Cloud/<name>`. |
+| `pulsaros-cloud` | **Cloud drives in Files sidebar**: wrapper around `rclone` that mounts cloud accounts (Google Drive, OneDrive, iCloud or any rclone backend) under `~/Cloud/<name>`. |
 
 ### Apps, assistants & utilities
 
