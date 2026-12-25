@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-gnome
 pkgver=1.0.195
-pkgrel=64
+pkgrel=65
 pkgdesc="GNOME Shell extensions and configurations for Pulsar OS (macOS-like desktop)"
 arch=(any)
 url="https://inled.es"
@@ -38,6 +38,8 @@ package() {
         [ -d usr ] && cp -r usr "$pkgdir/"
         [ -d etc ] && cp -r etc "$pkgdir/"
     fi
+    # build helper copied from the source dir: not part of the system
+    rm -f "$pkgdir/prepare-assets.sh"
     if [ -f "$pkgdir/usr/share/glib-2.0/schemas/90_pulsaros.gschema.override" ]; then
         sed -i -e 's/spotlight-python.desktop/pulsaros-search-hub.desktop/g' -e 's/spotlight-gtk.desktop/pulsaros-search-hub.desktop/g' "$pkgdir/usr/share/glib-2.0/schemas/90_pulsaros.gschema.override"
     fi
