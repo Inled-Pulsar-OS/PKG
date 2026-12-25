@@ -31,7 +31,7 @@ TEST_CASE("system monospace family resolves and keeps a fixed advance") {
     CHECK(bm.width > 0);
 }
 
-TEST_CASE("unknown families fall back to Inter") {
+TEST_CASE("unknown families fall back to the built-in face") {
     Font f{13, FontWeight::Regular, 16, 9999};
     CHECK(glyphAdvance('M', f) == doctest::Approx(glyphAdvance('M', Font{13, FontWeight::Regular, 16})));
 }

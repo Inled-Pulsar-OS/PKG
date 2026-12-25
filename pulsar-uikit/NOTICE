@@ -9,7 +9,8 @@ The derived files remain under GPL-3.0; that licence cannot be replaced by a dif
 Files written from scratch for Pulsar OS may carry their own licence header.
 
 Bundled third-party components keep their own licences:
-  assets/fonts/Inter-LICENSE.txt   Inter typeface (SIL OFL 1.1)
+  assets/fonts/Inter-LICENSE.txt   Inter typeface (SIL OFL 1.1), fallback and dense text
+  assets/fonts/OpenRunde-LICENSE.txt  Open Runde typeface (SIL OFL 1.1, derived from Inter): the UI font
   third_party/mygo/                see third_party/mygo/LICENSE and NOTICE
 
 Icons

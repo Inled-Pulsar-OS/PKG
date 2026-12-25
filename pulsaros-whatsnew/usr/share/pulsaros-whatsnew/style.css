@@ -33,7 +33,7 @@ html, body {
   background-color: var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  font-family: "Cantarell", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-family: "Open Runde", "Inter", "Cantarell", "Segoe UI", system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.55;
 }

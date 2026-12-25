@@ -294,11 +294,14 @@ void SidebarView::draw(Painter& p) {
             right -= bw + 6;
         }
         p.pushClip({x, row.y, std::max(0.0f, right - x), row.height});
+        const float room = std::max(0.0f, right - x);
         if (item.subtitle.empty()) {
-            p.drawText(item.title, {x, row.y, right - x, row.height}, font, text);
+            p.drawText(p.elidedText(item.title, font, room), {x, row.y, right - x, row.height}, font, text);
         } else {
-            p.drawText(item.title, {x, row.y + 5, right - x, 20}, font.withWeight(FontWeight::Medium), text);
-            p.drawText(item.subtitle, {x, row.y + 25, right - x, 16}, t.font(TextStyle::Caption),
+            const Font titleFont = font.withWeight(FontWeight::Medium);
+            const Font subFont = t.font(TextStyle::Caption);
+            p.drawText(p.elidedText(item.title, titleFont, room), {x, row.y + 5, right - x, 20}, titleFont, text);
+            p.drawText(p.elidedText(item.subtitle, subFont, room), {x, row.y + 25, right - x, 16}, subFont,
                        onAccent ? c.onAccent.withAlpha(0.8f) : c.secondaryLabel);
         }
         p.popClip();

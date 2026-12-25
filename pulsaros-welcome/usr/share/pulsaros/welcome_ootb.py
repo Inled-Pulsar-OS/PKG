@@ -159,7 +159,7 @@ window {
     --entry-bg: #1c1c1e;
 }
 window, window * {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Open Runde', 'Inter', sans-serif;
 }
 window, window label, window entry, window list, window list row {
     color: var(--text-color);

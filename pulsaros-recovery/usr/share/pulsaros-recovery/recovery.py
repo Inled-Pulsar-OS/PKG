@@ -502,7 +502,7 @@ window, .root-container {
     color: #1d1d1f;
 }
 window, .root-container, * {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Open Runde', 'Inter', sans-serif;
 }
 label {
     color: #1d1d1f;
@@ -954,7 +954,7 @@ textview.live-log-text text {
 .unified-top-bar > menubutton > button label,
 .unified-top-bar > box > menubutton > button label,
 .unified-top-bar-text {
-    font-family: 'Inter', 'Cantarell', sans-serif;
+    font-family: 'Open Runde', 'Inter', 'Cantarell', sans-serif;
     font-size: 12px;
     font-weight: 600;
     color: #ffffff;

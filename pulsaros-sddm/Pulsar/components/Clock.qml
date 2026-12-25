@@ -10,7 +10,7 @@ Item {
 
     FontLoader {
         id: fontdisplay
-        source: "../fonts/InterVariable.ttf"
+        source: "../fonts/OpenRunde-Regular.otf"
     }
 
     FontLoader {
@@ -57,7 +57,7 @@ Item {
             font.capitalization: Font.Capitalize
             Layout.alignment: Qt.AlignHCenter
             Layout.bottomMargin: -10
-            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "Inter")
+            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "Open Runde")
 
             layer.enabled: true
             layer.effect: clockRoot.glass ? dateGlass : dateShadow
@@ -76,7 +76,7 @@ Item {
             font.weight: Font.Bold
             font.letterSpacing: -2.0
             Layout.alignment: Qt.AlignHCenter
-            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "Inter")
+            font.family: fontOpenRundeSemibold.name !== "" ? fontOpenRundeSemibold.name : (fontdisplay.name !== "" ? fontdisplay.name : "Open Runde")
 
             layer.enabled: true
             layer.effect: clockRoot.glass ? timeGlass : timeShadow

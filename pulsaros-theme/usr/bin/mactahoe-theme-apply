@@ -31,7 +31,7 @@ gtk-theme-name=$GTK_TGT
 gtk-application-prefer-dark-theme=true
 gtk-icon-theme-name=$ICON_NOW
 gtk-cursor-theme-name=$CUR_TGT
-gtk-font-name=Inter 11
+gtk-font-name=Open Runde 11
 INI
   cat > "$HOME/.config/gtk-4.0/settings.ini" <<INI
 [Settings]
@@ -56,7 +56,7 @@ gtk-theme-name=$GTK_TGT
 gtk-application-prefer-dark-theme=false
 gtk-icon-theme-name=$ICON_NOW
 gtk-cursor-theme-name=$CUR_TGT
-gtk-font-name=Inter 11
+gtk-font-name=Open Runde 11
 INI
   cat > "$HOME/.config/gtk-4.0/settings.ini" <<INI
 [Settings]

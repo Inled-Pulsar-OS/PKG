@@ -27,7 +27,7 @@
 html, body { height: 100%; background: var(--win, transparent); }
 body {
   color: var(--fg);
-  font: 14px/1.4 system-ui, "Cantarell", "Inter", sans-serif;
+  font: 14px/1.4 system-ui, "Cantarell", "Open Runde", "Inter", sans-serif;
   -webkit-font-smoothing: antialiased;
   cursor: default;
   user-select: none;

@@ -5,7 +5,7 @@
  * rules that follow. */
 #isleIsland {
   color: #ffffff;
-  font-family: "Inter Variable";
+  font-family: "Open Runde", "Inter Variable";
 }
 
 /* Tabular figures for numbers that change or line up, so they hold still; prose keeps proportional
@@ -153,7 +153,7 @@
 
 /* Their menus, in the island's look: black, or its glass (menuGlass.js draws the glass under them). */
 .isle-bar-menu .popup-menu-content {
-  font-family: "Inter Variable";
+  font-family: "Open Runde", "Inter Variable";
   font-size: 13px;
   color: #ffffff;
   padding: 6px;
@@ -2229,7 +2229,7 @@
 /* Scoped to the menu while launched from Isle. GNOME still draws each control. */
 #isleQuickMenu .quick-settings,
 #isleQuickMenu .quick-toggle-menu {
-  font-family: "Inter Variable";
+  font-family: "Open Runde", "Inter Variable";
   font-size: 13px;
   color: #ffffff;
   padding: 16px;

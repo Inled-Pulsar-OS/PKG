@@ -3,6 +3,7 @@
 #include <cmath>
 #include <numbers>
 
+#include "../core/utf8.hpp"
 #include "font.hpp"
 #include "uikit/app.hpp"
 #include "renderer2d.hpp"
@@ -132,6 +133,24 @@ void Painter::drawText(std::string_view text, const Rect& r, const Font& font, c
 }
 
 float Painter::measureText(std::string_view text, const Font& font) const { return render::measureText(text, font); }
+
+std::string Painter::elidedText(std::string_view text, const Font& font, float maxWidth) const {
+    if (render::measureText(text, font) <= maxWidth) return std::string(text);
+    constexpr std::string_view ellipsis = "\xE2\x80\xA6";
+    const float room = maxWidth - render::measureText(ellipsis, font);
+    if (room <= 0) return std::string(ellipsis);
+    // Longest prefix (cut on a code point boundary) that fits in the room left by the ellipsis.
+    size_t end = 0, i = 0;
+    float w = 0;
+    while (i < text.size()) {
+        const char32_t cp = utf8::next(text, i);
+        w += render::FontLibrary::instance().advance(cp, font);
+        if (w > room) break;
+        end = i;
+    }
+    while (end > 0 && text[end - 1] == ' ') --end;
+    return std::string(text.substr(0, end)) + std::string(ellipsis);
+}
 
 void Painter::pushClip(const Rect& r, float radius) { m_renderer.pushClip(r, radius); }
 void Painter::popClip() { m_renderer.popClip(); }

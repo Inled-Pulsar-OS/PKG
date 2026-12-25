@@ -1,4 +1,6 @@
 [org/gnome/desktop/interface]
+font-name='Open Runde 11'
+document-font-name='Inter 11'
 gtk-theme='MacTahoe-Dark'
 cursor-theme='MacTahoe-dark'
 icon-theme='MacTahoe-blue-dark'

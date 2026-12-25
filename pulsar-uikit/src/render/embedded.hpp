@@ -12,6 +12,10 @@ extern const std::span<const unsigned char> fullscreen_vert;
 extern const std::span<const unsigned char> blur_down_frag;
 extern const std::span<const unsigned char> blur_up_frag;
 extern const std::span<const unsigned char> InterVariable_ttf;
+extern const std::span<const unsigned char> OpenRunde_Regular_otf;
+extern const std::span<const unsigned char> OpenRunde_Medium_otf;
+extern const std::span<const unsigned char> OpenRunde_Semibold_otf;
+extern const std::span<const unsigned char> OpenRunde_Bold_otf;
 #ifdef UIKIT_HAS_VULKAN
 // The same shaders compiled to SPIR-V (cmake/Embed.cmake, uikit_embed_spirv).
 extern const std::span<const unsigned char> ui_vert_spv;

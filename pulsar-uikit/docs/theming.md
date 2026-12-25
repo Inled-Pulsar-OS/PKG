@@ -59,7 +59,7 @@ Footnote, Caption`. `Label("x").font(TextStyle::Title2)`. A `Font` is `{size, we
 derive variants: `theme().font(TextStyle::Body).withSize(20).withWeight(FontWeight::Bold).withItalic()`.
 `FontWeight` is `Thin, Light, Regular, Medium, Semibold, Bold`.
 
-The built-in family is **Inter**. For others (`<uikit/font.hpp>`):
+The built-in family is **Open Runde** (the Pulsar OS UI font; Inter is embedded too as `uikit::kFontInter`, the fallback and the face for dense text). For others (`<uikit/font.hpp>`):
 
 ```cpp
 if (auto mono = systemFontFamily("monospace")) {            // fontconfig pattern, installed fonts

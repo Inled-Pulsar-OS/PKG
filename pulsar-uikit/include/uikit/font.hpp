@@ -1,6 +1,6 @@
 #pragma once
 
-// Font families beyond the built-in Inter: files on disk, the desktop's fonts (fontconfig), fallbacks for
+// Font families beyond the built-in Open Runde (and Inter): files on disk, the desktop's fonts (fontconfig), fallbacks for
 // characters a font lacks, and metrics for laying out text on a grid (terminals, code).
 
 #include <optional>
@@ -48,7 +48,7 @@ struct LineMetrics {
 };
 LineMetrics fontMetrics(const Font& font);
 
-/// Horizontal advance of one character in points (Inter's tracking included, other families untouched).
+/// Horizontal advance of one character in points (Inter-style dynamic tracking (Open Runde and Inter) included, other families untouched).
 float glyphAdvance(char32_t cp, const Font& font);
 
 }  // namespace uikit

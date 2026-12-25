@@ -50,7 +50,7 @@ TestCase {
         compare(Theme.tileRadius,  8);
         compare(Theme.borderWidth, 1);
         compare(Theme.fontSize,    14);
-        compare(Theme.fontFamily,  "Inter");
+        compare(Theme.fontFamily,  "Open Runde");
         compare(Theme.iconFont,    "JetBrainsMono Nerd Font");
     }
 

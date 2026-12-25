@@ -70,6 +70,8 @@ public:
     void drawText(std::string_view text, const Rect& r, const Font& font, const Color& color,
                   TextAlign align = TextAlign::Leading);
     [[nodiscard]] float measureText(std::string_view text, const Font& font) const;
+    /// `text` shortened with a trailing "…" so it fits in `maxWidth` points (unchanged when it already fits).
+    [[nodiscard]] std::string elidedText(std::string_view text, const Font& font, float maxWidth) const;
 
     // State -----------------------------------------------------------------------------
     void pushClip(const Rect& r, float radius = 0);

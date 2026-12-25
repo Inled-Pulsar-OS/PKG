@@ -1,7 +1,7 @@
 // Public font API (<uikit/font.hpp>): font families, desktop fonts through fontconfig, fallbacks.
 //
 // libfontconfig is loaded at run time (like libdbus for the portal), so it is not a build dependency; without
-// it systemFontFamily() simply finds nothing and callers fall back to Inter or explicit files.
+// it systemFontFamily() simply finds nothing and callers fall back to Open Runde or explicit files.
 #include <dlfcn.h>
 
 #include <algorithm>
