@@ -1,0 +1,59 @@
+# Spanish translations for example-i18n package.
+# Copyright (C) 2026 THE example-i18n'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the example-i18n package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: example-i18n\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 13:19+0100\n"
+"PO-Revision-Date: 2026-12-25 13:19+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: i18n.cpp:8
+msgid "Translated window"
+msgstr "Ventana traducida"
+
+#: i18n.cpp:12
+#, c-format
+msgid "%d file selected"
+msgid_plural "%d files selected"
+msgstr[0] "%d archivo seleccionado"
+msgstr[1] "%d archivos seleccionados"
+
+#: i18n.cpp:15
+msgid "Welcome"
+msgstr "Bienvenido"
+
+#: i18n.cpp:16
+msgid "Open a document to start."
+msgstr "Abre un documento para empezar."
+
+#: i18n.cpp:17
+msgid "Open…"
+msgstr "Abrir…"
+
+#: i18n.cpp:19
+msgid "Hello, {name}!"
+msgstr "¡Hola, {name}!"
+
+#: i18n.cpp:20
+msgctxt "verb"
+msgid "Post"
+msgstr "Publicar"
+
+#: i18n.cpp:20
+msgctxt "noun"
+msgid "Post"
+msgstr "Entrada"
+
+#: i18n.cpp:20
+msgid " / "
+msgstr ""

@@ -33,6 +33,16 @@ def public_api(body):
         api.append((s, ' '.join(pending))); pending = []
     return api
 
+# Header stem -> example programs (docs/examples/<name>.cpp) shown at the end of the page.
+EXAMPLES = {
+    'label': ['label'], 'button': ['button'], 'toggle': ['toggle'], 'checkbox': ['checkbox'], 'slider': ['slider'],
+    'progress_bar': ['progress_bar'], 'text_field': ['text_field'], 'segmented_control': ['segmented_control'],
+    'menu': ['menu'], 'popover': ['popover'], 'scroll_view': ['scroll_view'], 'sidebar': ['sidebar'],
+    'split_view': ['split_view'], 'toolbar': ['toolbar'], 'form': ['form'], 'image': ['image'],
+    'appearance_settings': ['appearance_settings'],
+}
+examples = root / 'docs' / 'examples'
+
 index = []
 for hdr in sorted((root / 'include/uikit/widgets').glob('*.hpp')):
     text = hdr.read_text()
@@ -40,20 +50,30 @@ for hdr in sorted((root / 'include/uikit/widgets').glob('*.hpp')):
     for kind, name, body, prefix in blocks(text):
         d = doc_before(prefix)
         if kind == 'enum class':
-            parts += [f'## `{name}`', '', d, '', '| Value | Meaning |', '|---|---|']
+            parts += [f'## `{name}`', ''] + ([d, ''] if d else []) + ['| Value | Meaning |', '|---|---|']
             for v in re.finditer(r'^\s*(\w+)\s*(?:=[^,]*)?,?\s*(?:///<\s*(.*))?$', body, re.M):
                 if v.group(1): parts.append(f'| `{v.group(1)}` | {v.group(2) or ""} |')
             parts.append('')
         elif name.endswith('View'):
-            parts += [f'## `{name}` (the node)', '', d, '']
+            parts += [f'## `{name}` (the node)', ''] + ([d, ''] if d else [])
         else:
-            parts += [f'## `{name}` (the builder you use in application code)', '', d, '', '```cpp']
+            parts += [f'## `{name}` (the builder you use in application code)', ''] + ([d, ''] if d else []) + ['```cpp']
             parts += [a for a, _ in public_api(body)] + ['```', '']
             notes = [(a, c) for a, c in public_api(body) if c]
             for a, c in notes: parts.append(f'- `{a.split("(")[0].split()[-1]}` — {c}')
             parts.append('')
+    for ex in EXAMPLES.get(hdr.stem, []):
+        src = examples / f'{ex}.cpp'
+        if src.exists():
+            shot = examples / 'screenshots' / f'{ex}.png'
+            parts += ['## Example', ''] + ([f'![{ex} example](../examples/screenshots/{ex}.png)', ''] if shot.exists() else []) + [f'Complete program, built and screenshotted by `docs/examples/check.sh`: '
+                      f'[`examples/{ex}.cpp`](../examples/{ex}.cpp)', '', '```cpp', src.read_text().rstrip(), '```', '']
     (out / f'{hdr.stem}.md').write_text('\n'.join(parts).rstrip() + '\n')
     index.append(hdr.stem)
-(out / 'README.md').write_text('# Components\n\nGenerated from the headers by `tools/gen_component_docs.py`.\n\n' +
+extra = [('layout', 'Stacks, Spacer, Divider and every modifier', '../layout.md'),
+         ('canvas', 'Canvas and Painter', '../drawing.md')]
+(out / 'README.md').write_text('# Components\n\nOne page per widget header, generated from the headers by `tools/gen_component_docs.py` '
+    '(API signatures, doc comments and a compiled example). Guides: [layout and modifiers](../layout.md), '
+    '[custom drawing](../drawing.md), [events](../events.md).\n\n' +
     '\n'.join(f'- [{n}]({n}.md)' for n in index) + '\n')
 print(len(index), 'component pages')

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Hello App
+Name[es]=Hola
+Comment=A minimal uikit application
+Comment[es]=Una aplicación mínima con uikit
+Exec=hello-app
+Icon=es.example.HelloApp
+StartupWMClass=es.example.HelloApp
+Terminal=false
+StartupNotify=true
+Categories=Utility;

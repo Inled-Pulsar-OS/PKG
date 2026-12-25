@@ -44,4 +44,4 @@ arch/pkgbuilds/*/*.pkg.tar.*
 AGENTS.md
 CLAUDE.md
 GLOSSARY.md
-docs/
+docs/!pulsar-uikit/docs/
