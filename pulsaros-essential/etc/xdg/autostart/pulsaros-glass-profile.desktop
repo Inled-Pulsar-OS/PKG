@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar Glass profile (first login)
+Exec=/usr/bin/pulsaros-glass-profile auto --once
+NoDisplay=true
+X-GNOME-Autostart-Delay=3
+OnlyShowIn=GNOME;

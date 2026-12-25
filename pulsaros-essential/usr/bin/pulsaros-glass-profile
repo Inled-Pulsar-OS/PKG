@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""pulsaros-glass-profile — pick how heavy Liquid Glass renders.
+
+  pulsaros-glass-profile auto      # detect hardware (first login does this once)
+  pulsaros-glass-profile full|balanced|lite
+  pulsaros-glass-profile detect    # print what `auto` would choose and why
+
+full      everything on (modern GPU).
+balanced  Dual-Kawase blur, half-resolution blur, cheaper shadows/highlights.
+lite      balanced + quarter-resolution blur, no backdrop highlights/shadow,
+          animations capped at 30 fps, slower text-colour sampling.
+"""
+import os, re, subprocess, sys
+
+SCHEMA = "org.gnome.shell.extensions.liquid-glass@thinkingcoding1231.gmail.com"
+MARKER = os.path.expanduser("~/.config/pulsaros/glass-profile-auto-done")
+ANIM = ["menu", "panel-menu", "quick-settings"]
+SAMPLE = ["menu", "panel-menu", "notification", "quick-settings", "osd", "top-bar", "desktop-widget", "launcher"]
+
+def profile_values(name):
+    v = {}
+    if name == "full":
+        v.update({"blur-method": 0, "glass-blur-downscale": 1, "glass-backdrop-highlights": True, "shadow-radius": 5.0})
+        for a in ANIM: v[f"{a}-animation-interval-ms" if a != "quick-settings" else "quick-settings-animation-interval-ms"] = 16
+    elif name == "balanced":
+        v.update({"blur-method": 1, "glass-blur-downscale": 2, "glass-backdrop-highlights": True, "shadow-radius": 3.0})
+        for a in ANIM: v[f"{a}-animation-interval-ms"] = 16
+    elif name == "lite":
+        v.update({"blur-method": 1, "glass-blur-downscale": 4, "glass-backdrop-highlights": False, "shadow-radius": 0.0})
+        for a in ANIM: v[f"{a}-animation-interval-ms"] = 33
+        for s in SAMPLE:
+            v[f"{s}-sample-interval-ms"] = 2500 if s != "top-bar" else 3000
+    else:
+        raise SystemExit(f"unknown profile {name}")
+    return v
+
+def hw():
+    cores = os.cpu_count() or 2
+    ram_mb = 0
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemTotal:"): ram_mb = int(l.split()[1]) // 1024; break
+    try: gpu = subprocess.run(["lspci"], capture_output=True, text=True).stdout
+    except Exception: gpu = ""
+    gpu = "\n".join(l for l in gpu.splitlines() if re.search(r"VGA|Display|3D", l))
+    has_render = any(n.startswith("renderD") for n in os.listdir("/dev/dri")) if os.path.isdir("/dev/dri") else False
+    return cores, ram_mb, gpu, has_render
+
+OLD_INTEL = re.compile(r"Intel.*(HD Graphics (2|3|4|5)\d{3}\b|HD Graphics$|GMA|Atom|Bay Trail|Haswell|Ivy Bridge|Sandy Bridge|Broadwell|Baytrail|Cherry)", re.I)
+
+def decide():
+    cores, ram, gpu, render = hw()
+    why = [f"{cores} CPU threads", f"{ram} MB RAM", gpu.strip() or "GPU unknown"]
+    if not render or re.search(r"llvmpipe|VMware|Virtio|QEMU|Cirrus|Bochs", gpu, re.I):
+        return "lite", why + ["no real GPU render node / virtual GPU"]
+    if OLD_INTEL.search(gpu) or cores <= 2 or ram < 5000:
+        return "lite", why + ["old Intel GPU or <=2 cores or <5 GB RAM"]
+    if cores <= 4 or ram < 9000 or re.search(r"Intel", gpu) and not re.search(r"Arc|Iris Xe|UHD|Iris Plus", gpu):
+        return "balanced", why + ["mid hardware"]
+    return "full", why + ["modern hardware"]
+
+def apply(name):
+    for k, val in profile_values(name).items():
+        if isinstance(val, bool): arg = "true" if val else "false"
+        else: arg = str(val)
+        r = subprocess.run(["gsettings", "set", SCHEMA, k, arg], capture_output=True, text=True)
+        if r.returncode: print(f"skip {k}: {r.stderr.strip()}", file=sys.stderr)
+
+def main():
+    a = (sys.argv[1] if len(sys.argv) > 1 else "auto").lower()
+    if a == "detect":
+        n, why = decide(); print(n, "—", "; ".join(why)); return
+    if a == "auto":
+        if "--once" in sys.argv:
+            if os.path.exists(MARKER): return
+            os.makedirs(os.path.dirname(MARKER), exist_ok=True); open(MARKER, "w").close()
+        n, why = decide()
+        if n == "full" and "--once" in sys.argv: return   # defaults already are "full"
+        print(f"auto → {n} ({'; '.join(why)})"); apply(n); return
+    apply(a); print("profile:", a)
+
+main()

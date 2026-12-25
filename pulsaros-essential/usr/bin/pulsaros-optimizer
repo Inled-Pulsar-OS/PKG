@@ -1482,15 +1482,15 @@ def setup_zram_and_sysctl():
         except Exception:
             pass
 
-        # Ensure any disk swap is deactivated (Pulsar OS is pure in-memory zRAM)
+        # Disk swap (e.g. /swapfile used for hibernation) is KEPT: turning it off
+        # made hibernate fail ("not enough swap"). zRAM has priority 32767 so it is
+        # always used first; the disk swap only receives pages if zRAM fills up.
         try:
             with open("/proc/swaps", "r") as f:
                 for line in f:
                     parts = line.strip().split()
                     if parts and not parts[0].startswith("Filename") and "zram" not in parts[0]:
-                        disk_swap = parts[0]
-                        log(f"Disabling non-zram disk swap: {disk_swap}")
-                        subprocess.run(["swapoff", disk_swap], capture_output=True)
+                        log(f"Keeping disk swap {parts[0]} (needed for hibernation)")
         except Exception:
             pass
 
@@ -1506,7 +1506,12 @@ def setup_zram_and_sysctl():
         if not zram_active:
             if os.path.exists("/sys/block/zram0"):
                 # Try preferred compression algorithms: zstd -> lz4 -> lzo-rle
-                for algo in ["zstd", "lz4", "lzo-rle"]:
+                # Old/low-core CPUs (<=2 cores): lz4 costs far less CPU than zstd
+                # (slightly lower ratio, much lower latency). Newer CPUs keep zstd.
+                algos = ["zstd", "lz4", "lzo-rle"]
+                if (os.cpu_count() or 4) <= 2:
+                    algos = ["lz4", "zstd", "lzo-rle"]
+                for algo in algos:
                     if _sys_write("/sys/block/zram0/comp_algorithm", algo):
                         break
 
