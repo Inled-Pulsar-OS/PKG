@@ -1,6 +1,6 @@
 /**
- * Pulsar OS - Spotlight Launcher Extension
- * Adds the authentic macOS Spotlight search icon to GNOME top panel that launches the native pulsaros-spotlight binary.
+ * Pulsar OS - Search Hub Launcher Extension (formerly Spotlight)
+ * Adds the Search Hub icon to GNOME top panel that launches the native pulsaros-spotlight binary.
  * Automatically ensures Spotlight window is always on top (make_above), intercepts demands-attention,
  * and provides native Wayland keystroke injection (Paste) via Clutter VirtualInputDevice over D-Bus.
  * 
@@ -130,7 +130,7 @@ const SpotlightLauncherButton = GObject.registerClass(
     { GTypeName: `SpotlightLauncherButton_${Date.now()}` },
     class SpotlightLauncherButton extends PanelMenu.Button {
     _init(extensionPath) {
-        super._init(0.5, "Spotlight Launcher", true);
+        super._init(0.5, "Search Hub", true);
         
         let gicon = null;
         try {
@@ -538,7 +538,7 @@ export class PulsarosSpotlightLauncherExtension {
         return appId === 'es.inled.pulsaros-spotlight' ||
                appId === 'com.inled.spotlight' || 
                appId === 'org.pulsaros.Spotlight' || 
-               title === 'Spotlight' || 
+               title === 'Spotlight' || title === 'Search Hub' || 
                wmClass === 'pulsaros-spotlight' ||
                wmClass === 'spotlight-gtk';
     }

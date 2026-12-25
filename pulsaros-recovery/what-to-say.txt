@@ -10,7 +10,7 @@ Features 2.0:
 - Smart Auto-Lock: Intelligent automatic locking the moment you step away from your computer.
 - Dynamic Notch: macOS-inspired notch, redesigned to be infinitely more functional and interactive.
 - Control & Notification Center: Refined control panel and notifications, crafted with sleek, intuitive macOS aesthetics.
-- Next-Gen Spotlight: Supercharged search: launch apps, find files, and solve calculations at lightning speed.
+- Next-Gen Search Hub: Supercharged search: launch apps, find files, and solve calculations at lightning speed.
 - Circle to Search: The best convenience of modern mobile search, effortlessly brought to your desktop.
 - Terminal-Free Experience: Zero terminal required — explore, install, and update everything right from the App Store.
 - Trustworthy & Open: Pure open-source craftsmanship with no telemetry or slop: you are in complete control.

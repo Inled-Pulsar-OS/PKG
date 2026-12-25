@@ -94,7 +94,7 @@ impl Category {
 
     pub fn placeholder(self) -> String {
         match self {
-            Category::All => tr("Spotlight Search..."),
+            Category::All => tr("Search Hub..."),
             Category::Applications => tr("Search Applications..."),
             Category::Files => tr("Search Files..."),
             Category::Documents => tr("Search Documents..."),

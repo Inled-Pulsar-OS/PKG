@@ -9,7 +9,7 @@ Recommends: nautilus, poppler-utils, ffmpeg, libnotify-bin, xdg-utils, network-m
 Provides: spotlight-gtk, spotlight-python, pulsaros-spotlight
 Replaces: spotlight-gtk, spotlight-python, pulsaros-spotlight
 Conflicts: spotlight-gtk, spotlight-python, pulsaros-spotlight
-Description: Spotlight search for Pulsar OS
+Description: Search Hub for Pulsar OS (formerly Spotlight)
  Fast file, action and application search for Pulsar OS.
- Provides a Spotlight-like search window for finding files via Nautilus,
+ Provides a Search Hub window for finding files via Nautilus,
  documents, images, music, video, snippets, calculator and installed applications.

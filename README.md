@@ -77,13 +77,13 @@ The following packages are marked as **deprecated** or have been completely **de
 | Package | What it does |
 |---|---|
 | `pulsaros-welcome` | First-boot **Welcome / OOTB** application: native onboarding with Apple-like "hello" animation, real-time configuration progress bar, live log viewer, and user setup. |
-| `pulsaros-recovery` | **Recovery & installer UI** in the style of macOS Recovery: full-screen GTK4/Libadwaita interface with Recovery Utilities (Install Pulsar OS, Seafari browser, Disk Utility/GParted, Time Machine), Btrfs repair, and multi-boot installers. |
+| `pulsaros-recovery` | **Recovery & installer UI** in the style of macOS Recovery: full-screen GTK4/Libadwaita interface with Recovery Utilities (Install Pulsar OS, Seafari browser, Disk Utility/GParted, Flashback Machine), Btrfs repair, and multi-boot installers. |
 | `pulsaros-firewall` | Modern desktop firewall interface built on UFW: simple toggles, connection profiles, and port management without terminal commands. |
 | `pulsaros-vpn` | Integrated VPN manager for WireGuard and OpenVPN configurations with instant top-bar status and connection control. |
 | `pulsaros-feedback` | User feedback and bug reporting assistant for submitting diagnostics and improvement suggestions. |
 | `pulsaros-whatsnew` | Interactive release notes and update showcase dialog displayed automatically after system upgrades. |
 | `pulsaros-hblock` | System-wide ad, tracking, and malware blocker with interactive GTK4 management interface. |
-| `pulsaros-timemachine` | **Continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
+| `pulsaros-timemachine` | **Flashback Machine** (formerly Time Machine): **continuous backup suite**: local Btrfs snapshots synced with restic to USB drives, Samba/NAS shares, and cloud storage. |
 | `pulsaros-circle-to-search` | **Circle to Search**: shake mouse or press shortcut, select a screen region for real-time OCR (Tesseract), AI analysis with Sayri, or Google visual search. |
 | `pulsaros-flydrop` | **FlyDrop: AirDrop-style local file sharing.** Self-contained Python daemon speaking the LocalSend v2 protocol on LAN with GTK4 UI, Nautilus right-click integration. |
 | `pulsaros-flyplay` | **FlyPlay: AirPlay-style screen casting to Chromecast.** Python D-Bus daemon (`org.pulsaros.FlyPlay`): mDNS discovery, Mutter ScreenCast capture, GStreamer H.264/AAC fragmented-MP4 over HTTP, own Cast V2 client. |
@@ -113,7 +113,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `apple-hello/` | Source of the Apple-style "hello" boot animation used by the Welcome app. |
 | `.github/workflows/` | CI that compiles the packages (`build-packages.yml`) and deploys them to the Inled central repository. |
 | `package-and-deploy.sh` | Builds packages into `.deb` / `.pkg.tar.zst` and deploys them to local and central repositories. |
-| `install-local.sh` / `install-spotlight-local.sh` | Local-development installers (global menu / Spotlight extension). |
+| `install-local.sh` / `install-spotlight-local.sh` | Local-development installers (global menu / Search Hub extension). |
 | `test-*.sh`, `check-repo-versions.sh`, `test-installer-mounts.py` | Testing and repo-health helpers. |
 | `build/` | Local build staging (`.deb` output), not source. |
 
@@ -147,9 +147,9 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `pulsaros-refind` | **macOS rEFInd theme**, maintained by Inled (`Inled-Pulsar-OS/refind-mac-theme`), applied on top of **rEFInd** (rEFInd project). |
 | `pulsaros-plymouth` | **macOS-like Plymouth theme**, maintained by Inled (`Inled-Pulsar-OS/plymouth-macoslike`), on **Plymouth** (Canonical/Red Hat boot splash). |
 | `tube-os-dash` | **CasaOS** by *IceWhale* — rebranded/adapted as the Tube OS dashboard (UI and backend are CasaOS-based; its app store pulls from the **Inled CasaOS app store** and the **big-bear-casaos** store). |
-| `pulsaros-spotlight-launcher` | Original **Rust/GTK4** application and extension; search backend is **GNOME Tracker / TinySPARQL** (`localsearch`). Concept mirrors macOS Spotlight. |
+| `pulsaros-spotlight-launcher` | Original **Rust/GTK4** application and extension; search backend is **GNOME Tracker / TinySPARQL** (`localsearch`). Shown in the UI as *Search Hub* (formerly Spotlight). |
 | `pulsaros-cloud` | Wrapper around **rclone** (rclone project) — original UI/sidebar integration. |
-| `pulsaros-timemachine` | Original Pulsar OS application; engine built on **Btrfs** snapshots + **restic** + **rclone**. Concept mirrors macOS Time Machine. |
+| `pulsaros-timemachine` | Original Pulsar OS application; engine built on **Btrfs** snapshots + **restic** + **rclone**. Concept mirrors macOS Time Machine. Shown in the UI as *Flashback Machine* (formerly Time Machine). |
 | `pulsaros-hibernate` | Original Pulsar OS logic on **Plymouth** and **systemd**; also keeps the NVIDIA hibernate requirements in mind. |
 | `pulsaros-welcome` | Original **Tauri (Rust + React)** application. Its "hello" animation is the **apple-hello** CodePen original by *steef* (see below). |
 | `sayri` | Original **Python/GTK4** assistant by Inled. Speech stack: **whisper.cpp** (STT) and **Piper** (TTS); designed as a lighter, sandboxed alternative to OpenClaw-style agents for any OpenAI-compatible API. |

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Time Machine 2.0 replaced the restic backups with the system snapshots: the
+# Flashback Machine 2.0 (formerly Time Machine) replaced the restic backups with the system snapshots: the
 # old timer and service are removed, and a marker tells the app to say so once.
 set -e
 if [ "$1" = "configure" ] && [ -n "$2" ] && dpkg --compare-versions "$2" lt 2.0.0; then

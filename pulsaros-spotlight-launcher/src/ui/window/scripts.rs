@@ -52,7 +52,7 @@ impl SpotlightWindow {
                 if shown {
                     self.toast(&msg, None);
                 } else {
-                    let _ = std::process::Command::new("notify-send").arg("Spotlight").arg(&msg).spawn();
+                    let _ = std::process::Command::new("notify-send").arg("Search Hub").arg(&msg).spawn();
                 }
             }
         }

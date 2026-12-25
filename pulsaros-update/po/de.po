@@ -10,10 +10,10 @@ msgstr ""
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: etc/xdg/autostart/pulsaros-update.desktop:4
@@ -164,8 +164,8 @@ msgid "5. System Enhancements and Optimizations"
 msgstr "5. Systemerweiterungen und Optimierungen"
 
 #: usr/share/pulsaros-update/main.py:452
-msgid "Apple Sounds, Spotlight, Keybindings and Schemas"
-msgstr "Apple-Klänge, Spotlight, Tastenkombinationen und Schemas"
+msgid "Pulsar Sounds, Search Hub, Keybindings and Schemas"
+msgstr "Pulsar-Klänge, Search Hub, Tastenkombinationen und Schemas"
 
 #: usr/share/pulsaros-update/main.py:454
 msgid "Ready"
@@ -208,8 +208,8 @@ msgid "Application Titles Style"
 msgstr "Stil der App-Titel"
 
 #: usr/share/pulsaros-update/main.py:514
-msgid "macOS Standard Style (Finder, Terminal, Settings)"
-msgstr "macOS-Standardstil (Finder, Terminal, Einstellungen)"
+msgid "macOS Standard Style (Files, Terminal, Settings)"
+msgstr "macOS-Standardstil (Files, Terminal, Einstellungen)"
 
 #: usr/share/pulsaros-update/main.py:515
 msgid "Localized Names (Files, Terminal, Settings)"
@@ -336,8 +336,8 @@ msgid "Configures Super+Space shortcut and dock integration"
 msgstr "Richtet das Kürzel Super+Leertaste und die Dock-Integration ein"
 
 #: usr/share/pulsaros-update/main.py:705
-msgid "Universal Spotlight Search"
-msgstr "Universelle Spotlight-Suche"
+msgid "Universal Search Hub"
+msgstr "Universelle Search Hub-Suche"
 
 #: usr/share/pulsaros-update/main.py:709
 msgid "Enables Cmd+C, Cmd+V, Cmd+Q and macOS navigation in Wayland"

@@ -165,7 +165,7 @@ msgid "5. System Enhancements and Optimizations"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:452
-msgid "Apple Sounds, Spotlight, Keybindings and Schemas"
+msgid "Pulsar Sounds, Search Hub, Keybindings and Schemas"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:454
@@ -209,7 +209,7 @@ msgid "Application Titles Style"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:514
-msgid "macOS Standard Style (Finder, Terminal, Settings)"
+msgid "macOS Standard Style (Files, Terminal, Settings)"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:515
@@ -337,7 +337,7 @@ msgid "Configures Super+Space shortcut and dock integration"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:705
-msgid "Universal Spotlight Search"
+msgid "Universal Search Hub"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:709

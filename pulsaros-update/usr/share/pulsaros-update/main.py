@@ -449,7 +449,7 @@ class PulsarUpdateWindow(Adw.ApplicationWindow):
         group.add(self.row_hib)
 
         # 5. Extras
-        self.row_extras = Adw.ActionRow(title=_("5. System Enhancements and Optimizations"), subtitle=_("Apple Sounds, Spotlight, Keybindings and Schemas"))
+        self.row_extras = Adw.ActionRow(title=_("5. System Enhancements and Optimizations"), subtitle=_("Pulsar Sounds, Search Hub, Keybindings and Schemas"))
         self.row_extras.add_prefix(Gtk.Image.new_from_icon_name("preferences-other-symbolic"))
         self.badge_extras = Gtk.Label(label=_("Ready"))
         self.badge_extras.add_css_class("badge-ok")
@@ -702,7 +702,7 @@ class PulsarUpdateWindow(Adw.ApplicationWindow):
         row_boot.add_prefix(Gtk.Image.new_from_icon_name("audio-speakers-symbolic"))
         group.add(row_boot)
 
-        row_spot = Adw.ActionRow(title=_("Universal Spotlight Search"), subtitle=_("Configures Super+Space shortcut and dock integration"))
+        row_spot = Adw.ActionRow(title=_("Universal Search Hub"), subtitle=_("Configures Super+Space shortcut and dock integration"))
         row_spot.add_prefix(Gtk.Image.new_from_icon_name("system-search-symbolic"))
         group.add(row_spot)
 

@@ -68,14 +68,14 @@ msgstr "Gestionado con el motor nativo Pulsar OS Live Wallpaper"
 msgid "Choose Video…"
 msgstr "Elegir Vídeo…"
 
-msgid "Spotlight & App Launcher"
-msgstr "Spotlight y Lanzador de Aplicaciones"
+msgid "Search Hub & App Launcher"
+msgstr "Search Hub y Lanzador de Aplicaciones"
 
 msgid "Search and launcher experience when pressing Cmd+Space"
 msgstr "Experiencia de búsqueda y lanzamiento al presionar Cmd+Espacio"
 
-msgid "macOS Spotlight (Python)"
-msgstr "Spotlight de macOS (Python)"
+msgid "Search Hub (Python)"
+msgstr "Search Hub (Python)"
 
 msgid "Floating search bar with macOS Tahoe design"
 msgstr "Buscador flotante estilo macOS Tahoe"

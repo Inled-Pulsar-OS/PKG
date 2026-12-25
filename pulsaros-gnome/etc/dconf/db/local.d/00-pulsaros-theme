@@ -275,12 +275,12 @@ custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybin
 screensaver=['<Super>l', '<Control>l']
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
-name='Spotlight'
+name='Search Hub'
 command='pulsaros-spotlight'
 binding='<Ctrl>space'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
-name='Spotlight'
+name='Search Hub'
 command='pulsaros-spotlight'
 binding='<Super>space'
 

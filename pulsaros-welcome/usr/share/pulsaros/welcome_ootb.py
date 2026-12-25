@@ -3550,7 +3550,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
                 spotlight_path_ctrl = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
                 for key, value in [
-                    ("name", "'Spotlight'"),
+                    ("name", "'Search Hub'"),
                     ("command", "'pulsaros-spotlight'"),
                     ("binding", "'<Ctrl>space'"),
                 ]:
@@ -3560,7 +3560,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
                 spotlight_path_super = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
                 for key, value in [
-                    ("name", "'Spotlight'"),
+                    ("name", "'Search Hub'"),
                     ("command", "'pulsaros-spotlight'"),
                     ("binding", "'<Super>space'"),
                 ]:

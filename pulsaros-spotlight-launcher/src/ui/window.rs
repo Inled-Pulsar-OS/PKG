@@ -179,7 +179,7 @@ impl SpotlightWindow {
 
         let window = gtk4::ApplicationWindow::builder()
             .application(app)
-            .title("Spotlight")
+            .title("Search Hub")
             .default_width(PILL_W)
             .default_height(PILL_H)
             .resizable(false)

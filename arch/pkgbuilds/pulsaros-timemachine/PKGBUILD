@@ -2,7 +2,7 @@
 pkgname=pulsaros-timemachine
 pkgver=2.0.2
 pkgrel=2
-pkgdesc="Pulsar OS Time Machine - system snapshots (view, create, restore, delete)"
+pkgdesc="Pulsar OS Flashback Machine (formerly Time Machine) - system snapshots (view, create, restore, delete)"
 arch=('any')
 url="https://github.com/pulsar-os"
 license=('GPL3')

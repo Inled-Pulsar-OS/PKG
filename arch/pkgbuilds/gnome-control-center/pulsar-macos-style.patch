@@ -190,11 +190,11 @@ index ff2b3fb6f..eb519e789 100644
 +          }
 +
 +          Adw.PreferencesGroup {
-+            title: _("Spotlight &amp; App Launcher");
++            title: _("Search Hub &amp; App Launcher");
 +            description: _("Search and launcher experience when pressing Cmd+Space");
 +
 +            Adw.ActionRow {
-+              title: _("macOS Spotlight (Python)");
++              title: _("Search Hub (Python)");
 +              subtitle: _("Floating search bar with macOS Tahoe design");
 +
 +              [suffix]
@@ -1362,14 +1362,14 @@ index d0dd0c515..5daef1864 100644
 +msgid "Choose Video…"
 +msgstr "Elegir Vídeo…"
 +
-+msgid "Spotlight & App Launcher"
-+msgstr "Spotlight y Lanzador de Aplicaciones"
++msgid "Search Hub & App Launcher"
++msgstr "Search Hub y Lanzador de Aplicaciones"
 +
 +msgid "Search and launcher experience when pressing Cmd+Space"
 +msgstr "Experiencia de búsqueda y lanzamiento al presionar Cmd+Espacio"
 +
-+msgid "macOS Spotlight (Python)"
-+msgstr "Spotlight de macOS (Python)"
++msgid "Search Hub (Python)"
++msgstr "Search Hub (Python)"
 +
 +msgid "Floating search bar with macOS Tahoe design"
 +msgstr "Buscador flotante estilo macOS Tahoe"

@@ -10,4 +10,4 @@ Description: Pulsar OS Update & Migration Assistant
  Helper application for updating and migrating existing Pulsar OS installations
  to the latest standards: native Recovery Assistant in Rust, system language and
  app naming preferences, Sayri AI voice assistant updates, hibernation subsystem
- setup, sound themes, Spotlight launcher and system enhancements.
+ setup, sound themes, Search Hub launcher and system enhancements.

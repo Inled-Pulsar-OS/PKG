@@ -115,7 +115,7 @@ const CAROUSEL_DATA = [
   },
   {
     title: N_("Universal Desktop Search"),
-    subtitle: N_("Find apps, documents, cloud files, settings, and web answers instantly with Spotlight search."),
+    subtitle: N_("Find apps, documents, cloud files, settings, and web answers instantly with Search Hub."),
     video: "../public/videos/spotlight.mp4",
   },
   {

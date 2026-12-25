@@ -61,7 +61,7 @@ export const FEATURE_SLIDES: FeatureSlide[] = [
   },
   {
     id: "spotlight",
-    title: "Spotlight",
+    title: "Search Hub",
     subtitle:
       "Search apps, documents, clipboard, images and any file. Navigate dirs and uninstall apps.",
     video: "./videos/spotlight.webp",

@@ -1,6 +1,6 @@
-# Pulsar OS Spotlight
+# Pulsar OS Search Hub (formerly Spotlight)
 
-A fast, keyboard-first launcher for GNOME, styled after macOS 26 (Tahoe) Spotlight.
+A fast, keyboard-first launcher for GNOME, with a glass look of its own.
 Written in Rust with GTK4 and libadwaita.
 
 One search box for apps, files, clipboard history, system settings, a calculator, emoji,
@@ -39,7 +39,7 @@ Type to search. `Enter` runs the first result. `Ctrl+K` shows more actions for t
 
 It also learns: type `ff` and pick Firefox once or twice, and `ff` keeps meaning Firefox.
 
-**Modes** narrow the search. Switch with `Tab` or `Alt+1..4`: Spotlight (everything), Applications,
+**Modes** narrow the search. Switch with `Tab` or `Alt+1..4`: Search Hub (everything), Applications,
 Files, Actions, Clipboard. `Alt+1..4` jump to Applications, Files, Actions, Clipboard; `Tab` also
 cycles Docs, Images, Music, Videos, Windows, Snippets, Calc and Web (also in the chip row).
 

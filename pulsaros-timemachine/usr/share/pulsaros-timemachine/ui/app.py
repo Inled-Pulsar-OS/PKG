@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulsar OS Time Machine: see, create, protect, restore and delete the system
+"""Pulsar OS Flashback Machine (formerly Time Machine): see, create, protect, restore and delete the system
 snapshots that `pulsaros-snapshot` takes (btrfs). Nothing is copied anywhere:
 a snapshot is instant and only costs the space of what changed afterwards."""
 
@@ -71,7 +71,7 @@ def gb(n):
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title='Time Machine', default_width=720, default_height=720)
+        super().__init__(application=app, title='Flashback Machine', default_width=720, default_height=720)
         self.busy = False
 
         self.toasts = Adw.ToastOverlay()
@@ -93,7 +93,7 @@ class Window(Adw.ApplicationWindow):
         icon = Gtk.Image.new_from_icon_name('pulsaros-timemachine')
         icon.set_pixel_size(96)
         hero_box.append(icon)
-        title = Gtk.Label(label='Time Machine')
+        title = Gtk.Label(label='Flashback Machine')
         title.add_css_class('title-1')
         hero_box.append(title)
         sub = Gtk.Label(label=_('Back to how the system was before an update. Your files in /home are never touched.'))
@@ -125,13 +125,13 @@ class Window(Adw.ApplicationWindow):
         GLib.idle_add(self.maybe_notice)
 
     def maybe_notice(self):
-        """Said once, to whoever had the old (restic) Time Machine: it is not the
+        """Said once, to whoever had the old (restic) Flashback Machine: it is not the
         same program any more. The package leaves a marker when it upgrades."""
         seen = os.path.expanduser('~/.config/pulsaros-timemachine/seen-v2')
         if not os.path.exists(MIGRATED) or os.path.exists(seen):
             return False
         d = Adw.MessageDialog(
-            transient_for=self, heading=_('Time Machine has changed'),
+            transient_for=self, heading=_('Flashback Machine has changed'),
             body=_(NOTICE))
         d.add_response('ok', _('Got it'))
         d.set_default_response('ok')

@@ -4,7 +4,7 @@ set -e
 STAGE_DIR="$(realpath -m "$1")"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-echo "🚀 Preparing Pulsar OS Spotlight launcher assets for staging in $STAGE_DIR..."
+echo "🚀 Preparing Pulsar OS Search Hub launcher assets for staging in $STAGE_DIR..."
 
 cd "$SRC_DIR"
 
@@ -43,7 +43,7 @@ if $is_debian_target && [ "$needs_debian_rebuild" = true ]; then
             "
         install -m 755 target/debian/release/pulsaros-spotlight "$STAGE_DIR/usr/bin/pulsaros-spotlight"
     else
-        echo "⚠️ Warning: Spotlight binary requires GLIBC_2.44 and docker is not available to cross-compile for Debian. Use GitHub Actions for Debian release."
+        echo "⚠️ Warning: Search Hub binary requires GLIBC_2.44 and docker is not available to cross-compile for Debian. Use GitHub Actions for Debian release."
         install -m 755 target/release/pulsaros-spotlight "$STAGE_DIR/usr/bin/pulsaros-spotlight"
     fi
 else
@@ -97,4 +97,4 @@ rm -rf "$STAGE_DIR/src" "$STAGE_DIR/cli" "$STAGE_DIR/data" "$STAGE_DIR/gnome-she
 find "$STAGE_DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 find "$STAGE_DIR" -type f -name "*.pyc" -delete 2>/dev/null || true
 
-echo "✅ Pulsar OS Spotlight launcher staging preparation complete."
+echo "✅ Pulsar OS Search Hub launcher staging preparation complete."

@@ -368,11 +368,11 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
                     </child>
                     <child>
                       <object class="AdwPreferencesGroup">
-                        <property name="title" translatable="yes">Spotlight &amp;amp; App Launcher</property>
+                        <property name="title" translatable="yes">Search Hub &amp;amp; App Launcher</property>
                         <property name="description" translatable="yes">Search and launcher experience when pressing Cmd+Space</property>
                         <child>
                           <object class="AdwActionRow">
-                            <property name="title" translatable="yes">macOS Spotlight (Python)</property>
+                            <property name="title" translatable="yes">Search Hub (Python)</property>
                             <property name="subtitle" translatable="yes">Floating search bar with macOS Tahoe design</property>
                             <child type="suffix">
                               <object class="GtkButton">

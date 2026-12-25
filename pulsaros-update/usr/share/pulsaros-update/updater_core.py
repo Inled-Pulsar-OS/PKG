@@ -965,7 +965,7 @@ class UpdateCore:
     # =========================================================================
 
     def check_system_extras(self) -> Dict[str, Any]:
-        """Checks sound theme, bootsound, keybindings, Spotlight, and schemas."""
+        """Checks sound theme, bootsound, keybindings, Search Hub, and schemas."""
         status = {
             "sound_theme_ok": False,
             "bootsound_ok": False,
@@ -985,7 +985,7 @@ class UpdateCore:
         return status
 
     def apply_all_extras(self) -> bool:
-        """Applies sound themes, bootsound, Spotlight launcher, keybindings, and compiles schemas."""
+        """Applies sound themes, bootsound, Search Hub launcher, keybindings, and compiles schemas."""
         self.log("[Extras] Applying system enhancements and visual defaults...")
 
         # 1. Compile GLib Schemas

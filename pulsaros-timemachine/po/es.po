@@ -8,15 +8,15 @@ msgstr ""
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
 "Last-Translator: Pulsar OS translators\n"
 "Language-Team: Spanish\n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: usr/share/applications/pulsaros-timemachine.desktop:2
-msgid "Time Machine"
-msgstr "Time Machine"
+msgid "Flashback Machine"
+msgstr "Flashback Machine"
 
 #: usr/share/applications/pulsaros-timemachine.desktop:3
 msgid "System Snapshots"
@@ -27,8 +27,8 @@ msgid "See, create, restore and delete system snapshots"
 msgstr "Ver, crear, restaurar y eliminar snapshots del sistema"
 
 #: usr/share/applications/pulsaros-timemachine.desktop:10
-msgid "backup;restore;timemachine;btrfs;snapshot;"
-msgstr "copia de seguridad;restaurar;timemachine;btrfs;snapshot;"
+msgid "backup;restore;flashback;timemachine;btrfs;snapshot;"
+msgstr "copia de seguridad;restaurar;flashback;timemachine;btrfs;snapshot;"
 
 #: usr/share/pulsaros-timemachine/ui/app.py:38
 #: usr/share/pulsaros-timemachine/ui/app.py:39
@@ -48,7 +48,10 @@ msgid ""
 "It no longer makes restic backups: they took too long and used too much. Now it manages the system snapshots, which are instant and take almost no space. From here you can see them, create one, keep it, restore it or delete it.\n"
 "\n"
 "The previous scheduled backup has been turned off. The copies you already had on your external disk, NAS or cloud have not been touched: you can still open them with restic."
-msgstr "Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n\nSe ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic."
+msgstr ""
+"Ya no hace copias de seguridad con restic: tardaban mucho y consumían demasiado. Ahora gestiona los snapshots del sistema, que son instantáneos y casi no ocupan espacio. Desde aquí puedes verlos, crear uno, conservarlo, restaurarlo o eliminarlo.\n"
+"\n"
+"Se ha desactivado la copia programada anterior. Las copias que ya tenías en tu disco externo, NAS o nube no se han tocado: puedes seguir abriéndolas con restic."
 
 #: usr/share/pulsaros-timemachine/ui/app.py:80
 msgid "Create snapshot now"
@@ -79,8 +82,8 @@ msgid "Snapshots"
 msgstr "Snapshots"
 
 #: usr/share/pulsaros-timemachine/ui/app.py:134
-msgid "Time Machine has changed"
-msgstr "Time Machine ha cambiado"
+msgid "Flashback Machine has changed"
+msgstr "Flashback Machine ha cambiado"
 
 #: usr/share/pulsaros-timemachine/ui/app.py:136
 msgid "Got it"

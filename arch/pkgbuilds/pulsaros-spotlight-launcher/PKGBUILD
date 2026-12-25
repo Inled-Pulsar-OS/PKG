@@ -2,7 +2,7 @@
 pkgname=pulsaros-spotlight-launcher
 pkgver=2.0.44
 pkgrel=4
-pkgdesc="Spotlight search for Pulsar OS"
+pkgdesc="Search Hub for Pulsar OS (formerly Spotlight)"
 arch=(x86_64 aarch64)
 url="https://inled.es"
 license=(GPL-3.0-or-later)

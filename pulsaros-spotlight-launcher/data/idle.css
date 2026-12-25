@@ -1,4 +1,4 @@
-/* PulsarOS Spotlight - idle bar: flat tint glass (no gradient, no inset highlight, no blur needed).
+/* Pulsar OS Search Hub - idle bar: flat tint glass (no gradient, no inset highlight, no blur needed).
    Loaded last so it wins over the Panel rules in light.css, dark.css and liquid-glass.css. */
 
 window.spotlight-window.idle .spotlight-main {

@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: usr/share/applications/pulsaros-timemachine.desktop:2
-msgid "Time Machine"
+msgid "Flashback Machine"
 msgstr ""
 
 #: usr/share/applications/pulsaros-timemachine.desktop:3
@@ -29,7 +29,7 @@ msgid "See, create, restore and delete system snapshots"
 msgstr ""
 
 #: usr/share/applications/pulsaros-timemachine.desktop:10
-msgid "backup;restore;timemachine;btrfs;snapshot;"
+msgid "backup;restore;flashback;timemachine;btrfs;snapshot;"
 msgstr ""
 
 #: usr/share/pulsaros-timemachine/ui/app.py:38
@@ -81,7 +81,7 @@ msgid "Snapshots"
 msgstr ""
 
 #: usr/share/pulsaros-timemachine/ui/app.py:134
-msgid "Time Machine has changed"
+msgid "Flashback Machine has changed"
 msgstr ""
 
 #: usr/share/pulsaros-timemachine/ui/app.py:136

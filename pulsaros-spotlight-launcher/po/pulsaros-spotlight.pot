@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: data/pulsaros-spotlight.desktop:2
-msgid "Spotlight Search"
+msgid "Search Hub"
 msgstr ""
 
 #: data/pulsaros-spotlight.desktop:12
@@ -30,7 +30,7 @@ msgid "Search files, apps, calculations, and web"
 msgstr ""
 
 #: data/pulsaros-spotlight.desktop:39
-msgid "search;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
+msgid "search;hub;spotlight;find;launcher;apps;buscar;lanzador;aplicaciones;recherche;suche;cerca;pesquisa;搜索;検索;поиск;بحث;"
 msgstr ""
 
 #: src/calculator/dates.rs:249
@@ -249,7 +249,7 @@ msgid "Web"
 msgstr ""
 
 #: src/category.rs:97
-msgid "Spotlight Search..."
+msgid "Search Hub..."
 msgstr ""
 
 #: src/category.rs:98

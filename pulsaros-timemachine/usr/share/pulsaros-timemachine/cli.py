@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Pulsar OS Time Machine: launcher. The snapshots themselves are managed by
+"""Pulsar OS Flashback Machine (formerly Time Machine): launcher. The snapshots themselves are managed by
 `pulsaros-snapshot`; this is only its window."""
 
 import os

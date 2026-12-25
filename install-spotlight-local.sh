@@ -1,8 +1,8 @@
 #!/bin/bash
 # ==============================================================================
-# Pulsar OS - Spotlight Local Installer
+# Pulsar OS - Search Hub Local Installer
 # ==============================================================================
-# Installs the Spotlight search package locally for testing:
+# Installs the Search Hub package locally for testing:
 #   1. Rust binary to ~/.local/bin (cargo build --release)
 #   2. CLI scripts to ~/.local/bin, styles and icons to ~/.local/share/pulsaros-spotlight
 #   3. GNOME Shell extension to ~/.local/share/gnome-shell/extensions
@@ -14,7 +14,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PKG_DIR="$SCRIPT_DIR/pulsaros-spotlight-launcher"
 EXT_UUID="pulsaros-spotlight-launcher@inled.es"
 
-echo "==> Installing PulsarOS Spotlight locally..."
+echo "==> Installing Pulsar OS Search Hub locally..."
 
 # 1. Native Rust binary
 echo "==> Building and installing Rust binary (release)..."
