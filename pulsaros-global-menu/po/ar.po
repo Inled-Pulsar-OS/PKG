@@ -1601,52 +1601,52 @@ msgstr "إعادة التشغيل..."
 msgid "Shut Down..."
 msgstr "إيقاف التشغيل..."
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:793
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:961
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1003
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1179
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:795
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:963
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1005
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1181
 msgid "Enter Password"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1406
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1408
 msgid "Incorrect Password"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1592
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1810
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1594
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1812
 msgid "Looking for face..."
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1630
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1801
-msgid "Click to activate Face ID or use fingerprint"
-msgstr ""
-
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1632
 #: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1803
-msgid "Click to activate Face ID"
+msgid "Click to activate Face login or use fingerprint"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1808
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1805
+msgid "Click to activate Face login"
+msgstr ""
+
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1810
 msgid "Waiting for face or fingerprint..."
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1812
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1814
 msgid "Waiting for fingerprint..."
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1849
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1851
 msgid "Face verified!"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1853
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1855
 msgid "Fingerprint verified!"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1876
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1878
 msgid "Face not recognized"
 msgstr ""
 
-#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1893
+#: usr/share/gnome-shell/extensions/pulsaros-global-menu@inled.es/pulsarLockScreen.js:1895
 msgid "Fingerprint not recognized"
 msgstr ""
 

@@ -2,7 +2,7 @@
 pkgname=pulsaros-flydrop
 pkgver=1.0.13
 pkgrel=7
-pkgdesc="AirDrop & LocalSend v2 integration with Dynamic Island Drop Shelf for Pulsar OS"
+pkgdesc="File sharing with nearby devices (LocalSend v2) and the Isle drop shelf for Pulsar OS"
 arch=(any)
 url="https://inled.es"
 license=(GPL3)

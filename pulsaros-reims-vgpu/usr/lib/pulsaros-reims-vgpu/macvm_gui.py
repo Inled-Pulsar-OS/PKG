@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-MacOS - a small GTK4 / Libadwaita front-end for reims-vgpu.
+OS VM (formerly "MacOS") - a small GTK4 / Libadwaita front-end for reims-vgpu.
 
 reims-vgpu gives x86-64 macOS guests in QEMU accelerated graphics on the host's
 Vulkan driver. This window wraps its reims-ctl tool: one view lists the VMs and
@@ -77,7 +77,7 @@ def _mode_subtitle():
 
 class MacVmWindow(Adw.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title=_("MacOS"))
+        super().__init__(application=app, title=_("OS VM"))
         self.set_default_size(900, 680)
         self.ctl = backend.ctl_path()
         self.vms = []
@@ -102,7 +102,7 @@ class MacVmWindow(Adw.ApplicationWindow):
         self.toasts = Adw.ToastOverlay()
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        header.set_title_widget(Adw.WindowTitle(title=_("MacOS")))
+        header.set_title_widget(Adw.WindowTitle(title=_("OS VM")))
 
         self.settings_button = Gtk.Button.new_from_icon_name("preferences-system-symbolic")
         self.settings_button.set_tooltip_text(_("Settings"))
@@ -568,7 +568,7 @@ class AppSettingsDialog:
                 description=_(
                     "reims-ctl and reims-util come inside this package, so nothing is "
                     "downloaded at run time. If they do not appear, the installation is "
-                    "incomplete: reinstall MacOS from Pulsar Store."
+                    "incomplete: reinstall OS VM from Pulsar Store."
                 ),
             )
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -741,7 +741,7 @@ class NewVmDialog:
             title=_("macOS"),
             description=_(
                 "Use an installer that is already on this computer, or let reims-ctl "
-                "download one from Apple."
+                "download one."
             ),
         )
         self.source_row = Adw.ComboRow(title=_("Installer"))
@@ -751,7 +751,7 @@ class NewVmDialog:
 
         self.version_row = self._combo_row(
             _("Version"),
-            _("the macOS that reims-ctl downloads from Apple and installs"),
+            _("the macOS that reims-ctl downloads and installs"),
             [version["name"] for version in self.versions],
         )
         self.version_row.set_selected(0)
@@ -888,7 +888,7 @@ class NewVmDialog:
 
     # ---- where the installer comes from
     def _source_labels(self):
-        labels = [_("Download from Apple")]
+        labels = [_("Download the installer")]
         for entry in self.local:
             labels.append(
                 _("%(name)s \u2013 already downloaded, %(size)s")
@@ -1051,7 +1051,7 @@ class NewVmDialog:
         self.progress_label.set_text(_("Creating %s\u2026") % name)
         if not installer:
             self.progress_label.set_tooltip_text(
-                _("The installer is downloaded from Apple: this can take a while.")
+                _("The installer is being downloaded: this can take a while.")
             )
         self.back_button.set_visible(False)
         common.set_text(self.progress_view, "")
@@ -1204,7 +1204,7 @@ class VmSettingsDialog:
 
 def main():
     GLib.set_prgname("pulsar-macvm")
-    GLib.set_application_name(_("MacOS"))
+    GLib.set_application_name(_("OS VM"))
     try:
         Gtk.Window.set_default_icon_name("pulsar-macvm")
     except Exception:  # noqa: BLE001

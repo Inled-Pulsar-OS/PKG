@@ -1,4 +1,4 @@
-# Apple hello
+# Hello animation
 
 A Pen created on CodePen.
 

@@ -2,7 +2,7 @@
 pkgname=pulsaros-flyplay
 pkgver=1.0.0
 pkgrel=2
-pkgdesc="FlyPlay: AirPlay-style screen casting to Chromecast for Pulsar OS"
+pkgdesc="FlyPlay: screen casting to Chromecast for Pulsar OS"
 arch=(any)
 url="https://inled.es"
 license=(GPL3)

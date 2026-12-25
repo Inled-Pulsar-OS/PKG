@@ -202,7 +202,7 @@ export const LockScreen = GObject.registerClass({
         if (!this._isLocked || this._isDisplayBlanked) return;
         this._isDisplayBlanked = true;
         this._setPowerSaveMode(3);
-        // Pre-warm the Face ID daemon (loads its models; no camera is opened) so the scan that starts on the
+        // Pre-warm the Face login daemon (loads its models; no camera is opened) so the scan that starts on the
         // first input after the screen comes back is not waiting for it.
         try {
             Gio.Subprocess.new(['busctl', '--system', '--timeout=5', 'call', 'com.gundulabs.Gaze', '/',
@@ -211,14 +211,14 @@ export const LockScreen = GObject.registerClass({
     }
 
     // First activity after the lock screen sat idle (display off, or just left alone): start scanning the
-    // face right away instead of waiting for a click on the Face ID icon. Real suspend/resume is handled
+    // face right away instead of waiting for a click on the Face login icon. Real suspend/resume is handled
     // by PrepareForSleep above; a display that only went to sleep never goes through it.
     _onWakeActivity() {
         if (!this._isLocked) return;
         let now = GLib.get_monotonic_time() / 1000;
         let idleMs = now - (this._lastLockActivityMs || 0);
         this._lastLockActivityMs = now;
-        // Only the first input after the display went off: a manual lock keeps Face ID paused until clicked.
+        // Only the first input after the display went off: a manual lock keeps Face login paused until clicked.
         let wasIdle = this._isDisplayBlanked;
         if (!wasIdle) return;
         if (this._faceState === 'matched' || this._faceState === 'scanning') return;
@@ -1556,7 +1556,7 @@ export const LockScreen = GObject.registerClass({
         });
         iconsRow.add_child(this._faceArea);
 
-        // 2. Touch ID (Fingerprint)
+        // 2. Fingerprint login (Fingerprint)
         this._fpActor = new St.Icon({
             icon_name: 'fingerprint-symbolic',
             style_class: 'pulsaros-lockscreen-fp-icon',

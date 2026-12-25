@@ -3,7 +3,7 @@
 # ==============================================================================
 # Pulsar OS - Biometrics & Presence Detection Daemon
 # ==============================================================================
-# Manages Face ID (Gaze) and Touch ID / Fingerprint (fprintd) authentication,
+# Manages Face login (Gaze) and Fingerprint login / Fingerprint (fprintd) authentication,
 # provides real-time state for SDDM and Pulsar LockScreen, and monitors
 # user presence to auto-lock the system when the owner walks away.
 # ==============================================================================
@@ -46,7 +46,7 @@ class BiometricsState:
         # Presence detection state
         self.owner_absent_since = 0
         self.last_presence_check = 0
-        # Allow SDDM Face ID auto-start on fresh boot and on wake, NOT after user logout
+        # Allow SDDM Face login auto-start on fresh boot and on wake, NOT after user logout
         self.sddm_auto_face_allowed = not os.path.exists(SDDM_SESSION_MARKER)
 
 state = BiometricsState()
@@ -429,7 +429,7 @@ def close_gaze_camera_window():
         pass
 
 def run_face_verification(username, session_id):
-    log(f"Starting Face ID worker for '{username}' (session {session_id})")
+    log(f"Starting Face login worker for '{username}' (session {session_id})")
     with state.lock:
         if state.session_id != session_id or not state.is_verifying:
             return
@@ -477,7 +477,7 @@ def run_face_verification(username, session_id):
                             pass
                         state.fp_proc = None
                 write_verified_token(username, "face")
-                log(f"Face ID matched for '{username}'!")
+                log(f"Face login matched for '{username}'!")
                 close_gaze_camera_window()
                 try:
                     subprocess.run(["pkill", "-TERM", "-f", "fprintd-verify"], capture_output=True)
@@ -493,7 +493,7 @@ def run_face_verification(username, session_id):
                         state.status_message = tr("Rostro no reconocido", "Face not recognized")
                 
                 if consecutive_fails >= 2:
-                    log(f"{consecutive_fails} consecutive Face ID failures: opening Gaze camera frame preview window!")
+                    log(f"{consecutive_fails} consecutive Face login failures: opening Gaze camera frame preview window!")
                     show_gaze_camera_window(username)
 
                 time.sleep(1.2)
@@ -511,13 +511,13 @@ def run_face_verification(username, session_id):
             state.face_state = "idle"
 
 def run_fingerprint_verification(username, session_id):
-    log(f"Starting Touch ID worker for '{username}' (session {session_id})")
+    log(f"Starting Fingerprint login worker for '{username}' (session {session_id})")
     with state.lock:
         if state.session_id != session_id or not state.is_verifying:
             return
         state.fingerprint_state = "waiting"
         if state.face_state == "paused":
-            state.status_message = tr("Pulsa para activar Face ID o usa la huella", "Click to activate Face ID or use fingerprint")
+            state.status_message = tr("Pulsa para activar el acceso facial o usa la huella", "Click to activate Face login or use fingerprint")
         elif state.face_state not in ("scanning", "matched", "failed"):
             state.status_message = tr("Esperando huella...", "Waiting for fingerprint...")
 
@@ -594,7 +594,7 @@ def run_fingerprint_verification(username, session_id):
                         if state.is_verifying and state.session_id == session_id:
                             state.fingerprint_state = "waiting"
                             if state.face_state == "paused":
-                                state.status_message = tr("Pulsa para activar Face ID o usa la huella", "Click to activate Face ID or use fingerprint")
+                                state.status_message = tr("Pulsa para activar el acceso facial o usa la huella", "Click to activate Face login or use fingerprint")
                             elif state.face_state not in ("scanning", "matched", "failed"):
                                 state.status_message = tr("Esperando huella...", "Waiting for fingerprint...")
 
@@ -632,7 +632,7 @@ def run_fingerprint_verification(username, session_id):
                             pass
                         state.face_proc = None
                 write_verified_token(username, "fingerprint")
-                log(f"Touch ID matched for '{username}'!")
+                log(f"Fingerprint login matched for '{username}'!")
                 close_gaze_camera_window()
                 return
             elif proc.returncode != 0:
@@ -660,7 +660,7 @@ def start_verification(username, source="lockscreen", auto_face=None):
         with state.lock:
             allowed = state.sddm_auto_face_allowed
         if not allowed:
-            log(f"SDDM Face ID auto-start suppressed after logout for '{username}' (click Face ID icon to scan manually)")
+            log(f"SDDM Face login auto-start suppressed after logout for '{username}' (click Face login icon to scan manually)")
             auto_face = False
 
     # Debounce duplicate request if already verifying the exact same user and source
@@ -698,9 +698,9 @@ def start_verification(username, source="lockscreen", auto_face=None):
             with state.lock:
                 state.face_state = "paused"
                 if has_fp and fp_enrolled and touch_enabled:
-                    state.status_message = tr("Pulsa para activar Face ID o usa la huella", "Click to activate Face ID or use fingerprint")
+                    state.status_message = tr("Pulsa para activar el acceso facial o usa la huella", "Click to activate Face login or use fingerprint")
                 else:
-                    state.status_message = tr("Pulsa para activar Face ID", "Click to activate Face ID")
+                    state.status_message = tr("Pulsa para activar el acceso facial", "Click to activate Face login")
     else:
         with state.lock:
             state.face_state = "disabled" if not face_enabled else "idle"
@@ -717,7 +717,7 @@ def activate_face_scan(username=None):
     bio_cfg = get_biometrics_config(username)
     face_enabled = bio_cfg.get("face_id_enabled", True)
     if has_camera() and is_face_enrolled(username) and face_enabled:
-        log(f"Explicit Face ID activation requested for '{username}'")
+        log(f"Explicit Face login activation requested for '{username}'")
         with state.lock:
             if state.face_proc:
                 try:
@@ -786,7 +786,7 @@ def sleep_monitor_loop():
                         log(f"Activating biometrics on wake for '{eff_user}' (on_sddm={on_sddm})")
                         # The lock screen (shell) also sends /verify/start on wake. Use the same
                         # source with auto_face=True so the two requests dedupe instead of the
-                        # daemon's later "wake" request restarting verification with Face ID paused.
+                        # daemon's later "wake" request restarting verification with Face login paused.
                         if on_sddm or _any_session_locked():
                             start_verification(eff_user, source=("sddm" if on_sddm else "lockscreen"), auto_face=True)
                         else:

@@ -700,7 +700,7 @@
 
 
 
-/* ── Biometrics Indicator (Face ID & Touch ID) ── */
+/* ── Biometrics Indicator (Face login & Fingerprint login) ── */
 .pulsaros-lockscreen-biometrics-box {
     spacing: 8px;
     margin-bottom: 12px;

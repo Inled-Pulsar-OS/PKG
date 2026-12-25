@@ -63,7 +63,7 @@ Element mousePanel(Context& ctx) {
                               ui::pickerRow("Mouse Acceleration", gx::Key(kMouse, "accel-profile"),
                                             {{"Adaptive (Smooth macOS)", "adaptive"}, {"Flat (Linear)", "flat"}}),
                               ui::toggleRow("Smooth Cursor Motion", gx::Key("org.gnome.shell.extensions.pulsaros-ui-tweaks", "smooth-cursor"),
-                                            "Apple-like fluid cursor glide physics"),
+                                            "Fluid cursor glide physics"),
                               ui::toggleRow("Natural Scrolling", gx::Key(kMouse, "natural-scroll"), "Scrolling moves the content, not the view"),
                               ui::toggleRow("Middle Click Emulation", gx::Key(kMouse, "middle-click-emulation"),
                                             "Pressing both buttons together pastes")}),

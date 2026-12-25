@@ -46,6 +46,12 @@ msgstr "Cofre de arquivos (criptografia)"
 msgid "Files, Rebuilt"
 msgstr "Files, Reconstruído"
 
+msgid "Fingerprint & Face login"
+msgstr "Impressão digital e início de sessão facial"
+
+msgid "Fingerprint and Face login, with protection against identity theft"
+msgstr "Início de sessão por impressão digital e facial, com proteção contra roubo de identidade"
+
 msgid "Flashback Machine"
 msgstr "Flashback Machine"
 
@@ -123,12 +129,6 @@ msgstr "A única distribuição Linux com um sistema de recuperação isolado, p
 
 msgid "The safe, less expensive and functional alternative to Openclaw! try it now"
 msgstr "A alternativa segura, mais econômica e funcional ao Openclaw! Experimente agora"
-
-msgid "Touch & Face ID"
-msgstr "Touch ID e Face ID"
-
-msgid "Touch ID and Face ID, with protection against identity theft"
-msgstr "Touch ID e Face ID, com proteção contra roubo de identidade"
 
 msgid "What you always wanted from the notch on your MacOS, and you had to install a thousand plugins, here it is all in one."
 msgstr "O que você sempre quis do notch no seu MacOS, e para o que precisava instalar mil plugins, aqui está tudo em um só."
@@ -803,8 +803,8 @@ msgid "Passwords match"
 msgstr "As senhas coincidem"
 
 #: usr/share/pulsaros/welcome_ootb.py:1974
-msgid "Touch ID"
-msgstr "Touch ID"
+msgid "Fingerprint login"
+msgstr "Início de sessão por impressão digital"
 
 #: usr/share/pulsaros/welcome_ootb.py:1978
 msgid "Use your fingerprint to unlock your device and authorize system tasks quickly and securely."
@@ -815,8 +815,8 @@ msgid "Place your finger on the sensor when you start setup."
 msgstr "Coloque o dedo no sensor quando iniciar a configuração."
 
 #: usr/share/pulsaros/welcome_ootb.py:2014
-msgid "Set Up Touch ID"
-msgstr "Configurar o Touch ID"
+msgid "Set Up Fingerprint login"
+msgstr "Configurar início de sessão por impressão digital"
 
 #: usr/share/pulsaros/welcome_ootb.py:2019
 #: usr/share/pulsaros/welcome_ootb.py:2248
@@ -849,12 +849,12 @@ msgid "Center your finger on the sensor..."
 msgstr "Centralize o dedo no sensor..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2121
-msgid "Touch ID configured successfully!"
-msgstr "Touch ID configurado com sucesso!"
+msgid "Fingerprint login configured successfully!"
+msgstr "Início de sessão por impressão digital configurado com sucesso!"
 
 #: usr/share/pulsaros/welcome_ootb.py:2149
-msgid "Touch ID configured successfully"
-msgstr "Touch ID configurado com sucesso"
+msgid "Fingerprint login configured successfully"
+msgstr "Início de sessão por impressão digital configurado com sucesso"
 
 #: usr/share/pulsaros/welcome_ootb.py:2151
 #: usr/share/pulsaros/welcome_ootb.py:2298
@@ -871,8 +871,8 @@ msgid "Could not complete fingerprint registration. You can retry or set up late
 msgstr "Não foi possível concluir o registro da impressão digital. Você pode tentar novamente ou configurar depois."
 
 #: usr/share/pulsaros/welcome_ootb.py:2203
-msgid "Face ID"
-msgstr "Face ID"
+msgid "Face login"
+msgstr "Início de sessão facial"
 
 #: usr/share/pulsaros/welcome_ootb.py:2207
 msgid "Log in and unlock your Pulsar OS instantly just by looking at the screen."
@@ -883,8 +883,8 @@ msgid "Center your face in front of the screen with good lighting."
 msgstr "Centralize o rosto diante da tela, com boa iluminação."
 
 #: usr/share/pulsaros/welcome_ootb.py:2243
-msgid "Set Up Face ID"
-msgstr "Configurar o Face ID"
+msgid "Set Up Face login"
+msgstr "Configurar início de sessão facial"
 
 #: usr/share/pulsaros/welcome_ootb.py:2264
 msgid "Looking at camera. Keep your face centered..."
@@ -895,8 +895,8 @@ msgid "Analyzing facial features..."
 msgstr "Analisando os traços do rosto..."
 
 #: usr/share/pulsaros/welcome_ootb.py:2296
-msgid "Face ID configured successfully"
-msgstr "Face ID configurado com sucesso"
+msgid "Face login configured successfully"
+msgstr "Início de sessão facial configurado com sucesso"
 
 #: usr/share/pulsaros/welcome_ootb.py:2305
 msgid "Could not detect face clearly. Try with better lighting."
@@ -1206,3 +1206,21 @@ msgstr "• Proteção e privacidade ativadas"
 #: usr/share/pulsaros/welcome_ootb_beta.py:357
 msgid "Start Using Pulsar OS"
 msgstr "Começar a Usar o Pulsar OS"
+
+#~ msgid "Touch & Face ID"
+#~ msgstr "Touch ID e Face ID"
+
+#~ msgid "Touch ID"
+#~ msgstr "Touch ID"
+
+#~ msgid "Set Up Touch ID"
+#~ msgstr "Configurar o Touch ID"
+
+#~ msgid "Touch ID configured successfully!"
+#~ msgstr "Touch ID configurado com sucesso!"
+
+#~ msgid "Touch ID configured successfully"
+#~ msgstr "Touch ID configurado com sucesso"
+
+#~ msgid "Face ID"
+#~ msgstr "Face ID"

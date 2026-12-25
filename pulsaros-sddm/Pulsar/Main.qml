@@ -287,7 +287,7 @@ Rectangle {
         anchors.fill: parent
         visible: rootWindow.isPrimaryScreen
 
-        // Biometrics Indicator (Windows Hello Face + Touch ID above clock)
+        // Biometrics Indicator (Windows Hello Face + Fingerprint login above clock)
         BiometricsIndicator {
             id: biometricsIndicator
             anchors.top: parent.top

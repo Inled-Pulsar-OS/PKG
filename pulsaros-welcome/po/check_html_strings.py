@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 UI = Path(__file__).resolve().parent.parent / "usr/share/pulsaros-welcome/ui"
-SKIP = {"MacOS", "Pulsar Windows", "Pulsar Store", "Pulsar Phone", "Sayri", "Open MacOS"}  # product names and links
+SKIP = {"OS VM", "Pulsar Windows", "Pulsar Store", "Pulsar Phone", "Sayri", "Open OS VM"}  # product names and links
 KEY = lambda s: re.sub(r"\s+", " ", s).strip()
 
 

@@ -6,7 +6,7 @@ Features 2.0:
 - Pulsar Firewall: The only Linux firewall designed to be effortless to configure while keeping you fully protected.
 - Pulsar Optimizer: Intelligent system tuning that unlocks maximum performance to make your hardware fly.
 - Pulsar Windows: Run Windows applications with native feel and performance, powered by real virtualization.
-- Face ID & Touch ID: Instant biometric authentication so you never have to type your password again.
+- Face login & Fingerprint login: Instant biometric authentication so you never have to type your password again.
 - Smart Auto-Lock: Intelligent automatic locking the moment you step away from your computer.
 - Dynamic Notch: macOS-inspired notch, redesigned to be infinitely more functional and interactive.
 - Control & Notification Center: Refined control panel and notifications, crafted with sleek, intuitive macOS aesthetics.

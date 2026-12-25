@@ -8,6 +8,6 @@ Depends: libwebkit2gtk-4.1-0, libgtk-3-0, libsoup-3.0-0, libjavascriptcoregtk-4.
 Recommends: driverman
 Description: Welcome application for Pulsar OS.
  Native Tauri welcome that detects live / first-boot (OOTB) / installed
- systems, shows an Apple-like hello animation, a feature slideshow, app
+ systems, shows an animated hello, a feature slideshow, app
  compatibility, settings, Sayri and recovery, then closes by itself. Ships
  the OOTB and cleanup helpers to bring up a fresh user account.

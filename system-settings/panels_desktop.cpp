@@ -950,13 +950,13 @@ Element pulsarFeaturesSection() {
     // 5. Cursors
     std::string curCursor = gx::Key(kInterface, "cursor-theme").getString();
     int curIdx = (curCursor.find("Tahoe") != std::string::npos || curCursor.find("tahoe") != std::string::npos) ? 0 : 1;
-    auto cursorPicker = Picker({"Tahoe (macOS)", "Adwaita (GNOME)"}, curIdx);
+    auto cursorPicker = Picker({"Pulsar (shadow)", "Adwaita (GNOME)"}, curIdx);
     cursorPicker.onChange([](int idx) {
         if (idx == 0) gx::Key(kInterface, "cursor-theme").setString("MacTahoe-light");
         else gx::Key(kInterface, "cursor-theme").setString("Adwaita");
     });
     rows.push_back(FormRow("Mouse & Trackpad Cursors", cursorPicker,
-                           "Tahoe cursor with drop shadow or classic Adwaita"));
+                           "Pulsar cursor with drop shadow or classic Adwaita"));
 
     // 6. Icon Theme
     std::string curIcon = gx::Key(kInterface, "icon-theme").getString();
@@ -964,7 +964,7 @@ Element pulsarFeaturesSection() {
     if (curIcon.find("macOS-27") != std::string::npos || curIcon.find("macOS-27-Icons") != std::string::npos || curIcon.find("GoldenGate") != std::string::npos) {
         iconIdx = 1;
     }
-    auto iconPicker = Picker({std::string(uikit::uiText("macOS 26 Tahoe (Default)")), std::string(uikit::uiText("macOS 27 Golden Gate"))}, iconIdx);
+    auto iconPicker = Picker({std::string(uikit::uiText("Pulsar (Default)")), std::string(uikit::uiText("Golden Gate"))}, iconIdx);
     iconPicker.onChange([](int idx) {
         if (idx == 1) {
             gx::Key(kInterface, "icon-theme").setString("macOS-27-Icons");
@@ -977,7 +977,7 @@ Element pulsarFeaturesSection() {
         }
     });
     rows.push_back(FormRow(uikit::uiText("Icon Theme"), iconPicker,
-                           uikit::uiText("Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate")));
+                           uikit::uiText("Choose between the Pulsar (Default) and Golden Gate icon sets")));
 
     // 6. Smooth Cursor Glide Motion
     gx::Key smoothCursorKey("org.gnome.shell.extensions.pulsaros-ui-tweaks", "smooth-cursor");
@@ -1040,7 +1040,7 @@ Element desktopGlassSection() {
     int lgStyleIdx = 0;
     auto lgStyleRes = gx::runSync({"/usr/bin/pulsaros-set-liquid-glass-style", "status"});
     if (lgStyleRes.out.find("classic") != std::string::npos) lgStyleIdx = 1;
-    auto lgStylePicker = Picker({"Vibrant (Tahoe)", "Classic (Frosted)"}, lgStyleIdx);
+    auto lgStylePicker = Picker({"Vibrant", "Classic (Frosted)"}, lgStyleIdx);
     lgStylePicker.onChange([](int idx) {
         if (idx == 0) gx::run({"/usr/bin/pulsaros-set-liquid-glass-style", "new"});
         else gx::run({"/usr/bin/pulsaros-set-liquid-glass-style", "classic"});
@@ -1052,7 +1052,7 @@ Element desktopGlassSection() {
     rows.push_back(FormRow("Liquid Glass Desktop Effects", lgToggle,
                            "Translucent frosted blur for desktop elements"));
     rows.push_back(FormRow("Liquid Glass Style", lgStylePicker,
-                           "Choose between Tahoe vibrancy and classic frosted blur"));
+                           "Choose between vibrant glass and classic frosted blur"));
     rows.push_back(FormRow("Liquid Glass Preferences", lgPrefsBtn,
                            "Adjust opacity, corner radius and shadows"));
 

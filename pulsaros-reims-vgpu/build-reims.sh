@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# Pulsar OS - MacOS (pulsaros-reims-vgpu) - bundled reims-ctl / reims-util
+# Pulsar OS - OS VM (pulsaros-reims-vgpu) - bundled reims-ctl / reims-util
 # ==============================================================================
 # Rebuilds the two binaries that ship inside this package, in
 # usr/lib/pulsaros-reims-vgpu/bin/ (plus engine.json beside it), at pinned upstream

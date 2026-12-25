@@ -11,9 +11,9 @@ depends=(python python-gobject gtk4 libadwaita polkit xdg-user-dirs)
 makedepends=(gettext python)
 optdepends=(
   'pulsaros-recovery: Native recovery and installer assistant'
-  'sayri: Siri-like AI voice assistant'
+  'sayri: AI voice assistant'
   'pulsaros-hibernate: Hibernation configuration subsystem'
-  'pulsar-pear-sound-theme: Apple macOS sound theme'
+  'pulsar-pear-sound-theme: Pear interface sound theme'
   'pulsaros-bootsound: macOS startup chime service'
 )
 install=pulsaros-update.install

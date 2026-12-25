@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=FlyDrop
 GenericName=File Transfer
-Comment=Send and receive files seamlessly across devices with AirDrop & LocalSend protocol
+Comment=Send and receive files seamlessly across devices on your network
 Exec=/usr/bin/flydrop
 Icon=flydrop
 Terminal=false

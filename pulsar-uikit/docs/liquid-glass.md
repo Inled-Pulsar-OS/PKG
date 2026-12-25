@@ -91,7 +91,7 @@ Widgets draw their own shadows with `shadowOpacity`; do not add another `drawSha
 
 ## Look (0.4.1)
 
-Tuned against Apple's Control Center: the interior is almost clear (gentle 8-12 pt blur, tint of 10-14 %, saturation 1.1),
+Tuned against the Control Center panel: the interior is almost clear (gentle 8-12 pt blur, tint of 10-14 %, saturation 1.1),
 colours come from the backdrop, legibility from the local lift/dim, the rim is thin and bright, the lens bends the backdrop
 in a 14 pt band (peak 20 pt), small controls are beads of glass (`Knob`: whole width is bezel, 8 % zoom) with soft shadows.
 Light = milky clear glass with a white rim; dark = clear smoked glass with a little dimming.

@@ -47,6 +47,12 @@ msgstr ""
 msgid "Files, Rebuilt"
 msgstr ""
 
+msgid "Fingerprint & Face login"
+msgstr ""
+
+msgid "Fingerprint and Face login, with protection against identity theft"
+msgstr ""
+
 msgid "Flashback Machine"
 msgstr ""
 
@@ -123,12 +129,6 @@ msgid "The only Linux distribution with an isolated recovery system, specificall
 msgstr ""
 
 msgid "The safe, less expensive and functional alternative to Openclaw! try it now"
-msgstr ""
-
-msgid "Touch & Face ID"
-msgstr ""
-
-msgid "Touch ID and Face ID, with protection against identity theft"
 msgstr ""
 
 msgid "What you always wanted from the notch on your MacOS, and you had to install a thousand plugins, here it is all in one."
@@ -804,7 +804,7 @@ msgid "Passwords match"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:1974
-msgid "Touch ID"
+msgid "Fingerprint login"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:1978
@@ -816,7 +816,7 @@ msgid "Place your finger on the sensor when you start setup."
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2014
-msgid "Set Up Touch ID"
+msgid "Set Up Fingerprint login"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2019
@@ -850,11 +850,11 @@ msgid "Center your finger on the sensor..."
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2121
-msgid "Touch ID configured successfully!"
+msgid "Fingerprint login configured successfully!"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2149
-msgid "Touch ID configured successfully"
+msgid "Fingerprint login configured successfully"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2151
@@ -872,7 +872,7 @@ msgid "Could not complete fingerprint registration. You can retry or set up late
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2203
-msgid "Face ID"
+msgid "Face login"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2207
@@ -884,7 +884,7 @@ msgid "Center your face in front of the screen with good lighting."
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2243
-msgid "Set Up Face ID"
+msgid "Set Up Face login"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2264
@@ -896,7 +896,7 @@ msgid "Analyzing facial features..."
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2296
-msgid "Face ID configured successfully"
+msgid "Face login configured successfully"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2305

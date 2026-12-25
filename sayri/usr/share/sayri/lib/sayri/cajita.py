@@ -1,4 +1,4 @@
-"""Apple-Intelligence style Cajita widget for Sayri (GTK4).
+"""Glowing-border Cajita widget for Sayri (GTK4).
 
 Features:
 - Top Input Pill with native Siri/Sayri tray PNG icon, transcription entry, history toggle, and Mic toggle.

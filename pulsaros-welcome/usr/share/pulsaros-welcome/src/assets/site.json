@@ -1,7 +1,7 @@
 [
   {
-    "title": "Touch & Face ID",
-    "description": "Touch ID and Face ID, with protection against identity theft",
+    "title": "Fingerprint & Face login",
+    "description": "Fingerprint and Face login, with protection against identity theft",
     "video": "https://hosted.inled.es/cdn/pulsar-demo-touch-face-id.webp",
     "poster": ""
   },
@@ -79,12 +79,12 @@
   },
   {
     "title": "Window Management",
-    "description": "Split view, Mission Control gestures, full screen on dynamic workspaces, and fluid window snapping built for power users.",
+    "description": "Split view, Overview gestures, full screen on dynamic workspaces, and fluid window snapping built for power users.",
     "video": "https://hosted.inled.es/cdn/window-mode.webp",
     "poster": ""
   },
   {
-    "title": "Finder, Rebuilt",
+    "title": "Files, Rebuilt",
     "description": "The file manager you already know: Mac-style navigation, previews, tags, and Google Drive, Dropbox, OneDrive, Nextcloud and 50+ cloud providers right where your files live.",
     "video": "https://hosted.inled.es/cdn/nautilus-providers.webp",
     "poster": ""

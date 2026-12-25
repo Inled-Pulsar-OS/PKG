@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # ==============================================================================
-# Pulsar OS - Touch ID, Face ID & Presence Settings (macOS Tahoe GTK4 / Libadwaita)
+# Pulsar OS - Fingerprint login, Face login & Presence Settings (GTK4 / Libadwaita)
 # Bilingual Support: English (default) + Spanish (when LANG starts with 'es')
 # ==============================================================================
 
@@ -24,7 +24,7 @@ except Exception:
     HAS_WEBKIT = False
 from gi.repository import Gtk, Adw, GLib, Gio, Gdk, Pango
 
-# ── Native Animated Touch ID Widget using official fingerprint-symbolic icon ──
+# ── Native Animated Fingerprint login Widget using official fingerprint-symbolic icon ──
 CSS_TOUCHID = """
 .touchid-circle-frame {
     background-color: rgba(255, 255, 255, 0.08);
@@ -259,7 +259,7 @@ def get_mutter_idletime():
 
 
 # ==============================================================================
-# Graphical Touch ID Enrollment Dialog (Zero-Terminal, Real-Time Hardware Events)
+# Graphical Fingerprint login Enrollment Dialog (Zero-Terminal, Real-Time Hardware Events)
 # ==============================================================================
 class TouchIDEnrollDialog(Adw.Window):
     def __init__(self, parent_window, username, finger=None):
@@ -267,8 +267,8 @@ class TouchIDEnrollDialog(Adw.Window):
         self.set_transient_for(parent_window)
         self.set_modal(True)
         self.finger = finger
-        finger_name = get_finger_display_name(finger) if finger else _t("Touch ID", "Touch ID")
-        self.set_title(f"{_t('Touch ID Setup', 'Configurar Touch ID')} - {finger_name}")
+        finger_name = get_finger_display_name(finger) if finger else _t("Fingerprint login", "Acceso por huella")
+        self.set_title(f"{_t('Fingerprint login setup', 'Configurar acceso por huella')} - {finger_name}")
         self.set_default_size(440, 520)
         self.set_resizable(False)
 
@@ -402,7 +402,7 @@ class TouchIDEnrollDialog(Adw.Window):
         elif "enroll-completed" in line:
             self.enrolled_successfully = True
             self.progress_bar.set_fraction(1.0)
-            self.instruction_lbl.set_markup(f"<span color='#34c759'><b>✓ {_t('Touch ID setup complete!', '¡Touch ID configurado con éxito!')}</b></span>")
+            self.instruction_lbl.set_markup(f"<span color='#34c759'><b>✓ {_t('Fingerprint login setup complete!', '¡Acceso por huella configurado con éxito!')}</b></span>")
             self.stage_lbl.set_text(f"{_t('Stage', 'Paso')} {self.max_stages} / {self.max_stages}")
             self.btn_cancel.set_visible(False)
             self.btn_done.set_visible(True)
@@ -413,7 +413,7 @@ class TouchIDEnrollDialog(Adw.Window):
         if rc == 0 or self.enrolled_successfully:
             self.enrolled_successfully = True
             self.progress_bar.set_fraction(1.0)
-            self.instruction_lbl.set_markup(f"<span color='#34c759'><b>✓ {_t('Touch ID setup complete!', '¡Touch ID configurado con éxito!')}</b></span>")
+            self.instruction_lbl.set_markup(f"<span color='#34c759'><b>✓ {_t('Fingerprint login setup complete!', '¡Acceso por huella configurado con éxito!')}</b></span>")
             self.stage_lbl.set_text(f"{_t('Stage', 'Paso')} {self.max_stages} / {self.max_stages}")
             self.btn_cancel.set_visible(False)
             self.btn_done.set_visible(True)
@@ -453,13 +453,13 @@ class TouchIDEnrollDialog(Adw.Window):
 
 
 # ==============================================================================
-# Touch ID Fingerprints Manager Window (macOS Tahoe & Gaze-like Style)
+# Fingerprint login Fingerprints Manager Window (Gaze-like style)
 # ==============================================================================
 class TouchIDManagerWindow(Adw.Window):
     def __init__(self, parent_window, username):
         super().__init__()
         self.set_transient_for(parent_window)
-        self.set_title(_t("Touch ID", "Touch ID"))
+        self.set_title(_t("Fingerprint login", "Acceso por huella"))
         self.set_default_size(520, 560)
         self.set_resizable(False)
         self.username = username
@@ -573,8 +573,8 @@ class TouchIDManagerWindow(Adw.Window):
             transient_for=self,
             heading=_t(f"Delete {finger_name}?", f"¿Eliminar {finger_name}?"),
             body=_t(
-                "Are you sure you want to delete this fingerprint? You will no longer be able to use it with Touch ID.",
-                "¿Seguro que deseas eliminar esta huella? Ya no podrás usarla para identificarte con Touch ID."
+                "Are you sure you want to delete this fingerprint? You will no longer be able to use it with Fingerprint login.",
+                "¿Seguro que deseas eliminar esta huella? Ya no podrás usarla para identificarte con acceso por huella."
             )
         )
         dialog.add_response("cancel", _t("Cancel", "Cancelar"))
@@ -609,7 +609,7 @@ class TouchIDManagerWindow(Adw.Window):
         dialog = Adw.MessageDialog(
             transient_for=self,
             heading=_t("Choose Finger to Enroll", "Elegir Dedo a Registrar"),
-            body=_t("Select which finger you want to add to Touch ID:", "Selecciona qué dedo deseas añadir a Touch ID:")
+            body=_t("Select which finger you want to add to Fingerprint login:", "Selecciona qué dedo deseas añadir al acceso por huella:")
         )
         dialog.add_response("cancel", _t("Cancel", "Cancelar"))
         dialog.add_response("enroll", _t("Start Setup", "Comenzar"))
@@ -654,14 +654,14 @@ class TouchIDManagerWindow(Adw.Window):
 
 
 # ==============================================================================
-# Live Presence Detection & Face ID Diagnostics Window
+# Live Presence Detection & Face login Diagnostics Window
 # ==============================================================================
 class PresenceDebugWindow(Adw.Window):
     def __init__(self, parent_window=None):
         super().__init__()
         if parent_window:
             self.set_transient_for(parent_window)
-        self.set_title(_t("Live Presence & Face ID Diagnostics", "Diagnóstico en Vivo de Presencia y Face ID"))
+        self.set_title(_t("Live Presence & Face login Diagnostics", "Diagnóstico en Vivo de Presencia y acceso facial"))
         self.set_default_size(720, 680)
 
         self.username = GLib.get_user_name()
@@ -976,7 +976,7 @@ class PresenceDebugWindow(Adw.Window):
 class BiometricsSettingsWindow(Adw.PreferencesWindow):
     def __init__(self, app):
         super().__init__(application=app)
-        self.set_title(_t("Touch ID & Face ID", "Touch ID y Face ID"))
+        self.set_title(_t("Fingerprint & Face login", "Huella y acceso facial"))
         self.set_default_size(700, 600)
         self.username = GLib.get_user_name()
 
@@ -986,9 +986,9 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
         page.set_icon_name("system-users-symbolic")
         self.add(page)
 
-        # ── Group 1: Touch ID (Fingerprint) ──────────────────────────
+        # ── Group 1: Fingerprint login (Fingerprint) ──────────────────────────
         self.touch_group = Adw.PreferencesGroup()
-        self.touch_group.set_title(_t("Touch ID (Fingerprint)", "Touch ID (Huella Dactilar)"))
+        self.touch_group.set_title(_t("Fingerprint login", "Acceso por huella"))
         self.touch_group.set_description(_t(
             "Use your fingerprint to log in, unlock your screen, and authorize system actions.",
             "Usa tu huella para iniciar sesión, desbloquear la pantalla y autorizar acciones del sistema."
@@ -996,7 +996,7 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
         page.add(self.touch_group)
 
         self.touch_switch_row = Adw.SwitchRow()
-        self.touch_switch_row.set_title(_t("Use Touch ID", "Usar Touch ID"))
+        self.touch_switch_row.set_title(_t("Use Fingerprint login", "Usar acceso por huella"))
         self.touch_switch_row.set_subtitle(_t(
             "Log in and authorize actions with your fingerprint",
             "Inicia sesión y autoriza acciones con tu huella dactilar"
@@ -1020,9 +1020,9 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
         self.touch_manage_row.add_suffix(self.btn_manage_touch)
         self.touch_group.add(self.touch_manage_row)
 
-        # ── Group 2: Face ID (Facial Recognition) ─────────────────────
+        # ── Group 2: Face login (Facial Recognition) ─────────────────────
         self.face_group = Adw.PreferencesGroup()
-        self.face_group.set_title(_t("Face ID (Facial Recognition)", "Face ID (Reconocimiento Facial)"))
+        self.face_group.set_title(_t("Face login (Facial Recognition)", "Acceso facial (Reconocimiento Facial)"))
         self.face_group.set_description(_t(
             "Unlock Pulsar OS and authorize system commands using Gaze facial recognition.",
             "Desbloquea Pulsar OS y autoriza comandos mediante el reconocimiento facial con Gaze."
@@ -1030,7 +1030,7 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
         page.add(self.face_group)
 
         self.face_switch_row = Adw.SwitchRow()
-        self.face_switch_row.set_title(_t("Use Face ID", "Usar Face ID"))
+        self.face_switch_row.set_title(_t("Use Face login", "Usar acceso facial"))
         self.face_switch_row.set_subtitle(_t(
             "Log in and authorize actions with facial recognition",
             "Inicia sesión y autoriza acciones con reconocimiento facial"
@@ -1087,7 +1087,7 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
 
         # Live Diagnostics Monitor launcher button
         diag_row = Adw.ActionRow()
-        diag_row.set_title(_t("Live Presence & Face ID Diagnostics", "Diagnóstico y Monitor de Presencia en Vivo"))
+        diag_row.set_title(_t("Live Presence & Face login Diagnostics", "Diagnóstico y Monitor de Presencia en Vivo"))
         diag_row.set_subtitle(_t(
             "Inspect real-time camera recognition, Mutter idle status, and countdown",
             "Observa en tiempo real el escaneo de la cámara, inactividad de Mutter y la cuenta atrás"
@@ -1162,7 +1162,7 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
         self.touch_switch_row.set_active(bio_cfg.get("touch_id_enabled", True))
         self.face_switch_row.set_active(bio_cfg.get("face_id_enabled", True))
 
-        # 1. Check Touch ID / Fingerprint Reader
+        # 1. Check Fingerprint login / Fingerprint Reader
         has_fp = False
         try:
             res = subprocess.run(["fprintd-list", self.username], capture_output=True, text=True, timeout=2)
@@ -1189,7 +1189,7 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
                 self.touch_manage_row.set_subtitle(_t(f"{count} fingerprint(s) registered and ready", f"{count} huella(s) registrada(s) y activa(s)"))
                 self.btn_manage_touch.set_label(_t("Manage…", "Gestionar…"))
 
-        # 2. Check Face ID
+        # 2. Check Face login
         has_cam = any(os.path.exists(f"/dev/video{i}") for i in range(4))
         face_enrolled = False
         try:
@@ -1209,11 +1209,11 @@ class BiometricsSettingsWindow(Adw.PreferencesWindow):
             self.face_manage_row.set_sensitive(True)
             self.btn_manage_face.set_visible(True)
             if face_enrolled:
-                self.face_manage_row.set_subtitle(_t("Face ID active with enrolled facial profile.", "Face ID activo con perfil de reconocimiento facial."))
+                self.face_manage_row.set_subtitle(_t("Face login active with enrolled facial profile.", "Acceso facial activo con perfil de reconocimiento facial."))
                 self.btn_manage_face.set_label(_t("Manage Faces…", "Gestionar Rostros…"))
             else:
                 self.face_manage_row.set_subtitle(_t("Camera ready, but no face profile enrolled yet.", "Cámara lista, pero no has configurado tu rostro aún."))
-                self.btn_manage_face.set_label(_t("Set Up Face ID…", "Configurar Face ID…"))
+                self.btn_manage_face.set_label(_t("Set Up Face login…", "Configurar acceso facial…"))
 
         # 3. Check Presence Config
         cfg = self.load_presence_config()
@@ -1296,7 +1296,7 @@ class BiometricsSettingsApp(Adw.Application):
                     Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
                 )
         except Exception as e:
-            print("Error loading Touch ID CSS:", e)
+            print("Error loading fingerprint CSS:", e)
 
         if self.debug_mode:
             win = PresenceDebugWindow()

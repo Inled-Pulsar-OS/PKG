@@ -321,7 +321,7 @@ msgid "Enables macOS-inspired interface sound effects"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:697
-msgid "Pear / Apple Sound Theme"
+msgid "Pear Sound Theme"
 msgstr ""
 
 #: usr/share/pulsaros-update/main.py:701

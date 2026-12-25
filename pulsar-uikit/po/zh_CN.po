@@ -200,7 +200,7 @@ msgstr "多色"
 msgid "Appearance"
 msgstr "外观"
 
-#: appearance_settings.cpp:269 panels_desktop.cpp:233
+#: appearance_settings.cpp:269 panels_desktop.cpp:238
 msgid "Accent Color"
 msgstr "强调色"
 
@@ -278,12 +278,12 @@ msgid "AVI Video"
 msgstr "AVI 视频"
 
 #: applications.cpp:951
-msgid "MPEG Video"
-msgstr "MPEG 视频"
-
-#: applications.cpp:951
 msgid "MOV Video"
 msgstr "MOV 视频"
+
+#: applications.cpp:951
+msgid "MPEG Video"
+msgstr "MPEG 视频"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -461,7 +461,7 @@ msgstr "公共"
 msgid "Subtitles"
 msgstr "字幕"
 
-#: file_model.cpp:651 main.cpp:2536
+#: file_model.cpp:651 main.cpp:2522
 msgid "tag:"
 msgstr "标签："
 
@@ -469,7 +469,7 @@ msgstr "标签："
 msgid "Recents"
 msgstr "最近使用"
 
-#: file_model.cpp:653 main.cpp:2488
+#: file_model.cpp:653 main.cpp:2477
 msgid "Computer"
 msgstr "电脑"
 
@@ -477,7 +477,7 @@ msgstr "电脑"
 msgid "Home"
 msgstr "主目录"
 
-#: file_model.cpp:655 main.cpp:2493 panels_kde.cpp:1157
+#: file_model.cpp:655 main.cpp:2482 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "回收站"
 
@@ -745,7 +745,7 @@ msgstr "无法将所选内容写入 mimeapps.list。"
 msgid "Recommended Applications"
 msgstr "推荐的应用"
 
-#: file_panels.cpp:281 main.cpp:2477
+#: file_panels.cpp:281 main.cpp:2466
 msgid "Applications"
 msgstr "应用程序"
 
@@ -908,11 +908,6 @@ msgstr "设置"
 #: glib_support.cpp:874
 msgid "No settings tool was supplied"
 msgstr "未提供设置工具"
-
-#: glib_support.hpp:209
-#: main.cpp:514
-msgid "Files"
-msgstr "文件"
 
 #: i18n.hpp:24
 msgctxt "menu"
@@ -1307,6 +1302,10 @@ msgstr "资料库"
 msgid "This file can't be played"
 msgstr "无法播放此文件"
 
+#: main.cpp:514
+msgid "Files"
+msgstr "文件"
+
 #: main.cpp:521
 msgid "Quit Process (Delete)"
 msgstr "结束进程（Delete）"
@@ -1419,7 +1418,7 @@ msgstr "没有已验证的进程绑定；请再次确认。"
 msgid "Could not safely operate on the target process; no signal was sent"
 msgstr "无法安全地操作目标进程；未发送信号"
 
-#: main.cpp:624 panels_desktop.cpp:902 panels_network.cpp:482
+#: main.cpp:624 panels_desktop.cpp:907 panels_network.cpp:482
 #: panels_network.cpp:934
 msgid "Off"
 msgstr "关"
@@ -1784,7 +1783,7 @@ msgstr "与视频同名的字幕文件（Movie.srt、Movie.en.srt）"
 msgid "A dark box behind each line"
 msgstr "每行字幕后面的深色底"
 
-#: main.cpp:1114 panels_desktop.cpp:771
+#: main.cpp:1114 panels_desktop.cpp:776
 msgid "Background"
 msgstr "背景"
 
@@ -1965,7 +1964,7 @@ msgstr "访达设置"
 msgid "Last Visited Folder"
 msgstr "上次访问的文件夹"
 
-#: main.cpp:2152 panels_desktop.cpp:1131 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2152 panels_desktop.cpp:1136 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "通用"
 
@@ -2013,7 +2012,7 @@ msgstr "文件夹置顶"
 msgid "Columns"
 msgstr "分栏"
 
-#: main.cpp:2201 panels_desktop.cpp:870 panels_kde.cpp:697
+#: main.cpp:2201 panels_desktop.cpp:875 panels_kde.cpp:697
 msgid "Icons"
 msgstr "图标"
 
@@ -2097,7 +2096,7 @@ msgstr "复制"
 msgid "Cut"
 msgstr "剪切"
 
-#: main.cpp:2355 main.cpp:2533
+#: main.cpp:2355 main.cpp:2519
 msgid "Tags"
 msgstr "标签"
 
@@ -2149,152 +2148,152 @@ msgstr "前往文件夹…"
 msgid "Eject "
 msgstr "推出 "
 
-#: main.cpp:2475
+#: main.cpp:2464
 msgid "Favorites"
 msgstr "个人收藏"
 
-#: main.cpp:2477
+#: main.cpp:2466
 msgid "applications://pulsar"
 msgstr "applications://pulsar"
 
-#: main.cpp:2486
+#: main.cpp:2475
 msgid "Locations"
 msgstr "位置"
 
-#: main.cpp:2508
+#: main.cpp:2494
 msgid "Ejecting…"
 msgstr "正在推出…"
 
-#: main.cpp:2508 panels_system.cpp:1200 panels_system.cpp:1213
+#: main.cpp:2494 panels_system.cpp:1200 panels_system.cpp:1213
 #: panels_system.cpp:1226
 msgid "Mount"
 msgstr "挂载"
 
-#: main.cpp:2508
+#: main.cpp:2494
 msgid "Mounting…"
 msgstr "正在挂载…"
 
-#: main.cpp:2508 main.cpp:2527
+#: main.cpp:2494 main.cpp:2513
 msgid "Not mounted"
 msgstr "未挂载"
 
-#: main.cpp:2509
+#: main.cpp:2495
 msgid "Mounted"
 msgstr "已挂载"
 
-#: main.cpp:2509
+#: main.cpp:2495
 msgid "Mounted (Read-Only)"
 msgstr "已挂载（只读）"
 
-#: main.cpp:2515
+#: main.cpp:2501
 msgid "External Devices"
 msgstr "外置设备"
 
-#: main.cpp:2519
+#: main.cpp:2505
 msgid "Cloud"
 msgstr "云端"
 
-#: main.cpp:2531
+#: main.cpp:2517
 msgid "Add Cloud Account…"
 msgstr "添加云端账户…"
 
-#: main.cpp:2531
+#: main.cpp:2517
 msgid "pulsar-cloud://choose"
 msgstr "pulsar-cloud://choose"
 
-#: main.cpp:2594
+#: main.cpp:2580
 msgid "Device disconnected, returned to home"
 msgstr "设备已断开连接，已返回主目录"
 
-#: main.cpp:2598
+#: main.cpp:2584
 msgid "Device is in use"
 msgstr "设备正在使用中"
 
-#: main.cpp:2598
+#: main.cpp:2584
 msgid "Please wait for file operations to complete before ejecting."
 msgstr "请等待文件操作完成后再推出。"
 
-#: main.cpp:2613
+#: main.cpp:2599
 msgid "Ejecting "
 msgstr "正在推出 "
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "Eject failed"
 msgstr "推出失败"
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "was safely ejected and can be removed."
 msgstr "已安全推出，可以移除。"
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "was unmounted and can be removed."
 msgstr "已卸载，可以移除。"
 
-#: main.cpp:2621
+#: main.cpp:2607
 msgid "Cannot eject"
 msgstr "无法推出"
 
-#: main.cpp:2639
+#: main.cpp:2625
 msgid "Unmounting "
 msgstr "正在卸载 "
 
-#: main.cpp:2652
+#: main.cpp:2638
 msgid "was unmounted."
 msgstr "已卸载。"
 
-#: main.cpp:2654
+#: main.cpp:2640
 msgid "Unmount failed"
 msgstr "卸载失败"
 
-#: main.cpp:2655
+#: main.cpp:2641
 msgid "Cannot unmount"
 msgstr "无法卸载"
 
-#: main.cpp:2655
+#: main.cpp:2641
 msgid "The mount is still in use."
 msgstr "该挂载点仍在使用中。"
 
-#: main.cpp:2694
+#: main.cpp:2680
 msgid "Remove Account “%1”?"
 msgstr "要移除账户“%1”吗？"
 
-#: main.cpp:2697
+#: main.cpp:2683
 msgid "Unmount"
 msgstr "卸载"
 
-#: main.cpp:2699
+#: main.cpp:2685
 msgid "Remove Account…"
 msgstr "移除账户…"
 
-#: main.cpp:2703
+#: main.cpp:2689
 msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
 msgstr "该账户及其已存储的凭证将从此电脑中移除。存储在云端的文件不会被删除。"
 
-#: main.cpp:2706 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
+#: main.cpp:2692 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
 msgid "Remove"
 msgstr "移除"
 
-#: main.cpp:2727 sidebar.cpp:362
+#: main.cpp:2713 sidebar.cpp:362
 msgid "Remove from Sidebar"
 msgstr "从边栏中移除"
 
-#: main.cpp:2769 main.cpp:2791
+#: main.cpp:2755 main.cpp:2777
 msgid "Mounting "
 msgstr "正在挂载 "
 
-#: main.cpp:2777 main.cpp:2800
+#: main.cpp:2763 main.cpp:2786
 msgid "Cannot mount"
 msgstr "无法挂载"
 
-#: main.cpp:2777 main.cpp:2799
+#: main.cpp:2763 main.cpp:2785
 msgid "Mount failed"
 msgstr "挂载失败"
 
-#: main.cpp:2806
+#: main.cpp:2792
 msgid "mounted"
 msgstr "已挂载"
 
-#: main.cpp:3121
+#: main.cpp:3107
 msgid "Cannot change permissions."
 msgstr "无法更改权限。"
 
@@ -2318,7 +2317,7 @@ msgstr "声音"
 msgid "Accessibility"
 msgstr "辅助功能"
 
-#: panels.cpp:36 panels_desktop.cpp:1094
+#: panels.cpp:36 panels_desktop.cpp:1099
 msgid "Isle"
 msgstr "Isle"
 
@@ -2346,7 +2345,7 @@ msgstr "键盘"
 msgid "Mouse & Touchpad"
 msgstr "鼠标与触摸板"
 
-#: panels.cpp:48 panels_desktop.cpp:1329
+#: panels.cpp:48 panels_desktop.cpp:1334
 msgid "Sayri"
 msgstr "Sayri"
 
@@ -2546,7 +2545,7 @@ msgstr "边框宽度"
 msgid "Shadow"
 msgstr "阴影"
 
-#: panels_circle.cpp:135 panels_desktop.cpp:1043 panels_desktop.cpp:1090
+#: panels_circle.cpp:135 panels_desktop.cpp:1048 panels_desktop.cpp:1095
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "配置…"
@@ -2587,892 +2586,876 @@ msgstr "石墨色"
 msgid "Drawing the icons…"
 msgstr "正在绘制图标…"
 
-#: panels_desktop.cpp:167
+#: panels_desktop.cpp:170
 msgid "Icons ready."
 msgstr "图标已就绪。"
 
-#: panels_desktop.cpp:167
+#: panels_desktop.cpp:170
 msgid "The tinted icons could not be generated."
 msgstr "无法生成着色图标。"
 
-#: panels_desktop.cpp:286
+#: panels_desktop.cpp:291
 msgid "Tint"
 msgstr "着色"
 
-#: panels_desktop.cpp:288
+#: panels_desktop.cpp:293
 msgid "Dark"
 msgstr "深色"
 
-#: panels_desktop.cpp:288
+#: panels_desktop.cpp:293
 msgid "Light"
 msgstr "浅色"
 
-#: panels_desktop.cpp:293
+#: panels_desktop.cpp:298
 msgid "Tinted icon appearance"
 msgstr "着色图标外观"
 
-#: panels_desktop.cpp:301
+#: panels_desktop.cpp:306
 msgid "Tint intensity"
 msgstr "着色强度"
 
-#: panels_desktop.cpp:333
+#: panels_desktop.cpp:338
 msgid "Icon & widget style"
 msgstr "图标与小组件样式"
 
-#: panels_desktop.cpp:340 panels_kde.cpp:474
+#: panels_desktop.cpp:345 panels_kde.cpp:474
 msgid "Style"
 msgstr "风格"
 
-#: panels_desktop.cpp:619 panels_kde.cpp:590
+#: panels_desktop.cpp:624 panels_kde.cpp:590
 msgid "Add Picture…"
 msgstr "添加图片…"
 
-#: panels_desktop.cpp:621
+#: panels_desktop.cpp:626
 msgid "Images"
 msgstr "图像"
 
-#: panels_desktop.cpp:650
+#: panels_desktop.cpp:655
 msgid "Add Video…"
 msgstr "添加视频…"
 
-#: panels_desktop.cpp:657
+#: panels_desktop.cpp:662
 msgid "Preparing the video…"
 msgstr "正在准备视频…"
 
-#: panels_desktop.cpp:667
+#: panels_desktop.cpp:672
 msgid "The video could not be added."
 msgstr "无法添加视频。"
 
-#: panels_desktop.cpp:689
+#: panels_desktop.cpp:694
 msgid "Picture Position"
 msgstr "图片位置"
 
-#: panels_desktop.cpp:690
+#: panels_desktop.cpp:695
 msgid "Centered"
 msgstr "居中"
 
-#: panels_desktop.cpp:690
+#: panels_desktop.cpp:695
 msgid "Scaled"
 msgstr "按比例缩放"
 
-#: panels_desktop.cpp:690 panels_input.cpp:695 panels_kde.cpp:1092
+#: panels_desktop.cpp:695 panels_input.cpp:695 panels_kde.cpp:1092
 msgid "Zoom"
 msgstr "缩放"
 
-#: panels_desktop.cpp:691
+#: panels_desktop.cpp:696
 msgid "Spanned"
 msgstr "跨屏显示"
 
-#: panels_desktop.cpp:691
+#: panels_desktop.cpp:696
 msgid "Stretched"
 msgstr "拉伸"
 
-#: panels_desktop.cpp:691 panels_kde.cpp:616
+#: panels_desktop.cpp:696 panels_kde.cpp:616
 msgid "Wallpaper"
 msgstr "壁纸"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:698
 msgid "Download Collection…"
 msgstr "下载合集…"
 
-#: panels_desktop.cpp:700
+#: panels_desktop.cpp:705
 msgid "Starting download…"
 msgstr "正在开始下载…"
 
-#: panels_desktop.cpp:706
+#: panels_desktop.cpp:711
 msgid "Failed to start downloader"
 msgstr "无法启动下载程序"
 
-#: panels_desktop.cpp:719
+#: panels_desktop.cpp:724
 msgid "Can't reach the wallpaper repository. Check your connection."
 msgstr "无法访问壁纸仓库。请检查网络连接。"
 
-#: panels_desktop.cpp:721
+#: panels_desktop.cpp:726
 msgid "The wallpaper repository is empty."
 msgstr "壁纸仓库为空。"
 
-#: panels_desktop.cpp:723
+#: panels_desktop.cpp:728
 msgid "Administrator permission is needed to install the wallpapers."
 msgstr "安装壁纸需要管理员权限。"
 
-#: panels_desktop.cpp:725 panels_desktop.cpp:758
+#: panels_desktop.cpp:730 panels_desktop.cpp:763
 msgid "The wallpapers could not be downloaded."
 msgstr "无法下载壁纸。"
 
-#: panels_desktop.cpp:730
+#: panels_desktop.cpp:735
 msgid "%d wallpapers failed to download. Try again."
 msgstr "有 %d 张壁纸下载失败。请重试。"
 
-#: panels_desktop.cpp:732
+#: panels_desktop.cpp:737
 msgid "Everything is already up to date."
 msgstr "一切均已是最新。"
 
-#: panels_desktop.cpp:734
+#: panels_desktop.cpp:739
 msgid "Done: %d new, %d updated."
 msgstr "完成：新增 %d 张，更新 %d 张。"
 
-#: panels_desktop.cpp:757
+#: panels_desktop.cpp:762
 msgid "Download completed!"
 msgstr "下载完成！"
 
-#: panels_desktop.cpp:767
+#: panels_desktop.cpp:772
 msgid "macOS Wallpaper Collection"
 msgstr "macOS 壁纸合集"
 
-#: panels_desktop.cpp:768
+#: panels_desktop.cpp:773
 msgid "Downloads every wallpaper in the collection and replaces the ones that changed"
 msgstr "下载集合中的所有壁纸，并替换已更改的壁纸"
 
-#: panels_desktop.cpp:810
+#: panels_desktop.cpp:815
 msgid "Search Fonts"
 msgstr "搜索字体"
 
-#: panels_desktop.cpp:846 panels_kde.cpp:664
+#: panels_desktop.cpp:851 panels_kde.cpp:664
 msgid "Fonts"
 msgstr "字体"
 
-#: panels_desktop.cpp:847
+#: panels_desktop.cpp:852
 msgid "Interface Text"
 msgstr "界面字体"
 
-#: panels_desktop.cpp:848
+#: panels_desktop.cpp:853
 msgid "Document Text"
 msgstr "文档字体"
 
-#: panels_desktop.cpp:849
+#: panels_desktop.cpp:854
 msgid "Monospace Text"
 msgstr "等宽字体"
 
-#: panels_desktop.cpp:850
+#: panels_desktop.cpp:855
 msgid "Scaling Factor"
 msgstr "缩放比例"
 
-#: panels_desktop.cpp:851 panels_kde.cpp:672
+#: panels_desktop.cpp:856 panels_kde.cpp:672
 msgid "Hinting"
 msgstr "微调"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Full"
 msgstr "完全"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Medium"
 msgstr "中等"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Slight"
 msgstr "轻微"
 
-#: panels_desktop.cpp:853
+#: panels_desktop.cpp:858
 msgid "Antialiasing"
 msgstr "抗锯齿"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:859
 msgid "Standard (Grayscale)"
 msgstr "标准（灰度）"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:859
 msgid "Subpixel (LCD screens)"
 msgstr "次像素（液晶屏）"
 
-#: panels_desktop.cpp:866 panels_kde.cpp:705
+#: panels_desktop.cpp:871 panels_kde.cpp:705
 msgid "Cursor"
 msgstr "光标"
 
-#: panels_desktop.cpp:867 panels_input.cpp:59 panels_input.cpp:689
+#: panels_desktop.cpp:872 panels_input.cpp:59 panels_input.cpp:689
 #: panels_kde.cpp:1087
 msgid "Cursor Size"
 msgstr "光标大小"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Default (24)"
 msgstr "默认（24）"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Large (48)"
 msgstr "大（48）"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Larger (64)"
 msgstr "较大（64）"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Medium (32)"
 msgstr "中等（32）"
 
-#: panels_desktop.cpp:869
+#: panels_desktop.cpp:874
 msgid "Largest (96)"
 msgstr "最大（96）"
 
-#: panels_desktop.cpp:875
+#: panels_desktop.cpp:880
 msgid "Legacy Applications"
 msgstr "传统应用"
 
-#: panels_desktop.cpp:876
+#: panels_desktop.cpp:881
 msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
 msgstr "GTK 3 主题；GTK 4 应用始终使用 Adwaita"
 
-#: panels_desktop.cpp:877 panels_kde.cpp:732
+#: panels_desktop.cpp:882 panels_kde.cpp:732
 msgid "Themes"
 msgstr "主题"
 
-#: panels_desktop.cpp:902
+#: panels_desktop.cpp:907
 msgid "Automatic"
 msgstr "自动"
 
-#: panels_desktop.cpp:902
+#: panels_desktop.cpp:907
 msgid "On"
 msgstr "开"
 
-#: panels_desktop.cpp:934
+#: panels_desktop.cpp:939
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "macOS 键盘重映射（Cmd 作为 Ctrl）"
 
-#: panels_desktop.cpp:935
+#: panels_desktop.cpp:940
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "对调 Control 和 Command 键以使用标准 macOS 快捷键"
 
-#: panels_desktop.cpp:939
+#: panels_desktop.cpp:944
 msgid "macOS Fullscreen Spaces"
 msgstr "macOS 全屏幕空间"
 
-#: panels_desktop.cpp:940
+#: panels_desktop.cpp:945
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "将最大化的应用移到专用工作区"
 
-#: panels_desktop.cpp:948
+#: panels_desktop.cpp:953
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita (GNOME)"
 
-#: panels_desktop.cpp:948
-msgid "Tahoe (macOS)"
-msgstr "Tahoe (macOS)"
-
-#: panels_desktop.cpp:953
+#: panels_desktop.cpp:958
 msgid "Mouse & Trackpad Cursors"
 msgstr "鼠标和触控板光标"
 
-#: panels_desktop.cpp:954
-msgid "Tahoe cursor with drop shadow or classic Adwaita"
-msgstr "带投影的 Tahoe 光标或经典 Adwaita 光标"
+#: panels_desktop.cpp:967
+msgid "Golden Gate"
+msgstr "Golden Gate"
 
-#: panels_desktop.cpp:962
-msgid "macOS 26 Tahoe (Default)"
-msgstr "macOS 26 Tahoe（默认）"
+#: panels_desktop.cpp:967
+msgid "Pulsar (Default)"
+msgstr "Pulsar（默认）"
 
-#: panels_desktop.cpp:962
-msgid "macOS 27 Golden Gate"
-msgstr "macOS 27 Golden Gate"
-
-#: panels_desktop.cpp:974
+#: panels_desktop.cpp:979
 msgid "Icon Theme"
 msgstr "图标主题"
 
-#: panels_desktop.cpp:975
-msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
-msgstr "在 macOS 26 Tahoe（默认）与 macOS 27 Golden Gate 之间选择"
+#: panels_desktop.cpp:980
+msgid "Choose between the Pulsar (Default) and Golden Gate icon sets"
+msgstr "在 Pulsar（默认）和 Golden Gate 图标集之间选择"
 
-#: panels_desktop.cpp:979
+#: panels_desktop.cpp:984
 msgid "Smooth Cursor Glide"
 msgstr "平滑光标滑动"
 
-#: panels_desktop.cpp:989
+#: panels_desktop.cpp:994
 msgid "Separate Menu Bar Icons"
 msgstr "独立的菜单栏图标"
 
-#: panels_desktop.cpp:990
+#: panels_desktop.cpp:995
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "显示独立的 Wi-Fi、Bluetooth 和控制中心图标"
 
-#: panels_desktop.cpp:993
+#: panels_desktop.cpp:998
 msgid "Restore Layout"
 msgstr "恢复布局"
 
-#: panels_desktop.cpp:997
+#: panels_desktop.cpp:1002
 msgid "Shell Layout & Desktop"
 msgstr "Shell 布局与桌面"
 
-#: panels_desktop.cpp:998
+#: panels_desktop.cpp:1003
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "将顶栏、时钟和桌面布局重置为默认设置"
 
-#: panels_desktop.cpp:1000
+#: panels_desktop.cpp:1005
 msgid "Desktop Experience & macOS Style"
 msgstr "桌面体验与 macOS 风格"
 
-#: panels_desktop.cpp:1038
+#: panels_desktop.cpp:1043
 msgid "Classic (Frosted)"
 msgstr "经典（磨砂）"
 
-#: panels_desktop.cpp:1038
-msgid "Vibrant (Tahoe)"
-msgstr "鲜明（Tahoe）"
-
-#: panels_desktop.cpp:1047
+#: panels_desktop.cpp:1052
 msgid "Liquid Glass Desktop Effects"
 msgstr "Liquid Glass 桌面效果"
 
-#: panels_desktop.cpp:1048
+#: panels_desktop.cpp:1053
 msgid "Translucent frosted blur for desktop elements"
 msgstr "桌面元素的半透明磨砂模糊"
 
-#: panels_desktop.cpp:1049
+#: panels_desktop.cpp:1054
 msgid "Liquid Glass Style"
 msgstr "Liquid Glass 样式"
 
-#: panels_desktop.cpp:1050
-msgid "Choose between Tahoe vibrancy and classic frosted blur"
-msgstr "在 Tahoe 鲜明效果与经典磨砂模糊之间选择"
-
-#: panels_desktop.cpp:1051
+#: panels_desktop.cpp:1056
 msgid "Liquid Glass Preferences"
 msgstr "Liquid Glass 偏好设置"
 
-#: panels_desktop.cpp:1052
+#: panels_desktop.cpp:1057
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "调整不透明度、圆角半径和阴影"
 
-#: panels_desktop.cpp:1054
+#: panels_desktop.cpp:1059
 msgid "Liquid Glass in Pulsar apps"
 msgstr "Pulsar 应用中的 Liquid Glass"
 
-#: panels_desktop.cpp:1055
+#: panels_desktop.cpp:1060
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
-#: panels_desktop.cpp:1056
+#: panels_desktop.cpp:1061
 msgid "Applies to the Pulsar apps. Automatic follows the Liquid Glass Desktop Effects switch above."
 msgstr "适用于 Pulsar 应用。“自动”跟随上方的“Liquid Glass 桌面效果”开关。"
 
-#: panels_desktop.cpp:1095
+#: panels_desktop.cpp:1100
 msgid "Island in the top bar: music, alerts, timer and file shelf"
 msgstr "顶栏中的灵动岛：音乐、提醒、计时器和文件架"
 
-#: panels_desktop.cpp:1098
+#: panels_desktop.cpp:1103
 msgid "Volume and brightness in the island"
 msgstr "在灵动岛中显示音量和亮度"
 
-#: panels_desktop.cpp:1099
+#: panels_desktop.cpp:1104
 msgid "Show the volume and brightness changes in the island"
 msgstr "在灵动岛中显示音量和亮度的变化"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1105
 msgid "System alerts"
 msgstr "系统提醒"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1106
 msgid "Battery, network, Bluetooth and Caps Lock alerts"
 msgstr "电池、网络、蓝牙和大写锁定提醒"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1107
 msgid "Album covers"
 msgstr "专辑封面"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1108
 msgid "Show the cover of the song that is playing"
 msgstr "显示正在播放歌曲的封面"
 
-#: panels_desktop.cpp:1104
+#: panels_desktop.cpp:1109
 msgid "Synced lyrics"
 msgstr "同步歌词"
 
-#: panels_desktop.cpp:1105
+#: panels_desktop.cpp:1110
 msgid "Look up lyrics online by title and artist"
 msgstr "按标题和艺术家在线查找歌词"
 
-#: panels_desktop.cpp:1106
+#: panels_desktop.cpp:1111
 msgid "Isle Preferences"
 msgstr "Isle 偏好设置"
 
-#: panels_desktop.cpp:1107
+#: panels_desktop.cpp:1112
 msgid "All the island's options: size, pages, alerts and behavior"
 msgstr "灵动岛的所有选项：大小、页面、提醒和行为"
 
-#: panels_desktop.cpp:1132 panels_kde.cpp:817
+#: panels_desktop.cpp:1137 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "热角"
 
-#: panels_desktop.cpp:1133
+#: panels_desktop.cpp:1138
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "触碰左上角以打开活动概览"
 
-#: panels_desktop.cpp:1134
+#: panels_desktop.cpp:1139
 msgid "Active Screen Edges"
 msgstr "屏幕边缘触发"
 
-#: panels_desktop.cpp:1135
+#: panels_desktop.cpp:1140
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "将窗口拖至屏幕顶部或两侧以调整大小"
 
-#: panels_desktop.cpp:1136 panels_desktop.cpp:1137
+#: panels_desktop.cpp:1141 panels_desktop.cpp:1142
 msgid "Workspaces"
 msgstr "工作区"
 
-#: panels_desktop.cpp:1137
+#: panels_desktop.cpp:1142
 msgid "Dynamic"
 msgstr "动态"
 
-#: panels_desktop.cpp:1137
+#: panels_desktop.cpp:1142
 msgid "Fixed Number"
 msgstr "固定数量"
 
-#: panels_desktop.cpp:1138
+#: panels_desktop.cpp:1143
 msgid "Dynamic workspaces are removed when empty"
 msgstr "自动移除空工作区"
 
-#: panels_desktop.cpp:1139
+#: panels_desktop.cpp:1144
 msgid "Number of Workspaces"
 msgstr "工作区数量"
 
-#: panels_desktop.cpp:1140
+#: panels_desktop.cpp:1145
 msgid "Multi-Monitor"
 msgstr "多显示器"
 
-#: panels_desktop.cpp:1141
+#: panels_desktop.cpp:1146
 msgid "All Displays"
 msgstr "所有显示器"
 
-#: panels_desktop.cpp:1141
+#: panels_desktop.cpp:1146
 msgid "Primary Display Only"
 msgstr "仅主显示器"
 
-#: panels_desktop.cpp:1142
+#: panels_desktop.cpp:1147
 msgid "Where workspaces switch"
 msgstr "工作区切换范围"
 
-#: panels_desktop.cpp:1143
+#: panels_desktop.cpp:1148
 msgid "App Switching"
 msgstr "应用切换"
 
-#: panels_desktop.cpp:1144 panels_kde.cpp:829
+#: panels_desktop.cpp:1149 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "切换范围"
 
-#: panels_desktop.cpp:1145
+#: panels_desktop.cpp:1150
 msgid "Apps on All Workspaces"
 msgstr "所有工作区的应用"
 
-#: panels_desktop.cpp:1145
+#: panels_desktop.cpp:1150
 msgid "Apps on the Current Workspace"
 msgstr "当前工作区的应用"
 
-#: panels_desktop.cpp:1146 panels_kde.cpp:833
+#: panels_desktop.cpp:1151 panels_kde.cpp:833
 msgid "Windows"
 msgstr "窗口"
 
-#: panels_desktop.cpp:1147 panels_kde.cpp:834
+#: panels_desktop.cpp:1152 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "标题栏按钮"
 
-#: panels_desktop.cpp:1148
+#: panels_desktop.cpp:1153
 msgid "Close"
 msgstr "关闭"
 
-#: panels_desktop.cpp:1149
+#: panels_desktop.cpp:1154
 msgid "Minimize, Close"
 msgstr "最小化、关闭"
 
-#: panels_desktop.cpp:1150
+#: panels_desktop.cpp:1155
 msgid "Minimize, Maximize, Close"
 msgstr "最小化、最大化、关闭"
 
-#: panels_desktop.cpp:1151
+#: panels_desktop.cpp:1156
 msgid "Close on the Left"
 msgstr "关闭按钮在左侧"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1157
 msgid "All on the Left"
 msgstr "全部在左侧"
 
-#: panels_desktop.cpp:1153 panels_kde.cpp:837
+#: panels_desktop.cpp:1158 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "双击标题栏"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Lower"
 msgstr "置底"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Maximize"
 msgstr "最大化"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Minimize"
 msgstr "最小化"
 
-#: panels_desktop.cpp:1155
+#: panels_desktop.cpp:1160
 msgid "Nothing"
 msgstr "无操作"
 
-#: panels_desktop.cpp:1156 panels_kde.cpp:840
+#: panels_desktop.cpp:1161 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "窗口焦点"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1162
 msgid "Click to Focus"
 msgstr "点击获取焦点"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1162
 msgid "Focus on Hover"
 msgstr "悬停获取焦点"
 
-#: panels_desktop.cpp:1158
+#: panels_desktop.cpp:1163
 msgid "Focus Follows Mouse"
 msgstr "焦点跟随鼠标"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1164
 msgid "Center New Windows"
 msgstr "新窗口居中"
 
-#: panels_desktop.cpp:1160
+#: panels_desktop.cpp:1165
 msgid "Attach Modal Dialogs"
 msgstr "附着模态对话框"
 
-#: panels_desktop.cpp:1161
+#: panels_desktop.cpp:1166
 msgid "Dialogs move with their parent window"
 msgstr "对话框随父窗口移动"
 
-#: panels_desktop.cpp:1179
+#: panels_desktop.cpp:1184
 msgid "App Notifications"
 msgstr "应用通知"
 
-#: panels_desktop.cpp:1179
+#: panels_desktop.cpp:1184
 msgid "No apps have sent notifications yet."
 msgstr "尚无应用发送通知。"
 
-#: panels_desktop.cpp:1202
+#: panels_desktop.cpp:1207
 msgid "Sound Alerts"
 msgstr "声音提示"
 
-#: panels_desktop.cpp:1203
+#: panels_desktop.cpp:1208
 msgid "Notification Popups"
 msgstr "通知弹窗"
 
-#: panels_desktop.cpp:1204 panels_desktop.cpp:1220 panels_system.cpp:62
+#: panels_desktop.cpp:1209 panels_desktop.cpp:1225 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "锁屏通知"
 
-#: panels_desktop.cpp:1205
+#: panels_desktop.cpp:1210
 msgid "Show Message Content on Lock Screen"
 msgstr "在锁屏上显示消息内容"
 
-#: panels_desktop.cpp:1218 panels_kde.cpp:915
+#: panels_desktop.cpp:1223 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "勿扰模式"
 
-#: panels_desktop.cpp:1219
+#: panels_desktop.cpp:1224
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "隐藏通知弹窗，但仍保留在消息列表中"
 
-#: panels_desktop.cpp:1246
+#: panels_desktop.cpp:1251
 msgid "Shell Search Provider"
 msgstr "Shell 搜索提供方"
 
-#: panels_desktop.cpp:1314
+#: panels_desktop.cpp:1319
 msgid "Open Sayri"
 msgstr "打开 Sayri"
 
-#: panels_desktop.cpp:1317
+#: panels_desktop.cpp:1322
 msgid "Test Voice"
 msgstr "测试语音"
 
-#: panels_desktop.cpp:1320
+#: panels_desktop.cpp:1325
 msgid "Restart Daemon"
 msgstr "重新启动守护进程"
 
-#: panels_desktop.cpp:1337 panels_desktop.cpp:1344
+#: panels_desktop.cpp:1342 panels_desktop.cpp:1349
 msgid "Install"
 msgstr "安装"
 
-#: panels_desktop.cpp:1340
+#: panels_desktop.cpp:1345
 msgid "Error: "
 msgstr "错误："
 
-#: panels_desktop.cpp:1351 panels_desktop.cpp:1358
+#: panels_desktop.cpp:1356 panels_desktop.cpp:1363
 msgid "Download"
 msgstr "下载"
 
-#: panels_desktop.cpp:1365
+#: panels_desktop.cpp:1370
 msgid "Check Status"
 msgstr "检查状态"
 
-#: panels_desktop.cpp:1374
+#: panels_desktop.cpp:1379
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI（STT 程序）"
 
-#: panels_desktop.cpp:1375
+#: panels_desktop.cpp:1380
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS（TTS 程序）"
 
-#: panels_desktop.cpp:1376
+#: panels_desktop.cpp:1381
 msgid "Speech Model (STT)"
 msgstr "语音模型（STT）"
 
-#: panels_desktop.cpp:1377
+#: panels_desktop.cpp:1382
 msgid "Neural Voice (TTS)"
 msgstr "神经网络语音（TTS）"
 
-#: panels_desktop.cpp:1378
+#: panels_desktop.cpp:1383
 msgid "Component Status"
 msgstr "组件状态"
 
-#: panels_desktop.cpp:1381
+#: panels_desktop.cpp:1386
 msgid "Generate PIN"
 msgstr "生成 PIN"
 
-#: panels_desktop.cpp:1391
+#: panels_desktop.cpp:1396
 msgid "View Status"
 msgstr "查看状态"
 
-#: panels_desktop.cpp:1400
+#: panels_desktop.cpp:1405
 msgid "Enable Remote API Server"
 msgstr "启用远程 API 服务器"
 
-#: panels_desktop.cpp:1403
+#: panels_desktop.cpp:1408
 msgid "Gateway Host Mode"
 msgstr "网关主机模式"
 
-#: panels_desktop.cpp:1405
+#: panels_desktop.cpp:1410
 msgid "Mobile Pairing (OTP)"
 msgstr "移动设备配对（OTP）"
 
-#: panels_desktop.cpp:1406
+#: panels_desktop.cpp:1411
 msgid "Gateways Overview"
 msgstr "网关概览"
 
-#: panels_desktop.cpp:1410
+#: panels_desktop.cpp:1415
 msgid "Enable Sayri Voice Assistant"
 msgstr "启用 Sayri 语音助手"
 
-#: panels_desktop.cpp:1411
+#: panels_desktop.cpp:1416
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "语音交互和智能助手功能"
 
-#: panels_desktop.cpp:1412
+#: panels_desktop.cpp:1417
 msgid "Listening Mode"
 msgstr "聆听模式"
 
-#: panels_desktop.cpp:1413
+#: panels_desktop.cpp:1418
 msgid "Wakeword (Hey Sayri)"
 msgstr "唤醒词（Hey Sayri）"
 
-#: panels_desktop.cpp:1414
+#: panels_desktop.cpp:1419
 msgid "Always Listening"
 msgstr "持续聆听"
 
-#: panels_desktop.cpp:1415
+#: panels_desktop.cpp:1420
 msgid "Manual (Push-to-Talk)"
 msgstr "手动（按键说话）"
 
-#: panels_desktop.cpp:1416
+#: panels_desktop.cpp:1421
 msgid "Disabled"
 msgstr "已禁用"
 
-#: panels_desktop.cpp:1417
+#: panels_desktop.cpp:1422
 msgid "How Sayri listens for voice input"
 msgstr "Sayri 聆听语音输入的方式"
 
-#: panels_desktop.cpp:1418
+#: panels_desktop.cpp:1423
 msgid "Phrase to trigger Sayri"
 msgstr "用于触发 Sayri 的短语"
 
-#: panels_desktop.cpp:1418
+#: panels_desktop.cpp:1423
 msgid "Wake Word"
 msgstr "唤醒词"
 
-#: panels_desktop.cpp:1419
+#: panels_desktop.cpp:1424
 msgid "Live Transcript"
 msgstr "实时听写文本"
 
-#: panels_desktop.cpp:1421
+#: panels_desktop.cpp:1426
 msgid "Assistant Voice"
 msgstr "助手语音"
 
-#: panels_desktop.cpp:1430
+#: panels_desktop.cpp:1435
 msgid "Text-to-speech voice model"
 msgstr "文字转语音的语音模型"
 
-#: panels_desktop.cpp:1431
+#: panels_desktop.cpp:1436
 msgid "Voice Quality"
 msgstr "语音质量"
 
-#: panels_desktop.cpp:1435
+#: panels_desktop.cpp:1440
 msgid "Speech Speed"
 msgstr "语速"
 
-#: panels_desktop.cpp:1440
+#: panels_desktop.cpp:1445
 msgid "Recognition Model (STT)"
 msgstr "识别模型（STT）"
 
-#: panels_desktop.cpp:1446
+#: panels_desktop.cpp:1451
 msgid "Whisper speech recognition model size"
 msgstr "Whisper 语音识别模型大小"
 
-#: panels_desktop.cpp:1447
+#: panels_desktop.cpp:1452
 msgid "Recognition Language"
 msgstr "识别语言"
 
-#: panels_desktop.cpp:1457
+#: panels_desktop.cpp:1462
 msgid "Spoken language for speech-to-text"
 msgstr "语音转文字所用的口语语言"
 
-#: panels_desktop.cpp:1461
+#: panels_desktop.cpp:1466
 msgid "AI Model"
 msgstr "AI 模型"
 
-#: panels_desktop.cpp:1462
+#: panels_desktop.cpp:1467
 msgid "API Base URL"
 msgstr "API 基础 URL"
 
-#: panels_desktop.cpp:1462
+#: panels_desktop.cpp:1467
 msgid "OpenAI-compatible server URL"
 msgstr "兼容 OpenAI 的服务器 URL"
 
-#: panels_desktop.cpp:1463
+#: panels_desktop.cpp:1468
 msgid "API Key"
 msgstr "API 密钥"
 
-#: panels_desktop.cpp:1463
+#: panels_desktop.cpp:1468
 msgid "Leave blank for local servers"
 msgstr "本地服务器请留空"
 
-#: panels_desktop.cpp:1464
+#: panels_desktop.cpp:1469
 msgid "Agent & System Tools"
 msgstr "智能体与系统工具"
 
-#: panels_desktop.cpp:1473
+#: panels_desktop.cpp:1478
 msgid "Interface Style"
 msgstr "界面样式"
 
-#: panels_desktop.cpp:1474
+#: panels_desktop.cpp:1479
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass（macOS / iOS 27）"
 
-#: panels_desktop.cpp:1476
+#: panels_desktop.cpp:1481
 msgid "Floating Orb"
 msgstr "悬浮球"
 
-#: panels_desktop.cpp:1477
+#: panels_desktop.cpp:1482
 msgid "Visual interface overlay style"
 msgstr "视觉界面叠层样式"
 
-#: panels_desktop.cpp:1478
+#: panels_desktop.cpp:1483
 msgid "Startup Behavior"
 msgstr "启动行为"
 
-#: panels_desktop.cpp:1479
+#: panels_desktop.cpp:1484
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "登录时启动 Liquid Glass 界面和守护进程"
 
-#: panels_desktop.cpp:1480
+#: panels_desktop.cpp:1485
 msgid "Start background daemon only"
 msgstr "仅启动后台守护进程"
 
-#: panels_desktop.cpp:1481
+#: panels_desktop.cpp:1486
 msgid "Do not start automatically"
 msgstr "不自动启动"
 
-#: panels_desktop.cpp:1482
+#: panels_desktop.cpp:1487
 msgid "When Sayri automatically launches"
 msgstr "Sayri 自动启动的时机"
 
-#: panels_desktop.cpp:1483
+#: panels_desktop.cpp:1488
 msgid "Always on Top"
 msgstr "始终置顶"
 
-#: panels_desktop.cpp:1485
+#: panels_desktop.cpp:1490
 msgid "Dismiss on Click Outside"
 msgstr "点按外部时关闭"
 
-#: panels_desktop.cpp:1491
+#: panels_desktop.cpp:1496
 msgid "Sayri Gateways & Connect"
 msgstr "Sayri 网关与连接"
 
-#: panels_desktop.cpp:1492
+#: panels_desktop.cpp:1497
 msgid "Sayri Downloads & Models"
 msgstr "Sayri 下载与模型"
 
-#: panels_desktop.cpp:1493
+#: panels_desktop.cpp:1498
 msgid "Sayri Voice & Interaction"
 msgstr "Sayri 语音与交互"
 
-#: panels_desktop.cpp:1494
+#: panels_desktop.cpp:1499
 msgid "Language Model (LLM Provider)"
 msgstr "语言模型（LLM 提供方）"
 
-#: panels_desktop.cpp:1495
+#: panels_desktop.cpp:1500
 msgid "Interface & Behavior"
 msgstr "界面与行为"
 
-#: panels_desktop.cpp:1513
+#: panels_desktop.cpp:1518
 msgid "Web"
 msgstr "网页"
 
-#: panels_desktop.cpp:1514
+#: panels_desktop.cpp:1519
 msgid "Mail"
 msgstr "邮件"
 
-#: panels_desktop.cpp:1515
+#: panels_desktop.cpp:1520
 msgid "Calendar"
 msgstr "日历"
 
-#: panels_desktop.cpp:1520
+#: panels_desktop.cpp:1525
 msgid "Text Editor"
 msgstr "文本编辑器"
 
-#: panels_desktop.cpp:1554
+#: panels_desktop.cpp:1559
 msgid "Couldn't change the default app"
 msgstr "无法更改默认应用"
 
-#: panels_desktop.cpp:1573
+#: panels_desktop.cpp:1578
 msgid "No apps are installed."
 msgstr "没有已安装的应用。"
 
-#: panels_desktop.cpp:1607 panels_kde.cpp:1163
+#: panels_desktop.cpp:1612 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "可移动介质"
 
-#: panels_desktop.cpp:1608
+#: panels_desktop.cpp:1613
 msgid "Automatically Open Media"
 msgstr "自动打开介质"
 
-#: panels_desktop.cpp:1609
+#: panels_desktop.cpp:1614
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "连接光盘或相机时询问操作"
 
-#: panels_desktop.cpp:1610
+#: panels_desktop.cpp:1615
 msgid "Mount Drives Automatically"
 msgstr "自动挂载驱动器"
 
-#: panels_desktop.cpp:1635
+#: panels_desktop.cpp:1640
 msgid "Templates"
 msgstr "模板"
 
-#: panels_desktop.cpp:1684
+#: panels_desktop.cpp:1689
 msgid "No folders are configured."
 msgstr "尚未配置文件夹。"
 
-#: panels_desktop.cpp:1684
+#: panels_desktop.cpp:1689
 msgid "Personal Folders"
 msgstr "个人文件夹"
 
-#: panels_desktop.cpp:1685
+#: panels_desktop.cpp:1690
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "应用会使用这些文件夹存放文档、音乐和图片。"
 
-#: panels_desktop.cpp:1693
+#: panels_desktop.cpp:1698
 msgid "Not set"
 msgstr "未设置"
 
-#: panels_desktop.cpp:1694
+#: panels_desktop.cpp:1699
 msgid "Choose…"
 msgstr "选择…"
 
-#: panels_desktop.cpp:1702
+#: panels_desktop.cpp:1707
 msgid "Reset"
 msgstr "重置"
 
-#: panels_desktop.cpp:1702
+#: panels_desktop.cpp:1707
 msgid "Use the default folder"
 msgstr "使用默认文件夹"
 
@@ -4121,10 +4104,6 @@ msgstr "平坦（线性）"
 #: panels_input.cpp:65
 msgid "Smooth Cursor Motion"
 msgstr "平滑光标移动"
-
-#: panels_input.cpp:66
-msgid "Apple-like fluid cursor glide physics"
-msgstr "类似 Apple 的流畅光标滑动物理效果"
 
 #: panels_input.cpp:67 panels_input.cpp:95 panels_kde.cpp:1000
 #: panels_kde.cpp:1025
@@ -6423,8 +6402,8 @@ msgid "USB Protection"
 msgstr "USB 保护"
 
 #: panels_system.cpp:72 panels_system.cpp:542
-msgid "Touch ID & Face ID"
-msgstr "触控 ID 与面容 ID"
+msgid "Fingerprint & Face login"
+msgstr "指纹与人脸登录"
 
 #: panels_system.cpp:76
 msgid "Location"
@@ -6967,8 +6946,8 @@ msgid "Mount at ~/Cloud/dropbox via rclone"
 msgstr "通过 rclone 挂载到 ~/Cloud/dropbox"
 
 #: panels_system.cpp:1235
-msgid "Apple iCloud Drive (Pulsar Cloud)"
-msgstr "Apple iCloud Drive (Pulsar 云)"
+msgid "Cloud drive (Pulsar Cloud)"
+msgstr "云盘 (Pulsar Cloud)"
 
 #: panels_system.cpp:1236
 msgid "Mount at ~/Cloud/icloud via rclone"
@@ -7133,6 +7112,27 @@ msgstr "复制 PID"
 #: widgets.cpp:499
 msgid "Copy Command"
 msgstr "复制命令"
+
+#~ msgid "Tahoe (macOS)"
+#~ msgstr "Tahoe (macOS)"
+
+#~ msgid "Tahoe cursor with drop shadow or classic Adwaita"
+#~ msgstr "带投影的 Tahoe 光标或经典 Adwaita 光标"
+
+#~ msgid "macOS 26 Tahoe (Default)"
+#~ msgstr "macOS 26 Tahoe（默认）"
+
+#~ msgid "Vibrant (Tahoe)"
+#~ msgstr "鲜明（Tahoe）"
+
+#~ msgid "Choose between Tahoe vibrancy and classic frosted blur"
+#~ msgstr "在 Tahoe 鲜明效果与经典磨砂模糊之间选择"
+
+#~ msgid "Apple-like fluid cursor glide physics"
+#~ msgstr "类似 Apple 的流畅光标滑动物理效果"
+
+#~ msgid "Touch ID & Face ID"
+#~ msgstr "触控 ID 与面容 ID"
 
 #~ msgid "Choose Video…"
 #~ msgstr "选取视频…"

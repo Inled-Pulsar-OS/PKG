@@ -1,6 +1,6 @@
 {
   "name": "Smooth Cursor",
-  "description": "Apple-like fluid cursor glide physics with authentic MacTahoe scalable cursor assets.",
+  "description": "Fluid cursor glide physics with scalable cursor assets.",
   "gettext-domain": "smooth-cursor",
   "settings-schema": "org.gnome.shell.extensions.smooth-cursor",
   "uuid": "smooth-cursor@danMoksh.github.io",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Shared bits for the MacOS app: translations, CSS, threads and dialogs."""
+"""Shared bits for the OS VM app: translations, CSS, threads and dialogs."""
 
 import gettext
 import os

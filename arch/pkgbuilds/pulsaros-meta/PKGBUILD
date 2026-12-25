@@ -48,7 +48,7 @@ depends=(
   video-player
 )
 optdepends=(
-  'seafari: Safari-like web browser'
+  'seafari: web browser'
 )
 
 options=(!strip)

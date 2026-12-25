@@ -60,8 +60,8 @@ msgstr "el invitado conserva su tamaño, así que la pantalla completa escala la
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:80
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:105
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1207
-msgid "MacOS"
-msgstr "MacOS"
+msgid "OS VM"
+msgstr "OS VM"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:108
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:325
@@ -286,8 +286,8 @@ msgid "The built-in reims-ctl is missing"
 msgstr "Falta el reims-ctl incluido en la app"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:569
-msgid "reims-ctl and reims-util come inside this package, so nothing is downloaded at run time. If they do not appear, the installation is incomplete: reinstall MacOS from Pulsar Store."
-msgstr "reims-ctl y reims-util vienen dentro de este paquete, así que no se descarga nada al ejecutarla. Si no aparecen, la instalación está incompleta: reinstala MacOS desde Pulsar Store."
+msgid "reims-ctl and reims-util come inside this package, so nothing is downloaded at run time. If they do not appear, the installation is incomplete: reinstall OS VM from Pulsar Store."
+msgstr "reims-ctl y reims-util vienen dentro de este paquete, así que no se descarga nada al ejecutarla. Si no aparecen, la instalación está incompleta: reinstala OS VM desde Pulsar Store."
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:579
 msgid "Search again"
@@ -336,8 +336,8 @@ msgid "macOS"
 msgstr "macOS"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:743
-msgid "Use an installer that is already on this computer, or let reims-ctl download one from Apple."
-msgstr "Usa un instalador que ya está en este equipo o deja que reims-ctl descargue uno de Apple."
+msgid "Use an installer that is already on this computer, or let reims-ctl download one."
+msgstr "Usa un instalador que ya esté en este equipo o deja que reims-ctl descargue uno."
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:747
 msgid "Installer"
@@ -348,8 +348,8 @@ msgid "Version"
 msgstr "Versión"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:754
-msgid "the macOS that reims-ctl downloads from Apple and installs"
-msgstr "el macOS que reims-ctl descarga de Apple e instala"
+msgid "the macOS that reims-ctl downloads and installs"
+msgstr "el macOS que reims-ctl descarga e instala"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:761
 msgid "Offline installer"
@@ -456,8 +456,8 @@ msgid "Back"
 msgstr "Volver"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:891
-msgid "Download from Apple"
-msgstr "Descargar de Apple"
+msgid "Download the installer"
+msgstr "Descargar el instalador"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:894
 #, python-format
@@ -519,8 +519,8 @@ msgid "Creating %s…"
 msgstr "Creando %s…"
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1054
-msgid "The installer is downloaded from Apple: this can take a while."
-msgstr "El instalador se descarga de Apple: esto puede tardar."
+msgid "The installer is being downloaded: this can take a while."
+msgstr "Se está descargando el instalador: puede tardar un rato."
 
 #: usr/lib/pulsaros-reims-vgpu/macvm_gui.py:1065
 msgid "VM created"
@@ -556,32 +556,32 @@ msgstr "Ajustes de %s"
 msgid "Save"
 msgstr "Guardar"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:278
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:285
 msgid "reims-ctl list failed"
 msgstr "reims-ctl list ha fallado"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:282
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:289
 #, python-format
 msgid "unexpected output from reims-ctl list: %s"
 msgstr "salida inesperada de reims-ctl list: %s"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:370
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:420
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:461
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:377
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:427
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:468
 msgid "reims-ctl not found"
 msgstr "No se encuentra reims-ctl"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:373
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:380
 #, python-format
 msgid "reims-ctl %s failed"
 msgstr "reims-ctl %s ha fallado"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:677
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:684
 #, python-format
 msgid "%s: not needed, this app creates x86-64 macOS VMs only"
 msgstr "%s: no hace falta, esta aplicación solo crea VM de macOS x86-64"
 
-#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:683
+#: usr/lib/pulsaros-reims-vgpu/reims_backend.py:690
 #, python-format
 msgid "using the system's QEMU (%s) through the adapter; reims-ctl's own build is not needed"
 msgstr "usando el QEMU del sistema (%s) mediante el adaptador; no hace falta el propio de reims-ctl"
@@ -595,8 +595,14 @@ msgid "Create and run macOS virtual machines with graphics acceleration"
 msgstr "Crea y ejecuta máquinas virtuales macOS con aceleración gráfica"
 
 #: usr/share/applications/es.pulsaros.MacVM.desktop:10
-msgid "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;virtual machine;"
-msgstr "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;máquina virtual;"
+msgid "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;virtual machine;"
+msgstr "Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;máquina virtual;"
+
+#~ msgid "MacOS"
+#~ msgstr "MacOS"
+
+#~ msgid "Download from Apple"
+#~ msgstr "Descargar de Apple"
 
 #~ msgid "reims-ctl downloads the installer from Apple and installs it."
 #~ msgstr "reims-ctl descarga el instalador de Apple y lo instala."

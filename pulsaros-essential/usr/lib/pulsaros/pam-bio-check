@@ -3,7 +3,7 @@
 # Pulsar OS - PAM Biometric Token Checker
 # ==============================================================================
 # Executed by pam_exec.so during SDDM and LockScreen login attempts.
-# Verifies if the user just authenticated via Face ID or Touch ID within the
+# Verifies if the user just authenticated via Face login or Fingerprint login within the
 # last 5 seconds.
 # ==============================================================================
 

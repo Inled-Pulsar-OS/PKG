@@ -48,6 +48,12 @@ msgstr "FileVault（暗号化）"
 msgid "Files, Rebuilt"
 msgstr "Files、再構築"
 
+msgid "Fingerprint & Face login"
+msgstr "指紋・顔ログイン"
+
+msgid "Fingerprint and Face login, with protection against identity theft"
+msgstr "指紋ログインと顔ログイン。なりすましから守ります"
+
 msgid "Flashback Machine"
 msgstr "Flashback Machine"
 
@@ -125,12 +131,6 @@ msgstr "最も深刻なケースのために設計された、独立したリカ
 
 msgid "The safe, less expensive and functional alternative to Openclaw! try it now"
 msgstr "安全で、より低コストで、実用的な Openclaw の代替です。今すぐお試しください。"
-
-msgid "Touch & Face ID"
-msgstr "Touch IDとFace ID"
-
-msgid "Touch ID and Face ID, with protection against identity theft"
-msgstr "なりすましから保護された Touch ID と Face ID"
 
 msgid "What you always wanted from the notch on your MacOS, and you had to install a thousand plugins, here it is all in one."
 msgstr "MacOSのノッチに求めていながら、たくさんのプラグインを入れなければ実現できなかった機能が、これ1つにまとまっています。"
@@ -805,8 +805,8 @@ msgid "Passwords match"
 msgstr "パスワードが一致しました"
 
 #: usr/share/pulsaros/welcome_ootb.py:1974
-msgid "Touch ID"
-msgstr "Touch ID"
+msgid "Fingerprint login"
+msgstr "指紋ログイン"
 
 #: usr/share/pulsaros/welcome_ootb.py:1978
 msgid "Use your fingerprint to unlock your device and authorize system tasks quickly and securely."
@@ -817,8 +817,8 @@ msgid "Place your finger on the sensor when you start setup."
 msgstr "設定を開始したら、センサーに指を置いてください。"
 
 #: usr/share/pulsaros/welcome_ootb.py:2014
-msgid "Set Up Touch ID"
-msgstr "Touch IDを設定"
+msgid "Set Up Fingerprint login"
+msgstr "指紋ログインを設定"
 
 #: usr/share/pulsaros/welcome_ootb.py:2019
 #: usr/share/pulsaros/welcome_ootb.py:2248
@@ -851,12 +851,12 @@ msgid "Center your finger on the sensor..."
 msgstr "センサーの中央に指を置いてください…"
 
 #: usr/share/pulsaros/welcome_ootb.py:2121
-msgid "Touch ID configured successfully!"
-msgstr "Touch IDを設定しました。"
+msgid "Fingerprint login configured successfully!"
+msgstr "指紋ログインを設定しました！"
 
 #: usr/share/pulsaros/welcome_ootb.py:2149
-msgid "Touch ID configured successfully"
-msgstr "Touch IDを設定しました"
+msgid "Fingerprint login configured successfully"
+msgstr "指紋ログインを設定しました"
 
 #: usr/share/pulsaros/welcome_ootb.py:2151
 #: usr/share/pulsaros/welcome_ootb.py:2298
@@ -873,8 +873,8 @@ msgid "Could not complete fingerprint registration. You can retry or set up late
 msgstr "指紋の登録を完了できませんでした。もう一度試すか、あとで設定してください。"
 
 #: usr/share/pulsaros/welcome_ootb.py:2203
-msgid "Face ID"
-msgstr "Face ID"
+msgid "Face login"
+msgstr "顔ログイン"
 
 #: usr/share/pulsaros/welcome_ootb.py:2207
 msgid "Log in and unlock your Pulsar OS instantly just by looking at the screen."
@@ -885,8 +885,8 @@ msgid "Center your face in front of the screen with good lighting."
 msgstr "明るい場所で、画面の正面に顔を合わせてください。"
 
 #: usr/share/pulsaros/welcome_ootb.py:2243
-msgid "Set Up Face ID"
-msgstr "Face IDを設定"
+msgid "Set Up Face login"
+msgstr "顔ログインを設定"
 
 #: usr/share/pulsaros/welcome_ootb.py:2264
 msgid "Looking at camera. Keep your face centered..."
@@ -897,8 +897,8 @@ msgid "Analyzing facial features..."
 msgstr "顔の特徴を解析中…"
 
 #: usr/share/pulsaros/welcome_ootb.py:2296
-msgid "Face ID configured successfully"
-msgstr "Face IDを設定しました"
+msgid "Face login configured successfully"
+msgstr "顔ログインを設定しました"
 
 #: usr/share/pulsaros/welcome_ootb.py:2305
 msgid "Could not detect face clearly. Try with better lighting."
@@ -1208,3 +1208,21 @@ msgstr "• 保護とプライバシーはオンです"
 #: usr/share/pulsaros/welcome_ootb_beta.py:357
 msgid "Start Using Pulsar OS"
 msgstr "Pulsar OS を使い始める"
+
+#~ msgid "Touch & Face ID"
+#~ msgstr "Touch IDとFace ID"
+
+#~ msgid "Touch ID"
+#~ msgstr "Touch ID"
+
+#~ msgid "Set Up Touch ID"
+#~ msgstr "Touch IDを設定"
+
+#~ msgid "Touch ID configured successfully!"
+#~ msgstr "Touch IDを設定しました。"
+
+#~ msgid "Touch ID configured successfully"
+#~ msgstr "Touch IDを設定しました"
+
+#~ msgid "Face ID"
+#~ msgstr "Face ID"

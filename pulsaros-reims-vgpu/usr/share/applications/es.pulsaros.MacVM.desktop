@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=MacOS
+Name=OS VM
 GenericName=macOS Virtual Machines
 Comment=Create and run macOS virtual machines with graphics acceleration
 Exec=/usr/bin/pulsar-macvm
@@ -7,6 +7,6 @@ Icon=pulsar-macvm
 Terminal=false
 Type=Application
 Categories=System;GTK;Emulator;
-Keywords=Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;Apple;virtual machine;
+Keywords=Mac;VM;Virtual;QEMU;reims;vgpu;Vulkan;virtual machine;
 StartupNotify=true
 StartupWMClass=es.pulsaros.MacVM

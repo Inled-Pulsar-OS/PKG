@@ -198,7 +198,7 @@ msgstr "Многоцветный"
 msgid "Appearance"
 msgstr "Оформление"
 
-#: appearance_settings.cpp:269 panels_desktop.cpp:233
+#: appearance_settings.cpp:269 panels_desktop.cpp:238
 msgid "Accent Color"
 msgstr "Цвет выделения"
 
@@ -276,12 +276,12 @@ msgid "AVI Video"
 msgstr "Видео AVI"
 
 #: applications.cpp:951
-msgid "MPEG Video"
-msgstr "Видео MPEG"
-
-#: applications.cpp:951
 msgid "MOV Video"
 msgstr "Видео MOV"
+
+#: applications.cpp:951
+msgid "MPEG Video"
+msgstr "Видео MPEG"
 
 #: applications.cpp:952
 msgid "FLAC Audio"
@@ -459,7 +459,7 @@ msgstr "Общедоступные"
 msgid "Subtitles"
 msgstr "Субтитры"
 
-#: file_model.cpp:651 main.cpp:2536
+#: file_model.cpp:651 main.cpp:2522
 msgid "tag:"
 msgstr "тег:"
 
@@ -467,7 +467,7 @@ msgstr "тег:"
 msgid "Recents"
 msgstr "Недавние"
 
-#: file_model.cpp:653 main.cpp:2488
+#: file_model.cpp:653 main.cpp:2477
 msgid "Computer"
 msgstr "Компьютер"
 
@@ -475,7 +475,7 @@ msgstr "Компьютер"
 msgid "Home"
 msgstr "Домашняя папка"
 
-#: file_model.cpp:655 main.cpp:2493 panels_kde.cpp:1157
+#: file_model.cpp:655 main.cpp:2482 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "Корзина"
 
@@ -743,7 +743,7 @@ msgstr "Не удалось записать выбор в mimeapps.list."
 msgid "Recommended Applications"
 msgstr "Рекомендуемые приложения"
 
-#: file_panels.cpp:281 main.cpp:2477
+#: file_panels.cpp:281 main.cpp:2466
 msgid "Applications"
 msgstr "Приложения"
 
@@ -906,11 +906,6 @@ msgstr "Задать"
 #: glib_support.cpp:874
 msgid "No settings tool was supplied"
 msgstr "Инструмент настроек не указан"
-
-#: glib_support.hpp:209
-#: main.cpp:514
-msgid "Files"
-msgstr "Файлы"
 
 #: i18n.hpp:24
 msgctxt "menu"
@@ -1305,6 +1300,10 @@ msgstr "Медиатека"
 msgid "This file can't be played"
 msgstr "Этот файл невозможно воспроизвести"
 
+#: main.cpp:514
+msgid "Files"
+msgstr "Файлы"
+
 #: main.cpp:521
 msgid "Quit Process (Delete)"
 msgstr "Завершить процесс (Delete)"
@@ -1417,7 +1416,7 @@ msgstr "Проверенная привязка к процессу отсутс
 msgid "Could not safely operate on the target process; no signal was sent"
 msgstr "Не удалось безопасно обратиться к целевому процессу; сигнал не отправлялся"
 
-#: main.cpp:624 panels_desktop.cpp:902 panels_network.cpp:482
+#: main.cpp:624 panels_desktop.cpp:907 panels_network.cpp:482
 #: panels_network.cpp:934
 msgid "Off"
 msgstr "Выкл."
@@ -1782,7 +1781,7 @@ msgstr "Файлы субтитров с тем же именем, что и у 
 msgid "A dark box behind each line"
 msgstr "Тёмная подложка за каждой строкой"
 
-#: main.cpp:1114 panels_desktop.cpp:771
+#: main.cpp:1114 panels_desktop.cpp:776
 msgid "Background"
 msgstr "Фон"
 
@@ -1963,7 +1962,7 @@ msgstr "Настройки Files"
 msgid "Last Visited Folder"
 msgstr "Последняя посещённая папка"
 
-#: main.cpp:2152 panels_desktop.cpp:1131 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2152 panels_desktop.cpp:1136 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "Основные"
 
@@ -2011,7 +2010,7 @@ msgstr "Папки сверху"
 msgid "Columns"
 msgstr "Столбцы"
 
-#: main.cpp:2201 panels_desktop.cpp:870 panels_kde.cpp:697
+#: main.cpp:2201 panels_desktop.cpp:875 panels_kde.cpp:697
 msgid "Icons"
 msgstr "Значки"
 
@@ -2095,7 +2094,7 @@ msgstr "Дублировать"
 msgid "Cut"
 msgstr "Вырезать"
 
-#: main.cpp:2355 main.cpp:2533
+#: main.cpp:2355 main.cpp:2519
 msgid "Tags"
 msgstr "Теги"
 
@@ -2147,152 +2146,152 @@ msgstr "Перейти к папке…"
 msgid "Eject "
 msgstr "Извлечь "
 
-#: main.cpp:2475
+#: main.cpp:2464
 msgid "Favorites"
 msgstr "Избранное"
 
-#: main.cpp:2477
+#: main.cpp:2466
 msgid "applications://pulsar"
 msgstr "applications://pulsar"
 
-#: main.cpp:2486
+#: main.cpp:2475
 msgid "Locations"
 msgstr "Места"
 
-#: main.cpp:2508
+#: main.cpp:2494
 msgid "Ejecting…"
 msgstr "Извлечение…"
 
-#: main.cpp:2508 panels_system.cpp:1200 panels_system.cpp:1213
+#: main.cpp:2494 panels_system.cpp:1200 panels_system.cpp:1213
 #: panels_system.cpp:1226
 msgid "Mount"
 msgstr "Подключить"
 
-#: main.cpp:2508
+#: main.cpp:2494
 msgid "Mounting…"
 msgstr "Подключение…"
 
-#: main.cpp:2508 main.cpp:2527
+#: main.cpp:2494 main.cpp:2513
 msgid "Not mounted"
 msgstr "Не подключён"
 
-#: main.cpp:2509
+#: main.cpp:2495
 msgid "Mounted"
 msgstr "Подключён"
 
-#: main.cpp:2509
+#: main.cpp:2495
 msgid "Mounted (Read-Only)"
 msgstr "Подключён (только чтение)"
 
-#: main.cpp:2515
+#: main.cpp:2501
 msgid "External Devices"
 msgstr "Внешние устройства"
 
-#: main.cpp:2519
+#: main.cpp:2505
 msgid "Cloud"
 msgstr "Облако"
 
-#: main.cpp:2531
+#: main.cpp:2517
 msgid "Add Cloud Account…"
 msgstr "Добавить облачную учётную запись…"
 
-#: main.cpp:2531
+#: main.cpp:2517
 msgid "pulsar-cloud://choose"
 msgstr "pulsar-cloud://choose"
 
-#: main.cpp:2594
+#: main.cpp:2580
 msgid "Device disconnected, returned to home"
 msgstr "Устройство отключено, выполнен возврат в домашнюю папку"
 
-#: main.cpp:2598
+#: main.cpp:2584
 msgid "Device is in use"
 msgstr "Устройство используется"
 
-#: main.cpp:2598
+#: main.cpp:2584
 msgid "Please wait for file operations to complete before ejecting."
 msgstr "Дождитесь завершения файловых операций перед извлечением."
 
-#: main.cpp:2613
+#: main.cpp:2599
 msgid "Ejecting "
 msgstr "Извлечение "
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "Eject failed"
 msgstr "Не удалось извлечь"
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "was safely ejected and can be removed."
 msgstr "безопасно извлечено, его можно отключить."
 
-#: main.cpp:2620
+#: main.cpp:2606
 msgid "was unmounted and can be removed."
 msgstr "отключено от системы, его можно извлечь."
 
-#: main.cpp:2621
+#: main.cpp:2607
 msgid "Cannot eject"
 msgstr "Не удалось извлечь"
 
-#: main.cpp:2639
+#: main.cpp:2625
 msgid "Unmounting "
 msgstr "Отключение "
 
-#: main.cpp:2652
+#: main.cpp:2638
 msgid "was unmounted."
 msgstr "отключено."
 
-#: main.cpp:2654
+#: main.cpp:2640
 msgid "Unmount failed"
 msgstr "Не удалось отключить"
 
-#: main.cpp:2655
+#: main.cpp:2641
 msgid "Cannot unmount"
 msgstr "Не удаётся отключить"
 
-#: main.cpp:2655
+#: main.cpp:2641
 msgid "The mount is still in use."
 msgstr "Том всё ещё используется."
 
-#: main.cpp:2694
+#: main.cpp:2680
 msgid "Remove Account “%1”?"
 msgstr "Удалить учётную запись «%1»?"
 
-#: main.cpp:2697
+#: main.cpp:2683
 msgid "Unmount"
 msgstr "Отключить"
 
-#: main.cpp:2699
+#: main.cpp:2685
 msgid "Remove Account…"
 msgstr "Удалить учётную запись…"
 
-#: main.cpp:2703
+#: main.cpp:2689
 msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
 msgstr "Учётная запись и сохранённые учётные данные будут удалены с этого компьютера. Файлы, хранящиеся в облаке, не удаляются."
 
-#: main.cpp:2706 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
+#: main.cpp:2692 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
 msgid "Remove"
 msgstr "Удалить"
 
-#: main.cpp:2727 sidebar.cpp:362
+#: main.cpp:2713 sidebar.cpp:362
 msgid "Remove from Sidebar"
 msgstr "Удалить из бокового меню"
 
-#: main.cpp:2769 main.cpp:2791
+#: main.cpp:2755 main.cpp:2777
 msgid "Mounting "
 msgstr "Подключение "
 
-#: main.cpp:2777 main.cpp:2800
+#: main.cpp:2763 main.cpp:2786
 msgid "Cannot mount"
 msgstr "Не удалось подключить"
 
-#: main.cpp:2777 main.cpp:2799
+#: main.cpp:2763 main.cpp:2785
 msgid "Mount failed"
 msgstr "Не удалось подключить"
 
-#: main.cpp:2806
+#: main.cpp:2792
 msgid "mounted"
 msgstr "подключено"
 
-#: main.cpp:3121
+#: main.cpp:3107
 msgid "Cannot change permissions."
 msgstr "Невозможно изменить права доступа."
 
@@ -2316,7 +2315,7 @@ msgstr "Звук"
 msgid "Accessibility"
 msgstr "Универсальный доступ"
 
-#: panels.cpp:36 panels_desktop.cpp:1094
+#: panels.cpp:36 panels_desktop.cpp:1099
 msgid "Isle"
 msgstr "Isle"
 
@@ -2344,7 +2343,7 @@ msgstr "Клавиатура"
 msgid "Mouse & Touchpad"
 msgstr "Мышь и трекпад"
 
-#: panels.cpp:48 panels_desktop.cpp:1329
+#: panels.cpp:48 panels_desktop.cpp:1334
 msgid "Sayri"
 msgstr "Sayri"
 
@@ -2544,7 +2543,7 @@ msgstr "Толщина границы"
 msgid "Shadow"
 msgstr "Тень"
 
-#: panels_circle.cpp:135 panels_desktop.cpp:1043 panels_desktop.cpp:1090
+#: panels_circle.cpp:135 panels_desktop.cpp:1048 panels_desktop.cpp:1095
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "Настроить…"
@@ -2585,892 +2584,876 @@ msgstr "Графитовый"
 msgid "Drawing the icons…"
 msgstr "Рисование значков…"
 
-#: panels_desktop.cpp:167
+#: panels_desktop.cpp:170
 msgid "Icons ready."
 msgstr "Значки готовы."
 
-#: panels_desktop.cpp:167
+#: panels_desktop.cpp:170
 msgid "The tinted icons could not be generated."
 msgstr "Не удалось создать тонированные значки."
 
-#: panels_desktop.cpp:286
+#: panels_desktop.cpp:291
 msgid "Tint"
 msgstr "Оттенок"
 
-#: panels_desktop.cpp:288
+#: panels_desktop.cpp:293
 msgid "Dark"
 msgstr "Тёмный"
 
-#: panels_desktop.cpp:288
+#: panels_desktop.cpp:293
 msgid "Light"
 msgstr "Светлый"
 
-#: panels_desktop.cpp:293
+#: panels_desktop.cpp:298
 msgid "Tinted icon appearance"
 msgstr "Вид тонированных значков"
 
-#: panels_desktop.cpp:301
+#: panels_desktop.cpp:306
 msgid "Tint intensity"
 msgstr "Интенсивность оттенка"
 
-#: panels_desktop.cpp:333
+#: panels_desktop.cpp:338
 msgid "Icon & widget style"
 msgstr "Стиль значков и виджетов"
 
-#: panels_desktop.cpp:340 panels_kde.cpp:474
+#: panels_desktop.cpp:345 panels_kde.cpp:474
 msgid "Style"
 msgstr "Стиль"
 
-#: panels_desktop.cpp:619 panels_kde.cpp:590
+#: panels_desktop.cpp:624 panels_kde.cpp:590
 msgid "Add Picture…"
 msgstr "Добавить изображение…"
 
-#: panels_desktop.cpp:621
+#: panels_desktop.cpp:626
 msgid "Images"
 msgstr "Изображения"
 
-#: panels_desktop.cpp:650
+#: panels_desktop.cpp:655
 msgid "Add Video…"
 msgstr "Добавить видео…"
 
-#: panels_desktop.cpp:657
+#: panels_desktop.cpp:662
 msgid "Preparing the video…"
 msgstr "Подготовка видео…"
 
-#: panels_desktop.cpp:667
+#: panels_desktop.cpp:672
 msgid "The video could not be added."
 msgstr "Не удалось добавить видео."
 
-#: panels_desktop.cpp:689
+#: panels_desktop.cpp:694
 msgid "Picture Position"
 msgstr "Положение изображения"
 
-#: panels_desktop.cpp:690
+#: panels_desktop.cpp:695
 msgid "Centered"
 msgstr "По центру"
 
-#: panels_desktop.cpp:690
+#: panels_desktop.cpp:695
 msgid "Scaled"
 msgstr "Масштабировано"
 
-#: panels_desktop.cpp:690 panels_input.cpp:695 panels_kde.cpp:1092
+#: panels_desktop.cpp:695 panels_input.cpp:695 panels_kde.cpp:1092
 msgid "Zoom"
 msgstr "Увеличение"
 
-#: panels_desktop.cpp:691
+#: panels_desktop.cpp:696
 msgid "Spanned"
 msgstr "Растянуто на все экраны"
 
-#: panels_desktop.cpp:691
+#: panels_desktop.cpp:696
 msgid "Stretched"
 msgstr "Растянуто"
 
-#: panels_desktop.cpp:691 panels_kde.cpp:616
+#: panels_desktop.cpp:696 panels_kde.cpp:616
 msgid "Wallpaper"
 msgstr "Обои"
 
-#: panels_desktop.cpp:693
+#: panels_desktop.cpp:698
 msgid "Download Collection…"
 msgstr "Загрузить коллекцию…"
 
-#: panels_desktop.cpp:700
+#: panels_desktop.cpp:705
 msgid "Starting download…"
 msgstr "Начало загрузки…"
 
-#: panels_desktop.cpp:706
+#: panels_desktop.cpp:711
 msgid "Failed to start downloader"
 msgstr "Не удалось запустить загрузчик"
 
-#: panels_desktop.cpp:719
+#: panels_desktop.cpp:724
 msgid "Can't reach the wallpaper repository. Check your connection."
 msgstr "Не удаётся подключиться к репозиторию обоев. Проверьте соединение."
 
-#: panels_desktop.cpp:721
+#: panels_desktop.cpp:726
 msgid "The wallpaper repository is empty."
 msgstr "Репозиторий обоев пуст."
 
-#: panels_desktop.cpp:723
+#: panels_desktop.cpp:728
 msgid "Administrator permission is needed to install the wallpapers."
 msgstr "Для установки обоев нужны права администратора."
 
-#: panels_desktop.cpp:725 panels_desktop.cpp:758
+#: panels_desktop.cpp:730 panels_desktop.cpp:763
 msgid "The wallpapers could not be downloaded."
 msgstr "Не удалось загрузить обои."
 
-#: panels_desktop.cpp:730
+#: panels_desktop.cpp:735
 msgid "%d wallpapers failed to download. Try again."
 msgstr "Не удалось загрузить обои: %d. Повторите попытку."
 
-#: panels_desktop.cpp:732
+#: panels_desktop.cpp:737
 msgid "Everything is already up to date."
 msgstr "Всё уже обновлено."
 
-#: panels_desktop.cpp:734
+#: panels_desktop.cpp:739
 msgid "Done: %d new, %d updated."
 msgstr "Готово: новых — %d, обновлено — %d."
 
-#: panels_desktop.cpp:757
+#: panels_desktop.cpp:762
 msgid "Download completed!"
 msgstr "Загрузка завершена!"
 
-#: panels_desktop.cpp:767
+#: panels_desktop.cpp:772
 msgid "macOS Wallpaper Collection"
 msgstr "Коллекция обоев macOS"
 
-#: panels_desktop.cpp:768
+#: panels_desktop.cpp:773
 msgid "Downloads every wallpaper in the collection and replaces the ones that changed"
 msgstr "Загружает все обои коллекции и заменяет изменившиеся"
 
-#: panels_desktop.cpp:810
+#: panels_desktop.cpp:815
 msgid "Search Fonts"
 msgstr "Поиск шрифтов"
 
-#: panels_desktop.cpp:846 panels_kde.cpp:664
+#: panels_desktop.cpp:851 panels_kde.cpp:664
 msgid "Fonts"
 msgstr "Шрифты"
 
-#: panels_desktop.cpp:847
+#: panels_desktop.cpp:852
 msgid "Interface Text"
 msgstr "Текст интерфейса"
 
-#: panels_desktop.cpp:848
+#: panels_desktop.cpp:853
 msgid "Document Text"
 msgstr "Текст документов"
 
-#: panels_desktop.cpp:849
+#: panels_desktop.cpp:854
 msgid "Monospace Text"
 msgstr "Моноширинный текст"
 
-#: panels_desktop.cpp:850
+#: panels_desktop.cpp:855
 msgid "Scaling Factor"
 msgstr "Коэффициент масштабирования"
 
-#: panels_desktop.cpp:851 panels_kde.cpp:672
+#: panels_desktop.cpp:856 panels_kde.cpp:672
 msgid "Hinting"
 msgstr "Хинтинг"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Full"
 msgstr "Полный"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Medium"
 msgstr "Средний"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:857
 msgid "Slight"
 msgstr "Слабый"
 
-#: panels_desktop.cpp:853
+#: panels_desktop.cpp:858
 msgid "Antialiasing"
 msgstr "Сглаживание"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:859
 msgid "Standard (Grayscale)"
 msgstr "Стандартное (оттенки серого)"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:859
 msgid "Subpixel (LCD screens)"
 msgstr "Субпиксельное (ЖК-экраны)"
 
-#: panels_desktop.cpp:866 panels_kde.cpp:705
+#: panels_desktop.cpp:871 panels_kde.cpp:705
 msgid "Cursor"
 msgstr "Курсор"
 
-#: panels_desktop.cpp:867 panels_input.cpp:59 panels_input.cpp:689
+#: panels_desktop.cpp:872 panels_input.cpp:59 panels_input.cpp:689
 #: panels_kde.cpp:1087
 msgid "Cursor Size"
 msgstr "Размер курсора"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Default (24)"
 msgstr "По умолчанию (24)"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Large (48)"
 msgstr "Большой (48)"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Larger (64)"
 msgstr "Крупнее (64)"
 
-#: panels_desktop.cpp:868
+#: panels_desktop.cpp:873
 msgid "Medium (32)"
 msgstr "Средний (32)"
 
-#: panels_desktop.cpp:869
+#: panels_desktop.cpp:874
 msgid "Largest (96)"
 msgstr "Самый большой (96)"
 
-#: panels_desktop.cpp:875
+#: panels_desktop.cpp:880
 msgid "Legacy Applications"
 msgstr "Устаревшие приложения"
 
-#: panels_desktop.cpp:876
+#: panels_desktop.cpp:881
 msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
 msgstr "Тема GTK 3; приложения GTK 4 всегда используют Adwaita"
 
-#: panels_desktop.cpp:877 panels_kde.cpp:732
+#: panels_desktop.cpp:882 panels_kde.cpp:732
 msgid "Themes"
 msgstr "Темы"
 
-#: panels_desktop.cpp:902
+#: panels_desktop.cpp:907
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: panels_desktop.cpp:902
+#: panels_desktop.cpp:907
 msgid "On"
 msgstr "Вкл."
 
-#: panels_desktop.cpp:934
+#: panels_desktop.cpp:939
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "Переназначение клавиш macOS (Cmd как Ctrl)"
 
-#: panels_desktop.cpp:935
+#: panels_desktop.cpp:940
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "Поменять местами Control и Command для стандартных сочетаний macOS"
 
-#: panels_desktop.cpp:939
+#: panels_desktop.cpp:944
 msgid "macOS Fullscreen Spaces"
 msgstr "Полноэкранные пространства macOS"
 
-#: panels_desktop.cpp:940
+#: panels_desktop.cpp:945
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "Переносить развёрнутые приложения на отдельные рабочие столы"
 
-#: panels_desktop.cpp:948
+#: panels_desktop.cpp:953
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita (GNOME)"
 
-#: panels_desktop.cpp:948
-msgid "Tahoe (macOS)"
-msgstr "Tahoe (macOS)"
-
-#: panels_desktop.cpp:953
+#: panels_desktop.cpp:958
 msgid "Mouse & Trackpad Cursors"
 msgstr "Курсоры мыши и трекпада"
 
-#: panels_desktop.cpp:954
-msgid "Tahoe cursor with drop shadow or classic Adwaita"
-msgstr "Курсор Tahoe с тенью или классический Adwaita"
+#: panels_desktop.cpp:967
+msgid "Golden Gate"
+msgstr "Golden Gate"
 
-#: panels_desktop.cpp:962
-msgid "macOS 26 Tahoe (Default)"
-msgstr "macOS 26 Tahoe (по умолчанию)"
+#: panels_desktop.cpp:967
+msgid "Pulsar (Default)"
+msgstr "Pulsar (по умолчанию)"
 
-#: panels_desktop.cpp:962
-msgid "macOS 27 Golden Gate"
-msgstr "macOS 27 Golden Gate"
-
-#: panels_desktop.cpp:974
+#: panels_desktop.cpp:979
 msgid "Icon Theme"
 msgstr "Тема значков"
 
-#: panels_desktop.cpp:975
-msgid "Choose between macOS 26 Tahoe (Default) and macOS 27 Golden Gate"
-msgstr "Выберите между macOS 26 Tahoe (по умолчанию) и macOS 27 Golden Gate"
+#: panels_desktop.cpp:980
+msgid "Choose between the Pulsar (Default) and Golden Gate icon sets"
+msgstr "Выберите набор значков: Pulsar (по умолчанию) или Golden Gate"
 
-#: panels_desktop.cpp:979
+#: panels_desktop.cpp:984
 msgid "Smooth Cursor Glide"
 msgstr "Плавное скольжение курсора"
 
-#: panels_desktop.cpp:989
+#: panels_desktop.cpp:994
 msgid "Separate Menu Bar Icons"
 msgstr "Отдельные значки строки меню"
 
-#: panels_desktop.cpp:990
+#: panels_desktop.cpp:995
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "Показывать отдельные значки Wi-Fi, Bluetooth и Пункта управления"
 
-#: panels_desktop.cpp:993
+#: panels_desktop.cpp:998
 msgid "Restore Layout"
 msgstr "Восстановить расположение"
 
-#: panels_desktop.cpp:997
+#: panels_desktop.cpp:1002
 msgid "Shell Layout & Desktop"
 msgstr "Расположение оболочки и рабочий стол"
 
-#: panels_desktop.cpp:998
+#: panels_desktop.cpp:1003
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "Сбросить расположение верхней панели, часов и рабочего стола по умолчанию"
 
-#: panels_desktop.cpp:1000
+#: panels_desktop.cpp:1005
 msgid "Desktop Experience & macOS Style"
 msgstr "Рабочий стол и стиль macOS"
 
-#: panels_desktop.cpp:1038
+#: panels_desktop.cpp:1043
 msgid "Classic (Frosted)"
 msgstr "Классический (матовый)"
 
-#: panels_desktop.cpp:1038
-msgid "Vibrant (Tahoe)"
-msgstr "Яркий (Tahoe)"
-
-#: panels_desktop.cpp:1047
+#: panels_desktop.cpp:1052
 msgid "Liquid Glass Desktop Effects"
 msgstr "Эффекты Liquid Glass для рабочего стола"
 
-#: panels_desktop.cpp:1048
+#: panels_desktop.cpp:1053
 msgid "Translucent frosted blur for desktop elements"
 msgstr "Полупрозрачное матовое размытие для элементов рабочего стола"
 
-#: panels_desktop.cpp:1049
+#: panels_desktop.cpp:1054
 msgid "Liquid Glass Style"
 msgstr "Стиль Liquid Glass"
 
-#: panels_desktop.cpp:1050
-msgid "Choose between Tahoe vibrancy and classic frosted blur"
-msgstr "Выберите между яркостью Tahoe и классическим матовым размытием"
-
-#: panels_desktop.cpp:1051
+#: panels_desktop.cpp:1056
 msgid "Liquid Glass Preferences"
 msgstr "Настройки Liquid Glass"
 
-#: panels_desktop.cpp:1052
+#: panels_desktop.cpp:1057
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "Настройка непрозрачности, радиуса скругления и теней"
 
-#: panels_desktop.cpp:1054
+#: panels_desktop.cpp:1059
 msgid "Liquid Glass in Pulsar apps"
 msgstr "Liquid Glass в приложениях Pulsar"
 
-#: panels_desktop.cpp:1055
+#: panels_desktop.cpp:1060
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
-#: panels_desktop.cpp:1056
+#: panels_desktop.cpp:1061
 msgid "Applies to the Pulsar apps. Automatic follows the Liquid Glass Desktop Effects switch above."
 msgstr "Применяется к приложениям Pulsar. «Автоматически» следует переключателю «Эффекты рабочего стола Liquid Glass» выше."
 
-#: panels_desktop.cpp:1095
+#: panels_desktop.cpp:1100
 msgid "Island in the top bar: music, alerts, timer and file shelf"
 msgstr "Остров в верхней панели: музыка, уведомления, таймер и полка для файлов"
 
-#: panels_desktop.cpp:1098
+#: panels_desktop.cpp:1103
 msgid "Volume and brightness in the island"
 msgstr "Громкость и яркость в острове"
 
-#: panels_desktop.cpp:1099
+#: panels_desktop.cpp:1104
 msgid "Show the volume and brightness changes in the island"
 msgstr "Показывает изменения громкости и яркости в острове"
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1105
 msgid "System alerts"
 msgstr "Системные уведомления"
 
-#: panels_desktop.cpp:1101
+#: panels_desktop.cpp:1106
 msgid "Battery, network, Bluetooth and Caps Lock alerts"
 msgstr "Уведомления о батарее, сети, Bluetooth и Caps Lock"
 
-#: panels_desktop.cpp:1102
+#: panels_desktop.cpp:1107
 msgid "Album covers"
 msgstr "Обложки альбомов"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1108
 msgid "Show the cover of the song that is playing"
 msgstr "Показывает обложку текущей песни"
 
-#: panels_desktop.cpp:1104
+#: panels_desktop.cpp:1109
 msgid "Synced lyrics"
 msgstr "Синхронизированные тексты песен"
 
-#: panels_desktop.cpp:1105
+#: panels_desktop.cpp:1110
 msgid "Look up lyrics online by title and artist"
 msgstr "Ищет тексты песен в интернете по названию и исполнителю"
 
-#: panels_desktop.cpp:1106
+#: panels_desktop.cpp:1111
 msgid "Isle Preferences"
 msgstr "Настройки Isle"
 
-#: panels_desktop.cpp:1107
+#: panels_desktop.cpp:1112
 msgid "All the island's options: size, pages, alerts and behavior"
 msgstr "Все параметры острова: размер, страницы, уведомления и поведение"
 
-#: panels_desktop.cpp:1132 panels_kde.cpp:817
+#: panels_desktop.cpp:1137 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "Активный угол"
 
-#: panels_desktop.cpp:1133
+#: panels_desktop.cpp:1138
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "Коснитесь левого верхнего угла, чтобы открыть обзор «Активности»"
 
-#: panels_desktop.cpp:1134
+#: panels_desktop.cpp:1139
 msgid "Active Screen Edges"
 msgstr "Активные края экрана"
 
-#: panels_desktop.cpp:1135
+#: panels_desktop.cpp:1140
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "Перетащите окна к верхнему, левому или правому краю экрана, чтобы изменить их размер"
 
-#: panels_desktop.cpp:1136 panels_desktop.cpp:1137
+#: panels_desktop.cpp:1141 panels_desktop.cpp:1142
 msgid "Workspaces"
 msgstr "Рабочие столы"
 
-#: panels_desktop.cpp:1137
+#: panels_desktop.cpp:1142
 msgid "Dynamic"
 msgstr "Динамические"
 
-#: panels_desktop.cpp:1137
+#: panels_desktop.cpp:1142
 msgid "Fixed Number"
 msgstr "Фиксированное число"
 
-#: panels_desktop.cpp:1138
+#: panels_desktop.cpp:1143
 msgid "Dynamic workspaces are removed when empty"
 msgstr "Пустые динамические рабочие столы удаляются"
 
-#: panels_desktop.cpp:1139
+#: panels_desktop.cpp:1144
 msgid "Number of Workspaces"
 msgstr "Число рабочих столов"
 
-#: panels_desktop.cpp:1140
+#: panels_desktop.cpp:1145
 msgid "Multi-Monitor"
 msgstr "Несколько мониторов"
 
-#: panels_desktop.cpp:1141
+#: panels_desktop.cpp:1146
 msgid "All Displays"
 msgstr "Все дисплеи"
 
-#: panels_desktop.cpp:1141
+#: panels_desktop.cpp:1146
 msgid "Primary Display Only"
 msgstr "Только основной дисплей"
 
-#: panels_desktop.cpp:1142
+#: panels_desktop.cpp:1147
 msgid "Where workspaces switch"
 msgstr "Где переключаются рабочие столы"
 
-#: panels_desktop.cpp:1143
+#: panels_desktop.cpp:1148
 msgid "App Switching"
 msgstr "Переключение приложений"
 
-#: panels_desktop.cpp:1144 panels_kde.cpp:829
+#: panels_desktop.cpp:1149 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "Переключаться между"
 
-#: panels_desktop.cpp:1145
+#: panels_desktop.cpp:1150
 msgid "Apps on All Workspaces"
 msgstr "Приложениями на всех рабочих столах"
 
-#: panels_desktop.cpp:1145
+#: panels_desktop.cpp:1150
 msgid "Apps on the Current Workspace"
 msgstr "Приложениями на текущем рабочем столе"
 
-#: panels_desktop.cpp:1146 panels_kde.cpp:833
+#: panels_desktop.cpp:1151 panels_kde.cpp:833
 msgid "Windows"
 msgstr "Окна"
 
-#: panels_desktop.cpp:1147 panels_kde.cpp:834
+#: panels_desktop.cpp:1152 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "Кнопки заголовка окна"
 
-#: panels_desktop.cpp:1148
+#: panels_desktop.cpp:1153
 msgid "Close"
 msgstr "Закрыть"
 
-#: panels_desktop.cpp:1149
+#: panels_desktop.cpp:1154
 msgid "Minimize, Close"
 msgstr "Свернуть, закрыть"
 
-#: panels_desktop.cpp:1150
+#: panels_desktop.cpp:1155
 msgid "Minimize, Maximize, Close"
 msgstr "Свернуть, развернуть, закрыть"
 
-#: panels_desktop.cpp:1151
+#: panels_desktop.cpp:1156
 msgid "Close on the Left"
 msgstr "Закрыть слева"
 
-#: panels_desktop.cpp:1152
+#: panels_desktop.cpp:1157
 msgid "All on the Left"
 msgstr "Все слева"
 
-#: panels_desktop.cpp:1153 panels_kde.cpp:837
+#: panels_desktop.cpp:1158 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "Двойной щелчок по заголовку"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Lower"
 msgstr "Опустить"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Maximize"
 msgstr "Развернуть"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1159
 msgid "Minimize"
 msgstr "Свернуть"
 
-#: panels_desktop.cpp:1155
+#: panels_desktop.cpp:1160
 msgid "Nothing"
 msgstr "Ничего"
 
-#: panels_desktop.cpp:1156 panels_kde.cpp:840
+#: panels_desktop.cpp:1161 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "Фокус окна"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1162
 msgid "Click to Focus"
 msgstr "Фокус по щелчку"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1162
 msgid "Focus on Hover"
 msgstr "Фокус при наведении"
 
-#: panels_desktop.cpp:1158
+#: panels_desktop.cpp:1163
 msgid "Focus Follows Mouse"
 msgstr "Фокус следует за мышью"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1164
 msgid "Center New Windows"
 msgstr "Новые окна по центру"
 
-#: panels_desktop.cpp:1160
+#: panels_desktop.cpp:1165
 msgid "Attach Modal Dialogs"
 msgstr "Прикреплять модальные диалоги"
 
-#: panels_desktop.cpp:1161
+#: panels_desktop.cpp:1166
 msgid "Dialogs move with their parent window"
 msgstr "Диалоги перемещаются вместе с родительским окном"
 
-#: panels_desktop.cpp:1179
+#: panels_desktop.cpp:1184
 msgid "App Notifications"
 msgstr "Уведомления приложений"
 
-#: panels_desktop.cpp:1179
+#: panels_desktop.cpp:1184
 msgid "No apps have sent notifications yet."
 msgstr "Ни одно приложение пока не отправляло уведомления."
 
-#: panels_desktop.cpp:1202
+#: panels_desktop.cpp:1207
 msgid "Sound Alerts"
 msgstr "Звуковые оповещения"
 
-#: panels_desktop.cpp:1203
+#: panels_desktop.cpp:1208
 msgid "Notification Popups"
 msgstr "Всплывающие уведомления"
 
-#: panels_desktop.cpp:1204 panels_desktop.cpp:1220 panels_system.cpp:62
+#: panels_desktop.cpp:1209 panels_desktop.cpp:1225 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "Уведомления на экране блокировки"
 
-#: panels_desktop.cpp:1205
+#: panels_desktop.cpp:1210
 msgid "Show Message Content on Lock Screen"
 msgstr "Показывать содержимое сообщений на экране блокировки"
 
-#: panels_desktop.cpp:1218 panels_kde.cpp:915
+#: panels_desktop.cpp:1223 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "Не беспокоить"
 
-#: panels_desktop.cpp:1219
+#: panels_desktop.cpp:1224
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "Всплывающие уведомления скрыты; они по-прежнему отображаются в области сообщений"
 
-#: panels_desktop.cpp:1246
+#: panels_desktop.cpp:1251
 msgid "Shell Search Provider"
 msgstr "Поставщик поиска оболочки"
 
-#: panels_desktop.cpp:1314
+#: panels_desktop.cpp:1319
 msgid "Open Sayri"
 msgstr "Открыть Sayri"
 
-#: panels_desktop.cpp:1317
+#: panels_desktop.cpp:1322
 msgid "Test Voice"
 msgstr "Проверить голос"
 
-#: panels_desktop.cpp:1320
+#: panels_desktop.cpp:1325
 msgid "Restart Daemon"
 msgstr "Перезапустить службу"
 
-#: panels_desktop.cpp:1337 panels_desktop.cpp:1344
+#: panels_desktop.cpp:1342 panels_desktop.cpp:1349
 msgid "Install"
 msgstr "Установить"
 
-#: panels_desktop.cpp:1340
+#: panels_desktop.cpp:1345
 msgid "Error: "
 msgstr "Ошибка: "
 
-#: panels_desktop.cpp:1351 panels_desktop.cpp:1358
+#: panels_desktop.cpp:1356 panels_desktop.cpp:1363
 msgid "Download"
 msgstr "Загрузить"
 
-#: panels_desktop.cpp:1365
+#: panels_desktop.cpp:1370
 msgid "Check Status"
 msgstr "Проверить состояние"
 
-#: panels_desktop.cpp:1374
+#: panels_desktop.cpp:1379
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI (программа STT)"
 
-#: panels_desktop.cpp:1375
+#: panels_desktop.cpp:1380
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS (программа TTS)"
 
-#: panels_desktop.cpp:1376
+#: panels_desktop.cpp:1381
 msgid "Speech Model (STT)"
 msgstr "Модель речи (STT)"
 
-#: panels_desktop.cpp:1377
+#: panels_desktop.cpp:1382
 msgid "Neural Voice (TTS)"
 msgstr "Нейросетевой голос (TTS)"
 
-#: panels_desktop.cpp:1378
+#: panels_desktop.cpp:1383
 msgid "Component Status"
 msgstr "Состояние компонентов"
 
-#: panels_desktop.cpp:1381
+#: panels_desktop.cpp:1386
 msgid "Generate PIN"
 msgstr "Создать PIN-код"
 
-#: panels_desktop.cpp:1391
+#: panels_desktop.cpp:1396
 msgid "View Status"
 msgstr "Показать состояние"
 
-#: panels_desktop.cpp:1400
+#: panels_desktop.cpp:1405
 msgid "Enable Remote API Server"
 msgstr "Включить удалённый сервер API"
 
-#: panels_desktop.cpp:1403
+#: panels_desktop.cpp:1408
 msgid "Gateway Host Mode"
 msgstr "Режим хоста шлюза"
 
-#: panels_desktop.cpp:1405
+#: panels_desktop.cpp:1410
 msgid "Mobile Pairing (OTP)"
 msgstr "Сопряжение с мобильным устройством (OTP)"
 
-#: panels_desktop.cpp:1406
+#: panels_desktop.cpp:1411
 msgid "Gateways Overview"
 msgstr "Обзор шлюзов"
 
-#: panels_desktop.cpp:1410
+#: panels_desktop.cpp:1415
 msgid "Enable Sayri Voice Assistant"
 msgstr "Включить голосовой ассистент Sayri"
 
-#: panels_desktop.cpp:1411
+#: panels_desktop.cpp:1416
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "Голосовое взаимодействие и возможности умного ассистента"
 
-#: panels_desktop.cpp:1412
+#: panels_desktop.cpp:1417
 msgid "Listening Mode"
 msgstr "Режим прослушивания"
 
-#: panels_desktop.cpp:1413
+#: panels_desktop.cpp:1418
 msgid "Wakeword (Hey Sayri)"
 msgstr "Ключевая фраза (Hey Sayri)"
 
-#: panels_desktop.cpp:1414
+#: panels_desktop.cpp:1419
 msgid "Always Listening"
 msgstr "Всегда слушать"
 
-#: panels_desktop.cpp:1415
+#: panels_desktop.cpp:1420
 msgid "Manual (Push-to-Talk)"
 msgstr "Вручную (нажать и говорить)"
 
-#: panels_desktop.cpp:1416
+#: panels_desktop.cpp:1421
 msgid "Disabled"
 msgstr "Отключено"
 
-#: panels_desktop.cpp:1417
+#: panels_desktop.cpp:1422
 msgid "How Sayri listens for voice input"
 msgstr "Как Sayri ожидает голосовой ввод"
 
-#: panels_desktop.cpp:1418
+#: panels_desktop.cpp:1423
 msgid "Phrase to trigger Sayri"
 msgstr "Фраза для запуска Sayri"
 
-#: panels_desktop.cpp:1418
+#: panels_desktop.cpp:1423
 msgid "Wake Word"
 msgstr "Ключевая фраза"
 
-#: panels_desktop.cpp:1419
+#: panels_desktop.cpp:1424
 msgid "Live Transcript"
 msgstr "Живая расшифровка"
 
-#: panels_desktop.cpp:1421
+#: panels_desktop.cpp:1426
 msgid "Assistant Voice"
 msgstr "Голос ассистента"
 
-#: panels_desktop.cpp:1430
+#: panels_desktop.cpp:1435
 msgid "Text-to-speech voice model"
 msgstr "Модель голоса для синтеза речи"
 
-#: panels_desktop.cpp:1431
+#: panels_desktop.cpp:1436
 msgid "Voice Quality"
 msgstr "Качество голоса"
 
-#: panels_desktop.cpp:1435
+#: panels_desktop.cpp:1440
 msgid "Speech Speed"
 msgstr "Скорость речи"
 
-#: panels_desktop.cpp:1440
+#: panels_desktop.cpp:1445
 msgid "Recognition Model (STT)"
 msgstr "Модель распознавания (STT)"
 
-#: panels_desktop.cpp:1446
+#: panels_desktop.cpp:1451
 msgid "Whisper speech recognition model size"
 msgstr "Размер модели распознавания речи Whisper"
 
-#: panels_desktop.cpp:1447
+#: panels_desktop.cpp:1452
 msgid "Recognition Language"
 msgstr "Язык распознавания"
 
-#: panels_desktop.cpp:1457
+#: panels_desktop.cpp:1462
 msgid "Spoken language for speech-to-text"
 msgstr "Язык речи для распознавания"
 
-#: panels_desktop.cpp:1461
+#: panels_desktop.cpp:1466
 msgid "AI Model"
 msgstr "Модель ИИ"
 
-#: panels_desktop.cpp:1462
+#: panels_desktop.cpp:1467
 msgid "API Base URL"
 msgstr "Базовый URL API"
 
-#: panels_desktop.cpp:1462
+#: panels_desktop.cpp:1467
 msgid "OpenAI-compatible server URL"
 msgstr "URL сервера, совместимого с OpenAI"
 
-#: panels_desktop.cpp:1463
+#: panels_desktop.cpp:1468
 msgid "API Key"
 msgstr "Ключ API"
 
-#: panels_desktop.cpp:1463
+#: panels_desktop.cpp:1468
 msgid "Leave blank for local servers"
 msgstr "Для локальных серверов оставьте пустым"
 
-#: panels_desktop.cpp:1464
+#: panels_desktop.cpp:1469
 msgid "Agent & System Tools"
 msgstr "Агент и системные инструменты"
 
-#: panels_desktop.cpp:1473
+#: panels_desktop.cpp:1478
 msgid "Interface Style"
 msgstr "Стиль интерфейса"
 
-#: panels_desktop.cpp:1474
+#: panels_desktop.cpp:1479
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass (macOS / iOS 27)"
 
-#: panels_desktop.cpp:1476
+#: panels_desktop.cpp:1481
 msgid "Floating Orb"
 msgstr "Плавающая сфера"
 
-#: panels_desktop.cpp:1477
+#: panels_desktop.cpp:1482
 msgid "Visual interface overlay style"
 msgstr "Стиль визуального наложения интерфейса"
 
-#: panels_desktop.cpp:1478
+#: panels_desktop.cpp:1483
 msgid "Startup Behavior"
 msgstr "Поведение при запуске"
 
-#: panels_desktop.cpp:1479
+#: panels_desktop.cpp:1484
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "Запускать интерфейс Liquid Glass и службу при входе"
 
-#: panels_desktop.cpp:1480
+#: panels_desktop.cpp:1485
 msgid "Start background daemon only"
 msgstr "Запускать только фоновую службу"
 
-#: panels_desktop.cpp:1481
+#: panels_desktop.cpp:1486
 msgid "Do not start automatically"
 msgstr "Не запускать автоматически"
 
-#: panels_desktop.cpp:1482
+#: panels_desktop.cpp:1487
 msgid "When Sayri automatically launches"
 msgstr "Когда Sayri запускается автоматически"
 
-#: panels_desktop.cpp:1483
+#: panels_desktop.cpp:1488
 msgid "Always on Top"
 msgstr "Поверх всех окон"
 
-#: panels_desktop.cpp:1485
+#: panels_desktop.cpp:1490
 msgid "Dismiss on Click Outside"
 msgstr "Закрывать при щелчке снаружи"
 
-#: panels_desktop.cpp:1491
+#: panels_desktop.cpp:1496
 msgid "Sayri Gateways & Connect"
 msgstr "Шлюзы и подключение Sayri"
 
-#: panels_desktop.cpp:1492
+#: panels_desktop.cpp:1497
 msgid "Sayri Downloads & Models"
 msgstr "Загрузки и модели Sayri"
 
-#: panels_desktop.cpp:1493
+#: panels_desktop.cpp:1498
 msgid "Sayri Voice & Interaction"
 msgstr "Голос и взаимодействие Sayri"
 
-#: panels_desktop.cpp:1494
+#: panels_desktop.cpp:1499
 msgid "Language Model (LLM Provider)"
 msgstr "Языковая модель (провайдер LLM)"
 
-#: panels_desktop.cpp:1495
+#: panels_desktop.cpp:1500
 msgid "Interface & Behavior"
 msgstr "Интерфейс и поведение"
 
-#: panels_desktop.cpp:1513
+#: panels_desktop.cpp:1518
 msgid "Web"
 msgstr "Веб"
 
-#: panels_desktop.cpp:1514
+#: panels_desktop.cpp:1519
 msgid "Mail"
 msgstr "Почта"
 
-#: panels_desktop.cpp:1515
+#: panels_desktop.cpp:1520
 msgid "Calendar"
 msgstr "Календарь"
 
-#: panels_desktop.cpp:1520
+#: panels_desktop.cpp:1525
 msgid "Text Editor"
 msgstr "Текстовый редактор"
 
-#: panels_desktop.cpp:1554
+#: panels_desktop.cpp:1559
 msgid "Couldn't change the default app"
 msgstr "Не удалось изменить приложение по умолчанию"
 
-#: panels_desktop.cpp:1573
+#: panels_desktop.cpp:1578
 msgid "No apps are installed."
 msgstr "Нет установленных приложений."
 
-#: panels_desktop.cpp:1607 panels_kde.cpp:1163
+#: panels_desktop.cpp:1612 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "Съёмные носители"
 
-#: panels_desktop.cpp:1608
+#: panels_desktop.cpp:1613
 msgid "Automatically Open Media"
 msgstr "Автоматически открывать носители"
 
-#: panels_desktop.cpp:1609
+#: panels_desktop.cpp:1614
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "Спрашивать, что делать при подключении диска или камеры"
 
-#: panels_desktop.cpp:1610
+#: panels_desktop.cpp:1615
 msgid "Mount Drives Automatically"
 msgstr "Подключать диски автоматически"
 
-#: panels_desktop.cpp:1635
+#: panels_desktop.cpp:1640
 msgid "Templates"
 msgstr "Шаблоны"
 
-#: panels_desktop.cpp:1684
+#: panels_desktop.cpp:1689
 msgid "No folders are configured."
 msgstr "Папки не настроены."
 
-#: panels_desktop.cpp:1684
+#: panels_desktop.cpp:1689
 msgid "Personal Folders"
 msgstr "Личные папки"
 
-#: panels_desktop.cpp:1685
+#: panels_desktop.cpp:1690
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "Приложения используют эти папки для документов, музыки и изображений."
 
-#: panels_desktop.cpp:1693
+#: panels_desktop.cpp:1698
 msgid "Not set"
 msgstr "Не задано"
 
-#: panels_desktop.cpp:1694
+#: panels_desktop.cpp:1699
 msgid "Choose…"
 msgstr "Выбрать…"
 
-#: panels_desktop.cpp:1702
+#: panels_desktop.cpp:1707
 msgid "Reset"
 msgstr "Сбросить"
 
-#: panels_desktop.cpp:1702
+#: panels_desktop.cpp:1707
 msgid "Use the default folder"
 msgstr "Использовать папку по умолчанию"
 
@@ -4119,10 +4102,6 @@ msgstr "Плоское (линейное)"
 #: panels_input.cpp:65
 msgid "Smooth Cursor Motion"
 msgstr "Плавное движение курсора"
-
-#: panels_input.cpp:66
-msgid "Apple-like fluid cursor glide physics"
-msgstr "Плавное скольжение курсора в стиле Apple"
 
 #: panels_input.cpp:67 panels_input.cpp:95 panels_kde.cpp:1000
 #: panels_kde.cpp:1025
@@ -6421,8 +6400,8 @@ msgid "USB Protection"
 msgstr "Защита USB"
 
 #: panels_system.cpp:72 panels_system.cpp:542
-msgid "Touch ID & Face ID"
-msgstr "Touch ID и Face ID"
+msgid "Fingerprint & Face login"
+msgstr "Вход по отпечатку и лицу"
 
 #: panels_system.cpp:76
 msgid "Location"
@@ -6965,8 +6944,8 @@ msgid "Mount at ~/Cloud/dropbox via rclone"
 msgstr "Подключение в ~/Cloud/dropbox через rclone"
 
 #: panels_system.cpp:1235
-msgid "Apple iCloud Drive (Pulsar Cloud)"
-msgstr "Apple iCloud Drive (Pulsar Cloud)"
+msgid "Cloud drive (Pulsar Cloud)"
+msgstr "Облачный диск (Pulsar Cloud)"
 
 #: panels_system.cpp:1236
 msgid "Mount at ~/Cloud/icloud via rclone"
@@ -7131,6 +7110,27 @@ msgstr "Скопировать PID"
 #: widgets.cpp:499
 msgid "Copy Command"
 msgstr "Скопировать команду"
+
+#~ msgid "Tahoe (macOS)"
+#~ msgstr "Tahoe (macOS)"
+
+#~ msgid "Tahoe cursor with drop shadow or classic Adwaita"
+#~ msgstr "Курсор Tahoe с тенью или классический Adwaita"
+
+#~ msgid "macOS 26 Tahoe (Default)"
+#~ msgstr "macOS 26 Tahoe (по умолчанию)"
+
+#~ msgid "Vibrant (Tahoe)"
+#~ msgstr "Яркий (Tahoe)"
+
+#~ msgid "Choose between Tahoe vibrancy and classic frosted blur"
+#~ msgstr "Выберите между яркостью Tahoe и классическим матовым размытием"
+
+#~ msgid "Apple-like fluid cursor glide physics"
+#~ msgstr "Плавное скольжение курсора в стиле Apple"
+
+#~ msgid "Touch ID & Face ID"
+#~ msgstr "Touch ID и Face ID"
 
 #~ msgid "Choose Video…"
 #~ msgstr "Выбрать видео…"

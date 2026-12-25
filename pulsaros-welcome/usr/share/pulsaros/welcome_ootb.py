@@ -136,7 +136,7 @@ def create_animated_fingerprint_widget(size=130):
     return NativeAnimatedFingerprint(size)
 
 
-# Custom CSS for Apple macOS OOTB Setup Look-and-Feel (Tahoe 26 Style)
+# Custom CSS for OOTB Setup look and feel
 CSS_DATA = """
 /* ── Window & Backdrop ───────────────────────────────────────────── */
 window {
@@ -209,7 +209,7 @@ button.apple-pill-arrow-btn {
     box-shadow: none;
 }
 
-/* Enabled state: Vibrant Apple Blue */
+/* Enabled state: Vibrant blue */
 button.apple-pill-arrow-btn:not(:disabled):not(.secondary) {
     background-color: #0071e3;
     color: #ffffff;
@@ -288,7 +288,7 @@ window button.secondary-action {
     border: 1px solid var(--card-border);
 }
 
-/* ── Apple Setup Assistant Lists (Finitas y Centradas) ────────────── */
+/* ── Setup assistant lists (Finitas y Centradas) ────────────── */
 .apple-thin-list-box {
     background-color: transparent;
     border: 1px solid var(--card-border);
@@ -687,7 +687,7 @@ def has_camera_hardware():
 
 
 def has_face_id_hardware():
-    """Face ID needs a webcam AND a CPU with AVX2 (the Gaze engine requires it)."""
+    """Face login needs a webcam AND a CPU with AVX2 (the Gaze engine requires it)."""
     if "TEST_MODE" in os.environ:
         return True
     if not has_camera_hardware():
@@ -1111,7 +1111,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.selected_theme = 'dark'
 
         # Probe the biometric hardware once so every navigation path agrees on
-        # whether the Touch ID / Face ID / presence pages must be shown at all.
+        # whether the Fingerprint login / Face login / presence pages must be shown at all.
         self.has_fingerprint = has_fingerprint_hardware()
         self.has_face_id = has_face_id_hardware()
         self.has_camera = has_camera_hardware()
@@ -1954,7 +1954,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.validate_passwords(None)
 
     # ==========================================================================
-    # Touch ID / Fingerprint Page
+    # Fingerprint login / Fingerprint Page
     # ==========================================================================
     def build_touch_id_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
@@ -2186,7 +2186,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             self.stack.set_visible_child_name("theme_select")
 
     # ==========================================================================
-    # Face ID Page
+    # Face login Page
     # ==========================================================================
     def build_face_id_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)

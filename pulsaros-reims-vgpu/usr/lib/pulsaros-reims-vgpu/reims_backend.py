@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Backend for the MacOS app: finds reims-ctl / reims-util and drives them.
+Backend for the OS VM app: finds reims-ctl / reims-util and drives them.
 
 reims-vgpu (https://github.com/steelbrain/reims-vgpu) gives macOS guests in QEMU
 accelerated graphics through the host's Vulkan driver. Its reims-ctl tool creates,
@@ -38,11 +38,18 @@ EXTRA_BIN_DIRS = (CARGO_BIN, os.path.expanduser("~/.local/bin"), "/usr/local/bin
 # Fallback list, used when reims-util cannot be queried. reims-ctl knows these
 # names itself; the app asks reims-util first so newer releases show up too.
 FALLBACK_VERSIONS = [
-    {"slug": "tahoe", "name": "macOS Tahoe 26"},
-    {"slug": "sequoia", "name": "macOS Sequoia 15"},
-    {"slug": "sonoma", "name": "macOS Sonoma 14"},
-    {"slug": "ventura", "name": "macOS Ventura 13"},
+    {"slug": "tahoe", "name": "macOS 26"},
+    {"slug": "sequoia", "name": "macOS 15"},
+    {"slug": "sonoma", "name": "macOS 14"},
+    {"slug": "ventura", "name": "macOS 13"},
 ]
+
+
+def plain_version_name(name):
+    """Show a macOS version as `macOS 26`: the interface uses version numbers, not release names."""
+    name = (name or "").strip()
+    match = re.match(r"^(?:macOS\s+)?[A-Za-z][A-Za-z ]*?\s+(\d[\d.]*)\s*$", name)
+    return "macOS " + match.group(1) if match else name
 
 # A few sensible window sizes; the guest follows the window, so this is only
 # the size it opens at.
@@ -308,12 +315,12 @@ def parse_version_list(text):
     if isinstance(data, list):
         for item in data:
             if isinstance(item, dict) and item.get("slug"):
-                parsed.append({"slug": item["slug"], "name": item.get("name") or item["slug"]})
+                parsed.append({"slug": item["slug"], "name": plain_version_name(item.get("name")) or item["slug"]})
         return parsed
     for line in text.splitlines():
         match = re.match(r"^([a-z0-9][a-z0-9.-]*)\s{2,}(\S.*)$", line.strip())
         if match:
-            parsed.append({"slug": match.group(1), "name": match.group(2).strip()})
+            parsed.append({"slug": match.group(1), "name": plain_version_name(match.group(2))})
     return parsed
 
 

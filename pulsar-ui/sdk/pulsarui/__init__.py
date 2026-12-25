@@ -127,7 +127,7 @@ class Card(Node):
 
 
 class GlassCard(Card):
-    """Container card rendered with Apple-grade Liquid Glass vibrancy and depth."""
+    """Container card rendered with Liquid Glass vibrancy and depth."""
 
     def __init__(self, children: Iterable[Node] | Node = (), spacing: float = 10, radius: float = 16,
                  inset: float = 14, **kwargs: Any):
@@ -135,7 +135,7 @@ class GlassCard(Card):
 
 
 class LiquidGlassBar(HStack):
-    """Floating navigation or action bar with Apple Liquid Glass translucency and pill shape."""
+    """Floating navigation or action bar with Liquid Glass translucency and pill shape."""
 
     def __init__(self, children: Iterable[Node] | Node = (), spacing: float = 12, padding: Any = (8, 18),
                  radius: float = 24, **kwargs: Any):

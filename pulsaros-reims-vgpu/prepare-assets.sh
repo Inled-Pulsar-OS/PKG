@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# Pulsar OS - MacOS (reims-vgpu) packaging preparation hook
+# Pulsar OS - OS VM (reims-vgpu) packaging preparation hook
 # ==============================================================================
 set -e
 

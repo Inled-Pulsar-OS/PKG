@@ -7,7 +7,7 @@ shows where it is, what each parameter does, and how to check your change withou
 > This is the *uikit* glass (the apps). The GNOME Shell glass (dock, panels, shell popups) is a different thing, the
 > `Pulsar-Liquid-Glass` extension, with its own settings. The uikit glass can follow that extension, see "Switch" below.
 
-The look is still being refined. The reference is Apple's macOS Tahoe Liquid Glass, for example the Control Center panel
+The look is still being refined. The reference is a clear, vivid glass look, for example the Control Center panel
 and the desktop widgets: an almost clear interior with vivid colours, a thin bright rim, and a lens that bends the
 background only near the edge. Compare against real screenshots, not memory.
 
@@ -35,7 +35,7 @@ Edit these in `Theme::material()` (the `if (liquidGlassActive())` block). Units 
 
 | Parameter | Try | Effect |
 |---|---|---|
-| `blurRadius` | 4 to 24 | Frost. Lower = the background stays recognisable (Apple is gentle, about 8 to 12). |
+| `blurRadius` | 4 to 24 | Frost. Lower = the background stays recognisable (gentle is best, about 8 to 12). |
 | `tint` | alpha 0.04 to 0.2 | Colour laid over the blurred background. Raise it for contrast, lower it for clarity. |
 | `saturation` | 1.0 to 1.6 | Boosts the colour that shows through. |
 | `bezelWidth` | 8 to 30 | Width of the edge band where the lens bends the background. |
@@ -79,7 +79,7 @@ UIKIT_APPEARANCE=light UIKIT_SCALE=2 UIKIT_SCREENSHOT=/tmp/glass-light.png UIKIT
   build/applications/component_gallery/uikit-gallery
 ```
 
-Open both PNGs and compare with an Apple screenshot of the same kind of control. Tips:
+Open both PNGs and compare with a reference screenshot of the same kind of control. Tips:
 - Judge over a **colourful, detailed background** (gradients, text, thin lines). Over flat colour a lens is invisible.
 - Check light and dark, scale 1 and 2.
 - Check both renderers: `UIKIT_RENDERER=opengl` and `UIKIT_RENDERER=vulkan` should look the same.
@@ -132,7 +132,7 @@ On/Off switch.
 ## 7. Before you send a change
 
 1. `ctest` passes.
-2. Screenshots in light and dark, scale 1 and 2, attached to the pull request, next to the Apple reference.
+2. Screenshots in light and dark, scale 1 and 2, attached to the pull request, next to the reference.
 3. Text on the glass is readable over bright and dark backgrounds.
 4. `UIKIT_LIQUID_GLASS=off` still renders the classic look.
 5. Bump `pkgver` in `arch/pkgbuilds/pulsar-uikit/PKGBUILD` and the version in `pulsar-uikit/CMakeLists.txt` and

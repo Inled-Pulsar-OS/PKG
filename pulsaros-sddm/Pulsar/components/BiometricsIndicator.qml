@@ -129,7 +129,7 @@ Item {
     }
 
     Component.onCompleted: {
-        // Auto-start Face ID scan when SDDM boots
+        // Auto-start Face login scan when SDDM boots
         startVerification(true);
     }
 
@@ -194,7 +194,7 @@ Item {
                     NumberAnimation { target: helloFaceContainer; property: "opacity"; from: 1.0; to: 0.70; duration: 1100; easing.type: Easing.InOutQuad }
                 }
 
-                // Click to activate Face ID
+                // Click to activate Face login
                 MouseArea {
                     anchors.fill: parent
                     cursorShape: (bioRoot.faceState === "paused" || bioRoot.faceState === "idle") ? Qt.PointingHandCursor : Qt.ArrowCursor
@@ -441,19 +441,19 @@ Item {
                     }
                     if (bioRoot.faceState === "paused" || bioRoot.faceState === "idle") {
                         if (bioRoot.hasFace && bioRoot.hasFingerprint) {
-                            return bioRoot.isSpanish ? "Pulsa para activar Face ID o usa la huella" : "Click to activate Face ID or use fingerprint";
+                            return bioRoot.isSpanish ? "Pulsa para activar el acceso facial o usa la huella" : "Click to activate Face login or use fingerprint";
                         } else if (bioRoot.hasFace) {
-                            return bioRoot.isSpanish ? "Pulsa para activar Face ID" : "Click to activate Face ID";
+                            return bioRoot.isSpanish ? "Pulsa para activar el acceso facial" : "Click to activate Face login";
                         } else if (bioRoot.hasFingerprint) {
                             return bioRoot.isSpanish ? "Esperando huella..." : "Waiting for fingerprint...";
                         }
                     }
                     if (bioRoot.statusText !== "") return bioRoot.statusText;
                     if (bioRoot.hasFace && bioRoot.hasFingerprint) {
-                        return bioRoot.isSpanish ? "Pulsa para activar Face ID o usa la huella" : "Click to activate Face ID or use fingerprint";
+                        return bioRoot.isSpanish ? "Pulsa para activar el acceso facial o usa la huella" : "Click to activate Face login or use fingerprint";
                     }
                     if (bioRoot.hasFace) {
-                        return bioRoot.isSpanish ? "Pulsa para activar Face ID" : "Click to activate Face ID";
+                        return bioRoot.isSpanish ? "Pulsa para activar el acceso facial" : "Click to activate Face login";
                     }
                     if (bioRoot.hasFingerprint) {
                         return bioRoot.isSpanish ? "Esperando huella..." : "Waiting for fingerprint...";

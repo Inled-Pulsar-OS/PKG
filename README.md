@@ -48,7 +48,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-plymouth` | macOS-like **Plymouth boot splash**, replacing the default Debian/Arch boot logos. |
 | `pulsaros-grub` | macOS-like **GRUB theme** (bootloader menu), packaged and configured for BIOS/EFI installs. |
 | `pulsaros-refind` | **rEFInd** configuration with a macOS-style theme, packaged from the Inled rEFInd theme repository with single-label clean icons. |
-| `pulsaros-sddm` | Makes **SDDM** the default display manager using the **Apple Tahoe** login theme (macOS Tahoe look, video-wallpaper capable). Keeps the gdm3 libraries so GNOME screen locking keeps working. |
+| `pulsaros-sddm` | Makes **SDDM** the default display manager using the **Pulsar** login theme (formerly Apple.Tahoe; video-wallpaper capable). Keeps the gdm3 libraries so GNOME screen locking keeps working. |
 | `pulsaros-hibernate` | Hibernation UX: shows a **Plymouth progress splash** during hibernation (covering the NVIDIA VRAM save and the kernel-image write) and a **resume-offset guardian** that verifies at every boot that the rEFInd `resume_offset` matches the real `/swapfile` geometry, repairing it automatically if the swapfile is recreated or moved. |
 
 ### Desktop & GNOME (the macOS-like experience)
@@ -61,22 +61,22 @@ The following packages are marked as **deprecated** or have been completely **de
 | `Pulsar-Liquid-Glass` | Translucent glass effects engine for GNOME Shell, producing frosted glass visuals for dock, panels, and system popups. |
 | `Pulsar-CC-27-Gnome` | Modular macOS-style **Control Center** for GNOME Shell with quick toggles for Wi-Fi, Bluetooth, AirDrop/FlyDrop, Display Brightness, and Sound. |
 | `Pulsar-Notification-Center` | Native macOS-styled **Notification Center** for GNOME Shell with grouped alerts, widgets, and clean dismissal. |
-| `pulsaros-global-menu` | Large in-house GNOME Shell extension (Wayland): **Mac-style global application menus** in the top bar (Apple menu, File/Edit/View…, power-off/restart dialogs with countdown) plus a full-screen **custom lock screen**. |
+| `pulsaros-global-menu` | Large in-house GNOME Shell extension (Wayland): **Mac-style global application menus** in the top bar (Pulsar menu, File/Edit/View…, power-off/restart dialogs with countdown) plus a full-screen **custom lock screen**. |
 | `pulsaros-isle` | **Isle**, a notch-style island for the GNOME top bar (music with lyrics, timer, calendar, clipboard/file shelf, app usage). Its ✦ button opens Sayri and its Shelf sends files with FlyDrop. Replaces `pulsaros-notchnux`. |
 | `pulsaros-control-center` | Custom compile of **GNOME Control Center** with Pulsar OS patches: Appearance panel with Live Wallpaper engine, Liquid Glass effects, macOS-style accent colors and custom layout. |
 | `pulsar-desktop-icons` | Fluid, minimalist desktop icon manager designed specifically for Pulsar OS. |
 | `no-overview` | Lightweight GNOME extension that prevents the Activities Overview from launching at login, booting directly with the desktop focused. |
 | `pulsaros-ui-tweaks` | Fine-grained shell configuration suite: startup behavior, icon sizes, panel margins, and fluid animations. |
-| `pulsaros-spotlight-launcher` | **Spotlight-like search**: native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
-| `nautilus` | **Finder**, the Pulsar OS file manager: custom build of GNOME Files with macOS layout, real-time **folder color tagging** and per-color filters in the sidebar. |
+| `pulsaros-spotlight-launcher` | **Search Hub** (formerly Spotlight): native Rust/GTK4 search window with full-text file & application search powered by GNOME Tracker/TinySPARQL (`localsearch`). |
+| `nautilus` | **Files**, the Pulsar OS file manager: custom build of GNOME Files with macOS layout, real-time **folder color tagging** and per-color filters in the sidebar. |
 | `pulsaros-live-wallpaper` | **Animated / video wallpaper engine and daemon**: plays MP4, WebM, GIF, MKV and WebP wallpapers natively through the Hidamari engine, synchronized across desktop, lock screen, and SDDM login screen. |
-| `pulsaros-cloud` | **Cloud drives in Finder sidebar**: wrapper around `rclone` that mounts cloud accounts (Google Drive, OneDrive, iCloud) under `~/Cloud/<name>`. |
+| `pulsaros-cloud` | **Cloud drives in Files sidebar**: wrapper around `rclone` that mounts cloud accounts (Google Drive, OneDrive or any rclone backend) under `~/Cloud/<name>`. |
 
 ### Apps, assistants & utilities
 
 | Package | What it does |
 |---|---|
-| `pulsaros-welcome` | First-boot **Welcome / OOTB** application: native onboarding with Apple-like "hello" animation, real-time configuration progress bar, live log viewer, and user setup. |
+| `pulsaros-welcome` | First-boot **Welcome / OOTB** application: native onboarding with an animated "hello" screen, real-time configuration progress bar, live log viewer, and user setup. |
 | `pulsaros-recovery` | **Recovery & installer UI** in the style of macOS Recovery: full-screen GTK4/Libadwaita interface with Recovery Utilities (Install Pulsar OS, Seafari browser, Disk Utility/GParted, Flashback Machine), Btrfs repair, and multi-boot installers. |
 | `pulsaros-firewall` | Modern desktop firewall interface built on UFW: simple toggles, connection profiles, and port management without terminal commands. |
 | `pulsaros-vpn` | Integrated VPN manager for WireGuard and OpenVPN configurations with instant top-bar status and connection control. |
@@ -90,10 +90,10 @@ The following packages are marked as **deprecated** or have been completely **de
 | `sayri` | **Siri-like AI assistant**: floating orb (GTK4 layer-shell), local speech-to-text with whisper.cpp, Piper TTS, and agentic integrations. |
 | `pulsaros-update` | Graphical system update assistant for scheduled and on-demand maintenance of Arch and Debian packages. |
 | `calculator` | **Calculator**: a macOS-style calculator written in C++20 on the **Mayonnaise** toolkit (SDL3, Vulkan/OpenGL) with Liquid Glass styling. Basic and scientific keypads, operator precedence and parentheses, memory, 2nd functions, degrees/radians, macOS-style percentages (`50 + 10 % = 55`), repeated `=`, keyboard/numpad input and locale-grouped numbers. Replaces `gnome-calculator`. |
-| `finder` | **Finder**: macOS Finder-style file manager written in C++20 on the **Mayonnaise** toolkit with Pulsar OS customizations. Icons, List and Columns views, spacebar Quick Look + thumbnails for images, videos and PDFs, sidebar with Applications shortcut and color tags, right-click menu with ZIP compression, Move to, FlyDrop sharing and color tags, file picker mode for system file dialogs, and Liquid Glass controls. |
+| `finder` | **Files** (formerly Finder): macOS-style file manager written in C++20 on the **Mayonnaise** toolkit with Pulsar OS customizations. Icons, List and Columns views, spacebar Quick Look + thumbnails for images, videos and PDFs, sidebar with Applications shortcut and color tags, right-click menu with ZIP compression, Move to, FlyDrop sharing and color tags, file picker mode for system file dialogs, and Liquid Glass controls. |
 | `system-monitor` | **System Monitor**: macOS Activity Monitor-style process and resource monitor (CPU, memory, disk, network, per-process icons from the system icon theme), translated into English, Spanish, French and Italian. |
 | `system-settings` | **Settings**: macOS System Settings-style control center for the desktop, network, display, sound, power, keyboard, users and privacy, translated into English, Spanish, French and Italian. |
-| `pulsaros-reims-vgpu` | **MacOS**: simple GTK4/Libadwaita front-end for [reims-vgpu](https://github.com/steelbrain/reims-vgpu), which runs macOS VMs with accelerated graphics on the host's Vulkan driver. Runs `reims-ctl doctor`, creates VMs choosing the macOS version, CPUs, memory, disk and resolution, switches their window between a normal window and a borderless fullscreen one, and starts, stops and deletes them. |
+| `pulsaros-reims-vgpu` | **OS VM** (formerly MacOS): simple GTK4/Libadwaita front-end for [reims-vgpu](https://github.com/steelbrain/reims-vgpu), which runs macOS VMs with accelerated graphics on the host's Vulkan driver. Runs `reims-ctl doctor`, creates VMs choosing the macOS version, CPUs, memory, disk and resolution, switches their window between a normal window and a borderless fullscreen one, and starts, stops and deletes them. |
 
 ### Tube OS (NAS / home-server line)
 
@@ -110,7 +110,7 @@ The following packages are marked as **deprecated** or have been completely **de
 | Path | What it is |
 |---|---|
 | `arch/` | `PKGBUILD`s packaging all Pulsar OS components for the **Arch Linux** edition of the ISO. |
-| `apple-hello/` | Source of the Apple-style "hello" boot animation used by the Welcome app. |
+| `hello-animation/` | Source of the "hello" boot animation used by the Welcome app (formerly `apple-hello/`). |
 | `.github/workflows/` | CI that compiles the packages (`build-packages.yml`) and deploys them to the Inled central repository. |
 | `package-and-deploy.sh` | Builds packages into `.deb` / `.pkg.tar.zst` and deploys them to local and central repositories. |
 | `install-local.sh` / `install-spotlight-local.sh` | Local-development installers (global menu / Search Hub extension). |
@@ -128,20 +128,20 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 
 | Package | Derives from / built around |
 |---|---|
-| `nautilus` (Finder) | **GNOME Files / Nautilus** (GNOME Project) — custom macOS-inspired fork, GPL-3.0. Built from the Inled fork repo (git submodule `Inled-Pulsar-OS/finder`). |
+| `nautilus` (Files) | **GNOME Files / Nautilus** (GNOME Project) — custom macOS-inspired fork, GPL-3.0. Built from the Inled fork repo (git submodule `Inled-Pulsar-OS/finder`). |
 | `pulsaros-control-center` | **GNOME Control Center** (GNOME Project) — recompiled from upstream GNOME source with Pulsar OS patches (same overlay as the Arch edition). |
 | `pulsaros-circle-to-search` | **Shotzy** by *SamkitJain660* (EGO extension #9707) — fork that adds the Sayri AI query box, Google Lens/visual search and screenshot uploader. Keeps Shotzy's GPL-3.0 license. |
 | `pulsaros-isle` → `isle@zickrian.github.io` | **Isle** by *zickrian* (`zickrian/isle`, GPL-3.0-or-later) — an existing third-party notch/island extension. Inled builds its service from upstream's source and ships the extension with small Pulsar OS changes (see `pulsaros-isle/PULSAR-CHANGES.md`). Upstream code is not original Inled work. |
 | `hblock` | **hblock** v3.5.1 by *Héctor Molinero Fernández* (`hectorm/hblock`, MIT) — repackaged verbatim for Pulsar OS with the extra `hblock.service` / `hblock.timer` systemd units and the Pulsar blocklist defaults. |
 | `pulsaros-hblock` | Original Inled GTK4/Libadwaita switch & statistics UI built **around hblock**; the blocking engine itself is upstream `hectorm/hblock`. |
-| `pulsaros-flydrop` | Original Inled **Python/GTK4 + GNOME Shell** code, written as an independent reimplementation of the **LocalSend v2 wire protocol** so FlyDrop interoperates with LocalSend devices. **No LocalSend source is bundled.** The "AirDrop" side is an in-house UI/concept over the same LocalSend transport — Apple's real AWDL/BLE AirDrop protocol is *not* implemented and no Apple asset is used. |
+| `pulsaros-flydrop` | Original Inled **Python/GTK4 + GNOME Shell** code, written as an independent reimplementation of the **LocalSend v2 wire protocol** so FlyDrop interoperates with LocalSend devices. **No LocalSend source is bundled.** The sharing UI is in-house, over the same LocalSend transport. |
 | `pulsaros-gnome` → `pulsar-dock@inled.es` | **Dash-to-Dock** (micheleg/dash-to-dock) — Inled fork maintained at `Inled-Pulsar-OS/dash-to-dock`. |
 | `pulsaros-gnome` → `liquid-glass@…` | **Liquid Glass** GNOME extension by *thinkingcoding1231* / *ryohsuke1231* — upstream repository at `ryohsuke1231/liquid-glass`. |
 | `pulsaros-gnome` (other extensions) | Bundles selected EGO extensions as-is: **Blur my Shell** (aunetx), **Wiggle** (mechtifs, patched for GNOME 50), **Compiz alike magic lamp effect** (hermes83), **Just Perfection**, **Notification Banner Position** (drugo), **No overview** (fthx), **Desktop Icons NG / ding** (rastersoft), **GSConnect** (andyholmes), **GNOME UI Tune** (itstime.tech), **AppIndicator & KStatusNotifierItem** (rgcjonas) and **User Themes**. |
 | `pulsaros-essential` | **Fildem HUD** (*gonzaarcr/Fildem*, the Unity-HUD-style global menu) — Inled fork at `InledGroup/Fildem`, shipped with Pulsar OS patches. |
 | `gnome-macos-remap-wayland` | **gnome-macos-remap** project config (Inled fork repo) on top of the **xremap** key-remapper (`xremap/xremap`). |
 | `pulsaros-live-wallpaper` | Built around the **Hidamari** video-wallpaper engine (`io.github.jeffshee.Hidamari`), extended with Pulsar's own daemon and GNOME/SDDM/lock-screen sync. |
-| `pulsaros-sddm` → `Apple.Tahoe` theme | **Sonoma-SDDMT** by *zayronxio*, with components/credits to *varlesh* (rounded), *joshuakraemer* (sddm-theme-dialog), *surajmandalcell* (Elegant-sddm) and the SDDM team. |
+| `pulsaros-sddm` → `Pulsar` login theme | **Sonoma-SDDMT** by *zayronxio*, with components/credits to *varlesh* (rounded), *joshuakraemer* (sddm-theme-dialog), *surajmandalcell* (Elegant-sddm) and the SDDM team. |
 | `pulsaros-theme` | **MacTahoe GTK + icon themes**, maintained by Inled (`Inled-Pulsar-OS/MacTahoe-gtk-theme`, `MacTahoe-icon-theme`). |
 | `pulsaros-grub` | **macOS-like GRUB theme**, maintained by Inled (`Inled-Pulsar-OS/grub.theme`). |
 | `pulsaros-refind` | **macOS rEFInd theme**, maintained by Inled (`Inled-Pulsar-OS/refind-mac-theme`), applied on top of **rEFInd** (rEFInd project). |
@@ -151,12 +151,12 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `pulsaros-cloud` | Wrapper around **rclone** (rclone project) — original UI/sidebar integration. |
 | `pulsaros-timemachine` | Original Pulsar OS application; engine built on **Btrfs** snapshots + **restic** + **rclone**. Concept mirrors macOS Time Machine. Shown in the UI as *Flashback Machine* (formerly Time Machine). |
 | `pulsaros-hibernate` | Original Pulsar OS logic on **Plymouth** and **systemd**; also keeps the NVIDIA hibernate requirements in mind. |
-| `pulsaros-welcome` | Original **Tauri (Rust + React)** application. Its "hello" animation is the **apple-hello** CodePen original by *steef* (see below). |
+| `pulsaros-welcome` | Original **Tauri (Rust + React)** application. Its "hello" animation is the **hello** CodePen original by *steef* (see below). |
 | `sayri` | Original **Python/GTK4** assistant by Inled. Speech stack: **whisper.cpp** (STT) and **Piper** (TTS); designed as a lighter, sandboxed alternative to OpenClaw-style agents for any OpenAI-compatible API. |
 | `pulsaros-global-menu`, `pulsaros-control-center-button`, `pulsaros-recovery`, `driverman`, `pulsaros-island`, `pulsaros-update`, `dockermigrate`, `tubeos-installer`, `tubeos-plymouth`, `tubeos-branding`, `tubeos-ui`, `pulsaros-branding`, `pulsaros-bootsound`, `pulsar-pear-sound-theme`, `pulsar-boot-icons`, `pulsaros-emoji-fonts`, `pulsaros-meta` | **Original Inled / Pulsar OS work** — no third-party upstream (content may be inspired by macOS visuals, but the code is original). |
 | `scrcpy` | **scrcpy** (Genymobile) — repackaged as-is for Pulsar OS. |
 | `calculator`, `finder` | **Mayonnaise** by *egely* (`egely1337/mayonnaise`) — built from the toolkit with Pulsar OS Liquid Glass styling and desktop integrations (Quick Look video/PDF previews, color tags, ZIP, FlyDrop, file picker). GPL-3.0. |
-| `apple-hello/` | The Apple-style "hello" animation by **steef** (CodePen: steefmaster/MWvdyGb), MIT — the same animation the Welcome app embeds. |
+| `hello-animation/` | The "hello" animation by **steef** (CodePen: steefmaster/MWvdyGb), MIT — the same animation the Welcome app embeds. |
 
 ---
 
@@ -168,13 +168,13 @@ the **MIT license (Inled)** — see [license.inled.es](https://license.inled.es)
 Programs that are forks or derivatives of third-party projects keep the license
 of their upstream, as required by it. Notable examples:
 
-- `nautilus` (Finder) — derived from GNOME Files, **GPL-3.0**.
+- `nautilus` (Files) — derived from GNOME Files, **GPL-3.0**.
 - `pulsaros-circle-to-search` — derived from Shotzy, **GPL-3.0**.
 - `pulsaros-gnome` extensions — each keeps its own upstream license (GPL-2/3,
   MIT…), e.g. Dash-to-Dock and Liquid Glass forks.
-- `pulsaros-sddm`'s `Apple.Tahoe` theme — permissive ISC-style license (©
+- `pulsaros-sddm`'s `Pulsar` login theme — permissive ISC-style license (©
   Alexey Varfolomeev / varlesh).
-- `apple-hello` — **MIT** (© steef, CodePen).
+- `hello-animation` — **MIT** (© steef, CodePen).
 - `hblock` — **MIT** (© Héctor Molinero Fernández, `hectorm/hblock`), upstream
   v3.5.1 redistributed with our systemd units.
 - `pulsaros-isle` — **GPL-3.0-or-later** (© zickrian, `zickrian/isle`; Inter font under OFL-1.1),

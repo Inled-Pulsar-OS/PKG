@@ -2,7 +2,7 @@
 pkgname=sayri
 pkgver=0.1.28
 pkgrel=1
-pkgdesc="Siri-like voice assistant for Pulsar OS (whisper.cpp STT, OpenAI-compatible API, Piper TTS)"
+pkgdesc="Voice assistant for Pulsar OS (whisper.cpp STT, OpenAI-compatible API, Piper TTS)"
 arch=(any)
 url="https://inled.es"
 license=(custom)

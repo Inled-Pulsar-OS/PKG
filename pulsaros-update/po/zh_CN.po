@@ -320,8 +320,8 @@ msgid "Enables macOS-inspired interface sound effects"
 msgstr "启用受 macOS 启发的界面音效"
 
 #: usr/share/pulsaros-update/main.py:697
-msgid "Pear / Apple Sound Theme"
-msgstr "Pear / Apple 声音主题"
+msgid "Pear Sound Theme"
+msgstr "Pear 声音主题"
 
 #: usr/share/pulsaros-update/main.py:701
 msgid "Plays the classic startup chime on boot"

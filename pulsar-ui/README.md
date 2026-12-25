@@ -31,9 +31,9 @@ def _ok(_value):
 app.run(view)
 ```
 
-## Liquid Glass (visionOS / macOS Tahoe)
+## Liquid Glass
 
-PulsarUI includes native support for Apple-grade **Liquid Glass** translucent materials, specular refraction, and vibrancy. In accordance with Apple's Human Interface Guidelines:
+PulsarUI includes native support for **Liquid Glass** translucent materials, specular refraction, and vibrancy:
 - **Glass navigation & toolbars** (`LiquidGlassBar`): Floating capsules and pill bars with backdrop blur and dynamic light refraction.
 - **Glass navigation buttons** (`BackButton`, `ForwardButton`, `NavButtons`): Liquid Glass back and forward navigation controls with chevron icons.
 - **Glass sidebars** (`Sidebar`, `NavigationSplitView` with `glass=True`): Floating sidebars with refractive lens borders and translucent backdrop vibrancy matching the Liquid Glass system extension.
