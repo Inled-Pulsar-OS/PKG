@@ -2,13 +2,17 @@
 
 ## 1. Install
 
-On Pulsar OS the toolkit is already installed (`pulsar-uikit`). Elsewhere:
+On Pulsar OS the toolkit is already installed (`pulsar-uikit`). On another Arch or Debian system, install it from the
+Pulsar OS repository (`apt.inled.es`):
 
-* Arch: build the `pulsar-uikit` package from the PKG repository
-  (`arch/package-and-deploy.sh pulsar-uikit`) and install it with `pacman -U`.
-* Debian: build the `.deb` (`debian-chroot-build.sh pulsar-uikit`) and install it. The same package carries the headers
-  (`/usr/include/uikit`), the library (`libuikit.so.0`, `libuikit_media.so.0`) and the CMake package
-  (`/usr/lib/cmake/uikit`), so there is no separate `-dev` package.
+* Arch: add the `[inled]` repository to `/etc/pacman.conf`
+  (`Server = https://apt.inled.es/arch/$arch`), then `sudo pacman -S pulsar-uikit`.
+* Debian: add the Pulsar OS apt source (`deb [signed-by=<keyring>] https://apt.inled.es <branch> main`, key at
+  `https://apt.inled.es/archive.key`), then `sudo apt install pulsar-uikit`.
+
+The same package carries the headers (`/usr/include/uikit`), the library (`libuikit.so.0`, `libuikit_media.so.0`) and
+the CMake package (`/usr/lib/cmake/uikit`), so there is no separate `-dev` package. To build the package yourself
+instead, see [packaging.md](packaging.md).
 
 You also need a C++20 compiler, CMake ≥ 3.21 and Ninja (or make).
 
