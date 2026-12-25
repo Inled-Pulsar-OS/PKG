@@ -36,6 +36,7 @@ migrate_favorites() {
     [ -n "$cur" ] || return 0
     new="$(printf '%s' "$cur" \
         | sed -e "s/'finder\.desktop'/'pulsar-files.desktop'/g" \
+              -e "s/'org\.gnome\.Nautilus\.desktop'/'pulsar-files.desktop'/g" \
               -e "s/'es\.inled\.pulsar\.Finder\.desktop'/'pulsar-files.desktop'/g" \
               -e "s/'pulsaros-spotlight\.desktop'/'pulsaros-search-hub.desktop'/g" \
               -e "s/'pulsaros-timemachine\.desktop'/'pulsaros-flashback-machine.desktop'/g")"
