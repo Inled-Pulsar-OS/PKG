@@ -1,4 +1,4 @@
-// AI usage widget for Pulsar WidgetKit (spec 1): session and weekly usage of
+// AI usage widget for Pulsar WidgetKit (apiVersion 2; also runs on a host that only knows spec 1): session and weekly usage of
 // the providers you use, as read by the CodexBar CLI.
 //
 // Data: `codexbar usage --provider <id> --source <src> --format json`, one
@@ -23,7 +23,7 @@ const CLI_CANDIDATES = [
 ];
 const FALLBACK_PROVIDERS = [{id: 'claude', source: 'auto'}, {id: 'codex', source: 'auto'}];
 const SOURCES = ['auto', 'web', 'cli', 'oauth', 'api'];
-const MIN_FETCH_SECONDS = 120;
+const DEFAULT_FETCH_MINUTES = 2;
 const TIMEOUT_SECONDS = 60;
 const ROW_HEIGHT = 56;
 const PADDING = 12;
@@ -350,9 +350,11 @@ export default {
 
         return {
             actor,
-            // The host calls this every few seconds; the CLI is only run every couple of minutes.
+            // The host calls this every `refreshInterval` seconds; the CLI is only run every `refreshMinutes` minutes.
             refresh() {
-                if (GLib.get_monotonic_time() / 1e6 - lastFetch >= MIN_FETCH_SECONDS)
+                // host.settings is null on a WidgetKit 1 host: the default then applies.
+                const minutes = host.settings?.get('refreshMinutes') ?? DEFAULT_FETCH_MINUTES;
+                if (GLib.get_monotonic_time() / 1e6 - lastFetch >= minutes * 60)
                     fetchAll();
             },
             destroy() {

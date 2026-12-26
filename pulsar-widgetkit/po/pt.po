@@ -1,0 +1,207 @@
+# Translations for pulsar-widgetkit (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsar-widgetkit package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsar-widgetkit\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:39
+msgid "Not a terminal: nothing was installed. Re-run with --yes to accept without asking."
+msgstr "Não é um terminal: nada foi instalado. Execute de novo com --yes para aceitar sem perguntar."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:75
+#, python-brace-format
+msgid "Created {path}"
+msgstr "{path} criado"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:76
+#, python-brace-format
+msgid "Next: `pulsar-widget link {path}` to try it in your desktop while you edit, `pulsar-widget validate {path}` to check it."
+msgstr "Em seguida: `pulsar-widget link {path}` para testá-lo na sua área de trabalho enquanto edita, `pulsar-widget validate {path}` para verificá-lo."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:105
+#, python-brace-format
+msgid "Place it from Edit Widgets… in the Notification Centre, or: pulsar-widget enable {id}"
+msgstr "Coloque-o em Editar widgets… na Central de notificações, ou: pulsar-widget enable {id}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:106
+#, python-brace-format
+msgid "Changes you save are picked up by the host within about a second. `pulsar-widget reload {id}` forces it."
+msgstr "As alterações que você salvar são detectadas em cerca de um segundo. `pulsar-widget reload {id}` força isso."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:162
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:397
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:504
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:534
+msgid "Permissions it asks for:"
+msgstr "Permissões que solicita:"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:306
+#, python-brace-format
+msgid "Downloading {id} {version} from {url}"
+msgstr "Baixando {id} {version} de {url}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:323
+#, python-brace-format
+msgid "Signature OK: {who}"
+msgstr "Assinatura válida: {who}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:349
+#, python-brace-format
+msgid "{id} {version} is already installed (use --force to reinstall)."
+msgstr "{id} {version} já está instalado (use --force para reinstalar)."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:361
+msgid "This update asks for permissions it did not have before:"
+msgstr "Esta atualização pede permissões que não tinha antes:"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:364
+#, python-brace-format
+msgid "Install {name} {version}?"
+msgstr "Instalar {name} {version}?"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:365
+msgid "Cancelled. Nothing was installed."
+msgstr "Cancelado. Nada foi instalado."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:370
+#, python-brace-format
+msgid "Installed {id} {version} in {path}"
+msgstr "{id} {version} instalado em {path}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:371
+#, python-brace-format
+msgid "Place it: pulsar-widget enable {id}   (or Edit Widgets… in the Notification Centre)"
+msgstr "Coloque-o: pulsar-widget enable {id}   (ou Editar widgets… na Central de notificações)"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:401
+msgid "Widgets are trusted code that runs inside your desktop shell, with your privileges. Install it only if you trust its author."
+msgstr "Widgets são código confiável executado dentro da sua área de trabalho, com os seus privilégios. Instale-o somente se confiar no autor."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:403
+msgid "Widgets run inside your desktop shell with your privileges; permissions are declared and shown, not sandboxed."
+msgstr "Widgets são executados dentro da sua área de trabalho com os seus privilégios; as permissões são declaradas e mostradas, sem isolamento (sandbox)."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:416
+#, python-brace-format
+msgid "Remove {id}?"
+msgstr "Remover {id}?"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:417
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:648
+msgid "Cancelled."
+msgstr "Cancelado."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:433
+#, python-brace-format
+msgid "Removed {id}"
+msgstr "{id} removido"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:460
+msgid "No widgets installed."
+msgstr "Nenhum widget instalado."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:472
+msgid "no permissions to grant"
+msgstr "nenhuma permissão a conceder"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:474
+msgid "system package (trusted)"
+msgstr "pacote do sistema (confiável)"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:478
+#, python-brace-format
+msgid "granted {when}"
+msgstr "concedido {when}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:479
+#, python-brace-format
+msgid "NOT granted: run `pulsar-widget grant {id}`"
+msgstr "NÃO concedido: execute `pulsar-widget grant {id}`"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:549
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:579
+msgid "Run `pulsar-widget update --all` or `pulsar-widget update <id>` to install them."
+msgstr "Execute `pulsar-widget update --all` ou `pulsar-widget update <id>` para instalá-las."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:642
+msgid "System packages are trusted by installation: nothing to grant."
+msgstr "Pacotes do sistema são confiáveis pela instalação: nada a conceder."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:647
+msgid "Grant these permissions?"
+msgstr "Conceder estas permissões?"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/cli.py:651
+#, python-brace-format
+msgid "Granted. `pulsar-widget reload {id}` applies it now."
+msgstr "Concedido. `pulsar-widget reload {id}` aplica agora."
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:128
+#, python-brace-format
+msgid "Unrecognised permission: {raw}"
+msgstr "Permissão não reconhecida: {raw}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:130
+msgid "Connect to any server on the internet"
+msgstr "Conectar-se a qualquer servidor na internet"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:130
+#, python-brace-format
+msgid "Connect to {host}"
+msgstr "Conectar-se a {host}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:132
+#, python-brace-format
+msgid "Run the program {cmd}"
+msgstr "Executar o programa {cmd}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:134
+#, python-brace-format
+msgid "Read files under {path}"
+msgstr "Ler arquivos em {path}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:136
+#, python-brace-format
+msgid "Write files under {path} (declared; the host does not enforce it)"
+msgstr "Gravar arquivos em {path} (declarado; o sistema não impõe)"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:139
+#, python-brace-format
+msgid "Talk to {name} on the {bus} bus (declared; the host does not enforce it)"
+msgstr "Falar com {name} no barramento {bus} (declarado; o sistema não impõe)"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:141
+#, python-brace-format
+msgid "Read or change settings in {schema} (declared; the host does not enforce it)"
+msgstr "Ler ou alterar as configurações de {schema} (declarado; o sistema não impõe)"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:143
+msgid "Show notifications"
+msgstr "Mostrar notificações"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:145
+msgid "Open web links in your browser"
+msgstr "Abrir links da web no navegador"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:147
+#, python-brace-format
+msgid "Start the application {app}"
+msgstr "Iniciar o aplicativo {app}"
+
+#: usr/lib/pulsar-widgetkit/pulsar_widgetkit/package.py:156
+msgid "No special permissions."
+msgstr "Sem permissões especiais."

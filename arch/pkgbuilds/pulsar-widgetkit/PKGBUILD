@@ -1,0 +1,23 @@
+# Maintainer: Jaime <info@inled.es>
+pkgname=pulsar-widgetkit
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="pulsar-widget: create, check, pack, install and update Pulsar WidgetKit widgets"
+arch=(any)
+url="https://inled.es"
+license=(GPL3)
+depends=(python glib2)
+optdepends=('gnupg: verify gpg signatures of widgets'
+            'minisign: verify minisign signatures of widgets'
+            'pulsaros-gnome: the desktop that runs the widgets')
+makedepends=(gettext python)
+
+package() {
+    _src="$(cd "$startdir"/../../../pulsar-widgetkit && pwd)"
+    install -Dm755 "$_src/usr/bin/pulsar-widget" "$pkgdir/usr/bin/pulsar-widget"
+    cd "$_src/usr"
+    while IFS= read -r -d '' f; do
+        install -Dm644 "$f" "$pkgdir/usr/$f"
+    done < <(find lib share -type f ! -path '*__pycache__*' -print0)
+    python3 "$startdir/../../../i18n/pulsar-i18n" build pulsar-widgetkit "$pkgdir"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://inled.es/pulsar/widgetkit/widget.schema.json",
+  "apiVersion": 2,
+  "id": "org.example.hello",
+  "name": { "en": "Hello", "es": "Hola" },
+  "description": {
+    "en": "A greeting, the time and a counter. Starting point for your own widget.",
+    "es": "Un saludo, la hora y un contador. Punto de partida para tu propio widget."
+  },
+  "version": "1.0.0",
+  "author": "Your Name <you@example.org>",
+  "license": "CC0-1.0",
+  "entry": "widget.js",
+  "hosts": {
+    "desktop": { "size": [200, 140], "sizes": [[200, 140], [260, 180]] },
+    "nc": { "size": "half" }
+  },
+  "category": "clock",
+  "refreshInterval": 30,
+  "permissions": [],
+  "settings": [
+    {
+      "key": "greeting", "type": "text", "default": "Hello", "maxLength": 24,
+      "label": { "en": "Greeting", "es": "Saludo" },
+      "placeholder": { "en": "Hello", "es": "Hola" }
+    },
+    {
+      "key": "use24h", "type": "bool", "default": true,
+      "label": { "en": "24-hour clock", "es": "Reloj de 24 horas" }
+    },
+    {
+      "key": "scale", "type": "int", "min": 50, "max": 150, "step": 10, "default": 100,
+      "label": { "en": "Text size (%)", "es": "Tamaño del texto (%)" }
+    },
+    {
+      "key": "tint", "type": "choice", "default": "accent",
+      "label": { "en": "Counter colour", "es": "Color del contador" },
+      "options": [
+        { "value": "accent", "label": { "en": "Accent", "es": "Acento" } },
+        { "value": "text", "label": { "en": "Text", "es": "Texto" } }
+      ]
+    }
+  ]
+}

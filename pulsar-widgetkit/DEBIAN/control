@@ -1,0 +1,16 @@
+Package: pulsar-widgetkit
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Inled Group <info@inled.es>
+Depends: python3 (>= 3.9), libglib2.0-bin
+Recommends: gnupg
+Suggests: minisign, pulsaros-gnome
+Description: pulsar-widget: create, check, pack, install and update Pulsar WidgetKit widgets
+ Command line for WidgetKit, the widget format of the Pulsar OS desktop and
+ Notification Centre. Creates a widget from a template, validates its manifest
+ and permissions, packs a reproducible .pulsarwidget file, installs widgets from
+ a folder, a file, a URL or a catalogue (with mandatory SHA-256 checks and
+ optional gpg/minisign signatures), shows the permissions a widget asks for
+ before installing, and manages settings and placement from the terminal.

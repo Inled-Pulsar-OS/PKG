@@ -1,0 +1,15 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""pulsar-widget: the Pulsar WidgetKit command line."""
+import os
+import sys
+
+_here = os.path.dirname(os.path.realpath(__file__))
+for _lib in (os.path.join(_here, "..", "lib", "pulsar-widgetkit"), "/usr/lib/pulsar-widgetkit"):
+    if os.path.isdir(os.path.join(_lib, "pulsar_widgetkit")):
+        sys.path.insert(0, os.path.normpath(_lib))
+        break
+
+from pulsar_widgetkit.cli import main  # noqa: E402
+
+sys.exit(main())

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inled.es/pulsar/widgetkit/widget.schema.json",
+  "title": "Pulsar WidgetKit manifest (widget.json), apiVersion 2",
+  "description": "Describes a v2 manifest. The host loader is more lenient than this schema in one way only: unknown top-level fields are ignored by the loader but rejected here (use an x- prefix for your own fields). Rules a schema cannot express (folder name equals id, the default size is one of sizes, defaults lie inside min/max, choice defaults are options, minApi not newer than the host, files exist) are checked by `pulsar-widget validate` and by the loader. See docs/widgetkit/spec-v2.md.",
+  "type": "object",
+  "required": ["apiVersion", "id", "name", "version", "hosts"],
+  "additionalProperties": false,
+  "patternProperties": { "^x-": {} },
+  "properties": {
+    "$schema": { "type": "string" },
+    "apiVersion": { "const": 2, "description": "Manifest and host API generation. 2 is current." },
+    "spec": { "const": 1, "description": "Transitional alias. Keep \"spec\": 1 next to \"apiVersion\": 2 only if the widget must also load on hosts older than WidgetKit 2." },
+    "minApi": { "type": "string", "pattern": "^\\d+\\.\\d+$", "description": "Minimum host API as MAJOR.MINOR, e.g. \"2.1\". The major must equal apiVersion." },
+    "id": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$",
+      "description": "Reverse-DNS of a domain you control, lowercase. Must equal the folder name."
+    },
+    "name": { "$ref": "#/$defs/text60" },
+    "description": { "$ref": "#/$defs/text500" },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(-[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?$",
+      "description": "Semantic version."
+    },
+    "author": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "license": { "type": "string", "minLength": 1, "maxLength": 100, "description": "SPDX identifier, e.g. GPL-3.0-or-later." },
+    "homepage": { "type": "string", "pattern": "^https://[^\\s]{1,290}$" },
+    "entry": { "type": "string", "pattern": "^[^/\\\\]+\\.m?js$", "not": { "pattern": "\\.\\." }, "description": "Module inside the package. Default widget.js." },
+    "category": { "enum": ["all", "clock", "calendar", "weather", "music", "timer", "system", "productivity", "ai", "other"] },
+    "refreshInterval": { "type": "integer", "minimum": 0, "maximum": 3600, "description": "Seconds between refresh() calls; 0 = only the first. Default 30." },
+    "hosts": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "desktop": {
+          "type": "object",
+          "required": ["size"],
+          "additionalProperties": false,
+          "properties": {
+            "size": { "$ref": "#/$defs/desktopSize" },
+            "sizes": { "type": "array", "minItems": 1, "maxItems": 6, "uniqueItems": true, "items": { "$ref": "#/$defs/desktopSize" } }
+          }
+        },
+        "nc": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "anyOf": [
+                { "enum": ["half", "full"] },
+                { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 60, "maximum": 400 } }
+              ]
+            }
+          }
+        },
+        "cc": { "type": "object", "description": "Reserved: the Control Centre host is not implemented; the entry is ignored." }
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/permission" }
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/setting" }
+    }
+  },
+  "$defs": {
+    "text60": { "$ref": "#/$defs/localized", "maxLength": 60 },
+    "text500": { "$ref": "#/$defs/localized" },
+    "localized": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "patternProperties": { "^[a-z]{2,3}([_-][A-Za-z0-9]+)?$": { "type": "string", "minLength": 1 } }
+        }
+      ]
+    },
+    "desktopSize": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": 80, "maximum": 1200 }
+    },
+    "permission": {
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^(network(:(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*)?|exec:([A-Za-z0-9][A-Za-z0-9._+-]{0,63}|/[A-Za-z0-9._+/-]{1,200})|filesystem-(read|write):(~|/)[^\\u0000-\\u001f]*|dbus:(session|system):[A-Za-z_][A-Za-z0-9_-]*(\\.[A-Za-z_][A-Za-z0-9_-]*)+(\\.\\*)?|gsettings:[A-Za-z0-9_.-]{3,120}|notifications|open-url|launch-app:[A-Za-z0-9._-]{1,100})$",
+      "not": { "pattern": "(^|/)\\.\\.(/|$)|//" },
+      "description": "network | network:<host> | exec:<command> | filesystem-read:<path> | filesystem-write:<path> | dbus:<session|system>:<name> | gsettings:<schema> | notifications | open-url | launch-app:<desktop-id>. Semantics: docs/widgetkit/permissions.md."
+    },
+    "setting": {
+      "type": "object",
+      "required": ["key", "type", "label", "default"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9_]{0,39}$" },
+        "type": { "enum": ["bool", "int", "number", "choice", "text", "color"] },
+        "label": { "$ref": "#/$defs/text60" },
+        "description": { "$ref": "#/$defs/text500" }
+      },
+      "allOf": [
+        { "if": { "properties": { "type": { "const": "bool" } } },
+          "then": { "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "boolean" } } } },
+        { "if": { "properties": { "type": { "const": "int" } } },
+          "then": { "required": ["min", "max"], "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "integer" }, "min": { "type": "integer" }, "max": { "type": "integer" }, "step": { "type": "integer", "minimum": 1 } } } },
+        { "if": { "properties": { "type": { "const": "number" } } },
+          "then": { "required": ["min", "max"], "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "number" }, "min": { "type": "number" }, "max": { "type": "number" }, "step": { "type": "number", "exclusiveMinimum": 0 } } } },
+        { "if": { "properties": { "type": { "const": "choice" } } },
+          "then": { "required": ["options"], "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "string" },
+            "options": { "type": "array", "minItems": 2, "maxItems": 32, "items": {
+              "type": "object", "required": ["value", "label"], "additionalProperties": false,
+              "properties": { "value": { "type": "string", "minLength": 1, "maxLength": 64 }, "label": { "$ref": "#/$defs/text60" } } } } } } },
+        { "if": { "properties": { "type": { "const": "text" } } },
+          "then": { "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "string", "maxLength": 4096 }, "maxLength": { "type": "integer", "minimum": 1, "maximum": 4096 },
+            "placeholder": { "$ref": "#/$defs/text60" } } } },
+        { "if": { "properties": { "type": { "const": "color" } } },
+          "then": { "additionalProperties": false, "properties": {
+            "key": true, "type": true, "label": true, "description": true,
+            "default": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" } } } }
+      ]
+    }
+  }
+}
