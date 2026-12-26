@@ -1,0 +1,52 @@
+# Maintainer: Jaime <info@inled.es>
+#
+# GTK4/libadwaita front-end of Gaze (face enrolment). Built from source against
+# the build machine's OpenCV, exactly like the `gaze` package, and pinned to the
+# linked soname. Opened by "Face login" in pulsaros-biometrics-settings.
+# When opencv changes soname: rebuild and bump pkgrel (see docs/upgrade.md).
+pkgname=gaze-gui
+epoch=1
+pkgver=0.3.10
+_upstream_ver=0.3.10
+pkgrel=3
+pkgdesc="GTK4/Adwaita GUI for Gaze face authentication"
+arch=(x86_64)
+url="https://gaze.gundulabs.com"
+license=('GPL-3.0-or-later')
+depends=('gaze' 'opencv' 'gtk4' 'libadwaita' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugin-pipewire')
+makedepends=('rust' 'clang' 'pkgconf')
+# !lto: makepkg's -flto breaks linking of the bundled C libraries (zstd-sys: undefined ZSTD_* symbols)
+options=(!debug !lto)
+source=("gaze-${_upstream_ver}.tar.gz::https://github.com/GunduLabs/gaze/archive/refs/tags/v${_upstream_ver}.tar.gz")
+sha256sums=('7b343ade492698d273c9e8377856677e9a5e18a949d46d7322c5a7adee3204ef')
+
+prepare() {
+    cd "$srcdir/gaze-${_upstream_ver}"
+    sed -i 's/^opencv = { version = "0.101.1"/opencv = { version = "0.102.0"/' Cargo.toml
+    cargo update -p opencv
+    cargo fetch --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$srcdir/gaze-${_upstream_ver}"
+    if ! pkg-config --exists opencv4 2>/dev/null && ! pkg-config --exists opencv 2>/dev/null \
+       && pkg-config --exists opencv5 2>/dev/null; then
+        export OPENCV_PKGCONFIG_NAME=opencv5
+    fi
+    cargo build -p gaze-gui --release
+}
+
+package() {
+    cd "$srcdir/gaze-${_upstream_ver}"
+    install -Dm755 target/release/gaze-gui "$pkgdir/usr/bin/gaze-gui"
+    install -Dm644 packaging/gui/com.gundulabs.Gaze.desktop "$pkgdir/usr/share/applications/com.gundulabs.Gaze.desktop"
+    install -Dm644 packaging/gui/com.gundulabs.Gaze.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/com.gundulabs.Gaze.svg"
+    install -Dm644 packaging/gui/com.gundulabs.Gaze.metainfo.xml "$pkgdir/usr/share/metainfo/com.gundulabs.Gaze.metainfo.xml"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/gaze-gui/LICENSE"
+
+    local soname sover
+    soname=$(objdump -p target/release/gaze-gui | awk '/NEEDED/ && /libopencv_core\.so\./ {print $2}')
+    sover=${soname##*.so.}
+    [[ "$sover" =~ ^[0-9]+$ ]] || { echo "cannot read the libopencv_core soversion from gaze-gui" >&2; return 1; }
+    depends+=("opencv>=$((sover / 100)).$((sover % 100))" "opencv<$((sover / 100)).$((sover % 100 + 1))")
+}

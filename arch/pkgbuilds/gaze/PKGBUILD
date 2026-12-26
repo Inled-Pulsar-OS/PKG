@@ -1,22 +1,80 @@
 # Maintainer: Jaime <info@inled.es>
+#
+# Built FROM SOURCE against the OpenCV of the build machine. Arch bumps the
+# libopencv soname every minor release (500 -> 501 ...), so a prebuilt upstream
+# binary breaks gazed ("libopencv_imgproc.so.500: cannot open shared object")
+# after `pacman -Syu`. This package therefore:
+#   * compiles gazed/gaze/pam_gaze here, in an up-to-date Arch chroot/container;
+#   * pins `opencv>=X.Y` and `opencv<X.(Y+1)` read from the soname actually linked,
+#     so pacman refuses (or updates together) instead of installing a broken daemon.
+# When opencv changes soname: rebuild and bump pkgrel (see docs/upgrade.md).
 pkgname=gaze
+# epoch: earlier builds were published as 0.3.10.unstable-N, which pacman sorts
+# NEWER than 0.3.10-N. epoch=1 makes every stable build win over them.
+epoch=1
 pkgver=0.3.10
-# Versión upstream real del asset publicado por GunduLabs. Se separa de
-# pkgver para que el CI pueda reescribir pkgver (p.ej. 0.3.10.unstable) sin
-# romper la URL de descarga (daba 404 en el deploy de unstable).
+# Upstream release really built. Kept apart from pkgver because the CI rewrites
+# pkgver (e.g. 0.3.10.unstable) and the source URL must not follow it.
 _upstream_ver=0.3.10
-pkgrel=2
+pkgrel=3
 pkgdesc="Daemon, CLI, and PAM integration for Gaze face authentication"
 arch=(x86_64)
 url="https://gaze.gundulabs.com"
 license=('GPL-3.0-or-later')
-depends=('opencv>=5.0' 'pam' 'tpm2-tss' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugin-pipewire')
+# opencv gets its exact bounds in package() from the soname that was linked.
+depends=('opencv' 'pam' 'tpm2-tss' 'gst-plugins-base' 'gst-plugins-good' 'gst-plugin-pipewire')
+makedepends=('rust' 'clang' 'pkgconf' 'curl')
+optdepends=('gaze-gui: graphical setup (enroll faces)')
 backup=('etc/dbus-1/system.d/com.gundulabs.Gaze.conf' 'etc/gaze/config.toml')
 install=gaze.install
-options=(!strip !debug)
-source=("https://github.com/GunduLabs/gaze/releases/download/v${_upstream_ver}/gaze-${_upstream_ver}-1-x86_64.pkg.tar.zst")
-sha256sums=('SKIP')
+# !lto: makepkg's -flto breaks linking of the bundled C libraries (zstd-sys: undefined ZSTD_* symbols)
+options=(!debug !lto)
+source=("gaze-${_upstream_ver}.tar.gz::https://github.com/GunduLabs/gaze/archive/refs/tags/v${_upstream_ver}.tar.gz")
+sha256sums=('7b343ade492698d273c9e8377856677e9a5e18a949d46d7322c5a7adee3204ef')
+
+_ort_version=1.31.0
+
+prepare() {
+    cd "$srcdir/gaze-${_upstream_ver}"
+    # opencv-rs 0.101 generates duplicate imports against OpenCV 5.1 (E0252/E0428);
+    # 0.102 supports it. Same API, only the crate version changes.
+    sed -i 's/^opencv = { version = "0.101.1"/opencv = { version = "0.102.0"/' Cargo.toml
+    cargo update -p opencv
+    cargo fetch --target x86_64-unknown-linux-gnu
+}
+
+build() {
+    cd "$srcdir/gaze-${_upstream_ver}"
+    # The opencv crate only probes opencv4/opencv; OpenCV 5 ships opencv5.pc.
+    if ! pkg-config --exists opencv4 2>/dev/null && ! pkg-config --exists opencv 2>/dev/null \
+       && pkg-config --exists opencv5 2>/dev/null; then
+        export OPENCV_PKGCONFIG_NAME=opencv5
+    fi
+    bash scripts/prepare-ort.sh "$_ort_version" x86_64   # pinned SHA256 inside
+    cargo build -p gazed --release
+    cargo build -p gaze-cli -p pam-gaze -p pam-gaze-grosshack --release
+    scripts/check-pam-link.sh target/release/libpam_gaze.so target/release/libpam_gaze_grosshack.so
+}
 
 package() {
-    cp -r etc usr "$pkgdir/"
+    cd "$srcdir/gaze-${_upstream_ver}"
+    install -Dm755 target/release/gazed "$pkgdir/usr/bin/gazed"
+    install -Dm755 target/release/gaze "$pkgdir/usr/bin/gaze"
+    install -Dm644 target/release/libonnxruntime.so "$pkgdir/usr/lib/gaze/libonnxruntime.so"
+    install -Dm644 target/release/onnxruntime-LICENSE "$pkgdir/usr/share/licenses/gaze/onnxruntime/LICENSE"
+    install -Dm644 target/release/onnxruntime-NOTICES "$pkgdir/usr/share/licenses/gaze/onnxruntime/ThirdPartyNotices.txt"
+    install -Dm755 target/release/libpam_gaze.so "$pkgdir/usr/lib/security/pam_gaze.so"
+    install -Dm755 target/release/libpam_gaze_grosshack.so "$pkgdir/usr/lib/security/pam_gaze_grosshack.so"
+    install -Dm644 packaging/config/config.toml "$pkgdir/etc/gaze/config.toml"
+    install -Dm644 packaging/config/com.gundulabs.Gaze.conf "$pkgdir/etc/dbus-1/system.d/com.gundulabs.Gaze.conf"
+    install -Dm644 packaging/config/com.gundulabs.gaze.policy "$pkgdir/usr/share/polkit-1/actions/com.gundulabs.gaze.policy"
+    install -Dm644 packaging/config/gazed.service "$pkgdir/usr/lib/systemd/system/gazed.service"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/gaze/LICENSE"
+
+    # Pin opencv to the soname really linked (e.g. libopencv_core.so.501 -> 5.1 .. <5.2).
+    local soname sover
+    soname=$(objdump -p target/release/gazed | awk '/NEEDED/ && /libopencv_core\.so\./ {print $2}')
+    sover=${soname##*.so.}
+    [[ "$sover" =~ ^[0-9]+$ ]] || { echo "cannot read the libopencv_core soversion from gazed" >&2; return 1; }
+    depends+=("opencv>=$((sover / 100)).$((sover % 100))" "opencv<$((sover / 100)).$((sover % 100 + 1))")
 }

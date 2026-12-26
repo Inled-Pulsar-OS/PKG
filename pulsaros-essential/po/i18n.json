@@ -1,0 +1,5 @@
+{
+  "domain": "pulsaros-biometrics",
+  "sources": [ {"kind": "python", "files": ["usr/bin/pulsaros-biometrics-settings"]} ],
+  "desktop": []
+}

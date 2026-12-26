@@ -1,0 +1,585 @@
+# Machine translation: review welcome
+# Translations for pulsaros-biometrics (Pulsar OS).
+# Copyright (C) Inled. Same license as the package.
+# This file is distributed under the same license as the pulsaros-biometrics package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pulsaros-biometrics\n"
+"Report-Msgid-Bugs-To: https://github.com/Inled-Pulsar-OS/PKG/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/bin/pulsaros-biometrics-settings:163
+msgid "No compatible webcam detected."
+msgstr "Nessuna webcam compatibile rilevata."
+
+#: usr/bin/pulsaros-biometrics-settings:165
+msgid "Face login is not available: Gaze is not installed."
+msgstr "L’accesso con il volto non è disponibile: Gaze non è installato."
+
+#: usr/bin/pulsaros-biometrics-settings:167
+#, python-brace-format
+msgid "Face login is not available: Gaze cannot start because a system library is missing ({lib}). Update or reinstall the gaze package."
+msgstr "L’accesso con il volto non è disponibile: Gaze non può avviarsi perché manca una libreria di sistema ({lib}). Aggiorna o reinstalla il pacchetto gaze."
+
+#: usr/bin/pulsaros-biometrics-settings:169
+msgid "Face login is not available: this processor does not support AVX2, which Gaze needs."
+msgstr "L’accesso con il volto non è disponibile: questo processore non supporta AVX2, richiesto da Gaze."
+
+#: usr/bin/pulsaros-biometrics-settings:170
+msgid "Face login is not available: the Gaze service is not responding."
+msgstr "L’accesso con il volto non è disponibile: il servizio Gaze non risponde."
+
+#: usr/bin/pulsaros-biometrics-settings:174
+msgid "Right Thumb"
+msgstr "Pollice destro"
+
+#: usr/bin/pulsaros-biometrics-settings:175
+msgid "Right Index Finger"
+msgstr "Indice destro"
+
+#: usr/bin/pulsaros-biometrics-settings:176
+msgid "Right Middle Finger"
+msgstr "Medio destro"
+
+#: usr/bin/pulsaros-biometrics-settings:177
+msgid "Right Ring Finger"
+msgstr "Anulare destro"
+
+#: usr/bin/pulsaros-biometrics-settings:178
+msgid "Right Little Finger"
+msgstr "Mignolo destro"
+
+#: usr/bin/pulsaros-biometrics-settings:179
+msgid "Left Thumb"
+msgstr "Pollice sinistro"
+
+#: usr/bin/pulsaros-biometrics-settings:180
+msgid "Left Index Finger"
+msgstr "Indice sinistro"
+
+#: usr/bin/pulsaros-biometrics-settings:181
+msgid "Left Middle Finger"
+msgstr "Medio sinistro"
+
+#: usr/bin/pulsaros-biometrics-settings:182
+msgid "Left Ring Finger"
+msgstr "Anulare sinistro"
+
+#: usr/bin/pulsaros-biometrics-settings:183
+msgid "Left Little Finger"
+msgstr "Mignolo sinistro"
+
+#: usr/bin/pulsaros-biometrics-settings:309
+#: usr/bin/pulsaros-biometrics-settings:501
+#: usr/bin/pulsaros-biometrics-settings:1024
+msgid "Fingerprint login"
+msgstr "Accesso con impronta digitale"
+
+#: usr/bin/pulsaros-biometrics-settings:310
+msgid "Fingerprint login setup"
+msgstr "Configurazione dell’accesso con impronta digitale"
+
+#: usr/bin/pulsaros-biometrics-settings:349
+msgid "Place your finger on the sensor to begin"
+msgstr "Appoggia il dito sul sensore per iniziare"
+
+#: usr/bin/pulsaros-biometrics-settings:364
+msgid "Waiting for sensor..."
+msgstr "In attesa del sensore…"
+
+#: usr/bin/pulsaros-biometrics-settings:374
+#: usr/bin/pulsaros-biometrics-settings:613
+#: usr/bin/pulsaros-biometrics-settings:647
+msgid "Cancel"
+msgstr "Annulla"
+
+#: usr/bin/pulsaros-biometrics-settings:378
+msgid "Done"
+msgstr "Fine"
+
+#: usr/bin/pulsaros-biometrics-settings:419
+msgid "Place and hold your finger on the sensor"
+msgstr "Appoggia il dito sul sensore e tienilo premuto"
+
+#: usr/bin/pulsaros-biometrics-settings:420
+msgid "Sensor ready. Touch lightly."
+msgstr "Sensore pronto. Tocca delicatamente."
+
+#: usr/bin/pulsaros-biometrics-settings:425
+msgid "Lift your finger and place it again"
+msgstr "Solleva il dito e appoggialo di nuovo"
+
+#: usr/bin/pulsaros-biometrics-settings:426
+#: usr/bin/pulsaros-biometrics-settings:445
+#: usr/bin/pulsaros-biometrics-settings:456
+msgid "Stage"
+msgstr "Fase"
+
+#: usr/bin/pulsaros-biometrics-settings:430
+msgid "Could not read fingerprint. Try again firmly."
+msgstr "Impossibile leggere l’impronta. Riprova premendo con decisione."
+
+#: usr/bin/pulsaros-biometrics-settings:434
+msgid "Swipe longer and steadier."
+msgstr "Scorri più a lungo e con più regolarità."
+
+#: usr/bin/pulsaros-biometrics-settings:438
+msgid "Center your finger on the sensor."
+msgstr "Centra il dito sul sensore."
+
+#: usr/bin/pulsaros-biometrics-settings:444
+#: usr/bin/pulsaros-biometrics-settings:455
+msgid "Fingerprint login setup complete!"
+msgstr "Accesso con impronta digitale configurato!"
+
+#: usr/bin/pulsaros-biometrics-settings:466
+msgid "Enrollment was canceled or interrupted."
+msgstr "La registrazione è stata annullata o interrotta."
+
+#: usr/bin/pulsaros-biometrics-settings:467
+msgid "Please try again."
+msgstr "Riprova."
+
+#: usr/bin/pulsaros-biometrics-settings:468
+#: usr/bin/pulsaros-biometrics-settings:472
+msgid "Close"
+msgstr "Chiudi"
+
+#: usr/bin/pulsaros-biometrics-settings:471
+msgid "Sensor error:"
+msgstr "Errore del sensore:"
+
+#: usr/bin/pulsaros-biometrics-settings:537
+msgid "Configured Fingerprints"
+msgstr "Impronte configurate"
+
+#: usr/bin/pulsaros-biometrics-settings:540
+msgid "Use your registered fingerprints to log in and authorize actions without typing your password."
+msgstr "Usa le tue impronte registrate per accedere e autorizzare azioni senza digitare la password."
+
+#: usr/bin/pulsaros-biometrics-settings:551
+#: usr/bin/pulsaros-biometrics-settings:1035
+msgid "Fingerprints"
+msgstr "Impronte digitali"
+
+#: usr/bin/pulsaros-biometrics-settings:561
+msgid "+ Add Fingerprint…"
+msgstr "+ Aggiungi impronta…"
+
+#: usr/bin/pulsaros-biometrics-settings:578
+msgid "No fingerprints registered yet"
+msgstr "Nessuna impronta registrata"
+
+#: usr/bin/pulsaros-biometrics-settings:579
+msgid "Click '+ Add Fingerprint…' below to register a finger."
+msgstr "Fai clic su «+ Aggiungi impronta…» qui sotto per registrare un dito."
+
+#: usr/bin/pulsaros-biometrics-settings:589
+msgid "Enrolled and active for unlock and sudo"
+msgstr "Registrata e attiva per lo sblocco e sudo"
+
+#: usr/bin/pulsaros-biometrics-settings:594
+#: usr/bin/pulsaros-biometrics-settings:614
+msgid "Delete"
+msgstr "Elimina"
+
+#: usr/bin/pulsaros-biometrics-settings:610
+#, python-brace-format
+msgid "Delete {name}?"
+msgstr "Eliminare {name}?"
+
+#: usr/bin/pulsaros-biometrics-settings:611
+msgid "Are you sure you want to delete this fingerprint? You will no longer be able to use it with Fingerprint login."
+msgstr "Vuoi davvero eliminare questa impronta? Non potrai più usarla con l’accesso con impronta digitale."
+
+#: usr/bin/pulsaros-biometrics-settings:633
+msgid "Maximum fingerprints reached"
+msgstr "Numero massimo di impronte raggiunto"
+
+#: usr/bin/pulsaros-biometrics-settings:634
+msgid "You have already registered all 10 fingers."
+msgstr "Hai già registrato tutte e 10 le dita."
+
+#: usr/bin/pulsaros-biometrics-settings:636
+#: usr/bin/pulsaros-biometrics-settings:1306
+msgid "OK"
+msgstr "OK"
+
+#: usr/bin/pulsaros-biometrics-settings:644
+msgid "Choose Finger to Enroll"
+msgstr "Scegli il dito da registrare"
+
+#: usr/bin/pulsaros-biometrics-settings:645
+msgid "Select which finger you want to add to Fingerprint login:"
+msgstr "Seleziona il dito da aggiungere all’accesso con impronta digitale:"
+
+#: usr/bin/pulsaros-biometrics-settings:648
+msgid "Start Setup"
+msgstr "Avvia configurazione"
+
+#: usr/bin/pulsaros-biometrics-settings:660
+msgid "Finger:"
+msgstr "Dito:"
+
+#: usr/bin/pulsaros-biometrics-settings:697
+#: usr/bin/pulsaros-biometrics-settings:1105
+msgid "Live Presence & Face login Diagnostics"
+msgstr "Diagnostica in tempo reale di presenza e accesso con il volto"
+
+#: usr/bin/pulsaros-biometrics-settings:726
+msgid "Presence Detection Live Monitor"
+msgstr "Monitoraggio in tempo reale del rilevamento della presenza"
+
+#: usr/bin/pulsaros-biometrics-settings:727
+msgid "Real-time biometric camera & activity verification"
+msgstr "Verifica biometrica della fotocamera e dell’attività in tempo reale"
+
+#: usr/bin/pulsaros-biometrics-settings:734
+msgid "Pause / Resume polling"
+msgstr "Sospendi / riprendi il polling"
+
+#: usr/bin/pulsaros-biometrics-settings:752
+msgid "Current Presence Status"
+msgstr "Stato di presenza attuale"
+
+#: usr/bin/pulsaros-biometrics-settings:756
+msgid "Checking Hardware..."
+msgstr "Controllo dell’hardware…"
+
+#: usr/bin/pulsaros-biometrics-settings:757
+msgid "Initializing Gaze and Mutter sensors..."
+msgstr "Inizializzazione dei sensori Gaze e Mutter…"
+
+#: usr/bin/pulsaros-biometrics-settings:765
+msgid "Biometric & Session Telemetry"
+msgstr "Biometria e telemetria di sessione"
+
+#: usr/bin/pulsaros-biometrics-settings:770
+msgid "Face Recognition (Gaze Engine)"
+msgstr "Riconoscimento facciale (motore Gaze)"
+
+#: usr/bin/pulsaros-biometrics-settings:771
+msgid "Idle"
+msgstr "Inattivo"
+
+#: usr/bin/pulsaros-biometrics-settings:774
+msgid "Probe Now"
+msgstr "Verifica ora"
+
+#: usr/bin/pulsaros-biometrics-settings:782
+msgid "System User Activity (Mutter)"
+msgstr "Attività dell’utente di sistema (Mutter)"
+
+#: usr/bin/pulsaros-biometrics-settings:783
+msgid "Reading..."
+msgstr "Lettura…"
+
+#: usr/bin/pulsaros-biometrics-settings:790
+msgid "Auto-Lock Absence Countdown"
+msgstr "Conto alla rovescia del blocco per assenza"
+
+#: usr/bin/pulsaros-biometrics-settings:795
+msgid "Test Lock Screen"
+msgstr "Prova schermata di blocco"
+
+#: usr/bin/pulsaros-biometrics-settings:810
+msgid "Simulation Mode (Do not actually lock)"
+msgstr "Modalità simulazione (non bloccare davvero)"
+
+#: usr/bin/pulsaros-biometrics-settings:811
+msgid "Keeps monitoring and counting down, but logs lock action without activating screen saver"
+msgstr "Continua a monitorare e a contare alla rovescia, ma registra l’azione di blocco senza attivare il salvaschermo"
+
+#: usr/bin/pulsaros-biometrics-settings:819
+msgid "Live Event Log Stream"
+msgstr "Registro eventi in tempo reale"
+
+#: usr/bin/pulsaros-biometrics-settings:842
+msgid "Clear Logs"
+msgstr "Cancella registro"
+
+#: usr/bin/pulsaros-biometrics-settings:848
+msgid "Presence Diagnostics initialized. Target user: "
+msgstr "Diagnostica della presenza inizializzata. Utente di destinazione: "
+
+#: usr/bin/pulsaros-biometrics-settings:849
+msgid "Configured timeout: "
+msgstr "Timeout configurato: "
+
+#: usr/bin/pulsaros-biometrics-settings:857
+msgid "Simulation mode: "
+msgstr "Modalità simulazione: "
+
+#: usr/bin/pulsaros-biometrics-settings:863
+msgid "Telemetry resumed."
+msgstr "Telemetria ripresa."
+
+#: usr/bin/pulsaros-biometrics-settings:866
+msgid "Telemetry paused."
+msgstr "Telemetria in pausa."
+
+#: usr/bin/pulsaros-biometrics-settings:883
+msgid "Manually triggered lock screen session."
+msgstr "Sessione della schermata di blocco avviata manualmente."
+
+#: usr/bin/pulsaros-biometrics-settings:890
+msgid "Scanning camera for owner..."
+msgstr "Ricerca del proprietario con la fotocamera…"
+
+#: usr/bin/pulsaros-biometrics-settings:919
+msgid "Face Confirmed"
+msgstr "Volto confermato"
+
+#: usr/bin/pulsaros-biometrics-settings:922
+msgid "Owner face VERIFIED"
+msgstr "Volto del proprietario VERIFICATO"
+
+#: usr/bin/pulsaros-biometrics-settings:926
+msgid "Camera error:"
+msgstr "Errore della fotocamera:"
+
+#: usr/bin/pulsaros-biometrics-settings:930
+msgid "No face / mismatch"
+msgstr "Nessun volto / non corrispondente"
+
+#: usr/bin/pulsaros-biometrics-settings:933
+msgid "No owner face detected in frame"
+msgstr "Nessun volto del proprietario rilevato nell’inquadratura"
+
+#: usr/bin/pulsaros-biometrics-settings:946
+msgid "Active User"
+msgstr "Utente attivo"
+
+#: usr/bin/pulsaros-biometrics-settings:946
+msgid "ago"
+msgstr "fa"
+
+#: usr/bin/pulsaros-biometrics-settings:950
+msgid "Physical input detected. Absence timer reset to 0."
+msgstr "Input fisico rilevato. Timer di assenza azzerato."
+
+#: usr/bin/pulsaros-biometrics-settings:955
+msgid "No keyboard/mouse activity for"
+msgstr "Nessuna attività di tastiera/mouse da"
+
+#: usr/bin/pulsaros-biometrics-settings:969
+msgid "● User Present"
+msgstr "● Utente presente"
+
+#: usr/bin/pulsaros-biometrics-settings:971
+msgid "User activity or face confirmed within the last 4 seconds"
+msgstr "Attività dell’utente o volto confermato negli ultimi 4 secondi"
+
+#: usr/bin/pulsaros-biometrics-settings:974
+msgid "Safe"
+msgstr "Sicuro"
+
+#: usr/bin/pulsaros-biometrics-settings:982
+msgid "remaining"
+msgstr "rimanenti"
+
+#: usr/bin/pulsaros-biometrics-settings:986
+msgid "⚠ Absence Countdown Running"
+msgstr "⚠ Conto alla rovescia di assenza in corso"
+
+#: usr/bin/pulsaros-biometrics-settings:988
+msgid "No owner face or input detected. Screen locks in"
+msgstr "Nessun volto del proprietario né input rilevato. Il blocco dello schermo avverrà tra"
+
+#: usr/bin/pulsaros-biometrics-settings:991
+msgid "🔒 Auto-Lock Triggered!"
+msgstr "🔒 Blocco automatico attivato!"
+
+#: usr/bin/pulsaros-biometrics-settings:993
+msgid "Absence threshold reached."
+msgstr "Soglia di assenza raggiunta."
+
+#: usr/bin/pulsaros-biometrics-settings:996
+msgid "[SIMULATION] Threshold reached: Screen lock command dispatched (Simulated)"
+msgstr "[SIMULATION] Soglia raggiunta: comando di blocco schermo inviato (simulato)"
+
+#: usr/bin/pulsaros-biometrics-settings:999
+msgid "[REAL LOCK] Threshold reached: Executing loginctl lock-session..."
+msgstr "[REAL LOCK] Soglia raggiunta: esecuzione di loginctl lock-session…"
+
+#: usr/bin/pulsaros-biometrics-settings:1012
+msgid "Fingerprint & Face login"
+msgstr "Accesso con impronta e con il volto"
+
+#: usr/bin/pulsaros-biometrics-settings:1018
+msgid "Biometrics & Security"
+msgstr "Biometria e sicurezza"
+
+#: usr/bin/pulsaros-biometrics-settings:1025
+msgid "Use your fingerprint to log in, unlock your screen, and authorize system actions."
+msgstr "Usa la tua impronta per accedere, sbloccare lo schermo e autorizzare azioni di sistema."
+
+#: usr/bin/pulsaros-biometrics-settings:1029
+msgid "Use Fingerprint login"
+msgstr "Usa l’accesso con impronta digitale"
+
+#: usr/bin/pulsaros-biometrics-settings:1030
+#: usr/bin/pulsaros-biometrics-settings:1215
+msgid "Log in and authorize actions with your fingerprint"
+msgstr "Accedi e autorizza azioni con la tua impronta"
+
+#: usr/bin/pulsaros-biometrics-settings:1036
+msgid "Checking fingerprint reader..."
+msgstr "Controllo del lettore di impronte…"
+
+#: usr/bin/pulsaros-biometrics-settings:1044
+msgid "Manage Fingerprints…"
+msgstr "Gestisci impronte…"
+
+#: usr/bin/pulsaros-biometrics-settings:1052
+msgid "Face login (Facial Recognition)"
+msgstr "Accesso con il volto (riconoscimento facciale)"
+
+#: usr/bin/pulsaros-biometrics-settings:1053
+msgid "Unlock Pulsar OS and authorize system commands using Gaze facial recognition."
+msgstr "Sblocca Pulsar OS e autorizza i comandi di sistema con il riconoscimento facciale di Gaze."
+
+#: usr/bin/pulsaros-biometrics-settings:1057
+msgid "Use Face login"
+msgstr "Usa l’accesso con il volto"
+
+#: usr/bin/pulsaros-biometrics-settings:1058
+#: usr/bin/pulsaros-biometrics-settings:1251
+msgid "Log in and authorize actions with facial recognition"
+msgstr "Accedi e autorizza azioni con il riconoscimento facciale"
+
+#: usr/bin/pulsaros-biometrics-settings:1063
+msgid "Face Profiles"
+msgstr "Profili del volto"
+
+#: usr/bin/pulsaros-biometrics-settings:1064
+msgid "Checking camera..."
+msgstr "Controllo della fotocamera…"
+
+#: usr/bin/pulsaros-biometrics-settings:1072
+#: usr/bin/pulsaros-biometrics-settings:1259
+msgid "Manage Faces…"
+msgstr "Gestisci volti…"
+
+#: usr/bin/pulsaros-biometrics-settings:1080
+msgid "Presence Detection"
+msgstr "Rilevamento della presenza"
+
+#: usr/bin/pulsaros-biometrics-settings:1081
+msgid "Automatically locks your computer when it detects you have walked away from the screen."
+msgstr "Blocca automaticamente il computer quando rileva che ti sei allontanato dallo schermo."
+
+#: usr/bin/pulsaros-biometrics-settings:1085
+msgid "Auto-lock on absence"
+msgstr "Blocco automatico per assenza"
+
+#: usr/bin/pulsaros-biometrics-settings:1086
+msgid "Lock the screen and turn off displays when not in front of the camera"
+msgstr "Blocca lo schermo e spegni i display quando non sei davanti alla fotocamera"
+
+#: usr/bin/pulsaros-biometrics-settings:1091
+msgid "Lock timeout"
+msgstr "Timeout di blocco"
+
+#: usr/bin/pulsaros-biometrics-settings:1092
+msgid "Time without detecting presence before locking"
+msgstr "Tempo senza rilevare presenza prima del blocco"
+
+#: usr/bin/pulsaros-biometrics-settings:1094
+msgid "15 seconds (High security)"
+msgstr "15 secondi (sicurezza elevata)"
+
+#: usr/bin/pulsaros-biometrics-settings:1095
+msgid "30 seconds (Recommended)"
+msgstr "30 secondi (consigliato)"
+
+#: usr/bin/pulsaros-biometrics-settings:1096
+msgid "1 minute"
+msgstr "1 minuto"
+
+#: usr/bin/pulsaros-biometrics-settings:1097
+msgid "2 minutes"
+msgstr "2 minuti"
+
+#: usr/bin/pulsaros-biometrics-settings:1106
+msgid "Inspect real-time camera recognition, Mutter idle status, and countdown"
+msgstr "Controlla il riconoscimento della fotocamera in tempo reale, lo stato di inattività di Mutter e il conto alla rovescia"
+
+#: usr/bin/pulsaros-biometrics-settings:1107
+msgid "Open Monitor…"
+msgstr "Apri monitor…"
+
+#: usr/bin/pulsaros-biometrics-settings:1116
+msgid "Security & Privacy"
+msgstr "Sicurezza e privacy"
+
+#: usr/bin/pulsaros-biometrics-settings:1120
+msgid "100% on-device local processing"
+msgstr "Elaborazione locale al 100% sul dispositivo"
+
+#: usr/bin/pulsaros-biometrics-settings:1121
+msgid "Your biometric data and camera stream are analyzed exclusively on your hardware. No images or telemetry are ever sent to external servers."
+msgstr "I tuoi dati biometrici e il flusso della fotocamera vengono analizzati esclusivamente sul tuo hardware. Nessuna immagine o telemetria viene mai inviata a server esterni."
+
+#: usr/bin/pulsaros-biometrics-settings:1208
+msgid "No fingerprint reader detected"
+msgstr "Nessun lettore di impronte rilevato"
+
+#: usr/bin/pulsaros-biometrics-settings:1210
+msgid "No fingerprint reader detected on this computer."
+msgstr "Nessun lettore di impronte rilevato su questo computer."
+
+#: usr/bin/pulsaros-biometrics-settings:1222
+msgid "Reader ready, but no fingerprints enrolled yet."
+msgstr "Lettore pronto, ma nessuna impronta ancora registrata."
+
+#: usr/bin/pulsaros-biometrics-settings:1223
+msgid "Set Up…"
+msgstr "Configura…"
+
+#: usr/bin/pulsaros-biometrics-settings:1225
+#, python-brace-format
+msgid "{count} fingerprint registered and ready"
+msgid_plural "{count} fingerprints registered and ready"
+msgstr[0] "{count} impronta registrata e pronta"
+msgstr[1] "{count} impronte registrate e pronte"
+
+#: usr/bin/pulsaros-biometrics-settings:1226
+msgid "Manage…"
+msgstr "Gestisci…"
+
+#: usr/bin/pulsaros-biometrics-settings:1253
+msgid "Set up your face first to turn on Face login"
+msgstr "Configura prima il tuo volto per attivare l’accesso con il volto"
+
+#: usr/bin/pulsaros-biometrics-settings:1258
+msgid "Face login active with enrolled facial profile."
+msgstr "Accesso con il volto attivo con il profilo del volto registrato."
+
+#: usr/bin/pulsaros-biometrics-settings:1261
+msgid "Camera ready, but no face profile enrolled yet."
+msgstr "Fotocamera pronta, ma nessun profilo del volto ancora registrato."
+
+#: usr/bin/pulsaros-biometrics-settings:1262
+msgid "Set Up Face login…"
+msgstr "Configura l’accesso con il volto…"
+
+#: usr/bin/pulsaros-biometrics-settings:1286
+msgid "The Gaze interface (gaze-gui) is not installed. Install the gaze-gui package to set up Face login."
+msgstr "L’interfaccia di Gaze (gaze-gui) non è installata. Installa il pacchetto gaze-gui per configurare l’accesso con il volto."
+
+#: usr/bin/pulsaros-biometrics-settings:1298
+msgid "Gaze closed unexpectedly."
+msgstr "Gaze si è chiuso inaspettatamente."
+
+#: usr/bin/pulsaros-biometrics-settings:1305
+msgid "Gaze could not be opened"
+msgstr "Impossibile aprire Gaze"
