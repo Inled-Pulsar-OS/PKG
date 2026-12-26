@@ -82,6 +82,15 @@ uikit_embed(uikit
   ${PROJECT_SOURCE_DIR}/shaders/blur_down.frag
   ${PROJECT_SOURCE_DIR}/shaders/blur_up.frag
   ${PROJECT_SOURCE_DIR}/assets/fonts/InterVariable.ttf
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/close.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/close-hover.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/close-backdrop.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/minimize.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/minimize-hover.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/minimize-backdrop.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/maximize.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/maximize-hover.png
+  ${PROJECT_SOURCE_DIR}/assets/traffic-lights/maximize-backdrop.png
 )
 
 if(UIKIT_VULKAN)

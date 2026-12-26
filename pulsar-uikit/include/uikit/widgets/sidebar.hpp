@@ -77,8 +77,12 @@ public:
     /// Highlights (or clears, with `active=false`) the insertion line for an external drop.
     void setDropHint(const std::string& beforeId, bool active = true);
     void setSelectionStyle(SidebarSelectionStyle s);
-    /// Optional widget shown above the list (search field, account card).
+    void setRowHeight(float points) { m_rowHeight = points; invalidateLayout(); }
+    /// Optional pinned widget shown above the list (search field). It stays fixed while the list scrolls
+    /// and is painted over the scrolling content so glass controls blur what passes behind them.
     void setHeader(std::shared_ptr<Widget> header);
+    /// Optional widget that scrolls with the list (account card) and dissolves under the pinned header.
+    void setScrollingHeader(std::shared_ptr<Widget> header);
     [[nodiscard]] std::string itemIdAt(Point p) const;
 
     Size measureContent(Size available) override;
@@ -96,7 +100,10 @@ public:
 
 private:
     [[nodiscard]] float rowHeight(const SidebarItem& item) const;
+    [[nodiscard]] float pinnedTop() const;
+    [[nodiscard]] float pinnedBottom() const;
     [[nodiscard]] float listTop() const;
+    void layoutScrollingHeader();
     [[nodiscard]] float contentHeight() const;
     [[nodiscard]] int rowAt(Point p) const;
     [[nodiscard]] Rect rowRect(int index) const;
@@ -111,6 +118,7 @@ private:
 
     std::vector<SidebarItem> m_items;
     std::string m_selection;
+    float m_rowHeight = 0;
     std::function<void(const std::string&)> m_onSelect;
     std::function<void(const std::string&)> m_onAction;
     std::function<void(const std::string&, Point)> m_onContextMenu;
@@ -128,6 +136,8 @@ private:
     std::string m_externalInsertionId;
     bool m_externalInsertion = false;
     std::shared_ptr<Widget> m_header;
+    std::shared_ptr<Widget> m_scrollingHeader;
+    float m_scrollingHeaderHeight = 0;
     int m_hovered = -1;
     int m_pressed = -1;
     bool m_actionHovered = false;
@@ -152,7 +162,9 @@ public:
         return apply([&](SidebarView& n) { n.setOnContextMenu(std::move(fn)); });
     }
     Sidebar& selectionStyle(SidebarSelectionStyle s) { return apply([&](SidebarView& n) { n.setSelectionStyle(s); }); }
+    Sidebar& rowHeight(float points) { return apply([&](SidebarView& n) { n.setRowHeight(points); }); }
     Sidebar& header(const Element& e) { return apply([&](SidebarView& n) { n.setHeader(e.widget()); }); }
+    Sidebar& scrollingHeader(const Element& e) { return apply([&](SidebarView& n) { n.setScrollingHeader(e.widget()); }); }
     void select(const std::string& id) { m_node->setSelection(id, true); }
     void setItems(std::vector<SidebarItem> items) { m_node->setItems(std::move(items)); }
     [[nodiscard]] const std::string& selected() const { return m_node->selection(); }

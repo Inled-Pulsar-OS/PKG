@@ -7,6 +7,7 @@
 
 #include "uikit/color.hpp"
 #include "uikit/geometry.hpp"
+#include "uikit/jelly_spring.hpp"
 #include "uikit/theme.hpp"
 #include "rhi/rhi.hpp"
 
@@ -35,9 +36,15 @@ public:
     // --- primitives (points) -------------------------------------------------------------
     void fillRoundedRect(const Rect& r, const CornerRadii& radii, const Color& fill,
                          const Color& border = Color::transparent(), float borderWidth = 0);
+    /// Rounded rect under an affine transform (jelly deformation); radii stay circular in local space.
+    void fillRoundedRectAffine(const Rect& r, const CornerRadii& radii, const Color& fill, const Color& border,
+                               float borderWidth, const Affine2D& xf);
     /// Stroke outside or inside the shape edge: `inset` < 0 draws the stroke outside (focus rings).
     void strokeRoundedRect(const Rect& r, const CornerRadii& radii, const Color& color, float width);
     void fillGradient(const Rect& r, const CornerRadii& radii, const Color& from, const Color& to, Point p0, Point p1);
+    /// Gradient under an affine transform; p0/p1 are in local coordinates and warp with the shape.
+    void fillGradientAffine(const Rect& r, const CornerRadii& radii, const Color& from, const Color& to, Point p0,
+                            Point p1, const Affine2D& xf);
     void shadow(const Rect& r, float radius, const Color& color, float blur, Vec2 offset = {}, float spread = 0,
                 bool exterior = false);
     void line(Point a, Point b, const Color& color, float width);
@@ -46,6 +53,8 @@ public:
     /// Arc around `center`; angles in radians, 0 = +x, positive sweep is clockwise on screen.
     void arc(Point center, float radius, float startAngle, float sweep, const Color& color, float width);
     void image(const Rect& r, rhi::Texture* texture, const Rect& uv, const CornerRadii& radii, float opacity);
+    /// Image drawn under an affine transform (jelly deformation); uv is the sampled texture rect.
+    void imageAffine(const Rect& r, rhi::Texture* texture, const Rect& uv, const Affine2D& xf, float opacity);
     /// YUV frame: tex[0] = Y, tex[1] = UV (NV12) or U, tex[2] = V (I420) or 0. `matrix`: 0 = BT.601,
     /// 1 = BT.709, 2 = BT.2020.
     void video(const Rect& r, rhi::Texture* const (&tex)[3], bool planar, int matrix, bool fullRange,
@@ -63,6 +72,9 @@ public:
     [[nodiscard]] Rect currentClip() const;  // points
     void pushOpacity(float opacity);
     void popOpacity();
+    /// Vertical dissolve for everything drawn until popFade(): invisible at `top`, opaque at `bottom`.
+    void pushFade(float top, float bottom);
+    void popFade();
 
     [[nodiscard]] int drawCallsLastFrame() const { return m_drawCallsLast; }
     /// Submits queued primitives if the current batch samples `texture` (before it is modified).
@@ -113,6 +125,7 @@ private:
     rhi::Texture* m_batchTexture = nullptr;
     std::vector<Clip> m_clips;
     std::vector<float> m_opacity;
+    std::vector<std::pair<float, float>> m_fade;
     int m_width = 0;
     int m_height = 0;
     float m_scale = 1;

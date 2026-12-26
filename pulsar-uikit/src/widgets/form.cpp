@@ -12,16 +12,18 @@ FormCardView::FormCardView() : StackView(Axis::Vertical) {
 
 void FormCardView::draw(Painter& p) {
     const Theme& t = theme();
-    const auto& c = t.colors;
     const Rect r = frame();
     const float radius = 12;
-    Color fill = t.isDark() ? Color::white(0.05f) : Color::black(0.028f);
-    p.fillRoundedRect(r, radius, fill, c.separator.multipliedAlpha(0.6f), 0.5f);
+    // macOS 27 grouped cards: crisp white panes on the grouped grey page (dark: raised #2C2C2E),
+    // with a soft shadow and a nearly invisible hairline edge instead of a grey outline.
+    if (!t.isDark()) p.drawShadow(r, radius, Color::black(0.045f), 7.0f, {0, 2});
+    p.fillRoundedRect(r, radius, t.colors.cardBackground, t.isDark() ? Color::white(0.06f) : Color::black(0.05f), 0.5f);
     const auto& rows = children();
     const float px = 1.0f / p.scale();
     for (size_t i = 0; i + 1 < rows.size(); ++i) {
         Rect a = rows[i]->frame();
-        p.fillRect({a.x + 12, p.snap(a.bottom() - px * 0.5f), a.width - 24, px}, c.separator);
+        p.fillRect({a.x + 16, p.snap(a.bottom() - px * 0.5f), a.width - 32, px},
+                   t.isDark() ? Color::white(0.08f) : Color::black(0.06f));
     }
     paintChildren(p);
 }
@@ -30,8 +32,8 @@ FormRow::FormRow(std::string title, const Element& control, std::string subtitle
     : WidgetHandle(std::make_shared<StackView>(Axis::Horizontal)) {
     m_node->setAlignment(Alignment::Leading);
     m_node->setSpacing(12);
-    m_node->setPadding(Insets(7, 12));
-    m_node->setMinSize(std::nullopt, 38);
+    m_node->setPadding(Insets(10, 16));
+    m_node->setMinSize(std::nullopt, 40);
     if (subtitle.empty()) {
         m_node->addChild(Label(std::move(title)).node());
     } else {
@@ -45,8 +47,8 @@ FormRow::FormRow(std::string title, const Element& control, std::string subtitle
 }
 
 FormRow::FormRow(const Element& content) : WidgetHandle(std::make_shared<StackView>(Axis::Horizontal)) {
-    m_node->setPadding(Insets(7, 12));
-    m_node->setMinSize(std::nullopt, 38);
+    m_node->setPadding(Insets(10, 16));
+    m_node->setMinSize(std::nullopt, 40);
     m_node->setAlignment(Alignment::Leading);
     if (content.widget()) {
         content.widget()->setMaxSize(kInfinity, std::nullopt);

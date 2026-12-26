@@ -99,6 +99,8 @@ struct ThemeColors {
 
     Color windowBackground;
     Color contentBackground;       ///< lists, scrolling content
+    Color groupedBackground;       ///< Settings-style grouped pages behind cards
+    Color cardBackground;          ///< grouped cards (FormCardView, hero cards)
     Color controlBackground;       ///< text fields
     Color control;                 ///< push button face
     Color controlHover;
@@ -133,24 +135,24 @@ struct ThemeColors {
 struct ThemeMetrics {
     float windowRadius = 16;
     float titlebarHeight = 52;     ///< unified title bar / toolbar height
-    float trafficLightSize = 14;   ///< NextKDE circle diameter in logical pixels
-    float trafficLightSpacing = 14;         ///< edge-to-edge gap; 28pt centre-to-centre pitch
-    float trafficLightBorderWidth = 0.75f;  ///< centred on the circle, like NextKDE's decoration
-    float trafficLightInset = 24;           ///< from the left window edge (clear of the sidebar panel's corner)
+    float trafficLightSize = 15;   ///< Liquid Glass bead diameter in logical pixels
+    float trafficLightSpacing = 8;          ///< edge-to-edge gap; 23pt centre-to-centre pitch (GTK margin 4px)
+    float trafficLightBorderWidth = 0.5f;   ///< hairline outline around each light
+    float trafficLightInset = 24;           ///< from the left window edge (first centre at x = 26)
 
-    float controlHeight = 24;
-    float controlRadius = 7;
+    float controlHeight = 26;
+    float controlRadius = 8;
     float largeControlHeight = 30;
     float controlPaddingH = 12;
     float smallRadius = 5;
     float focusRingWidth = 3;
     float borderWidth = 0.5f;
 
-    float sidebarWidth = 220;
-    float sidebarInset = 8;        ///< gap between the floating sidebar and the window edge
-    float sidebarRadius = 12;
+    float sidebarWidth = 232;
+    float sidebarInset = 0;        ///< macOS 27: sidebar flush against the window edge
+    float sidebarRadius = 0;
     float rowHeight = 28;
-    float rowRadius = 8;
+    float rowRadius = 10;
 
     float menuRadius = 10;
     float menuItemHeight = 24;
@@ -160,12 +162,12 @@ struct ThemeMetrics {
     float spacing = 12;
     float spacingLarge = 20;
 
-    float toggleWidth = 40;
-    float toggleHeight = 22;
+    float toggleWidth = 42;
+    float toggleHeight = 18;
     float checkboxSize = 15;
-    float sliderTrackHeight = 4;
-    float sliderKnobWidth = 22;
-    float sliderKnobHeight = 16;
+    float sliderTrackHeight = 5;
+    float sliderKnobWidth = 22;   ///< compact rest handle squircle
+    float sliderKnobHeight = 18;
     float scrollbarWidth = 7;
 
     float animationFast = 0.15f;   ///< seconds

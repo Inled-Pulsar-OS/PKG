@@ -304,4 +304,181 @@ void ToolbarGroupView::draw(Painter& p) {
     paintChildren(p);
 }
 
+namespace {
+// Reference (Settings About @2x): a ~2:1 capsule, 72 x 36pt, with 8.4 x 14pt chevrons (2.2pt
+// round-capped strokes) centred at 25% / 75% of the width and a 1 x 20pt divider in the middle.
+constexpr float kNavPillWidth = 72.0f;
+constexpr float kNavPillSingleWidth = 38.0f;
+constexpr float kNavPillHeight = 36.0f;
+constexpr float kNavChevronHalfH = 7.0f;
+constexpr float kNavChevronHalfW = 4.2f;
+constexpr float kNavChevronStroke = 2.2f;
+
+/// Two round-capped strokes: bold like the macOS 27 toolbar chevrons (the SF glyph is too thin).
+void paintChevron(Painter& p, Point center, bool left, const Color& color) {
+    const float dir = left ? -1.0f : 1.0f;
+    const Point tip{center.x + dir * kNavChevronHalfW, center.y};
+    const Point top{center.x - dir * kNavChevronHalfW, center.y - kNavChevronHalfH};
+    const Point bottom{center.x - dir * kNavChevronHalfW, center.y + kNavChevronHalfH};
+    p.drawLine(tip, top, color, kNavChevronStroke);
+    p.drawLine(tip, bottom, color, kNavChevronStroke);
+}
+}  // namespace
+
+NavPillView::NavPillView() {
+    setTooltip("");
+}
+
+void NavPillView::setBackEnabled(bool enabled) {
+    if (m_backEnabled == enabled) return;
+    m_backEnabled = enabled;
+    if (!enabled && m_hoverHalf == 0) m_hoverHalf = -1;
+    if (!enabled && m_pressedHalf == 0) m_pressedHalf = -1;
+    invalidate();
+}
+
+void NavPillView::setForwardEnabled(bool enabled) {
+    if (m_forwardEnabled == enabled) return;
+    m_forwardEnabled = enabled;
+    if (!enabled && m_hoverHalf == 1) m_hoverHalf = -1;
+    if (!enabled && m_pressedHalf == 1) m_pressedHalf = -1;
+    invalidate();
+}
+
+void NavPillView::setForwardVisible(bool visible) {
+    if (m_showForward == visible) return;
+    m_showForward = visible;
+    m_hoverHalf = m_pressedHalf = -1;
+    invalidateLayout();
+}
+
+Size NavPillView::measureContent(Size /*available*/) {
+    return {m_showForward ? kNavPillWidth : kNavPillSingleWidth, kNavPillHeight};
+}
+
+Rect NavPillView::halfRect(int index) const {
+    const Rect r = frame();
+    if (!m_showForward) return r;
+    const float half = r.width * 0.5f;
+    return {index == 0 ? r.x : r.x + half, r.y, half, r.height};
+}
+
+int NavPillView::halfAt(Point p) const {
+    const Rect r = frame();
+    if (!r.contains(p)) return -1;
+    if (!m_showForward) return 0;
+    return p.x < r.center().x ? 0 : 1;
+}
+
+void NavPillView::activate(int half) {
+    if (half == 0 && m_backEnabled && onBack) onBack();
+    else if (half == 1 && m_showForward && m_forwardEnabled && onForward) onForward();
+}
+
+void NavPillView::focusRingShape(Rect& rect, CornerRadii& radii) const {
+    rect = frame();
+    radii = CornerRadii(rect.height * 0.5f);
+}
+
+void NavPillView::draw(Painter& p) {
+    const Theme& t = theme();
+    const auto& c = t.colors;
+    const Rect r = frame();
+    const float radius = r.height * 0.5f;
+    MaterialStyle glass = t.material(Material::Glass);
+    // Soft floating capsule: nearly invisible hairline shadow, no dark outline, clear translucent body.
+    glass.shadowOpacity *= 0.45f;
+    glass.shadowBlur = 10;
+    glass.shadowOffsetY = 2;
+    glass.border = t.isDark() ? Color::white(0.07f) : Color::black(0.035f);
+    glass.adaptive = 0.20f;
+    glass.legibleLow = t.isDark() ? 0.0f : 0.42f;
+    glass.tint = t.isDark() ? Color::white(0.07f) : Color::white(0.09f);
+    glass.interaction = std::clamp(m_pressedHalf >= 0 ? 0.4f : m_hoverHalf >= 0 ? 0.25f : 0.0f, 0.0f, 1.0f);
+    p.drawMaterial(r, radius, glass);
+    // Subtle top inner highlight so the capsule edge catches light without a rigid border.
+    p.pushClip({r.x, r.y, r.width, r.height * 0.5f});
+    p.strokeRoundedRect(r.inset(0.5f), radius - 0.5f, Color::white(t.isDark() ? 0.12f : 0.60f), 0.7f);
+    p.popClip();
+    const int wash = m_pressedHalf >= 0 ? m_pressedHalf : m_hoverHalf;
+    if (wash >= 0) {
+        const Rect h = halfRect(wash).inset(3.0f, 2.0f);
+        p.fillRoundedRect(h, h.height * 0.5f, c.hover.multipliedAlpha(m_pressedHalf >= 0 ? 1.6f : 0.9f));
+    }
+    // Active chevrons are dark ink; disabled ones stay a muted grey (the forward arrow at rest).
+    const Color disabledInk = c.tertiaryLabel.mix(c.secondaryLabel, 0.55f);
+    if (m_showForward) {
+        const float px = 1.0f / p.scale();
+        const float x = p.snap(r.center().x - px * 0.5f);
+        // Short floating divider in the middle, light and well clear of the capsule edges.
+        p.fillRoundedRect({x, r.center().y - 5.5f, px, 11.0f}, px * 0.5f,
+                          t.isDark() ? Color::white(0.14f) : Color::black(0.10f));
+        paintChevron(p, {r.x + r.width * 0.25f, r.center().y}, true, m_backEnabled ? c.label : disabledInk);
+        paintChevron(p, {r.x + r.width * 0.75f, r.center().y}, false, m_forwardEnabled ? c.label : disabledInk);
+    } else {
+        paintChevron(p, r.center(), true, m_backEnabled ? c.label : disabledInk);
+    }
+}
+
+void NavPillView::onHoverChanged(bool hovered) {
+    ControlView::onHoverChanged(hovered);
+    if (!hovered) {
+        m_hoverHalf = -1;
+        m_pressedHalf = -1;
+    }
+    invalidate();
+}
+
+bool NavPillView::onPointerDown(const PointerEvent& e) {
+    if (e.button != MouseButton::Left) return false;
+    const int half = halfAt(e.position);
+    if (half < 0) return false;
+    m_pressedHalf = half;
+    m_hoverHalf = half;
+    invalidate();
+    return true;
+}
+
+void NavPillView::onPointerMove(const PointerEvent& e) {
+    const int half = halfAt(e.position);
+    const int hover = half >= 0 ? half : (m_pressedHalf >= 0 ? m_pressedHalf : -1);
+    if (m_pressedHalf >= 0) m_pressedHalf = half;
+    if (hover != m_hoverHalf) {
+        m_hoverHalf = hover;
+        invalidate();
+    }
+}
+
+void NavPillView::onPointerUp(const PointerEvent& e) {
+    const int pressed = m_pressedHalf;
+    const int half = halfAt(e.position);
+    m_pressedHalf = -1;
+    if (pressed >= 0 && half == pressed) activate(half);
+    invalidate();
+}
+
+void NavPillView::onPointerLeave() {
+    if (m_hoverHalf >= 0) {
+        m_hoverHalf = -1;
+        invalidate();
+    }
+}
+
+bool NavPillView::onKeyDown(const KeyEvent& e) {
+    if (e.key == Key::Left && m_backEnabled) {
+        if (onBack) onBack();
+        return true;
+    }
+    if (e.key == Key::Right && m_showForward && m_forwardEnabled) {
+        if (onForward) onForward();
+        return true;
+    }
+    if (e.key == Key::Space || e.key == Key::Enter) {
+        if (m_backEnabled) activate(0);
+        else if (m_forwardEnabled) activate(1);
+        return true;
+    }
+    return false;
+}
+
 }  // namespace uikit

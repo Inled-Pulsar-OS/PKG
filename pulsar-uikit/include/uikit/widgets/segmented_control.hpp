@@ -41,6 +41,9 @@ private:
     int m_pressedSegment = -1;
     int m_hoverSegment = -1;
     Animated<float> m_knob;  // fractional segment index
+    float m_lastK = 0.0f;
+    double m_lastT = 0.0;
+    float m_stretch = 0.0f;
     std::function<void(int)> m_onChange;
 };
 

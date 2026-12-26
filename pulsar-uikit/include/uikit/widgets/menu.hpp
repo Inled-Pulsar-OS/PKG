@@ -123,6 +123,7 @@ public:
     void setItems(std::vector<MenuItem> items) { m_items = std::move(items); }
     void setBorderless(bool b);
     void setIcon(Icon icon);
+    void setChevron(bool show);
     void open();
 
     Size measureContent(Size available) override;
@@ -135,6 +136,7 @@ private:
     Icon m_icon = Icon::None;
     std::vector<MenuItem> m_items;
     bool m_borderless = false;
+    bool m_chevron = true;
     std::shared_ptr<MenuView> m_menu;
 };
 
@@ -167,6 +169,7 @@ public:
         : WidgetHandle(std::make_shared<MenuButtonView>(std::move(title), std::move(items))) {}
     Menu& borderless(bool b = true) { return apply([&](MenuButtonView& n) { n.setBorderless(b); }); }
     Menu& icon(Icon i) { return apply([&](MenuButtonView& n) { n.setIcon(i); }); }
+    Menu& chevron(bool show) { return apply([&](MenuButtonView& n) { n.setChevron(show); }); }
     void setItems(std::vector<MenuItem> items) { m_node->setItems(std::move(items)); }
 };
 

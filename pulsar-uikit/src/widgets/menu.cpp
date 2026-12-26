@@ -19,15 +19,19 @@ constexpr float kColumn = 18;
 constexpr float kDetailGap = 8;  // space between a title and its detail ("推荐")
 constexpr float kSubmenuWidth = 13;  // room for the submenu chevron
 
-/// Shared bezel for pop-up / pull-down buttons (matches ButtonStyle::Default).
+/// Shared bezel for pop-up / pull-down buttons (matches ButtonStyle::Default): soft translucent fill,
+/// hairline outer shadow and a faint top inner highlight instead of a hard border.
 void drawBezel(Painter& p, const Rect& r, float hover, float press) {
     const Theme& t = theme();
-    const auto& c = t.colors;
+    const bool dark = t.isDark();
     const float radius = r.height * 0.5f;
-    Color fill = t.isDark() ? c.control.mix(c.controlHover, hover) : c.control;
-    fill = fill.mix(c.controlPressed, press);
-    if (!t.isDark()) p.drawShadow(r, radius, c.controlShadow, 2.0f, {0, 0.5f});
-    p.fillRoundedRect(r, radius, fill, c.controlBorder, 0.5f);
+    Color fill = dark ? Color::white(0.10f).mix(Color::white(0.16f), hover).mix(Color::white(0.22f), press)
+                      : Color::black(0.055f).mix(Color::black(0.075f), hover).mix(Color::black(0.11f), press);
+    if (!dark) p.drawShadow(r, radius, Color::black(0.06f), 2.0f, {0, 1});
+    p.fillRoundedRect(r, radius, fill, dark ? Color::white(0.06f) : Color::black(0.05f), 0.5f);
+    p.pushClip({r.x, r.y, r.width, r.height * 0.5f});
+    p.strokeRoundedRect(r.inset(0.5f), radius - 0.5f, Color::white(dark ? 0.10f : 0.55f), 0.7f);
+    p.popClip();
 }
 }  // namespace
 
@@ -318,6 +322,12 @@ void MenuButtonView::setIcon(Icon icon) {
     invalidateLayout();
 }
 
+void MenuButtonView::setChevron(bool show) {
+    if (m_chevron == show) return;
+    m_chevron = show;
+    invalidateLayout();
+}
+
 void MenuButtonView::open() {
     if (!host()) return;
     if (!m_menu) m_menu = std::make_shared<MenuView>(m_items);
@@ -330,7 +340,13 @@ void MenuButtonView::open() {
 
 Size MenuButtonView::measureContent(Size /*available*/) {
     const Font f = theme().font(TextStyle::Body);
-    float w = std::ceil(render::measureText(m_title, f)) + theme().metrics.controlPaddingH * 2 + 14;
+    if (m_title.empty()) {
+        // Compact icon-only menu button (toolbar pills): 30pt like its icon-button neighbours, or
+        // icon + chevron when the chevron is shown.
+        float w = 16.0f + (m_icon != Icon::None ? 14.0f : 0.0f) + (m_chevron ? 13.0f : 0.0f);
+        return {w, controlHeight()};
+    }
+    float w = std::ceil(render::measureText(m_title, f)) + theme().metrics.controlPaddingH * 2 + (m_chevron ? 14 : 0);
     if (m_icon != Icon::None) w += 19;
     return {w, controlHeight()};
 }
@@ -349,14 +365,26 @@ void MenuButtonView::draw(Painter& p) {
         drawBezel(p, r, hover, press);
     }
     const Font f = t.font(TextStyle::Body);
+    if (m_title.empty()) {
+        const float contentW = (m_icon != Icon::None ? 14.0f : 0.0f) + (m_chevron ? 13.0f : 0.0f);
+        float x = r.center().x - contentW * 0.5f;
+        if (m_icon != Icon::None) {
+            p.drawIcon(m_icon, {x, r.center().y - 7, 14, 14}, c.label);
+            x += 14.0f;
+        }
+        if (m_chevron)
+            p.drawIcon(Icon::ChevronDown, {x + 4.0f, r.center().y - 4.5f, 9, 9}, c.secondaryLabel, 1.3f);
+        return;
+    }
     float x = r.x + t.metrics.controlPaddingH;
     if (m_icon != Icon::None) {
         p.drawIcon(m_icon, {x, r.center().y - 7, 14, 14}, c.label);
         x += 19;
     }
     p.drawText(m_title, {x, r.y, r.width, r.height}, f, foreground().value_or(c.label));
-    p.drawIcon(Icon::ChevronDown, {r.right() - t.metrics.controlPaddingH - 8, r.center().y - 4.5f, 9, 9},
-               c.secondaryLabel, 1.3f);
+    if (m_chevron)
+        p.drawIcon(Icon::ChevronDown, {r.right() - t.metrics.controlPaddingH - 8, r.center().y - 4.5f, 9, 9},
+                   c.secondaryLabel, 1.3f);
 }
 
 bool MenuButtonView::onPointerDown(const PointerEvent& e) {
@@ -418,8 +446,24 @@ Size PickerView::measureContent(Size /*available*/) {
     const Font f = theme().font(TextStyle::Body);
     float w = 0;
     for (const auto& o : m_options) w = std::max(w, render::measureText(o, f));
-    return {std::ceil(w) + theme().metrics.controlPaddingH * 2 + 18, controlHeight()};
+    return {std::ceil(w) + theme().metrics.controlPaddingH * 2 + 26, controlHeight()};
 }
+
+namespace {
+/// Fits a long option label into the picker with a trailing ellipsis instead of spilling over the chevron.
+std::string fitPickerText(Painter& p, const std::string& text, const Font& f, float maxWidth) {
+    if (p.measureText(text, f) <= maxWidth) return text;
+    std::string out = text;
+    while (!out.empty()) {
+        size_t i = out.size();
+        while (i > 0 && (static_cast<unsigned char>(out[i - 1]) & 0xC0) == 0x80) --i;
+        if (i > 0) --i;
+        out.erase(i);
+        if (p.measureText(out + "…", f) <= maxWidth) break;
+    }
+    return out + "…";
+}
+}  // namespace
 
 void PickerView::draw(Painter& p) {
     const Theme& t = theme();
@@ -428,11 +472,16 @@ void PickerView::draw(Painter& p) {
     const bool open = m_menu && m_menu->isShown();
     drawBezel(p, r, hoverAmount(), std::max(pressAmount(), open ? 1.0f : 0.0f));
     if (!m_options.empty()) {
-        p.drawText(m_options[static_cast<size_t>(m_selected)],
-                   {r.x + t.metrics.controlPaddingH, r.y, r.width, r.height}, t.font(TextStyle::Body), c.label);
+        const Font f = t.font(TextStyle::Body);
+        const float textMax = std::max(0.0f, r.width - t.metrics.controlPaddingH * 2 - 18.0f);
+        const std::string label = fitPickerText(p, m_options[static_cast<size_t>(m_selected)], f, textMax);
+        p.pushClip({r.x + t.metrics.controlPaddingH, r.y, textMax, r.height});
+        p.drawText(label, {r.x + t.metrics.controlPaddingH, r.y, r.width, r.height}, f,
+                   isEnabled() ? c.label : c.secondaryLabel);
+        p.popClip();
     }
-    p.drawIcon(Icon::ChevronUpDown, {r.right() - t.metrics.controlPaddingH - 9, r.center().y - 6, 11, 12},
-               c.secondaryLabel, 1.2f);
+    p.drawIcon(Icon::ChevronUpDown, {r.right() - t.metrics.controlPaddingH - 10, r.center().y - 7, 12, 14},
+               c.secondaryLabel.mix(c.label, 0.45f), 1.6f);
 }
 
 bool PickerView::onPointerDown(const PointerEvent& e) {

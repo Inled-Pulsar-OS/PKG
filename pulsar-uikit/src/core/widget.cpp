@@ -3,6 +3,7 @@
 
 #include <algorithm>
 
+#include "../platform/platform.hpp"
 #include "uikit/painter.hpp"
 
 namespace uikit {
@@ -185,7 +186,10 @@ double Widget::now() const {
 }
 
 void Widget::requestAnimationFrame() {
-    if (auto* h = host()) h->requestRedraw();
+    // Ask for the next animated frame one display refresh from now. A fixed timer that is not a
+    // multiple of the panel refresh beats against vsync: some frames arrive early, some late, and
+    // the spring visibly micro-stutters. Matching the refresh keeps one sample per presented frame.
+    if (auto* h = host()) h->scheduleFrame(now() + 1.0 / platform::Platform::refreshRate());
 }
 
 void Widget::setHoveredState(bool hovered) {

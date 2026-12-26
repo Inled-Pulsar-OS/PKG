@@ -158,6 +158,7 @@ public:
     static void setClipboardText(const std::string& text);
     static void setActivationToken(const std::string& token);
     static float doubleClickTime();  // seconds
+    static int refreshRate();        // primary display refresh rate in Hz (60 when unknown)
     /// The desktop's light/dark preference, if it has one (xdg-desktop-portal on Linux, via SDL).
     static std::optional<Appearance> systemAppearance();
     /// Portal `org.freedesktop.appearance color-scheme` (0 none, 1 dark, 2 light), if the portal answers.

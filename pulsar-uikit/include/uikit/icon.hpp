@@ -27,6 +27,8 @@ enum class Icon : std::uint16_t {
     // Sidebar / settings variants: the filled Ionicons are used for the selected or active state.
     GearFill, BellBadgeFill, SpeakerWave3Fill, AppearanceHalf, Dock, SunFill, HandFill, KeyboardFill, MouseFill,
     PrinterFill, People, ClockFill, GridFill, Power, PersonCircleFill,
+    // Added after 0.4 (appended, so the values of the enumerators above never change).
+    Gallery,
 };
 
 }  // namespace uikit

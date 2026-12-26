@@ -5,6 +5,7 @@
 
 #include "../control.hpp"
 #include "../icon.hpp"
+#include "../jelly_spring.hpp"
 
 namespace uikit {
 
@@ -32,10 +33,19 @@ public:
     Size measureContent(Size available) override;
     void draw(Painter& painter) override;
     bool onPointerDown(const PointerEvent& e) override;
+    void onPointerMove(const PointerEvent& e) override;
     void onPointerUp(const PointerEvent& e) override;
     bool onKeyDown(const KeyEvent& e) override;
 
+protected:
+    void onPressedChanged(bool pressed) override;
+
 private:
+    detail::JellyDeform m_jelly;  // GTK jelly: press squash 0.93, drag stretch, bouncy release
+    double m_springT = 0;
+    Point m_pressPoint{};
+    bool m_pointerDown = false;
+    bool m_dragging = false;
     std::string m_title;
     Icon m_icon = Icon::None;
     ButtonStyle m_style = ButtonStyle::Default;

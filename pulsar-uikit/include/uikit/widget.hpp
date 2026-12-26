@@ -186,6 +186,12 @@ public:
     /// Root content only: x (window points) where the title and toolbar may start, e.g. the
     /// trailing edge of a sidebar.
     [[nodiscard]] virtual float titleBarLeadingEdge() const { return 0; }
+    /// Root content only: ask the title bar for its own backdrop-blur bar over the content (Finder):
+    /// a distinct frosted strip with a crisp lower edge, separate from the sidebar glass.
+    [[nodiscard]] virtual bool titleBarBlurBar() const { return false; }
+    /// Root content only: 0..1, how far scrolled content sits under the title bar. Above zero the
+    /// title bar fades in a soft content-only scroll edge; zero keeps the top completely clear.
+    [[nodiscard]] virtual float titleBarScrollProgress() const { return 0; }
 
     [[nodiscard]] virtual bool acceptsFocus() const { return false; }
     /// Controls return true so title-bar drag regions don't swallow their clicks.

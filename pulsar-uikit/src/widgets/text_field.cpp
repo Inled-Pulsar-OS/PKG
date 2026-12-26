@@ -1,6 +1,7 @@
 #include "uikit/ui_translation.hpp"
 #include "uikit/widgets/text_field.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 
@@ -8,6 +9,7 @@
 #include "../render/font.hpp"
 #include "uikit/icon.hpp"
 #include "uikit/app.hpp"
+#include "uikit/glass.hpp"
 #include "uikit/painter.hpp"
 
 namespace uikit {
@@ -16,7 +18,7 @@ namespace {
 constexpr char32_t kBullet = 0x2022;
 constexpr double kBlinkPeriod = 1.0;
 constexpr float kPadH = 7;
-constexpr float kSearchIcon = 26;
+constexpr float kSearchIcon = 29;  // macOS 27 search pill: icon inset 10pt, text 29pt from the edge
 constexpr float kClearButton = 22;
 
 Font fieldFont() { return theme().font(TextStyle::Body); }
@@ -164,7 +166,8 @@ void TextFieldView::updateLayoutCache() {
 }
 
 Size TextFieldView::measureContent(Size available) {
-    const float h = controlHeight();
+    float h = controlHeight();
+    if (m_style == TextFieldStyle::Search) h = std::max(h, 29.0f);
     float w = std::isfinite(available.width) ? std::max(available.width, 60.0f) : 180.0f;
     return {w, h};
 }
@@ -338,21 +341,65 @@ void TextFieldView::draw(Painter& p) {
 
     // Bezel.
     if (m_style == TextFieldStyle::Rounded) {
+        // Borderless at rest (soft inset fill only), with a subtle hover / focus highlight for editing.
         const float radius = t.metrics.controlRadius;
-        Color border = dark ? Color::white(0.12f) : Color::black(0.13f);
-        p.fillRoundedRect(r, radius, c.controlBackground, border, 0.5f);
-        // Faint inner shadow along the top edge gives the field its inset look.
-        if (!dark) {
-            p.pushClip({r.x, r.y, r.width, 3});
-            p.strokeRoundedRect(r.inset(0.5f), radius, Color::black(0.04f), 1.0f);
+        const float hover = hoverAmount();
+        const bool focus = focused || isFocusVisible();
+        // Completely borderless at rest; a subtle highlight appears on hover and a soft card well on focus.
+        Color fill = dark ? Color::white(0.10f * hover) : Color::black(0.045f * hover);
+        Color border = Color::transparent();
+        if (focus) {
+            fill = dark ? Color::white(0.10f) : c.controlBackground;
+            border = c.accent.withAlpha(0.55f);
+        }
+        if (fill.a > 0.001f || focus) {
+            if (!dark) p.drawShadow(r, radius, Color::black(focus ? 0.05f : 0.03f), 2.0f, {0, 1});
+            p.fillRoundedRect(r, radius, fill, border, focus ? 0.9f : 0.5f);
+        }
+        if (!dark && (fill.a > 0.001f || focus)) {
+            p.pushClip({r.x, r.y, r.width, r.height * 0.5f});
+            p.strokeRoundedRect(r.inset(0.5f), radius - 0.5f, Color::white(0.45f), 0.6f);
             p.popClip();
         }
     } else if (m_style == TextFieldStyle::Search) {
         const float radius = r.height * 0.5f;
-        Color fill = dark ? Color::white(0.08f + 0.03f * hoverAmount()) : Color::black(0.05f + 0.015f * hoverAmount());
-        if (focused) fill = c.controlBackground;
-        p.fillRoundedRect(r, radius, fill, focused ? c.separator : Color::transparent(), 0.5f);
-        p.drawIcon(Icon::Magnifier, {r.x + 9, r.center().y - 6.5f, 13, 13}, c.secondaryLabel);
+        if (liquidGlassActive()) {
+            // Liquid Glass search pill: a clear lens over the sidebar, with blur, refraction and a
+            // bright rim so scrolling rows dissolve into it. Keep the tint low, otherwise the white
+            // veil hides the backdrop and the pill reads as a flat white capsule.
+            const float hover = hoverAmount();
+            MaterialStyle g = t.material(Material::Glass);
+            g.blurRadius = 14;
+            g.saturation = dark ? 1.30f : 1.32f;
+            g.tint = dark ? Color::white(0.07f) : Color::white(0.10f);
+            g.border = dark ? Color::white(0.14f) : Color::black(0.06f);
+            g.bezelWidth = 12;
+            g.refraction = 20;
+            g.dispersion = 0.12f;
+            g.rimStrength = 1.0f;
+            g.glow = 0.30f;
+            g.adaptive = dark ? 0.20f : 0.28f;
+            g.legibleLow = dark ? 0.0f : 0.46f;
+            g.legibleHigh = dark ? 0.55f : 1.0f;
+            g.shadowOpacity = dark ? 0.28f : 0.10f;
+            g.shadowBlur = 10;
+            g.shadowOffsetY = 2.0f;
+            g.interaction = std::clamp(hover * 0.35f + (focused ? 0.15f : 0.0f), 0.0f, 1.0f);
+            p.drawMaterial(r, radius, g);
+            // Bright catch-light along the top edge: the glass rim catches the light.
+            p.pushClip({r.x, r.y, r.width, r.height * 0.5f});
+            p.strokeRoundedRect(r.inset(0.5f), radius - 0.5f, Color::white(dark ? 0.14f : 0.58f), 0.6f);
+            p.popClip();
+        } else {
+            // Without the lens shader: a lighter translucent glass capsule with a rim and top catch-light.
+            if (!dark) p.drawShadow(r, radius, Color::black(0.07f), 4.0f, {0, 1.5f});
+            Color fill = dark ? Color::white(0.08f + 0.03f * hoverAmount()) : Color::white(0.16f + 0.04f * hoverAmount());
+            p.fillRoundedRect(r, radius, fill, dark ? Color::white(0.12f) : Color::black(0.06f), 0.5f);
+            p.pushClip({r.x, r.y, r.width, r.height * 0.5f});
+            p.strokeRoundedRect(r.inset(0.5f), radius - 0.5f, Color::white(dark ? 0.10f : 0.62f), 0.6f);
+            p.popClip();
+        }
+        p.drawIcon(Icon::Magnifier, {r.x + 10, r.center().y - 6.5f, 13, 13}, c.secondaryLabel);
         if (!m_text.empty()) {
             Rect cb = clearButtonRect();
             p.fillCircle(cb.center(), 7, c.tertiaryLabel.mix(c.secondaryLabel, m_clearPressed ? 1.0f : 0.0f));
@@ -369,7 +416,8 @@ void TextFieldView::draw(Painter& p) {
 
     const bool composing = isComposing();
     if (m_text.empty() && !composing) {
-        if (!m_placeholder.empty()) p.drawText(m_placeholder, {x0, baseline}, f, c.placeholder);
+        if (!m_placeholder.empty())
+            p.drawText(m_placeholder, {x0, baseline}, f, m_style == TextFieldStyle::Search ? c.secondaryLabel : c.placeholder);
     } else {
         if (hasSelection() && !composing) {
             float a = xForIndex(std::min(m_anchor, m_caret));
@@ -408,7 +456,7 @@ void TextFieldView::draw(Painter& p) {
     }
     p.popClip();
 
-    if (focused && m_style != TextFieldStyle::Plain) {
+    if (focused && isFocusVisible() && m_style != TextFieldStyle::Plain) {
         Rect fr;
         CornerRadii radii;
         focusRingShape(fr, radii);

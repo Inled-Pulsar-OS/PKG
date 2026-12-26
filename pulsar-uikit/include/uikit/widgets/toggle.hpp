@@ -4,6 +4,7 @@
 #include <string>
 
 #include "../control.hpp"
+#include "../jelly_spring.hpp"
 
 namespace uikit {
 
@@ -24,7 +25,7 @@ public:
 protected:
     void toggle();
     [[nodiscard]] float progress() { return sample(m_progress); }
-    virtual Transition transition() const { return Transition::spring(); }
+    virtual Transition transition() const { return Transition{0.46f, Curve::Bouncy}; }
 
     std::string m_label;
     bool m_on;
@@ -32,18 +33,34 @@ protected:
     std::function<void(bool)> m_onChange;
 };
 
-/// macOS switch.
+/// macOS switch with jelly knob: solid track, knob grows and stretches while held/dragged.
 class ToggleView : public BooleanControlView {
 public:
     using BooleanControlView::BooleanControlView;
     Size measureContent(Size available) override;
     void draw(Painter& painter) override;
+    bool onPointerDown(const PointerEvent& e) override;
+    void onPointerMove(const PointerEvent& e) override;
+    void onPointerUp(const PointerEvent& e) override;
 
 protected:
     void focusRingShape(Rect& rect, CornerRadii& radii) const override;
+    Transition transition() const override { return Transition{0.15f, Curve::EaseOut}; }
 
 private:
     [[nodiscard]] Rect trackRect() const;
+
+    detail::JellyDeform m_jelly;  // GTK switch jelly (gtkswitch.c): press grow, swipe stretch, 620/11 release
+    double m_springT = 0;
+    float m_pressX = 0;
+    float m_lastX = 0;
+    double m_dragT = 0;
+    float m_dragVelocity = 0;
+    float m_lastAbsOffset = 0;
+    float m_dragProgress = 0;
+    float m_dragStart = 0;
+    bool m_leftDown = false;
+    bool m_dragging = false;
 };
 
 class Toggle : public WidgetHandle<Toggle, ToggleView> {

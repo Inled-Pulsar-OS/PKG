@@ -143,6 +143,17 @@ void Painter::drawImage(const Rect& r, const ImageData& image, const CornerRadii
     m_renderer.image(r, tex, source, radii, opacity);
 }
 
+void Painter::drawImageAffine(const Rect& r, const ImageData& image, const Affine2D& xf, float opacity,
+                              const Rect& source) {
+    rhi::Texture* tex = image.impl().gpuTexture();
+    if (!tex) return;
+    if (xf.isIdentity()) {
+        m_renderer.image(r, tex, source, {}, opacity);
+        return;
+    }
+    m_renderer.imageAffine(r, tex, source, xf, opacity);
+}
+
 ImageView::ImageView(std::shared_ptr<ImageData> data) : m_data(std::move(data)) {}
 
 void ImageView::setData(std::shared_ptr<ImageData> data) {

@@ -38,14 +38,14 @@ Font Theme::font(TextStyle style) const {
     switch (style) {
         case TextStyle::LargeTitle: return {26, FontWeight::Bold, 32};
         case TextStyle::Title1: return {22, FontWeight::Bold, 28};
-        case TextStyle::Title2: return {17, FontWeight::Semibold, 22};
-        case TextStyle::Title3: return {15, FontWeight::Semibold, 20};
+        case TextStyle::Title2: return {18, FontWeight::Semibold, 23};
+        case TextStyle::Title3: return {16, FontWeight::Semibold, 21};
         case TextStyle::Headline: return {13, FontWeight::Semibold, 16};
         case TextStyle::Body: return {13, FontWeight::Regular, 16};
-        case TextStyle::Callout: return {12, FontWeight::Regular, 15};
-        case TextStyle::Subheadline: return {11, FontWeight::Regular, 14};
-        case TextStyle::Footnote: return {10, FontWeight::Regular, 13};
-        case TextStyle::Caption: return {10, FontWeight::Medium, 13};
+        case TextStyle::Callout: return {12, FontWeight::Medium, 15};
+        case TextStyle::Subheadline: return {12, FontWeight::Regular, 15};
+        case TextStyle::Footnote: return {11, FontWeight::Regular, 14};
+        case TextStyle::Caption: return {11, FontWeight::Medium, 14};
     }
     return {};
 }
@@ -146,14 +146,14 @@ MaterialStyle Theme::material(Material m) const {
         s.adaptive = 0.15f;
         s.legibleLow = dark ? 0.0f : 0.40f;   // light glass lifts dark content ...
         s.legibleHigh = dark ? 0.50f : 1.0f;  // ... dark glass dims bright content
-        s.shadowOpacity = dark ? 0.32f : 0.14f;
-        s.shadowBlur = 30;
-        s.shadowOffsetY = 8;
+        s.shadowOpacity = dark ? 0.30f : 0.12f;
+        s.shadowBlur = 24;
+        s.shadowOffsetY = 6;
         switch (m) {
             case Material::Sidebar:
                 s.blurRadius = 12;
-                s.shadowBlur = 28;
-                s.shadowOffsetY = 6;
+                s.shadowBlur = 24;
+                s.shadowOffsetY = 4;
                 break;
             case Material::Menu:
             case Material::Popover:
@@ -161,14 +161,22 @@ MaterialStyle Theme::material(Material m) const {
                 s.adaptive = 0.5f;
                 break;
             case Material::Titlebar:
-                // A continuous bar under scrolling content: frosted, but no lens, rim, outline or drop shadow.
-                s.blurRadius = 12;
+                // Finder toolbar bar: a distinct, uniformly frosted strip over the content with a
+                // crisp lower edge (no fade). Strong blur, bright content is
+                // held back for legibility; no lens, rim or shadow.
+                s.blurRadius = 16;
+                s.tint = dark ? Color::black(0.10f) : Color::white(0.34f);
+                s.adaptive = 0.30f;
+                s.legibleLow = dark ? 0.0f : 0.35f;
+                s.legibleHigh = dark ? 0.46f : 1.0f;
+                s.fadeBottom = 0;
                 s.bezelWidth = s.refraction = s.dispersion = s.rimStrength = s.glow = 0;
                 s.border = Color::transparent();
                 s.shadowOpacity = 0;
                 break;
             case Material::Glass:
-                s.shadowBlur = 20;
+                s.shadowOpacity = dark ? 0.34f : 0.16f;
+                s.shadowBlur = 22;
                 s.shadowOffsetY = 6;
                 break;
             case Material::GlassClear:
@@ -185,6 +193,7 @@ MaterialStyle Theme::material(Material m) const {
                 // A small bead of glass over a track: the whole width is bezel, strong refraction and zoom.
                 s.blurRadius = 1;
                 s.tint = dark ? Color::white(0.06f) : Color::white(0.14f);
+                s.border = dark ? Color::white(0.10f) : Color::black(0.04f);
                 s.bezelWidth = 100;
                 s.refraction = 12;
                 s.dispersion = 0.10f;
@@ -225,39 +234,44 @@ Theme Theme::make(Appearance appearance, Color accent) {
     c.onAccent = Color::white();
 
     const Color ink = dark ? Color::white() : Color::black();
-    c.label = ink.withAlpha(0.85f);
-    c.secondaryLabel = ink.withAlpha(dark ? 0.55f : 0.50f);
-    c.tertiaryLabel = ink.withAlpha(0.26f);
+    c.label = ink.withAlpha(0.88f);
+    c.secondaryLabel = ink.withAlpha(dark ? 0.60f : 0.58f);
+    c.tertiaryLabel = ink.withAlpha(0.30f);
     c.quaternaryLabel = ink.withAlpha(0.10f);
-    c.placeholder = ink.withAlpha(dark ? 0.30f : 0.28f);
+    c.placeholder = ink.withAlpha(dark ? 0.36f : 0.34f);
 
     if (dark) {
-        c.windowBackground = Color::hex(0x232326);
+        c.windowBackground = Color::hex(0x1E1E20);
         c.contentBackground = Color::hex(0x1C1C1E);
+        c.groupedBackground = Color::hex(0x1C1C1E);
+        c.cardBackground = Color::hex(0x2C2C2E);
         c.controlBackground = Color::white(0.06f);
         c.control = Color::white(0.14f);
         c.controlHover = Color::white(0.18f);
         c.controlPressed = Color::white(0.24f);
         c.controlBorder = Color::white(0.07f);
         c.controlShadow = Color::black(0.35f);
-        c.toggleOff = Color::white(0.16f);
-        c.knob = Color::hex(0xE8E8EA);
-        c.knobBorder = Color::black(0.25f);
+        c.toggleOff = Color::hex(0x373739);  // alpha(#dedede, .06) over a dark card
+        c.knob = Color::white();
+        c.knobBorder = Color::black(0.35f);
         c.shadow = Color::black(0.50f);
         c.windowBorder = Color::black(0.70f);
         c.windowHighlight = Color::white(0.13f);
     } else {
+        // macOS 27: very light grey page canvas with pure white grouped cards.
         c.windowBackground = Color::hex(0xF5F5F7);
         c.contentBackground = Color::white();
+        c.groupedBackground = Color::hex(0xF5F5F7);
+        c.cardBackground = Color::white();
         c.controlBackground = Color::white();
         c.control = Color::white();
         c.controlHover = Color::white();
         c.controlPressed = Color::hex(0xE4E4E7);
-        c.controlBorder = Color::black(0.06f);
-        c.controlShadow = Color::black(0.16f);
-        c.toggleOff = Color::black(0.09f);
+        c.controlBorder = Color::black(0.05f);
+        c.controlShadow = Color::black(0.14f);
+        c.toggleOff = Color::hex(0xD6D6DB);
         c.knob = Color::white();
-        c.knobBorder = Color::black(0.06f);
+        c.knobBorder = Color::black(0.10f);
         c.shadow = Color::black(0.22f);
         c.windowBorder = Color::black(0.16f);
         c.windowHighlight = Color::white(0.55f);

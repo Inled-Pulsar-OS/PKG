@@ -177,6 +177,10 @@ void main() {
     float alpha = 1.0;
 
     if (type == kFill) {
+        if (v_params.w > 0.5) {
+            vec2 rel = v_pixel - v_extra2.xy;
+            p = vec2(v_extra.x * rel.x + v_extra.y * rel.y, v_extra.z * rel.x + v_extra.w * rel.y) - v_shape.xy;
+        }
         float d = sdRoundBox(p, v_shape.zw, v_radii);
         float stroke = v_params.y;
         alpha = coverage(d);
@@ -193,7 +197,15 @@ void main() {
         }
     } else if (type == kImage) {
         alpha = coverage(sdRoundBox(p, v_shape.zw, v_radii));
-        color = texture(u_texture, v_uv) * v_color.a;
+        vec2 iuv = v_uv;
+        if (v_params.w > 0.5) {
+            // Affine-warped image (jelly deformation): map the pixel back through the inverse
+            // transform to texture space. Outside [0, 1] is transparent, never wrapped.
+            iuv = vec2(dot(v_extra.xyz, vec3(v_pixel, 1.0)),
+                       dot(vec3(v_extra.w, v_extra2.xy), vec3(v_pixel, 1.0)));
+            if (iuv.x < 0.0 || iuv.x > 1.0 || iuv.y < 0.0 || iuv.y > 1.0) alpha = 0.0;
+        }
+        color = texture(u_texture, iuv) * v_color.a;
     } else if (type == kGlyph) {
         float a = texture(u_texture, v_uv).r;
         // Gamma tweak per text colour: dark-on-light text needs a little emboldening to match
@@ -203,11 +215,16 @@ void main() {
         float d = sdSegment(v_pixel, v_shape.xy, v_shape.zw) - v_params.y;
         alpha = coverage(d);
     } else if (type == kGradient) {
-        alpha = coverage(sdRoundBox(p, v_shape.zw, v_radii));
+        vec2 lp = v_pixel;
+        if (v_params.w > 0.5) {
+            vec2 rel = v_pixel - v_extra2.xy;
+            lp = vec2(v_extra.x * rel.x + v_extra.y * rel.y, v_extra.z * rel.x + v_extra.w * rel.y);
+        }
+        alpha = coverage(sdRoundBox(lp - v_shape.xy, v_shape.zw, v_radii));
         vec2 g0 = v_gradient.xy;
         vec2 g1 = v_gradient.zw;
         vec2 dir = g1 - g0;
-        float t = clamp(dot(v_pixel - g0, dir) / max(dot(dir, dir), 1e-6), 0.0, 1.0);
+        float t = clamp(dot(lp - g0, dir) / max(dot(dir, dir), 1e-6), 0.0, 1.0);
         color = mix(v_color, v_color2, t);
     } else if (type == kBackdrop) {
         // ---- Liquid Glass -------------------------------------------------------------------
@@ -298,6 +315,12 @@ void main() {
         vec2 rc = (v_rclip.xy + v_rclip.zw) * 0.5;
         vec2 rh = (v_rclip.zw - v_rclip.xy) * 0.5;
         alpha *= coverage(sdRoundBox(v_pixel - rc, rh, vec4(v_clip2.x)));
+    }
+    // Vertical dissolve (sidebars under the pinned header): 0 at fadeTop (v_clip2.w),
+    // 1 at fadeBottom (v_extra2.z). Inactive when the two are equal (default 0).
+    if (v_extra2.z > v_clip2.w + 0.5) {
+        float fy = clamp((v_pixel.y - v_clip2.w) / (v_extra2.z - v_clip2.w), 0.0, 1.0);
+        alpha *= fy * fy * (3.0 - 2.0 * fy);
     }
 
     o_color = color * alpha;

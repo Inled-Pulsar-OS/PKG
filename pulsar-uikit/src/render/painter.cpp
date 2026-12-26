@@ -24,8 +24,18 @@ void Painter::fillRoundedRect(const Rect& r, const CornerRadii& radii, const Col
     m_renderer.fillRoundedRect(r, radii, fill, border, borderWidth);
 }
 
+void Painter::fillRoundedRectAffine(const Rect& r, const CornerRadii& radii, const Color& fill, const Color& border,
+                                    float borderWidth, const Affine2D& xf) {
+    m_renderer.fillRoundedRectAffine(r, radii, fill, border, borderWidth, xf);
+}
+
 void Painter::strokeRoundedRect(const Rect& r, const CornerRadii& radii, const Color& color, float width) {
     m_renderer.strokeRoundedRect(r, radii, color, width);
+}
+
+void Painter::strokeRoundedRectAffine(const Rect& r, const CornerRadii& radii, const Color& color, float width,
+                                      const Affine2D& xf) {
+    m_renderer.fillRoundedRectAffine(r, radii, Color::transparent(), color, width, xf);
 }
 
 void Painter::fillCircle(Point c, float radius, const Color& color) {
@@ -41,8 +51,18 @@ void Painter::fillLinearGradient(const Rect& r, const CornerRadii& radii, const 
     m_renderer.fillGradient(r, radii, from, to, start, end);
 }
 
+void Painter::fillLinearGradientAffine(const Rect& r, const CornerRadii& radii, const Color& from, const Color& to,
+                                       Point start, Point end, const Affine2D& xf) {
+    m_renderer.fillGradientAffine(r, radii, from, to, start, end, xf);
+}
+
 void Painter::fillVerticalGradient(const Rect& r, const CornerRadii& radii, const Color& top, const Color& bottom) {
     m_renderer.fillGradient(r, radii, top, bottom, {r.x, r.top()}, {r.x, r.bottom()});
+}
+
+void Painter::fillVerticalGradientAffine(const Rect& r, const CornerRadii& radii, const Color& top, const Color& bottom,
+                                         const Affine2D& xf) {
+    m_renderer.fillGradientAffine(r, radii, top, bottom, {r.x, r.top()}, {r.x, r.bottom()}, xf);
 }
 
 void Painter::drawShadow(const Rect& r, float radius, const Color& color, float blur, Vec2 offset, float spread,
@@ -157,6 +177,8 @@ void Painter::popClip() { m_renderer.popClip(); }
 Rect Painter::clipBounds() const { return m_renderer.currentClip(); }
 void Painter::pushOpacity(float opacity) { m_renderer.pushOpacity(opacity); }
 void Painter::popOpacity() { m_renderer.popOpacity(); }
+void Painter::pushFade(float top, float bottom) { m_renderer.pushFade(top, bottom); }
+void Painter::popFade() { m_renderer.popFade(); }
 float Painter::scale() const { return m_renderer.scale(); }
 float Painter::snap(float v) const { return std::round(v * m_renderer.scale()) / m_renderer.scale(); }
 

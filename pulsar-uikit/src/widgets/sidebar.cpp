@@ -9,7 +9,7 @@ namespace uikit {
 
 namespace {
 constexpr float kRowInset = 10;
-constexpr float kHeaderGap = 10;
+constexpr float kHeaderGap = 8;
 }  // namespace
 
 SidebarView::SidebarView(std::vector<SidebarItem> items) : m_items(std::move(items)) {
@@ -70,26 +70,64 @@ void SidebarView::setHeader(std::shared_ptr<Widget> header) {
     if (m_header) removeChild(m_header.get());
     m_header = std::move(header);
     if (m_header) addChild(m_header);
+    // The pinned header must stay last so hit testing gives it priority over the scrolling header.
+    if (m_header && m_scrollingHeader) {
+        removeChild(m_header.get());
+        addChild(m_header);
+    }
+}
+
+void SidebarView::setScrollingHeader(std::shared_ptr<Widget> header) {
+    if (m_scrollingHeader) removeChild(m_scrollingHeader.get());
+    m_scrollingHeader = std::move(header);
+    if (m_scrollingHeader) addChild(m_scrollingHeader);
+    if (m_header && m_scrollingHeader) {
+        removeChild(m_header.get());
+        addChild(m_header);
+    }
+    invalidateLayout();
 }
 
 float SidebarView::rowHeight(const SidebarItem& item) const {
     // An untitled header is just a gap between groups (System Settings style).
-    if (item.isHeader) return item.title.empty() ? 12.0f : 24.0f;
-    return theme().metrics.rowHeight + (item.subtitle.empty() ? 0.0f : 18.0f);
+    if (item.isHeader) return item.title.empty() ? 9.0f : 24.0f;
+    const float base = m_rowHeight > 0 ? m_rowHeight : theme().metrics.rowHeight;
+    return base + (item.subtitle.empty() ? 0.0f : 18.0f);
 }
 
-float SidebarView::listTop() const {
+float SidebarView::pinnedTop() const {
     // Leave room for the traffic lights, which sit on top of the sidebar.
     float top = frame().y;
     if (auto* h = host()) top = std::max(top, h->titleBarHeight());
-    if (m_header) top = m_header->frame().bottom() + 8;
+    if (m_header) top = std::max(top, m_header->frame().y);
     return top;
+}
+
+float SidebarView::pinnedBottom() const {
+    float top = frame().y;
+    if (auto* h = host()) top = std::max(top, h->titleBarHeight());
+    if (m_header) return std::max(top, m_header->frame().bottom());
+    return top;
+}
+
+float SidebarView::listTop() const {
+    const float top = pinnedBottom();
+    if (m_scrollingHeader) return top + 11.0f + m_scrollingHeaderHeight + 12.0f;
+    // No pinned header: the first row starts just below the scroll-edge dissolve band, so nothing
+    // is faded at rest; rows dissolve as they scroll up under the title bar.
+    return top + 14.0f;
+}
+
+void SidebarView::layoutScrollingHeader() {
+    if (!m_scrollingHeader) return;
+    const float w = frame().width - kRowInset * 2;
+    m_scrollingHeader->arrange({frame().x + kRowInset, pinnedBottom() + 11.0f - m_scroll, w, m_scrollingHeaderHeight});
 }
 
 float SidebarView::contentHeight() const {
     float h = 0;
     for (size_t i = 0; i < m_items.size(); ++i) {
-        if (m_items[i].isHeader && i > 0) h += kHeaderGap;
+        if (m_items[i].isHeader && i > 0 && !m_items[i].title.empty()) h += kHeaderGap;
         h += rowHeight(m_items[i]);
     }
     return h + 8;
@@ -99,7 +137,7 @@ Rect SidebarView::rowRect(int index) const {
     float y = listTop() - m_scroll;
     for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
         const auto& item = m_items[static_cast<size_t>(i)];
-        if (item.isHeader && i > 0) y += kHeaderGap;
+        if (item.isHeader && i > 0 && !item.title.empty()) y += kHeaderGap;
         float h = rowHeight(item);
         if (i == index) return {frame().x + kRowInset, y, frame().width - kRowInset * 2, h};
         y += h;
@@ -108,7 +146,7 @@ Rect SidebarView::rowRect(int index) const {
 }
 
 int SidebarView::rowAt(Point p) const {
-    if (p.y < listTop()) return -1;
+    if (p.y < pinnedBottom()) return -1;
     for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
         if (m_items[static_cast<size_t>(i)].isHeader) continue;
         if (rowRect(i).contains(p)) return i;
@@ -134,7 +172,7 @@ std::pair<int, int> SidebarView::sectionBounds(int row) const {
 }
 
 std::string SidebarView::insertionIdAt(Point p) const {
-    if (p.y < listTop()) return {};
+    if (p.y < pinnedBottom()) return {};
     for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
         const auto& item = m_items[static_cast<size_t>(i)];
         if (item.isHeader) continue;
@@ -163,7 +201,7 @@ void SidebarView::drawInsertionLine(Painter& p) const {
             placed = true;
             break;
         }
-        if (item.isHeader && i > 0) y += kHeaderGap;
+        if (item.isHeader && i > 0 && !item.title.empty()) y += kHeaderGap;
         y += rowHeight(item);
     }
     if (!placed) y = listTop() - m_scroll + contentHeight() - 8;
@@ -178,6 +216,8 @@ Rect SidebarView::actionRect(int index) const {
 
 Size SidebarView::measureContent(Size available) {
     if (m_header) m_header->measure({std::max(0.0f, available.width - kRowInset * 2), available.height});
+    if (m_scrollingHeader)
+        m_scrollingHeader->measure({std::max(0.0f, available.width - kRowInset * 2), available.height});
     return {available.width, std::isfinite(available.height) ? available.height : contentHeight()};
 }
 
@@ -185,10 +225,16 @@ void SidebarView::arrangeContent(const Rect& content) {
     if (m_header) {
         float top = content.y;
         if (auto* h = host()) top = std::max(top, h->titleBarHeight());
+        top += 8.0f;  // breathing room under the traffic lights, like macOS
         Size s = m_header->measure({content.width - kRowInset * 2, content.height});
         m_header->arrange({content.x + kRowInset, top, content.width - kRowInset * 2, s.height});
     }
+    if (m_scrollingHeader) {
+        Size s = m_scrollingHeader->measure({content.width - kRowInset * 2, content.height});
+        m_scrollingHeaderHeight = s.height;
+    }
     clampScroll();
+    layoutScrollingHeader();
 }
 
 void SidebarView::clampScroll() {
@@ -202,6 +248,7 @@ void SidebarView::stepScroll() {
     if (m_physics.step(now())) requestAnimationFrame();
     else if (auto* h = host(); h && m_physics.deadline() >= 0) h->scheduleFrame(m_physics.deadline());
     m_scroll = m_physics.offset().y;
+    layoutScrollingHeader();
 }
 
 void SidebarView::draw(Painter& p) {
@@ -215,8 +262,22 @@ void SidebarView::draw(Painter& p) {
     const Font headerFont = t.font(TextStyle::Subheadline).withWeight(FontWeight::Semibold);
     const float radius = t.metrics.rowRadius;
 
-    paintChildren(p);
-    p.pushClip({frame().x, listTop(), frame().width, frame().bottom() - listTop()});
+    // Headers are positioned by hand: the scrolling one moves with the content, while the pinned
+    // one is painted last so glass controls (search) blur whatever scrolls behind them.
+    for (const auto& child : children()) {
+        if (child == m_header || child == m_scrollingHeader) continue;
+        child->paint(p);
+    }
+    const float clipTop = pinnedTop();
+    p.pushClip({frame().x, clipTop, frame().width, frame().bottom() - clipTop});
+    // Dissolve content with a real per-pixel vertical alpha ramp into the pinned glass instead of
+    // drawing a material band: the window is transparent behind the sidebar, so a self-backdrop blur
+    // would sample black and show an opaque strip. Rows fading smoothly under the pinned search pill
+    // keep the compositor glass, and the pill's own lens blurs whatever is passing behind it.
+    const float fadeTop = m_header ? clipTop + 2.0f : clipTop;
+    const float fadeBottom = m_header ? pinnedBottom() + 2.0f : clipTop + 16.0f;
+    p.pushFade(fadeTop, fadeBottom);
+    if (m_scrollingHeader) m_scrollingHeader->paint(p);
 
     // Selection pill (animated between rows).
     int selected = -1;
@@ -226,16 +287,41 @@ void SidebarView::draw(Painter& p) {
     Color selFill = accent && key ? c.accent : c.fill.mix(c.unemphasizedSelection, 0.3f);
     if (selected >= 0) {
         Rect target = rowRect(selected);
-        Rect pill = target;
+        Rect pill = target.inset(0.0f, 2.0f);  // slimmer macOS 27 selection pill inside the row
         if (m_highlight.isAnimating(now()))
-            pill = sample(m_highlight).translated({frame().x, listTop() - m_scroll});
+            pill = sample(m_highlight).inset(0.0f, 2.0f).translated({frame().x, listTop() - m_scroll});
         p.fillRoundedRect(pill, radius, selFill);
+        if (accent && key) {
+            // Soft top sheen: the selected capsule reads as tinted glass, like macOS accent rows.
+            p.pushClip(pill, radius);
+            p.fillVerticalGradient({pill.x, pill.y, pill.width, pill.height * 0.55f}, {}, Color::white(0.13f), Color::white(0.0f));
+            p.popClip();
+        }
     }
+
+    // Uniform macOS squircle icon tile: richer saturated gradient, soft top gloss, inner rim and
+    // a quiet drop shadow. Same geometry and padding for every sidebar icon.
+    auto paintTile = [](Painter& p, const Color& base, float cy, float x, bool enabled) {
+        const Rect tile{x, cy - 10.0f, 20.0f, 20.0f};
+        const float r = 6.0f;  // squircle-like 30% corner
+        p.drawShadow(tile, r, Color::black(enabled ? 0.16f : 0.08f), 2.5f, {0, 1}, 0, true);
+        if (enabled) {
+            p.fillVerticalGradient(tile, r, base.mix(Color::white(), 0.20f), base.mix(Color::black(), 0.08f));
+            p.pushClip(tile, r);
+            p.fillVerticalGradient({tile.x, tile.y, tile.width, tile.height * 0.5f}, {}, Color::white(0.22f), Color::white(0.0f));
+            p.popClip();
+            p.strokeRoundedRect(tile.inset(0.5f), r - 0.5f, Color::white(0.18f), 0.5f);
+        } else {
+            p.fillRoundedRect(tile, r, base.multipliedAlpha(0.45f));
+        }
+        p.strokeRoundedRect(tile, r, Color::black(0.12f), 0.5f);
+        return tile;
+    };
 
     for (int i = 0; i < static_cast<int>(m_items.size()); ++i) {
         const auto& item = m_items[static_cast<size_t>(i)];
         Rect row = rowRect(i);
-        if (row.bottom() < listTop() || row.y > frame().bottom()) continue;
+        if (row.bottom() < pinnedTop() || row.y > frame().bottom()) continue;
         if (item.isHeader) {
             p.drawText(item.title, {row.x + 8, row.y + 4, row.width - 8, row.height - 4}, headerFont, c.tertiaryLabel);
             continue;
@@ -244,17 +330,21 @@ void SidebarView::draw(Painter& p) {
         if (!isSel && i == m_hovered) p.fillRoundedRect(row, radius, c.hover);
         const bool onAccent = isSel && accent && key;
         Color text = onAccent ? c.onAccent : item.enabled ? c.label : c.secondaryLabel;
-        float x = row.x + 8;
+        const Font rowFont = onAccent ? font.withWeight(FontWeight::Medium) : font;
+        float x = row.x + 9;
         if (item.dot) {
             p.fillCircle({x + 11, row.center().y}, 5.0f, onAccent ? c.onAccent : *item.dot);
             x += 28;
         } else if (item.image) {
             const auto& art = onAccent && item.imageSelected ? item.imageSelected : item.image;
             if (item.tile) {
-                Rect tile{x, row.center().y - 10, 20, 20};
-                p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
-                p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
-                p.drawImage(tile.inset(5.0f), *art, 0.0f, item.enabled ? 1.0f : 0.45f);
+                const Rect tile = paintTile(p, *item.tile, row.center().y, x, item.enabled);
+                // Optical normalisation: the accessibility glyph has wide strokes and reads oversized,
+                // while the desktop/dock glyph is heavy; keep all glyphs inside the same safe area.
+                float inset = 4.5f;
+                if (item.id == "accessibility") inset = 5.2f;
+                else if (item.id == "multitasking") inset = 4.7f;
+                p.drawImage(tile.inset(inset), *art, 0.0f, item.enabled ? 1.0f : 0.45f);
             } else {
                 Rect iconRect{x + 1, row.center().y - 8, 16, 16};
                 p.drawImage(iconRect, *art, 0.0f, item.enabled ? 1.0f : 0.45f);
@@ -262,10 +352,8 @@ void SidebarView::draw(Painter& p) {
             x += 28;
         } else if (item.icon != Icon::None) {
             if (item.tile) {
-                Rect tile{x, row.center().y - 10, 20, 20};
-                p.fillVerticalGradient(tile, 5.5f, item.tile->lighter(0.12f), *item.tile);
-                p.strokeRoundedRect(tile, 5.5f, Color::black(0.06f), 0.5f);
-                p.drawIcon(item.icon, tile.inset(5.0f), Color::white(), 1.05f);
+                const Rect tile = paintTile(p, *item.tile, row.center().y, x, item.enabled);
+                p.drawIcon(item.icon, tile.inset(4.4f), Color::white(), 1.08f);
             } else {
                 Color ic = onAccent ? c.onAccent : c.accent;
                 p.drawIcon(item.icon, {x + 1, row.center().y - 8, 16, 16}, ic, isSel ? IconStyle::Filled : IconStyle::Outline);
@@ -296,9 +384,9 @@ void SidebarView::draw(Painter& p) {
         p.pushClip({x, row.y, std::max(0.0f, right - x), row.height});
         const float room = std::max(0.0f, right - x);
         if (item.subtitle.empty()) {
-            p.drawText(p.elidedText(item.title, font, room), {x, row.y, right - x, row.height}, font, text);
+            p.drawText(p.elidedText(item.title, rowFont, room), {x, row.y, right - x, row.height}, rowFont, text);
         } else {
-            const Font titleFont = font.withWeight(FontWeight::Medium);
+            const Font titleFont = rowFont.withWeight(FontWeight::Medium);
             const Font subFont = t.font(TextStyle::Caption);
             p.drawText(p.elidedText(item.title, titleFont, room), {x, row.y + 5, right - x, 20}, titleFont, text);
             p.drawText(p.elidedText(item.subtitle, subFont, room), {x, row.y + 25, right - x, 16}, subFont,
@@ -307,7 +395,9 @@ void SidebarView::draw(Painter& p) {
         p.popClip();
     }
     drawInsertionLine(p);
+    p.popFade();
     p.popClip();
+    if (m_header) m_header->paint(p);
 }
 
 bool SidebarView::onPointerDown(const PointerEvent& e) {
@@ -408,6 +498,7 @@ bool SidebarView::onScroll(const ScrollEvent& e) {
     clampScroll();
     if (!m_physics.handle(e, now())) return false;
     m_scroll = m_physics.offset().y;
+    layoutScrollingHeader();
     if (m_physics.isAnimating()) requestAnimationFrame();
     if (auto* h = host(); h && m_physics.deadline() >= 0) h->scheduleFrame(m_physics.deadline());
     invalidate();
@@ -429,6 +520,7 @@ void SidebarView::moveSelection(int delta) {
             if (r.bottom() > frame().bottom()) m_scroll += r.bottom() - frame().bottom();
             m_physics.setOffset({0, m_scroll});
             clampScroll();
+            layoutScrollingHeader();
             return;
         }
     }

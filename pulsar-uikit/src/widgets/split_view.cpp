@@ -58,6 +58,12 @@ void SplitViewView::setSidebarLimits(float minW, float maxW) {
     invalidateLayout();
 }
 
+void SplitViewView::setTitleBarBlurBar(bool enabled) {
+    if (m_titleBarBlurBar == enabled) return;
+    m_titleBarBlurBar = enabled;
+    invalidate();
+}
+
 void SplitViewView::setSidebarVisible(bool visible, bool animated) {
     if (visible == m_visible) return;
     m_visible = visible;
@@ -80,6 +86,13 @@ Rect SplitViewView::sidebarPanel() const { return m_sidebar ? m_sidebar->frame()
 float SplitViewView::titleBarLeadingEdge() const {
     const float inset = theme().metrics.sidebarInset;
     return m_visible || m_reveal.isAnimating(now()) ? std::max(0.0f, sidebarPanel().right()) : inset;
+}
+
+float SplitViewView::titleBarScrollProgress() const {
+    if (m_titleBarBlurBar) return 1.0f;
+    if (auto* scroller = dynamic_cast<ScrollViewView*>(m_detail.get()))
+        return std::clamp(scroller->offset().y / 14.0f, 0.0f, 1.0f);
+    return 0.0f;
 }
 
 Size SplitViewView::measureContent(Size available) { return available; }
@@ -120,14 +133,40 @@ void SplitViewView::arrangeContent(const Rect& content) {
 
 void SplitViewView::draw(Painter& p) {
     const Theme& t = theme();
+    const auto& c = t.colors;
+    const bool dark = t.isDark();
     if (m_reveal.isAnimating(now())) requestAnimationFrame();
-    if (m_detail) m_detail->paint(p);
+    if (m_detail) {
+        // macOS 27 Settings: the content side is an opaque flat base (right), so nothing of the
+        // desktop or of another pane shows through it; the frosted glass belongs to the sidebar.
+        const Rect d = m_detail->frame();
+        if (d.width > 0 && d.height > 0) p.fillRect(d, c.groupedBackground);
+        m_detail->paint(p);
+    }
     if (m_sidebar && m_sidebar->isVisible()) {
-        // Floating Liquid Glass panel.
-        Rect panel = sidebarPanel();
-        const float radius = std::max(t.metrics.sidebarRadius, t.metrics.windowRadius - t.metrics.sidebarInset);
-        p.drawMaterial(panel, radius, Material::Sidebar);
-        p.pushClip(panel, radius);
+        // Sidebar flush to the window edge, rounded only by the window clip. It is a see-through
+        // Liquid Glass sheet: the window is transparent there, so the compositor-blurred desktop
+        // shows through a milky veil. No inner shadow and no divider line: the glass meets the
+        // opaque detail with a clean edge, like macOS 27 and the GNOME extension.
+        const Rect panel = sidebarPanel();
+        if (dark) {
+            p.fillVerticalGradient(panel, {}, Color::rgb8(44, 44, 50, 0.80f), Color::rgb8(32, 32, 37, 0.78f));
+        } else {
+            p.fillVerticalGradient(panel, {}, Color::rgb8(244, 244, 246, 0.87f), Color::rgb8(236, 236, 240, 0.83f));
+        }
+        // Weak white catch-light along the top and bottom flats, clear of the rounded window corner.
+        const float rimW = 2.0f;
+        const float flatL = panel.x + 16.0f;
+        const float flatW = std::max(0.0f, panel.right() - 2.0f - flatL);
+        if (flatW > 0.0f) {
+            const Color catchCol = Color::rgb8(255, 250, 240, dark ? 0.14f : 0.20f);
+            const Color none = Color::white(0.0f);
+            p.fillLinearGradient({flatL, panel.y, flatW, rimW}, {}, catchCol, none, {flatL, panel.y},
+                                 {flatL, panel.y + rimW});
+            p.fillLinearGradient({flatL, panel.bottom() - rimW, flatW, rimW}, {}, none, catchCol.multipliedAlpha(0.75f),
+                                 {flatL, panel.bottom() - rimW}, {flatL, panel.bottom()});
+        }
+        p.pushClip(panel);
         m_sidebar->paint(p);
         p.popClip();
     }

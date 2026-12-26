@@ -1,6 +1,7 @@
 #include "renderer2d.hpp"
 
 #include <algorithm>
+#include <array>
 #include <bit>
 #include <cmath>
 #include <cstddef>
@@ -72,6 +73,7 @@ void Renderer2D::beginFrame(platform::PlatformWindow& window, int pixelWidth, in
     m_clips.clear();
     m_clips.push_back({-kNoClip, -kNoClip, kNoClip, kNoClip, -kNoClip, -kNoClip, kNoClip, kNoClip, 0});
     m_opacity.assign(1, 1.0f);
+    m_fade.assign(1, {0.0f, 0.0f});
     m_instances.clear();
     m_batchTexture = nullptr;
     m_drawCalls = 0;
@@ -139,9 +141,12 @@ Renderer2D::Instance& Renderer2D::push(Type type, float l, float t, float r, flo
     in.rclip[2] = c.rr;
     in.rclip[3] = c.rb;
     in.clip2[0] = c.radius;
-    in.clip2[1] = in.clip2[2] = in.clip2[3] = 0;
+    in.clip2[1] = in.clip2[2] = 0;
     in.extra[0] = in.extra[1] = in.extra[2] = in.extra[3] = 0;
-    in.extra2[0] = in.extra2[1] = in.extra2[2] = in.extra2[3] = 0;
+    in.extra2[0] = in.extra2[1] = in.extra2[3] = 0;
+    // Vertical dissolve band, in pixels; equal values mean inactive.
+    in.clip2[3] = m_fade.back().first * m_scale;
+    in.extra2[2] = m_fade.back().second * m_scale;
     return in;
 }
 
@@ -169,10 +174,65 @@ void Renderer2D::fillRoundedRect(const Rect& rect, const CornerRadii& radii, con
     setColor(in.color, fill);
     setColor(in.color2, border);
     in.params[1] = borderWidth > 0 ? std::max(borderWidth * s, 1.0f) : 0.0f;
+    in.params[3] = 0.0f;  // no warp
 }
 
 void Renderer2D::strokeRoundedRect(const Rect& rect, const CornerRadii& radii, const Color& color, float width) {
     fillRoundedRect(rect, radii, Color::transparent(), color, width);
+}
+
+namespace {
+// Inverse of the linear part of an affine transform, returned as [m00, m01, m10, m11].
+std::array<float, 4> invertLinear(const Affine2D& xf) {
+    const float a = xf.xx, b = xf.yx, c = xf.xy, d = xf.yy;
+    float det = a * d - b * c;
+    if (std::abs(det) < 1e-6f) det = 1.0f;
+    return {d / det, -c / det, -b / det, a / det};
+}
+
+void transformedBounds(const Rect& r, const Affine2D& xf, float s, float& l, float& t, float& rr, float& bb) {
+    const Point pts[4] = {xf.apply({r.left(), r.top()}), xf.apply({r.right(), r.top()}),
+                          xf.apply({r.right(), r.bottom()}), xf.apply({r.left(), r.bottom()})};
+    l = std::min({pts[0].x, pts[1].x, pts[2].x, pts[3].x}) * s;
+    t = std::min({pts[0].y, pts[1].y, pts[2].y, pts[3].y}) * s;
+    rr = std::max({pts[0].x, pts[1].x, pts[2].x, pts[3].x}) * s;
+    bb = std::max({pts[0].y, pts[1].y, pts[2].y, pts[3].y}) * s;
+}
+}  // namespace
+
+void Renderer2D::fillRoundedRectAffine(const Rect& rect, const CornerRadii& radii, const Color& fill,
+                                       const Color& border, float borderWidth, const Affine2D& xf) {
+    if (xf.isIdentity()) {
+        fillRoundedRect(rect, radii, fill, border, borderWidth);
+        return;
+    }
+    if (fill.a <= 0 && (border.a <= 0 || borderWidth <= 0)) return;
+    const float s = m_scale;
+    float l, t, r, b;
+    transformedBounds(rect, xf, s, l, t, r, b);
+    if (culled(l - 1, t - 1, r + 1, b + 1)) return;
+    Instance& in = push(Type::Fill, l - 1, t - 1, r + 1, b + 1, nullptr);
+    const float gl = rect.left() * s, gt = rect.top() * s, gr = rect.right() * s, gb = rect.bottom() * s;
+    in.shape[0] = (gl + gr) * 0.5f;
+    in.shape[1] = (gt + gb) * 0.5f;
+    in.shape[2] = (gr - gl) * 0.5f;
+    in.shape[3] = (gb - gt) * 0.5f;
+    const float maxR = std::min(in.shape[2], in.shape[3]);
+    in.radii[0] = std::min(radii.topLeft * s, maxR);
+    in.radii[1] = std::min(radii.topRight * s, maxR);
+    in.radii[2] = std::min(radii.bottomRight * s, maxR);
+    in.radii[3] = std::min(radii.bottomLeft * s, maxR);
+    setColor(in.color, fill);
+    setColor(in.color2, border);
+    in.params[1] = borderWidth > 0 ? std::max(borderWidth * s, 1.0f) : 0.0f;
+    in.params[3] = 1.0f;  // warped: fragment maps pixel -> local coords
+    const auto inv = invertLinear(xf);
+    in.extra[0] = inv[0];
+    in.extra[1] = inv[1];
+    in.extra[2] = inv[2];
+    in.extra[3] = inv[3];
+    in.extra2[0] = xf.tx * s;
+    in.extra2[1] = xf.ty * s;
 }
 
 void Renderer2D::fillGradient(const Rect& rect, const CornerRadii& radii, const Color& from, const Color& to, Point p0,
@@ -199,6 +259,44 @@ void Renderer2D::fillGradient(const Rect& rect, const CornerRadii& radii, const 
     in.uv[1] = p0.y * s;
     in.uv[2] = p1.x * s;
     in.uv[3] = p1.y * s;
+    in.params[3] = 0.0f;  // no warp
+}
+
+void Renderer2D::fillGradientAffine(const Rect& rect, const CornerRadii& radii, const Color& from, const Color& to,
+                                    Point p0, Point p1, const Affine2D& xf) {
+    if (xf.isIdentity()) {
+        fillGradient(rect, radii, from, to, p0, p1);
+        return;
+    }
+    const float s = m_scale;
+    float l, t, r, b;
+    transformedBounds(rect, xf, s, l, t, r, b);
+    if (culled(l - 1, t - 1, r + 1, b + 1)) return;
+    Instance& in = push(Type::Gradient, l - 1, t - 1, r + 1, b + 1, nullptr);
+    const float gl = rect.left() * s, gt = rect.top() * s, gr = rect.right() * s, gb = rect.bottom() * s;
+    in.shape[0] = (gl + gr) * 0.5f;
+    in.shape[1] = (gt + gb) * 0.5f;
+    in.shape[2] = (gr - gl) * 0.5f;
+    in.shape[3] = (gb - gt) * 0.5f;
+    const float maxR = std::min(in.shape[2], in.shape[3]);
+    in.radii[0] = std::min(radii.topLeft * s, maxR);
+    in.radii[1] = std::min(radii.topRight * s, maxR);
+    in.radii[2] = std::min(radii.bottomRight * s, maxR);
+    in.radii[3] = std::min(radii.bottomLeft * s, maxR);
+    setColor(in.color, from);
+    setColor(in.color2, to);
+    in.uv[0] = p0.x * s;
+    in.uv[1] = p0.y * s;
+    in.uv[2] = p1.x * s;
+    in.uv[3] = p1.y * s;
+    in.params[3] = 1.0f;
+    const auto inv = invertLinear(xf);
+    in.extra[0] = inv[0];
+    in.extra[1] = inv[1];
+    in.extra[2] = inv[2];
+    in.extra[3] = inv[3];
+    in.extra2[0] = xf.tx * s;
+    in.extra2[1] = xf.ty * s;
 }
 
 void Renderer2D::shadow(const Rect& rect, float radius, const Color& color, float blur, Vec2 offset, float spread,
@@ -309,6 +407,46 @@ void Renderer2D::image(const Rect& rect, rhi::Texture* texture, const Rect& uv, 
     in.uv[3] = uv.bottom();
     in.color[0] = in.color[1] = in.color[2] = 1;
     in.color[3] = opacity * m_opacity.back();
+    in.params[3] = 0.0f;  // plain UV mapping, not the affine jelly warp
+}
+
+void Renderer2D::imageAffine(const Rect& rect, rhi::Texture* texture, const Rect& uv, const Affine2D& xf, float opacity) {
+    if (!texture || xf.isIdentity()) {
+        if (texture) image(rect, texture, uv, {}, opacity);
+        return;
+    }
+    const float s = m_scale;
+    float l, t, r, b;
+    transformedBounds(rect, xf, s, l, t, r, b);
+    l = std::floor(l) - 1;
+    t = std::floor(t) - 1;
+    r = std::ceil(r) + 1;
+    b = std::ceil(b) + 1;
+    if (culled(l, t, r, b)) return;
+    Instance& in = push(Type::Image, l, t, r, b, texture);
+    in.shape[0] = (l + r) * 0.5f;
+    in.shape[1] = (t + b) * 0.5f;
+    in.shape[2] = (r - l) * 0.5f;
+    in.shape[3] = (b - t) * 0.5f;
+    in.radii[0] = in.radii[1] = in.radii[2] = in.radii[3] = 0;
+    in.uv[0] = in.uv[1] = in.uv[2] = in.uv[3] = 0;
+    in.color[0] = in.color[1] = in.color[2] = 1;
+    in.color[3] = opacity * m_opacity.back();
+    in.params[3] = 1.0f;  // affine: fragment maps pixel -> texture UV
+    // Map a device pixel back to the untransformed rect:
+    // local = inv(xf) * (pixel / s - translation), then normalise to uv.
+    const auto inv = invertLinear(xf);
+    const float rx = rect.x, ry = rect.y;
+    const float rw = std::max(rect.width, 1e-3f), rh = std::max(rect.height, 1e-3f);
+    const float uw = uv.right() - uv.left(), uh = uv.bottom() - uv.top();
+    const float ox = -(inv[0] * xf.tx + inv[1] * xf.ty);
+    const float oy = -(inv[2] * xf.tx + inv[3] * xf.ty);
+    in.extra[0] = (inv[0] / s) * (uw / rw);
+    in.extra[1] = (inv[1] / s) * (uw / rw);
+    in.extra[2] = uv.left() + (ox - rx) * (uw / rw);
+    in.extra[3] = (inv[2] / s) * (uh / rh);
+    in.extra2[0] = (inv[3] / s) * (uh / rh);
+    in.extra2[1] = uv.top() + (oy - ry) * (uh / rh);
 }
 
 void Renderer2D::video(const Rect& rect, rhi::Texture* const (&tex)[3], bool planar, int matrix, bool fullRange,
@@ -461,6 +599,10 @@ Rect Renderer2D::currentClip() const {
 void Renderer2D::pushOpacity(float opacity) { m_opacity.push_back(m_opacity.back() * opacity); }
 void Renderer2D::popOpacity() {
     if (m_opacity.size() > 1) m_opacity.pop_back();
+}
+void Renderer2D::pushFade(float top, float bottom) { m_fade.push_back({top, bottom}); }
+void Renderer2D::popFade() {
+    if (m_fade.size() > 1) m_fade.pop_back();
 }
 
 void Renderer2D::flush() {

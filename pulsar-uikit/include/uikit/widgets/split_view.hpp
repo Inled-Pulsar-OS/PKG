@@ -15,12 +15,17 @@ public:
     void setSidebarVisible(bool visible, bool animated = true);
     [[nodiscard]] bool isSidebarVisible() const { return m_visible; }
     void setDetail(std::shared_ptr<Widget> detail);
+    /// Finder-style toolbar bar: a distinct frosted strip over the content, with a crisp lower edge.
+    /// Off by default, so the sidebar glass and the content top stay two separate surfaces.
+    void setTitleBarBlurBar(bool enabled);
 
     void arrangeContent(const Rect& content) override;
     Size measureContent(Size available) override;
     [[nodiscard]] bool expandsContent(Axis /*axis*/) const override { return true; }
     [[nodiscard]] bool extendsIntoTitleBar() const override { return true; }
     [[nodiscard]] float titleBarLeadingEdge() const override;
+    [[nodiscard]] bool titleBarBlurBar() const override { return m_titleBarBlurBar; }
+    [[nodiscard]] float titleBarScrollProgress() const override;
     void draw(Painter& painter) override;
 
     // Divider dragging (driven by the internal handle widget).
@@ -38,6 +43,7 @@ private:
     float m_maxWidth = 360;
     float m_resizeStart = 0;
     bool m_visible = true;
+    bool m_titleBarBlurBar = false;
     Animated<float> m_reveal{1.0f};
 };
 
@@ -52,6 +58,9 @@ public:
     void setSidebarVisible(bool visible) { m_node->setSidebarVisible(visible); }
     void toggleSidebar() { m_node->setSidebarVisible(!m_node->isSidebarVisible()); }
     void setDetail(const Element& detail) { m_node->setDetail(detail.widget()); }
+    SplitView& titleBarBlurBar(bool enabled = true) {
+        return apply([&](SplitViewView& n) { n.setTitleBarBlurBar(enabled); });
+    }
 };
 
 }  // namespace uikit

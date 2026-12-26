@@ -3,6 +3,7 @@
 #include <SDL3/SDL_vulkan.h>
 
 #include <array>
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -723,6 +724,13 @@ void Platform::setActivationToken(const std::string& token) {
 }
 
 float Platform::doubleClickTime() { return 0.5f; }
+
+int Platform::refreshRate() {
+    const SDL_DisplayID display = SDL_GetPrimaryDisplay();
+    const SDL_DisplayMode* mode = display ? SDL_GetCurrentDisplayMode(display) : nullptr;
+    if (!mode || mode->refresh_rate <= 1.0f) return 60;
+    return std::clamp(static_cast<int>(std::lround(mode->refresh_rate)), 30, 240);
+}
 
 namespace {
 struct DialogRequest {

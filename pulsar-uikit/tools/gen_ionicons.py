@@ -51,7 +51,7 @@ MAP = {
  'ArrowDownCircle':'arrow-down-circle-outline','MusicNote':'musical-note-outline','HardDrive':'server-outline',
  'Tag':'pricetag-outline','DocOnDoc':'copy-outline', 'Terminal':'terminal-outline','Accessibility':'accessibility-outline','Network':'earth-outline','Windows':'browsers-outline',
  'Hourglass':'hourglass-outline','Shield':'shield-outline','Printer':'print-outline','Sparkles':'sparkles-outline',
- 'Library':'library-outline','Shuffle':'shuffle-outline','Album':'albums-outline',
+ 'Library':'library-outline','Shuffle':'shuffle-outline','Album':'albums-outline','Gallery':'albums-outline',
  'Multiply':'close-outline','DeleteLeft':'backspace-outline',
  # selected / active variants: the filled Ionicons
  'GearFill':'settings','BellBadgeFill':'notifications','SpeakerWave3Fill':'volume-high','AppearanceHalf':'contrast-outline',
@@ -97,7 +97,7 @@ def _read(name):
 # (non "-outline") Ionicons sibling, when it exists. Navigation arrows, chevrons and marks stay outline-only.
 FILLABLE = {'Folder','Document','Photo','Trash','House','Heart','Star','Person','PersonCircle','Bell','Cloud','Envelope',
             'Calendar','Clock','Lock','Display','Globe','Moon','Sun','Gear','Tag','DocOnDoc','Film','MusicNote','Library',
-            'Album','People','Shield','Printer','Terminal','Hand','Grid','Speaker','Battery','Bluetooth','Share','Import',
+            'Album','Gallery','People','Shield','Printer','Terminal','Hand','Grid','Speaker','Battery','Bluetooth','Share','Import',
             'Paintbrush','Bolt','Info','HardDrive','Network','Windows','Hourglass','Sparkles','ArrowDownCircle','Accessibility'}
 
 def filled_for(icon):

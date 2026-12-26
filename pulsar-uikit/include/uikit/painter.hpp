@@ -4,6 +4,7 @@
 
 #include "color.hpp"
 #include "geometry.hpp"
+#include "jelly_spring.hpp"
 #include "theme.hpp"
 
 namespace uikit {
@@ -32,14 +33,24 @@ public:
     /// Fill plus an inner border in one primitive.
     void fillRoundedRect(const Rect& r, const CornerRadii& radii, const Color& fill, const Color& border,
                          float borderWidth);
+    /// Rounded rect under an affine transform (jelly deformation); radii stay circular in local space.
+    void fillRoundedRectAffine(const Rect& r, const CornerRadii& radii, const Color& fill, const Color& border,
+                               float borderWidth, const Affine2D& xf);
     /// Stroke drawn inside the rectangle's edge.
     void strokeRoundedRect(const Rect& r, const CornerRadii& radii, const Color& color, float width = 1);
+    void strokeRoundedRectAffine(const Rect& r, const CornerRadii& radii, const Color& color, float width,
+                                 const Affine2D& xf);
     void fillCircle(Point center, float radius, const Color& color);
     void strokeCircle(Point center, float radius, const Color& color, float width = 1);
     void fillLinearGradient(const Rect& r, const CornerRadii& radii, const Color& from, const Color& to, Point start,
                             Point end);
+    /// Gradient under an affine transform; start/end are in local coordinates and warp with the shape.
+    void fillLinearGradientAffine(const Rect& r, const CornerRadii& radii, const Color& from, const Color& to,
+                                  Point start, Point end, const Affine2D& xf);
     /// Vertical gradient shorthand (top -> bottom).
     void fillVerticalGradient(const Rect& r, const CornerRadii& radii, const Color& top, const Color& bottom);
+    void fillVerticalGradientAffine(const Rect& r, const CornerRadii& radii, const Color& top, const Color& bottom,
+                                    const Affine2D& xf);
     /// With exterior=true, draw after the material to keep its backdrop free of self-shadow.
     void drawShadow(const Rect& r, float radius, const Color& color, float blur, Vec2 offset = {}, float spread = 0,
                     bool exterior = false);
@@ -60,6 +71,9 @@ public:
     /// Draws `image` stretched into `r` (sample `source`, in normalised 0..1 texture coordinates).
     void drawImage(const Rect& r, const ImageData& image, const CornerRadii& radii = {}, float opacity = 1,
                    const Rect& source = {0, 0, 1, 1});
+    /// Draws `image` warped by an affine transform (jelly deformation), keeping its texture sampled smoothly.
+    void drawImageAffine(const Rect& r, const ImageData& image, const Affine2D& xf, float opacity = 1,
+                         const Rect& source = {0, 0, 1, 1});
     /// Draws a YUV video frame (converted to RGB on the GPU) stretched into `r`.
     void drawVideo(const Rect& r, const VideoTexture& video, const CornerRadii& radii = {}, float opacity = 1);
     void drawIcon(Icon icon, const Rect& r, const Color& color, float weight = 1);
@@ -82,6 +96,9 @@ public:
     [[nodiscard]] Rect clipBounds() const;
     void pushOpacity(float opacity);
     void popOpacity();
+    /// Vertical dissolve: primitives drawn until popFade() fade in linearly from `top` (invisible) to `bottom`.
+    void pushFade(float top, float bottom);
+    void popFade();
 
     [[nodiscard]] float scale() const;
     /// Rounds a coordinate to the device pixel grid.

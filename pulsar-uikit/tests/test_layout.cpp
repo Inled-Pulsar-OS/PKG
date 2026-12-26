@@ -31,13 +31,13 @@ TEST_CASE("Fullscreen window content occupies the hidden title bar") {
     CHECK(content->frame().y == 32);
 }
 
-TEST_CASE("Window traffic lights match NextKDE geometry and keep their actions") {
-    // Both appearances use the native NextKDE 14pt circles and 28pt pitch.
+TEST_CASE("Window traffic lights match macOS 27 geometry and keep their actions") {
+    // Liquid Glass beads: 15pt circles, 8pt gap (23pt centre pitch, GTK pulsar-dots margin 4px).
     for (auto appearance : {Appearance::Light, Appearance::Dark}) {
         const auto metrics = Theme::make(appearance).metrics;
-        CHECK(metrics.trafficLightSize == 14);
-        CHECK(metrics.trafficLightSpacing == 14);
-        CHECK(metrics.trafficLightBorderWidth == doctest::Approx(0.75f));
+        CHECK(metrics.trafficLightSize == 15);
+        CHECK(metrics.trafficLightSpacing == 8);
+        CHECK(metrics.trafficLightBorderWidth == doctest::Approx(0.5f));
     }
 
     test::TestHost host;
@@ -56,8 +56,8 @@ TEST_CASE("Window traffic lights match NextKDE geometry and keep their actions")
     REQUIRE_FALSE(titleBar->children().empty());
     const auto& lights = titleBar->children().front();
     const Rect group = lights->frame();
-    CHECK(group.size() == Size{70, 14});
-    CHECK(group.x == 19);  // Preserve the first circle's centre at x = 26.
+    CHECK(group.size() == Size{61, 15});
+    CHECK(group.x == 18.5f);  // First bead centre at x = 26.
     CHECK(group.center().y == titleBar->frame().center().y);
     if (withToolbar) CHECK(toolbar->frame().x >= group.right() + 16);
 
@@ -71,14 +71,14 @@ TEST_CASE("Window traffic lights match NextKDE geometry and keep their actions")
         host.dispatcher.pointerDown(e);
         host.dispatcher.pointerUp(e);
     };
-    for (int i = 0; i < 3; ++i) click(group.x + 7 + static_cast<float>(i) * 28);
+    for (int i = 0; i < 3; ++i) click(group.x + 7.5f + static_cast<float>(i) * 23);
     CHECK(closed == 1);
     CHECK(minimized == 1);
     CHECK(zoomed == 1);
 
     // Widening the group must not turn the gaps into extra button hit targets.
-    click(group.x + 21);
-    click(group.x + 49);
+    click(group.x + 19.0f);
+    click(group.x + 42.0f);
     CHECK(closed == 1);
     CHECK(minimized == 1);
     CHECK(zoomed == 1);

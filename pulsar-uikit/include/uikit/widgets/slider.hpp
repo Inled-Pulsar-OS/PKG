@@ -3,6 +3,7 @@
 #include <functional>
 
 #include "../control.hpp"
+#include "../jelly_spring.hpp"
 
 namespace uikit {
 
@@ -31,15 +32,37 @@ private:
     [[nodiscard]] Rect trackRect() const;
     [[nodiscard]] Rect knobRect(float fraction) const;
     [[nodiscard]] float fraction() const;
+    [[nodiscard]] float valueAt(float x) const;
+    [[nodiscard]] bool glassActive() const { return m_pressed || m_dragging || m_sliding; }
     void setFromPosition(float x);
+    void trackDrag(float x);
+    void startSlideTo(float x);
+    void kickGlass();
 
     float m_value;
     float m_min;
     float m_max;
     float m_step = 0;
     float m_grabOffset = 0;
+    float m_pressX = 0;
+    bool m_pressed = false;
     bool m_dragging = false;
-    Animated<float> m_visual;  // animates jumps when clicking the track
+    float m_lastDragX = 0;
+    double m_lastDragT = 0;
+    double m_lastDragUpdateT = 0;
+    float m_dragVelocity = 0;  // low-pass pointer speed, px/s
+    detail::JellySpring m_sx{1.0f};  // GTK range jelly knob scale (raw, no render clamp)
+    detail::JellySpring m_sy{1.0f};
+    double m_springT = 0;
+    // GTK range_glass_* capsule growth spring (0 = resting handle, 1 = pressed glass).
+    float m_glassT = 0;
+    float m_glassV = 0;
+    // Trough click: 0.22s ease-out slide with the capsule on screen, like range_anim_*.
+    bool m_sliding = false;
+    float m_animFrom = 0;
+    float m_animTo = 0;
+    double m_animStart = 0;
+    Animated<float> m_visual;  // springs after programmatic value changes
     std::function<void(float)> m_onChange;
 };
 

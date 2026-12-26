@@ -4,15 +4,20 @@
 #include <algorithm>
 #include <cmath>
 
+#include "../render/embedded.hpp"
 #include "../render/font.hpp"
 #include "uikit/app.hpp"
+#include "uikit/jelly_spring.hpp"
 #include "uikit/painter.hpp"
+#include "uikit/widgets/image.hpp"
 
 namespace uikit {
 
 namespace {
 
 /// Close / minimize / zoom. One widget so hovering anywhere over the group reveals all glyphs.
+/// Liquid Glass beads (15pt, 5pt gap, 20pt pitch) with the GTK jelly demo physics (gtkbutton.c):
+/// press 1.12 at 950/18, drag stretches along the pointer anchored on the rim, release springs back.
 class TrafficLightsView final : public Widget {
 public:
     std::function<void()> onClose, onMinimize, onZoom;
@@ -27,8 +32,9 @@ public:
     [[nodiscard]] Rect light(int i) const {
         const auto& m = theme().metrics;
         Rect f = frame();
-        return {f.x + static_cast<float>(i) * (m.trafficLightSize + m.trafficLightSpacing),
-                f.center().y - m.trafficLightSize * 0.5f, m.trafficLightSize, m.trafficLightSize};
+        const float pitch = m.trafficLightSize + m.trafficLightSpacing;
+        return {f.x + static_cast<float>(i) * pitch, f.center().y - m.trafficLightSize * 0.5f, m.trafficLightSize,
+                m.trafficLightSize};
     }
     [[nodiscard]] int lightAt(Point p) const {
         for (int i = 0; i < 3; ++i) {
@@ -40,64 +46,140 @@ public:
     bool onPointerDown(const PointerEvent& e) override {
         if (e.button != MouseButton::Left) return false;
         m_pressedLight = lightAt(e.position);
-        return m_pressedLight >= 0;
+        if (m_pressedLight < 0) return false;
+        m_leftDown = true;
+        m_dragging = false;
+        m_pressPoint = e.position;
+        m_dragDx = m_dragDy = 0;
+        m_springT = now();
+        // gtkbutton.c: traffic-light dots grow under the finger (1.12, 950/18).
+        m_jelly[m_pressedLight].pullAt(1.120f, 1.120f, 0.5f, 0.5f, 950.0f, 18.0f);
+        invalidate();
+        return true;
     }
     void onPointerMove(const PointerEvent& e) override {
-        int over = lightAt(e.position);
+        const int over = lightAt(e.position);
         if (over != m_overLight) {
             m_overLight = over;
             invalidate();
         }
+        if (!m_leftDown || m_pressedLight < 0) return;
+        const float dx = e.position.x - m_pressPoint.x;
+        const float dy = e.position.y - m_pressPoint.y;
+        const float dist = std::hypot(dx, dy);
+        if (!m_dragging && dist > 8.0f) {
+            m_dragging = true;
+            m_springT = now();
+        }
+        if (!m_dragging) return;
+        m_dragDx = dx;
+        m_dragDy = dy;
+        // pulsar_stretch_dot(): stretch along the pointer (max 1.22), shrink across to keep the
+        // volume, anchor on the rim in the drag direction (easing from the centre over 40 px),
+        // and slide up to 6 px only beyond 70 px. No free dragging: the dot springs home.
+        detail::JellyDeform& j = m_jelly[m_pressedLight];
+        float angle = std::atan2(dy, dx);
+        if (dist < 4.0f) {
+            const float len = std::hypot(j.dx, j.dy);
+            angle = len > 0.001f ? std::atan2(j.dy, j.dx) : 0.0f;
+        }
+        const Rect r = light(m_pressedLight);
+        const float w = r.width, h = r.height;
+        const float rad = std::min(w, h) * 0.5f;
+        float ax = (w * 0.5f - rad * std::cos(angle)) / w;
+        float ay = (h * 0.5f - rad * std::sin(angle)) / h;
+        const float t = std::clamp((dist - 4.0f) / 40.0f, 0.0f, 1.0f);
+        ax = 0.5f + (ax - 0.5f) * t;
+        ay = 0.5f + (ay - 0.5f) * t;
+        const float along = std::clamp(1.0f + dist / 220.0f, 1.0f, 1.22f);
+        const float across = std::clamp(1.0f / std::sqrt(along), 0.86f, 1.0f);
+        const float slide = dist > 70.0f ? std::min((dist - 70.0f) * 0.05f, 6.0f) : 0.0f;
+        j.pullDir(along, across, angle, slide, std::clamp(ax, 0.0f, 1.0f), std::clamp(ay, 0.0f, 1.0f), 300.0f, 26.0f);
+        invalidate();
     }
     void onPointerUp(const PointerEvent& e) override {
-        int which = m_pressedLight;
+        const int which = m_pressedLight;
+        const bool dragged = m_dragging;
         m_pressedLight = -1;
+        m_leftDown = false;
+        m_dragging = false;
+        m_dragDx = m_dragDy = 0;
+        if (which >= 0) {
+            detail::JellyDeform& j = m_jelly[which];
+            if (dragged)
+                j.pullAt(1.0f, 1.0f, j.ax, j.ay, 300.0f, 8.0f);  // pulsar_dot_drag_end
+            else
+                j.pullAt(1.0f, 1.0f, 0.5f, 0.5f, 520.0f, 12.0f);  // click release
+            m_springT = now();
+        }
         invalidate();
-        if (which < 0 || lightAt(e.position) != which) return;
+        if (which < 0 || dragged || lightAt(e.position) != which) return;
         if (which == 0 && onClose) onClose();
         if (which == 1 && onMinimize) onMinimize();
         if (which == 2 && onZoom) onZoom();
     }
-    void onHoverChanged(bool /*hovered*/) override { m_overLight = -1; }
+    void onHoverChanged(bool /*hovered*/) override {
+        m_overLight = -1;
+        invalidate();
+    }
 
     void draw(Painter& p) override {
-        const Theme& t = theme();
-        const bool dark = t.isDark();
-        static constexpr Color kFill[3] = {Color::hex(0xFF5F57), Color::hex(0xFEBC2E), Color::hex(0x28C840)};
-        static constexpr Color kGlyph[3] = {Color::hex(0x4D0000, 0.75f), Color::hex(0x995700, 0.8f),
-                                            Color::hex(0x006500, 0.8f)};
-        const bool showGlyphs = isHovered();
+        const bool showGlyphs = (isHovered() || m_leftDown) && !m_dragging;
+        const double tNow = now();
+        const float dt = m_springT > 0.0 ? static_cast<float>(tNow - m_springT) : 0.0f;
+        m_springT = tNow;
+        bool animating = false;
+        bool raised[3] = {false, false, false};
         for (int i = 0; i < 3; ++i) {
-            Rect r = light(i);
-            Color fill = key || showGlyphs ? kFill[i] : (dark ? Color::white(0.18f) : Color::black(0.12f));
-            if (isPressed() && m_pressedLight == i && m_overLight == i) fill = fill.lighter(-0.2f);
-            // Painter strokes inward; expand by half the pen width to match NextKDE's
-            // centred outline without changing the circle centres or hit targets.
-            const float borderWidth = t.metrics.trafficLightBorderWidth;
-            const Rect outline = r.outset(borderWidth * 0.5f);
-            // Lay the translucent outline over an opaque disc, rather than replacing
-            // its edge with translucent pixels (which makes the circle look smaller).
-            p.fillRoundedRect(outline, outline.width * 0.5f, fill);
-            p.strokeRoundedRect(outline, outline.width * 0.5f, Color::black(dark ? 0.2f : 0.1f), borderWidth);
-            if (!showGlyphs) continue;
-            const Point c = r.center();
-            const float k = r.width * 0.22f;
-            const float w = 1.1f;
-            if (i == 0) {
-                p.drawLine({c.x - k, c.y - k}, {c.x + k, c.y + k}, kGlyph[i], w);
-                p.drawLine({c.x - k, c.y + k}, {c.x + k, c.y - k}, kGlyph[i], w);
-            } else if (i == 1) {
-                p.drawLine({c.x - k * 1.25f, c.y}, {c.x + k * 1.25f, c.y}, kGlyph[i], w * 1.1f);
-            } else {
-                p.drawLine({c.x - k * 1.25f, c.y}, {c.x + k * 1.25f, c.y}, kGlyph[i], w * 1.1f);
-                p.drawLine({c.x, c.y - k * 1.25f}, {c.x, c.y + k * 1.25f}, kGlyph[i], w * 1.1f);
-            }
+            detail::JellyDeform& j = m_jelly[i];
+            j.step(dt);
+            if (!j.settled()) animating = true;
+            // The bead being pressed or stretched is drawn last, above its neighbours. The GTK jelly
+            // patch does the same second pass, otherwise a stretch goes under the next dot.
+            raised[i] = (m_leftDown && m_pressedLight == i) || j.active();
         }
+        auto paintLight = [&](int i) {
+            const Rect r = light(i);
+            detail::JellyDeform& j = m_jelly[i];
+            const bool pressed = m_leftDown && m_pressedLight == i;
+            const ImageData* art = artFor(i, key, showGlyphs);
+            if (!art) return;
+            // Same PNG as the GTK theme's pulsar-dots (30 px for 15 pt); the jelly deformation warps
+            // the bead itself along the drag direction (rotated, anchored on the rim), not just its box.
+            const Affine2D xf = j.affine(r);
+            if (pressed) p.pushOpacity(0.86f);
+            p.drawImageAffine(r, *art, xf);
+            if (pressed) p.popOpacity();
+        };
+        for (int i = 0; i < 3; ++i)
+            if (!raised[i]) paintLight(i);
+        for (int i = 0; i < 3; ++i)
+            if (raised[i]) paintLight(i);
+        if (animating || (m_leftDown && m_pressedLight >= 0)) requestAnimationFrame();
     }
 
 private:
+    const ImageData* artFor(int lightIndex, bool keyWindow, bool hovered) {
+        static const std::span<const unsigned char> kEncoded[3][3] = {
+            {embedded::close_png, embedded::close_hover_png, embedded::close_backdrop_png},
+            {embedded::minimize_png, embedded::minimize_hover_png, embedded::minimize_backdrop_png},
+            {embedded::maximize_png, embedded::maximize_hover_png, embedded::maximize_backdrop_png},
+        };
+        const int variant = (!keyWindow && !hovered) ? 2 : hovered ? 1 : 0;
+        auto& slot = m_art[lightIndex][variant];
+        if (!slot) slot = ImageData::decode(kEncoded[lightIndex][variant]);
+        return slot.get();
+    }
+
+    std::shared_ptr<ImageData> m_art[3][3];
     int m_pressedLight = -1;
     int m_overLight = -1;
+    bool m_leftDown = false;
+    bool m_dragging = false;
+    Point m_pressPoint{};
+    float m_dragDx = 0, m_dragDy = 0;
+    double m_springT = 0;
+    detail::JellyDeform m_jelly[3];
 };
 
 }  // namespace
@@ -117,6 +199,7 @@ public:
     float leadingEdge = 0;
     std::shared_ptr<TrafficLightsView> m_lights;
     std::shared_ptr<Widget> toolbar;
+    std::weak_ptr<Widget> content;  // owner content, asked live for its title-bar flags
 
     void setToolbar(std::shared_ptr<Widget> t) {
         if (toolbar) removeChild(toolbar.get());
@@ -129,7 +212,7 @@ public:
     }
     [[nodiscard]] float titleStart() const {
         float start = m_lights->frame().right() + 16;
-        if (fullSize && leadingEdge > 0) start = std::max(start, leadingEdge + 20);
+        if (fullSize && leadingEdge > 0) start = std::max(start, leadingEdge + 9);
         return start;
     }
 
@@ -147,7 +230,7 @@ public:
                            content.center().y - s.height * 0.5f, s.width, s.height});
         if (toolbar) {
             float x = titleStart();
-            if (showsTitle()) x += std::ceil(measureTitle()) + 20;
+            if (showsTitle()) x += std::ceil(measureTitle()) + 13;
             float right = content.right() - 12;
             toolbar->measure({std::max(0.0f, right - x), content.height});
             toolbar->arrange({x, content.y, std::max(0.0f, right - x), content.height});
@@ -159,12 +242,29 @@ public:
     void draw(Painter& p) override {
         const Theme& t = theme();
         Rect r = frame();
-        if (fullSize) {
-            // Scroll-edge glass over content that slides under the toolbar; fades out at the bottom.
-            float x = leadingEdge > 0 ? leadingEdge : r.x;
-            MaterialStyle m = t.material(Material::Titlebar);
-            m.fadeBottom = 0.45f;
-            p.drawMaterial({x, r.y, r.right() - x, r.height + 10}, {}, m);
+        auto owner = content.lock();
+        const bool blurBar = fullSize && owner && owner->titleBarBlurBar();
+        if (fullSize && owner) {
+            // The band never starts before the content's leading edge, so the sidebar keeps its own
+            // glass: the sidebar material and the title bar material are two separate surfaces.
+            const float x = leadingEdge > 0 ? leadingEdge : r.x;
+            const float bandW = std::max(0.0f, r.right() - x);
+            if (blurBar) {
+                // Finder: a distinct frosted toolbar bar over the content, no separator line.
+                p.drawMaterial({x, r.y, bandW, r.height}, {}, t.material(Material::Titlebar));
+            } else {
+                // Other apps: only while content is scrolled under the toolbar, a soft content-only
+                // scroll edge fades in; at rest the top stays completely clear.
+                const float progress = std::clamp(owner->titleBarScrollProgress(), 0.0f, 1.0f);
+                if (progress > 0.001f && bandW > 0.0f) {
+                    MaterialStyle m = t.material(Material::Titlebar);
+                    m.blurRadius = 10;
+                    m.fadeBottom = 0.32f;
+                    p.pushOpacity(progress);
+                    p.drawMaterial({x, r.y, bandW, r.height + 12}, {}, m);
+                    p.popOpacity();
+                }
+            }
         }
         if (showsTitle()) {
             Font f = titleFont();
@@ -257,6 +357,7 @@ void WindowRootView::arrangeContent(const Rect& content) {
         m_content->arrange(area);
     }
     m_titleBar->fullSize = fullSize;
+    m_titleBar->content = m_content;
     m_titleBar->leadingEdge = fullSize ? m_content->titleBarLeadingEdge() : 0.0f;
     m_titleBar->measure({content.width, barH});
     m_titleBar->arrange({content.x, content.y, content.width, barH});
