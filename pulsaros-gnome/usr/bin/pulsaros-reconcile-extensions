@@ -198,6 +198,29 @@ if [ -r "$OOTB_EFFECT_FILE" ] && [ ! -e "$OOTB_STAMP_FILE" ]; then
     fi
 fi
 
+# 2b. GNOME skips an extension that is listed in disabled-extensions even when it is also in
+# enabled-extensions. Required (non-optional) Pulsar extensions must never stay there: a failed
+# "disable + enable" reload or a test that left one switched off would hide the Notification Center
+# (GNOME's own date panel shows instead) until the user fixes it by hand.
+is_optional_default() {
+    local o
+    for o in "${OPTIONAL_DEFAULT_EXTENSIONS[@]}"; do [ "$o" = "$1" ] && return 0; done
+    return 1
+}
+KEEP_DISABLED=()
+while IFS= read -r uuid; do
+    [ -n "$uuid" ] || continue
+    drop=0
+    if contains "$uuid" "$DEFAULT_NL" && ! is_optional_default "$uuid"; then drop=1; fi
+    if [ "$drop" -eq 1 ]; then
+        log "  · quitando de disabled-extensions la extensión requerida: $uuid"
+        CHANGED=1
+    else
+        KEEP_DISABLED+=("$uuid")
+    fi
+done < <(printf '%s\n' "${CLEAN_DISABLED[@]}")
+CLEAN_DISABLED=("${KEEP_DISABLED[@]}")
+
 # 3. Add missing defaults
 while IFS= read -r uuid; do
     [ -n "$uuid" ] || continue

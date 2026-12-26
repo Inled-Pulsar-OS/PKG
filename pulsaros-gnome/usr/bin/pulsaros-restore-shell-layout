@@ -24,13 +24,24 @@ if [ -x /usr/bin/pulsaros-reconcile-extensions ]; then
 fi
 
 # 3. Recargar pulsar-menu-bar y macos-notification-center para reenganchar el panel
-gnome-extensions disable pulsar-menu-bar@inled.es 2>/dev/null || true
-sleep 0.3
-gnome-extensions enable pulsar-menu-bar@inled.es 2>/dev/null || true
-
-gnome-extensions disable macos-notification-center@pulsar.local 2>/dev/null || true
-sleep 0.3
-gnome-extensions enable macos-notification-center@pulsar.local 2>/dev/null || true
+# reload_extension: disable + enable, then check that the shell really reports it ACTIVE.
+# A failed enable would leave the extension in disabled-extensions (GNOME then shows its own
+# panel instead of ours), so retry and give up only after five attempts.
+reload_extension() {
+    local uuid="$1" i
+    gnome-extensions disable "$uuid" 2>/dev/null || true
+    sleep 0.3
+    for i in 1 2 3 4 5; do
+        gnome-extensions enable "$uuid" 2>/dev/null || true
+        sleep 0.5
+        if gnome-extensions info "$uuid" 2>/dev/null | grep -q 'State:.*ACTIVE'; then
+            return 0
+        fi
+    done
+    return 1
+}
+reload_extension pulsar-menu-bar@inled.es || true
+reload_extension macos-notification-center@pulsar.local || true
 
 # 4. Notificar al usuario si notify-send está disponible
 if command -v notify-send >/dev/null 2>&1; then
