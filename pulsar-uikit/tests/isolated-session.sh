@@ -16,11 +16,15 @@ done
 
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/uikit-session.XXXXXX")"
 xvfb_pid=
+child=
 cleanup() {
+    # the command runs in its own process group: take down everything it started (dbus, portals, helpers)
+    [ -n "$child" ] && kill -TERM -- "-$child" 2>/dev/null || true
     [ -n "$xvfb_pid" ] && kill "$xvfb_pid" 2>/dev/null || true
     rm -rf "$tmp"
 }
 trap cleanup EXIT
+trap 'exit 143' TERM INT
 
 mkdir -p "$tmp/home/.config" "$tmp/home/.cache" "$tmp/home/.local/share" "$tmp/run"
 chmod 700 "$tmp/run"
@@ -46,7 +50,13 @@ if [ -z "${CARGO_HOME-}" ] && [ -d "$HOME/.cargo" ]; then passthrough+=("CARGO_H
 if [ -z "${RUSTUP_HOME-}" ] && [ -d "$HOME/.rustup" ]; then passthrough+=("RUSTUP_HOME=$HOME/.rustup"); fi
 
 cd "${UIKIT_SESSION_CWD:-$PWD}"
+# screenshots and logging switches are harmless and useful in tests
+for var in UIKIT_SCREENSHOT UIKIT_SCREENSHOT_FRAMES UIKIT_SCREENSHOT_DELAY UIKIT_VERBOSE UIKIT_SCALE; do
+    [ -n "${!var-}" ] && passthrough+=("$var=${!var}")
+done
+
 set +e
+set -m  # job control: the background command gets its own process group
 env -i "${passthrough[@]}" \
     HOME="$tmp/home" XDG_CONFIG_HOME="$tmp/home/.config" XDG_CACHE_HOME="$tmp/home/.cache" \
     XDG_DATA_HOME="$tmp/home/.local/share" XDG_RUNTIME_DIR="$tmp/run" \
@@ -54,6 +64,9 @@ env -i "${passthrough[@]}" \
     UIKIT_RENDERER=opengl LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe \
     GIO_USE_VOLUME_MONITOR=unix GSETTINGS_BACKEND=keyfile GIO_USE_VFS=local \
     UIKIT_LANGUAGE=en UIKIT_REDUCE_MOTION=0 \
-    dbus-run-session -- "$@"
+    dbus-run-session -- "$@" &
+child=$!
+wait "$child"
 status=$?
+child=   # finished by itself: nothing left to kill
 exit $status
