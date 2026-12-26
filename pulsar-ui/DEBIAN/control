@@ -1,5 +1,5 @@
 Package: pulsar-ui
-Version: 1.1.4
+Version: 1.1.5
 Section: libs
 Priority: optional
 Architecture: amd64

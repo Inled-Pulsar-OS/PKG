@@ -1,0 +1,3 @@
+# Build dependencies of pulsaros-search-hub (Rust, links rusqlite against the system libsqlite3), one line per distro.
+debian: libsqlite3-dev
+arch: sqlite
