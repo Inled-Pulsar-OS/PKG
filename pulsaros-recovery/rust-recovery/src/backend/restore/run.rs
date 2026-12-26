@@ -426,8 +426,8 @@ where
     let _ = fs::create_dir_all(&sddm_dir);
     let _ = exec_cmd(&format!("chmod 777 {}", sddm_dir));
     let wallpaper_sources = [
-        format!("{}/usr/share/backgrounds/pulsar-os-tahoe.png", new_root),
-        format!("{}/usr/share/sddm/themes/Pulsar/pulsar-os-tahoe.png", new_root),
+        format!("{}/usr/share/backgrounds/pulsar-os-default.jpeg", new_root),
+        format!("{}/usr/share/sddm/themes/Pulsar/pulsar-os-default.jpeg", new_root),
         format!("{}/usr/share/backgrounds/gnome/pulsar-wallpaper.png", new_root),
     ];
     for ws in &wallpaper_sources {

@@ -3,7 +3,7 @@ use std::process::Command;
 
 #[test]
 fn thumb_generates_scaled_from_real_image() {
-    let path = "/usr/share/backgrounds/pulsar-os-tahoe.png";
+    let path = "/usr/share/backgrounds/pulsar-os-default.jpeg";
     if !std::path::Path::new(path).exists() {
         // Only a Pulsar OS install ships this wallpaper; skip on build hosts and containers.
         eprintln!("skipped: {path} not installed");

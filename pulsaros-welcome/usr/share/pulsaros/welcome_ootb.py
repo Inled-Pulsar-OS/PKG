@@ -1015,9 +1015,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Default Pulsar wallpaper (mardepulsaros), shipped by pulsaros-essential.
         blurred_bg = ""
         for candidate in ("/usr/share/backgrounds/pulsar-os-default-blurred.jpeg",
-                          "/usr/share/backgrounds/pulsar-os-default.jpeg",
-                          "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
-                          "/usr/share/backgrounds/pulsar-os-tahoe.png"):
+                          "/usr/share/backgrounds/pulsar-os-default.jpeg"):
             if os.path.exists(candidate):
                 blurred_bg = candidate
                 break

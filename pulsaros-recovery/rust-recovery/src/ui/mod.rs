@@ -18,8 +18,8 @@ use libadwaita::prelude::*;
 use libadwaita::ApplicationWindow;
 
 const WALLPAPERS: [&str; 3] = [
-    "/usr/share/backgrounds/pulsar-os-tahoe-blurred.png",
-    "/usr/share/backgrounds/pulsar-os-tahoe.png",
+    "/usr/share/backgrounds/pulsar-os-default-blurred.jpeg",
+    "/usr/share/backgrounds/pulsar-os-default.jpeg",
     "/usr/share/pulsaros-recovery/wallpaper.png",
 ];
 
