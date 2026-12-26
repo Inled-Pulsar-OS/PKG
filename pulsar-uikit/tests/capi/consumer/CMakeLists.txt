@@ -1,5 +1,0 @@
-cmake_minimum_required(VERSION 3.21)
-project(uikit-c-consumer C)
-find_package(uikit-c 1.0 REQUIRED)
-add_executable(consumer main.c)
-target_link_libraries(consumer PRIVATE uikit::c)

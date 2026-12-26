@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="pulsar-widget: create, check, pack, install and update Pulsar WidgetKit widgets"
 arch=(any)
 url="https://inled.es"
-license=(GPL3)
+license=('custom:MIT-INLED')
 depends=(python glib2)
 optdepends=('gnupg: verify gpg signatures of widgets'
             'minisign: verify minisign signatures of widgets'
@@ -19,5 +19,6 @@ package() {
     while IFS= read -r -d '' f; do
         install -Dm644 "$f" "$pkgdir/usr/$f"
     done < <(find lib share -type f ! -path '*__pycache__*' -print0)
+    install -Dm644 "$_src/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     python3 "$startdir/../../../i18n/pulsar-i18n" build pulsar-widgetkit "$pkgdir"
 }

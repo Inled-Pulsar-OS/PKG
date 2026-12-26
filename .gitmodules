@@ -34,3 +34,9 @@
 [submodule "appinstall"]
 	path = appinstall
 	url = git@github.com:InledGroup/appinstall.git
+[submodule "pulsar-uikit"]
+	path = pulsar-uikit
+	url = git@github.com:Inled-Pulsar-OS/pulsar-uikit.git
+[submodule "pulsar-widgetkit"]
+	path = pulsar-widgetkit
+	url = git@github.com:Inled-Pulsar-OS/pulsar-widgetkit.git

@@ -1,5 +1,0 @@
-@PACKAGE_INIT@
-# uikit-c: the stable C API of pulsar-uikit. Provides uikit::c (libuikit_c.so.@UIKIT_C_ABI_MAJOR@) and nothing of the
-# C++ toolkit: the C header is plain C and libuikit is an implementation detail behind the shared object.
-include("${CMAKE_CURRENT_LIST_DIR}/uikit-cTargets.cmake")
-check_required_components(uikit-c)
