@@ -5,8 +5,11 @@
 # privately, so it must be shipped and upgraded together with the libuikit of the same pulsar-uikit release.
 file(STRINGS ${PROJECT_SOURCE_DIR}/include/uikit/uikit_c.h _abi_major REGEX "^#define UIKIT_C_ABI_VERSION_MAJOR")
 file(STRINGS ${PROJECT_SOURCE_DIR}/include/uikit/uikit_c.h _abi_minor REGEX "^#define UIKIT_C_ABI_VERSION_MINOR")
-string(REGEX REPLACE ".* ([0-9]+)$" "\\1" UIKIT_C_ABI_MAJOR "${_abi_major}")
-string(REGEX REPLACE ".* ([0-9]+)$" "\\1" UIKIT_C_ABI_MINOR "${_abi_minor}")
+string(REGEX REPLACE ".* ([0-9]+)$" "\\1" _major "${_abi_major}")
+string(REGEX REPLACE ".* ([0-9]+)$" "\\1" _minor "${_abi_minor}")
+# Cache-internal so cmake/UIKitInstall.cmake (another directory scope) can read them.
+set(UIKIT_C_ABI_MAJOR ${_major} CACHE INTERNAL "C ABI major version, from uikit_c.h")
+set(UIKIT_C_ABI_MINOR ${_minor} CACHE INTERNAL "C ABI minor version, from uikit_c.h")
 
 add_library(uikit_c SHARED core.cpp widgets.cpp)
 add_library(uikit::c ALIAS uikit_c)

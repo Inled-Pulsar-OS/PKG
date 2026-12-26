@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: uikit-c
+Description: Stable C API of pulsar-uikit (libuikit_c); #include <uikit/uikit_c.h>
+Version: @PROJECT_VERSION@
+abi_version: @UIKIT_C_ABI_MAJOR@.@UIKIT_C_ABI_MINOR@
+Libs: -L${libdir} -luikit_c
+Cflags: -I${includedir}

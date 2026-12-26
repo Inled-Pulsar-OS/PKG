@@ -24,3 +24,9 @@ add_test(NAME uikit_c_symbols COMMAND ${PROJECT_SOURCE_DIR}/tests/capi/check_sym
 if(Python3_FOUND)
   add_test(NAME uikit_c_icons_in_sync COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/gen_c_icons.py --check)
 endif()
+
+# The installed artefacts (header, uikit-c.pc, CMake package) work for an external C consumer.
+if(UIKIT_BUILD_C_API AND NOT UIKIT_FETCHED_DEPS)
+  add_test(NAME uikit_c_install_consumers COMMAND ${PROJECT_SOURCE_DIR}/tests/capi/check_install.sh ${CMAKE_BINARY_DIR} ${PROJECT_SOURCE_DIR})
+  set_tests_properties(uikit_c_install_consumers PROPERTIES TIMEOUT 120)
+endif()
