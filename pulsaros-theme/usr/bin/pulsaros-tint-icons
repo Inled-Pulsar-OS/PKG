@@ -1,45 +1,96 @@
 #!/usr/bin/env python3
-"""Pulsar OS - Tinted icon theme generator.
+"""Pulsar OS - Clear / Tinted icon theme generator.
 
-Builds a real icon theme in the style of Apple's "Tinted" icons, instead of
-putting a colour filter over the icons on screen:
+Builds a real icon theme in the style of macOS 26 "Clear" and "Tinted" icons
+(not a colour filter laid over the icons on screen).
 
-  * dark  : the plate becomes a deep tinted tone and the glyph a light tint
-  * light : the plate becomes a pale tinted tone and the glyph a darker tint
+For every icon the generator separates the PLATE (the squircle background) from
+the GLYPH (what is drawn on it):
 
-Every icon of the base theme is rendered once, its original colours are
-dropped (only their lightness relative to the plate is kept) and it is
-repainted from the chosen tint in OKLCH, so applications, Files, the dock,
-the launcher and the desktop all show the same icons.
+  * the plate colour is measured on the edge of the squircle (it may be a
+    gradient, a flat colour or white) and subtracted: what is left is how much
+    each pixel stands out from the plate, in lightness and in colour;
+  * a new dark plate is painted (soft vertical gradient and a rim light on the
+    top edge; in the light variant a pale plate) and the glyph is rebuilt on
+    top of it as a monochrome ramp: neutral greys for Clear, a dark -> light ramp
+    of the chosen hue for Tinted. The original relief (highlights, shadows,
+    petals, gear teeth...) is kept, nothing is inverted globally: only icons that
+    sit on a white plate swap polarity (ink on white becomes light on dark);
+  * icons with no plate (logos, hicolor icons) get a squircle plate made for
+    them; folders, devices, documents and the trash keep their silhouette and
+    are mapped to the same ramp.
 
-The theme is written to ~/.local/share/icons/<name> and inherits from the base
-theme for everything it does not redraw (symbolic icons, cursors...).
+The theme covers the union of every Icon= of the visible launchers
+(/usr/share/applications, ~/.local/share/applications, flatpak exports),
+resolved from the current theme and its parents, hicolor, ~/.local/share/icons,
+/usr/share/pixmaps, flatpak and absolute paths (launchers with an absolute
+Icon= get a small user-level override .desktop that points at the generated
+icon; --restore puts them back).
 
-  pulsaros-tint-icons --apply  --color '#0a84ff' --variant dark --strength 0.8
-  pulsaros-tint-icons --apply  --clear --variant dark      (grey, no chroma, translucent plates)
+It is gentle with the machine: nice 19 / idle I/O, at most 2 workers on small
+machines, only the sizes needed, and an incremental cache keyed by
+source + mode + variant + colour, so a second run only draws what changed.
+
+  pulsaros-tint-icons --apply   --color '#C9A24B' --variant dark --strength 0.85
+  pulsaros-tint-icons --apply   --clear --variant dark
+  pulsaros-tint-icons --refresh           (new apps: add their icons, no-op if nothing changed)
   pulsaros-tint-icons --restore
   pulsaros-tint-icons --status
+  pulsaros-tint-icons --coverage          (how many launcher icons the theme reaches)
 """
+import os
+
+# One thread per process: parallelism comes from the worker pool, never from BLAS.
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
 import argparse
-import base64
 import concurrent.futures
+import hashlib
 import io
 import json
-import os
+import multiprocessing
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import time
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
+ALGO = "3"  # bump when the drawing changes: invalidates the cache
 SIZE = 256
+SMALL = 128  # devices and documents do not need more
+CTX_SIZE = {"apps": SIZE, "places": SIZE, "devices": SMALL, "mimes": SMALL}
 CONTEXTS = [("apps", "Applications"), ("places", "Places"), ("devices", "Devices"), ("mimes", "MimeTypes")]
-STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config")), "pulsar", "tinted-icons.json")
-ICON_HOME = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share")), "icons")
+XDG_CONFIG = os.environ.get("XDG_CONFIG_HOME", os.path.expanduser("~/.config"))
+XDG_DATA = os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))
+XDG_CACHE = os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache"))
+STATE = os.path.join(XDG_CONFIG, "pulsar", "tinted-icons.json")
+ICON_HOME = os.path.join(XDG_DATA, "icons")
+USER_APPS = os.path.join(XDG_DATA, "applications")
+CACHE_DIR = os.path.join(XDG_CACHE, "pulsar", "tinted-icons")
 NAMES = ("Pulsar-Tinted-A", "Pulsar-Tinted-B")
 DEFAULT_BASE = "MacTahoe-blue-light"
+MARK_ORIG = "X-Pulsar-Icon-Original"
+MARK_OVER = "X-Pulsar-Icon-Override"
+
+PLATE_BOX = (16, 239)  # where the MacTahoe squircle sits in the 256 px canvas (inclusive)
+MIME_PREFIXES = ("image-", "audio-", "video-", "text-x-generic", "text-html", "text-plain", "text-x-script", "text-x-python",
+                 "text-x-csrc", "application-pdf", "application-zip", "application-x-zip", "application-x-tar",
+                 "application-x-compress", "application-x-archive", "application-x-executable", "application-x-shellscript",
+                 "application-vnd.oasis", "application-msword", "application-vnd.ms-", "application-vnd.openxmlformats",
+                 "application-x-iso", "application-x-cd-image", "application-x-deb", "application-x-rpm", "application-json",
+                 "application-octet-stream", "package-x-generic", "x-office-", "font-x-generic", "inode-", "unknown",
+                 "application-x-appimage", "application-x-ms-dos-executable", "application-epub", "application-rtf")
+EXTRA_APP_NAMES = ("application-x-executable", "applications-system", "applications-utilities", "applications-internet",
+                   "applications-multimedia", "applications-graphics", "applications-office", "applications-development",
+                   "applications-games", "applications-accessories", "applications-other", "system-file-manager",
+                   "utilities-terminal", "web-browser", "mail-client", "preferences-system", "preferences-desktop",
+                   "system-software-install", "system-run", "help-browser", "applications-science", "applications-engineering",
+                   "applications-education")
 
 
 # --------------------------------------------------------------------------- colour (OKLab)
@@ -80,87 +131,364 @@ def parse_hex(value):
     return np.array([int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)])
 
 
-# --------------------------------------------------------------------------- tinting
-def tint_image(img, hue, chroma, variant, strength, plate_icon=True, clear=False):
-    """img: RGBA PIL image. hue in radians, chroma = tint chroma (0..~0.3)."""
-    a = np.asarray(img.convert("RGBA"), dtype=np.float64) / 255.0
+def smoothstep(e0, e1, x):
+    t = np.clip((x - e0) / (e1 - e0), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+# --------------------------------------------------------------------------- the look of each mode
+class Look:
+    """Everything that makes Clear / Tinted, dark / light: a lightness -> colour ramp and the plate tones."""
+
+    def __init__(self, hue, chroma, variant, clear, strength):
+        self.hue, self.variant, self.clear = hue, variant, clear
+        if clear:
+            self.chroma = 0.0
+        else:
+            c = max(chroma, 0.10) if chroma >= 0.04 else chroma  # greys (graphite) stay neutral
+            self.chroma = c * (0.35 + 0.65 * strength)
+        dark = variant == "dark"
+        self.dark = dark
+        if dark:
+            # The plate is a dark glass: lighter at the top (Clear is a mid-dark grey, Tinted a deep tint).
+            self.plate_top, self.plate_bot = (0.43, 0.34) if clear else (0.35, 0.27)
+            self.glyph_max = 0.90 if clear else 0.86
+            self.floor = 0.16 if clear else 0.14
+            self.plate_alpha = 0.90 if clear else 1.0
+        else:
+            self.plate_top, self.plate_bot = (0.94, 0.86) if clear else (0.95, 0.88)
+            self.glyph_max = 0.28 if clear else 0.30  # darkest glyph tone
+            self.floor = 0.985
+            self.plate_alpha = 0.90 if clear else 1.0
+        self.lut = self._build_lut()
+
+    def _chroma_at(self, o):
+        """Chroma along the ramp: some cast in the plate, full colour in the mid tones, pale highlights."""
+        if self.chroma <= 0:
+            return np.zeros_like(o)
+        if self.dark:
+            body = 0.40 + 0.60 * smoothstep(0.30, 0.62, o)
+            high = 1.0 - 0.60 * smoothstep(0.62, 0.95, o)
+            low = smoothstep(0.04, 0.18, o)
+        else:
+            body = 0.45 + 0.55 * (1 - smoothstep(0.30, 0.62, o))
+            high = 1.0 - 0.55 * smoothstep(0.88, 0.99, o)
+            low = smoothstep(0.04, 0.2, o)
+        return self.chroma * body * high * low
+
+    def _build_lut(self):
+        n = 1024
+        o = np.linspace(0, 1, n)
+        c = self._chroma_at(o)
+        lab = np.stack([o, np.zeros(n), np.zeros(n)], axis=-1)
+        scale = np.ones(n)
+        res = lab.copy()
+        for _ in range(9):  # reduce chroma until the colour fits in sRGB
+            res[:, 1] = c * scale * np.cos(self.hue)
+            res[:, 2] = c * scale * np.sin(self.hue)
+            lin = oklab_to_linear(res)
+            bad = (lin < -0.002).any(axis=-1) | (lin > 1.002).any(axis=-1)
+            if not bad.any():
+                break
+            scale = np.where(bad, scale * 0.85, scale)
+        return linear_to_srgb(oklab_to_linear(res))
+
+    def colorize(self, o):
+        o = np.clip(o, 0.0, 1.0) * (len(self.lut) - 1)
+        i0 = np.floor(o).astype(np.int32)
+        i1 = np.minimum(i0 + 1, len(self.lut) - 1)
+        t = (o - i0)[..., None]
+        return self.lut[i0] * (1 - t) + self.lut[i1] * t
+
+
+# --------------------------------------------------------------------------- geometry helpers
+def _mask_image(mask):
+    return Image.fromarray((mask * 255).astype(np.uint8), "L")
+
+
+def erode_blur(mask, k, blur):
+    """Mask pulled in by k px and softened: 1 well inside, 0 at the edge."""
+    im = _mask_image(mask)
+    if k > 0:
+        im = im.filter(ImageFilter.MinFilter(2 * k + 1))
+    if blur > 0:
+        im = im.filter(ImageFilter.GaussianBlur(blur))
+    return np.asarray(im, dtype=np.float64) / 255.0
+
+
+def box_blur(a, r):
+    """Separable box blur of a float array (edge-replicated), radius r px."""
+    if r < 1:
+        return a
+    k = 2 * r + 1
+    out = a
+    for axis in (0, 1):
+        pad = [(0, 0), (0, 0)]
+        pad[axis] = (r + 1, r)
+        c = np.cumsum(np.pad(out, pad, mode="edge"), axis=axis)
+        hi = np.take(c, np.arange(k, c.shape[axis]), axis=axis)
+        lo = np.take(c, np.arange(0, c.shape[axis] - k), axis=axis)
+        out = (hi - lo) / k
+    return out
+
+
+def squircle_alpha(size, lo, hi, n=5.0):
+    """Anti-aliased superellipse (Apple-like continuous corners) between lo and hi (inclusive)."""
+    c = (lo + hi + 1) / 2.0
+    r = (hi - lo + 1) / 2.0
+    y, x = np.mgrid[0:size, 0:size].astype(np.float64) + 0.5
+    u = np.abs(x - c) / r
+    v = np.abs(y - c) / r
+    f = (u ** n + v ** n) ** (1.0 / n)  # 1 on the edge
+    # distance-ish to the edge in pixels: (1 - f) * r is exact on the axes and good enough at the corners
+    return np.clip((1.0 - f) * r + 0.5, 0.0, 1.0)
+
+
+def find_plate(a, lab):
+    """Describe the squircle plate of an icon, or None if it has none.
+
+    Returns dict(box, mask, profile) where profile = fitted plate colour (L, a, b) per row.
+    """
     alpha = a[..., 3]
-    # Straight colour. Pillow keeps non-premultiplied RGBA from rsvg-convert's PNG.
+    h, w = alpha.shape
+    mask = alpha > 0.5
+    ys, xs = np.where(mask)
+    if len(ys) < 400:
+        return None
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    bw, bh = x1 - x0 + 1, y1 - y0 + 1
+    if bw < 0.55 * w or bh < 0.55 * h or not 0.88 < bw / bh < 1.14:
+        return None
+    fill = mask[y0:y1 + 1, x0:x1 + 1].mean()
+    if fill < 0.86:
+        return None
+    # Samples of the plate colour: just inside the left and right edge of every row.
+    rows, vals = [], []
+    inset = max(3, int(0.055 * bw))
+    for y in range(y0, y1 + 1):
+        xr = np.flatnonzero(mask[y])
+        if len(xr) < 0.35 * bw:
+            continue
+        xl, xrr = xr[0], xr[-1]
+        for sl in (slice(xl + inset, xl + inset + 3), slice(xrr - inset - 2, xrr - inset + 1)):
+            seg = lab[y, sl]
+            if seg.size:
+                rows.append(y)
+                vals.append(np.median(seg, axis=0))
+    if len(rows) < 20:
+        return None
+    rows = np.array(rows, dtype=np.float64)
+    vals = np.array(vals)
+    t = (np.arange(h) - y0) / max(1, bh - 1)
+    tr = (rows - y0) / max(1, bh - 1)
+    prof = np.zeros((h, 3))
+    for k in range(3):
+        wts = np.ones(len(tr))
+        coef = np.polyfit(tr, vals[:, k], 2)
+        for _ in range(3):  # drop the samples the glyph polluted
+            res = vals[:, k] - np.polyval(coef, tr)
+            mad = np.median(np.abs(res)) + 1e-3
+            wts = np.where(np.abs(res) < 3.0 * mad + 0.01, 1.0, 0.0)
+            if wts.sum() < 8:
+                break
+            coef = np.polyfit(tr[wts > 0], vals[wts > 0, k], 2)
+        prof[:, k] = np.polyval(coef, np.clip(t, 0, 1))
+    corner_round = alpha[y0 + 2, x0 + 2] < 0.5  # a squircle has transparent corners
+    return {"box": (y0, y1, x0, x1), "mask": mask, "profile": prof, "round": bool(corner_round)}
+
+
+def fit_glyph(a, target=0.62):
+    """Crop to the content and centre it on a canvas, scaled to `target` of the canvas."""
+    h, w = a.shape[:2]
+    alpha = a[..., 3]
+    ys, xs = np.where(alpha > 0.08)
+    if len(ys) == 0:
+        return a
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    crop = Image.fromarray((np.clip(a[y0:y1, x0:x1], 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+    box = int(round(target * w))
+    s = box / max(crop.width, crop.height)
+    nw, nh = max(1, int(round(crop.width * s))), max(1, int(round(crop.height * s)))
+    crop = crop.resize((nw, nh), Image.LANCZOS)
+    canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    canvas.paste(crop, ((w - nw) // 2, (h - nh) // 2))
+    return np.asarray(canvas, dtype=np.float64) / 255.0
+
+
+# --------------------------------------------------------------------------- the redraw
+def feature_curve(f, look):
+    """How far from the plate tone a feature of strength f goes (f > 0 = stands out, f < 0 = recedes)."""
+    f = np.asarray(f)
+    if look.dark:
+        head = look.glyph_max - look.plate_mid
+        dip = look.plate_mid - look.floor
+        up = head * (1.0 - np.exp(-3.3 * np.maximum(f, 0.0)))
+        down = -dip * (1.0 - np.exp(-3.0 * np.maximum(-f, 0.0)))
+        return up + down
+    head = look.plate_mid - look.glyph_max
+    dip = look.floor - look.plate_mid
+    up = -head * (1.0 - np.exp(-3.3 * np.maximum(f, 0.0)))
+    down = dip * (1.0 - np.exp(-3.0 * np.maximum(-f, 0.0)))
+    return up + down
+
+
+def redraw(img, look, ctx):
+    """img: RGBA PIL image (straight alpha). Returns the Clear/Tinted RGBA PIL image."""
+    a = np.asarray(img.convert("RGBA"), dtype=np.float64) / 255.0
+    h, w = a.shape[:2]
+    alpha = a[..., 3]
     lab = rgb_to_oklab(a[..., :3])
     L = lab[..., 0]
+    chroma_px = np.hypot(lab[..., 1], lab[..., 2])
+    look.plate_mid = 0.5 * (look.plate_top + look.plate_bot)
+    plate = find_plate(a, lab) if ctx == "apps" else None
 
-    solid = alpha > 0.9
-    coverage = float(solid.mean())
+    if ctx == "apps" and plate is None:
+        return redraw_with_new_plate(a, lab, look)
+
+    if plate is not None:
+        y0, y1, x0, x1 = plate["box"]
+        prof = plate["profile"]
+        pL = prof[:, 0][:, None]
+        d = L - pL
+        dc = np.hypot(lab[..., 1] - prof[:, 1][:, None], lab[..., 2] - prof[:, 2][:, None])
+        light_plate = float(np.median(prof[y0:y1 + 1, 0])) > 0.80
+        f = (-d if light_plate else d) + 0.55 * dc
+        # The source edge (rim, shadow, border lines) is redrawn, not carried over.
+        inner = erode_blur(plate["mask"], 3, 1.6)
+        f = f * inner
+        # Local contrast: petals, gear teeth and folds keep their relief on the flat ramp.
+        f = f + 1.1 * (f - box_blur(box_blur(f, 5), 5)) * inner
+        ty = np.clip((np.arange(h) - y0) / max(1, y1 - y0), 0.0, 1.0)[:, None]
+        base = look.plate_top + (look.plate_bot - look.plate_top) * ty
+        # Slightly different plate depth for glyph-heavy icons keeps the plate from looking flat.
+        o = base + feature_curve(f, look) * 1.0
+        # Contrast curve so the glyph stands out clearly from the plate.
+        g = np.clip(np.abs(o - base) * 1.0, 0.0, 1.0)
+        o = base + np.sign(o - base) * (g ** 0.92) * 1.04
+        # Rim light on the top edge (dark) / hairline (light).
+        band = np.clip(erode_blur(plate["mask"], 0, 0.8) - erode_blur(plate["mask"], 2, 1.0), 0, 1)
+        top = (1.0 - ty) ** 1.5
+        o = o + band * (top * 0.12 + 0.015 if look.dark else -(0.05 + 0.03 * (1 - top)))
+        o = np.clip(o, 0.02, 0.995)
+        rgb = look.colorize(o)
+        glyph_w = smoothstep(0.02, 0.22, np.abs(f))
+        out_alpha = alpha * (1.0 - (1.0 - look.plate_alpha) * (1.0 - glyph_w) * inner)
+        return _pack(rgb, out_alpha)
+
+    # No plate (folders, devices, documents, the trash): the ramp is applied to the lightness of the drawing.
+    solid = alpha > 0.5
     if solid.sum() < 16:
-        solid = alpha > 0.3
-    ref = float(np.median(L[solid])) if solid.any() else 0.5
-
-    d = L - ref
-    mag = np.maximum(np.abs(d) - 0.04, 0.0)
-    # Only application icons sit on a plate; folders, documents and devices keep their own tones.
-    plated = plate_icon and coverage >= 0.55
-    if variant == "dark":
-        plate, glyph = 0.25, 0.96
-        if plated:
-            # Anything that stands out from the plate becomes light, whichever way it went.
-            out = plate + 0.22 * d + (3.4 if clear else 2.1) * mag
-        else:
-            out = 0.10 + 0.88 * np.clip(L, 0, 1) ** 1.15
-        out = np.clip(out, 0.06, glyph)
+        solid = alpha > 0.15
+    leff = L + 0.30 * chroma_px
+    if solid.any():
+        lo, hi = np.percentile(leff[solid], [3, 97])
     else:
-        plate, glyph = 0.94, 0.30
-        if plated:
-            out = plate + 0.22 * d - (2.8 if clear else 1.9) * mag
-        else:
-            out = 0.96 - 0.55 * np.clip(L, 0, 1) ** 1.1
-        out = np.clip(out, glyph, 0.98)
-
-    # More chroma in the middle tones, none at the extremes; the plate keeps a soft cast.
-    c = chroma * strength * np.sin(np.pi * np.clip(out, 0.0, 1.0)) ** 0.5
-    c = np.where(out < 0.5 if variant == "dark" else out > 0.8, c * 0.9, c)
-    res = np.empty_like(lab)
-    res[..., 0] = out
-    # Reduce chroma until the colour fits in sRGB.
-    scale = np.ones_like(out)
-    for _ in range(7):
-        res[..., 1] = c * scale * np.cos(hue)
-        res[..., 2] = c * scale * np.sin(hue)
-        lin = oklab_to_linear(res)
-        bad = (lin < -0.002).any(axis=-1) | (lin > 1.002).any(axis=-1)
-        if not bad.any():
-            break
-        scale = np.where(bad, scale * 0.82, scale)
-    rgb = linear_to_srgb(oklab_to_linear(res))
-    if clear and plated:
-        # Clear: the plate turns translucent like glass, the glyph on it stays opaque.
-        glyph_w = np.clip(mag / 0.12, 0.0, 1.0)
-        alpha = alpha * (1.0 - 0.22 * (1.0 - glyph_w))
-    outa = np.dstack([rgb, alpha])
-    return Image.fromarray((np.clip(outa, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
+        lo, hi = 0.0, 1.0
+    if hi - lo < 0.18:
+        mid = 0.5 * (hi + lo)
+        lo, hi = mid - 0.09, mid + 0.09
+    n = np.clip((leff - lo) / (hi - lo), 0.0, 1.0)
+    n = n * n * (3 - 2 * n) * 0.55 + n * 0.45  # a touch of S curve
+    n = n ** 1.25  # mid tones sit a little darker: a dark can, not a glowing one
+    if look.dark:
+        o = 0.20 + (look.glyph_max - 0.02 - 0.20) * n
+    else:
+        o = 0.90 - (0.90 - look.glyph_max - 0.02) * n
+        o = np.clip(o, look.glyph_max, 0.96)
+    return _pack(look.colorize(o), alpha)
 
 
-def render(path):
-    try:
-        p = subprocess.run(["rsvg-convert", "-w", str(SIZE), "-h", str(SIZE), "-a", "-f", "png", path],
-                           capture_output=True)
-    except OSError:
-        return None
-    if p.returncode != 0 or not p.stdout:
-        return None
-    img = Image.open(io.BytesIO(p.stdout)).convert("RGBA")
-    if img.size != (SIZE, SIZE):
-        canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-        canvas.paste(img, ((SIZE - img.width) // 2, (SIZE - img.height) // 2))
+def redraw_with_new_plate(a, lab, look):
+    """An app icon that comes without a plate (a logo): put it on a squircle made for it."""
+    h, w = a.shape[:2]
+    a = fit_glyph(a, 0.60)
+    alpha = a[..., 3]
+    lab = rgb_to_oklab(a[..., :3])
+    L = lab[..., 0]
+    leff = L + 0.55 * np.hypot(lab[..., 1], lab[..., 2])
+    solid = alpha > 0.5
+    if solid.sum() < 16:
+        solid = alpha > 0.1
+    med = float(np.median(leff[solid])) if solid.any() else 0.5
+    lo, hi = np.percentile(leff[solid], [4, 96]) if solid.any() else (0.0, 1.0)
+    if hi - lo < 0.2:
+        mid = 0.5 * (hi + lo)
+        lo, hi = mid - 0.1, mid + 0.1
+    n = np.clip((leff - lo) / (hi - lo), 0.0, 1.0)
+    # Dark logos (black on nothing) would vanish on a dark plate: the ink is what counts.
+    if med < 0.45 and look.dark or (med > 0.6 and not look.dark and (hi - lo) > 0.2 and med > 0.8):
+        n = 1.0 - n
+    look.plate_mid = 0.5 * (look.plate_top + look.plate_bot)
+    lo_p, hi_p = PLATE_BOX
+    sq = squircle_alpha(h, lo_p, hi_p)
+    ty = np.clip((np.arange(h) - lo_p) / (hi_p - lo_p), 0.0, 1.0)[:, None] * np.ones((1, w))
+    base = look.plate_top + (look.plate_bot - look.plate_top) * ty
+    ink = feature_curve(0.05 + 0.40 * n, look)
+    glyph_o = base + ink
+    o = base * (1 - alpha) + glyph_o * alpha
+    band = np.clip(erode_blur(sq > 0.5, 0, 0.8) - erode_blur(sq > 0.5, 2, 1.0), 0, 1)
+    o = o + band * (((1.0 - ty) ** 1.5) * 0.12 + 0.015 if look.dark else -0.06)
+    rgb = look.colorize(np.clip(o, 0.02, 0.995))
+    # Soft drop shadow like the other app plates.
+    sh = Image.fromarray((sq * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(3.0))
+    sh = np.roll(np.asarray(sh, dtype=np.float64) / 255.0, 3, axis=0) * 0.28
+    out_alpha = np.clip(sq * look.plate_alpha + sh * (1 - sq), 0.0, 1.0)
+    out_alpha = np.maximum(out_alpha, sq * np.clip(alpha, 0, 1))
+    shadow_rgb = np.zeros_like(rgb)
+    k = np.clip(sq / np.maximum(out_alpha, 1e-6), 0, 1)[..., None]
+    rgb = rgb * k + shadow_rgb * (1 - k)
+    return _pack(rgb, out_alpha)
+
+
+def _pack(rgb, alpha):
+    out = np.dstack([np.clip(rgb, 0, 1), np.clip(alpha, 0, 1)])
+    return Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+# --------------------------------------------------------------------------- source loading
+def load_source(path, size):
+    """Draw an SVG or read a bitmap, scaled to fit size x size (kept square, centred)."""
+    low = path.lower()
+    if low.endswith((".svg", ".svgz")):
+        try:
+            p = subprocess.run(["rsvg-convert", "-w", str(size), "-h", str(size), "-a", "-f", "png", path],
+                               capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if p.returncode != 0 or not p.stdout:
+            return None
+        img = Image.open(io.BytesIO(p.stdout)).convert("RGBA")
+    else:
+        try:
+            img = Image.open(path)
+            img.load()
+            img = img.convert("RGBA")
+        except Exception:
+            return None
+        if max(img.size) != size:
+            s = size / max(img.size)
+            img = img.resize((max(1, round(img.width * s)), max(1, round(img.height * s))), Image.LANCZOS)
+    if img.size != (size, size):
+        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        canvas.paste(img, ((size - img.width) // 2, (size - img.height) // 2))
         img = canvas
     return img
 
 
+def make_look(params):
+    return Look(params["hue"], params["chroma"], params["variant"], params["clear"], params["strength"])
+
+
 def work(job):
-    src, dst, hue, chroma, variant, strength, plate_icon, clear = job
-    img = render(src)
+    src, dst, ctx, size, params = job
+    img = load_source(src, size)
     if img is None:
         return False
-    tint_image(img, hue, chroma, variant, strength, plate_icon, clear).save(dst, "PNG", optimize=True, compress_level=9)
+    out = redraw(img, make_look(params), ctx)
+    tmp = dst + f".{os.getpid()}.tmp"
+    out.save(tmp, "PNG", optimize=False, compress_level=6)
+    os.replace(tmp, dst)
     return True
 
 
@@ -168,13 +496,274 @@ def work_chunk(items):
     return [work(it) for it in items]
 
 
-# --------------------------------------------------------------------------- theme plumbing
+# --------------------------------------------------------------------------- icon discovery
+def data_dirs():
+    dirs = [d for d in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":") if d]
+    for d in ("/usr/local/share", "/usr/share", "/var/lib/flatpak/exports/share",
+              os.path.join(XDG_DATA, "flatpak", "exports", "share")):
+        if d not in dirs:
+            dirs.append(d)
+    return dirs
+
+
+def icon_roots():
+    roots = [ICON_HOME]
+    for d in data_dirs():
+        p = os.path.join(d, "icons")
+        if p not in roots and os.path.isdir(p):
+            roots.append(p)
+    return [r for r in roots if os.path.isdir(r)]
+
+
+def pixmap_dirs():
+    return [p for p in [os.path.join(d, "pixmaps") for d in [XDG_DATA] + data_dirs()] if os.path.isdir(p)]
+
+
+def app_dirs(extra=None):
+    if extra:
+        return list(extra)
+    dirs = [USER_APPS] + [os.path.join(d, "applications") for d in data_dirs()]
+    seen, out = set(), []
+    for d in dirs:
+        if d not in seen and os.path.isdir(d):
+            seen.add(d)
+            out.append(d)
+    return out
+
+
 def theme_dirs(name):
-    """Directories of an installed icon theme, searched like GTK does."""
-    roots = [ICON_HOME, "/usr/local/share/icons", "/usr/share/icons"]
-    return [os.path.join(r, name) for r in roots if os.path.isdir(os.path.join(r, name))]
+    return [os.path.join(r, name) for r in icon_roots() if os.path.isdir(os.path.join(r, name))]
 
 
+def theme_inherits(name):
+    for d in theme_dirs(name):
+        try:
+            for line in open(os.path.join(d, "index.theme"), encoding="utf-8", errors="replace"):
+                if line.startswith("Inherits="):
+                    return [t.strip() for t in line.split("=", 1)[1].split(",") if t.strip()]
+        except OSError:
+            continue
+    return []
+
+
+def theme_chain(name):
+    """The theme and everything it inherits, in lookup order, always ending in hicolor."""
+    chain, queue = [], [name]
+    while queue:
+        n = queue.pop(0)
+        if n in chain or n in NAMES:
+            continue
+        chain.append(n)
+        queue += theme_inherits(n)
+    if "hicolor" not in chain:
+        chain.append("hicolor")
+    return chain
+
+
+_SIZE_RE = re.compile(r"(?:^|/)(\d+)(?:x\d+)?(@2x)?(?:/|$)")
+
+
+def dir_rank(relpath):
+    """Larger is better: scalable first, then the biggest bitmap."""
+    if "scalable" in relpath.split("/"):
+        return 100000
+    m = _SIZE_RE.search(relpath + "/")
+    if m:
+        s = int(m.group(1)) * (2 if m.group(2) else 1)
+        return s
+    return 1
+
+
+class IconIndex:
+    """Where every wanted icon name lives, looked up like GTK does (theme order first, then size)."""
+
+    def __init__(self, chain):
+        self.chain = chain
+        self.files = {}  # name -> list of (theme rank, size rank, path)
+        self._walked = set()
+        for rank, theme in enumerate(chain):
+            for tdir in theme_dirs(theme):
+                self._walk(tdir, rank)
+        for pd in pixmap_dirs():
+            try:
+                for fn in os.listdir(pd):
+                    stem, ext = os.path.splitext(fn)
+                    if ext.lower() in (".svg", ".png", ".xpm", ".svgz"):
+                        self.files.setdefault(stem, []).append((len(chain) + 1, 50, os.path.join(pd, fn)))
+            except OSError:
+                pass
+
+    def _walk(self, tdir, rank):
+        real = os.path.realpath(tdir)
+        if real in self._walked:
+            return
+        self._walked.add(real)
+        stack = [(tdir, "")]
+        seen = set()
+        while stack:
+            d, rel = stack.pop()
+            try:
+                rd = os.path.realpath(d)
+                if rd in seen:
+                    continue
+                seen.add(rd)
+                entries = list(os.scandir(d))
+            except OSError:
+                continue
+            for e in entries:
+                try:
+                    if e.is_dir():  # follows symlinks (MacTahoe links whole dirs)
+                        if "symbolic" in e.name or e.name.startswith(("cursors", "animations")):
+                            continue
+                        stack.append((e.path, rel + "/" + e.name if rel else e.name))
+                        continue
+                except OSError:
+                    continue
+                stem, ext = os.path.splitext(e.name)
+                if ext.lower() not in (".svg", ".png", ".xpm", ".svgz") or stem.endswith("-symbolic"):
+                    continue
+                self.files.setdefault(stem, []).append((rank, dir_rank(rel), e.path))
+
+    def resolve(self, name):
+        c = self.files.get(name)
+        if not c:
+            return None
+        best = min(c, key=lambda t: (t[0], -t[1]))
+        # Same theme: a scalable drawing beats bitmaps, otherwise the biggest bitmap of that theme.
+        return best[2]
+
+
+def parse_desktop(path):
+    """The few keys we need of a .desktop file, from its [Desktop Entry] group."""
+    d = {}
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            inside = False
+            for line in f:
+                line = line.strip()
+                if line.startswith("["):
+                    inside = line == "[Desktop Entry]"
+                    continue
+                if inside and "=" in line and not line.startswith("#"):
+                    k, v = line.split("=", 1)
+                    if "[" not in k:
+                        d.setdefault(k.strip(), v.strip())
+    except OSError:
+        return None
+    return d
+
+
+def visible_launchers(dirs):
+    """{desktop id: (path, desktop keys)} of the launchers a person sees (first one in the XDG order wins)."""
+    out = {}
+    for d in dirs:
+        for root, _, files in os.walk(d):
+            for fn in files:
+                if not fn.endswith(".desktop"):
+                    continue
+                path = os.path.join(root, fn)
+                did = os.path.relpath(path, d).replace("/", "-")
+                if did in out:
+                    continue
+                keys = parse_desktop(path)
+                if not keys or keys.get("Type", "Application") != "Application":
+                    out[did] = None
+                    continue
+                if keys.get("NoDisplay", "").lower() == "true" or keys.get("Hidden", "").lower() == "true":
+                    out[did] = None
+                    continue
+                out[did] = (path, keys)
+    return {k: v for k, v in out.items() if v}
+
+
+def launcher_icons(dirs):
+    """(names, absolute paths, launcher ids): every Icon= of the visible launchers."""
+    names, absolute, ids = set(), {}, []
+    for did, (path, keys) in visible_launchers(dirs).items():
+        ids.append(did[:-8])
+        ic = (keys.get(MARK_ORIG) or keys.get("Icon", "")).strip()  # a launcher we changed still counts as its original
+        if not ic:
+            continue
+        if ic.startswith("/"):
+            absolute[ic] = path
+        elif not ic.endswith("-symbolic"):
+            names.add(ic)
+    return names, absolute, ids
+
+
+def abs_icon_name(path):
+    stem = re.sub(r"[^A-Za-z0-9._-]+", "-", os.path.splitext(os.path.basename(path))[0])[:48]
+    return f"pulsar-ti-{stem}-{hashlib.sha1(path.encode()).hexdigest()[:6]}"
+
+
+def context_icons(chain, idx):
+    """Names of folders, places, devices and documents the base theme draws (first theme of the chain that has them)."""
+    found = {c: {} for c, _ in CONTEXTS if c != "apps"}
+    for theme in chain:
+        if all(found.values()):
+            break
+        for tdir in theme_dirs(theme):
+            for ctx in found:
+                if found[ctx]:
+                    continue
+                d = os.path.join(tdir, ctx, "scalable")
+                if not os.path.isdir(d):
+                    continue
+                for fn in sorted(os.listdir(d)):
+                    if fn.endswith(".svg") and not fn.endswith("-symbolic.svg"):
+                        target = os.path.realpath(os.path.join(d, fn))
+                        if os.path.isfile(target):
+                            found[ctx][fn[:-4]] = target
+    found["mimes"] = {n: p for n, p in found["mimes"].items() if n.startswith(MIME_PREFIXES)}
+    return found
+
+
+def src_stamp(path):
+    try:
+        st = os.stat(path)  # follows links: the stamp of the real file
+        return f"{os.path.realpath(path)}:{st.st_size}:{st.st_mtime_ns}"
+    except OSError:
+        return None
+
+
+def cache_key(src, ctx, size, params):
+    stamp = src_stamp(src)
+    if stamp is None:
+        return None
+    mode = "clear" if params["clear"] else f"t{params['color']}:{params['strength']:.2f}"
+    raw = f"{ALGO}|{mode}|{params['variant']}|{ctx}|{size}|{stamp}"
+    return hashlib.sha1(raw.encode()).hexdigest()[:32]
+
+
+def plan_items(chain, params, dirs, with_abs=True):
+    """List of dict(name, ctx, src) the theme has to contain, plus stats about the launcher icons."""
+    idx = IconIndex(chain)
+    names, absolute, ids = launcher_icons(dirs)
+    items, seen = [], {}
+    stats = {"launchers": len(ids), "names": len(names), "abs": len(absolute), "missing": []}
+    for n in sorted(names | {i for i in ids if i in idx.files} | set(EXTRA_APP_NAMES)):
+        src = idx.resolve(n)
+        if src:
+            items.append({"name": n, "ctx": "apps", "src": src})
+            seen[n] = True
+        elif n in names:
+            stats["missing"].append(n)
+    overrides = {}
+    if with_abs:
+        for ic, desktop in absolute.items():
+            if os.path.isfile(ic) and ic.lower().endswith((".png", ".svg", ".svgz", ".xpm")):
+                nm = abs_icon_name(ic)
+                items.append({"name": nm, "ctx": "apps", "src": ic})
+                overrides[ic] = nm
+            else:
+                stats["missing"].append(ic)
+    for ctx, names_map in context_icons(chain, idx).items():
+        for n, src in names_map.items():
+            items.append({"name": n, "ctx": ctx, "src": src})
+    return items, overrides, stats
+
+
+# --------------------------------------------------------------------------- theme plumbing
 def resolve_theme(name):
     dirs = theme_dirs(name)
     return dirs[0] if dirs else None
@@ -206,155 +795,309 @@ def load_state():
 
 def save_state(state):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
-    with open(STATE, "w") as f:
+    tmp = STATE + ".tmp"
+    with open(tmp, "w") as f:
         json.dump(state, f, indent=2)
+    os.replace(tmp, STATE)
 
 
-def collect(base_dir):
-    """Unique SVG files to redraw, and the names that are aliases of one of them.
-
-    Returns (real, links): real = [(ctx, name, svg path)], links = [(ctx, name, name of real)].
-    Aliases are symlinks in the theme (often chains that end in another theme), so
-    they are grouped by what they finally point to.
-    """
-    real, links = [], []
-    for ctx, _ in CONTEXTS:
-        d = os.path.join(base_dir, ctx, "scalable")
-        if not os.path.isdir(d):
-            continue
-        first = {}
-        for fn in sorted(os.listdir(d)):
-            if not fn.endswith(".svg"):
-                continue
-            target = os.path.realpath(os.path.join(d, fn))
-            if not os.path.isfile(target):
-                continue
-            if target in first:
-                links.append((ctx, fn[:-4], first[target]))
-            else:
-                first[target] = fn[:-4]
-                real.append((ctx, fn[:-4], target))
-    return real, links
-
-
-def write_index(out_dir, name, base_name, variant, clear=False):
-    sizes = ",".join(f"{c}/{SIZE}" for c, _ in CONTEXTS)
+def write_index(out_dir, name, base_name, variant, clear, ctxs):
     lines = ["[Icon Theme]", f"Name={name}", f"Comment=Pulsar OS {'clear' if clear else 'tinted'} icons ({variant})",
-             f"Inherits={base_name}", f"Directories={sizes}", ""]
-    for c, ctx in CONTEXTS:
-        lines += [f"[{c}/{SIZE}]", f"Size={SIZE}", f"MinSize=16", f"MaxSize=512", f"Context={ctx}", "Type=Scalable", ""]
-    # The base theme's own directories are not listed: GTK falls through to it.
+             f"Inherits={base_name}", "Directories=" + ",".join(f"{c}/{CTX_SIZE[c]}" for c in ctxs), ""]
+    for c in ctxs:
+        ctx_name = dict(CONTEXTS)[c]
+        lines += [f"[{c}/{CTX_SIZE[c]}]", f"Size={CTX_SIZE[c]}", "MinSize=16", "MaxSize=512", f"Context={ctx_name}",
+                  "Type=Scalable", ""]
     with open(os.path.join(out_dir, "index.theme"), "w") as f:
         f.write("\n".join(lines))
 
 
-def collect_from_chain(name, real, links, seen=None):
-    """First theme in the Inherits chain of `name` that has icons to redraw."""
-    seen = seen or set()
-    if name in seen:
-        return real, links, name
-    seen.add(name)
-    d = resolve_theme(name)
-    if d:
-        r, l = collect(d)
-        if r:
-            return r, l, name
+def link_or_copy(src, dst):
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copyfile(src, dst)
+
+
+def prune_cache(cache_dir, keep_days=30, max_mb=400):
+    try:
+        files = [(e.stat().st_mtime, e.stat().st_size, e.path) for e in os.scandir(cache_dir) if e.name.endswith(".png")]
+    except OSError:
+        return
+    now = time.time()
+    for mt, _, p in files:
+        if now - mt > keep_days * 86400:
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+    files = sorted((f for f in files if os.path.exists(f[2])), reverse=True)
+    total = 0
+    for mt, sz, p in files:
+        total += sz
+        if total > max_mb * 1024 * 1024:
+            try:
+                os.unlink(p)
+            except OSError:
+                pass
+
+
+# --------------------------------------------------------------------------- priority and cancellation
+def lower_priority():
+    """Nice 19 and idle I/O for this process and every child (rsvg-convert, workers)."""
+    try:
+        os.nice(19)
+    except OSError:
+        pass
+    try:
+        subprocess.run(["ionice", "-c", "3", "-p", str(os.getpid())], capture_output=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def default_jobs():
+    n = os.cpu_count() or 2
+    return 1 if n <= 2 else 2 if n <= 4 else min(4, n // 2)
+
+
+_CLEANUP = []
+
+
+def _on_term(signum, frame):
+    for p in multiprocessing.active_children():
         try:
-            for line in open(os.path.join(d, "index.theme"), encoding="utf-8", errors="replace"):
-                if line.startswith("Inherits="):
-                    for parent in line.split("=", 1)[1].strip().split(","):
-                        r, l, n = collect_from_chain(parent.strip(), real, links, seen)
-                        if r:
-                            return r, l, n
-        except OSError:
+            p.terminate()
+        except Exception:
             pass
-    return real, links, name
+    for d in _CLEANUP:
+        shutil.rmtree(d, ignore_errors=True)
+    os._exit(143)
 
 
-def generate(base_name, out_dir, name, color, variant, strength, jobs, progress, clear=False):
-    base = resolve_theme(base_name)
-    if not base:
-        raise SystemExit(f"base icon theme not found: {base_name}")
+class Progress:
+    """PROGRESS lines, at most ~10 per second: a pipe full of them would only burden the reader."""
+
+    def __init__(self, on, total):
+        self.on, self.total, self.last = on, total, 0.0
+
+    def report(self, done, force=False):
+        if not self.on:
+            return
+        now = time.monotonic()
+        if force or now - self.last >= 0.1:
+            self.last = now
+            print(f"PROGRESS {done} {self.total}", flush=True)
+
+
+def build_params(color, variant, strength, clear):
     rgb = parse_hex(color)
     lab = rgb_to_oklab(rgb[None, :])[0]
-    hue = float(np.arctan2(lab[2], lab[1]))
-    chroma = float(np.hypot(lab[1], lab[2]))
-    if clear:
-        chroma = 0.0  # Clear is the same generator with no colour at all
-    elif chroma >= 0.04:
-        chroma = max(chroma, 0.10)  # weak colours would give lifeless icons; greys (graphite) stay neutral
-    real, links = collect(base)
-    if not real:
-        # An overlay theme (e.g. PulsarSymbols) ships no app icons: walk its Inherits chain to the theme that does.
-        real, links, base_name = collect_from_chain(base_name, real, links)
-    if not real:
-        raise SystemExit(f"base icon theme {base_name} has no scalable icons to redraw")
-    total = len(real)
+    return {"hue": float(np.arctan2(lab[2], lab[1])), "chroma": float(np.hypot(lab[1], lab[2])), "variant": variant,
+            "strength": float(strength), "clear": bool(clear), "color": color.lower()}
+
+
+def generate(base_name, out_dir, name, params, jobs, progress, dirs, with_abs=True, cache_dir=CACHE_DIR):
+    """Build the theme at out_dir. Returns (icons in theme, failed, overrides {abs path: icon name}, signature)."""
+    if not resolve_theme(base_name):
+        raise SystemExit(f"base icon theme not found: {base_name}")
+    chain = theme_chain(base_name)
+    items, overrides, stats = plan_items(chain, params, dirs, with_abs)
+    if not items:
+        raise SystemExit(f"base icon theme {base_name} has no icons to redraw")
+    os.makedirs(cache_dir, exist_ok=True)
+    todo, keyed = {}, []
+    for it in items:
+        size = CTX_SIZE[it["ctx"]]
+        key = cache_key(it["src"], it["ctx"], size, params)
+        if key is None:
+            continue
+        keyed.append((it, key))
+        if not os.path.exists(os.path.join(cache_dir, key + ".png")):
+            todo.setdefault(key, (it["src"], os.path.join(cache_dir, key + ".png"), it["ctx"], size, params))
+    sig = hashlib.sha1(("|".join(sorted(f"{it['ctx']}/{it['name']}={k}" for it, k in keyed))
+                        + f"|{base_name}|{params['variant']}").encode()).hexdigest()
+    total = len(keyed)
+    unique_total = len(set(k for _, k in keyed))
+    prog = Progress(progress, unique_total)
+    cached = unique_total - len(todo)
+    done = cached
+    failed_keys = set()
+    prog.report(done, True)
+    if todo:
+        work_items = list(todo.values())
+        chunk = 4
+        chunks = [work_items[i:i + chunk] for i in range(0, len(work_items), chunk)]
+        try:
+            ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("fork"))
+        except (OSError, ImportError, NotImplementedError, ValueError):
+            ex = concurrent.futures.ThreadPoolExecutor(max_workers=jobs)
+        with ex:
+            futures = {ex.submit(work_chunk, c): c for c in chunks}
+            for fut in concurrent.futures.as_completed(futures):
+                res = fut.result()
+                for it, ok in zip(futures[fut], res):
+                    if not ok:
+                        failed_keys.add(os.path.basename(it[1])[:-4])
+                done += len(res)
+                prog.report(done)
+    prog.report(unique_total, True)
+    failed = len(failed_keys)
+    if failed * 2 > max(1, unique_total):
+        raise SystemExit(f"could not draw {failed} of {unique_total} icons (is librsvg installed?)")
     tmp = out_dir + ".tmp"
+    _CLEANUP.append(tmp)
     shutil.rmtree(tmp, ignore_errors=True)
-    for c, _ in CONTEXTS:
-        os.makedirs(os.path.join(tmp, c, str(SIZE)), exist_ok=True)
-    work_items = []
-    for ctx, name_, svg in real:
-        dst = os.path.join(tmp, ctx, str(SIZE), name_ + ".png")
-        work_items.append((svg, dst, hue, chroma, variant, strength, ctx == "apps", clear))
-    done = failed = 0
-    step = max(1, total // 100)  # about 100 progress lines per run
-    next_report = 0
-
-    def report(force=False):
-        # Always flush: stdout is a pipe when the Settings app runs this, and Python buffers pipes in blocks.
-        nonlocal next_report
-        if progress and (force or done >= next_report):
-            print(f"PROGRESS {done} {total}", flush=True)
-            next_report = done + step
-
-    try:
-        ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
-    except (OSError, ImportError, NotImplementedError):
-        # No usable /dev/shm or semaphores (minimal chroot, odd sandbox): draw in threads instead.
-        ex = concurrent.futures.ThreadPoolExecutor(max_workers=jobs)
-    report(True)
-    with ex:
-        # Small chunks, counted as each one finishes (not in submission order), so one slow icon never stalls the bar.
-        chunks = [work_items[i:i + 4] for i in range(0, total, 4)]
-        futures = [ex.submit(work_chunk, c) for c in chunks]
-        for fut in concurrent.futures.as_completed(futures):
-            res = fut.result()
-            done += len(res)
-            failed += sum(1 for ok in res if not ok)
-            report(done == total)
-    if failed * 2 > total:
-        shutil.rmtree(tmp, ignore_errors=True)
-        raise SystemExit(f"rsvg-convert could not draw {failed} of {total} icons (is librsvg installed?)")
-    for ctx, alias, orig in links:
-        link = os.path.join(tmp, ctx, str(SIZE), alias + ".png")
-        if os.path.exists(os.path.join(tmp, ctx, str(SIZE), orig + ".png")) and not os.path.lexists(link):
-            os.symlink(orig + ".png", link)
-    write_index(tmp, name, base_name, variant, clear)
+    ctxs = []
+    for it, key in keyed:
+        if key in failed_keys:
+            continue
+        d = os.path.join(tmp, it["ctx"], str(CTX_SIZE[it["ctx"]]))
+        if it["ctx"] not in ctxs:
+            ctxs.append(it["ctx"])
+            os.makedirs(d, exist_ok=True)
+        dst = os.path.join(d, it["name"] + ".png")
+        if not os.path.lexists(dst):
+            link_or_copy(os.path.join(cache_dir, key + ".png"), dst)
+        try:
+            os.utime(os.path.join(cache_dir, key + ".png"))  # recently used: survives pruning
+        except OSError:
+            pass
+    ctxs = [c for c, _ in CONTEXTS if c in ctxs]
+    write_index(tmp, name, base_name, params["variant"], params["clear"], ctxs)
+    with open(os.path.join(tmp, ".signature"), "w") as f:
+        f.write(sig)
     shutil.rmtree(out_dir, ignore_errors=True)
     os.rename(tmp, out_dir)
+    _CLEANUP.remove(tmp)
     if shutil.which("gtk-update-icon-cache"):
         subprocess.run(["gtk-update-icon-cache", "-q", "-f", "-t", out_dir], capture_output=True)
-    return total, failed
+    prune_cache(cache_dir)
+    return len(keyed) - failed, failed, overrides, sig
 
 
-def cmd_apply(a):
+# --------------------------------------------------------------------------- launchers with an absolute Icon=
+def _rewrite_icon(text, new_icon, orig):
+    out, in_entry, done = [], False, False
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith("["):
+            if in_entry and not done:
+                out += [f"Icon={new_icon}", f"{MARK_ORIG}={orig}"]
+                done = True
+            in_entry = s == "[Desktop Entry]"
+        elif in_entry and (s.startswith("Icon=") or s.startswith(MARK_ORIG + "=")):
+            continue
+        out.append(line)
+    if in_entry and not done:
+        out += [f"Icon={new_icon}", f"{MARK_ORIG}={orig}"]
+    return "\n".join(out) + "\n"
+
+
+def revert_overrides():
+    """Undo every launcher change this tool made."""
+    n = 0
+    try:
+        entries = [e for e in os.scandir(USER_APPS) if e.name.endswith(".desktop")]
+    except OSError:
+        return 0
+    for e in entries:
+        try:
+            text = open(e.path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        if MARK_OVER + "=" in text:
+            os.unlink(e.path)  # a copy of a system launcher
+            n += 1
+        elif MARK_ORIG + "=" in text:
+            orig = re.search(rf"^{MARK_ORIG}=(.*)$", text, re.M).group(1)
+            new = []
+            for line in text.splitlines():
+                if line.startswith(MARK_ORIG + "="):
+                    continue
+                new.append(f"Icon={orig}" if line.startswith("Icon=") else line)
+            with open(e.path, "w", encoding="utf-8") as f:
+                f.write("\n".join(new) + "\n")
+            n += 1
+    return n
+
+
+def apply_overrides(dirs, overrides):
+    """Point launchers with an absolute Icon= at the generated icon (the theme cannot reach an absolute path)."""
+    n = 0
+    os.makedirs(USER_APPS, exist_ok=True)
+    for did, (path, keys) in visible_launchers(dirs).items():
+        ic = (keys.get(MARK_ORIG) or keys.get("Icon", "")).strip()
+        if ic not in overrides:
+            continue
+        try:
+            text = open(path, encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        new = _rewrite_icon(text, overrides[ic], ic)
+        if os.path.dirname(os.path.abspath(path)) == os.path.abspath(USER_APPS):
+            target = path
+        else:
+            target = os.path.join(USER_APPS, did if "/" not in did else os.path.basename(path))
+            if os.path.exists(target):
+                continue  # the person has their own launcher with that id
+            new = new.replace("[Desktop Entry]\n", f"[Desktop Entry]\n{MARK_OVER}=1\n", 1)
+        with open(target, "w", encoding="utf-8") as f:
+            f.write(new)
+        n += 1
+    return n
+
+
+# --------------------------------------------------------------------------- commands
+def current_base(a, state):
+    cur = gsettings_get("icon-theme")
+    if a.base:
+        return a.base, cur
+    if cur in NAMES:
+        return state.get("base") or DEFAULT_BASE, cur
+    return cur or state.get("base") or DEFAULT_BASE, cur
+
+
+def cmd_apply(a, refresh=False):
     state = load_state()
     cur = gsettings_get("icon-theme")
-    if cur in NAMES:
+    if refresh:
+        if state.get("mode") not in ("tinted", "clear") or cur not in NAMES:
+            print("OK nothing to refresh", flush=True)
+            return
+        a.clear = state["mode"] == "clear"
+        a.color = state.get("color", a.color)
+        a.variant = state.get("variant", a.variant)
+        a.strength = state.get("strength", a.strength)
         base = state.get("base") or DEFAULT_BASE
     else:
-        base = a.base or cur or DEFAULT_BASE
-        state["base"] = base
-    if a.base:
-        base = a.base
-        state["base"] = base
-    # Alternate names so GTK and the shell reload the theme when the colour changes.
+        base, _ = current_base(a, state)
+        if cur not in NAMES or a.base:
+            state["base"] = base
+    params = build_params(a.color, a.variant, a.strength, a.clear)
     name = NAMES[1] if cur == NAMES[0] else NAMES[0]
     out = os.path.join(ICON_HOME, name)
     os.makedirs(ICON_HOME, exist_ok=True)
-    total, failed = generate(base, out, name, a.color, a.variant, a.strength, a.jobs, a.progress, a.clear)
+    dirs = app_dirs()
+    if refresh and cur in NAMES:
+        # Nothing new since the theme in use was drawn: leave it alone (no reload of the whole desktop).
+        chain = theme_chain(base)
+        items, _, _ = plan_items(chain, params, dirs, True)
+        sigs = []
+        for it in items:
+            k = cache_key(it["src"], it["ctx"], CTX_SIZE[it["ctx"]], params)
+            if k:
+                sigs.append(f"{it['ctx']}/{it['name']}={k}")
+        sig = hashlib.sha1(("|".join(sorted(sigs)) + f"|{base}|{params['variant']}").encode()).hexdigest()
+        try:
+            if open(os.path.join(ICON_HOME, cur, ".signature")).read().strip() == sig:
+                print("OK unchanged", flush=True)
+                return
+        except OSError:
+            pass
+    total, failed, overrides, _ = generate(base, out, name, params, a.jobs, a.progress, dirs, True, a.cache_dir)
+    revert_overrides()
+    if overrides:
+        apply_overrides(dirs, overrides)
     state["mode"] = "clear" if a.clear else "tinted"
     state["variant"] = a.variant
     state["theme"] = name
@@ -365,7 +1108,7 @@ def cmd_apply(a):
     for other in NAMES:
         if other != name:
             shutil.rmtree(os.path.join(ICON_HOME, other), ignore_errors=True)
-    print(f"OK {total - failed}/{total} icons -> {name} (base {base})", flush=True)
+    print(f"OK {total}/{total + failed} icons -> {name} (base {base})", flush=True)
 
 
 def cmd_restore(a):
@@ -376,6 +1119,7 @@ def cmd_restore(a):
         gsettings_set("icon-theme", base)
     for n in NAMES:
         shutil.rmtree(os.path.join(ICON_HOME, n), ignore_errors=True)
+    revert_overrides()
     state.pop("theme", None)
     state.pop("mode", None)
     save_state(state)
@@ -388,35 +1132,83 @@ def cmd_status(a):
     print(json.dumps(state))
 
 
+def cmd_coverage(a):
+    """How many Icon= of the visible launchers the generated theme reaches (nothing is written)."""
+    state = load_state()
+    base = a.base or state.get("base") or gsettings_get("icon-theme") or DEFAULT_BASE
+    if base in NAMES:
+        base = state.get("base") or DEFAULT_BASE
+    chain = theme_chain(base)
+    dirs = app_dirs(a.desktop_dir)
+    params = build_params(a.color, a.variant, a.strength, a.clear)
+    items, overrides, stats = plan_items(chain, params, dirs, True)
+    got = {i["name"] for i in items if i["ctx"] == "apps"}
+    # What the old generator reached: only SVGs in the scalable folder of the base theme's contexts.
+    idx = IconIndex(chain)
+    old_names = set()
+    for theme in chain:
+        for tdir in theme_dirs(theme):
+            d = os.path.join(tdir, "apps", "scalable")
+            if os.path.isdir(d):
+                old_names |= {fn[:-4] for fn in os.listdir(d) if fn.endswith(".svg")}
+        if old_names:
+            break
+    names, absolute, ids = launcher_icons(dirs)
+    all_icons = len(names) + len(absolute)
+    new_cov = len([n for n in names if n in got]) + len(overrides)
+    old_cov = len([n for n in names if n in old_names])
+    print(json.dumps({"launchers": len(ids), "icons": all_icons, "named": len(names), "absolute": len(absolute),
+                      "covered_before": old_cov, "covered_after": new_cov,
+                      "uncovered_after": sorted(n for n in names if n not in got)}, indent=1))
+
+
 def main():
-    ap = argparse.ArgumentParser(description="Pulsar OS tinted icon theme generator")
+    ap = argparse.ArgumentParser(description="Pulsar OS Clear / Tinted icon theme generator")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--apply", action="store_true", help="generate the theme and make it the icon theme")
+    g.add_argument("--refresh", action="store_true", help="add the icons of newly installed apps (does nothing if nothing changed)")
     g.add_argument("--restore", action="store_true", help="go back to the original icon theme")
     g.add_argument("--status", action="store_true")
+    g.add_argument("--coverage", action="store_true", help="report how many launcher icons the theme reaches")
     ap.add_argument("--color", default="#0a84ff")
     ap.add_argument("--variant", choices=("dark", "light"), default="dark")
     ap.add_argument("--strength", type=lambda v: float(str(v).replace(",", ".")), default=0.85)
     ap.add_argument("--clear", "--mono", dest="clear", action="store_true",
                     help="Clear style: the same icons in neutral grey (no chroma), with translucent plates")
     ap.add_argument("--base", help="icon theme to start from (default: the current one)")
-    ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
-    ap.add_argument("--progress", action="store_true", help="print PROGRESS done total lines")
+    ap.add_argument("--jobs", type=int, default=default_jobs(), help="worker processes (default: gentle for the machine)")
+    ap.add_argument("--progress", action="store_true", help="print PROGRESS done total lines (at most 10 per second)")
     ap.add_argument("--out", help="write the theme to this directory without changing any setting (testing)")
+    ap.add_argument("--desktop-dir", action="append", help="launcher folders to read instead of the system ones (testing)")
+    ap.add_argument("--cache-dir", default=CACHE_DIR)
+    ap.add_argument("--no-nice", action="store_true", help="do not lower the priority")
     a = ap.parse_args()
-    if not (a.apply or a.restore or a.status or a.out):
-        ap.error("one of --apply, --restore, --status or --out is required")
+    if not (a.apply or a.refresh or a.restore or a.status or a.coverage or a.out):
+        ap.error("one of --apply, --refresh, --restore, --status, --coverage or --out is required")
     a.strength = min(1.0, max(0.0, a.strength))
+    a.jobs = max(1, a.jobs)
+    if a.apply or a.refresh or a.out:
+        signal.signal(signal.SIGTERM, _on_term)
+        signal.signal(signal.SIGINT, _on_term)
+        if not a.no_nice:
+            lower_priority()
     if a.out:
+        state = load_state()
         base = a.base or gsettings_get("icon-theme") or DEFAULT_BASE
         if base in NAMES:
-            base = load_state().get("base") or DEFAULT_BASE
-        total, failed = generate(base, a.out, os.path.basename(a.out), a.color, a.variant, a.strength, a.jobs, a.progress, a.clear)
-        print(f"OK {total - failed}/{total} icons -> {a.out}")
+            base = state.get("base") or DEFAULT_BASE
+        params = build_params(a.color, a.variant, a.strength, a.clear)
+        total, failed, _, _ = generate(base, a.out, os.path.basename(a.out), params, a.jobs, a.progress,
+                                      app_dirs(a.desktop_dir), True, a.cache_dir)
+        print(f"OK {total}/{total + failed} icons -> {a.out}")
     elif a.apply:
         cmd_apply(a)
+    elif a.refresh:
+        cmd_apply(a, refresh=True)
     elif a.restore:
         cmd_restore(a)
+    elif a.coverage:
+        cmd_coverage(a)
     else:
         cmd_status(a)
 

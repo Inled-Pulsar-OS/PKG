@@ -1,0 +1,12 @@
+[Unit]
+Description=Draw the Clear/Tinted icons of newly installed apps
+ConditionPathExists=%h/.config/pulsar/tinted-icons.json
+
+[Service]
+Type=oneshot
+# Lowest priority for CPU and disk: it must never be noticed. The pause lets a whole package transaction finish.
+Nice=19
+IOSchedulingClass=idle
+CPUSchedulingPolicy=idle
+ExecStartPre=/usr/bin/sleep 20
+ExecStart=/usr/bin/pulsaros-tint-icons --refresh
