@@ -11,6 +11,13 @@
 #include <set>
 #include <sstream>
 #include <thread>
+#include <atomic>
+#include <chrono>
+#include <csignal>
+#include <vector>
+
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include "glib_support.hpp"
 #include "kconfig.hpp"
@@ -125,64 +132,127 @@ struct TintJob {
     double strength = 0.85;
     bool busy = false;
     bool pending = false;
+    bool pendingRefresh = false;  // the pending run only has to pick up newly installed apps
+    std::atomic<pid_t> child{0};   // process group of the running generator, 0 when none
+    std::atomic<bool> cancelled{false};
     uikit::App* app = nullptr;
     ProgressBar progress = ProgressBar(0.0f);
     Label status = Label("").font(TextStyle::Subheadline).secondary();
 };
 
-void runTintJob(std::shared_ptr<TintJob> job);
+void runTintJob(std::shared_ptr<TintJob> job, bool refresh);
 
-void requestTint(const std::shared_ptr<TintJob>& job) {
+// A run in progress is cancelled (its whole process group, so the drawing workers die too) and replaced by a
+// new one with the latest choice: clicking through the colours never stacks work behind the previous run.
+void requestTint(const std::shared_ptr<TintJob>& job, bool refresh = false) {
     if (job->busy) {
-        job->pending = true;  // regenerate once more with the latest choice when this run ends
+        if (refresh) return;  // a check for new apps never interrupts a drawing in progress
+        job->pending = true;
+        job->pendingRefresh = false;
+        job->cancelled = true;
+        if (pid_t g = job->child.load(); g > 0) ::kill(-g, SIGTERM);
         return;
     }
-    runTintJob(job);
+    runTintJob(job, refresh);
 }
 
-void runTintJob(std::shared_ptr<TintJob> job) {
+bool executable(const char* path) { return ::access(path, X_OK) == 0; }
+
+void runTintJob(std::shared_ptr<TintJob> job, bool refresh) {
     if (gx::readOnly()) return;  // screenshot / demo runs never change the theme
     job->busy = true;
     job->pending = false;
+    job->pendingRefresh = false;
+    job->cancelled = false;
     job->progress.setValue(0.0f);
-    job->status.setText(uikit::i18n::tr("Drawing the icons…"));
+    job->status.setText(uikit::i18n::tr("Drawing the icons…"));  // same text for a refresh: the uikit catalogue already has it
     char strength[16];
     std::snprintf(strength, sizeof strength, "%.2f", job->strength);
     // The UI sets the system locale: in es/de/fr/it... printf writes "0,85", which argparse rejects. Always a dot.
     for (char* c = strength; *c; ++c) if (*c == ',') *c = '.';
-    const std::string cmd = tintTool() +
-                            " --apply --progress" + (job->clear ? " --clear" : "") + " --color '" + job->color +
-                            "' --variant " + job->variant + " --strength " + strength + " 2>&1";
-    std::thread([job, cmd] {
-        FILE* pipe = popen(cmd.c_str(), "r");
+    // Lowest priority for CPU and disk: on a small laptop the interface must stay smooth while the icons are drawn.
+    std::vector<std::string> argv;
+    if (executable("/usr/bin/nice")) { argv.push_back("/usr/bin/nice"); argv.push_back("-n"); argv.push_back("19"); }
+    if (executable("/usr/bin/ionice")) { argv.push_back("/usr/bin/ionice"); argv.push_back("-c3"); }
+    argv.push_back(tintTool());
+    argv.push_back(refresh ? "--refresh" : "--apply");
+    argv.push_back("--progress");
+    if (job->clear) argv.push_back("--clear");
+    argv.insert(argv.end(), {"--color", job->color, "--variant", job->variant, "--strength", strength});
+    std::thread([job, argv] {
+        int fds[2];
         bool ok = false;
         std::string lastLine;  // what the generator said last: shown when it fails so the cause is visible
-        if (pipe) {
-            char buf[512];
-            while (fgets(buf, sizeof buf, pipe)) {
-                std::string line(buf);
-                while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.pop_back();
-                if (line.rfind("PROGRESS ", 0) == 0) {
-                    int done = 0, total = 0;
-                    if (std::sscanf(line.c_str() + 9, "%d %d", &done, &total) == 2 && total > 0) {
-                        const float f = static_cast<float>(done) / static_cast<float>(total);
+        pid_t pid = -1;
+        if (::pipe(fds) == 0) {
+            pid = ::fork();
+            if (pid == 0) {
+                ::setpgid(0, 0);
+                ::dup2(fds[1], 1);
+                ::dup2(fds[1], 2);
+                ::close(fds[0]);
+                ::close(fds[1]);
+                std::vector<char*> av;
+                for (const auto& a : argv) av.push_back(const_cast<char*>(a.c_str()));
+                av.push_back(nullptr);
+                ::execv(av[0], av.data());
+                ::_exit(127);
+            }
+            ::close(fds[1]);
+            if (pid > 0) {
+                ::setpgid(pid, pid);  // also from here: whichever runs first wins the race
+                job->child = pid;
+                if (job->cancelled.load()) ::kill(-pid, SIGTERM);  // cancelled while it was starting
+                FILE* in = ::fdopen(fds[0], "r");
+                char buf[512];
+                // Progress goes to the interface at most ten times a second, only the latest value.
+                auto last = std::chrono::steady_clock::now() - std::chrono::seconds(1);
+                float pendingF = -1.0f;
+                auto flush = [&](bool force) {
+                    const auto now = std::chrono::steady_clock::now();
+                    if (pendingF >= 0.0f && (force || now - last >= std::chrono::milliseconds(100))) {
+                        const float f = pendingF;
+                        pendingF = -1.0f;
+                        last = now;
                         job->app->post([job, f]() mutable { job->progress.setValue(f); });
                     }
-                } else if (line.rfind("OK ", 0) == 0) {
-                    ok = true;
-                } else if (!line.empty()) {
-                    lastLine = line;
+                };
+                while (in && std::fgets(buf, sizeof buf, in)) {
+                    std::string line(buf);
+                    while (!line.empty() && (line.back() == '\n' || line.back() == '\r')) line.pop_back();
+                    if (line.rfind("PROGRESS ", 0) == 0) {
+                        int done = 0, total = 0;
+                        if (std::sscanf(line.c_str() + 9, "%d %d", &done, &total) == 2 && total > 0) {
+                            pendingF = static_cast<float>(done) / static_cast<float>(total);
+                            flush(false);
+                        }
+                    } else if (line.rfind("OK ", 0) == 0) {
+                        ok = true;
+                    } else if (!line.empty()) {
+                        lastLine = line;
+                    }
                 }
+                flush(true);
+                if (in) std::fclose(in);
+                int st = 0;
+                ::waitpid(pid, &st, 0);
+                ok = ok && WIFEXITED(st) && WEXITSTATUS(st) == 0;
+                job->child = 0;
+            } else {
+                ::close(fds[0]);
             }
-            ok = (pclose(pipe) == 0) && ok;
         }
         job->app->post([job, ok, lastLine]() mutable {
             job->busy = false;
+            if (job->pending) {
+                const bool again = job->pendingRefresh;
+                runTintJob(job, again);
+                return;
+            }
             job->progress.setValue(ok ? 1.0f : 0.0f);
             std::string msg = ok ? uikit::i18n::tr("Icons ready.") : uikit::i18n::tr("The icons could not be generated.");
             if (!ok && !lastLine.empty()) msg += " (" + lastLine.substr(0, 140) + ")";
             job->status.setText(msg);
-            if (job->pending) runTintJob(job);
         });
     }).detach();
 }
@@ -302,16 +372,18 @@ Element styleSection(Context& ctx) {
         swatches.caption([](int i) { return std::string(kTintPresets[i].name); });
         for (int i = 0; i < 9; ++i)
             if (job->color == kTintPresets[i].hex) swatches.node()->setSelected(i);
-        swatches.onChoose([job](int i) {
+        // Clicks in quick succession are one request (and a run in progress is cancelled when the next one starts).
+        auto requestDebounce = std::make_shared<gx::Debounce>(0.3, [job] { requestTint(job); });
+        swatches.onChoose([job, requestDebounce](int i) {
             job->color = kTintPresets[i].hex;
-            requestTint(job);
+            (*requestDebounce)();
         });
         auto tintRow = FormRow("Tint", swatches);
 
         auto variantPicker = Picker({uikit::i18n::tr("Dark"), uikit::i18n::tr("Light")}, job->variant == "light" ? 1 : 0);
-        variantPicker.onChange([job](int i) {
+        variantPicker.onChange([job, requestDebounce](int i) {
             job->variant = i == 1 ? "light" : "dark";
-            requestTint(job);
+            (*requestDebounce)();
         });
         auto variantRow = FormRow("Icon appearance", variantPicker);
 
@@ -336,6 +408,8 @@ Element styleSection(Context& ctx) {
             showTint(cur == "tinted" ? 2 : cur == "clear" ? 1 : 0);
             if (cur == "tinted") job->clear = false;
             else if (cur == "clear") job->clear = true;
+            // Apps installed since the icons were drawn get theirs now (does nothing when there is nothing new).
+            if (cur == "tinted" || cur == "clear") requestTint(job, true);
         }
 
         iconStyles.onChoose([iconStyle, job, showTint](int i) mutable {
@@ -346,7 +420,10 @@ Element styleSection(Context& ctx) {
                 job->clear = (i == 1);  // switching between Clear and Tinted just regenerates with the other mode
                 requestTint(job);
             } else {
-                // Back to the icon theme the user had before tinting.
+                // Back to the icon theme the user had before tinting (a drawing in progress is dropped first).
+                job->pending = false;
+                job->cancelled = true;
+                if (pid_t g = job->child.load(); g > 0) ::kill(-g, SIGTERM);
                 gx::run({tintTool(), "--restore"});  // skipped in read-only runs
             }
         });
