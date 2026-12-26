@@ -5,9 +5,17 @@ on:
     - cron: '0 0 1 * *' # Executes on the 1st of every month
   workflow_dispatch: # Allows manual trigger
 
+permissions:
+  contents: read
+
+concurrency:
+  group: update-control-center
+  cancel-in-progress: true
+
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     container:
       image: archlinux:latest
 
@@ -27,10 +35,14 @@ jobs:
 
       - name: Build Patched GNOME Control Center
         run: |
-          su builduser -c "cd PKG/arch/pkgbuilds/gnome-control-center && makepkg -s --noconfirm"
+          su builduser -c "cd arch/pkgbuilds/gnome-control-center && makepkg -s --noconfirm"
+          # upload-artifact refuses ':' in file names, and the package has epoch=1 (name '...-1:51.1-N-...')
+          cd arch/pkgbuilds/gnome-control-center
+          for f in *.pkg.tar.zst; do [ "${f/:/}" = "$f" ] || mv -- "$f" "${f//:/.}"; done
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: pulsaros-gnome-control-center
-          path: PKG/arch/pkgbuilds/gnome-control-center/*.pkg.tar.zst
+          path: arch/pkgbuilds/gnome-control-center/*.pkg.tar.zst
+          retention-days: 7

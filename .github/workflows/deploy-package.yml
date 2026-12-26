@@ -38,9 +38,14 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: deploy-package
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Package Build and Deploy
+    timeout-minutes: 180
     # Run on manual trigger OR if the issue has the 'deploy-package' label
     if: |
       github.event_name == 'workflow_dispatch' ||
@@ -58,11 +63,15 @@ jobs:
       # 2. Verify actor permissions
       - name: Verify Admin Permissions
         id: verify-admin
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            AUTHOR="${{ github.actor }}"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            AUTHOR="$ACTOR"
           else
-            AUTHOR="${{ github.event.issue.user.login }}"
+            AUTHOR="$ISSUE_AUTHOR"
           fi
           OWNER="${{ github.repository_owner }}"
 
@@ -106,16 +115,24 @@ jobs:
       # 6. Parse package and branch from issue or inputs
       - name: Parse Package and Branch
         id: parse-package
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          IN_PACKAGE: ${{ github.event.inputs.package_name }}
+          IN_BRANCH: ${{ github.event.inputs.branch }}
+          IN_PULSAR_VER: ${{ github.event.inputs.pulsar_version }}
+          IN_DISTRO: ${{ github.event.inputs.distro }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            PACKAGE="${{ github.event.inputs.package_name }}"
-            BRANCH="${{ github.event.inputs.branch }}"
-            PULSAR_VER="${{ github.event.inputs.pulsar_version }}"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            PACKAGE="$IN_PACKAGE"
+            BRANCH="$IN_BRANCH"
+            PULSAR_VER="$IN_PULSAR_VER"
           else
-            BODY="${{ github.event.issue.body }}"
+            BODY="$ISSUE_BODY"
             PACKAGE=$(echo "$BODY" | grep -A 2 -i "Nombre del Paquete" | tail -n 1 | tr -d '\r\n')
             if [ -z "$PACKAGE" ] || [ "$PACKAGE" = "--" ]; then
-              TITLE="${{ github.event.issue.title }}"
+              TITLE="$ISSUE_TITLE"
               PACKAGE=$(echo "$TITLE" | sed -r 's/\[Deploy\]\s*//i' | tr -d '\r\n')
             fi
             BRANCH=$(echo "$BODY" | grep -A 2 -i "Rama de la Distribución" | tail -n 1 | tr -d '[:space:]')
@@ -160,7 +177,7 @@ jobs:
           # El valor por defecto 'both' mantiene el comportamiento histórico;
           # 'arch' o 'debian' permiten publicar una sola plataforma sin tocar
           # el otro repositorio.
-          DISTRO="${{ github.event.inputs.distro }}"
+          DISTRO="$IN_DISTRO"
           if [ "$DISTRO" = "arch" ]; then
             IS_DEBIAN="false"
           elif [ "$DISTRO" = "debian" ]; then
@@ -234,6 +251,9 @@ jobs:
                 libgexiv2-dev libcloudproviders-dev libgraphene-1.0-dev \
                 libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base desktop-file-utils \
                 libsdl3-dev libfreetype-dev libgl-dev libvulkan-dev glslc \
+                libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libavutil-dev \
+                libcurl4-openssl-dev libpolkit-agent-1-dev libpng-dev zlib1g-dev \
+                qt6-base-dev qt6-declarative-dev qt6-connectivity-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6opengl6-dev libssl-dev \
                 nodejs npm
 
               /workspace/install-build-deps.sh debian \"\$PACKAGE_NAME\"
@@ -272,7 +292,7 @@ jobs:
             archlinux:latest bash -c "
               pacman-key --init
               pacman-key --populate archlinux
-              pacman -Syu --noconfirm base-devel git sudo jq curl wget gtk-update-icon-cache cmake meson ninja blueprint-compiler glib2-devel docbook-xsl rust webkit2gtk-4.1 sdl3 freetype2 vulkan-headers shaderc
+              pacman -Syu --noconfirm base-devel git sudo jq curl wget gtk-update-icon-cache cmake meson ninja blueprint-compiler glib2-devel docbook-xsl rust webkit2gtk-4.1 sdl3 freetype2 vulkan-headers shaderc ffmpeg polkit libsecret json-glib libpng qt6-base qt6-declarative qt6-connectivity qt6-tools libpulse openssl
 
               /workspace/install-build-deps.sh arch \"\$PACKAGE_NAME\"
 
