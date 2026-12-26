@@ -3552,8 +3552,9 @@ class OOTBWindow(Adw.ApplicationWindow):
                     ("org.gnome.shell.keybindings", "show-screenshot-ui", "['Print', '<Shift><Control>dollar', '<Shift><Super>4', '<Shift><Super>5']"),
                     ("org.gnome.shell.keybindings", "screenshot-window", "['<Shift><Control>percent']"),
                     ("org.gnome.settings-daemon.plugins.media-keys", "screensaver", "['<Super>l', '<Control>l']"),
-                    ("org.gnome.settings-daemon.plugins.media-keys", "custom-keybindings",
-                     "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/']"),
+                    # NOTE: do NOT write media-keys "custom-keybindings" here. The full list (Search Hub x2 +
+                    # Terminal x2) is the system default (dconf 00-pulsaros-theme / schema override of pulsaros-gnome);
+                    # a user-level value with only custom0/1 hid the Terminal shortcuts (custom2/3).
                 ]
                 for schema, key, value in mac_user_settings:
                     batched_dbus_cmds.append(f"gsettings set {shlex.quote(schema)} {shlex.quote(key)} {shlex.quote(value)}")
