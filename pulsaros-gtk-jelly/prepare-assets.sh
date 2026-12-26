@@ -99,6 +99,76 @@ assert "wayland_req        = '>= 1.24.0'" in msrc, "Expected wayland_req in meso
 msrc = msrc.replace("wayland_req        = '>= 1.24.0'", "wayland_req        = '>= 1.23.0'", 1)
 assert "pango_minor_req = 58" in msrc, "Expected pango_minor_req in meson.build"
 msrc = msrc.replace("pango_minor_req = 58", "pango_minor_req = 56", 1)
+# GTK 4.24 asks for GLib >= 2.89.3 (trixie has 2.84). Do NOT bundle a private static GLib (it exported its own
+# g_type_*/g_hash_table_* that interposed over libgobject: GLib-GObject:ERROR g_type_register_static, crash of every
+# GTK4 program started with LD_LIBRARY_PATH=/usr/lib/gtk-jelly): build against the system GLib instead.
+import re
+msrc, n = re.subn(r"glib_req\s*=\s*'>= [0-9.]+'", "glib_req           = '>= 2.84.0'", msrc, count=1)
+assert n == 1, "Expected glib_req in meson.build"
+assert "glib_minor_req = 90" in msrc, "Expected glib_minor_req in meson.build"
+msrc = msrc.replace("glib_minor_req = 90", "glib_minor_req = 84", 1)
+
+# GTK 4.24 uses a few GLib >= 2.86 helpers that trixie's GLib 2.84 lacks: provide them (header-only) from
+# gdktypes.h, included by every GDK/GSK/GTK unit. Only precision/diagnostics suffer (svg error positions,
+# ms-rounded frame timers, gzip OS byte); behaviour of the widgets is unchanged.
+compat_h = os.path.join(root, "gdk/jellyglibcompat.h")
+with open(compat_h, "w", encoding="utf-8") as f:
+    f.write("""#pragma once
+/* Pulsar: GLib 2.88/2.90 helpers missing from GLib 2.84 (Debian 13) */
+#include <glib.h>
+#include <gio/gio.h>
+#ifndef G_NSEC_PER_SEC
+#define G_NSEC_PER_SEC 1000000000
+#endif
+#if !GLIB_CHECK_VERSION (2, 87, 0)
+#define g_get_monotonic_time_ns() ((gint64) g_get_monotonic_time () * 1000)
+static inline GSource *
+g_timeout_source_new_ns (guint64 ns)
+{
+  return g_timeout_source_new ((guint) ((ns + 999999) / 1000000));
+}
+#define g_zlib_compressor_set_os(compressor, os) ((void) (compressor), (void) (os))
+#define G_USER_DIRECTORY_PROJECTS ((GUserDirectory) (G_USER_N_DIRECTORIES + 1))
+static inline gsize
+g_markup_parse_context_get_offset (GMarkupParseContext *context)
+{
+  (void) context;
+  return 0;
+}
+static inline void
+g_markup_parse_context_get_tag_start (GMarkupParseContext *context, size_t *line, size_t *chars, size_t *bytes)
+{
+  int l, c;
+  g_markup_parse_context_get_position (context, &l, &c);
+  if (line) *line = l;
+  if (chars) *chars = c;
+  if (bytes) *bytes = 0;
+}
+static inline void
+g_markup_parse_context_get_attribute_position (GMarkupParseContext *context, guint attr,
+                                               size_t *start_line, size_t *start_chars, size_t *start_bytes,
+                                               size_t *end_line, size_t *end_chars, size_t *end_bytes)
+{
+  int l, c;
+  (void) attr;
+  g_markup_parse_context_get_position (context, &l, &c);
+  if (start_line) *start_line = l;
+  if (start_chars) *start_chars = c;
+  if (end_line) *end_line = l;
+  if (end_chars) *end_chars = c;
+  if (start_bytes) *start_bytes = 0;
+  if (end_bytes) *end_bytes = 0;
+}
+#endif
+""")
+types_p = os.path.join(root, "gdk/gdktypes.h")
+with open(types_p, "r", encoding="utf-8") as f:
+    tsrc = f.read()
+anchor = "#include <glib.h>\n"
+assert anchor in tsrc, "Expected glib.h include in gdktypes.h"
+tsrc = tsrc.replace(anchor, anchor + "#include \"gdk/jellyglibcompat.h\"\n", 1)
+with open(types_p, "w", encoding="utf-8") as f:
+    f.write(tsrc)
 with open(meson_p, "w", encoding="utf-8") as f:
     f.write(msrc)
 
@@ -293,7 +363,7 @@ PYEOF
             rm -rf /tmp/gtk-build
             cd "$BUILD_SRC"
             /usr/local/bin/meson setup /tmp/gtk-build --prefix=/usr --libdir=lib/gtk-jelly --buildtype=release \
-                -Ddefault_library=shared -Dglib:default_library=static -Dglib:tests=false \
+                -Ddefault_library=shared \
                 -Dx11-backend=true -Dwayland-backend=true \
                 -Dmedia-gstreamer=disabled -Dprint-cpdb=disabled -Dprint-cups=disabled \
                 -Dvulkan=disabled -Dcloudproviders=disabled -Dsysprof=disabled \
@@ -301,7 +371,7 @@ PYEOF
                 -Dintrospection=disabled -Ddocumentation=false -Dman-pages=false \
                 -Dscreenshots=false -Dbuild-demos=false -Dbuild-examples=false \
                 -Dbuild-tests=false -Dbuild-testsuite=false
-            ninja -C /tmp/gtk-build -j"$(nproc)"
+            ninja -C /tmp/gtk-build -k 0 -j"$(nproc)"
             if nm -D /tmp/gtk-build/gtk/libgtk-4.so.1* | grep -q wl_fixes_interface; then
                 echo 'ERROR: libgtk-4.so.1 still references wl_fixes_interface!' >&2
                 exit 1
@@ -334,7 +404,7 @@ PYEOF
                     desktop-file-utils shared-mime-info gettext python3-pip git cmake
                 pip3 install --break-system-packages -q 'meson>=1.8.0'
                 /usr/local/bin/meson setup /tmp/gtk-build --prefix=/usr --libdir=lib/gtk-jelly --buildtype=release \
-                    -Ddefault_library=shared -Dglib:default_library=static -Dglib:tests=false \
+                    -Ddefault_library=shared \
                     -Dx11-backend=true -Dwayland-backend=true \
                     -Dmedia-gstreamer=disabled -Dprint-cpdb=disabled -Dprint-cups=disabled \
                     -Dvulkan=disabled -Dcloudproviders=disabled -Dsysprof=disabled \
