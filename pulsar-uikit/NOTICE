@@ -28,3 +28,9 @@ Jelly effects and contributions
   scrolling headers, the title-bar blur bar and the look retune of the stock controls. His contributions are GPL-3.0
   like the rest of the toolkit. The per-widget and global jelly switches, reduce-motion support and tests were added
   by Pulsar OS (docs/jelly.md).
+
+Language bindings and the C API
+  include/uikit/uikit_c.h, src/capi/, bindings/python (pulsar_uikit), bindings/rust (pulsar-uikit-sys, pulsar-uikit)
+  and docs/bindings were written for Pulsar OS and are licensed GPL-3.0-or-later like the rest of the toolkit
+  (LICENSE.txt). They add no third-party code; the generated icon tables (bindings/*/icons) carry the Ionicons names
+  and are covered by the Icons notice above. The Python package and the Rust crates declare GPL-3.0-or-later.

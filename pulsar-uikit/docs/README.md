@@ -30,6 +30,7 @@ for people who want to **write apps with it**. Every code sample in these pages 
 | [Environment variables](environment.md) | `UIKIT_*` switches for debugging, screenshots, language |
 | [Shared services](services.md) | JSON reader, application icons, media player, gettext translations |
 | [Components](components/README.md) | Every widget: header, builder API, enums, a working example |
+| [Other languages](bindings/README.md) | The stable C API and the Python and Rust bindings, ABI policy, coverage |
 
 ## Reference at a glance
 
