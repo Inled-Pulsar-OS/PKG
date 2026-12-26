@@ -370,7 +370,7 @@ def main():
     g.add_argument("--status", action="store_true")
     ap.add_argument("--color", default="#0a84ff")
     ap.add_argument("--variant", choices=("dark", "light"), default="dark")
-    ap.add_argument("--strength", type=float, default=0.85)
+    ap.add_argument("--strength", type=lambda v: float(str(v).replace(",", ".")), default=0.85)
     ap.add_argument("--base", help="icon theme to start from (default: the current one)")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--progress", action="store_true", help="print PROGRESS done total lines")
