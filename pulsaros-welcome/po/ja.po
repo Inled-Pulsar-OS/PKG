@@ -972,6 +972,10 @@ msgstr "Liquid Glass"
 msgid "(Dark + Glass)"
 msgstr "（ダーク + ガラス）"
 
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "(Light + Glass)"
+msgstr "（ライト + ガラス）"
+
 #: usr/share/pulsaros/welcome_ootb.py:2471
 msgid "Light"
 msgstr "ライト"

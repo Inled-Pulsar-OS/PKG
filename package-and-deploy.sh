@@ -388,6 +388,13 @@ build_single_package() {
     # EXTRA_PATHS is a build-time declaration (consumed by incremental builds);
     # it must never be shipped inside the package.
     rm -f "$STAGING_DIR/$name/EXTRA_PATHS"
+
+    # A NOTICE at the package root would install as /NOTICE and two packages (essential, welcome) both
+    # ship one: dpkg refuses ("trying to overwrite '/NOTICE'"). Keep it under the package's doc dir.
+    if [ -f "$STAGING_DIR/$name/NOTICE" ]; then
+        install -Dm644 "$STAGING_DIR/$name/NOTICE" "$STAGING_DIR/$name/usr/share/doc/$name/NOTICE"
+        rm -f "$STAGING_DIR/$name/NOTICE"
+    fi
     
     # Ajustar permisos
     echo "⚙️ Ajustando permisos..."
@@ -399,6 +406,10 @@ build_single_package() {
             find "$bindir" -type f -exec chmod 755 {} \; 2>/dev/null || true
         fi
     done
+    # systemd complains ("marked executable") about units with the exec bit that the usr/lib loop above gave them.
+    if [ -d "$STAGING_DIR/$name/usr/lib/systemd" ]; then
+        find "$STAGING_DIR/$name/usr/lib/systemd" -type f \( -name '*.service' -o -name '*.timer' -o -name '*.socket' -o -name '*.target' -o -name '*.path' -o -name '*.conf' \) -exec chmod 644 {} \;
+    fi
     if [ -d "$STAGING_DIR/$name/etc/sudoers.d" ]; then
         find "$STAGING_DIR/$name/etc/sudoers.d" -type f -exec chmod 0440 {} \;
     fi

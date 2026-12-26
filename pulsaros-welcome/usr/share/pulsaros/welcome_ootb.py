@@ -423,6 +423,13 @@ button.customize-settings-btn:hover {
     background: linear-gradient(135deg, rgba(30, 30, 40, 0.85) 0%, rgba(50, 60, 80, 0.7) 100%);
     border: 1px solid rgba(0, 113, 227, 0.4);
 }
+.theme-preview-glass-light {
+    min-width: 110px;
+    min-height: 70px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(205, 225, 250, 0.7) 100%);
+    border: 1px solid rgba(0, 113, 227, 0.4);
+}
 .theme-preview-light {
     min-width: 110px;
     min-height: 70px;
@@ -486,6 +493,73 @@ COMMON_LANGS = {
     "zh_CN": "中文 (中国)",
     "ja_JP": "日本語 (日本)",
 }
+
+# ── Appearance modes ─────────────────────────────────────────────────────────
+# dark / liquid_glass / liquid_glass_light all end in Liquid Glass with the "vivid" profile: the
+# defaults the system ships (profile-style 'new'), so nothing is written key by key and the
+# dconf of the new user holds only what is needed. "light" keeps the Blur My Shell look.
+DARK_MODES = ("dark", "liquid_glass")
+GLASS_MODES = ("dark", "liquid_glass", "liquid_glass_light")
+LG_UUID = "liquid-glass@thinkingcoding1231.gmail.com"
+BMS_UUID = "blur-my-shell@aunetx"
+LG_PATH = "/org/gnome/shell/extensions/liquid-glass/"
+
+_EXT_LIST_PY = (
+    "import ast,subprocess,sys\n"
+    "def g(k):\n"
+    " v=subprocess.run(['gsettings','get','org.gnome.shell',k],capture_output=True,text=True).stdout.strip()\n"
+    " v=v[4:] if v.startswith('@as ') else v\n"
+    " try: return list(ast.literal_eval(v))\n"
+    " except Exception: return []\n"
+    "en=g('enabled-extensions'); dis=g('disabled-extensions')\n"
+    "on,off=sys.argv[1].split(','),sys.argv[2].split(',')\n"
+    "for u in on:\n"
+    " if u:\n"
+    "  dis=[d for d in dis if d!=u]\n"
+    "  if u not in en: en.append(u)\n"
+    "for u in off:\n"
+    " if u:\n"
+    "  en=[e for e in en if e!=u]\n"
+    "  if u not in dis: dis.append(u)\n"
+    "for k,v in (('enabled-extensions',en),('disabled-extensions',dis)):\n"
+    " subprocess.run(['gsettings','set','org.gnome.shell',k,repr(v)])\n"
+)
+
+def appearance_script(mode):
+    """Shell commands that put the session in `mode`. Used live (preview) and for the new user."""
+    import shlex
+    glass = mode in GLASS_MODES
+    dark = mode in DARK_MODES
+    sc, gtk, icon = (("prefer-dark", "MacTahoe-Dark", "MacTahoe-blue-dark") if dark
+                     else ("prefer-light", "MacTahoe-Light", "MacTahoe-blue-light"))
+    cmds = [
+        f"gsettings set org.gnome.desktop.interface color-scheme '{sc}'",
+        f"gsettings set org.gnome.desktop.interface gtk-theme '{gtk}'",
+        f"gsettings set org.gnome.desktop.interface icon-theme '{icon}'",
+        f"gsettings set org.gnome.shell.extensions.user-theme name '{gtk}'",
+    ]
+    on, off = (LG_UUID, BMS_UUID) if glass else (BMS_UUID, LG_UUID)
+    cmds.append(f"python3 -c {shlex.quote(_EXT_LIST_PY)} {on} {off}")
+    d2d = "gsettings set org.gnome.shell.extensions.dash-to-dock"
+    if glass:
+        # Vivid = the system defaults: drop anything the session wrote under the extension's path.
+        cmds.append(f"dconf reset -f {LG_PATH}")
+        for k, v in (("apply-custom-theme", "true"), ("transparency-mode", "'FIXED'"),
+                     ("background-opacity", "0.0"), ("custom-theme-shrink", "true"),
+                     ("customize-alphas", "false"), ("height-fraction", "0.9")):
+            cmds.append(f"{d2d} {k} {v}")
+        for k in ("applications", "overview", "dash-to-dock", "popup"):
+            cmds.append(f"gsettings set org.gnome.shell.extensions.blur-my-shell.{k} blur false")
+    else:
+        for k, v in (("applications", "true"), ("overview", "true"), ("dash-to-dock", "true"),
+                     ("popup", "true"), ("panel", "false")):
+            cmds.append(f"gsettings set org.gnome.shell.extensions.blur-my-shell.{k} blur {v}")
+        for k, v in (("apply-custom-theme", "false"), ("transparency-mode", "'FIXED'"),
+                     ("background-opacity", "0.15"), ("custom-theme-shrink", "true"),
+                     ("customize-alphas", "false")):
+            cmds.append(f"{d2d} {k} {v}")
+    return " ; ".join(c + " 2>/dev/null" if not c.startswith("python3") else c + " 2>/dev/null" for c in cmds)
+
 
 def get_all_countries():
     countries = []
@@ -1221,7 +1295,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
     def apply_css(self):
         # Apply dark theme by default matching self.selected_theme
-        if getattr(self, "selected_theme", "dark") in ["dark", "liquid_glass"]:
+        if getattr(self, "selected_theme", "dark") in DARK_MODES:
             self.add_css_class("dark-theme")
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         else:
@@ -2452,7 +2526,30 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.glass_card.connect("clicked", self.on_glass_theme_selected)
         cards_box.append(self.glass_card)
 
-        # 3. Light Theme Card
+        # 3. Liquid Glass Light Card (Light + Liquid Glass)
+        self.glass_light_card = Gtk.Button()
+        self.glass_light_card.add_css_class("theme-card")
+
+        gl_vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        gl_vbox.set_halign(Gtk.Align.CENTER)
+
+        gl_preview = Gtk.Frame()
+        gl_preview.add_css_class("theme-preview-glass-light")
+        gl_vbox.append(gl_preview)
+
+        gl_lbl = Gtk.Label(label=_("Liquid Glass"))
+        gl_lbl.add_css_class("theme-card-title")
+        gl_vbox.append(gl_lbl)
+
+        gl_badge = Gtk.Label(label=_("(Light + Glass)"))
+        gl_badge.add_css_class("theme-card-badge")
+        gl_vbox.append(gl_badge)
+
+        self.glass_light_card.set_child(gl_vbox)
+        self.glass_light_card.connect("clicked", self.on_glass_light_theme_selected)
+        cards_box.append(self.glass_light_card)
+
+        # 4. Light Theme Card
         self.light_card = Gtk.Button()
         self.light_card.add_css_class("theme-card")
         
@@ -2477,27 +2574,33 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.stack.add_named(box, "theme_select")
 
+    def _select_theme_card(self, mode, cards):
+        for name, card in cards.items():
+            if name == mode:
+                card.add_css_class("selected")
+            else:
+                card.remove_css_class("selected")
+        self.set_theme_mode(mode)
+
+    def _theme_cards(self):
+        return {"dark": self.dark_card, "liquid_glass": self.glass_card,
+                "liquid_glass_light": self.glass_light_card, "light": self.light_card}
+
     def on_dark_theme_selected(self, btn):
-        self.dark_card.add_css_class("selected")
-        self.glass_card.remove_css_class("selected")
-        self.light_card.remove_css_class("selected")
-        self.set_theme_mode("dark")
+        self._select_theme_card("dark", self._theme_cards())
 
     def on_glass_theme_selected(self, btn):
-        self.glass_card.add_css_class("selected")
-        self.dark_card.remove_css_class("selected")
-        self.light_card.remove_css_class("selected")
-        self.set_theme_mode("liquid_glass")
+        self._select_theme_card("liquid_glass", self._theme_cards())
+
+    def on_glass_light_theme_selected(self, btn):
+        self._select_theme_card("liquid_glass_light", self._theme_cards())
 
     def on_light_theme_selected(self, btn):
-        self.light_card.add_css_class("selected")
-        self.dark_card.remove_css_class("selected")
-        self.glass_card.remove_css_class("selected")
-        self.set_theme_mode("light")
+        self._select_theme_card("light", self._theme_cards())
 
     def set_theme_mode(self, mode):
         self.selected_theme = mode
-        if mode in ["dark", "liquid_glass"]:
+        if mode in DARK_MODES:
             self.add_css_class("dark-theme")
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         else:
@@ -2506,96 +2609,8 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Apply live effect immediately if running in an active GNOME user session
         try:
-            if mode == "liquid_glass":
-                subprocess.Popen(
-                    ["/bin/sh", "-c",
-                     "gnome-extensions enable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null; "
-                     "gnome-extensions disable blur-my-shell@aunetx 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.0 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock custom-theme-shrink true 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface gtk-theme 'MacTahoe-Dark' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-blue-dark' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.user-theme name 'MacTahoe-Dark' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-application-glass 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/application-glass-all-windows 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/application-content-opacity '1.0' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-dock-glass 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-menu-glass 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-notification-glass 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-osd-glass 'true' 2>/dev/null; "
-                     "dconf write /org/gnome/shell/extensions/liquid-glass/enable-quick-settings-glass 'true' 2>/dev/null"],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-                )
-            elif mode == "dark":
-                subprocess.Popen(
-                    ["/bin/sh", "-c",
-                     "gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null; "
-                     "gnome-extensions enable blur-my-shell@aunetx 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications enable-all true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications opacity 255 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications sigma 23 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications corner-radius 18 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_default_rounded' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock override-background true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 2 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 30 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.64 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default_rounded' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface gtk-theme 'MacTahoe-Dark' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-blue-dark' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.user-theme name 'MacTahoe-Dark' 2>/dev/null"],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-                )
-            elif mode == "light":
-                subprocess.Popen(
-                    ["/bin/sh", "-c",
-                     "gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com 2>/dev/null; "
-                     "gnome-extensions enable blur-my-shell@aunetx 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications enable-all true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications dynamic-opacity false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications opacity 255 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications sigma 23 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications corner-radius 18 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.applications pipeline 'pipeline_default_rounded' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.overview blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock override-background true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock style-dash-to-dock 2 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock sigma 30 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock brightness 0.64 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock pipeline 'pipeline_default_rounded' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.dash-to-dock static-blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.popup blur true 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.blur-my-shell.panel blur false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock apply-custom-theme false 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock transparency-mode 'FIXED' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.dash-to-dock background-opacity 0.15 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface gtk-theme 'MacTahoe-Light' 2>/dev/null; "
-                     "gsettings set org.gnome.desktop.interface icon-theme 'MacTahoe-blue-light' 2>/dev/null; "
-                     "gsettings set org.gnome.shell.extensions.user-theme name 'MacTahoe-Light' 2>/dev/null"],
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-                )
+            subprocess.Popen(["/bin/sh", "-c", appearance_script(mode)],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except Exception:
             pass
 
@@ -3565,117 +3580,15 @@ class OOTBWindow(Adw.ApplicationWindow):
 
                 # ── Apply chosen appearance theme for user ───────
                 log_msg("Applying theme and desktop settings...", fraction=0.95)
-                is_dark = (getattr(self, 'selected_theme', 'dark') in ['dark', 'liquid_glass'])
-                is_liquid_glass = (getattr(self, 'selected_theme', 'dark') == 'liquid_glass')
-                theme_scheme = "'prefer-dark'" if is_dark else "'prefer-light'"
+                sel_theme = getattr(self, 'selected_theme', 'dark')
+                is_dark = sel_theme in DARK_MODES
+                is_liquid_glass = sel_theme in GLASS_MODES
                 gtk_theme_name = "'MacTahoe-Dark'" if is_dark else "'MacTahoe-Light'"
-                icon_theme_name = "'MacTahoe-blue-dark'" if is_dark else "'MacTahoe-blue-light'"
-                shell_theme_name = "'MacTahoe-Dark'" if is_dark else "'MacTahoe-Light'"
-
-                theme_settings = [
-                    ("org.gnome.desktop.interface", "color-scheme", theme_scheme),
-                    ("org.gnome.desktop.interface", "gtk-theme", gtk_theme_name),
-                    ("org.gnome.desktop.interface", "icon-theme", icon_theme_name),
-                    ("org.gnome.shell.extensions.user-theme", "name", shell_theme_name),
-                    ("org.gnome.desktop.wm.preferences", "theme", gtk_theme_name),
-                    ("org.gnome.desktop.wm.preferences", "button-layout", "'close,minimize,maximize:'"),
-                ]
-                for schema, key, value in theme_settings:
-                    batched_dbus_cmds.append(f"gsettings set {shlex.quote(schema)} {shlex.quote(key)} {shlex.quote(value)}")
-
-                if is_liquid_glass:
-                    batched_dbus_cmds.append("gnome-extensions enable liquid-glass@thinkingcoding1231.gmail.com")
-                    batched_dbus_cmds.append("gnome-extensions disable blur-my-shell@aunetx")
-                    for bms_schema, bms_key, bms_val in [
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "false"),
-                        ("org.gnome.shell.extensions.blur-my-shell.overview", "blur", "false"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "blur", "false"),
-                        ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "false"),
-                        ("org.gnome.shell.extensions.blur-my-shell.panel", "blur", "false"),
-                    ]:
-                        batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
-                    for d2d_key, d2d_val in [
-                        ("apply-custom-theme", "true"),
-                        ("transparency-mode", "'FIXED'"),
-                        ("background-opacity", "0.0"),
-                        ("customize-alphas", "false"),
-                        ("custom-theme-shrink", "true"),
-                        ("height-fraction", "0.9"),
-                    ]:
-                        batched_dbus_cmds.append(f"gsettings set org.gnome.shell.extensions.dash-to-dock {shlex.quote(d2d_key)} {shlex.quote(d2d_val)}")
-                    lg_dconf = (
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-dock-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius '16.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/dock-glass-expand '3' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/dock-tint-color \"'#000000'\" ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-application-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/application-glass-all-windows 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/application-content-opacity '1.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-menu-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-notification-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-osd-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/enable-quick-settings-glass 'true' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/menu-corner-radius '14.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/menu-glass-expand '4' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/panel-menu-corner-radius '14.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/panel-menu-glass-expand '4' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/desktop-menu-corner-radius '14.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/notification-corner-radius '16.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/osd-corner-radius '16.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/quick-settings-corner-radius '18.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-chroma-strength '0.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-displacement-scale '188.37209302325581' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-edge-smoothing '0.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-ior '2.0175438596491229' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-max-z '16.981132075471699' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-profile-shape-n '20.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-rim-width '4.8' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/glass-specular-intensity '0.0' ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/menu-tint-color \"'#000000'\" ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/notification-tint-color \"'#000000'\" ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/osd-tint-color \"'#000000'\" ; "
-                        "dconf write /org/gnome/shell/extensions/liquid-glass/output-logs 'false'"
-                    )
-                    batched_dbus_cmds.append(lg_dconf)
-                else:
-                    batched_dbus_cmds.append("gnome-extensions disable liquid-glass@thinkingcoding1231.gmail.com")
-                    batched_dbus_cmds.append("gnome-extensions enable blur-my-shell@aunetx")
-                    # Persist disabled-extensions & enabled-extensions explicitly so
-                    # pulsaros-reconcile-extensions does NOT re-enable liquid-glass on first login.
-                    batched_dbus_cmds.append(
-                        "gsettings set org.gnome.shell disabled-extensions \"['liquid-glass@thinkingcoding1231.gmail.com']\""
-                    )
-                    batched_dbus_cmds.append(
-                        "gsettings set org.gnome.shell enabled-extensions \"['user-theme@gnome-shell-extensions.gcampax.github.com', 'pulsar-dock@inled.es', 'compiz-alike-magic-lamp-effect@hermes83.github.com', 'pulsaros-ui-tweaks@inled.es', 'pulsaros-global-menu@inled.es', 'notchnux@adityasah.programs', 'pulsaros-search-hub@inled.es', 'pulsar-circle-to-search@inled.es', 'pulsaros-focus@inled.es', 'pulsaros-idle-guard@inled.es', 'appindicatorsupport@rgcjonas.gmail.com', 'no-overview@fthx', 'macos-control-centre-lg@pulsar.local', 'macos-notification-center@pulsar.local', 'blur-my-shell@aunetx', 'pulsar-menu-bar@inled.es', 'pulsar-desktop-icons@inled.es', 'pulsar-trafficlights@local', 'overview@pulsar.local']\""
-                    )
-                    for bms_schema, bms_key, bms_val in [
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "blur", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "enable-all", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "dynamic-opacity", "false"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "opacity", "255"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "sigma", "23"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "corner-radius", "18"),
-                        ("org.gnome.shell.extensions.blur-my-shell.applications", "pipeline", "'pipeline_default_rounded'"),
-                        ("org.gnome.shell.extensions.blur-my-shell.overview", "blur", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "blur", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "override-background", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "style-dash-to-dock", "2"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "sigma", "30"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "brightness", "0.64"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "pipeline", "'pipeline_default_rounded'"),
-                        ("org.gnome.shell.extensions.blur-my-shell.dash-to-dock", "static-blur", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.popup", "blur", "true"),
-                        ("org.gnome.shell.extensions.blur-my-shell.panel", "blur", "false"),
-                    ]:
-                        batched_dbus_cmds.append(f"gsettings set {shlex.quote(bms_schema)} {shlex.quote(bms_key)} {shlex.quote(bms_val)}")
-                    for d2d_key, d2d_val in [
-                        ("apply-custom-theme", "false"),
-                        ("transparency-mode", "'FIXED'"),
-                        ("background-opacity", "0.15"),
-                        ("custom-theme-shrink", "true"),
-                        ("customize-alphas", "false"),
-                    ]:
-                        batched_dbus_cmds.append(f"gsettings set org.gnome.shell.extensions.dash-to-dock {shlex.quote(d2d_key)} {shlex.quote(d2d_val)}")
+                batched_dbus_cmds.append(f"gsettings set org.gnome.desktop.wm.preferences theme {gtk_theme_name}")
+                batched_dbus_cmds.append("gsettings set org.gnome.desktop.wm.preferences button-layout \"'close,minimize,maximize:'\"")
+                # Color scheme, GTK/icon/shell theme, which effect extension is on (read-modify-write of
+                # enabled-extensions, never a hard-coded list) and the vivid Liquid Glass defaults.
+                batched_dbus_cmds.append(appearance_script(sel_theme))
 
                 try:
                     os.makedirs("/etc/pulsaros", exist_ok=True)

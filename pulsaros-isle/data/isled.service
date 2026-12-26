@@ -2,7 +2,10 @@
 Description=Isle background service
 Documentation=file://%h/.local/share/doc/isle/README.md
 PartOf=graphical-session.target
-After=graphical-session.target
+# No After=graphical-session.target: the extension activates isled over D-Bus the moment the shell is up,
+# and graphical-session.target is only reached ~20 s later (gnome-session waits for the whole session).
+# With that ordering systemd held the start back until then, and the island showed "Isle's service isn't
+# running" after its 10 s grace. isled only needs the session bus, which is already there.
 # Never given up on for good: no start limit; a crash loop slows down instead (RestartSteps).
 StartLimitIntervalSec=0
 

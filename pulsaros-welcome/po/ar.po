@@ -969,7 +969,11 @@ msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:2452
 msgid "(Dark + Glass)"
-msgstr ""
+msgstr "(داكن + زجاج)"
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "(Light + Glass)"
+msgstr "(فاتح + زجاج)"
 
 #: usr/share/pulsaros/welcome_ootb.py:2471
 msgid "Light"

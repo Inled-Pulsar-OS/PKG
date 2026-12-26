@@ -65,8 +65,16 @@ def screen_pixels():
 def decide():
     cores, ram, gpu, render = hw()
     why = [f"{cores} CPU threads", f"{ram} MB RAM", gpu.strip() or "GPU unknown"]
-    if not render or re.search(r"llvmpipe|VMware|Virtio|QEMU|Cirrus|Bochs", gpu, re.I):
-        return "lite", why + ["no real GPU render node / virtual GPU"]
+    if not render or re.search(r"llvmpipe|Cirrus|Bochs", gpu, re.I):
+        return "lite", why + ["no GPU render node / software rendering"]
+    if re.search(r"VMware|Virtio|QEMU|vmwgfx|Red Hat", gpu, re.I):
+        # A VM (virtio/QXL/VMware GPU with a render node) is where people try the system out: it gets the
+        # default "vivid" look. The host's resources are not ours to second-guess, so the CPU/RAM rules
+        # below do not apply. Only the pixel count still does.
+        px = screen_pixels()
+        if px > 5_000_000:
+            return "balanced", why + [f"virtual GPU, {px / 1e6:.1f} Mpx of screens"]
+        return "full", why + ["virtual GPU with a render node: vivid default"]
     if OLD_INTEL.search(gpu) or cores <= 2 or ram < 5000:
         return "lite", why + ["old Intel GPU or <=2 cores or <5 GB RAM"]
     if cores <= 4 or ram < 9000 or re.search(r"Intel", gpu) and not re.search(r"Arc|Iris Xe|UHD|Iris Plus", gpu):
