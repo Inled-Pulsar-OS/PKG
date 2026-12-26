@@ -10,6 +10,7 @@ first (`dconf dump`, `/etc`, `~/.config`, `~/.local/share`, package list).
   `pulsaros-spotlight-launcher` → `pulsaros-search-hub`, `pulsaros-notchnux` → `pulsaros-isle`,
   `gnome-system-monitor` → `system-monitor`, `gnome-calculator`, `gnome-control-center`, `totem`,
   `gnome-shell-extensions`.
+- `pulsar-store` → `appinstall-gui` (sustituido): `appinstall-gui` declara `replaces`/`conflicts` (Arch) y `Replaces`/`Conflicts`/`Breaks` (Debian) sobre `pulsar-store`, que se desinstala al actualizar.
 - SDDM theme `Apple.Tahoe` → `Pulsar` (`/etc/sddm.conf.d/theme.conf`); the greeter starts.
 - First login after the upgrade: `pulsaros-reconcile-extensions` removes retired extensions
   (`flydrop@pulsaros.org`, `wiggle@mechtifs`, `pulsaros-spotlight-launcher@inled.es`,
