@@ -761,7 +761,11 @@ export class PulsarosSpotlightLauncherExtension {
             return;
         }
         try {
-            GLib.spawn_command_line_async(GLib.shell_quote(cmd));
+            // Debian: the session-wide LD_LIBRARY_PATH=/usr/lib/gtk-jelly (patched GTK 4.24) makes the hub
+            // (built against the stock GTK 4.18) abort in g_type_register_static, so the popup never opens.
+            const isDebian = GLib.file_test('/etc/debian_version', GLib.FileTest.EXISTS);
+            const prefix = isDebian ? '/usr/bin/env -u LD_LIBRARY_PATH ' : '';
+            GLib.spawn_command_line_async(prefix + GLib.shell_quote(cmd));
         } catch (e) {
             console.error(`[SpotlightLauncher] Failed to launch ${cmd}:`, e);
         }
