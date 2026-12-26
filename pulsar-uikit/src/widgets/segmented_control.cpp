@@ -27,7 +27,8 @@ void SegmentedControlView::setSelected(int index, bool notify) {
     index = std::clamp(index, 0, static_cast<int>(m_segments.size()) - 1);
     if (index == m_selected) return;
     m_selected = index;
-    m_knob.animateTo(static_cast<float>(index), now(), Transition{0.42f, Curve::Bouncy});
+    m_knob.animateTo(static_cast<float>(index), now(),
+                    jellyEnabled() ? Transition{0.42f, Curve::Bouncy} : Transition{0.20f, Curve::EaseOut});
     invalidate();
     if (notify && m_onChange) m_onChange(index);
 }
@@ -100,7 +101,7 @@ void SegmentedControlView::draw(Painter& p) {
     if (m_lastT > 0.0) {
         const float dt = static_cast<float>(std::max(1e-3, tNow - m_lastT));
         const float v = std::abs(k - m_lastK) * a.width / dt;
-        const float target = std::clamp(v / 900.0f, 0.0f, 1.0f);
+        const float target = std::clamp(v / 900.0f, 0.0f, 1.0f) * std::min(jellyAmount(), 1.0f);
         m_stretch += (target - m_stretch) * std::min(1.0f, dt * 20.0f);
     }
     m_lastK = k;

@@ -18,3 +18,13 @@ Icons
   third_party/ionicons/ and the glyph outlines are compiled into src/widgets/ionicons_data.inc by
   tools/gen_ionicons.py. A few symbols Ionicons does not draw (sidebar, keyboard, eject, zoom...) are composed from
   the same 32px round-stroke primitives. Redistributions must keep that notice.
+
+Jelly effects and contributions
+  The elastic "jelly" deformation of controls (src/widgets button, toggle, slider, segmented control, checkbox,
+  popup and the window traffic lights, include/uikit/jelly_spring.hpp, the affine rendering primitives and the
+  traffic-light bead artwork shared with the GTK theme) was designed by Angelo Mario Pavia (GitHub: Agnell02010),
+  author of the original effects for the Pulsar OS GTK theme (pulsaros-gtk-jelly), and contributed to uikit from his
+  fork https://github.com/Agnell02010/pulsar-uikit, together with the NavPill toolbar control, the sidebar pinned and
+  scrolling headers, the title-bar blur bar and the look retune of the stock controls. His contributions are GPL-3.0
+  like the rest of the toolkit. The per-widget and global jelly switches, reduce-motion support and tests were added
+  by Pulsar OS (docs/jelly.md).

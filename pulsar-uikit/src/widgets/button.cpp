@@ -16,7 +16,7 @@ Font buttonFont(ControlSize size, ButtonStyle style) {
     const Theme& t = theme();
     Font f = size == ControlSize::Small ? t.font(TextStyle::Subheadline) : t.font(TextStyle::Body);
     if (size == ControlSize::Large) f = f.withSize(14);
-    // macOS 27 button labels: one weight step heavier, Medium for glass/grey buttons and Semibold on colour.
+    // Pulsar button labels: one weight step heavier, Medium for glass/grey buttons and Semibold on colour.
     f.weight = (style == ButtonStyle::Prominent || style == ButtonStyle::Destructive) ? FontWeight::Semibold
                                                                                      : FontWeight::Medium;
     return f;
@@ -72,6 +72,7 @@ void ButtonView::onPressedChanged(bool pressed) {
         invalidate();
         return;
     }
+    m_jelly.setAmount(jellyAmount());
     if (pressed) {
         m_jelly.pull(0.930f, 0.930f, 1100.0f, 20.0f);
     } else {
@@ -89,7 +90,7 @@ void ButtonView::draw(Painter& p) {
     const float dt = m_springT > 0.0 ? static_cast<float>(tNow - m_springT) : 0.0f;
     m_springT = tNow;
     m_jelly.step(dt);
-    if (!m_jelly.settled() || m_pointerDown) requestAnimationFrame();
+    if (!m_jelly.settled()) requestAnimationFrame();  // frames only while the spring moves; none at rest
 
     const Rect base = frame();
     float s1 = 1.0f, s2 = 1.0f;
@@ -180,11 +181,12 @@ bool ButtonView::onPointerDown(const PointerEvent& e) {
     m_dragging = false;
     m_pressPoint = e.position;
     m_springT = now();
+    m_jelly.setAmount(jellyAmount());
     return true;
 }
 
 void ButtonView::onPointerMove(const PointerEvent& e) {
-    if (!m_pointerDown) return;
+    if (!m_pointerDown || !jellyEnabled()) return;  // flat buttons are not stretched by a drag
     const float dx = e.position.x - m_pressPoint.x;
     const float dy = e.position.y - m_pressPoint.y;
     const float dist = std::hypot(dx, dy);
@@ -223,7 +225,12 @@ void ButtonView::onPointerUp(const PointerEvent& e) {
 
 bool ButtonView::onKeyDown(const KeyEvent& e) {
     if ((e.key == Key::Space || e.key == Key::Enter) && !e.repeat) {
-        m_jelly.pull(0.930f, 0.930f, 1100.0f, 20.0f);
+        // Flash the pressed state so keyboard activation is visible: the colour press always, the squash with jelly.
+        m_press.set(1.0f);
+        m_press.animateTo(0.0f, now(), Transition::standard());
+        m_jelly.setAmount(jellyAmount());
+        m_jelly.x = m_jelly.y = m_jelly.scaled(0.930f);  // start squashed, then spring back (GTK: 560/14)
+        m_jelly.vx = m_jelly.vy = 0.0f;
         m_jelly.pull(1.0f, 1.0f, 560.0f, 14.0f);
         m_springT = now();
         invalidate();

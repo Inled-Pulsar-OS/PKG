@@ -161,7 +161,7 @@ MaterialStyle Theme::material(Material m) const {
                 s.adaptive = 0.5f;
                 break;
             case Material::Titlebar:
-                // Finder toolbar bar: a distinct, uniformly frosted strip over the content with a
+                // Files toolbar bar: a distinct, uniformly frosted strip over the content with a
                 // crisp lower edge (no fade). Strong blur, bright content is
                 // held back for legibility; no lens, rim or shadow.
                 s.blurRadius = 16;
@@ -258,7 +258,7 @@ Theme Theme::make(Appearance appearance, Color accent) {
         c.windowBorder = Color::black(0.70f);
         c.windowHighlight = Color::white(0.13f);
     } else {
-        // macOS 27: very light grey page canvas with pure white grouped cards.
+        // Pulsar: very light grey page canvas with pure white grouped cards.
         c.windowBackground = Color::hex(0xF5F5F7);
         c.contentBackground = Color::white();
         c.groupedBackground = Color::hex(0xF5F5F7);

@@ -149,7 +149,7 @@ struct ThemeMetrics {
     float borderWidth = 0.5f;
 
     float sidebarWidth = 232;
-    float sidebarInset = 0;        ///< macOS 27: sidebar flush against the window edge
+    float sidebarInset = 0;        ///< Pulsar: sidebar flush against the window edge
     float sidebarRadius = 0;
     float rowHeight = 28;
     float rowRadius = 10;

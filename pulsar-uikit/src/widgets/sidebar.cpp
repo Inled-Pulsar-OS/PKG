@@ -287,7 +287,7 @@ void SidebarView::draw(Painter& p) {
     Color selFill = accent && key ? c.accent : c.fill.mix(c.unemphasizedSelection, 0.3f);
     if (selected >= 0) {
         Rect target = rowRect(selected);
-        Rect pill = target.inset(0.0f, 2.0f);  // slimmer macOS 27 selection pill inside the row
+        Rect pill = target.inset(0.0f, 2.0f);  // slimmer Pulsar selection pill inside the row
         if (m_highlight.isAnimating(now()))
             pill = sample(m_highlight).inset(0.0f, 2.0f).translated({frame().x, listTop() - m_scroll});
         p.fillRoundedRect(pill, radius, selFill);

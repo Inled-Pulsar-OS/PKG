@@ -7,6 +7,7 @@
 #include "../render/embedded.hpp"
 #include "../render/font.hpp"
 #include "uikit/app.hpp"
+#include "uikit/jelly.hpp"
 #include "uikit/jelly_spring.hpp"
 #include "uikit/painter.hpp"
 #include "uikit/widgets/image.hpp"
@@ -53,6 +54,7 @@ public:
         m_dragDx = m_dragDy = 0;
         m_springT = now();
         // gtkbutton.c: traffic-light dots grow under the finger (1.12, 950/18).
+        m_jelly[m_pressedLight].setAmount(jellyAmount());
         m_jelly[m_pressedLight].pullAt(1.120f, 1.120f, 0.5f, 0.5f, 950.0f, 18.0f);
         invalidate();
         return true;
@@ -155,7 +157,7 @@ public:
             if (!raised[i]) paintLight(i);
         for (int i = 0; i < 3; ++i)
             if (raised[i]) paintLight(i);
-        if (animating || (m_leftDown && m_pressedLight >= 0)) requestAnimationFrame();
+        if (animating) requestAnimationFrame();  // only while a spring moves; none at rest
     }
 
 private:
@@ -250,7 +252,7 @@ public:
             const float x = leadingEdge > 0 ? leadingEdge : r.x;
             const float bandW = std::max(0.0f, r.right() - x);
             if (blurBar) {
-                // Finder: a distinct frosted toolbar bar over the content, no separator line.
+                // Files: a distinct frosted toolbar bar over the content, no separator line.
                 p.drawMaterial({x, r.y, bandW, r.height}, {}, t.material(Material::Titlebar));
             } else {
                 // Other apps: only while content is scrolled under the toolbar, a soft content-only

@@ -9,6 +9,7 @@ add_library(uikit ${_uikit_type}
   core/color.cpp
   core/event_dispatcher.cpp
   core/glass.cpp
+  core/motion.cpp
   core/i18n.cpp
   core/json.cpp
   core/layout.cpp

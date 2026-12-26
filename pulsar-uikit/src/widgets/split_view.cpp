@@ -137,7 +137,7 @@ void SplitViewView::draw(Painter& p) {
     const bool dark = t.isDark();
     if (m_reveal.isAnimating(now())) requestAnimationFrame();
     if (m_detail) {
-        // macOS 27 Settings: the content side is an opaque flat base (right), so nothing of the
+        // Pulsar Settings: the content side is an opaque flat base (right), so nothing of the
         // desktop or of another pane shows through it; the frosted glass belongs to the sidebar.
         const Rect d = m_detail->frame();
         if (d.width > 0 && d.height > 0) p.fillRect(d, c.groupedBackground);
@@ -147,7 +147,7 @@ void SplitViewView::draw(Painter& p) {
         // Sidebar flush to the window edge, rounded only by the window clip. It is a see-through
         // Liquid Glass sheet: the window is transparent there, so the compositor-blurred desktop
         // shows through a milky veil. No inner shadow and no divider line: the glass meets the
-        // opaque detail with a clean edge, like macOS 27 and the GNOME extension.
+        // opaque detail with a clean edge, like the Files app and the GNOME extension.
         const Rect panel = sidebarPanel();
         if (dark) {
             p.fillVerticalGradient(panel, {}, Color::rgb8(44, 44, 50, 0.80f), Color::rgb8(32, 32, 37, 0.78f));

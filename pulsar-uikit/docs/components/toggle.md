@@ -8,7 +8,7 @@ Shared base for two-state controls with an optional text label (switch, checkbox
 
 ## `ToggleView` (the node)
 
-macOS switch.
+macOS switch with jelly knob: solid track, knob grows and stretches while held/dragged.
 
 ## `Toggle` (the builder you use in application code)
 

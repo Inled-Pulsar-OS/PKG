@@ -19,6 +19,7 @@ for people who want to **write apps with it**. Every code sample in these pages 
 | [Events and input](events.md) | Pointer, keyboard, scroll, text input, focus, cursors, drag and drop |
 | [Theme, colours and fonts](theming.md) | `Theme`, light/dark, accent colour, type scale, custom fonts |
 | [Animation](animation.md) | `Animated<T>`, transitions, curves |
+| [Jelly](jelly.md) | Elastic controls: per-widget and global switches, intensity, reduce motion, writing your own |
 | [Custom drawing and widgets](drawing.md) | `Canvas`, `Painter`, writing your own `Widget` |
 | [Liquid Glass](liquid-glass.md) | Materials, the lens model, switching glass on and off |
 | [Icons](icons.md) | Built-in Ionicons icons, application icons, themed icons |

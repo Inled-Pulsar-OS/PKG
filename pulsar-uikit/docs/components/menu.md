@@ -46,6 +46,7 @@ Pop-up button: shows the current choice and a checkmarked menu of alternatives.
 Menu(std::string title, std::vector<MenuItem> items)
 Menu& borderless(bool b = true)
 Menu& icon(Icon i)
+Menu& chevron(bool show)
 void setItems(std::vector<MenuItem> items)
 ```
 

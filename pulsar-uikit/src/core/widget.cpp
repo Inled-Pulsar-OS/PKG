@@ -4,6 +4,7 @@
 #include <algorithm>
 
 #include "../platform/platform.hpp"
+#include "uikit/jelly.hpp"
 #include "uikit/painter.hpp"
 
 namespace uikit {
@@ -282,6 +283,25 @@ void Widget::setOpacity(float opacity) {
     invalidate();
 }
 void Widget::setTooltip(std::string text) { m_tooltip = uiText(text); }
+
+void Widget::setJelly(std::optional<bool> enabled) { m_jelly = enabled; }
+void Widget::setJellyIntensity(std::optional<float> intensity) {
+    if (intensity) intensity = std::clamp(*intensity, 0.0f, 1.5f);
+    m_jellyIntensity = intensity;
+}
+
+float Widget::jellyAmount() const {
+    if (reducedMotion()) return 0.0f;
+    std::optional<bool> on;
+    std::optional<float> amount;
+    for (const Widget* w = this; w && !(on && amount); w = w->m_parent) {
+        if (!on) on = w->m_jelly;
+        if (!amount) amount = w->m_jellyIntensity;
+    }
+    if (!on) on = jellyMode() == JellyMode::On;
+    if (!*on) return 0.0f;
+    return amount ? *amount : jellyIntensity();
+}
 
 CursorShape Widget::cursor() const {
     for (const Widget* w = this; w; w = w->m_parent) {

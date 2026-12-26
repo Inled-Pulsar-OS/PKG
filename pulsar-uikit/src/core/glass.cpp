@@ -15,6 +15,7 @@
 #include <thread>
 
 #include "glass_internal.hpp"
+#include "motion_internal.hpp"
 
 #ifdef UIKIT_HAVE_GIO
 #include <gio/gio.h>
@@ -154,6 +155,7 @@ struct Watcher {
     std::atomic<bool> running{false};
     GSettings* shell = nullptr;
     GSettings* extension = nullptr;
+    GSettings* iface = nullptr;  // org.gnome.desktop.interface: enable-animations (reduce motion)
     GFileMonitor* monitor = nullptr;
 };
 Watcher* g_watcher = nullptr;
@@ -164,7 +166,12 @@ void onSettingsChanged() {
 }
 
 void onFileChanged() {
+    motion::reloadFromConf();  // jelly / jelly-intensity live in the same file
     if (refresh(nullptr)) notify();
+}
+
+void onAnimationsChanged() {
+    if (g_watcher && g_watcher->iface) motion::setSystemAnimations(g_settings_get_boolean(g_watcher->iface, "enable-animations") != FALSE);
 }
 #endif
 
@@ -218,11 +225,15 @@ void startWatching() {
             for (GSettings* s : {w->shell, w->extension})
                 if (s) g_signal_connect(s, "changed", G_CALLBACK(+[](GSettings*, gchar*, gpointer) { onSettingsChanged(); }), nullptr);
         }
+        w->iface = openSettings("org.gnome.desktop.interface", "enable-animations");
+        if (w->iface)
+            g_signal_connect(w->iface, "changed::enable-animations", G_CALLBACK(+[](GSettings*, gchar*, gpointer) { onAnimationsChanged(); }), nullptr);
         w->running = true;
         g_main_loop_run(w->loop);
         if (w->monitor) g_object_unref(w->monitor);
         if (w->shell) g_object_unref(w->shell);
         if (w->extension) g_object_unref(w->extension);
+        if (w->iface) g_object_unref(w->iface);
         g_main_context_pop_thread_default(w->context);
         g_main_loop_unref(w->loop);
         g_main_context_unref(w->context);

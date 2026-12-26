@@ -69,19 +69,25 @@ struct JellyDeform {
     float sag = 1.0f;
     bool snap = true;
     float rate = 14.0f;
+    /// 0 = flat, 1 = the designed deformation, up to 1.5 (Widget::jellyAmount()). Scales every target below.
+    float amount = 1.0f;
+
+    void setAmount(float a) { amount = std::clamp(a, 0.0f, 1.5f); }
+    /// A designed target scale `s` (1 = rest) at the current amount.
+    [[nodiscard]] float scaled(float s) const { return 1.0f + (s - 1.0f) * amount; }
 
     /// `_gtk_widget_jelly_pull`: target scales only, anchor and slide stay as they are.
     void pull(float scaleX, float scaleY, float stiffness, float damping) {
-        tx = scaleX;
-        ty = scaleY;
+        tx = scaled(scaleX);
+        ty = scaled(scaleY);
         k = stiffness;
         c = damping;
     }
 
     /// `_gtk_widget_jelly_pull_at`: target scales + anchor; the slide springs back to zero.
     void pullAt(float scaleX, float scaleY, float anchorX, float anchorY, float stiffness, float damping) {
-        tx = scaleX;
-        ty = scaleY;
+        tx = scaled(scaleX);
+        ty = scaled(scaleY);
         k = stiffness;
         c = damping;
         ax = std::clamp(anchorX, 0.0f, 1.0f);
@@ -93,6 +99,9 @@ struct JellyDeform {
     void pullDir(float along, float across, float angle, float slidePx, float anchorX, float anchorY,
                  float stiffness, float damping) {
         const bool idle = !active();
+        along = scaled(along);
+        across = scaled(across);
+        slidePx *= amount;
         tx = along;
         ty = across;
         k = stiffness;

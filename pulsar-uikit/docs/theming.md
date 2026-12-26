@@ -48,7 +48,7 @@ struct Theme { Appearance appearance; ThemeColors colors; ThemeMetrics metrics;
 
 ### `ThemeMetrics`
 
-Standard sizes the stock widgets use, so custom widgets look native: `controlHeight` (24), `controlRadius`,
+Standard sizes the stock widgets use, so custom widgets look native: `controlHeight` (26), `controlRadius`,
 `rowHeight` (28), `sidebarWidth` (220), `menuRadius`, `popoverRadius`, `spacingSmall/spacing/spacingLarge`
 (6/12/20), `toggleWidth/Height`, `titlebarHeight` (52), `animationFast` (0.15 s), `animation` (0.25 s)…
 

@@ -3,6 +3,7 @@
 #include <SDL3/SDL_vulkan.h>
 
 #include <array>
+#include <atomic>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -726,10 +727,19 @@ void Platform::setActivationToken(const std::string& token) {
 float Platform::doubleClickTime() { return 0.5f; }
 
 int Platform::refreshRate() {
+    // Asked once per animation frame: query SDL at most every two seconds (a monitor swap is rare).
+    static std::atomic<int> cached{60};
+    static std::atomic<double> checkedAt{-1e9};
+    const double t = now();
+    if (t - checkedAt.load(std::memory_order_relaxed) < 2.0) return cached.load(std::memory_order_relaxed);
+    checkedAt.store(t, std::memory_order_relaxed);
     const SDL_DisplayID display = SDL_GetPrimaryDisplay();
     const SDL_DisplayMode* mode = display ? SDL_GetCurrentDisplayMode(display) : nullptr;
-    if (!mode || mode->refresh_rate <= 1.0f) return 60;
-    return std::clamp(static_cast<int>(std::lround(mode->refresh_rate)), 30, 240);
+    const int hz = (!mode || mode->refresh_rate <= 1.0f)
+                       ? 60
+                       : std::clamp(static_cast<int>(std::lround(mode->refresh_rate)), 30, 240);
+    cached.store(hz, std::memory_order_relaxed);
+    return hz;
 }
 
 namespace {

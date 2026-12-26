@@ -12,7 +12,7 @@ namespace uikit {
 
 namespace {
 
-constexpr float kTrackPx = 5.0f;       // macOS 27: slim 5pt rail
+constexpr float kTrackPx = 5.0f;       // Pulsar: slim 5pt rail
 constexpr float kSlideDuration = 0.22f;
 
 Point cubicPoint(Point p0, Point p1, Point p2, Point p3, float t) {
@@ -225,9 +225,10 @@ void SliderView::draw(Painter& p) {
         m_dragVelocity = 0.0f;
     }
     const float norm = grabbing ? std::clamp(m_dragVelocity / 1800.0f, 0.0f, 1.0f) : 0.0f;
+    const float amount = jellyAmount();  // 0 = flat slider: the handle keeps its size, the capsule still shows
     const float stretch = grabbing ? 0.32f * norm : 0.0f;
-    const float targetX = grabbing ? 1.20f + stretch : 1.0f;
-    const float targetY = grabbing ? 1.08f - stretch * 0.72f : 1.0f;
+    const float targetX = grabbing ? 1.0f + (0.20f + stretch) * amount : 1.0f;
+    const float targetY = grabbing ? 1.0f + (0.08f - stretch * 0.72f) * amount : 1.0f;
     m_sx.step(targetX, dt, 620.0f, 12.0f);
     m_sy.step(targetY, dt, 620.0f, 12.0f);
 
@@ -239,7 +240,11 @@ void SliderView::draw(Painter& p) {
     } else {
         if (gdt <= 0.0f) gdt = 1.0f / 240.0f;
         gdt = std::clamp(gdt, 0.0f, 0.05f);
-        for (int i = 0; i < 4; ++i) {
+        if (amount <= 0.0f) {  // no springy growth: the capsule is simply there
+            m_glassT = 1.0f;
+            m_glassV = 0.0f;
+        }
+        for (int i = 0; i < 4 && amount > 0.0f; ++i) {
             const float h = gdt * 0.25f;
             m_glassV += ((1.0f - m_glassT) * 280.0f - m_glassV * 11.0f) * h;
             m_glassT += m_glassV * h;
@@ -331,7 +336,13 @@ void SliderView::draw(Painter& p) {
         p.popClip();
     }
 
-    if (!m_sx.settled(targetX) || !m_sy.settled(targetY) || glass || m_sliding || m_visual.isAnimating(now())) {
+    // Frames only while something still moves: the handle springs, the capsule growth, the trough slide, a value
+    // glide, or the pointer-speed estimate decaying while the pointer rests on a held handle. Nothing at rest.
+    if (grabbing && m_dragVelocity < 1.0f) m_dragVelocity = 0.0f;
+    const bool glassMoving = glass && (m_glassT != 1.0f || m_glassV != 0.0f);
+    const bool speedDecaying = grabbing && m_dragVelocity > 0.0f;
+    if (!m_sx.settled(targetX) || !m_sy.settled(targetY) || glassMoving || speedDecaying || m_sliding ||
+        m_visual.isAnimating(now())) {
         requestAnimationFrame();
     }
 }

@@ -13,6 +13,7 @@
 #include "geometry.hpp"
 #include "glass.hpp"
 #include "icon.hpp"
+#include "jelly.hpp"
 #include "layout.hpp"
 #include "painter.hpp"
 #include "popup.hpp"

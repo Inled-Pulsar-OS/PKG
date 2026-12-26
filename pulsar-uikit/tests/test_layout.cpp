@@ -31,7 +31,7 @@ TEST_CASE("Fullscreen window content occupies the hidden title bar") {
     CHECK(content->frame().y == 32);
 }
 
-TEST_CASE("Window traffic lights match macOS 27 geometry and keep their actions") {
+TEST_CASE("Window traffic lights match Pulsar geometry and keep their actions") {
     // Liquid Glass beads: 15pt circles, 8pt gap (23pt centre pitch, GTK pulsar-dots margin 4px).
     for (auto appearance : {Appearance::Light, Appearance::Dark}) {
         const auto metrics = Theme::make(appearance).metrics;

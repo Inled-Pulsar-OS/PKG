@@ -165,6 +165,14 @@ public:
     void setHidden(bool hidden);
     void setOpacity(float opacity);
     void setTooltip(std::string text);
+    /// Jelly (elastic deformation, see jelly.hpp): per-widget override, inherited by the widgets inside it.
+    /// `nullopt` follows the nearest ancestor that has one, then the global setting. The desktop's reduce-motion
+    /// preference wins over any override.
+    void setJelly(std::optional<bool> enabled);
+    void setJellyIntensity(std::optional<float> intensity);
+    /// Resolved for this widget: 0 = flat, 1 = the designed amount, up to 1.5.
+    [[nodiscard]] float jellyAmount() const;
+    [[nodiscard]] bool jellyEnabled() const { return jellyAmount() > 0.0f; }
     [[nodiscard]] const std::string& tooltip() const { return m_tooltip; }
     void setCursor(std::optional<CursorShape> cursor) { m_cursor = cursor; }
     /// Cursor shown while hovering this widget (inherits from ancestors; defaults to arrow).
@@ -186,7 +194,7 @@ public:
     /// Root content only: x (window points) where the title and toolbar may start, e.g. the
     /// trailing edge of a sidebar.
     [[nodiscard]] virtual float titleBarLeadingEdge() const { return 0; }
-    /// Root content only: ask the title bar for its own backdrop-blur bar over the content (Finder):
+    /// Root content only: ask the title bar for its own backdrop-blur bar over the content (Files):
     /// a distinct frosted strip with a crisp lower edge, separate from the sidebar glass.
     [[nodiscard]] virtual bool titleBarBlurBar() const { return false; }
     /// Root content only: 0..1, how far scrolled content sits under the title bar. Above zero the
@@ -249,6 +257,8 @@ private:
     std::optional<Color> m_foreground;
     std::optional<CursorShape> m_cursor;
     std::string m_tooltip;
+    std::optional<bool> m_jelly;
+    std::optional<float> m_jellyIntensity;
     float m_opacity = 1;
     bool m_disabled = false;
     bool m_hidden = false;
@@ -318,6 +328,12 @@ public:
     Derived& hidden(bool h = true) { return apply([&](Node& n) { n.setHidden(h); }); }
     Derived& opacity(float o) { return apply([&](Node& n) { n.setOpacity(o); }); }
     Derived& tooltip(std::string text) { return apply([&](Node& n) { n.setTooltip(std::move(text)); }); }
+    /// Elastic "jelly" deformation for this widget and the ones inside it: `.jelly(false)` keeps a control flat
+    /// even when the system setting is on, `.jelly(true)` turns it on while the global switch is off (never when
+    /// the desktop asks to reduce motion). See jelly.hpp.
+    Derived& jelly(bool enabled = true) { return apply([&](Node& n) { n.setJelly(enabled); }); }
+    /// How strongly this widget deforms: 0 = flat, 1 = the designed amount, up to 1.5.
+    Derived& jellyIntensity(float intensity) { return apply([&](Node& n) { n.setJellyIntensity(intensity); }); }
 
     void setDisabled(bool d) { m_node->setDisabled(d); }
     void setHidden(bool h) { m_node->setHidden(h); }

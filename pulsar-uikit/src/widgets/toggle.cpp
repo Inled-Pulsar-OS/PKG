@@ -98,6 +98,7 @@ bool ToggleView::onPointerDown(const PointerEvent& e) {
     m_springT = now();
     m_dragVelocity = 0;
     // gtkswitch.c: the handle gives under the finger (1.20 x 1.32 -> render clamps to 1.02 across).
+    m_jelly.setAmount(jellyAmount());
     m_jelly.pull(1.200f, 1.320f, 700.0f, 8.0f);
     invalidate();
     return true;
@@ -188,7 +189,7 @@ void ToggleView::draw(Painter& p) {
     const float dt = m_springT > 0.0 ? static_cast<float>(tNow - m_springT) : 0.0f;
     m_springT = tNow;
     m_jelly.step(dt);
-    if (!m_jelly.settled() || m_leftDown) requestAnimationFrame();
+    if (!m_jelly.settled()) requestAnimationFrame();  // frames only while the spring moves; none at rest
 
     const float travel = std::max(0.0f, track.width - kKnobInset * 2 - kKnobWidth);
     const float centerX = track.x + kKnobInset + kKnobWidth * 0.5f + travel * on;
@@ -285,7 +286,7 @@ void CheckboxView::draw(Painter& p) {
     const float radius = 4;
     // Jelly pop: the spring overshoot on check/uncheck briefly scales the box.
     const float over = on > 1.0f ? on - 1.0f : (on < 0.0f ? -on : 0.0f);
-    const float pop = 1.0f + std::clamp(over * 1.1f, 0.0f, 0.16f) + press * 0.08f;
+    const float pop = 1.0f + (std::clamp(over * 1.1f, 0.0f, 0.16f) + press * 0.08f) * jellyAmount();
     const Rect drawnBox{box.center().x - box.width * pop * 0.5f, box.center().y - box.height * pop * 0.5f,
                         box.width * pop, box.height * pop};
 

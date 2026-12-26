@@ -27,7 +27,7 @@ have no filled drawing (arrows, chevrons, marks) stay outlined. `SidebarItem` al
 | Marks and arrows | `Checkmark Xmark Plus Minus Ellipsis ChevronLeft ChevronRight ChevronUp ChevronDown ChevronUpDown ArrowLeft ArrowRight ArrowUp ArrowDown ArrowDownCircle ArrowUpRight Multiply Divide Equal PlusMinus DeleteLeft Function` |
 | System | `Magnifier Gear GearFill Sidebar Info Bell BellBadgeFill Person PersonCircle PersonCircleFill People Wifi Bluetooth Network Globe Moon Sun SunFill Lock Paintbrush Display Battery Power Shield AppearanceHalf Dock Accessibility Windows Terminal Sparkles Bolt Cloud Hourglass Clock ClockFill Calendar Envelope Tag` |
 | Input and hardware | `Hand HandFill Keyboard KeyboardFill Mouse MouseFill Printer PrinterFill HardDrive UsbDrive Eject Speaker SpeakerSlash SpeakerWave3Fill` |
-| Files and content | `Folder FolderPlus Document DocOnDoc Photo Film Trash Share Import Pencil Grid GridFill List Columns Library Album MusicNote Captions Heart HeartFill Star House` |
+| Files and content | `Folder FolderPlus Document DocOnDoc Photo Film Trash Share Import Pencil Grid GridFill List Columns Library Album Gallery MusicNote Captions Heart HeartFill Star House` |
 | Media | `Play Pause SkipBack SkipForward Backward Forward Expand Contract Repeat RepeatOne Shuffle ZoomIn ZoomOut` |
 | Shapes | `Square Circle` |
 

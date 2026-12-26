@@ -40,8 +40,8 @@ public:
     void draw(Painter& painter) override;
 };
 
-/// Back / forward navigation capsule (macOS 27 toolbar): one 72 x 36pt (2:1) Liquid Glass pill,
-/// two halves, a hairline divider and bold chevrons. Used by Settings, Finder and any other app
+/// Back / forward navigation capsule (Pulsar toolbar): one 72 x 36pt (2:1) Liquid Glass pill,
+/// two halves, a hairline divider and bold chevrons. Used by Settings, Files and any other app
 /// with history, so the control is identical everywhere.
 class NavPillView : public ControlView {
 public:

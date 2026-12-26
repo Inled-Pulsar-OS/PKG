@@ -16,7 +16,11 @@ void ControlView::onHoverChanged(bool hovered) {
 
 void ControlView::onPressedChanged(bool pressed) {
     // Press lands instantly-ish; release eases out so quick clicks are still visible.
-    m_press.animateTo(pressed ? 1.0f : 0.0f, now(), pressed ? Transition{0.07f, Curve::EaseOut} : Transition{0.40f, Curve::Bouncy});
+    // With jelly the release springs back with a little overshoot; flat controls ease out as before.
+    const bool jelly = jellyEnabled();
+    const Transition press = jelly ? Transition{0.07f, Curve::EaseOut} : Transition{0.05f, Curve::EaseOut};
+    const Transition release = jelly ? Transition{0.40f, Curve::Bouncy} : Transition::standard();
+    m_press.animateTo(pressed ? 1.0f : 0.0f, now(), pressed ? press : release);
 }
 
 void ControlView::onFocusChanged(bool /*focused*/) { invalidate(); }

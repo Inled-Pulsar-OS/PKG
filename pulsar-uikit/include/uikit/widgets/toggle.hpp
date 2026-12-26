@@ -25,7 +25,9 @@ public:
 protected:
     void toggle();
     [[nodiscard]] float progress() { return sample(m_progress); }
-    virtual Transition transition() const { return Transition{0.46f, Curve::Bouncy}; }
+    virtual Transition transition() const {
+        return jellyEnabled() ? Transition{0.46f, Curve::Bouncy} : Transition::standard();
+    }
 
     std::string m_label;
     bool m_on;

@@ -14,7 +14,7 @@ void FormCardView::draw(Painter& p) {
     const Theme& t = theme();
     const Rect r = frame();
     const float radius = 12;
-    // macOS 27 grouped cards: crisp white panes on the grouped grey page (dark: raised #2C2C2E),
+    // Pulsar grouped cards: crisp white panes on the grouped grey page (dark: raised #2C2C2E),
     // with a soft shadow and a nearly invisible hairline edge instead of a grey outline.
     if (!t.isDark()) p.drawShadow(r, radius, Color::black(0.045f), 7.0f, {0, 2});
     p.fillRoundedRect(r, radius, t.colors.cardBackground, t.isDark() ? Color::white(0.06f) : Color::black(0.05f), 0.5f);

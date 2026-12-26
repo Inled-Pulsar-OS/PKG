@@ -10,6 +10,25 @@ Row of toolbar items living in the window's unified title bar. Empty space stays
 
 Items grouped on one Liquid Glass capsule (macOS 26 toolbar style).
 
+## `NavPillView` (the node)
+
+Back / forward navigation capsule (Pulsar toolbar): one 72 x 36pt (2:1) Liquid Glass pill, two halves, a hairline divider and bold chevrons. Used by Settings, Files and any other app with history, so the control is identical everywhere.
+
+## `NavPill` (the builder you use in application code)
+
+```cpp
+explicit NavPill(bool showForward = true)
+m_node->setForwardVisible(showForward)
+NavPill& onBack(std::function<void()> fn)
+NavPill& onForward(std::function<void()> fn)
+NavPill& forwardVisible(bool visible)
+void setBackEnabled(bool enabled)
+void setForwardEnabled(bool enabled)
+[[nodiscard]] bool backEnabled() const
+[[nodiscard]] bool forwardEnabled() const
+```
+
+
 ## `Toolbar` (the builder you use in application code)
 
 ```cpp

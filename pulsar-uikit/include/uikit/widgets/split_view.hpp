@@ -15,7 +15,7 @@ public:
     void setSidebarVisible(bool visible, bool animated = true);
     [[nodiscard]] bool isSidebarVisible() const { return m_visible; }
     void setDetail(std::shared_ptr<Widget> detail);
-    /// Finder-style toolbar bar: a distinct frosted strip over the content, with a crisp lower edge.
+    /// Files-style toolbar bar: a distinct frosted strip over the content, with a crisp lower edge.
     /// Off by default, so the sidebar glass and the content top stay two separate surfaces.
     void setTitleBarBlurBar(bool enabled);
 

@@ -314,7 +314,7 @@ constexpr float kNavChevronHalfH = 7.0f;
 constexpr float kNavChevronHalfW = 4.2f;
 constexpr float kNavChevronStroke = 2.2f;
 
-/// Two round-capped strokes: bold like the macOS 27 toolbar chevrons (the SF glyph is too thin).
+/// Two round-capped strokes: bold like the Pulsar toolbar chevrons (the SF glyph is too thin).
 void paintChevron(Painter& p, Point center, bool left, const Color& color) {
     const float dir = left ? -1.0f : 1.0f;
     const Point tip{center.x + dir * kNavChevronHalfW, center.y};

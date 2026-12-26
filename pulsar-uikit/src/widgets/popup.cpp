@@ -19,7 +19,9 @@ void PopupView::showFrom(Widget& anchor, PopupEdge edge) {
     m_shown = true;
     m_shownHost = host;
     m_appear.set(0.0f);
-    m_appear.animateTo(1.0f, host->time(), Transition{0.30f, Curve::Bouncy});
+    // The panel springs out of its anchor with a little overshoot (jelly), or just eases in when flat.
+    m_appear.animateTo(1.0f, host->time(),
+                       jellyEnabled() ? Transition{0.30f, Curve::Bouncy} : Transition{0.16f, Curve::EaseOut});
     host->showOverlay(shared_from_this());
 }
 

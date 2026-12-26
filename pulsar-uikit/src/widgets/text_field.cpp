@@ -18,7 +18,7 @@ namespace {
 constexpr char32_t kBullet = 0x2022;
 constexpr double kBlinkPeriod = 1.0;
 constexpr float kPadH = 7;
-constexpr float kSearchIcon = 29;  // macOS 27 search pill: icon inset 10pt, text 29pt from the edge
+constexpr float kSearchIcon = 29;  // Pulsar search pill: icon inset 10pt, text 29pt from the edge
 constexpr float kClearButton = 22;
 
 Font fieldFont() { return theme().font(TextStyle::Body); }

@@ -40,3 +40,6 @@ Rules of thumb:
 * `ThemeMetrics::animationFast` and `animation` are the system durations; honour them for consistency.
 * Scrolling physics (momentum, rubber band) are in `ScrollPhysics`, usable for your own scrolling widgets, see
   [custom widgets](drawing.md).
+* The stock controls also deform elastically ("jelly"); it is per widget and global switchable and always
+  yields to the desktop's reduce-motion setting, see [jelly](jelly.md). Check `reducedMotion()` before adding
+  decorative motion of your own.

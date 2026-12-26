@@ -7,7 +7,7 @@ The glass look lives in the library, not in the apps. An app asks for a *materia
 
 | Material | Use |
 |---|---|
-| `Sidebar` | floating sidebar panel (strong frost, 24 pt blur) |
+| `Sidebar` | sidebar panel (frost, 24 pt blur; `SplitView` paints it flush to the window edge) |
 | `Titlebar` | toolbar / title bar over scrolled content (continuous bar: no outline, no drop shadow) |
 | `Popover` | popovers, tooltips, sheets, alerts |
 | `Menu` | menus and submenus |

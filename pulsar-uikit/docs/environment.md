@@ -11,6 +11,9 @@ screenshots and debugging.
 | `UIKIT_SCALE=<0.25..8>` | UI scale factor (default: the compositor's) |
 | `UIKIT_NO_TRANSPARENCY=1` | every material becomes an opaque fill |
 | `UIKIT_LIQUID_GLASS=auto\|on\|off\|1\|0` | force Liquid Glass for this process; wins over `uikit.conf` ([liquid-glass.md](liquid-glass.md)) |
+| `UIKIT_JELLY=on\|off\|1\|0` | force the elastic jelly deformation on or off for this process; wins over `uikit.conf` ([jelly.md](jelly.md)) |
+| `UIKIT_JELLY_INTENSITY=<0..1.5>` | jelly strength for this process; wins over `uikit.conf` |
+| `UIKIT_REDUCE_MOTION=1\|0` | pretend the desktop asks (or does not ask) for reduced motion; jelly and bounces switch off |
 | `UIKIT_ICON_THEME=<name>` | icon theme used by `themedIcon()` and friends ([icons.md](icons.md)) |
 | `UIKIT_LANGUAGE=<code>` | UI language, e.g. `es`, `de_DE`; first source consulted ([translating.md](translating.md)) |
 | `UIKIT_LOCALEDIR=<dir>` | extra directory with `<lang>/LC_MESSAGES/<domain>.mo`, searched first |
