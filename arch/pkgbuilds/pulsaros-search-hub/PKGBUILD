@@ -1,7 +1,7 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-search-hub
 pkgver=2.0.44
-pkgrel=7
+pkgrel=8
 pkgdesc="Search Hub for Pulsar OS (formerly Spotlight)"
 arch=(x86_64 aarch64)
 url="https://inled.es"
@@ -55,6 +55,8 @@ package() {
     for _css in base dark light liquid-glass idle index; do
         install -Dm644 "data/$_css.css" "$pkgdir/usr/share/pulsaros-search-hub/$_css.css"
     done
+    # macOS names ("Finder" finds Files); more *.json files can be dropped next to this one
+    install -Dm644 data/aliases.d/macos.json "$pkgdir/usr/share/pulsaros-search-hub/aliases.d/macos.json"
     install -d "$pkgdir/usr/share/pulsaros-search-hub/icons"
     cp -r data/icons/. "$pkgdir/usr/share/pulsaros-search-hub/icons/"
 

@@ -76,6 +76,7 @@ pub(super) fn zoom_css(z: f64) -> String {
          window.spotlight-window .result-row {{ min-height: {}px; }}
          window.spotlight-window .result-title {{ font-size: {}px; }}
          window.spotlight-window .result-subtitle, window.spotlight-window .result-kind {{ font-size: {}px; }}
+         window.spotlight-window .result-macos {{ font-size: {}px; }}
          window.spotlight-window .section-header {{ font-size: {}px; }}
          window.spotlight-window .icon-tile {{ min-width: {}px; min-height: {}px; }}
          window.spotlight-window .result-icon {{ -gtk-icon-size: {}px; }}
@@ -89,6 +90,7 @@ pub(super) fn zoom_css(z: f64) -> String {
         p(56.0),
         p(17.0),
         p(13.0),
+        p(12.0),
         p(12.0),
         p(44.0),
         p(44.0),

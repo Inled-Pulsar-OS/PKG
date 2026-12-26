@@ -53,6 +53,42 @@ cycles Docs, Images, Music, Videos, Windows, Snippets, Calc and Web (also in the
 - **Quicklinks and snippets**: create them from the launcher ("Create Quicklink", "Create Snippet").
 - **dmenu mode**: `printf 'a\nb\n' | pulsaros-search-hub --dmenu` prints the pick to stdout.
 
+## Search by macOS name
+
+Type the name an app has on macOS and the Search Hub finds the Pulsar OS app that does the same job:
+`finder` shows **Files**, `quicktime` shows **Player**, `system preferences` shows **System Settings**.
+The result carries the macOS name next to the title, small and dimmed ("On macOS: Finder", translated),
+so people coming from a Mac learn where things are. It also covers settings panels (`trackpad`,
+`about this mac`, `privacy & security`) and the Overview (`mission control`).
+
+* Case and accents do not matter (`preferencias del sistema`, `Réglages Système`).
+* A match on the Pulsar name always comes first; macOS names come right after.
+* Only installed apps appear. If an app has no counterpart here, nothing is shown.
+* The label shows whenever the app has a macOS equivalent with a different name, not only when the
+  search came through it. It is hidden when both names are the same (Calculator).
+* Old keywords keep working (`spotlight`, `timemachine`).
+
+The data is plain JSON, read once on the first search. The shipped list is
+`/usr/share/pulsaros-search-hub/aliases.d/macos.json`; your own `*.json` files in
+`~/.config/pulsaros-search-hub/aliases.d/` are added to it:
+
+```json
+{ "schema": 1, "entries": [
+  { "macos_name": "Pages",
+    "aliases": ["word processor", "Textverarbeitung"],
+    "apps": ["onlyoffice-desktopeditors.desktop", "libreoffice-writer.desktop"] },
+  { "macos_name": "Trackpad", "commands": ["gnome:settings.mouse"], "kind": "setting" }
+] }
+```
+
+* `apps`: `.desktop` ids in order of preference. The first one that is installed gets the name
+  (`"all": true` gives it to every installed one, as Preview does for image and PDF viewers).
+* `commands`: Search Hub command ids (`gnome:...`).
+* `aliases`: extra words that find it. The macOS name itself always does.
+
+`cargo test host_apps -- --ignored --nocapture` prints what a list of queries finds on the apps
+installed on your machine.
+
 ## Keyboard
 
 | Key | Action |

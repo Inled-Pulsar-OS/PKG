@@ -27,6 +27,8 @@
 //!   `resolve(input)->Option<Resolved{title,url}>` / `resolve_with_clipboard`, `open_argv(url)` = `xdg-open url`.
 //! - `snippets::{Snippets, render, Env}`: snippet CRUD/search (`db/snippets.json`) and the placeholder
 //!   engine (`{clipboard} {date[:fmt]} {time} {datetime} {uuid} {cursor} {argument name=".."}`); see module doc.
+//! - `aliases::{AliasDb, MacosInfo, installed}`: macOS-name index (`Finder` finds Files); JSON files in
+//!   `aliases.d/`, see the module doc. Rows carry `Row::macos`, apps carry `AppEntry::{macos, aliases}`.
 //! - `emoji::{search, record_use, all}`: embedded `data/emoji.tsv` (made by `scripts/gen-emoji.py`),
 //!   ranked search, recents first on empty query, skin tones folded as `Emoji::variants`.
 //! - `dmenu`: `Args::{wants_dmenu,parse}`, `read_items(reader)`, `filter(query,&items)` (fuzzy via ranker),
@@ -34,6 +36,7 @@
 //! - `windows`: `WindowEntry{id,title,wm_class,app_id,workspace}`, `rank(q,&wins,&frecency,now)`,
 //!   `to_row`/`rows(..)` give `Row`s with id `window:<id>` and actions `window_activate`/`window_close`.
 
+pub mod aliases;
 pub mod apps_provider;
 pub mod calc_provider;
 pub mod clipboard_provider;

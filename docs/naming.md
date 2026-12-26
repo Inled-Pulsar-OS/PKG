@@ -44,3 +44,23 @@ on Arch), so installing it removes the old one in the same step.
 | extension `mission-control-overview@pulsar.local` (inside `pulsaros-gnome`) | `overview@pulsar.local` | The enabled-extensions list is updated at login. |
 | `pulsar-macvm` (app id `es.pulsaros.MacVM`) inside `pulsaros-reims-vgpu` | `pulsar-osvm` (app id `es.pulsaros.OsVM`) | Command `pulsar-macvm` still works. Virtual machines and the engine stay where they are. |
 | icon `quicktime-player` of `video-player` | `video-player` | Same package. The Player icon (ring and play button on a light squircle) is original artwork by Jaime. |
+
+## Search by macOS name
+
+The Search Hub knows the name each app and setting has on macOS. Searching `finder` finds Files,
+`quicktime` finds Player, `system preferences` finds System Settings, `activity monitor` finds
+System Monitor, `time machine` finds Flashback Machine, `mission control` shows the Overview, and so on
+for 60 names (apps, utilities and settings panels). The result shows the macOS name next to the title,
+quieter than the title: "On macOS: Finder" (translated in the 9 interface languages; the macOS name
+itself is not translated). The label is shown whenever the app has a macOS equivalent with another name,
+so it also teaches people where things are when they find the app by its own name. It is hidden when
+both names are the same.
+
+Only installed apps appear: an app with no counterpart on the system gets no result. When several
+apps do the same job (terminals, text editors, mail), the first installed one in the list of
+preference gets the name. Case and accents are ignored.
+
+The list is `usr/share/pulsaros-search-hub/aliases.d/macos.json` (source: `pulsaros-search-hub/data/aliases.d/`).
+Anyone can add entries there or in `~/.config/pulsaros-search-hub/aliases.d/*.json`; the format is in the
+package README. When an app is renamed, the `apps` list of its entry is the only place that has to change.
+

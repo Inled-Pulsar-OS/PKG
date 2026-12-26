@@ -195,7 +195,7 @@ msgid "Apps"
 msgstr "App"
 
 #: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
-#: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
+#: src/ui/window/chrome.rs:15 src/ui/window/search.rs:130
 msgid "Files"
 msgstr "文件"
 
@@ -237,7 +237,7 @@ msgid "Calc"
 msgstr "计算"
 
 #: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
-#: src/ui/window/search.rs:211
+#: src/ui/window/search.rs:212
 msgid "Web"
 msgstr "网页"
 
@@ -297,18 +297,18 @@ msgstr "搜索网页…"
 msgid "Documents"
 msgstr "文稿"
 
-#: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
+#: src/category.rs:120 src/core/root_search.rs:270 src/search_providers.rs:98
 #: src/ui/window/views.rs:295 src/ui/window/views.rs:298
 msgid "Results"
 msgstr "结果"
 
 #: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
-#: src/ui/window/search.rs:198
+#: src/ui/window/search.rs:199
 msgid "Calculator"
 msgstr "计算器"
 
 #: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
-#: src/ui/window/search.rs:137
+#: src/ui/window/search.rs:138
 msgid "Calculator History"
 msgstr "计算器历史记录"
 
@@ -572,7 +572,7 @@ msgstr "窗口"
 msgid "Search"
 msgstr "搜索"
 
-#: src/core/commands.rs:172 src/core/root_search.rs:217
+#: src/core/commands.rs:172 src/core/root_search.rs:249
 #: src/ui/window/chrome.rs:15
 msgid "Applications"
 msgstr "应用程序"
@@ -792,54 +792,54 @@ msgstr "打开 {name}"
 msgid "Open {name}: {query}"
 msgstr "打开 {name}：{query}"
 
-#: src/core/root_search.rs:64 src/core/root_search.rs:139
+#: src/core/root_search.rs:67 src/core/root_search.rs:159
 #: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
 msgid "Open"
 msgstr "打开"
 
-#: src/core/root_search.rs:118
+#: src/core/root_search.rs:138
 msgid "Add to Favorites"
 msgstr "添加到个人收藏"
 
-#: src/core/root_search.rs:118
+#: src/core/root_search.rs:138
 msgid "Remove from Favorites"
 msgstr "从个人收藏中移除"
 
-#: src/core/root_search.rs:122
+#: src/core/root_search.rs:142
 msgid "Set Alias"
 msgstr "设置别名"
 
-#: src/core/root_search.rs:123
+#: src/core/root_search.rs:143
 msgid "Disable"
 msgstr "停用"
 
-#: src/core/root_search.rs:158 src/ui/window/actions.rs:163
+#: src/core/root_search.rs:184 src/ui/window/actions.rs:163
 #: src/ui/window/panel.rs:55
 msgid "Run"
 msgstr "运行"
 
-#: src/core/root_search.rs:204 src/ui/window/search.rs:185
+#: src/core/root_search.rs:236 src/ui/window/search.rs:186
 msgid "Favorites"
 msgstr "个人收藏"
 
-#: src/core/root_search.rs:205 src/ui/window/search.rs:185
+#: src/core/root_search.rs:237 src/ui/window/search.rs:186
 msgid "Suggestions"
 msgstr "建议"
 
-#: src/core/root_search.rs:207
+#: src/core/root_search.rs:239
 msgid "Commands"
 msgstr "命令"
 
-#: src/core/root_search.rs:242 src/ui/window/search.rs:170
+#: src/core/root_search.rs:274 src/ui/window/search.rs:171
 msgid "Search the web"
 msgstr "搜索网页"
 
-#: src/core/root_search.rs:249
+#: src/core/root_search.rs:281
 #, rust-format
 msgid "Use \"{query}\" with {engine}"
 msgstr "使用 {engine} 搜索“{query}”"
 
-#: src/core/root_search.rs:250
+#: src/core/root_search.rs:282
 #, rust-format
 msgid "Search {engine}"
 msgstr "搜索 {engine}"
@@ -911,7 +911,7 @@ msgid "Command"
 msgstr "命令"
 
 #: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
-#: src/ui/window/search.rs:191
+#: src/ui/window/search.rs:192
 msgid "Clipboard"
 msgstr "剪贴板"
 
@@ -923,25 +923,29 @@ msgstr "文件夹"
 msgid "File"
 msgstr "文件"
 
-#: src/ui/window.rs:162
+#: src/ui/results/row.rs:132
+msgid "On macOS: {name}"
+msgstr "在 macOS 中：{name}"
+
+#: src/ui/window.rs:163
 #, rust-format
 msgid "Cannot remove {app}: required by other system packages"
 msgstr "无法移除 {app}：其他系统软件包需要它"
 
-#: src/ui/window.rs:569
+#: src/ui/window.rs:570
 #, rust-format
 msgid "Could not save settings: {error}"
 msgstr "无法存储设置：{error}"
 
-#: src/ui/window.rs:764 src/ui/window/panel.rs:162
+#: src/ui/window.rs:765 src/ui/window/panel.rs:162
 msgid "Filter open windows…"
 msgstr "筛选已打开的窗口…"
 
-#: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
+#: src/ui/window.rs:768 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
 msgid "Search snippets…"
 msgstr "搜索代码片段…"
 
-#: src/ui/window.rs:832
+#: src/ui/window.rs:833
 msgid ".. (Parent directory)"
 msgstr ".. （上级目录）"
 
@@ -1196,11 +1200,11 @@ msgstr "{title}：完成"
 msgid "{title} failed: {error}"
 msgstr "{title} 失败：{error}"
 
-#: src/ui/window/search.rs:266
+#: src/ui/window/search.rs:267
 msgid "Recent searches"
 msgstr "最近搜索"
 
-#: src/ui/window/search.rs:273
+#: src/ui/window/search.rs:274
 msgid "Search calculator history…"
 msgstr "搜索计算器历史记录…"
 

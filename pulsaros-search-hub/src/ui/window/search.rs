@@ -80,7 +80,8 @@ impl SpotlightWindow {
             .search_data
             .borrow_mut()
             .get_or_insert_with(|| {
-                let apps: Vec<AppEntry> = self.backend.apps_snapshot().iter().map(app_entry).collect();
+                let mut apps: Vec<AppEntry> = self.backend.apps_snapshot().iter().map(app_entry).collect();
+                crate::core::aliases::installed().decorate(&mut apps);
                 let index = SearchIndex::new(&apps, &commands);
                 Rc::new((apps, index))
             })

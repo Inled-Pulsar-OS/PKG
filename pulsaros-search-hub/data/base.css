@@ -215,6 +215,12 @@ progressbar.loading-bar progress {
     color: rgba(255, 255, 255, 0.82) !important;
 }
 
+.results-list row:selected .result-macos,
+.results-list row.active-selection .result-macos,
+.results-list row:hover:not(.section-row) .result-macos {
+    color: rgba(255, 255, 255, 0.66) !important;
+}
+
 .results-list row:selected .result-kind,
 .results-list row:selected .row-hint,
 .results-list row.active-selection .result-kind,
@@ -271,6 +277,13 @@ picture.result-thumb {
     font-size: 13px;
     color: alpha(@window_fg_color, 0.38);
     margin-right: 6px;
+}
+
+/* "On macOS: Finder": the macOS name of the app, quieter than the title */
+.result-macos {
+    font-size: 12px;
+    font-weight: 400;
+    color: alpha(@window_fg_color, 0.42);
 }
 
 /* primary-action hint: only on the selected row */

@@ -1,7 +1,10 @@
 //! Text ranker. Tiers (higher wins), applied to title, keywords and alias:
 //! alias exact 2000 / prefix 700; title exact 1000, prefix 800, word-boundary 650,
 //! initials 550 (prefix of initials 500), substring 400, subsequence 50..200;
-//! keywords score 60% of the same tiers. A shorter title breaks near-ties.
+//! keywords score 60% of the same tiers; macOS names score 78% and only whole words, prefixes and
+//! substrings count (so a title that starts with the query always beats a macOS-name match, and a
+//! macOS name beats a weaker title match). Case and accents are ignored ("Preferencias" and
+//! "preferencias" are the same word). A shorter title breaks near-ties.
 //! Order of equal scores is made stable by `rank` (title, then id).
 
 #[derive(Clone, Debug, Default)]
@@ -10,6 +13,31 @@ pub struct Item {
     pub title: String,
     pub keywords: Vec<String>,
     pub alias: Option<String>,
+}
+
+/// Lowercased text without accents: the form every comparison uses.
+pub fn fold(raw: &str) -> String {
+    raw.to_lowercase()
+        .chars()
+        .map(|c| match c {
+            '\u{e0}'..='\u{e5}' | '\u{101}' | '\u{103}' | '\u{105}' => 'a',
+            '\u{e7}' | '\u{107}' | '\u{109}' | '\u{10d}' => 'c',
+            '\u{10f}' | '\u{111}' => 'd',
+            '\u{e8}'..='\u{eb}' | '\u{113}' | '\u{115}' | '\u{117}' | '\u{119}' | '\u{11b}' => 'e',
+            '\u{11f}' => 'g',
+            '\u{ec}'..='\u{ef}' | '\u{129}' | '\u{12b}' | '\u{12d}' | '\u{12f}' | '\u{131}' => 'i',
+            '\u{142}' => 'l',
+            '\u{f1}' | '\u{144}' | '\u{148}' => 'n',
+            '\u{f2}'..='\u{f6}' | '\u{f8}' | '\u{14d}' | '\u{14f}' | '\u{151}' => 'o',
+            '\u{155}' | '\u{159}' => 'r',
+            '\u{15b}' | '\u{15f}' | '\u{161}' => 's',
+            '\u{163}' | '\u{165}' => 't',
+            '\u{f9}'..='\u{fc}' | '\u{169}' | '\u{16b}' | '\u{16d}' | '\u{16f}' | '\u{171}' | '\u{173}' => 'u',
+            '\u{fd}' | '\u{ff}' => 'y',
+            '\u{17a}' | '\u{17c}' | '\u{17e}' => 'z',
+            other => other,
+        })
+        .collect()
 }
 
 /// Lowercased text with its chars and initials computed once.
@@ -22,7 +50,7 @@ pub struct Prepared {
 
 impl Prepared {
     pub fn new(raw: &str) -> Self {
-        let text = raw.to_lowercase();
+        let text = fold(raw);
         let chars = text.chars().collect();
         let initials = text.split(|c: char| !c.is_alphanumeric()).filter_map(|w| w.chars().next()).collect();
         Prepared { text, chars, initials }
@@ -38,12 +66,20 @@ pub struct Indexed {
     title: Prepared,
     title_len: i64,
     keywords: Vec<Prepared>,
+    /// macOS names of the app (and their aliases), weighted below the title.
+    aliases: Vec<Prepared>,
 }
 
 impl Indexed {
     pub fn new(id: &str, title: &str, keywords: &[String]) -> Self {
+        Self::with_aliases(id, title, keywords, &[])
+    }
+
+    /// Same, plus the macOS names the item is also known by.
+    pub fn with_aliases(id: &str, title: &str, keywords: &[String], aliases: &[String]) -> Self {
         let title_p = Prepared::new(title);
         Indexed {
+            aliases: aliases.iter().map(|k| Prepared::new(k)).collect(),
             id: id.into(),
             title_lc: title_p.text.clone(),
             title: title_p,
@@ -62,7 +98,7 @@ pub struct Query {
 impl Query {
     /// `None` for a blank query.
     pub fn new(query: &str) -> Option<Query> {
-        let q = query.trim().to_lowercase();
+        let q = fold(query.trim());
         (!q.is_empty()).then(|| Query { qc: q.chars().collect(), q })
     }
 }
@@ -117,7 +153,7 @@ fn match_tier(q: &Query, t: &Prepared) -> i64 {
 pub fn score_indexed(q: &Query, item: &Indexed, alias: Option<&str>) -> Option<i64> {
     let mut best = 0i64;
     if let Some(a) = alias {
-        let a = a.to_lowercase();
+        let a = fold(a);
         if a == q.q {
             return Some(20000);
         }
@@ -128,6 +164,14 @@ pub fn score_indexed(q: &Query, item: &Indexed, alias: Option<&str>) -> Option<i
     best = best.max(match_tier(q, &item.title));
     for k in &item.keywords {
         best = best.max(match_tier(q, k) * 6 / 10);
+    }
+    for k in &item.aliases {
+        // Whole words, prefixes and substrings only: scattered letters across the many macOS
+        // names would match almost anything.
+        let t = match_tier(q, k);
+        if t >= 400 {
+            best = best.max(t * 78 / 100);
+        }
     }
     if best == 0 {
         return None;

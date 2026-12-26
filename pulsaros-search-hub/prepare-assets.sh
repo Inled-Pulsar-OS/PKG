@@ -72,6 +72,10 @@ install -m 644 data/liquid-glass.css "$STAGE_DIR/usr/share/pulsaros-search-hub/l
 install -m 644 data/idle.css "$STAGE_DIR/usr/share/pulsaros-search-hub/idle.css"
 install -m 644 data/index.css "$STAGE_DIR/usr/share/pulsaros-search-hub/index.css"
 
+# macOS names ("Finder" finds Files): declarative JSON, extra files can be dropped next to it
+mkdir -p "$STAGE_DIR/usr/share/pulsaros-search-hub/aliases.d"
+install -m 644 data/aliases.d/*.json "$STAGE_DIR/usr/share/pulsaros-search-hub/aliases.d/"
+
 # Install Icons
 mkdir -p "$STAGE_DIR/usr/share/pulsaros-search-hub/icons"
 cp -r data/icons/* "$STAGE_DIR/usr/share/pulsaros-search-hub/icons/" 2>/dev/null || true
@@ -94,7 +98,7 @@ for _tree in "$EXT_DIR" "$STAGE_DIR/usr/share/pulsaros-search-hub/icons"; do
 done
 
 # Remove staging build remnants and cache
-rm -rf "$STAGE_DIR/src" "$STAGE_DIR/cli" "$STAGE_DIR/data" "$STAGE_DIR/gnome-shell-extension" "$STAGE_DIR/pyproject.toml" "$STAGE_DIR/usr/share/pulsaros-search-hub" "$STAGE_DIR/build" "$STAGE_DIR/dist" "$STAGE_DIR"/*.egg-info "$STAGE_DIR/.gitignore" "$STAGE_DIR/target" "$STAGE_DIR/Cargo.lock" "$STAGE_DIR/Cargo.toml" "$STAGE_DIR/src_python"
+rm -rf "$STAGE_DIR/src" "$STAGE_DIR/cli" "$STAGE_DIR/data" "$STAGE_DIR/gnome-shell-extension" "$STAGE_DIR/pyproject.toml" "$STAGE_DIR/build" "$STAGE_DIR/dist" "$STAGE_DIR"/*.egg-info "$STAGE_DIR/.gitignore" "$STAGE_DIR/target" "$STAGE_DIR/Cargo.lock" "$STAGE_DIR/Cargo.toml" "$STAGE_DIR/src_python"
 find "$STAGE_DIR" -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 find "$STAGE_DIR" -type f -name "*.pyc" -delete 2>/dev/null || true
 

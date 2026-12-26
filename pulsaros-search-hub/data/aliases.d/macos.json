@@ -1,0 +1,902 @@
+{
+ "schema": 1,
+ "_comment": "macOS names -> Pulsar OS apps and settings. One entry per macOS name. `apps`: .desktop ids in order of preference, the first installed one gets the name (`all: true`: every installed one). `commands`: Search Hub command ids. `aliases`: extra words that also find it (accents and case are ignored). Drop your own *.json in ~/.config/pulsaros-search-hub/aliases.d/ to add more.",
+ "entries": [
+  {
+   "macos_name": "Finder",
+   "aliases": [
+    "Buscador",
+    "Dateimanager",
+    "explorador de archivos",
+    "file manager"
+   ],
+   "apps": [
+    "pulsar-files.desktop",
+    "finder.desktop",
+    "org.gnome.Nautilus.desktop",
+    "org.kde.dolphin.desktop",
+    "thunar.desktop",
+    "pcmanfm.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "QuickTime Player",
+   "aliases": [
+    "QuickTime",
+    "QT",
+    "quick time",
+    "mov",
+    "reproductor"
+   ],
+   "apps": [
+    "video-player.desktop",
+    "org.gnome.Totem.desktop",
+    "org.gnome.Showtime.desktop",
+    "vlc.desktop",
+    "mpv.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Time Machine",
+   "aliases": [
+    "timemachine",
+    "time-machine",
+    "copias de seguridad",
+    "backup",
+    "maquina del tiempo",
+    "Zeitmaschine"
+   ],
+   "apps": [
+    "pulsaros-flashback-machine.desktop",
+    "pulsaros-timemachine.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Spotlight",
+   "aliases": [
+    "spotlight search",
+    "busqueda de spotlight",
+    "launcher"
+   ],
+   "apps": [
+    "pulsaros-search-hub.desktop",
+    "pulsaros-spotlight-launcher.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "System Settings",
+   "aliases": [
+    "System Preferences",
+    "Preferencias del Sistema",
+    "Ajustes del Sistema",
+    "Configuración del Sistema",
+    "Systemeinstellungen",
+    "Réglages Système",
+    "Préférences Système",
+    "Impostazioni di Sistema",
+    "Preferências do Sistema",
+    "Ajustes",
+    "preferences",
+    "settings"
+   ],
+   "apps": [
+    "system-settings.desktop",
+    "org.gnome.Settings.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Activity Monitor",
+   "aliases": [
+    "Monitor de Actividad",
+    "Aktivitätsanzeige",
+    "Moniteur d'activité",
+    "Monitoraggio Attività",
+    "task manager",
+    "administrador de tareas",
+    "procesos",
+    "processes"
+   ],
+   "apps": [
+    "system-monitor.desktop",
+    "gnome-system-monitor.desktop",
+    "org.gnome.SystemMonitor.desktop",
+    "htop.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Calculator",
+   "aliases": [
+    "Calculadora",
+    "Rechner",
+    "Calculatrice",
+    "Calcolatrice"
+   ],
+   "apps": [
+    "calculator.desktop",
+    "org.gnome.Calculator.desktop",
+    "org.kde.kcalc.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "App Store",
+   "aliases": [
+    "appstore",
+    "Tienda de aplicaciones",
+    "tienda",
+    "store",
+    "appinstall"
+   ],
+   "apps": [
+    "es.inled.AppInstall.desktop",
+    "pulsar-store.desktop",
+    "es.inled.PulsarStore.desktop",
+    "org.gnome.Software.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Safari",
+   "aliases": [
+    "navegador",
+    "browser",
+    "web"
+   ],
+   "apps": [
+    "seafari.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Siri",
+   "aliases": [
+    "asistente",
+    "assistant",
+    "voz",
+    "voice assistant"
+   ],
+   "apps": [
+    "sayri.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Terminal",
+   "aliases": [
+    "consola",
+    "shell",
+    "command line",
+    "linea de comandos",
+    "bash",
+    "zsh"
+   ],
+   "apps": [
+    "org.gnome.Terminal.desktop",
+    "com.mitchellh.ghostty.desktop",
+    "org.gnome.Console.desktop",
+    "kitty.desktop",
+    "Alacritty.desktop",
+    "org.wezfurlong.wezterm.desktop",
+    "org.kde.konsole.desktop",
+    "foot.desktop",
+    "xterm.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Disk Utility",
+   "aliases": [
+    "Utilidad de Discos",
+    "Festplattendienstprogramm",
+    "Utilitaire de disque",
+    "Utility Disco",
+    "discos",
+    "disks",
+    "formatear",
+    "format"
+   ],
+   "apps": [
+    "org.gnome.DiskUtility.desktop",
+    "gparted.desktop",
+    "org.kde.partitionmanager.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Preview",
+   "aliases": [
+    "Vista Previa",
+    "Vorschau",
+    "Aperçu",
+    "Anteprima",
+    "pdf",
+    "visor de imagenes",
+    "image viewer",
+    "pdf viewer"
+   ],
+   "apps": [
+    "org.gnome.Loupe.desktop",
+    "org.gnome.Papers.desktop",
+    "org.gnome.Evince.desktop",
+    "org.kde.okular.desktop",
+    "org.kde.gwenview.desktop"
+   ],
+   "kind": "app",
+   "all": true
+  },
+  {
+   "macos_name": "TextEdit",
+   "aliases": [
+    "Editor de texto",
+    "bloc de notas",
+    "notepad",
+    "text editor"
+   ],
+   "apps": [
+    "org.gnome.TextEditor.desktop",
+    "org.gnome.gedit.desktop",
+    "org.kde.kate.desktop",
+    "org.kde.kwrite.desktop",
+    "mousepad.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Notes",
+   "aliases": [
+    "Notas",
+    "Notizen",
+    "Notes"
+   ],
+   "apps": [
+    "org.gnome.Notes.desktop",
+    "org.gnome.gnote.desktop",
+    "md.obsidian.Obsidian.desktop",
+    "net.cozic.joplin_desktop.desktop",
+    "org.kde.knotes.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Reminders",
+   "aliases": [
+    "Recordatorios",
+    "Erinnerungen",
+    "tareas",
+    "tasks",
+    "todo"
+   ],
+   "apps": [
+    "org.gnome.Todo.desktop",
+    "io.github.alainm23.planify.desktop",
+    "org.gnome.Endeavour.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Calendar",
+   "aliases": [
+    "Calendario",
+    "Kalender",
+    "Calendrier",
+    "Calendario"
+   ],
+   "apps": [
+    "org.gnome.Calendar.desktop",
+    "org.kde.korganizer.desktop",
+    "org.kde.merkuro.calendar.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Contacts",
+   "aliases": [
+    "Contactos",
+    "Kontakte",
+    "Contacts",
+    "Rubrica"
+   ],
+   "apps": [
+    "org.gnome.Contacts.desktop",
+    "org.kde.kaddressbook.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Mail",
+   "aliases": [
+    "Correo",
+    "E-Mail",
+    "Courrier",
+    "Posta",
+    "email",
+    "correo electronico"
+   ],
+   "apps": [
+    "org.mozilla.Thunderbird.desktop",
+    "thunderbird.desktop",
+    "org.gnome.Geary.desktop",
+    "org.gnome.Evolution.desktop",
+    "org.kde.kmail2.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Messages",
+   "aliases": [
+    "Mensajes",
+    "Nachrichten",
+    "sms",
+    "chat"
+   ],
+   "apps": [
+    "org.kde.kdeconnect.sms.desktop",
+    "org.gnome.Fractal.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Photos",
+   "aliases": [
+    "Fotos",
+    "Fotografías",
+    "Bilder",
+    "Photos",
+    "galeria",
+    "gallery"
+   ],
+   "apps": [
+    "org.gnome.Shotwell.desktop",
+    "org.kde.digikam.desktop",
+    "org.gnome.Photos.desktop",
+    "org.kde.gwenview.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Music",
+   "aliases": [
+    "Música",
+    "Musik",
+    "Musique",
+    "Musica"
+   ],
+   "apps": [
+    "org.gnome.Rhythmbox3.desktop",
+    "org.gnome.Lollypop.desktop",
+    "org.kde.elisa.desktop",
+    "io.bassi.Amberol.desktop",
+    "org.gnome.Music.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Podcasts",
+   "aliases": [
+    "Podcast"
+   ],
+   "apps": [
+    "org.gnome.Podcasts.desktop",
+    "org.kde.kasts.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Books",
+   "aliases": [
+    "Libros",
+    "Bücher",
+    "Livres",
+    "Libri",
+    "ebooks",
+    "epub"
+   ],
+   "apps": [
+    "calibre-gui.desktop",
+    "com.github.johnfactotum.Foliate.desktop",
+    "org.kde.okular.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Maps",
+   "aliases": [
+    "Mapas",
+    "Karten",
+    "Cartes",
+    "Mappe"
+   ],
+   "apps": [
+    "org.gnome.Maps.desktop",
+    "org.kde.marble.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Weather",
+   "aliases": [
+    "Tiempo",
+    "El tiempo",
+    "Wetter",
+    "Météo",
+    "Meteo",
+    "clima"
+   ],
+   "apps": [
+    "org.gnome.Weather.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Clock",
+   "aliases": [
+    "Reloj",
+    "Uhr",
+    "Horloge",
+    "Orologio",
+    "alarma",
+    "alarm",
+    "timer"
+   ],
+   "apps": [
+    "org.gnome.clocks.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Voice Memos",
+   "aliases": [
+    "Notas de voz",
+    "Sprachmemos",
+    "grabadora",
+    "recorder"
+   ],
+   "apps": [
+    "org.gnome.SoundRecorder.desktop",
+    "org.gnome.Sound-Recorder.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Photo Booth",
+   "aliases": [
+    "camara",
+    "camera",
+    "webcam",
+    "Cheese"
+   ],
+   "apps": [
+    "org.gnome.Snapshot.desktop",
+    "org.gnome.Cheese.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Screenshot",
+   "aliases": [
+    "Captura de pantalla",
+    "Captura",
+    "Bildschirmfoto",
+    "Capture d'écran",
+    "Cattura schermata",
+    "screen capture",
+    "screenshot"
+   ],
+   "apps": [
+    "be.alexandervanhee.gradia.desktop",
+    "org.gnome.Screenshot.desktop",
+    "org.kde.spectacle.desktop",
+    "flameshot.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Keychain Access",
+   "aliases": [
+    "Acceso a Llaveros",
+    "Schlüsselbundverwaltung",
+    "Trousseau d'accès",
+    "llavero",
+    "keychain"
+   ],
+   "apps": [
+    "org.gnome.seahorse.Application.desktop",
+    "org.keepassxc.KeePassXC.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Passwords",
+   "aliases": [
+    "Contraseñas",
+    "Passwörter",
+    "Mots de passe",
+    "password manager",
+    "gestor de contraseñas"
+   ],
+   "apps": [
+    "org.keepassxc.KeePassXC.desktop",
+    "org.gnome.seahorse.Application.desktop",
+    "com.bitwarden.desktop.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Archive Utility",
+   "aliases": [
+    "Utilidad de Archivos",
+    "Archivdienstprogramm",
+    "zip",
+    "unzip",
+    "descomprimir",
+    "comprimir",
+    "extract"
+   ],
+   "apps": [
+    "org.gnome.FileRoller.desktop",
+    "org.kde.ark.desktop",
+    "engrampa.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Console",
+   "aliases": [
+    "logs",
+    "registros",
+    "journal"
+   ],
+   "apps": [
+    "org.gnome.Logs.desktop",
+    "gnome-logs.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Font Book",
+   "aliases": [
+    "Catálogo Tipográfico",
+    "Schriftsammlung",
+    "fuentes",
+    "fonts",
+    "tipografias"
+   ],
+   "apps": [
+    "org.gnome.font-viewer.desktop",
+    "font-manager.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Image Capture",
+   "aliases": [
+    "Captura de Imagen",
+    "Digitalbilder",
+    "scanner",
+    "escaner",
+    "escáner"
+   ],
+   "apps": [
+    "org.gnome.SimpleScan.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Dictionary",
+   "aliases": [
+    "Diccionario",
+    "Wörterbuch",
+    "Dictionnaire",
+    "Dizionario"
+   ],
+   "apps": [
+    "org.gnome.Dictionary.desktop",
+    "goldendict.desktop",
+    "goldendict-ng.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "VoiceOver",
+   "aliases": [
+    "lector de pantalla",
+    "screen reader",
+    "orca"
+   ],
+   "apps": [
+    "orca.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Chess",
+   "aliases": [
+    "Ajedrez",
+    "Schach",
+    "Échecs",
+    "Scacchi"
+   ],
+   "apps": [
+    "org.gnome.Chess.desktop",
+    "gnome-chess.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Digital Color Meter",
+   "aliases": [
+    "Medidor de color digital",
+    "color picker",
+    "cuentagotas",
+    "selector de color"
+   ],
+   "apps": [
+    "com.github.finefindus.eyedropper.desktop",
+    "gcolor3.desktop",
+    "org.kde.kcolorchooser.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Bluetooth File Exchange",
+   "aliases": [
+    "Intercambio de archivos Bluetooth",
+    "bluetooth send",
+    "enviar por bluetooth"
+   ],
+   "apps": [
+    "bluetooth-sendto.desktop",
+    "blueman-manager.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Grapher",
+   "aliases": [
+    "Graficador",
+    "plot",
+    "graficas"
+   ],
+   "apps": [
+    "org.kde.kmplot.desktop",
+    "se.sjoerd.Graphs.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Pages",
+   "aliases": [
+    "word processor",
+    "procesador de texto",
+    "documento"
+   ],
+   "apps": [
+    "libreoffice-writer.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Numbers",
+   "aliases": [
+    "hoja de calculo",
+    "spreadsheet",
+    "tablas"
+   ],
+   "apps": [
+    "libreoffice-calc.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Keynote",
+   "aliases": [
+    "presentaciones",
+    "slides",
+    "presentation",
+    "diapositivas"
+   ],
+   "apps": [
+    "libreoffice-impress.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "iMovie",
+   "aliases": [
+    "editor de video",
+    "video editor"
+   ],
+   "apps": [
+    "org.kde.kdenlive.desktop",
+    "org.pitivi.Pitivi.desktop"
+   ],
+   "kind": "app"
+  },
+  {
+   "macos_name": "Mission Control",
+   "aliases": [
+    "Overview",
+    "Exposé",
+    "Spaces",
+    "escritorios",
+    "workspaces",
+    "Aktivitäten"
+   ],
+   "commands": [
+    "gnome:shell.overview"
+   ],
+   "kind": "feature"
+  },
+  {
+   "macos_name": "Battery",
+   "aliases": [
+    "Energy Saver",
+    "Ahorro de energía",
+    "Batería",
+    "Energiesparer"
+   ],
+   "commands": [
+    "gnome:settings.power"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Wallpaper",
+   "aliases": [
+    "Fondo de pantalla",
+    "Hintergrundbild",
+    "Screen Saver",
+    "Salvapantallas",
+    "Desktop Picture"
+   ],
+   "commands": [
+    "gnome:settings.appearance"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Desktop & Dock",
+   "aliases": [
+    "Escritorio y Dock",
+    "Hot Corners",
+    "Esquinas activas"
+   ],
+   "commands": [
+    "gnome:settings.multitasking"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Privacy & Security",
+   "aliases": [
+    "Privacidad y seguridad",
+    "Datenschutz & Sicherheit",
+    "Confidentialité et sécurité"
+   ],
+   "commands": [
+    "gnome:settings.privacy"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Internet Accounts",
+   "aliases": [
+    "Cuentas de Internet",
+    "Internetaccounts",
+    "Comptes Internet"
+   ],
+   "commands": [
+    "gnome:settings.online-accounts"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Trackpad",
+   "aliases": [
+    "Mouse",
+    "Ratón",
+    "Gestos",
+    "Gestures",
+    "Maus",
+    "Souris"
+   ],
+   "commands": [
+    "gnome:settings.mouse"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Printers & Scanners",
+   "aliases": [
+    "Impresoras y escáneres",
+    "Drucker & Scanner",
+    "Imprimantes et scanners",
+    "impresora"
+   ],
+   "commands": [
+    "gnome:settings.printers"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "ColorSync Utility",
+   "aliases": [
+    "ColorSync",
+    "Calibrador",
+    "calibration"
+   ],
+   "commands": [
+    "gnome:settings.color"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Language & Region",
+   "aliases": [
+    "Idioma y región",
+    "Sprache & Region",
+    "Langue et région"
+   ],
+   "commands": [
+    "gnome:settings.region"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Users & Groups",
+   "aliases": [
+    "Usuarios y grupos",
+    "Benutzer & Gruppen",
+    "Utilisateurs et groupes"
+   ],
+   "commands": [
+    "gnome:settings.users"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "About This Mac",
+   "aliases": [
+    "Acerca de este Mac",
+    "Über diesen Mac",
+    "À propos de ce Mac"
+   ],
+   "commands": [
+    "gnome:settings.about"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "System Information",
+   "aliases": [
+    "Información del Sistema",
+    "Systeminformationen",
+    "Informations système",
+    "hardware"
+   ],
+   "commands": [
+    "gnome:settings.about"
+   ],
+   "kind": "setting"
+  },
+  {
+   "macos_name": "Focus",
+   "aliases": [
+    "Concentración",
+    "No molestar",
+    "Do Not Disturb",
+    "Fokus"
+   ],
+   "commands": [
+    "gnome:settings.notifications"
+   ],
+   "kind": "setting"
+  }
+ ]
+}

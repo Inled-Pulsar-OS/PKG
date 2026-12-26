@@ -123,7 +123,23 @@ impl ResultView {
             .ellipsize(gtk4::pango::EllipsizeMode::End)
             .build();
         title.add_css_class("result-title");
-        text.append(&title);
+        match &row.macos {
+            // "Files   On macOS: Finder": the macOS name sits in the same line, dimmed and smaller.
+            Some(name) => {
+                let line = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
+                line.append(&title);
+                let tag = gtk4::Label::builder()
+                    .label(crate::i18n::fill(crate::i18n::tr("On macOS: {name}"), &[("name", name)]))
+                    .xalign(0.0)
+                    .valign(gtk4::Align::Baseline)
+                    .ellipsize(gtk4::pango::EllipsizeMode::End)
+                    .build();
+                tag.add_css_class("result-macos");
+                line.append(&tag);
+                text.append(&line);
+            }
+            None => text.append(&title),
+        }
         let sub = if row.kind == RowKind::Fallback { String::new() } else { row.subtitle.clone() };
         if !sub.is_empty() && sub != row.title {
             let l = gtk4::Label::builder()

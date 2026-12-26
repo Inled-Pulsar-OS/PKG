@@ -153,6 +153,7 @@ fn app_entry(a: &crate::apps::DesktopApp) -> AppEntry {
         comment: a.comment.clone(),
         icon: a.icon.clone(),
         keywords: a.keywords.split(';').filter(|k| !k.is_empty()).map(String::from).collect(),
+        ..Default::default()
     }
 }
 

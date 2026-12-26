@@ -29,6 +29,12 @@ window.spotlight-window.light .results-list row:hover:not(.section-row) .result-
     color: rgba(0, 0, 0, 0.70) !important;
 }
 
+window.spotlight-window.light .results-list row:selected .result-macos,
+window.spotlight-window.light .results-list row.active-selection .result-macos,
+window.spotlight-window.light .results-list row:hover:not(.section-row) .result-macos {
+    color: rgba(0, 0, 0, 0.52) !important;
+}
+
 window.spotlight-window.light .dialog-card {
     background: transparent;
     background-color: transparent;

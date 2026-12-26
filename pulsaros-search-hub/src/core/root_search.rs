@@ -2,6 +2,7 @@
 use crate::i18n::{fill, tr};
 use std::collections::HashMap;
 
+use super::aliases::{self, AliasDb, MacosInfo};
 use super::commands::Command;
 use super::frecency::Frecency;
 use super::ranker::{self, Indexed};
@@ -45,6 +46,8 @@ pub struct Row {
     /// Show an alert before running (destructive command).
     pub confirm: bool,
     pub actions: Vec<ActionDesc>,
+    /// macOS name(s) of this app or setting ("Finder"), shown dimmed after the title.
+    pub macos: Option<String>,
 }
 
 impl Row {
@@ -62,6 +65,7 @@ impl Row {
             favorite: false,
             confirm: false,
             actions: vec![ActionDesc { id: "open".into(), title: tr("Open"), argv: None }],
+            macos: None,
         }
     }
 }
@@ -81,6 +85,10 @@ pub struct AppEntry {
     pub comment: String,
     pub icon: String,
     pub keywords: Vec<String>,
+    /// macOS names of the app (`Finder`), from the alias index (`aliases::AliasDb::decorate`).
+    pub macos: Vec<String>,
+    /// Words that find the app through its macOS names.
+    pub aliases: Vec<String>,
 }
 
 pub struct Ctx<'a> {
@@ -99,16 +107,28 @@ pub struct Ctx<'a> {
 /// Ranker input for every app and command, built once when either list changes.
 pub struct SearchIndex {
     items: Vec<Indexed>,
+    /// macOS names of the commands that have one (settings panels), by command id.
+    cmd_macos: HashMap<String, MacosInfo>,
 }
 
 impl SearchIndex {
     pub fn new(apps: &[AppEntry], commands: &[Command]) -> Self {
+        Self::with_aliases(apps, commands, aliases::installed())
+    }
+
+    /// Same with an explicit alias index (the installed one in `new`).
+    pub fn with_aliases(apps: &[AppEntry], commands: &[Command], db: &AliasDb) -> Self {
+        let cmd_macos: HashMap<String, MacosInfo> =
+            commands.iter().filter_map(|c| db.command_info(&c.id).map(|i| (c.id.clone(), i.clone()))).collect();
         let items = apps
             .iter()
-            .map(|a| Indexed::new(&a.id, &a.name, &a.keywords))
-            .chain(commands.iter().map(|c| Indexed::new(&c.id, &c.title, &c.keywords)))
+            .map(|a| Indexed::with_aliases(&a.id, &a.name, &a.keywords, &a.aliases))
+            .chain(commands.iter().map(|c| {
+                let terms = cmd_macos.get(&c.id).map(MacosInfo::search_terms).unwrap_or_default();
+                Indexed::with_aliases(&c.id, &c.title, &c.keywords, &terms)
+            }))
             .collect();
-        SearchIndex { items }
+        SearchIndex { items, cmd_macos }
     }
 }
 
@@ -137,7 +157,13 @@ fn app_row(a: &AppEntry, s: &Settings) -> Row {
         favorite: s.is_favorite(&a.id),
         confirm: false,
         actions: actions(s, &a.id, ActionDesc { id: "open".into(), title: tr("Open"), argv: None }),
+        macos: macos_label(&a.macos, &a.name),
     }
+}
+
+/// The macOS names to show next to `title`, without repeating the title itself.
+fn macos_label(names: &[String], title: &str) -> Option<String> {
+    MacosInfo { names: names.to_vec(), aliases: Vec::new() }.label_for(title)
 }
 
 fn cmd_row(c: &Command, ctx: &Ctx) -> Row {
@@ -157,6 +183,7 @@ fn cmd_row(c: &Command, ctx: &Ctx) -> Row {
             &c.id,
             ActionDesc { id: "run".into(), title: tr("Run"), argv: Some(c.argv.clone()) },
         ),
+        macos: None,
     }
 }
 
@@ -185,6 +212,11 @@ impl RootSearch {
             Self::root(ctx, &mut out);
         } else {
             Self::query(q, ctx, index, &mut out);
+        }
+        for row in out.iter_mut().flat_map(|s| s.rows.iter_mut()).filter(|r| r.kind == RowKind::Command) {
+            if let Some(info) = index.cmd_macos.get(&row.id) {
+                row.macos = info.label_for(&row.title);
+            }
         }
         out.retain(|s| !s.rows.is_empty());
         out

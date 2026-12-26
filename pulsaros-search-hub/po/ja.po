@@ -195,7 +195,7 @@ msgid "Apps"
 msgstr "アプリ"
 
 #: src/category.rs:71 src/category.rs:121 src/core/commands.rs:99
-#: src/ui/window/chrome.rs:15 src/ui/window/search.rs:129
+#: src/ui/window/chrome.rs:15 src/ui/window/search.rs:130
 msgid "Files"
 msgstr "ファイル"
 
@@ -237,7 +237,7 @@ msgid "Calc"
 msgstr "計算"
 
 #: src/category.rs:81 src/search_providers.rs:98 src/ui/results/model.rs:53
-#: src/ui/window/search.rs:211
+#: src/ui/window/search.rs:212
 msgid "Web"
 msgstr "Web"
 
@@ -297,18 +297,18 @@ msgstr "Webを検索…"
 msgid "Documents"
 msgstr "書類"
 
-#: src/category.rs:120 src/core/root_search.rs:238 src/search_providers.rs:98
+#: src/category.rs:120 src/core/root_search.rs:270 src/search_providers.rs:98
 #: src/ui/window/views.rs:295 src/ui/window/views.rs:298
 msgid "Results"
 msgstr "結果"
 
 #: src/core/calc_provider.rs:34 src/ui/results/model.rs:50
-#: src/ui/window/search.rs:198
+#: src/ui/window/search.rs:199
 msgid "Calculator"
 msgstr "計算機"
 
 #: src/core/calc_provider.rs:34 src/ui/window/actions.rs:35
-#: src/ui/window/search.rs:137
+#: src/ui/window/search.rs:138
 msgid "Calculator History"
 msgstr "計算履歴"
 
@@ -572,7 +572,7 @@ msgstr "ウインドウ"
 msgid "Search"
 msgstr "検索"
 
-#: src/core/commands.rs:172 src/core/root_search.rs:217
+#: src/core/commands.rs:172 src/core/root_search.rs:249
 #: src/ui/window/chrome.rs:15
 msgid "Applications"
 msgstr "アプリケーション"
@@ -792,54 +792,54 @@ msgstr "{name}を開く"
 msgid "Open {name}: {query}"
 msgstr "{name}を開く: {query}"
 
-#: src/core/root_search.rs:64 src/core/root_search.rs:139
+#: src/core/root_search.rs:67 src/core/root_search.rs:159
 #: src/ui/window/panel.rs:61 src/ui/window/panel.rs:67
 msgid "Open"
 msgstr "開く"
 
-#: src/core/root_search.rs:118
+#: src/core/root_search.rs:138
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
 
-#: src/core/root_search.rs:118
+#: src/core/root_search.rs:138
 msgid "Remove from Favorites"
 msgstr "お気に入りから削除"
 
-#: src/core/root_search.rs:122
+#: src/core/root_search.rs:142
 msgid "Set Alias"
 msgstr "エイリアスを設定"
 
-#: src/core/root_search.rs:123
+#: src/core/root_search.rs:143
 msgid "Disable"
 msgstr "無効にする"
 
-#: src/core/root_search.rs:158 src/ui/window/actions.rs:163
+#: src/core/root_search.rs:184 src/ui/window/actions.rs:163
 #: src/ui/window/panel.rs:55
 msgid "Run"
 msgstr "実行"
 
-#: src/core/root_search.rs:204 src/ui/window/search.rs:185
+#: src/core/root_search.rs:236 src/ui/window/search.rs:186
 msgid "Favorites"
 msgstr "お気に入り"
 
-#: src/core/root_search.rs:205 src/ui/window/search.rs:185
+#: src/core/root_search.rs:237 src/ui/window/search.rs:186
 msgid "Suggestions"
 msgstr "候補"
 
-#: src/core/root_search.rs:207
+#: src/core/root_search.rs:239
 msgid "Commands"
 msgstr "コマンド"
 
-#: src/core/root_search.rs:242 src/ui/window/search.rs:170
+#: src/core/root_search.rs:274 src/ui/window/search.rs:171
 msgid "Search the web"
 msgstr "Webを検索"
 
-#: src/core/root_search.rs:249
+#: src/core/root_search.rs:281
 #, rust-format
 msgid "Use \"{query}\" with {engine}"
 msgstr "{engine}で「{query}」を使用"
 
-#: src/core/root_search.rs:250
+#: src/core/root_search.rs:282
 #, rust-format
 msgid "Search {engine}"
 msgstr "{engine}を検索"
@@ -911,7 +911,7 @@ msgid "Command"
 msgstr "コマンド"
 
 #: src/ui/results/model.rs:49 src/ui/window/chrome.rs:15
-#: src/ui/window/search.rs:191
+#: src/ui/window/search.rs:192
 msgid "Clipboard"
 msgstr "クリップボード"
 
@@ -923,25 +923,29 @@ msgstr "フォルダ"
 msgid "File"
 msgstr "ファイル"
 
-#: src/ui/window.rs:162
+#: src/ui/results/row.rs:132
+msgid "On macOS: {name}"
+msgstr "macOS では: {name}"
+
+#: src/ui/window.rs:163
 #, rust-format
 msgid "Cannot remove {app}: required by other system packages"
 msgstr "{app}を削除できません: 他のシステムパッケージが必要としています"
 
-#: src/ui/window.rs:569
+#: src/ui/window.rs:570
 #, rust-format
 msgid "Could not save settings: {error}"
 msgstr "設定を保存できませんでした: {error}"
 
-#: src/ui/window.rs:764 src/ui/window/panel.rs:162
+#: src/ui/window.rs:765 src/ui/window/panel.rs:162
 msgid "Filter open windows…"
 msgstr "開いているウインドウを絞り込み…"
 
-#: src/ui/window.rs:767 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
+#: src/ui/window.rs:768 src/ui/window/panel.rs:161 src/ui/window/views.rs:341
 msgid "Search snippets…"
 msgstr "スニペットを検索…"
 
-#: src/ui/window.rs:832
+#: src/ui/window.rs:833
 msgid ".. (Parent directory)"
 msgstr ".. （親ディレクトリ）"
 
@@ -1196,11 +1200,11 @@ msgstr "{title}: 完了"
 msgid "{title} failed: {error}"
 msgstr "{title}に失敗しました: {error}"
 
-#: src/ui/window/search.rs:266
+#: src/ui/window/search.rs:267
 msgid "Recent searches"
 msgstr "最近の検索"
 
-#: src/ui/window/search.rs:273
+#: src/ui/window/search.rs:274
 msgid "Search calculator history…"
 msgstr "計算履歴を検索…"
 

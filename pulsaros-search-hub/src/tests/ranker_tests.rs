@@ -102,3 +102,24 @@ fn keyword_exact_beats_title_substring() {
     let items = [it("t", "Xdarkx", &[]), it("k", "Appearance", &["dark"])];
     assert_eq!(order("dark", &items)[0], "k");
 }
+
+#[test]
+fn accents_and_case_do_not_matter() {
+    let items = [it("a", "Configuración", &[]), it("b", "Réglages Système", &[])];
+    assert_eq!(order("configuracion", &items), vec!["a"]);
+    assert_eq!(order("CONFIGURACIÓN", &items), vec!["a"]);
+    assert_eq!(order("reglages systeme", &items), vec!["b"]);
+    assert_eq!(fold("ÁÉÍÓÚ ÑÇ Ü"), "aeiou nc u");
+}
+
+#[test]
+fn macos_names_rank_below_the_title_and_skip_scattered_letters() {
+    let by_title = Indexed::new("t", "Finder Pro", &[]);
+    let by_alias = Indexed::with_aliases("a", "Files", &[], &["Finder".to_string()]);
+    let q = Query::new("finder").unwrap();
+    assert!(score_indexed(&q, &by_title, None) > score_indexed(&q, &by_alias, None));
+    assert!(score_indexed(&q, &by_alias, None).is_some());
+    // "fdr" is a subsequence of "Finder": fine for a title, not for a macOS name.
+    let q = Query::new("fdr").unwrap();
+    assert!(score_indexed(&q, &by_alias, None).is_none());
+}

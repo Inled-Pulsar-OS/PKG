@@ -2,7 +2,7 @@ use super::*;
 use crate::core::commands::builtin;
 
 fn app(id: &str, name: &str, kw: &[&str]) -> AppEntry {
-    AppEntry { id: id.into(), name: name.into(), comment: format!("{name} app"), icon: id.into(), keywords: kw.iter().map(|s| s.to_string()).collect() }
+    AppEntry { id: id.into(), name: name.into(), comment: format!("{name} app"), icon: id.into(), keywords: kw.iter().map(|s| s.to_string()).collect(), ..Default::default() }
 }
 
 struct World {

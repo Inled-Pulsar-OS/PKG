@@ -11,7 +11,7 @@ use crate::core::root_search::{AppEntry, Ctx, Row, RowKind, RootSearch};
 use crate::core::settings::Settings;
 
 fn app(id: &str, name: &str, kw: &[&str]) -> AppEntry {
-    AppEntry { id: id.into(), name: name.into(), comment: String::new(), icon: id.into(), keywords: kw.iter().map(|s| s.to_string()).collect() }
+    AppEntry { id: id.into(), name: name.into(), comment: String::new(), icon: id.into(), keywords: kw.iter().map(|s| s.to_string()).collect(), ..Default::default() }
 }
 
 fn snapshot(query: &str) -> String {
