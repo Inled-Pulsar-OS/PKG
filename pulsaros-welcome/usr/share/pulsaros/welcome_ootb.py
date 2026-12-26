@@ -989,19 +989,16 @@ class OOTBWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app)
         self.set_title(_("Pulsar OS Setup Assistant"))
-        self.set_resizable(False)
 
         if "TEST_MODE" not in os.environ:
+            # Fullscreen must stay resizable and must not pin a default size taken at start-up:
+            # when the guest/monitor mode changes later (VM viewer resize, spice-vdagent, hot-plug)
+            # a fixed size left the window smaller than the screen with black borders around it.
             self.set_decorated(False)
-            display = Gdk.Display.get_default()
-            monitors = display.get_monitors()
-            if monitors and len(monitors) > 0:
-                geo = monitors[0].get_geometry()
-                self.set_default_size(geo.width, geo.height)
-            else:
-                self.set_default_size(1920, 1080)
+            self.set_default_size(1280, 800)
             self.fullscreen()
         else:
+            self.set_resizable(False)
             self.set_default_size(1120, 750)
 
         self.apply_css()
