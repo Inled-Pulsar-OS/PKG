@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=UIKit Gallery
+GenericName=UIKit Component Gallery
+Comment=Every uikit component, live, with the code that makes it
+Exec=uikit-gallery
+StartupWMClass=uikit-gallery
+Icon=uikit-gallery
+Terminal=false
+StartupNotify=true
+Categories=Development;Utility;
+Keywords=uikit;components;widgets;gallery;pulsar;toolkit;

@@ -1,5 +1,7 @@
 # `sidebar`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/sidebar-dark.png"><img alt="sidebar in the UIKit Gallery" src="../images/components/sidebar.png"></picture>
+
 Header: `#include <uikit/widgets/sidebar.hpp>`
 
 ## `SidebarItem` (the builder you use in application code)

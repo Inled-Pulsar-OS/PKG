@@ -1,5 +1,7 @@
 # `scroll_view`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/scroll_view-dark.png"><img alt="scroll_view in the UIKit Gallery" src="../images/components/scroll_view.png"></picture>
+
 Header: `#include <uikit/widgets/scroll_view.hpp>`
 
 ## `ScrollAxes`

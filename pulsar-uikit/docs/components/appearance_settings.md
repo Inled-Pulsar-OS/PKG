@@ -1,5 +1,7 @@
 # `appearance_settings`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/appearance_settings-dark.png"><img alt="appearance_settings in the UIKit Gallery" src="../images/components/appearance_settings.png"></picture>
+
 Header: `#include <uikit/widgets/appearance_settings.hpp>`
 
 ## `AppearancePickerView` (the node)

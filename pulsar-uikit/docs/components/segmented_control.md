@@ -1,5 +1,7 @@
 # `segmented_control`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/segmented_control-dark.png"><img alt="segmented_control in the UIKit Gallery" src="../images/components/segmented_control.png"></picture>
+
 Header: `#include <uikit/widgets/segmented_control.hpp>`
 
 ## `Segment` (the builder you use in application code)

@@ -1,5 +1,7 @@
 # `form`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/form-dark.png"><img alt="form in the UIKit Gallery" src="../images/components/form.png"></picture>
+
 Header: `#include <uikit/widgets/form.hpp>`
 
 ## `FormCardView` (the node)

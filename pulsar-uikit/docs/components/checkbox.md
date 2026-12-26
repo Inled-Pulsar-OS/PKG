@@ -1,5 +1,7 @@
 # `checkbox`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/checkbox-dark.png"><img alt="checkbox in the UIKit Gallery" src="../images/components/checkbox.png"></picture>
+
 Header: `#include <uikit/widgets/checkbox.hpp>`
 
 ## `CheckboxView` (the node)

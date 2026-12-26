@@ -1,5 +1,7 @@
 # `progress_bar`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/progress_bar-dark.png"><img alt="progress_bar in the UIKit Gallery" src="../images/components/progress_bar.png"></picture>
+
 Header: `#include <uikit/widgets/progress_bar.hpp>`
 
 ## `ProgressStyle`

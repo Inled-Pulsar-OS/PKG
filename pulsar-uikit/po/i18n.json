@@ -8,11 +8,13 @@
       "../system-monitor/*.cpp", "../system-monitor/*.hpp",
       "../video-player/*.cpp", "../video-player/*.hpp",
       "../calculator/*.cpp", "../calculator/*.hpp",
-      "../pulsar-ui/*.cpp"
+      "../pulsar-ui/*.cpp",
+      "applications/component_gallery/*.cpp"
     ]}
   ],
   "desktop": [
     "../pulsar-files/data/*.desktop", "../system-settings/data/*.desktop", "../system-monitor/data/*.desktop",
-    "../video-player/data/*.desktop", "../calculator/data/*.desktop"
+    "../video-player/data/*.desktop", "../calculator/data/*.desktop",
+    "applications/component_gallery/data/*.desktop"
   ]
 }

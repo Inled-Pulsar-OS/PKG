@@ -1,5 +1,7 @@
 # `toolbar`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/toolbar-dark.png"><img alt="toolbar in the UIKit Gallery" src="../images/components/toolbar.png"></picture>
+
 Header: `#include <uikit/widgets/toolbar.hpp>`
 
 ## `ToolbarView` (the node)

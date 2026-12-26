@@ -1,5 +1,7 @@
 # `text_field`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/text_field-dark.png"><img alt="text_field in the UIKit Gallery" src="../images/components/text_field.png"></picture>
+
 Header: `#include <uikit/widgets/text_field.hpp>`
 
 ## `TextFieldStyle`

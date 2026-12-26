@@ -1,5 +1,7 @@
 # `split_view`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/split_view-dark.png"><img alt="split_view in the UIKit Gallery" src="../images/components/split_view.png"></picture>
+
 Header: `#include <uikit/widgets/split_view.hpp>`
 
 ## `SplitViewView` (the node)

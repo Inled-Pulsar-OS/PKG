@@ -1,5 +1,7 @@
 # `label`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/label-dark.png"><img alt="label in the UIKit Gallery" src="../images/components/label.png"></picture>
+
 Header: `#include <uikit/widgets/label.hpp>`
 
 ## `LabelColor`

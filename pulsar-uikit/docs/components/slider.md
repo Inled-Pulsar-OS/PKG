@@ -1,5 +1,7 @@
 # `slider`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/slider-dark.png"><img alt="slider in the UIKit Gallery" src="../images/components/slider.png"></picture>
+
 Header: `#include <uikit/widgets/slider.hpp>`
 
 ## `SliderView` (the node)

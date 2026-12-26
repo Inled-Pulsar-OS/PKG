@@ -1,5 +1,7 @@
 # `popover`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/popover-dark.png"><img alt="popover in the UIKit Gallery" src="../images/components/popover.png"></picture>
+
 Header: `#include <uikit/widgets/popover.hpp>`
 
 ## `PopoverView` (the node)

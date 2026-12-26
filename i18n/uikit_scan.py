@@ -79,6 +79,9 @@ def write_pot(files, out, domain):
             s = unesc(m.group(1))
             if s in known and s not in refs:
                 refs.setdefault(s, []).append(f"{rel}:{line(m.start())}")
+    for singular, plural in plurals:  # a plural pair is one entry: do not list its forms again as plain strings
+        refs.pop(singular, None)
+        refs.pop(plural, None)
     lines = ['msgid ""', 'msgstr ""', '"Content-Type: text/plain; charset=UTF-8\\n"', '']
     for s in sorted(refs):
         lines.append("#: " + " ".join(sorted(set(refs[s]))[:4]))

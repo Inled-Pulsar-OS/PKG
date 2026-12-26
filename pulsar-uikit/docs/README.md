@@ -41,7 +41,11 @@ for people who want to **write apps with it**. Every code sample in these pages 
   they create; handles are cheap to copy into callbacks.
 * Everything runs on **one UI thread**. `App::post()` is the only call that is safe from other threads.
 
-Run `uikit-gallery` (built with `-DUIKIT_BUILD_APPS=ON`) to see every component live.
+Run `uikit-gallery` (built with `-DUIKIT_BUILD_APPS=ON`) to see every component live: a page per component with an
+interactive demo, its variants, a plain-language "when to use it" and the C++ snippet (copyable; each snippet is compiled
+by the tests). Headless: `uikit-gallery --page button --screenshot button.png [--appearance dark] [--bare]`;
+`tools/gallery-screenshots.sh` regenerates `docs/images/components/*.png` in a private Xvfb. The snippets live in
+`applications/component_gallery/snippets/`.
 
 ## Licence
 

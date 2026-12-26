@@ -46,7 +46,12 @@ examples = root / 'docs' / 'examples'
 index = []
 for hdr in sorted((root / 'include/uikit/widgets').glob('*.hpp')):
     text = hdr.read_text()
-    parts = [f'# `{hdr.stem}`', '', f'Header: `#include <uikit/widgets/{hdr.name}>`', '']
+    parts = [f'# `{hdr.stem}`', '']
+    # Gallery capture (tools/gallery-screenshots.sh): light, and dark for readers whose browser asks for it.
+    if (root / 'docs' / 'images' / 'components' / f'{hdr.stem}.png').exists():
+        parts += [f'<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/{hdr.stem}-dark.png">'
+                  f'<img alt="{hdr.stem} in the UIKit Gallery" src="../images/components/{hdr.stem}.png"></picture>', '']
+    parts += [f'Header: `#include <uikit/widgets/{hdr.name}>`', '']
     for kind, name, body, prefix in blocks(text):
         d = doc_before(prefix)
         if kind == 'enum class':

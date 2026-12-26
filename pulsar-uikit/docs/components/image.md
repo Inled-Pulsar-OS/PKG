@@ -1,5 +1,7 @@
 # `image`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/image-dark.png"><img alt="image in the UIKit Gallery" src="../images/components/image.png"></picture>
+
 Header: `#include <uikit/widgets/image.hpp>`
 
 ## `ImageData` (the builder you use in application code)

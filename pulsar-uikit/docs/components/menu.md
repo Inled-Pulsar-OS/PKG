@@ -1,5 +1,7 @@
 # `menu`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/menu-dark.png"><img alt="menu in the UIKit Gallery" src="../images/components/menu.png"></picture>
+
 Header: `#include <uikit/widgets/menu.hpp>`
 
 ## `MenuItem` (the builder you use in application code)

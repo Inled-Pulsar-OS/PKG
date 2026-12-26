@@ -1,5 +1,7 @@
 # `button`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/button-dark.png"><img alt="button in the UIKit Gallery" src="../images/components/button.png"></picture>
+
 Header: `#include <uikit/widgets/button.hpp>`
 
 ## `ButtonStyle`

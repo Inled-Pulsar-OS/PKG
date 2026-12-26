@@ -1,5 +1,7 @@
 # `toggle`
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="../images/components/toggle-dark.png"><img alt="toggle in the UIKit Gallery" src="../images/components/toggle.png"></picture>
+
 Header: `#include <uikit/widgets/toggle.hpp>`
 
 ## `BooleanControlView` (the node)
