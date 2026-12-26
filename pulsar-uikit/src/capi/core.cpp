@@ -494,7 +494,10 @@ extern "C" {
 UikitStatus uikit_open_files(UikitWindow* parent, const UikitFileFilter* filters, size_t n, bool multiple, UikitPathsFn done,
                              void* ud, UikitDestroyFn destroy) {
     std::vector<FileFilter> f;
-    if (n > 0 && !filters) return fail(UIKIT_ERR_INVALID_ARGUMENT, "filters is NULL");
+    if (n > 0 && !filters) {
+        if (destroy) destroy(ud);  // the callback is always taken over, even when the call fails
+        return fail(UIKIT_ERR_INVALID_ARGUMENT, "filters is NULL");
+    }
     for (size_t i = 0; i < n; ++i) f.push_back({str(filters[i].name), str(filters[i].pattern)});
     return pickPaths(parent, [&](auto fn, Window* w) { g_app->app->openFiles(f, multiple, std::move(fn), w); }, done, ud, destroy);
 }
