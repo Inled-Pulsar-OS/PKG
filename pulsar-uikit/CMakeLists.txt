@@ -6,6 +6,8 @@ set(UIKIT_IS_TOP_LEVEL ${PROJECT_IS_TOP_LEVEL})
 option(UIKIT_BUILD_APPS "Build the component gallery" ${UIKIT_IS_TOP_LEVEL})
 option(UIKIT_SHARED "Build libuikit as a shared library (apps link it instead of embedding a copy)" ON)
 option(UIKIT_BUILD_TESTS "Build uikit tests" ${UIKIT_IS_TOP_LEVEL})
+option(UIKIT_BUILD_C_API "Build libuikit_c, the stable C API used by the Python and Rust bindings" ON)
+option(UIKIT_BUILD_C_TESTS "Build and register the C API tests (no doctest needed)" ${UIKIT_BUILD_TESTS})
 option(UIKIT_USE_SYSTEM_DEPS "Require system packages for SDL3/FreeType/doctest instead of fetching" OFF)
 option(UIKIT_VULKAN "Build the Vulkan renderer backend (used when the GPU supports it, else OpenGL)" ON)
 option(UIKIT_SANITIZE "Build with AddressSanitizer + UndefinedBehaviorSanitizer" OFF)
@@ -23,7 +25,7 @@ include(UIKitWarnings)
 include(UIKitDependencies)
 include(Embed)
 
-if(UIKIT_BUILD_TESTS)
+if(UIKIT_BUILD_TESTS OR UIKIT_BUILD_C_TESTS)
   enable_testing()
 endif()
 
@@ -37,6 +39,9 @@ endif()
 
 if(UIKIT_BUILD_TESTS)
   add_subdirectory(tests)
+endif()
+if(UIKIT_BUILD_C_API AND UIKIT_BUILD_C_TESTS)
+  add_subdirectory(tests/capi)
 endif()
 
 # Installing a package config only makes sense when our dependencies are themselves installed.

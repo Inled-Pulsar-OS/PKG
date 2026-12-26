@@ -1,0 +1,7 @@
+# Only the C API leaves libuikit_c; nothing of the C++ layer is re-exported.
+{
+  global:
+    uikit_*;
+  local:
+    *;
+};

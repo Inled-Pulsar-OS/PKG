@@ -152,3 +152,13 @@ if(UIKIT_MEDIA)
   target_include_directories(uikit_media PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
   uikit_set_warnings(uikit_media)
 endif()
+
+# The stable C API (and through it the Python and Rust bindings). Needs the shared libuikit.
+if(UIKIT_BUILD_C_API)
+  if(UIKIT_SHARED)
+    add_subdirectory(capi)
+  else()
+    message(STATUS "uikit: the C API needs UIKIT_SHARED=ON, skipping")
+    set(UIKIT_BUILD_C_API OFF PARENT_SCOPE)
+  endif()
+endif()
