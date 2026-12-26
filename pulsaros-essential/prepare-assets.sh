@@ -127,6 +127,24 @@ EOF
 # /etc/systemd/sleep.conf.d/pulsaros-hibernate.conf to pulsaros-hibernate. Shipping them here too made dpkg
 # refuse to upgrade this package ("trying to overwrite ... which is also in package") and pacman abort.
 
+# ==============================================================================
+# pulsar-goa-login: se COMPILA contra las libs de la distro destino (src/pulsar-goa-login.c).
+# El binario precompilado de usr/bin esta enlazado contra Arch (libjpeg.so.8, libicuuc.so.78...) y
+# no arranca en Debian. Si no hay cabeceras de goa-backend se deja el binario precompilado.
+# ==============================================================================
+GOA_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/src/pulsar-goa-login.c"
+if [ -f "$GOA_SRC" ] && command -v pkg-config >/dev/null 2>&1 && pkg-config --exists goa-backend-1.0 gtk4; then
+    echo "🔧 Compilando pulsar-goa-login contra las librerias del sistema..."
+    mkdir -p "$STAGE_DIR/usr/bin"
+    # shellcheck disable=SC2046
+    gcc -O2 -Wall -o "$STAGE_DIR/usr/bin/pulsar-goa-login" "$GOA_SRC" $(pkg-config --cflags --libs goa-backend-1.0 gtk4)
+    chmod 755 "$STAGE_DIR/usr/bin/pulsar-goa-login"
+elif [ "${PULSAR_REQUIRE_GOA_BUILD:-0}" = 1 ]; then
+    echo "ERROR: faltan libgoa-backend-1.0-dev/libgtk-4-dev para compilar pulsar-goa-login" >&2; exit 1
+else
+    echo "⚠️  Sin cabeceras goa-backend: se usa el binario precompilado de pulsar-goa-login"
+fi
+
 # Limpieza
 rm -rf "$TEMP_BUILD"
 echo "✅ Configuración de Pulsar OS Essential preparada en staging."
