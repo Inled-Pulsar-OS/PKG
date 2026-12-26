@@ -23,7 +23,7 @@ Categories=AudioVideo;Player;Video;
 EOF_TOTEM
 
 # Icons across standard resolutions
-for sz in 16x16 24x24 32x32 48x48 64x64 96x96 128x128 256x256 512x512; do
+for sz in 16x16 22x22 24x24 32x32 48x48 64x64 96x96 128x128 256x256 512x512; do
     src="$SCRIPT_DIR/data/icons/${sz}/video-player.png"
     [ -f "$src" ] || continue
     install -Dm644 "$src" "$STAGE_DIR/usr/share/icons/hicolor/${sz}/apps/video-player.png"

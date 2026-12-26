@@ -17,7 +17,7 @@ Packages, commands and app ids carry the new names too (see [Package names](#pac
 | SF Symbols font in the AirPods daemon | removed | The daemon already drew its icons with Nerd Font glyphs. |
 | Lucide (icons of the Pulsar UIKit toolkit) | **Ionicons** (MIT) | Only `pulsar-uikit` and the apps drawn with it (Files, Player, Calculator, System Settings, System Monitor, App Store) use Ionicons. The rest of the interface (menu bar, Control Center, Notification Center, Isle, dock, widgets, PulsarSymbols theme, Recovery, Welcome) keeps its own icons. |
 | Finder | **Files** | Package `pulsar-files`, binary `pulsar-files`, app id `es.inled.pulsar.Files`. The window, menus, cloud drives and settings all say Files. |
-| QuickTime Player | **Player** | Package `video-player`. The `.mov` format is shown as "MOV Video". |
+| QuickTime Player | **Player** | Package `video-player`. The `.mov` format is shown as "MOV Video". Player icon: original artwork by Jaime (see `video-player/NOTICE`). |
 | Mission Control | **Overview** | Extension `overview@pulsar.local`; the workspace and window overview. |
 | MacOS (virtual machine app) | **OS VM** | Package `pulsaros-reims-vgpu`, binary `pulsar-macvm`, app id `es.pulsaros.MacVM`. macOS versions are listed by number ("macOS 26"). |
 | Apple.Tahoe (login theme) | **Pulsar** | Package `pulsaros-sddm`, theme folder `/usr/share/sddm/themes/Pulsar`. Updates move `Current=Apple.Tahoe` to `Current=Pulsar` by themselves. |
@@ -43,4 +43,4 @@ on Arch), so installing it removes the old one in the same step.
 | `pulsaros-spotlight-launcher` (command `pulsaros-spotlight`, extension `pulsaros-spotlight-launcher@inled.es`) | `pulsaros-search-hub` (command `pulsaros-search-hub`, extension `pulsaros-search-hub@inled.es`) | Command `pulsaros-spotlight` still works, so existing keyboard shortcuts keep working. The app moves its settings, history, scripts and caches to the `pulsaros-search-hub` folders on first run. The dock entry and the enabled extension are updated at login. |
 | extension `mission-control-overview@pulsar.local` (inside `pulsaros-gnome`) | `overview@pulsar.local` | The enabled-extensions list is updated at login. |
 | `pulsar-macvm` (app id `es.pulsaros.MacVM`) inside `pulsaros-reims-vgpu` | `pulsar-osvm` (app id `es.pulsaros.OsVM`) | Command `pulsar-macvm` still works. Virtual machines and the engine stay where they are. |
-| icon `quicktime-player` of `video-player` | `video-player` | Same package. |
+| icon `quicktime-player` of `video-player` | `video-player` | Same package. The Player icon (ring and play button on a light squircle) is original artwork by Jaime. |
