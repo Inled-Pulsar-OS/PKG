@@ -1,0 +1,8 @@
+Pulsar OS essential (pulsaros-essential)
+
+Default wallpaper (usr/share/backgrounds/pulsar-os-default.jpeg and pulsar-os-default-blurred.jpeg):
+original artwork "mardepulsaros" by Jaime (Inled Group), created with the help of a generative AI tool
+(credits Jaime w/ generative AI tool). It replaces the previous default wallpaper, which is no longer shipped
+or used as a source. The original file is kept in docs/wallpaper/mardepulsaros-original.jpeg (PKG repo);
+the shipped versions are scaled/re-encoded copies. No third-party licence is known for it.
+Released with the package under GPL-3.0-only.
