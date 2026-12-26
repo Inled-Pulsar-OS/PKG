@@ -2,6 +2,10 @@
 set -e
 case "$1" in configure)
     systemctl enable pulsaros-drivers.service >/dev/null 2>&1 || true
+    systemctl enable pulsaros-apple-acpi.service >/dev/null 2>&1 || true
+    # Apple computers only (it exits at once elsewhere): prepare the wake-from-sleep fix now so the
+    # next reboot already has it, without waiting for the first boot service.
+    /usr/lib/pulsaros-drivers/apple-acpi/pulsaros-apple-acpi apply >/dev/null 2>&1 || true
     ;;
 esac
 exit 0

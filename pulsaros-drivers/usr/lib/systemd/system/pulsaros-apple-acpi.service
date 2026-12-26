@@ -1,0 +1,19 @@
+[Unit]
+Description=Pulsar OS: fix the 30 second wake-from-sleep stall on Apple MacBooks
+Documentation=file:///usr/share/doc/pulsaros-drivers/hardware-apple.md
+ConditionPathExists=/sys/class/dmi/id/sys_vendor
+ConditionPathExists=!/etc/pulsaros-drivers/disabled
+After=local-fs.target
+
+[Service]
+Type=oneshot
+# Reads the firmware tables (a few KB) and exits. It only does something on an Apple computer whose
+# USB 3 controller firmware has the stalling wait loop, and only once: after that the table is
+# already replaced by the override and this is a no-op.
+ExecStart=/usr/lib/pulsaros-drivers/apple-acpi/pulsaros-apple-acpi apply
+Nice=15
+IOSchedulingClass=idle
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

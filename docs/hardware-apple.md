@@ -14,7 +14,7 @@ Test machine only; nothing here needs to be repeated on other Macs except the ca
 | Screen brightness (`acpi_video0`) | works | nothing |
 | Fan and temperatures (`applesmc`) | the SMC controls the fan itself: 1200 rpm idle, 3800 rpm and a 94 C package under a 4 thread load, then it cools down | nothing; `mbpfan` and `thermald` are not needed |
 | Battery and charger (`bq20z451`, UPower) | works | nothing |
-| Suspend and resume (deep, RTC wake after 45 s) | works; Wi-Fi came back with its address | nothing |
+| Suspend and resume (deep) | works; Wi-Fi came back with its address. Without the fix below the screen and keyboard stay dead for 31 s after waking | `pulsaros-drivers` (`pulsaros-apple-acpi`), automatic |
 | SD card reader (`APPLE SD Card Reader`, USB) | present and recognised by the kernel (no card tested) | nothing |
 | Thunderbolt (DSL3510) | the kernel driver is loaded; `bolt` is masked, so Thunderbolt devices need authorisation by hand | not tested |
 | SSD (Samsung, AHCI) | works | nothing |
@@ -49,3 +49,30 @@ over the live Wi-Fi link. See [drivers.md](drivers.md#what-goes-in-the-iso-and-w
 
 The rules also recognise Apple T2 Macs (`106b:1801`, need a special kernel that is not in the repository: listed as `community`) and any Mac by its DMI vendor
 (`apple-hardware`, informational). Macs with Wi-Fi chips supported by `brcmfmac` (for example BCM4350/BCM4364) need only `linux-firmware-broadcom`.
+
+## Waking from sleep took 31 seconds
+
+Measured on the MacBook Air 6,2 with kernel 7.3.10 (deep sleep, `rtcwake -m mem`): the kernel needed 31.2 s from "Waking up from system sleep state S3"
+to the end of the resume, four samples between 31.1 and 31.2 s. The screen backlight and the internal keyboard and trackpad (they sit on the USB 3 controller)
+only came back at the end.
+
+**Cause.** The firmware method `\_SB.PCI0.XHC1._PS0`, which powers the USB 3 controller back up, has a Darwin branch with an empty `While` loop that waits for the
+USB 3 ports to leave the "polling" link state (`P141..P144 == 0x02E0`). Linux enables the Darwin interface on Apple hardware, the ports never leave that state, and
+ACPI gives up after exactly 30 s: `ACPI Error: Aborting method \_SB.PCI0.XHC1._PS0 (AE_AML_LOOP_TIMEOUT)`. The loop is in the table `SSDT3` (`APPLE SDUsbLpt`).
+
+**Fix (automatic, Apple computers only).** `pulsaros-apple-acpi` (service `pulsaros-apple-acpi.service`, also run by the package install script):
+
+1. exits at once unless the DMI vendor is Apple and the firmware has an `SDUsbLpt` SSDT with that exact loop (found by its byte pattern, once);
+2. reads the table the firmware already gave this computer, changes the four constants of the wait condition so it is false at once (same size), raises the OEM revision by one and fixes the checksum. Nothing from Apple is shipped in the package;
+3. writes it as an ACPI table override (`/boot/pulsaros-acpi-override.img`, an uncompressed `newc` cpio with `kernel/firmware/acpi/`), which the kernel loads before the initramfs and which replaces the firmware table;
+4. registers the image in the boot loader: `initrd=` in the `options` of this system's rEFInd entries (the ones whose `root=` matches the running root and that are not `disabled`), or `GRUB_EARLY_INITRD_LINUX_CUSTOM` in GRUB. A `.pulsaros-bak-acpi` copy of each file it edits is kept. `pulsaros-apple-acpi revert` undoes everything; removing the package does it too.
+
+It needs one reboot. Everything else in the firmware is kept, including the Darwin interface (so Thunderbolt power management is not changed, unlike the simpler `acpi_osi=!Darwin`, which also works but disables every Darwin-gated Apple method).
+
+**Result on the same Mac.** Kernel resume 31.2 s to 1.4 s, no AML error, Wi-Fi, Bluetooth, keyboard, trackpad and camera back as before.
+The remaining ~0.4 s each are `i915` and `facetimehd`.
+
+Also: the USB 3 Apple card reader (`05ac:8406`) loses its power in sleep and used to cost 2.6 s of failed reset-resume before disconnecting. The udev rule `91-pulsaros-apple.rules` sets `power/persist=0` for it.
+
+Not verified: other Apple models (the pattern check stops it from touching a table that does not have the loop), Thunderbolt hotplug (no device to test with), a Secure Boot setup
+(table overrides are ignored when the kernel is locked down; the images are not signed).

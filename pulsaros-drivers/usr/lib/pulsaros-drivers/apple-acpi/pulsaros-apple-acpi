@@ -1,0 +1,329 @@
+#!/usr/bin/python3
+"""pulsaros-apple-acpi: removes the 30 second stall when an Apple MacBook wakes from sleep.
+
+Why it stalls
+-------------
+On several MacBooks (verified: MacBookAir6,2) the firmware method \\_SB.PCI0.XHC1._PS0 powers the
+USB 3 controller back up after sleep. Its "Darwin" branch contains a busy loop that waits for the
+USB 3 ports to leave the "polling" link state. Under Linux that never happens, so ACPI gives up after
+exactly 30 seconds (AE_AML_LOOP_TIMEOUT). Everything waits for it: the internal keyboard and
+trackpad hang off that controller, and the screen backlight is only restored at the very end of the
+resume. The machine looks switched off for half a minute.
+
+What this does
+--------------
+It reads the table the firmware already gave this computer (nothing from Apple is shipped in the
+package), changes the four constants of that wait condition so it is false at once, and hands the
+patched table to the kernel as an ACPI table override: a small uncompressed cpio archive loaded
+before the initramfs. The kernel replaces the firmware table with it during early boot.
+Everything else in the firmware, including the Darwin interface used for Thunderbolt, stays as it is.
+
+Usage:  pulsaros-apple-acpi apply | status | revert [--dry-run]
+"""
+import glob
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+
+ROOT = os.environ.get("PULSAROS_APPLE_ACPI_ROOT", "")
+IMG_NAME = "pulsaros-acpi-override.img"
+AML_NAME = "ssdt-pulsaros-apple-xhci.aml"
+BAK_SUFFIX = ".pulsaros-bak-acpi"
+OEM_TABLE_ID = b"SDUsbLpt"
+
+# While (((P141 == 0x02E0) || (P142 == 0x02E0)) || ((P143 == 0x02E0) || (P144 == 0x02E0))) {}
+LOOP = re.compile(
+    rb"\xa2\x24\x91\x91\x93(?P<a>....)\x0b(?P<c1>\xe0)\x02\x93(?P<b>....)\x0b(?P<c2>\xe0)\x02"
+    rb"\x91\x93(?P<c>....)\x0b(?P<c3>\xe0)\x02\x93(?P<d>....)\x0b(?P<c4>\xe0)\x02", re.S)
+LOOP_DONE = re.compile(LOOP.pattern.replace(rb"(?P<c1>\xe0)", rb"(?P<c1>\xe1)").replace(rb"(?P<c2>\xe0)", rb"(?P<c2>\xe1)")
+                       .replace(rb"(?P<c3>\xe0)", rb"(?P<c3>\xe1)").replace(rb"(?P<c4>\xe0)", rb"(?P<c4>\xe1)"), re.S)
+
+DRY = False
+
+
+def p(path):
+    return ROOT + path
+
+
+def log(msg):
+    print("pulsaros-apple-acpi: " + msg, flush=True)
+
+
+def is_apple():
+    try:
+        return open(p("/sys/class/dmi/id/sys_vendor")).read().strip().startswith("Apple")
+    except OSError:
+        return False
+
+
+def read_tables():
+    out = []
+    for f in sorted(glob.glob(p("/sys/firmware/acpi/tables/SSDT*"))):
+        try:
+            out.append((f, open(f, "rb").read()))
+        except OSError:
+            pass
+    return out
+
+
+def checksum_ok(d):
+    return (sum(d) & 0xFF) == 0
+
+
+def classify(tables):
+    """Returns (state, table): 'needed' (stalling firmware table), 'active' (override loaded), or 'none'."""
+    for _f, d in tables:
+        if d[:4] != b"SSDT" or d[16:24] != OEM_TABLE_ID or len(d) != struct.unpack("<I", d[4:8])[0]:
+            continue
+        if len(LOOP.findall(d)) == 1:
+            return "needed", d
+        if len(LOOP_DONE.findall(d)) == 1:
+            return "active", d
+    return "none", None
+
+
+def patch_table(d):
+    """Same-size patch: the wait condition compares with 0x02E1, which a port never reports."""
+    if not checksum_ok(d):
+        raise ValueError("table checksum is wrong before patching")
+    if len(LOOP.findall(d)) != 1:
+        raise ValueError("wait loop not found exactly once")
+    out = bytearray(d)
+    for m in LOOP.finditer(d):
+        for g in ("c1", "c2", "c3", "c4"):
+            out[m.start(g)] = 0xE1
+    rev = struct.unpack("<I", out[24:28])[0]
+    out[24:28] = struct.pack("<I", rev + 1)  # a higher OEM revision wins over the firmware table
+    out[9] = 0
+    out[9] = (-sum(out)) & 0xFF
+    assert checksum_ok(out)
+    return bytes(out)
+
+
+def _newc(ino, mode, name, data=b""):
+    nm = name.encode() + b"\0"
+    hdr = "070701" + "".join("%08X" % v for v in (ino, mode, 0, 0, 1, 0, len(data), 0, 0, 0, 0, len(nm), 0))
+    blob = hdr.encode() + nm
+    blob += b"\0" * (-len(blob) % 4)
+    blob += data
+    blob += b"\0" * (-len(blob) % 4)
+    return blob
+
+
+def build_cpio(aml):
+    """Uncompressed 'newc' archive with kernel/firmware/acpi/<AML_NAME>: the layout Linux expects."""
+    b = _newc(1, 0o040755, "kernel") + _newc(2, 0o040755, "kernel/firmware") + _newc(3, 0o040755, "kernel/firmware/acpi")
+    b += _newc(4, 0o100644, "kernel/firmware/acpi/" + AML_NAME, aml)
+    b += _newc(0, 0, "TRAILER!!!")
+    return b + b"\0" * (-len(b) % 512)
+
+
+def write_atomic(path, data):
+    if DRY:
+        log("would write " + path)
+        return True
+    tmp = path + ".new"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+    return True
+
+
+def backup(path):
+    if not os.path.exists(path + BAK_SUFFIX) and not DRY:
+        shutil.copy2(path, path + BAK_SUFFIX)
+
+
+# ----------------------------------------------------------------------------- rEFInd
+def root_ids():
+    """UUID/PARTUUID strings that identify this computer's root file system in a boot entry."""
+    forced = os.environ.get("PULSAROS_APPLE_ACPI_ROOT_IDS")
+    if forced is not None:
+        return [x for x in forced.split(",") if x]
+    ids = []
+    try:
+        src = subprocess.run(["findmnt", "-no", "SOURCE,UUID", "/"], capture_output=True, text=True, timeout=10).stdout.split()
+        if len(src) >= 2:
+            ids.append(src[1])
+        if src:
+            dev = re.sub(r"\[.*\]$", "", src[0])
+            pu = subprocess.run(["lsblk", "-no", "PARTUUID", dev], capture_output=True, text=True, timeout=10).stdout.strip()
+            if pu:
+                ids.append(pu)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ids
+
+
+def refind_confs():
+    seen = []
+    for pat in ("/boot/efi/EFI/*/refind.conf", "/efi/EFI/*/refind.conf", "/boot/EFI/*/refind.conf"):
+        for f in glob.glob(p(pat)):
+            if f not in seen:
+                seen.append(f)
+    return seen
+
+
+def refind_register(conf, add=True):
+    """Adds/removes 'initrd=<dir of the initramfs>\\pulsaros-acpi-override.img' in the options of
+    every Linux entry. The directory is copied from the entry's own initramfs line, so the path
+    is the one rEFInd already resolves; if /boot does not hold that initramfs we leave the entry alone."""
+    text = open(conf).read()
+    lines = text.split("\n")
+    out, changed = [], False
+    block, start = [], None
+    depth = 0
+
+    def flush(blk):
+        nonlocal changed
+        initrd_dir = None
+        ids = root_ids()
+        ours = bool(ids) and not any(re.match(r"\s*disabled\s*$", ln) for ln in blk) and \
+            any(("root=UUID=" + i in ln or "root=PARTUUID=" + i in ln) for ln in blk for i in ids)
+        if not ours:
+            # not one of this system's entries: never add the token, and take it back out if an
+            # older version of this tool put it there
+            if any(IMG_NAME in ln for ln in blk):
+                changed = True
+                return [re.sub(r"initrd=\S*" + re.escape(IMG_NAME) + r"\s*", "", ln) for ln in blk]
+            return blk
+        for ln in blk:
+            m = re.match(r"\s*initrd\s+(\S+?)[/\\](initramfs-[^/\\\s]+)\s*$", ln)
+            if m and os.path.exists(p("/boot/" + m.group(2))):
+                initrd_dir = m.group(1)
+        res = []
+        for ln in blk:
+            if re.match(r"\s*options\s+\"", ln):
+                if add and initrd_dir is not None and IMG_NAME not in ln and "root=" in ln:
+                    tok = "initrd=" + (initrd_dir + "/" + IMG_NAME).replace("/", "\\")
+                    ln = re.sub(r"(options\s+\")", lambda mm: mm.group(1) + tok + " ", ln, count=1)
+                    changed = True
+                elif not add and IMG_NAME in ln:
+                    ln = re.sub(r"initrd=\S*" + re.escape(IMG_NAME) + r"\s*", "", ln)
+                    changed = True
+            res.append(ln)
+        return res
+
+    for ln in lines:
+        if re.match(r"\s*menuentry\s", ln) and depth == 0:
+            start = len(out)
+            block = [ln]
+            depth = ln.count("{") - ln.count("}")
+            continue
+        if start is not None:
+            block.append(ln)
+            depth += ln.count("{") - ln.count("}")
+            if depth <= 0:
+                out.extend(flush(block))
+                block, start, depth = [], None, 0
+            continue
+        out.append(ln)
+    if start is not None:
+        out.extend(block)
+    new = "\n".join(out)
+    if changed and new != text:
+        if DRY:
+            log(("would update " if add else "would clean ") + conf)
+        else:
+            backup(conf)
+            write_atomic(conf, new.encode())
+            log(("registered in " if add else "removed from ") + conf)
+    return changed
+
+
+# ----------------------------------------------------------------------------- GRUB
+def grub_register(add=True):
+    cfg = p("/etc/default/grub")
+    if not os.path.exists(cfg) or not os.path.exists(p("/boot/grub/grub.cfg")):
+        return False
+    text = open(cfg).read()
+    m = re.search(r'^GRUB_EARLY_INITRD_LINUX_CUSTOM="?([^"\n]*)"?\s*$', text, re.M)
+    cur = m.group(1).split() if m else []
+    want = list(cur)
+    if add and IMG_NAME not in want:
+        want.insert(0, IMG_NAME)
+    if not add:
+        want = [w for w in want if w != IMG_NAME]
+    if want == cur:
+        return False
+    line = 'GRUB_EARLY_INITRD_LINUX_CUSTOM="%s"' % " ".join(want)
+    new = text.replace(m.group(0), line) if m else text.rstrip("\n") + "\n" + line + "\n"
+    if DRY:
+        log("would update /etc/default/grub")
+        return True
+    backup(cfg)
+    write_atomic(cfg, new.encode())
+    for cmd in (["update-grub"], ["grub-mkconfig", "-o", "/boot/grub/grub.cfg"]):
+        if ROOT == "" and shutil.which(cmd[0]):
+            subprocess.run(cmd, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            break
+    log("registered in /etc/default/grub" if add else "removed from /etc/default/grub")
+    return True
+
+
+# ----------------------------------------------------------------------------- commands
+def cmd_status():
+    if not is_apple():
+        print("not an Apple computer: nothing to do")
+        return 0
+    state, _ = classify(read_tables())
+    have_img = os.path.exists(p("/boot/" + IMG_NAME))
+    print("firmware table: " + {"needed": "stalls on wake (override not loaded)", "active": "override loaded",
+                                 "none": "no stalling table (nothing to fix)"}[state])
+    print("override image: " + ("present" if have_img else "absent"))
+    return 0
+
+
+def cmd_apply():
+    if not is_apple():
+        return 0
+    state, table = classify(read_tables())
+    if state == "none":
+        return 0
+    img = p("/boot/" + IMG_NAME)
+    if state == "needed":
+        data = build_cpio(patch_table(table))
+        if not os.path.exists(img) or open(img, "rb").read() != data:
+            write_atomic(img, data)
+            log("override image written to /boot/" + IMG_NAME)
+    elif not os.path.exists(img):
+        log("override is loaded but its image is missing; reinstall the package after the next sleep test")
+        return 0
+    changed = False
+    for conf in refind_confs():
+        changed |= refind_register(conf, True)
+    changed |= bool(grub_register(True))
+    if state == "needed":
+        log("reboot once to apply it" if changed else "the boot menu already has it; reboot once to apply it")
+    return 0
+
+
+def cmd_revert():
+    for conf in refind_confs():
+        refind_register(conf, False)
+    grub_register(False)
+    img = p("/boot/" + IMG_NAME)
+    if os.path.exists(img) and not DRY:
+        os.remove(img)
+    log("reverted; the firmware table is used again after the next reboot")
+    return 0
+
+
+def main(argv):
+    global DRY
+    args = [a for a in argv[1:] if a != "--dry-run"]
+    DRY = "--dry-run" in argv
+    cmd = args[0] if args else "status"
+    try:
+        return {"apply": cmd_apply, "status": cmd_status, "revert": cmd_revert}[cmd]()
+    except KeyError:
+        print(__doc__)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

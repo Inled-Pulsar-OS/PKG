@@ -1,6 +1,14 @@
 post_install() {
     systemctl enable pulsaros-drivers.service >/dev/null 2>&1 || true
+    systemctl enable pulsaros-apple-acpi.service >/dev/null 2>&1 || true
+    /usr/lib/pulsaros-drivers/apple-acpi/pulsaros-apple-acpi apply >/dev/null 2>&1 || true
+}
+post_upgrade() {
+    systemctl enable pulsaros-apple-acpi.service >/dev/null 2>&1 || true
+    /usr/lib/pulsaros-drivers/apple-acpi/pulsaros-apple-acpi apply >/dev/null 2>&1 || true
 }
 pre_remove() {
     systemctl disable pulsaros-drivers.service >/dev/null 2>&1 || true
+    systemctl disable pulsaros-apple-acpi.service >/dev/null 2>&1 || true
+    /usr/lib/pulsaros-drivers/apple-acpi/pulsaros-apple-acpi revert >/dev/null 2>&1 || true
 }

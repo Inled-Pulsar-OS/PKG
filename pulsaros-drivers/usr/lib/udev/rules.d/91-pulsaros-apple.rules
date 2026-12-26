@@ -1,0 +1,5 @@
+# Apple USB 3 card reader (05ac:8406, built into MacBook Air / Pro). It loses its power in sleep
+# and does not come back as the same device: with "persist" on, the kernel spends 2.6 s trying to
+# reset-resume it and then disconnects it anyway. With persist off it is disconnected at once and the
+# kernel registers it again, so the wake is 2 s faster and a mounted card is unmounted in both cases.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="05ac", ATTR{idProduct}=="8406", ATTR{power/persist}="0"
