@@ -137,15 +137,15 @@ msgstr "Арифметические и научные вычисления"
 msgid "calculation;arithmetic;scientific;math;calculadora;"
 msgstr "вычисления;арифметика;научный;математика;calculation;arithmetic;scientific;math;calculadora;"
 
-#: ../finder/data/es.inled.pulsar.Finder.desktop:7
+#: ../pulsar-files/data/es.inled.pulsar.Files.desktop:7
 msgid "File Manager"
 msgstr "Файловый менеджер"
 
-#: ../finder/data/es.inled.pulsar.Finder.desktop:11
+#: ../pulsar-files/data/es.inled.pulsar.Files.desktop:11
 msgid "Browse and manage files"
 msgstr "Просмотр файлов и управление ими"
 
-#: ../finder/data/es.inled.pulsar.Finder.desktop:21
+#: ../pulsar-files/data/es.inled.pulsar.Files.desktop:21
 msgid "files;folders;browser;trash;archivos;carpetas;"
 msgstr "файлы;папки;обзор;корзина;files;folders;browser;trash;archivos;carpetas;"
 
@@ -198,7 +198,7 @@ msgstr "Многоцветный"
 msgid "Appearance"
 msgstr "Оформление"
 
-#: appearance_settings.cpp:269 panels_desktop.cpp:238
+#: appearance_settings.cpp:269 panels_desktop.cpp:252
 msgid "Accent Color"
 msgstr "Цвет выделения"
 
@@ -206,7 +206,7 @@ msgstr "Цвет выделения"
 msgid "Type"
 msgstr "Тип"
 
-#: applications.cpp:185 main.cpp:2182 panels_input.cpp:457
+#: applications.cpp:185 main.cpp:2195 panels_input.cpp:457
 #: panels_system.cpp:546
 msgid "Name"
 msgstr "Имя"
@@ -379,11 +379,11 @@ msgstr "Не удалось разобрать строку Exec для"
 msgid "Program not found:"
 msgstr "Программа не найдена:"
 
-#: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:830 main.cpp:1427
+#: applications.hpp:5 file_panels.cpp:356 file_panels.cpp:830 main.cpp:1440
 msgid "Open With"
 msgstr "Открыть в программе"
 
-#: applications.hpp:5 main.cpp:2269 main.cpp:2337 main.cpp:2441
+#: applications.hpp:5 main.cpp:2282 main.cpp:2350 main.cpp:2454
 msgid "Properties"
 msgstr "Свойства"
 
@@ -419,7 +419,7 @@ msgstr "Папка назначения не существует или нед�
 msgid "Failed to extract:"
 msgstr "Не удалось извлечь:"
 
-#: arrangement.hpp:17 panels_devices.cpp:744
+#: arrangement.hpp:17 panels_devices.cpp:745
 msgid "Identify"
 msgstr "Определить"
 
@@ -427,27 +427,27 @@ msgstr "Определить"
 msgid "Back"
 msgstr "Назад"
 
-#: file_icons.cpp:211 main.cpp:579 main.cpp:2388
+#: file_icons.cpp:211 main.cpp:592 main.cpp:2401
 msgid "Downloads"
 msgstr "Загрузки"
 
-#: file_icons.cpp:212 main.cpp:578 main.cpp:2387
+#: file_icons.cpp:212 main.cpp:591 main.cpp:2400
 msgid "Documents"
 msgstr "Документы"
 
-#: file_icons.cpp:213 main.cpp:577 main.cpp:2386
+#: file_icons.cpp:213 main.cpp:590 main.cpp:2399
 msgid "Desktop"
 msgstr "Рабочий стол"
 
-#: file_icons.cpp:214 main.cpp:580
+#: file_icons.cpp:214 main.cpp:593
 msgid "Pictures"
 msgstr "Изображения"
 
-#: file_icons.cpp:215 main.cpp:581
+#: file_icons.cpp:215 main.cpp:594
 msgid "Music"
 msgstr "Музыка"
 
-#: file_icons.cpp:216 main.cpp:581
+#: file_icons.cpp:216 main.cpp:594
 msgid "Videos"
 msgstr "Видео"
 
@@ -459,23 +459,23 @@ msgstr "Общедоступные"
 msgid "Subtitles"
 msgstr "Субтитры"
 
-#: file_model.cpp:651 main.cpp:2522
+#: file_model.cpp:651 main.cpp:2535
 msgid "tag:"
 msgstr "тег:"
 
-#: file_model.cpp:652 main.cpp:576 main.cpp:2134 views.cpp:1016
+#: file_model.cpp:652 main.cpp:589 main.cpp:2147 views.cpp:1016
 msgid "Recents"
 msgstr "Недавние"
 
-#: file_model.cpp:653 main.cpp:2477
+#: file_model.cpp:653 main.cpp:2490
 msgid "Computer"
 msgstr "Компьютер"
 
-#: file_model.cpp:654 main.cpp:576 main.cpp:2134 main.cpp:2389
+#: file_model.cpp:654 main.cpp:589 main.cpp:2147 main.cpp:2402
 msgid "Home"
 msgstr "Домашняя папка"
 
-#: file_model.cpp:655 main.cpp:2482 panels_kde.cpp:1157
+#: file_model.cpp:655 main.cpp:2495 panels_kde.cpp:1157
 msgid "Trash"
 msgstr "Корзина"
 
@@ -551,7 +551,7 @@ msgstr "Не удаётся найти этот объект. Возможно, 
 msgid "Cannot run"
 msgstr "Не удалось запустить"
 
-#: file_ops.cpp:27 main.cpp:1550 main.cpp:2258 panels.cpp:1058
+#: file_ops.cpp:27 main.cpp:1563 main.cpp:2271 panels.cpp:1058
 msgid "items"
 msgstr "объектов"
 
@@ -715,11 +715,11 @@ msgstr "Объект больше не существует."
 msgid "Permission denied to change permissions."
 msgstr "Нет разрешения на изменение прав доступа."
 
-#: file_panels.cpp:203 main.cpp:1005
+#: file_panels.cpp:203 main.cpp:1018
 msgid "Cannot complete this operation."
 msgstr "Не удаётся выполнить эту операцию."
 
-#: file_panels.cpp:204 main.cpp:1006 main.cpp:1300 main.cpp:1417
+#: file_panels.cpp:204 main.cpp:1019 main.cpp:1313 main.cpp:1430
 msgid "OK"
 msgstr "OK"
 
@@ -743,7 +743,7 @@ msgstr "Не удалось записать выбор в mimeapps.list."
 msgid "Recommended Applications"
 msgstr "Рекомендуемые приложения"
 
-#: file_panels.cpp:281 main.cpp:2466
+#: file_panels.cpp:281 main.cpp:2479
 msgid "Applications"
 msgstr "Приложения"
 
@@ -755,11 +755,11 @@ msgstr "Всегда открывать в этом приложении"
 msgid "No application found to open this item."
 msgstr "Не найдено приложение для открытия этого объекта."
 
-#: file_panels.cpp:408 file_panels.cpp:735 main.cpp:1436 main.cpp:1472
+#: file_panels.cpp:408 file_panels.cpp:735 main.cpp:1449 main.cpp:1485
 msgid "Cancel"
 msgstr "Отменить"
 
-#: file_panels.cpp:412 file_panels.cpp:415 main.cpp:941 main.cpp:2293
+#: file_panels.cpp:412 file_panels.cpp:415 main.cpp:954 main.cpp:2306
 msgid "Open"
 msgstr "Открыть"
 
@@ -803,11 +803,11 @@ msgstr "Запрещено (нажмите, чтобы включить)"
 msgid "Cannot read file permissions."
 msgstr "Не удалось прочитать права доступа к файлу."
 
-#: file_panels.cpp:736 file_panels.cpp:737 file_panels.cpp:784 main.cpp:2338
+#: file_panels.cpp:736 file_panels.cpp:737 file_panels.cpp:784 main.cpp:2351
 msgid "Rename"
 msgstr "Переименовать"
 
-#: file_panels.cpp:803 main.cpp:2182
+#: file_panels.cpp:803 main.cpp:2195
 msgid "Kind"
 msgstr "Тип"
 
@@ -847,7 +847,7 @@ msgstr "Нет"
 msgid "Calculating…"
 msgstr "Вычисление…"
 
-#: file_panels.cpp:833 main.cpp:1114 main.cpp:2182
+#: file_panels.cpp:833 main.cpp:1114 main.cpp:2195
 msgid "Size"
 msgstr "Размер"
 
@@ -924,7 +924,7 @@ msgstr "Назад (Alt+←)"
 msgid "Forward (Alt+→)"
 msgstr "Вперёд (Alt+→)"
 
-#: main.cpp:53 main.cpp:552 main.cpp:733 main.cpp:992
+#: main.cpp:53 main.cpp:552 main.cpp:733 main.cpp:1005
 msgid "Search"
 msgstr "Поиск"
 
@@ -932,11 +932,11 @@ msgstr "Поиск"
 msgid "Internet Accounts"
 msgstr "Учётные записи в интернете"
 
-#: main.cpp:87 main.cpp:2341
+#: main.cpp:87 main.cpp:2354
 msgid "Copy"
 msgstr "Скопировать"
 
-#: main.cpp:88 main.cpp:2258
+#: main.cpp:88 main.cpp:2271
 msgid "Paste"
 msgstr "Вставить"
 
@@ -1272,7 +1272,7 @@ msgstr "Подкачка: вывод"
 msgid "No swap"
 msgstr "Нет подкачки"
 
-#: main.cpp:466 main.cpp:1048
+#: main.cpp:466 main.cpp:1061
 msgid "available"
 msgstr "доступно"
 
@@ -1300,10 +1300,6 @@ msgstr "Медиатека"
 msgid "This file can't be played"
 msgstr "Этот файл невозможно воспроизвести"
 
-#: main.cpp:514
-msgid "Files"
-msgstr "Файлы"
-
 #: main.cpp:521
 msgid "Quit Process (Delete)"
 msgstr "Завершить процесс (Delete)"
@@ -1311,6 +1307,10 @@ msgstr "Завершить процесс (Delete)"
 #: main.cpp:522
 msgid "Inspect Process (Enter)"
 msgstr "Сведения о процессе (Enter)"
+
+#: main.cpp:527
+msgid "Files"
+msgstr "Файлы"
 
 #: main.cpp:527
 msgid "Parent"
@@ -1416,7 +1416,7 @@ msgstr "Проверенная привязка к процессу отсутс
 msgid "Could not safely operate on the target process; no signal was sent"
 msgstr "Не удалось безопасно обратиться к целевому процессу; сигнал не отправлялся"
 
-#: main.cpp:624 panels_desktop.cpp:907 panels_network.cpp:482
+#: main.cpp:624 panels_desktop.cpp:928 panels_network.cpp:482
 #: panels_network.cpp:934
 msgid "Off"
 msgstr "Выкл."
@@ -1489,7 +1489,7 @@ msgstr "Обновлять каждые 5 секунд"
 msgid "Show Kernel Threads"
 msgstr "Показывать потоки ядра"
 
-#: main.cpp:713 main.cpp:2439
+#: main.cpp:713 main.cpp:2452
 msgid "Settings…"
 msgstr "Настройки…"
 
@@ -1533,7 +1533,7 @@ msgstr "Видео, которые вы воспроизводите, появя
 msgid "Add a folder with videos, or open a file. Your Videos folder is included automatically."
 msgstr "Добавьте папку с видео или откройте файл. Папка «Видео» включается автоматически."
 
-#: main.cpp:774 main.cpp:2133
+#: main.cpp:774 main.cpp:2146
 msgid "home"
 msgstr "дом"
 
@@ -1593,21 +1593,17 @@ msgstr "Меню"
 msgid "Video Player"
 msgstr "Видеоплеер"
 
-#: main.cpp:878
+#: main.cpp:891
 msgid "Cancel queued tasks and safely stop operation"
 msgstr "Отменить задачи в очереди и безопасно остановить операцию"
 
-#: main.cpp:881
+#: main.cpp:894
 msgid "Icon size (Ctrl+scroll)"
 msgstr "Размер значков (Ctrl+прокрутка)"
 
-#: main.cpp:889 main.cpp:948
+#: main.cpp:902 main.cpp:961
 msgid "File name:"
 msgstr "Имя файла:"
-
-#: main.cpp:904
-msgid "“%1” already exists. Do you want to replace it?"
-msgstr "«%1» уже существует. Заменить его?"
 
 #: main.cpp:906
 msgid "Movies & audio"
@@ -1617,21 +1613,25 @@ msgstr "Фильмы и аудио"
 msgid "All files"
 msgstr "Все файлы"
 
-#: main.cpp:909
-msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
-msgstr "Файл с таким именем уже существует в этом месте. При замене его текущее содержимое будет перезаписано."
-
-#: main.cpp:912 main.cpp:1656
-msgid "Replace"
-msgstr "Заменить"
+#: main.cpp:917
+msgid "“%1” already exists. Do you want to replace it?"
+msgstr "«%1» уже существует. Заменить его?"
 
 #: main.cpp:921 panels_input.cpp:290
 msgid "Play"
 msgstr "Воспроизвести"
 
+#: main.cpp:922
+msgid "A file with the same name already exists in this location. Replacing it will overwrite its current contents."
+msgstr "Файл с таким именем уже существует в этом месте. При замене его текущее содержимое будет перезаписано."
+
 #: main.cpp:923
 msgid "Play from Beginning"
 msgstr "Воспроизвести сначала"
+
+#: main.cpp:925 main.cpp:1669
+msgid "Replace"
+msgstr "Заменить"
 
 #: main.cpp:930
 msgid "Show in Files"
@@ -1641,63 +1641,63 @@ msgstr "Показать в «Файлах»"
 msgid "Remove from Recently Played"
 msgstr "Удалить из недавно воспроизведённых"
 
-#: main.cpp:941 panels_system.cpp:644
+#: main.cpp:954 panels_system.cpp:644
 msgid "Save"
 msgstr "Сохранить"
 
-#: main.cpp:985
+#: main.cpp:998
 msgid "Back (Alt+Left)"
 msgstr "Назад (Alt+Left)"
 
-#: main.cpp:986
+#: main.cpp:999
 msgid "Forward (Alt+Right)"
 msgstr "Вперёд (Alt+Right)"
 
-#: main.cpp:990
+#: main.cpp:1003
 msgid "View (Ctrl+1, Ctrl+2, Ctrl+3)"
 msgstr "Вид (Ctrl+1, Ctrl+2, Ctrl+3)"
-
-#: main.cpp:991
-msgid "Actions"
-msgstr "Действия"
-
-#: main.cpp:993 views.cpp:688
-msgid "Empty"
-msgstr "Очистить"
-
-#: main.cpp:993
-msgid "Empty Trash (Ctrl+Shift+Delete)"
-msgstr "Очистить Корзину (Ctrl+Shift+Delete)"
-
-#: main.cpp:994 sidebar.cpp:361
-msgid "Eject"
-msgstr "Извлечь"
-
-#: main.cpp:994
-msgid "Eject device (Ctrl+E)"
-msgstr "Извлечь устройство (Ctrl+E)"
 
 #: main.cpp:1004
 msgid " dropped frames"
 msgstr " пропущенных кадров"
 
+#: main.cpp:1004
+msgid "Actions"
+msgstr "Действия"
+
 #: main.cpp:1006
 msgid " lines"
 msgstr " строк"
+
+#: main.cpp:1006 views.cpp:688
+msgid "Empty"
+msgstr "Очистить"
+
+#: main.cpp:1006
+msgid "Empty Trash (Ctrl+Shift+Delete)"
+msgstr "Очистить Корзину (Ctrl+Shift+Delete)"
+
+#: main.cpp:1007 sidebar.cpp:364
+msgid "Eject"
+msgstr "Извлечь"
+
+#: main.cpp:1007
+msgid "Eject device (Ctrl+E)"
+msgstr "Извлечь устройство (Ctrl+E)"
 
 #: main.cpp:1007
 msgid "No subtitles"
 msgstr "Нет субтитров"
 
-#: main.cpp:1039
+#: main.cpp:1052
 msgid "result"
 msgstr "результат"
 
-#: main.cpp:1039
+#: main.cpp:1052
 msgid "results"
 msgstr "результатов"
 
-#: main.cpp:1041
+#: main.cpp:1054
 msgid "items selected"
 msgstr "объектов выбрано"
 
@@ -1705,45 +1705,41 @@ msgstr "объектов выбрано"
 msgid "Video Player Settings"
 msgstr "Настройки видеоплеера"
 
-#: main.cpp:1071
-msgid "Preparing "
-msgstr "Подготовка "
-
-#: main.cpp:1072
-msgid "Copying "
-msgstr "Копирование "
-
-#: main.cpp:1073
-msgid "Committing "
-msgstr "Фиксация "
-
-#: main.cpp:1074
-msgid "Removing source "
-msgstr "Удаление источника "
-
-#: main.cpp:1075
-msgid "Restoring "
-msgstr "Восстановление "
-
-#: main.cpp:1076
-msgid "Processing "
-msgstr "Обработка "
-
-#: main.cpp:1078
-msgid "Safely finishing "
-msgstr "Безопасное завершение "
-
 #: main.cpp:1079
 msgid "Extra Large"
 msgstr "Очень крупные"
 
+#: main.cpp:1084
+msgid "Preparing "
+msgstr "Подготовка "
+
+#: main.cpp:1085
+msgid "Copying "
+msgstr "Копирование "
+
+#: main.cpp:1086
+msgid "Committing "
+msgstr "Фиксация "
+
+#: main.cpp:1087
+msgid "Removing source "
+msgstr "Удаление источника "
+
+#: main.cpp:1088
+msgid "Restoring "
+msgstr "Восстановление "
+
+#: main.cpp:1089
+msgid "Processing "
+msgstr "Обработка "
+
+#: main.cpp:1091
+msgid "Safely finishing "
+msgstr "Безопасное завершение "
+
 #: main.cpp:1093
 msgid "Remove from Library"
 msgstr "Удалить из медиатеки"
-
-#: main.cpp:1101 main.cpp:1357 main.cpp:1948
-msgid "Searching for "
-msgstr "Поиск "
 
 #: main.cpp:1104
 msgid "No folders"
@@ -1781,51 +1777,55 @@ msgstr "Файлы субтитров с тем же именем, что и у 
 msgid "A dark box behind each line"
 msgstr "Тёмная подложка за каждой строкой"
 
-#: main.cpp:1114 panels_desktop.cpp:776
+#: main.cpp:1114 panels_desktop.cpp:797
 msgid "Background"
 msgstr "Фон"
+
+#: main.cpp:1114 main.cpp:1370 main.cpp:1961
+msgid "Searching for "
+msgstr "Поиск "
 
 #: main.cpp:1116
 msgid "Folders are searched for videos, four levels deep."
 msgstr "Видео ищутся в папках на глубину до четырёх уровней."
 
-#: main.cpp:1143 panels_network.cpp:484
+#: main.cpp:1156 panels_network.cpp:484
 msgid "Connecting…"
 msgstr "Подключение…"
 
-#: main.cpp:1144
+#: main.cpp:1157
 msgid "Waiting for the cloud mount to respond."
 msgstr "Ожидание ответа от облачного диска."
 
-#: main.cpp:1146 main.cpp:1440 main.cpp:1476 main.cpp:1489
+#: main.cpp:1159 main.cpp:1453 main.cpp:1489 main.cpp:1502
 msgid "Cannot open"
 msgstr "Не удалось открыть"
 
-#: main.cpp:1147
+#: main.cpp:1160
 msgid "You may not have permission to view its contents."
 msgstr "Возможно, у вас нет разрешения на просмотр его содержимого."
 
-#: main.cpp:1149
+#: main.cpp:1162
 msgid "No results found"
 msgstr "Ничего не найдено"
 
-#: main.cpp:1150
+#: main.cpp:1163
 msgid "No matches found for "
 msgstr "Совпадений не найдено для "
 
-#: main.cpp:1150
+#: main.cpp:1163
 msgid "in"
 msgstr "в"
 
-#: main.cpp:1152
+#: main.cpp:1165
 msgid "No recent files"
 msgstr "Нет недавних файлов"
 
-#: main.cpp:1153
+#: main.cpp:1166
 msgid "Files opened in other applications will appear here."
 msgstr "Файлы, открытые в других приложениях, появятся здесь."
 
-#: main.cpp:1155
+#: main.cpp:1168
 msgid "Trash is empty"
 msgstr "Корзина пуста"
 
@@ -1837,461 +1837,461 @@ msgstr "Нет субтитров — перетащите сюда файл .sr
 msgid "Subtitles off"
 msgstr "Субтитры выключены"
 
-#: main.cpp:1222
+#: main.cpp:1235
 msgid "File operations in progress"
 msgstr "Выполняются файловые операции"
 
-#: main.cpp:1222
+#: main.cpp:1235
 msgid "Waiting for safe completion before closing."
 msgstr "Ожидание безопасного завершения перед закрытием."
 
-#: main.cpp:1223
+#: main.cpp:1236
 msgid "Keep Window Open"
 msgstr "Оставить окно открытым"
 
-#: main.cpp:1224
+#: main.cpp:1237
 msgid "Cancel and Close"
 msgstr "Отменить и закрыть"
 
-#: main.cpp:1299
+#: main.cpp:1312
 msgid "Folder not found."
 msgstr "Папка не найдена."
 
-#: main.cpp:1299
+#: main.cpp:1312
 msgid "does not exist."
 msgstr "не существует."
 
-#: main.cpp:1434 main.cpp:1470
+#: main.cpp:1447 main.cpp:1483
 msgid "is executable, but lacks execute permissions."
 msgstr "является исполняемым, но у него нет разрешения на выполнение."
 
-#: main.cpp:1435 main.cpp:1471
+#: main.cpp:1448 main.cpp:1484
 msgid "For security reasons, Files will not run executable files without execute permissions."
 msgstr "В целях безопасности Files не запускает исполняемые файлы без разрешения на выполнение."
 
-#: main.cpp:1437 main.cpp:1473
+#: main.cpp:1450 main.cpp:1486
 msgid "Make Executable and Open"
 msgstr "Сделать исполняемым и открыть"
 
-#: main.cpp:1512
+#: main.cpp:1525
 msgid "To use this item, please drag it out of the Trash or select Put Back."
 msgstr "Чтобы использовать этот объект, вытащите его из Корзины или выберите «Вернуть»."
 
-#: main.cpp:1512
+#: main.cpp:1525
 msgid "is in the Trash."
 msgstr "находится в Корзине."
 
-#: main.cpp:1549
+#: main.cpp:1562
 msgid "Permanently delete "
 msgstr "Удалить навсегда "
 
-#: main.cpp:1552 main.cpp:1600
+#: main.cpp:1565 main.cpp:1613
 msgid "This action cannot be undone."
 msgstr "Это действие нельзя отменить."
 
-#: main.cpp:1554
+#: main.cpp:1567
 msgid "Delete"
 msgstr "Удалить"
 
-#: main.cpp:1600
+#: main.cpp:1613
 msgid "Are you sure you want to permanently delete items in the Trash?"
 msgstr "Вы действительно хотите окончательно удалить объекты из Корзины?"
 
-#: main.cpp:1602 main.cpp:2251 main.cpp:2451
+#: main.cpp:1615 main.cpp:2264 main.cpp:2464
 msgid "Empty Trash"
 msgstr "Очистить Корзину"
 
-#: main.cpp:1610
+#: main.cpp:1623
 msgid "Cannot copy files"
 msgstr "Не удалось скопировать файлы"
 
-#: main.cpp:1610
+#: main.cpp:1623
 msgid "Failed to write to clipboard, please try again."
 msgstr "Не удалось записать в буфер обмена, повторите попытку."
 
-#: main.cpp:1652
+#: main.cpp:1665
 msgid "Already exists:"
 msgstr "Уже существует:"
 
-#: main.cpp:1653
+#: main.cpp:1666
 msgid "An item with the same name already exists in this location."
 msgstr "Объект с таким именем уже существует в этом месте."
 
-#: main.cpp:1654
+#: main.cpp:1667
 msgid "Apply to all duplicate items."
 msgstr "Применить ко всем повторяющимся объектам."
 
-#: main.cpp:1655
+#: main.cpp:1668
 msgid "Keep Both"
 msgstr "Оставить оба"
 
-#: main.cpp:1664 main.cpp:1673
+#: main.cpp:1677 main.cpp:1686
 msgid "Cannot paste"
 msgstr "Не удалось вставить"
 
-#: main.cpp:1664
+#: main.cpp:1677
 msgid "Clipboard contains no files or folders to paste."
 msgstr "В буфере обмена нет файлов или папок для вставки."
 
-#: main.cpp:1673
+#: main.cpp:1686
 msgid "Source item no longer exists or cannot be accessed: "
 msgstr "Исходный объект больше не существует или недоступен: "
 
-#: main.cpp:1693
+#: main.cpp:1706
 msgid "Cannot update clipboard"
 msgstr "Не удалось обновить буфер обмена"
 
-#: main.cpp:1693
+#: main.cpp:1706
 msgid "File operation finished, but clipboard could not be updated."
 msgstr "Файловая операция завершена, но буфер обмена обновить не удалось."
 
-#: main.cpp:1789 panels_system.cpp:240 panels_system.cpp:262
+#: main.cpp:1802 panels_system.cpp:240 panels_system.cpp:262
 #: panels_system.cpp:473
 msgid "Change…"
 msgstr "Изменить…"
 
-#: main.cpp:2107
+#: main.cpp:2120
 msgid "Cannot open terminal."
 msgstr "Не удалось открыть терминал."
 
-#: main.cpp:2132
+#: main.cpp:2145
 msgid "Files Settings"
 msgstr "Настройки Files"
 
-#: main.cpp:2134
+#: main.cpp:2147
 msgid "Last Visited Folder"
 msgstr "Последняя посещённая папка"
 
-#: main.cpp:2152 panels_desktop.cpp:1136 panels_input.cpp:57 panels_kde.cpp:984
+#: main.cpp:2165 panels_desktop.cpp:1157 panels_input.cpp:57 panels_kde.cpp:984
 msgid "General"
 msgstr "Основные"
 
-#: main.cpp:2152
+#: main.cpp:2165
 msgid "New window opens:"
 msgstr "Новое окно открывает:"
 
-#: main.cpp:2152 main.cpp:2275 main.cpp:2458
+#: main.cpp:2165 main.cpp:2288 main.cpp:2471
 msgid "Show Hidden Files"
 msgstr "Показывать скрытые файлы"
 
-#: main.cpp:2153
+#: main.cpp:2166
 msgid "Keep folders on top"
 msgstr "Папки сверху"
 
-#: main.cpp:2154
+#: main.cpp:2167
 msgid "Show Path Bar"
 msgstr "Показывать строку пути"
 
-#: main.cpp:2154
+#: main.cpp:2167
 msgid "Show Status Bar"
 msgstr "Показывать строку состояния"
 
-#: main.cpp:2154
+#: main.cpp:2167
 msgid "Window"
 msgstr "Окно"
 
-#: main.cpp:2155
+#: main.cpp:2168
 msgid "Settings saved in "
 msgstr "Настройки сохранены в "
 
-#: main.cpp:2182
+#: main.cpp:2195
 msgid "Date Modified"
 msgstr "Дата изменения"
 
-#: main.cpp:2184
+#: main.cpp:2197
 msgid "Sort By: "
 msgstr "Сортировка: "
 
-#: main.cpp:2191
+#: main.cpp:2204
 msgid "Keep Folders on Top"
 msgstr "Папки сверху"
 
-#: main.cpp:2201
+#: main.cpp:2214
 msgid "Columns"
 msgstr "Столбцы"
 
-#: main.cpp:2201 panels_desktop.cpp:875 panels_kde.cpp:697
+#: main.cpp:2214 panels_desktop.cpp:896 panels_kde.cpp:697
 msgid "Icons"
 msgstr "Значки"
 
-#: main.cpp:2201
+#: main.cpp:2214
 msgid "List"
 msgstr "Список"
 
-#: main.cpp:2204
+#: main.cpp:2217
 msgid "View: "
 msgstr "Вид: "
 
-#: main.cpp:2227 panels_printing.cpp:286
+#: main.cpp:2240 panels_printing.cpp:286
 msgid "Default"
 msgstr "По умолчанию"
 
-#: main.cpp:2230
+#: main.cpp:2243
 msgid "Other Application…"
 msgstr "Другое приложение…"
 
-#: main.cpp:2232
+#: main.cpp:2245
 msgid "Always Open With"
 msgstr "Всегда открывать в"
 
-#: main.cpp:2254 main.cpp:2430
+#: main.cpp:2267 main.cpp:2443
 msgid "New Tab"
 msgstr "Новая вкладка"
 
-#: main.cpp:2255 main.cpp:2437
+#: main.cpp:2268 main.cpp:2450
 msgid "New Folder"
 msgstr "Новая папка"
 
-#: main.cpp:2258 main.cpp:2343
+#: main.cpp:2271 main.cpp:2356
 msgid "Paste Item"
 msgstr "Вставить объект"
 
-#: main.cpp:2262 main.cpp:2404 main.cpp:2442
+#: main.cpp:2275 main.cpp:2417 main.cpp:2455
 msgid "Open in Terminal"
 msgstr "Открыть в Терминале"
 
-#: main.cpp:2263 main.cpp:2344
+#: main.cpp:2276 main.cpp:2357
 msgid "Copy Path"
 msgstr "Скопировать путь"
 
-#: main.cpp:2265 main.cpp:2402
+#: main.cpp:2278 main.cpp:2415
 msgid "Add to Sidebar"
 msgstr "Добавить в боковое меню"
 
-#: main.cpp:2268 main.cpp:2336 main.cpp:2440
+#: main.cpp:2281 main.cpp:2349 main.cpp:2453
 msgid "Get Info"
 msgstr "Свойства"
 
-#: main.cpp:2282 main.cpp:2397
+#: main.cpp:2295 main.cpp:2410
 msgid "Scripts"
 msgstr "Скрипты"
 
-#: main.cpp:2300
+#: main.cpp:2313
 msgid "Compress…"
 msgstr "Сжать…"
 
-#: main.cpp:2306
+#: main.cpp:2319
 msgid "Extract Here"
 msgstr "Извлечь сюда"
 
-#: main.cpp:2310
+#: main.cpp:2323
 msgid "Extract to…"
 msgstr "Извлечь в…"
 
-#: main.cpp:2331
+#: main.cpp:2344
 msgid "Put Back"
 msgstr "Вернуть"
 
-#: main.cpp:2333
+#: main.cpp:2346
 msgid "Quick Look"
 msgstr "Быстрый просмотр"
 
-#: main.cpp:2339
+#: main.cpp:2352
 msgid "Duplicate"
 msgstr "Дублировать"
 
-#: main.cpp:2342
+#: main.cpp:2355
 msgid "Cut"
 msgstr "Вырезать"
 
-#: main.cpp:2355 main.cpp:2519
+#: main.cpp:2368 main.cpp:2532
 msgid "Tags"
 msgstr "Теги"
 
-#: main.cpp:2356
+#: main.cpp:2369
 msgid "Share with Flydrop"
 msgstr "Поделиться через FlyDrop"
 
-#: main.cpp:2384
+#: main.cpp:2397
 msgid "Choose Location…"
 msgstr "Выбрать расположение…"
 
-#: main.cpp:2390
+#: main.cpp:2403
 msgid "Move To"
 msgstr "Переместить в"
 
-#: main.cpp:2400
+#: main.cpp:2413
 msgid "Show in Enclosing Folder"
 msgstr "Показать в содержащей папке"
 
-#: main.cpp:2403
+#: main.cpp:2416
 msgid "Open in New Tab"
 msgstr "Открыть в новой вкладке"
 
-#: main.cpp:2407
+#: main.cpp:2420
 msgid "Delete Immediately…"
 msgstr "Удалить немедленно…"
 
-#: main.cpp:2407
+#: main.cpp:2420
 msgid "Move to Trash"
 msgstr "Переместить в Корзину"
 
-#: main.cpp:2431
+#: main.cpp:2444
 msgid "Close Tab"
 msgstr "Закрыть вкладку"
 
-#: main.cpp:2432
+#: main.cpp:2445
 msgid "Hide Tab Bar"
 msgstr "Скрыть панель вкладок"
 
-#: main.cpp:2432
+#: main.cpp:2445
 msgid "Show Tab Bar"
 msgstr "Показать панель вкладок"
 
-#: main.cpp:2438
+#: main.cpp:2451
 msgid "Go to Folder…"
 msgstr "Перейти к папке…"
 
-#: main.cpp:2446
+#: main.cpp:2459
 msgid "Eject "
 msgstr "Извлечь "
 
-#: main.cpp:2464
+#: main.cpp:2477
 msgid "Favorites"
 msgstr "Избранное"
 
-#: main.cpp:2466
+#: main.cpp:2479
 msgid "applications://pulsar"
 msgstr "applications://pulsar"
 
-#: main.cpp:2475
+#: main.cpp:2488
 msgid "Locations"
 msgstr "Места"
 
-#: main.cpp:2494
+#: main.cpp:2507
 msgid "Ejecting…"
 msgstr "Извлечение…"
 
-#: main.cpp:2494 panels_system.cpp:1200 panels_system.cpp:1213
+#: main.cpp:2507 panels_system.cpp:1200 panels_system.cpp:1213
 #: panels_system.cpp:1226
 msgid "Mount"
 msgstr "Подключить"
 
-#: main.cpp:2494
+#: main.cpp:2507
 msgid "Mounting…"
 msgstr "Подключение…"
 
-#: main.cpp:2494 main.cpp:2513
+#: main.cpp:2507 main.cpp:2526
 msgid "Not mounted"
 msgstr "Не подключён"
 
-#: main.cpp:2495
+#: main.cpp:2508
 msgid "Mounted"
 msgstr "Подключён"
 
-#: main.cpp:2495
+#: main.cpp:2508
 msgid "Mounted (Read-Only)"
 msgstr "Подключён (только чтение)"
 
-#: main.cpp:2501
+#: main.cpp:2514
 msgid "External Devices"
 msgstr "Внешние устройства"
 
-#: main.cpp:2505
+#: main.cpp:2518
 msgid "Cloud"
 msgstr "Облако"
 
-#: main.cpp:2517
+#: main.cpp:2530
 msgid "Add Cloud Account…"
 msgstr "Добавить облачную учётную запись…"
 
-#: main.cpp:2517
+#: main.cpp:2530
 msgid "pulsar-cloud://choose"
 msgstr "pulsar-cloud://choose"
 
-#: main.cpp:2580
+#: main.cpp:2593
 msgid "Device disconnected, returned to home"
 msgstr "Устройство отключено, выполнен возврат в домашнюю папку"
 
-#: main.cpp:2584
+#: main.cpp:2597
 msgid "Device is in use"
 msgstr "Устройство используется"
 
-#: main.cpp:2584
+#: main.cpp:2597
 msgid "Please wait for file operations to complete before ejecting."
 msgstr "Дождитесь завершения файловых операций перед извлечением."
 
-#: main.cpp:2599
+#: main.cpp:2612
 msgid "Ejecting "
 msgstr "Извлечение "
 
-#: main.cpp:2606
+#: main.cpp:2619
 msgid "Eject failed"
 msgstr "Не удалось извлечь"
 
-#: main.cpp:2606
+#: main.cpp:2619
 msgid "was safely ejected and can be removed."
 msgstr "безопасно извлечено, его можно отключить."
 
-#: main.cpp:2606
+#: main.cpp:2619
 msgid "was unmounted and can be removed."
 msgstr "отключено от системы, его можно извлечь."
 
-#: main.cpp:2607
+#: main.cpp:2620
 msgid "Cannot eject"
 msgstr "Не удалось извлечь"
 
-#: main.cpp:2625
+#: main.cpp:2638
 msgid "Unmounting "
 msgstr "Отключение "
 
-#: main.cpp:2638
+#: main.cpp:2651
 msgid "was unmounted."
 msgstr "отключено."
 
-#: main.cpp:2640
+#: main.cpp:2653
 msgid "Unmount failed"
 msgstr "Не удалось отключить"
 
-#: main.cpp:2641
+#: main.cpp:2654
 msgid "Cannot unmount"
 msgstr "Не удаётся отключить"
 
-#: main.cpp:2641
+#: main.cpp:2654
 msgid "The mount is still in use."
 msgstr "Том всё ещё используется."
 
-#: main.cpp:2680
+#: main.cpp:2693
 msgid "Remove Account “%1”?"
 msgstr "Удалить учётную запись «%1»?"
 
-#: main.cpp:2683
+#: main.cpp:2696
 msgid "Unmount"
 msgstr "Отключить"
 
-#: main.cpp:2685
+#: main.cpp:2698
 msgid "Remove Account…"
 msgstr "Удалить учётную запись…"
 
-#: main.cpp:2689
+#: main.cpp:2702
 msgid "The account and its saved credentials will be removed from this computer. Files stored in the cloud are not deleted."
 msgstr "Учётная запись и сохранённые учётные данные будут удалены с этого компьютера. Файлы, хранящиеся в облаке, не удаляются."
 
-#: main.cpp:2692 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
+#: main.cpp:2705 panels_input.cpp:429 panels_input.cpp:533 panels_kde.cpp:270
 msgid "Remove"
 msgstr "Удалить"
 
-#: main.cpp:2713 sidebar.cpp:362
+#: main.cpp:2726 sidebar.cpp:365
 msgid "Remove from Sidebar"
 msgstr "Удалить из бокового меню"
 
-#: main.cpp:2755 main.cpp:2777
+#: main.cpp:2768 main.cpp:2790
 msgid "Mounting "
 msgstr "Подключение "
 
-#: main.cpp:2763 main.cpp:2786
+#: main.cpp:2776 main.cpp:2799
 msgid "Cannot mount"
 msgstr "Не удалось подключить"
 
-#: main.cpp:2763 main.cpp:2785
+#: main.cpp:2776 main.cpp:2798
 msgid "Mount failed"
 msgstr "Не удалось подключить"
 
-#: main.cpp:2792
+#: main.cpp:2805
 msgid "mounted"
 msgstr "подключено"
 
-#: main.cpp:3107
+#: main.cpp:3120
 msgid "Cannot change permissions."
 msgstr "Невозможно изменить права доступа."
 
@@ -2315,19 +2315,15 @@ msgstr "Звук"
 msgid "Accessibility"
 msgstr "Универсальный доступ"
 
-#: panels.cpp:36 panels_desktop.cpp:1099
+#: panels.cpp:36 panels_desktop.cpp:1120
 msgid "Isle"
 msgstr "Isle"
-
-#: panels.cpp:37 panels_circle.cpp:92
-msgid "Circle to Search"
-msgstr "Circle to Search"
 
 #: panels.cpp:38
 msgid "Displays"
 msgstr "Дисплеи"
 
-#: panels.cpp:39 panels_devices.cpp:1763
+#: panels.cpp:39 panels_devices.cpp:1764
 msgid "Battery"
 msgstr "Аккумулятор"
 
@@ -2343,23 +2339,23 @@ msgstr "Клавиатура"
 msgid "Mouse & Touchpad"
 msgstr "Мышь и трекпад"
 
-#: panels.cpp:48 panels_desktop.cpp:1334
+#: panels.cpp:49 panels_desktop.cpp:1355
 msgid "Sayri"
 msgstr "Sayri"
 
-#: panels.cpp:50 panels_system.cpp:366 panels_system.cpp:375
+#: panels.cpp:51 panels_system.cpp:366 panels_system.cpp:375
 msgid "Date & Time"
 msgstr "Дата и время"
 
-#: panels.cpp:52
+#: panels.cpp:53
 msgid "Default Apps"
 msgstr "Приложения по умолчанию"
 
-#: panels.cpp:53
+#: panels.cpp:54
 msgid "Inled Account"
 msgstr "Учётная запись Inled"
 
-#: panels.cpp:54
+#: panels.cpp:55
 msgid "Login Items"
 msgstr "Объекты входа"
 
@@ -2439,1600 +2435,1684 @@ msgstr "Установите языковые данные Tesseract (tesseract-
 msgid "The text in the selection is read with every language that is on."
 msgstr "Текст выделенной области читается на всех включённых языках."
 
+#: panels_circle.cpp:92
+#, fuzzy
+#| msgid "Circle to Search"
+msgid "Draw to Search"
+msgstr "Circle to Search"
+
 #: panels_circle.cpp:93
 msgid "Select anything on the screen to search it or copy its text"
 msgstr "Выберите на экране что угодно, чтобы найти это или скопировать текст"
 
 #: panels_circle.cpp:94
-msgid "Shake to search"
-msgstr "Встряхнуть для поиска"
+#, fuzzy
+#| msgid "Circle to Search"
+msgid "Draw circles to search"
+msgstr "Circle to Search"
 
 #: panels_circle.cpp:95
-msgid "Shake the pointer quickly to open the search overlay"
+#, fuzzy
+#| msgid "Shake the pointer quickly to open the search overlay"
+msgid "Draw circles with the pointer several times in a row to open the search overlay"
 msgstr "Быстро встряхните указатель, чтобы открыть панель поиска"
 
 #: panels_circle.cpp:96
+msgid "Circles needed"
+msgstr ""
+
+#: panels_circle.cpp:97
+msgid "More circles in a row mean fewer accidental openings"
+msgstr ""
+
+#: panels_circle.cpp:98
+#, fuzzy
+#| msgid "Toggle Fullscreen"
+msgid "Ignore in full screen"
+msgstr "Переключить полноэкранный режим"
+
+#: panels_circle.cpp:99
+msgid "Do not open the overlay over a game or a video in full screen"
+msgstr ""
+
+#: panels_circle.cpp:102
+msgid "Shake to find the cursor"
+msgstr ""
+
+#: panels_circle.cpp:103
+#, fuzzy
+#| msgid "Shake the pointer quickly to open the search overlay"
+msgid "Shake the pointer quickly and the cursor grows for a moment"
+msgstr "Быстро встряхните указатель, чтобы открыть панель поиска"
+
+#: panels_circle.cpp:104
 msgid "Shake sensitivity"
 msgstr "Чувствительность встряхивания"
 
-#: panels_circle.cpp:97
-msgid "Higher values open it with a smaller movement"
+#: panels_circle.cpp:105
+#, fuzzy
+#| msgid "Higher values open it with a smaller movement"
+msgid "Higher values react to a smaller movement"
 msgstr "Чем выше значение, тем меньшее движение её открывает"
 
-#: panels_circle.cpp:98
-msgid "Ignore shakes with an external mouse"
-msgstr "Игнорировать встряхивание внешней мышью"
+#: panels_circle.cpp:106
+#, fuzzy
+#| msgid "Cursor Size"
+msgid "Cursor size"
+msgstr "Размер курсора"
 
-#: panels_circle.cpp:99
-msgid "Avoids opening it by accident when you are not using a touchpad"
-msgstr "Исключает случайное открытие, когда вы не используете тачпад"
+#: panels_circle.cpp:112
+#, fuzzy
+#| msgid "The pointer grows while you shake it"
+msgid "How much bigger the cursor gets while you shake it"
+msgstr "Указатель увеличивается, пока вы его встряхиваете"
 
-#: panels_circle.cpp:102
+#: panels_circle.cpp:115
 msgid "Search engine"
 msgstr "Поисковая система"
 
-#: panels_circle.cpp:103 panels_system.cpp:1095
+#: panels_circle.cpp:116 panels_system.cpp:1095
 msgid "Google"
 msgstr "Google"
 
-#: panels_circle.cpp:104
+#: panels_circle.cpp:117
 msgid "Used to look up the text you recognise"
 msgstr "Используется для поиска распознанного текста"
 
-#: panels_circle.cpp:105
+#: panels_circle.cpp:118
 msgid "Google Lens button"
 msgstr "Кнопка Google Lens"
 
-#: panels_circle.cpp:106
+#: panels_circle.cpp:119
 msgid "Show the button that searches the selected image with Google Lens"
 msgstr "Показывает кнопку поиска выбранного изображения через Google Lens"
 
-#: panels_circle.cpp:107
+#: panels_circle.cpp:120
 msgid "QR code button"
 msgstr "Кнопка QR-кодов"
 
-#: panels_circle.cpp:108
+#: panels_circle.cpp:121
 msgid "Show the button that reads QR codes in the selection"
 msgstr "Показывает кнопку чтения QR-кодов в выделенной области"
 
-#: panels_circle.cpp:109
+#: panels_circle.cpp:122
 msgid "Close after copying text"
 msgstr "Закрывать после копирования текста"
 
-#: panels_circle.cpp:110
+#: panels_circle.cpp:123
 msgid "Leave the overlay as soon as the text is copied"
 msgstr "Выходит из панели сразу после копирования текста"
 
-#: panels_circle.cpp:113
+#: panels_circle.cpp:126
 msgid "Highlight text"
 msgstr "Выделять текст"
 
-#: panels_circle.cpp:114
+#: panels_circle.cpp:127
 msgid "Recognise the text on the screen and highlight it"
 msgstr "Распознаёт текст на экране и выделяет его"
 
-#: panels_circle.cpp:115
+#: panels_circle.cpp:128
 msgid "Minimum confidence"
 msgstr "Минимальная уверенность"
 
-#: panels_circle.cpp:117
+#: panels_circle.cpp:130
 msgid "Text recognised with less certainty than this is ignored"
 msgstr "Текст, распознанный с меньшей уверенностью, игнорируется"
 
-#: panels_circle.cpp:118
+#: panels_circle.cpp:131
 msgid "Maximum image size"
 msgstr "Максимальный размер изображения"
 
-#: panels_circle.cpp:120
+#: panels_circle.cpp:133
 msgid "Larger selections are scaled down: faster, but less exact"
 msgstr "Большие области уменьшаются: быстрее, но менее точно"
 
-#: panels_circle.cpp:123
+#: panels_circle.cpp:136
 msgid "Padding"
 msgstr "Отступ"
 
-#: panels_circle.cpp:125
+#: panels_circle.cpp:138
 msgid "Corner radius"
 msgstr "Радиус углов"
 
-#: panels_circle.cpp:127
+#: panels_circle.cpp:140
 msgid "Border width"
 msgstr "Толщина границы"
 
-#: panels_circle.cpp:133
+#: panels_circle.cpp:146
 msgid "Shadow"
 msgstr "Тень"
 
-#: panels_circle.cpp:135 panels_desktop.cpp:1048 panels_desktop.cpp:1095
+#: panels_circle.cpp:148 panels_desktop.cpp:1069 panels_desktop.cpp:1116
 #: panels_system.cpp:650
 msgid "Configure…"
 msgstr "Настроить…"
 
-#: panels_circle.cpp:137
+#: panels_circle.cpp:150
 msgid "Fill and border colors are in the extension's preferences"
 msgstr "Цвета заливки и границы находятся в настройках расширения"
 
-#: panels_circle.cpp:137
+#: panels_circle.cpp:150
 msgid "Highlight colors"
 msgstr "Цвета выделения"
 
-#: panels_circle.cpp:139
+#: panels_circle.cpp:152
+msgid "Find the cursor"
+msgstr ""
+
+#: panels_circle.cpp:152
 msgid "Text recognition"
 msgstr "Распознавание текста"
 
-#: panels_circle.cpp:140
+#: panels_circle.cpp:153
 msgid "Highlight"
 msgstr "Выделение"
 
-#: panels_desktop.cpp:85
+#: panels_desktop.cpp:87
 msgid "Teal"
 msgstr "Бирюзовый"
 
-#: panels_desktop.cpp:88
+#: panels_desktop.cpp:90
 msgid "Pink"
 msgstr "Розовый"
 
-#: panels_desktop.cpp:89
+#: panels_desktop.cpp:91
 msgid "Slate"
 msgstr "Графитовый"
 
-#: panels_desktop.cpp:110
+#: panels_desktop.cpp:113
 msgid "Graphite"
 msgstr "Графитовый"
 
-#: panels_desktop.cpp:139
+#: panels_desktop.cpp:143
 msgid "Drawing the icons…"
 msgstr "Рисование значков…"
 
-#: panels_desktop.cpp:170
+#: panels_desktop.cpp:178
 msgid "Icons ready."
 msgstr "Значки готовы."
 
-#: panels_desktop.cpp:170
-msgid "The tinted icons could not be generated."
-msgstr "Не удалось создать тонированные значки."
+#: panels_desktop.cpp:178
+msgid "The icons could not be generated."
+msgstr "Не удалось создать значки."
 
-#: panels_desktop.cpp:291
+#: panels_desktop.cpp:305
 msgid "Tint"
 msgstr "Оттенок"
 
-#: panels_desktop.cpp:293
+#: panels_desktop.cpp:307
 msgid "Dark"
 msgstr "Тёмный"
 
-#: panels_desktop.cpp:293
+#: panels_desktop.cpp:307
 msgid "Light"
 msgstr "Светлый"
 
-#: panels_desktop.cpp:298
-msgid "Tinted icon appearance"
-msgstr "Вид тонированных значков"
+#: panels_desktop.cpp:312
+msgid "Icon appearance"
+msgstr "Вид значков"
 
-#: panels_desktop.cpp:306
+#: panels_desktop.cpp:320
 msgid "Tint intensity"
 msgstr "Интенсивность оттенка"
 
-#: panels_desktop.cpp:338
+#: panels_desktop.cpp:359
 msgid "Icon & widget style"
 msgstr "Стиль значков и виджетов"
 
-#: panels_desktop.cpp:345 panels_kde.cpp:474
+#: panels_desktop.cpp:366 panels_kde.cpp:474
 msgid "Style"
 msgstr "Стиль"
 
-#: panels_desktop.cpp:624 panels_kde.cpp:590
+#: panels_desktop.cpp:645 panels_kde.cpp:590
 msgid "Add Picture…"
 msgstr "Добавить изображение…"
 
-#: panels_desktop.cpp:626
+#: panels_desktop.cpp:647
 msgid "Images"
 msgstr "Изображения"
 
-#: panels_desktop.cpp:655
+#: panels_desktop.cpp:676
 msgid "Add Video…"
 msgstr "Добавить видео…"
 
-#: panels_desktop.cpp:662
+#: panels_desktop.cpp:683
 msgid "Preparing the video…"
 msgstr "Подготовка видео…"
 
-#: panels_desktop.cpp:672
+#: panels_desktop.cpp:693
 msgid "The video could not be added."
 msgstr "Не удалось добавить видео."
 
-#: panels_desktop.cpp:694
+#: panels_desktop.cpp:715
 msgid "Picture Position"
 msgstr "Положение изображения"
 
-#: panels_desktop.cpp:695
+#: panels_desktop.cpp:716
 msgid "Centered"
 msgstr "По центру"
 
-#: panels_desktop.cpp:695
+#: panels_desktop.cpp:716
 msgid "Scaled"
 msgstr "Масштабировано"
 
-#: panels_desktop.cpp:695 panels_input.cpp:695 panels_kde.cpp:1092
+#: panels_desktop.cpp:716 panels_input.cpp:695 panels_kde.cpp:1092
 msgid "Zoom"
 msgstr "Увеличение"
 
-#: panels_desktop.cpp:696
+#: panels_desktop.cpp:717
 msgid "Spanned"
 msgstr "Растянуто на все экраны"
 
-#: panels_desktop.cpp:696
+#: panels_desktop.cpp:717
 msgid "Stretched"
 msgstr "Растянуто"
 
-#: panels_desktop.cpp:696 panels_kde.cpp:616
+#: panels_desktop.cpp:717 panels_kde.cpp:616
 msgid "Wallpaper"
 msgstr "Обои"
 
-#: panels_desktop.cpp:698
+#: panels_desktop.cpp:719
 msgid "Download Collection…"
 msgstr "Загрузить коллекцию…"
 
-#: panels_desktop.cpp:705
+#: panels_desktop.cpp:726
 msgid "Starting download…"
 msgstr "Начало загрузки…"
 
-#: panels_desktop.cpp:711
+#: panels_desktop.cpp:732
 msgid "Failed to start downloader"
 msgstr "Не удалось запустить загрузчик"
 
-#: panels_desktop.cpp:724
+#: panels_desktop.cpp:745
 msgid "Can't reach the wallpaper repository. Check your connection."
 msgstr "Не удаётся подключиться к репозиторию обоев. Проверьте соединение."
 
-#: panels_desktop.cpp:726
+#: panels_desktop.cpp:747
 msgid "The wallpaper repository is empty."
 msgstr "Репозиторий обоев пуст."
 
-#: panels_desktop.cpp:728
+#: panels_desktop.cpp:749
 msgid "Administrator permission is needed to install the wallpapers."
 msgstr "Для установки обоев нужны права администратора."
 
-#: panels_desktop.cpp:730 panels_desktop.cpp:763
+#: panels_desktop.cpp:751 panels_desktop.cpp:784
 msgid "The wallpapers could not be downloaded."
 msgstr "Не удалось загрузить обои."
 
-#: panels_desktop.cpp:735
+#: panels_desktop.cpp:756
 msgid "%d wallpapers failed to download. Try again."
 msgstr "Не удалось загрузить обои: %d. Повторите попытку."
 
-#: panels_desktop.cpp:737
+#: panels_desktop.cpp:758
 msgid "Everything is already up to date."
 msgstr "Всё уже обновлено."
 
-#: panels_desktop.cpp:739
+#: panels_desktop.cpp:760
 msgid "Done: %d new, %d updated."
 msgstr "Готово: новых — %d, обновлено — %d."
 
-#: panels_desktop.cpp:762
+#: panels_desktop.cpp:783
 msgid "Download completed!"
 msgstr "Загрузка завершена!"
 
-#: panels_desktop.cpp:772
+#: panels_desktop.cpp:793
 msgid "macOS Wallpaper Collection"
 msgstr "Коллекция обоев macOS"
 
-#: panels_desktop.cpp:773
+#: panels_desktop.cpp:794
 msgid "Downloads every wallpaper in the collection and replaces the ones that changed"
 msgstr "Загружает все обои коллекции и заменяет изменившиеся"
 
-#: panels_desktop.cpp:815
+#: panels_desktop.cpp:836
 msgid "Search Fonts"
 msgstr "Поиск шрифтов"
 
-#: panels_desktop.cpp:851 panels_kde.cpp:664
+#: panels_desktop.cpp:872 panels_kde.cpp:664
 msgid "Fonts"
 msgstr "Шрифты"
 
-#: panels_desktop.cpp:852
+#: panels_desktop.cpp:873
 msgid "Interface Text"
 msgstr "Текст интерфейса"
 
-#: panels_desktop.cpp:853
+#: panels_desktop.cpp:874
 msgid "Document Text"
 msgstr "Текст документов"
 
-#: panels_desktop.cpp:854
+#: panels_desktop.cpp:875
 msgid "Monospace Text"
 msgstr "Моноширинный текст"
 
-#: panels_desktop.cpp:855
+#: panels_desktop.cpp:876
 msgid "Scaling Factor"
 msgstr "Коэффициент масштабирования"
 
-#: panels_desktop.cpp:856 panels_kde.cpp:672
+#: panels_desktop.cpp:877 panels_kde.cpp:672
 msgid "Hinting"
 msgstr "Хинтинг"
 
-#: panels_desktop.cpp:857
+#: panels_desktop.cpp:878
 msgid "Full"
 msgstr "Полный"
 
-#: panels_desktop.cpp:857
+#: panels_desktop.cpp:878
 msgid "Medium"
 msgstr "Средний"
 
-#: panels_desktop.cpp:857
+#: panels_desktop.cpp:878
 msgid "Slight"
 msgstr "Слабый"
 
-#: panels_desktop.cpp:858
+#: panels_desktop.cpp:879
 msgid "Antialiasing"
 msgstr "Сглаживание"
 
-#: panels_desktop.cpp:859
+#: panels_desktop.cpp:880
 msgid "Standard (Grayscale)"
 msgstr "Стандартное (оттенки серого)"
 
-#: panels_desktop.cpp:859
+#: panels_desktop.cpp:880
 msgid "Subpixel (LCD screens)"
 msgstr "Субпиксельное (ЖК-экраны)"
 
-#: panels_desktop.cpp:871 panels_kde.cpp:705
+#: panels_desktop.cpp:892 panels_kde.cpp:705
 msgid "Cursor"
 msgstr "Курсор"
 
-#: panels_desktop.cpp:872 panels_input.cpp:59 panels_input.cpp:689
+#: panels_desktop.cpp:893 panels_input.cpp:59 panels_input.cpp:689
 #: panels_kde.cpp:1087
 msgid "Cursor Size"
 msgstr "Размер курсора"
 
-#: panels_desktop.cpp:873
+#: panels_desktop.cpp:894
 msgid "Default (24)"
 msgstr "По умолчанию (24)"
 
-#: panels_desktop.cpp:873
+#: panels_desktop.cpp:894
 msgid "Large (48)"
 msgstr "Большой (48)"
 
-#: panels_desktop.cpp:873
+#: panels_desktop.cpp:894
 msgid "Larger (64)"
 msgstr "Крупнее (64)"
 
-#: panels_desktop.cpp:873
+#: panels_desktop.cpp:894
 msgid "Medium (32)"
 msgstr "Средний (32)"
 
-#: panels_desktop.cpp:874
+#: panels_desktop.cpp:895
 msgid "Largest (96)"
 msgstr "Самый большой (96)"
 
-#: panels_desktop.cpp:880
+#: panels_desktop.cpp:901
 msgid "Legacy Applications"
 msgstr "Устаревшие приложения"
 
-#: panels_desktop.cpp:881
+#: panels_desktop.cpp:902
 msgid "GTK 3 theme; GTK 4 apps always use Adwaita"
 msgstr "Тема GTK 3; приложения GTK 4 всегда используют Adwaita"
 
-#: panels_desktop.cpp:882 panels_kde.cpp:732
+#: panels_desktop.cpp:903 panels_kde.cpp:732
 msgid "Themes"
 msgstr "Темы"
 
-#: panels_desktop.cpp:907
+#: panels_desktop.cpp:928
 msgid "Automatic"
 msgstr "Автоматически"
 
-#: panels_desktop.cpp:907
+#: panels_desktop.cpp:928
 msgid "On"
 msgstr "Вкл."
 
-#: panels_desktop.cpp:939
+#: panels_desktop.cpp:960
 msgid "macOS Keyboard Remap (Cmd as Ctrl)"
 msgstr "Переназначение клавиш macOS (Cmd как Ctrl)"
 
-#: panels_desktop.cpp:940
+#: panels_desktop.cpp:961
 msgid "Swap Control and Command for standard macOS shortcuts"
 msgstr "Поменять местами Control и Command для стандартных сочетаний macOS"
 
-#: panels_desktop.cpp:944
+#: panels_desktop.cpp:965
 msgid "macOS Fullscreen Spaces"
 msgstr "Полноэкранные пространства macOS"
 
-#: panels_desktop.cpp:945
+#: panels_desktop.cpp:966
 msgid "Move maximized apps to dedicated workspaces"
 msgstr "Переносить развёрнутые приложения на отдельные рабочие столы"
 
-#: panels_desktop.cpp:953
+#: panels_desktop.cpp:974
 msgid "Adwaita (GNOME)"
 msgstr "Adwaita (GNOME)"
 
-#: panels_desktop.cpp:958
+#: panels_desktop.cpp:979
 msgid "Mouse & Trackpad Cursors"
 msgstr "Курсоры мыши и трекпада"
 
-#: panels_desktop.cpp:967
+#: panels_desktop.cpp:988
 msgid "Golden Gate"
 msgstr "Golden Gate"
 
-#: panels_desktop.cpp:967
+#: panels_desktop.cpp:988
 msgid "Pulsar (Default)"
 msgstr "Pulsar (по умолчанию)"
 
-#: panels_desktop.cpp:979
+#: panels_desktop.cpp:1000
 msgid "Icon Theme"
 msgstr "Тема значков"
 
-#: panels_desktop.cpp:980
+#: panels_desktop.cpp:1001
 msgid "Choose between the Pulsar (Default) and Golden Gate icon sets"
 msgstr "Выберите набор значков: Pulsar (по умолчанию) или Golden Gate"
 
-#: panels_desktop.cpp:984
+#: panels_desktop.cpp:1005
 msgid "Smooth Cursor Glide"
 msgstr "Плавное скольжение курсора"
 
-#: panels_desktop.cpp:994
+#: panels_desktop.cpp:1015
 msgid "Separate Menu Bar Icons"
 msgstr "Отдельные значки строки меню"
 
-#: panels_desktop.cpp:995
+#: panels_desktop.cpp:1016
 msgid "Show individual Wi-Fi, Bluetooth and Control Center icons"
 msgstr "Показывать отдельные значки Wi-Fi, Bluetooth и Пункта управления"
 
-#: panels_desktop.cpp:998
+#: panels_desktop.cpp:1019
 msgid "Restore Layout"
 msgstr "Восстановить расположение"
 
-#: panels_desktop.cpp:1002
+#: panels_desktop.cpp:1023
 msgid "Shell Layout & Desktop"
 msgstr "Расположение оболочки и рабочий стол"
 
-#: panels_desktop.cpp:1003
+#: panels_desktop.cpp:1024
 msgid "Reset top bar, clock and desktop layout to defaults"
 msgstr "Сбросить расположение верхней панели, часов и рабочего стола по умолчанию"
 
-#: panels_desktop.cpp:1005
+#: panels_desktop.cpp:1026
 msgid "Desktop Experience & macOS Style"
 msgstr "Рабочий стол и стиль macOS"
 
-#: panels_desktop.cpp:1043
+#: panels_desktop.cpp:1064
 msgid "Classic (Frosted)"
 msgstr "Классический (матовый)"
 
-#: panels_desktop.cpp:1052
+#: panels_desktop.cpp:1073
 msgid "Liquid Glass Desktop Effects"
 msgstr "Эффекты Liquid Glass для рабочего стола"
 
-#: panels_desktop.cpp:1053
+#: panels_desktop.cpp:1074
 msgid "Translucent frosted blur for desktop elements"
 msgstr "Полупрозрачное матовое размытие для элементов рабочего стола"
 
-#: panels_desktop.cpp:1054
+#: panels_desktop.cpp:1075
 msgid "Liquid Glass Style"
 msgstr "Стиль Liquid Glass"
 
-#: panels_desktop.cpp:1056
+#: panels_desktop.cpp:1077
 msgid "Liquid Glass Preferences"
 msgstr "Настройки Liquid Glass"
 
-#: panels_desktop.cpp:1057
+#: panels_desktop.cpp:1078
 msgid "Adjust opacity, corner radius and shadows"
 msgstr "Настройка непрозрачности, радиуса скругления и теней"
 
-#: panels_desktop.cpp:1059
+#: panels_desktop.cpp:1080
 msgid "Liquid Glass in Pulsar apps"
 msgstr "Liquid Glass в приложениях Pulsar"
 
-#: panels_desktop.cpp:1060
+#: panels_desktop.cpp:1081
 msgid "Liquid Glass"
 msgstr "Liquid Glass"
 
-#: panels_desktop.cpp:1061
+#: panels_desktop.cpp:1082
 msgid "Applies to the Pulsar apps. Automatic follows the Liquid Glass Desktop Effects switch above."
 msgstr "Применяется к приложениям Pulsar. «Автоматически» следует переключателю «Эффекты рабочего стола Liquid Glass» выше."
 
-#: panels_desktop.cpp:1100
+#: panels_desktop.cpp:1121
 msgid "Island in the top bar: music, alerts, timer and file shelf"
 msgstr "Остров в верхней панели: музыка, уведомления, таймер и полка для файлов"
 
-#: panels_desktop.cpp:1103
+#: panels_desktop.cpp:1124
 msgid "Volume and brightness in the island"
 msgstr "Громкость и яркость в острове"
 
-#: panels_desktop.cpp:1104
+#: panels_desktop.cpp:1125
 msgid "Show the volume and brightness changes in the island"
 msgstr "Показывает изменения громкости и яркости в острове"
 
-#: panels_desktop.cpp:1105
+#: panels_desktop.cpp:1126
 msgid "System alerts"
 msgstr "Системные уведомления"
 
-#: panels_desktop.cpp:1106
+#: panels_desktop.cpp:1127
 msgid "Battery, network, Bluetooth and Caps Lock alerts"
 msgstr "Уведомления о батарее, сети, Bluetooth и Caps Lock"
 
-#: panels_desktop.cpp:1107
+#: panels_desktop.cpp:1128
 msgid "Album covers"
 msgstr "Обложки альбомов"
 
-#: panels_desktop.cpp:1108
+#: panels_desktop.cpp:1129
 msgid "Show the cover of the song that is playing"
 msgstr "Показывает обложку текущей песни"
 
-#: panels_desktop.cpp:1109
+#: panels_desktop.cpp:1130
 msgid "Synced lyrics"
 msgstr "Синхронизированные тексты песен"
 
-#: panels_desktop.cpp:1110
+#: panels_desktop.cpp:1131
 msgid "Look up lyrics online by title and artist"
 msgstr "Ищет тексты песен в интернете по названию и исполнителю"
 
-#: panels_desktop.cpp:1111
+#: panels_desktop.cpp:1132
 msgid "Isle Preferences"
 msgstr "Настройки Isle"
 
-#: panels_desktop.cpp:1112
+#: panels_desktop.cpp:1133
 msgid "All the island's options: size, pages, alerts and behavior"
 msgstr "Все параметры острова: размер, страницы, уведомления и поведение"
 
-#: panels_desktop.cpp:1137 panels_kde.cpp:817
+#: panels_desktop.cpp:1158 panels_kde.cpp:817
 msgid "Hot Corner"
 msgstr "Активный угол"
 
-#: panels_desktop.cpp:1138
+#: panels_desktop.cpp:1159
 msgid "Touch the top-left corner to open the Activities Overview"
 msgstr "Коснитесь левого верхнего угла, чтобы открыть обзор «Активности»"
 
-#: panels_desktop.cpp:1139
+#: panels_desktop.cpp:1160
 msgid "Active Screen Edges"
 msgstr "Активные края экрана"
 
-#: panels_desktop.cpp:1140
+#: panels_desktop.cpp:1161
 msgid "Drag windows against the top, left, and right screen edges to resize them"
 msgstr "Перетащите окна к верхнему, левому или правому краю экрана, чтобы изменить их размер"
 
-#: panels_desktop.cpp:1141 panels_desktop.cpp:1142
+#: panels_desktop.cpp:1162 panels_desktop.cpp:1163
 msgid "Workspaces"
 msgstr "Рабочие столы"
 
-#: panels_desktop.cpp:1142
+#: panels_desktop.cpp:1163
 msgid "Dynamic"
 msgstr "Динамические"
 
-#: panels_desktop.cpp:1142
+#: panels_desktop.cpp:1163
 msgid "Fixed Number"
 msgstr "Фиксированное число"
 
-#: panels_desktop.cpp:1143
+#: panels_desktop.cpp:1164
 msgid "Dynamic workspaces are removed when empty"
 msgstr "Пустые динамические рабочие столы удаляются"
 
-#: panels_desktop.cpp:1144
+#: panels_desktop.cpp:1165
 msgid "Number of Workspaces"
 msgstr "Число рабочих столов"
 
-#: panels_desktop.cpp:1145
+#: panels_desktop.cpp:1166
 msgid "Multi-Monitor"
 msgstr "Несколько мониторов"
 
-#: panels_desktop.cpp:1146
+#: panels_desktop.cpp:1167
 msgid "All Displays"
 msgstr "Все дисплеи"
 
-#: panels_desktop.cpp:1146
+#: panels_desktop.cpp:1167
 msgid "Primary Display Only"
 msgstr "Только основной дисплей"
 
-#: panels_desktop.cpp:1147
+#: panels_desktop.cpp:1168
 msgid "Where workspaces switch"
 msgstr "Где переключаются рабочие столы"
 
-#: panels_desktop.cpp:1148
+#: panels_desktop.cpp:1169
 msgid "App Switching"
 msgstr "Переключение приложений"
 
-#: panels_desktop.cpp:1149 panels_kde.cpp:829
+#: panels_desktop.cpp:1170 panels_kde.cpp:829
 msgid "Switch Between"
 msgstr "Переключаться между"
 
-#: panels_desktop.cpp:1150
+#: panels_desktop.cpp:1171
 msgid "Apps on All Workspaces"
 msgstr "Приложениями на всех рабочих столах"
 
-#: panels_desktop.cpp:1150
+#: panels_desktop.cpp:1171
 msgid "Apps on the Current Workspace"
 msgstr "Приложениями на текущем рабочем столе"
 
-#: panels_desktop.cpp:1151 panels_kde.cpp:833
+#: panels_desktop.cpp:1172 panels_kde.cpp:833
 msgid "Windows"
 msgstr "Окна"
 
-#: panels_desktop.cpp:1152 panels_kde.cpp:834
+#: panels_desktop.cpp:1173 panels_kde.cpp:834
 msgid "Titlebar Buttons"
 msgstr "Кнопки заголовка окна"
 
-#: panels_desktop.cpp:1153
+#: panels_desktop.cpp:1174
 msgid "Close"
 msgstr "Закрыть"
 
-#: panels_desktop.cpp:1154
+#: panels_desktop.cpp:1175
 msgid "Minimize, Close"
 msgstr "Свернуть, закрыть"
 
-#: panels_desktop.cpp:1155
+#: panels_desktop.cpp:1176
 msgid "Minimize, Maximize, Close"
 msgstr "Свернуть, развернуть, закрыть"
 
-#: panels_desktop.cpp:1156
+#: panels_desktop.cpp:1177
 msgid "Close on the Left"
 msgstr "Закрыть слева"
 
-#: panels_desktop.cpp:1157
+#: panels_desktop.cpp:1178
 msgid "All on the Left"
 msgstr "Все слева"
 
-#: panels_desktop.cpp:1158 panels_kde.cpp:837
+#: panels_desktop.cpp:1179 panels_kde.cpp:837
 msgid "Double-Click Titlebar"
 msgstr "Двойной щелчок по заголовку"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1180
 msgid "Lower"
 msgstr "Опустить"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1180
 msgid "Maximize"
 msgstr "Развернуть"
 
-#: panels_desktop.cpp:1159
+#: panels_desktop.cpp:1180
 msgid "Minimize"
 msgstr "Свернуть"
 
-#: panels_desktop.cpp:1160
+#: panels_desktop.cpp:1181
 msgid "Nothing"
 msgstr "Ничего"
 
-#: panels_desktop.cpp:1161 panels_kde.cpp:840
+#: panels_desktop.cpp:1182 panels_kde.cpp:840
 msgid "Window Focus"
 msgstr "Фокус окна"
 
-#: panels_desktop.cpp:1162
+#: panels_desktop.cpp:1183
 msgid "Click to Focus"
 msgstr "Фокус по щелчку"
 
-#: panels_desktop.cpp:1162
+#: panels_desktop.cpp:1183
 msgid "Focus on Hover"
 msgstr "Фокус при наведении"
 
-#: panels_desktop.cpp:1163
+#: panels_desktop.cpp:1184
 msgid "Focus Follows Mouse"
 msgstr "Фокус следует за мышью"
 
-#: panels_desktop.cpp:1164
+#: panels_desktop.cpp:1185
 msgid "Center New Windows"
 msgstr "Новые окна по центру"
 
-#: panels_desktop.cpp:1165
+#: panels_desktop.cpp:1186
 msgid "Attach Modal Dialogs"
 msgstr "Прикреплять модальные диалоги"
 
-#: panels_desktop.cpp:1166
+#: panels_desktop.cpp:1187
 msgid "Dialogs move with their parent window"
 msgstr "Диалоги перемещаются вместе с родительским окном"
 
-#: panels_desktop.cpp:1184
+#: panels_desktop.cpp:1205
 msgid "App Notifications"
 msgstr "Уведомления приложений"
 
-#: panels_desktop.cpp:1184
+#: panels_desktop.cpp:1205
 msgid "No apps have sent notifications yet."
 msgstr "Ни одно приложение пока не отправляло уведомления."
 
-#: panels_desktop.cpp:1207
+#: panels_desktop.cpp:1228
 msgid "Sound Alerts"
 msgstr "Звуковые оповещения"
 
-#: panels_desktop.cpp:1208
+#: panels_desktop.cpp:1229
 msgid "Notification Popups"
 msgstr "Всплывающие уведомления"
 
-#: panels_desktop.cpp:1209 panels_desktop.cpp:1225 panels_system.cpp:62
+#: panels_desktop.cpp:1230 panels_desktop.cpp:1246 panels_system.cpp:62
 msgid "Lock Screen Notifications"
 msgstr "Уведомления на экране блокировки"
 
-#: panels_desktop.cpp:1210
+#: panels_desktop.cpp:1231
 msgid "Show Message Content on Lock Screen"
 msgstr "Показывать содержимое сообщений на экране блокировки"
 
-#: panels_desktop.cpp:1223 panels_kde.cpp:915
+#: panels_desktop.cpp:1244 panels_kde.cpp:915
 msgid "Do Not Disturb"
 msgstr "Не беспокоить"
 
-#: panels_desktop.cpp:1224
+#: panels_desktop.cpp:1245
 msgid "Notification popups are hidden; they still appear in the message tray"
 msgstr "Всплывающие уведомления скрыты; они по-прежнему отображаются в области сообщений"
 
-#: panels_desktop.cpp:1251
+#: panels_desktop.cpp:1272
 msgid "Shell Search Provider"
 msgstr "Поставщик поиска оболочки"
 
-#: panels_desktop.cpp:1319
+#: panels_desktop.cpp:1340
 msgid "Open Sayri"
 msgstr "Открыть Sayri"
 
-#: panels_desktop.cpp:1322
+#: panels_desktop.cpp:1343
 msgid "Test Voice"
 msgstr "Проверить голос"
 
-#: panels_desktop.cpp:1325
+#: panels_desktop.cpp:1346
 msgid "Restart Daemon"
 msgstr "Перезапустить службу"
 
-#: panels_desktop.cpp:1342 panels_desktop.cpp:1349
+#: panels_desktop.cpp:1363 panels_desktop.cpp:1370 panels_drivers.cpp:95
 msgid "Install"
 msgstr "Установить"
 
-#: panels_desktop.cpp:1345
+#: panels_desktop.cpp:1366
 msgid "Error: "
 msgstr "Ошибка: "
 
-#: panels_desktop.cpp:1356 panels_desktop.cpp:1363
+#: panels_desktop.cpp:1377 panels_desktop.cpp:1384
 msgid "Download"
 msgstr "Загрузить"
 
-#: panels_desktop.cpp:1370
+#: panels_desktop.cpp:1391
 msgid "Check Status"
 msgstr "Проверить состояние"
 
-#: panels_desktop.cpp:1379
+#: panels_desktop.cpp:1400
 msgid "Whisper CLI (STT Binary)"
 msgstr "Whisper CLI (программа STT)"
 
-#: panels_desktop.cpp:1380
+#: panels_desktop.cpp:1401
 msgid "Piper TTS (TTS Binary)"
 msgstr "Piper TTS (программа TTS)"
 
-#: panels_desktop.cpp:1381
+#: panels_desktop.cpp:1402
 msgid "Speech Model (STT)"
 msgstr "Модель речи (STT)"
 
-#: panels_desktop.cpp:1382
+#: panels_desktop.cpp:1403
 msgid "Neural Voice (TTS)"
 msgstr "Нейросетевой голос (TTS)"
 
-#: panels_desktop.cpp:1383
+#: panels_desktop.cpp:1404
 msgid "Component Status"
 msgstr "Состояние компонентов"
 
-#: panels_desktop.cpp:1386
+#: panels_desktop.cpp:1407
 msgid "Generate PIN"
 msgstr "Создать PIN-код"
 
-#: panels_desktop.cpp:1396
+#: panels_desktop.cpp:1417
 msgid "View Status"
 msgstr "Показать состояние"
 
-#: panels_desktop.cpp:1405
+#: panels_desktop.cpp:1426
 msgid "Enable Remote API Server"
 msgstr "Включить удалённый сервер API"
 
-#: panels_desktop.cpp:1408
+#: panels_desktop.cpp:1429
 msgid "Gateway Host Mode"
 msgstr "Режим хоста шлюза"
 
-#: panels_desktop.cpp:1410
+#: panels_desktop.cpp:1431
 msgid "Mobile Pairing (OTP)"
 msgstr "Сопряжение с мобильным устройством (OTP)"
 
-#: panels_desktop.cpp:1411
+#: panels_desktop.cpp:1432
 msgid "Gateways Overview"
 msgstr "Обзор шлюзов"
 
-#: panels_desktop.cpp:1415
+#: panels_desktop.cpp:1436
 msgid "Enable Sayri Voice Assistant"
 msgstr "Включить голосовой ассистент Sayri"
 
-#: panels_desktop.cpp:1416
+#: panels_desktop.cpp:1437
 msgid "Voice interaction and intelligent assistant capabilities"
 msgstr "Голосовое взаимодействие и возможности умного ассистента"
 
-#: panels_desktop.cpp:1417
+#: panels_desktop.cpp:1438
 msgid "Listening Mode"
 msgstr "Режим прослушивания"
 
-#: panels_desktop.cpp:1418
+#: panels_desktop.cpp:1439
 msgid "Wakeword (Hey Sayri)"
 msgstr "Ключевая фраза (Hey Sayri)"
 
-#: panels_desktop.cpp:1419
+#: panels_desktop.cpp:1440
 msgid "Always Listening"
 msgstr "Всегда слушать"
 
-#: panels_desktop.cpp:1420
+#: panels_desktop.cpp:1441
 msgid "Manual (Push-to-Talk)"
 msgstr "Вручную (нажать и говорить)"
 
-#: panels_desktop.cpp:1421
+#: panels_desktop.cpp:1442
 msgid "Disabled"
 msgstr "Отключено"
 
-#: panels_desktop.cpp:1422
+#: panels_desktop.cpp:1443
 msgid "How Sayri listens for voice input"
 msgstr "Как Sayri ожидает голосовой ввод"
 
-#: panels_desktop.cpp:1423
+#: panels_desktop.cpp:1444
 msgid "Phrase to trigger Sayri"
 msgstr "Фраза для запуска Sayri"
 
-#: panels_desktop.cpp:1423
+#: panels_desktop.cpp:1444
 msgid "Wake Word"
 msgstr "Ключевая фраза"
 
-#: panels_desktop.cpp:1424
+#: panels_desktop.cpp:1445
 msgid "Live Transcript"
 msgstr "Живая расшифровка"
 
-#: panels_desktop.cpp:1426
+#: panels_desktop.cpp:1447
 msgid "Assistant Voice"
 msgstr "Голос ассистента"
 
-#: panels_desktop.cpp:1435
+#: panels_desktop.cpp:1456
 msgid "Text-to-speech voice model"
 msgstr "Модель голоса для синтеза речи"
 
-#: panels_desktop.cpp:1436
+#: panels_desktop.cpp:1457
 msgid "Voice Quality"
 msgstr "Качество голоса"
 
-#: panels_desktop.cpp:1440
+#: panels_desktop.cpp:1461
 msgid "Speech Speed"
 msgstr "Скорость речи"
 
-#: panels_desktop.cpp:1445
+#: panels_desktop.cpp:1466
 msgid "Recognition Model (STT)"
 msgstr "Модель распознавания (STT)"
 
-#: panels_desktop.cpp:1451
+#: panels_desktop.cpp:1472
 msgid "Whisper speech recognition model size"
 msgstr "Размер модели распознавания речи Whisper"
 
-#: panels_desktop.cpp:1452
+#: panels_desktop.cpp:1473
 msgid "Recognition Language"
 msgstr "Язык распознавания"
 
-#: panels_desktop.cpp:1462
+#: panels_desktop.cpp:1483
 msgid "Spoken language for speech-to-text"
 msgstr "Язык речи для распознавания"
 
-#: panels_desktop.cpp:1466
+#: panels_desktop.cpp:1487
 msgid "AI Model"
 msgstr "Модель ИИ"
 
-#: panels_desktop.cpp:1467
+#: panels_desktop.cpp:1488
 msgid "API Base URL"
 msgstr "Базовый URL API"
 
-#: panels_desktop.cpp:1467
+#: panels_desktop.cpp:1488
 msgid "OpenAI-compatible server URL"
 msgstr "URL сервера, совместимого с OpenAI"
 
-#: panels_desktop.cpp:1468
+#: panels_desktop.cpp:1489
 msgid "API Key"
 msgstr "Ключ API"
 
-#: panels_desktop.cpp:1468
+#: panels_desktop.cpp:1489
 msgid "Leave blank for local servers"
 msgstr "Для локальных серверов оставьте пустым"
 
-#: panels_desktop.cpp:1469
+#: panels_desktop.cpp:1490
 msgid "Agent & System Tools"
 msgstr "Агент и системные инструменты"
 
-#: panels_desktop.cpp:1478
+#: panels_desktop.cpp:1499
 msgid "Interface Style"
 msgstr "Стиль интерфейса"
 
-#: panels_desktop.cpp:1479
+#: panels_desktop.cpp:1500
 msgid "Liquid Glass (macOS / iOS 27)"
 msgstr "Liquid Glass (macOS / iOS 27)"
 
-#: panels_desktop.cpp:1481
+#: panels_desktop.cpp:1502
 msgid "Floating Orb"
 msgstr "Плавающая сфера"
 
-#: panels_desktop.cpp:1482
+#: panels_desktop.cpp:1503
 msgid "Visual interface overlay style"
 msgstr "Стиль визуального наложения интерфейса"
 
-#: panels_desktop.cpp:1483
+#: panels_desktop.cpp:1504
 msgid "Startup Behavior"
 msgstr "Поведение при запуске"
 
-#: panels_desktop.cpp:1484
+#: panels_desktop.cpp:1505
 msgid "Start Liquid Glass UI & Daemon at login"
 msgstr "Запускать интерфейс Liquid Glass и службу при входе"
 
-#: panels_desktop.cpp:1485
+#: panels_desktop.cpp:1506
 msgid "Start background daemon only"
 msgstr "Запускать только фоновую службу"
 
-#: panels_desktop.cpp:1486
+#: panels_desktop.cpp:1507
 msgid "Do not start automatically"
 msgstr "Не запускать автоматически"
 
-#: panels_desktop.cpp:1487
+#: panels_desktop.cpp:1508
 msgid "When Sayri automatically launches"
 msgstr "Когда Sayri запускается автоматически"
 
-#: panels_desktop.cpp:1488
+#: panels_desktop.cpp:1509
 msgid "Always on Top"
 msgstr "Поверх всех окон"
 
-#: panels_desktop.cpp:1490
+#: panels_desktop.cpp:1511
 msgid "Dismiss on Click Outside"
 msgstr "Закрывать при щелчке снаружи"
 
-#: panels_desktop.cpp:1496
+#: panels_desktop.cpp:1517
 msgid "Sayri Gateways & Connect"
 msgstr "Шлюзы и подключение Sayri"
 
-#: panels_desktop.cpp:1497
+#: panels_desktop.cpp:1518
 msgid "Sayri Downloads & Models"
 msgstr "Загрузки и модели Sayri"
 
-#: panels_desktop.cpp:1498
+#: panels_desktop.cpp:1519
 msgid "Sayri Voice & Interaction"
 msgstr "Голос и взаимодействие Sayri"
 
-#: panels_desktop.cpp:1499
+#: panels_desktop.cpp:1520
 msgid "Language Model (LLM Provider)"
 msgstr "Языковая модель (провайдер LLM)"
 
-#: panels_desktop.cpp:1500
+#: panels_desktop.cpp:1521
 msgid "Interface & Behavior"
 msgstr "Интерфейс и поведение"
 
-#: panels_desktop.cpp:1518
+#: panels_desktop.cpp:1539
 msgid "Web"
 msgstr "Веб"
 
-#: panels_desktop.cpp:1519
+#: panels_desktop.cpp:1540
 msgid "Mail"
 msgstr "Почта"
 
-#: panels_desktop.cpp:1520
+#: panels_desktop.cpp:1541
 msgid "Calendar"
 msgstr "Календарь"
 
-#: panels_desktop.cpp:1525
+#: panels_desktop.cpp:1546
 msgid "Text Editor"
 msgstr "Текстовый редактор"
 
-#: panels_desktop.cpp:1559
+#: panels_desktop.cpp:1580
 msgid "Couldn't change the default app"
 msgstr "Не удалось изменить приложение по умолчанию"
 
-#: panels_desktop.cpp:1578
+#: panels_desktop.cpp:1599
 msgid "No apps are installed."
 msgstr "Нет установленных приложений."
 
-#: panels_desktop.cpp:1612 panels_kde.cpp:1163
+#: panels_desktop.cpp:1633 panels_kde.cpp:1163
 msgid "Removable Media"
 msgstr "Съёмные носители"
 
-#: panels_desktop.cpp:1613
+#: panels_desktop.cpp:1634
 msgid "Automatically Open Media"
 msgstr "Автоматически открывать носители"
 
-#: panels_desktop.cpp:1614
+#: panels_desktop.cpp:1635
 msgid "Ask what to do when a disc or camera is connected"
 msgstr "Спрашивать, что делать при подключении диска или камеры"
 
-#: panels_desktop.cpp:1615
+#: panels_desktop.cpp:1636
 msgid "Mount Drives Automatically"
 msgstr "Подключать диски автоматически"
 
-#: panels_desktop.cpp:1640
+#: panels_desktop.cpp:1661
 msgid "Templates"
 msgstr "Шаблоны"
 
-#: panels_desktop.cpp:1689
+#: panels_desktop.cpp:1710
 msgid "No folders are configured."
 msgstr "Папки не настроены."
 
-#: panels_desktop.cpp:1689
+#: panels_desktop.cpp:1710
 msgid "Personal Folders"
 msgstr "Личные папки"
 
-#: panels_desktop.cpp:1690
+#: panels_desktop.cpp:1711
 msgid "Applications use these folders for documents, music and pictures."
 msgstr "Приложения используют эти папки для документов, музыки и изображений."
 
-#: panels_desktop.cpp:1698
+#: panels_desktop.cpp:1719
 msgid "Not set"
 msgstr "Не задано"
 
-#: panels_desktop.cpp:1699
+#: panels_desktop.cpp:1720
 msgid "Choose…"
 msgstr "Выбрать…"
 
-#: panels_desktop.cpp:1707
+#: panels_desktop.cpp:1728
 msgid "Reset"
 msgstr "Сбросить"
 
-#: panels_desktop.cpp:1707
+#: panels_desktop.cpp:1728
 msgid "Use the default folder"
 msgstr "Использовать папку по умолчанию"
 
-#: panels_devices.cpp:87
+#: panels_devices.cpp:88
 msgid "Built-in Display"
 msgstr "Встроенный дисплей"
 
-#: panels_devices.cpp:176
+#: panels_devices.cpp:177
 msgid "Invalid suspend timeout"
 msgstr "Недопустимое время до перехода в сон"
 
-#: panels_devices.cpp:241
+#: panels_devices.cpp:242
 msgid "Arrangement"
 msgstr "Расположение"
 
-#: panels_devices.cpp:242
+#: panels_devices.cpp:243
 msgid "Drag displays to match how they sit on your desk. They snap edge to edge."
 msgstr "Перетащите дисплеи так, как они стоят на вашем столе. Они примагничиваются край к краю."
 
-#: panels_devices.cpp:271
+#: panels_devices.cpp:272
 msgid "Display settings need KScreen (kscreen-doctor)."
 msgstr "Для настроек дисплея нужен KScreen (kscreen-doctor)."
 
-#: panels_devices.cpp:272
+#: panels_devices.cpp:273
 msgid "Display settings need GNOME's compositor (Mutter)."
 msgstr "Для настроек дисплея нужен композитор GNOME (Mutter)."
 
-#: panels_devices.cpp:466
+#: panels_devices.cpp:467
 msgid "The display configuration service went away."
 msgstr "Служба настройки дисплеев пропала."
 
-#: panels_devices.cpp:480
+#: panels_devices.cpp:481
 msgid "Couldn't apply the display settings"
 msgstr "Не удалось применить настройки дисплея"
 
-#: panels_devices.cpp:498
+#: panels_devices.cpp:499
 msgid "Keep Changes"
 msgstr "Сохранить изменения"
 
-#: panels_devices.cpp:499
+#: panels_devices.cpp:500
 msgid "Revert Settings"
 msgstr "Вернуть настройки"
 
-#: panels_devices.cpp:500
+#: panels_devices.cpp:501
 msgid "Keep these display settings?"
 msgstr "Сохранить эти настройки дисплея?"
 
-#: panels_devices.cpp:513
+#: panels_devices.cpp:514
 msgid " seconds."
 msgstr " с."
 
-#: panels_devices.cpp:513
+#: panels_devices.cpp:514
 msgid "Reverting in "
 msgstr "Возврат через "
 
-#: panels_devices.cpp:522
+#: panels_devices.cpp:523
 msgid "Couldn't restore the display settings"
 msgstr "Не удалось восстановить настройки дисплея"
 
-#: panels_devices.cpp:644
+#: panels_devices.cpp:645
 msgid "These displays can't be mirrored"
 msgstr "Эти дисплеи нельзя дублировать"
 
-#: panels_devices.cpp:645
+#: panels_devices.cpp:646
 msgid "They have no resolution in common, so one picture can't fill all of them."
 msgstr "У них нет общего разрешения, поэтому одно изображение не может заполнить все."
 
-#: panels_devices.cpp:701
+#: panels_devices.cpp:702
 msgid "Couldn't identify the displays"
 msgstr "Не удалось определить дисплеи"
 
-#: panels_devices.cpp:722
+#: panels_devices.cpp:723
 msgid "Mirror ({count} displays)"
 msgstr "Дублировать (дисплеев: {count})"
 
-#: panels_devices.cpp:745
+#: panels_devices.cpp:746
 msgid "Dismiss"
 msgstr "Закрыть"
 
-#: panels_devices.cpp:749
+#: panels_devices.cpp:750
 msgid "New display detected — drag it where it sits on your desk"
 msgstr "Обнаружен новый дисплей: перетащите его туда, где он стоит на вашем столе"
 
-#: panels_devices.cpp:762
+#: panels_devices.cpp:763
 msgid "Cast Screen…"
 msgstr "Транслировать экран…"
 
-#: panels_devices.cpp:764
+#: panels_devices.cpp:765
 msgid "Cast Screen"
 msgstr "Транслировать экран"
 
-#: panels_devices.cpp:765
+#: panels_devices.cpp:766
 msgid "Send your screen to a Chromecast"
 msgstr "Отправьте экран на Chromecast"
 
-#: panels_devices.cpp:766
+#: panels_devices.cpp:767
 msgid "Install pulsaros-flyplay to cast to a Chromecast"
 msgstr "Установите pulsaros-flyplay, чтобы транслировать на Chromecast"
 
-#: panels_devices.cpp:774
+#: panels_devices.cpp:775
 msgid "Open Control Center > FlyPlay to cast"
 msgstr "Откройте Центр управления > FlyPlay для трансляции"
 
-#: panels_devices.cpp:781
+#: panels_devices.cpp:782
 msgid "Wireless Display"
 msgstr "Беспроводной дисплей"
 
-#: panels_devices.cpp:789
+#: panels_devices.cpp:790
 msgid "Revert"
 msgstr "Вернуть"
 
-#: panels_devices.cpp:790
+#: panels_devices.cpp:791
 msgid "Apply"
 msgstr "Применить"
 
-#: panels_devices.cpp:792
+#: panels_devices.cpp:793
 msgid "Unapplied display changes"
 msgstr "Неприменённые изменения экрана"
 
-#: panels_devices.cpp:793
+#: panels_devices.cpp:794
 msgid "Changes are kept only if you confirm them."
 msgstr "Изменения сохраняются только после вашего подтверждения."
 
-#: panels_devices.cpp:807
+#: panels_devices.cpp:808
 msgid "No displays are turned on."
 msgstr "Ни один дисплей не включён."
 
-#: panels_devices.cpp:824
+#: panels_devices.cpp:825
 msgid "Multiple Displays"
 msgstr "Несколько дисплеев"
 
-#: panels_devices.cpp:825
+#: panels_devices.cpp:826
 msgid "Extend Displays"
 msgstr "Расширить дисплеи"
 
-#: panels_devices.cpp:825
+#: panels_devices.cpp:826
 msgid "Mirror Displays"
 msgstr "Дублировать дисплеи"
 
-#: panels_devices.cpp:826
+#: panels_devices.cpp:827
 msgid "Extend uses each display as more desktop space; Mirror shows the same picture on all"
 msgstr "Расширение использует каждый дисплей как дополнительное рабочее пространство; дублирование показывает одно и то же изображение на всех"
 
-#: panels_devices.cpp:839
+#: panels_devices.cpp:840
 msgid "Mirror Resolution"
 msgstr "Разрешение при дублировании"
 
-#: panels_devices.cpp:843
+#: panels_devices.cpp:844
 msgid "Only resolutions every mirrored display supports"
 msgstr "Только разрешения, поддерживаемые всеми дублируемыми дисплеями"
 
-#: panels_devices.cpp:855
+#: panels_devices.cpp:856
 msgid "Use {name}'s Resolution"
 msgstr "Использовать разрешение {name}"
 
-#: panels_devices.cpp:858
+#: panels_devices.cpp:859
 msgid "Not every mirrored display supports this resolution"
 msgstr "Не все дублируемые дисплеи поддерживают это разрешение"
 
-#: panels_devices.cpp:863
+#: panels_devices.cpp:864
 msgid "Display Mode"
 msgstr "Режим дисплея"
 
-#: panels_devices.cpp:866 panels_devices.cpp:986
+#: panels_devices.cpp:867 panels_devices.cpp:987
 msgid "Display"
 msgstr "Дисплей"
 
-#: panels_devices.cpp:870
+#: panels_devices.cpp:871
 msgid "Settings for one of the mirrored displays"
 msgstr "Настройки одного из дублируемых дисплеев"
 
-#: panels_devices.cpp:892
+#: panels_devices.cpp:893
 msgid " — Recommended"
 msgstr " — рекомендуется"
 
-#: panels_devices.cpp:955
+#: panels_devices.cpp:956
 msgid "Landscape"
 msgstr "Альбомная"
 
-#: panels_devices.cpp:955
+#: panels_devices.cpp:956
 msgid "Landscape (Flipped)"
 msgstr "Альбомная (перевёрнутая)"
 
-#: panels_devices.cpp:955
+#: panels_devices.cpp:956
 msgid "Portrait Left"
 msgstr "Портретная влево"
 
-#: panels_devices.cpp:955
+#: panels_devices.cpp:956
 msgid "Portrait Right"
 msgstr "Портретная вправо"
 
-#: panels_devices.cpp:963
+#: panels_devices.cpp:964
 msgid "Resolution"
 msgstr "Разрешение"
 
-#: panels_devices.cpp:964
+#: panels_devices.cpp:965
 msgid "Refresh Rate"
 msgstr "Частота обновления"
 
-#: panels_devices.cpp:966
+#: panels_devices.cpp:967
 msgid "Variable Refresh Rate"
 msgstr "Переменная частота обновления"
 
-#: panels_devices.cpp:969
+#: panels_devices.cpp:970
 msgid "Lets the display follow the frame rate of games and video"
 msgstr "Позволяет дисплею следовать частоте кадров игр и видео"
 
-#: panels_devices.cpp:971
+#: panels_devices.cpp:972
 msgid "Scale"
 msgstr "Масштаб"
 
-#: panels_devices.cpp:972
+#: panels_devices.cpp:973
 msgid "Orientation"
 msgstr "Ориентация"
 
-#: panels_devices.cpp:975
+#: panels_devices.cpp:976
 msgid "Main Display"
 msgstr "Основной дисплей"
 
-#: panels_devices.cpp:976
+#: panels_devices.cpp:977
 msgid "This is the main display"
 msgstr "Это основной дисплей"
 
-#: panels_devices.cpp:977
+#: panels_devices.cpp:978
 msgid "Use as Main Display"
 msgstr "Использовать как основной дисплей"
 
-#: panels_devices.cpp:981
+#: panels_devices.cpp:982
 msgid "The main display shows the top bar and new windows"
 msgstr "Основной дисплей показывает верхнюю панель и новые окна"
 
-#: panels_devices.cpp:985
+#: panels_devices.cpp:986
 msgid "Built-in display · "
 msgstr "Встроенный дисплей · "
 
-#: panels_devices.cpp:1022 panels_devices.cpp:1031
+#: panels_devices.cpp:1023 panels_devices.cpp:1032
 msgid "Brightness"
 msgstr "Яркость"
 
-#: panels_devices.cpp:1030
+#: panels_devices.cpp:1031
 msgid "Adjusts to the light around you"
 msgstr "Подстраивается под окружающее освещение"
 
-#: panels_devices.cpp:1030
+#: panels_devices.cpp:1031
 msgid "Automatic Brightness"
 msgstr "Автоматическая яркость"
 
-#: panels_devices.cpp:1045 panels_kde.cpp:1218
+#: panels_devices.cpp:1046 panels_kde.cpp:1218
 msgid "From"
 msgstr "С"
 
-#: panels_devices.cpp:1046 panels_kde.cpp:1219
+#: panels_devices.cpp:1047 panels_kde.cpp:1219
 msgid "To"
 msgstr "До"
 
-#: panels_devices.cpp:1053 panels_devices.cpp:1054 panels_kde.cpp:1226
+#: panels_devices.cpp:1054 panels_devices.cpp:1055 panels_kde.cpp:1226
 #: panels_kde.cpp:1227
 msgid "Night Light"
 msgstr "Night Shift"
 
-#: panels_devices.cpp:1055
+#: panels_devices.cpp:1056
 msgid "Makes the screen warmer to reduce eye strain at night"
 msgstr "Делает экран теплее, чтобы снизить нагрузку на глаза ночью"
 
-#: panels_devices.cpp:1056
+#: panels_devices.cpp:1057
 msgid "Manual Schedule"
 msgstr "Расписание вручную"
 
-#: panels_devices.cpp:1056 panels_kde.cpp:1228
+#: panels_devices.cpp:1057 panels_kde.cpp:1228
 msgid "Schedule"
 msgstr "Расписание"
 
-#: panels_devices.cpp:1056
+#: panels_devices.cpp:1057
 msgid "Sunset to Sunrise"
 msgstr "От заката до восхода"
 
-#: panels_devices.cpp:1058 panels_kde.cpp:1230
+#: panels_devices.cpp:1059 panels_kde.cpp:1230
 msgid "Color Temperature"
 msgstr "Цветовая температура"
 
-#: panels_devices.cpp:1059
+#: panels_devices.cpp:1060
 msgid "Left is warmer"
 msgstr "Левее — теплее"
 
-#: panels_devices.cpp:1064
+#: panels_devices.cpp:1065
 msgid "Screen Sleep & Energy Saving"
 msgstr "Сон экрана и энергосбережение"
 
-#: panels_devices.cpp:1065
+#: panels_devices.cpp:1066
 msgid "Turn display off after"
 msgstr "Выключать дисплей через"
 
-#: panels_devices.cpp:1068
+#: panels_devices.cpp:1069
 msgid "Never"
 msgstr "Никогда"
 
-#: panels_devices.cpp:1069
+#: panels_devices.cpp:1070
 msgid "Turns off the display to save power when not in use"
 msgstr "Выключает дисплей для экономии энергии, когда он не используется"
 
-#: panels_devices.cpp:1070
+#: panels_devices.cpp:1071
 msgid "Dim screen when inactive"
 msgstr "Затемнять экран при бездействии"
 
-#: panels_devices.cpp:1071
+#: panels_devices.cpp:1072
 msgid "Slightly dims brightness before turning the screen off"
 msgstr "Слегка снижает яркость перед выключением экрана"
 
-#: panels_devices.cpp:1072
+#: panels_devices.cpp:1073
 msgid "Automatic Suspend When Inactive"
 msgstr "Автоматический сон при бездействии"
 
-#: panels_devices.cpp:1079
+#: panels_devices.cpp:1080
 msgid "Reverting in 20 seconds."
 msgstr "Возврат через 20 секунд."
 
-#: panels_devices.cpp:1180
+#: panels_devices.cpp:1181
 msgid "not available"
 msgstr "недоступно"
 
-#: panels_devices.cpp:1260
+#: panels_devices.cpp:1261
 msgid "Unknown App"
 msgstr "Неизвестное приложение"
 
-#: panels_devices.cpp:1335
+#: panels_devices.cpp:1336
 msgid "Mute"
 msgstr "Выключить звук"
 
-#: panels_devices.cpp:1363
+#: panels_devices.cpp:1364
 msgid "Recording..."
 msgstr "Запись..."
 
-#: panels_devices.cpp:1370
+#: panels_devices.cpp:1371
 msgid "Playing..."
 msgstr "Воспроизведение..."
 
-#: panels_devices.cpp:1375 panels_devices.cpp:1609
+#: panels_devices.cpp:1376 panels_devices.cpp:1610
 msgid "Test Microphone"
 msgstr "Проверить микрофон"
 
-#: panels_devices.cpp:1396
+#: panels_devices.cpp:1397
 msgid "Output"
 msgstr "Вывод"
 
-#: panels_devices.cpp:1396
+#: panels_devices.cpp:1397
 msgid "Output Device"
 msgstr "Устройство вывода"
 
-#: panels_devices.cpp:1396 panels_devices.cpp:1398
+#: panels_devices.cpp:1397 panels_devices.cpp:1399
 msgid "Volume"
 msgstr "Громкость"
 
-#: panels_devices.cpp:1397
+#: panels_devices.cpp:1398
 msgid "Sound Test"
 msgstr "Проверка звука"
 
-#: panels_devices.cpp:1398
+#: panels_devices.cpp:1399
 msgid "Input"
 msgstr "Ввод"
 
-#: panels_devices.cpp:1398
+#: panels_devices.cpp:1399
 msgid "Input Device"
 msgstr "Устройство ввода"
 
-#: panels_devices.cpp:1399
+#: panels_devices.cpp:1400
 msgid "Microphone Test"
 msgstr "Проверка микрофона"
 
-#: panels_devices.cpp:1402
+#: panels_devices.cpp:1403
 msgid "Alert Sounds"
 msgstr "Звуки оповещений"
 
-#: panels_devices.cpp:1402 panels_kde.cpp:1268 panels_system.cpp:143
+#: panels_devices.cpp:1403 panels_kde.cpp:1268 panels_system.cpp:143
 msgid "Sounds"
 msgstr "Звуки"
 
-#: panels_devices.cpp:1403
+#: panels_devices.cpp:1404
 msgid "Input Feedback Sounds"
 msgstr "Звуки обратной связи при вводе"
 
-#: panels_devices.cpp:1404 panels_kde.cpp:1097 panels_kde.cpp:1270
+#: panels_devices.cpp:1405 panels_kde.cpp:1097 panels_kde.cpp:1270
 msgid "Over-Amplification"
 msgstr "Усиление выше нормы"
 
-#: panels_devices.cpp:1405
+#: panels_devices.cpp:1406
 msgid "Allows raising the volume above 100%; may distort the sound"
 msgstr "Позволяет повышать громкость выше 100%; звук может искажаться"
 
-#: panels_devices.cpp:1505
+#: panels_devices.cpp:1506
 msgid "No Devices"
 msgstr "Нет устройств"
 
-#: panels_devices.cpp:1586
+#: panels_devices.cpp:1587
 msgid "Output Port"
 msgstr "Порт вывода"
 
-#: panels_devices.cpp:1587
+#: panels_devices.cpp:1588
 msgid "Input Port"
 msgstr "Порт ввода"
 
-#: panels_devices.cpp:1607
+#: panels_devices.cpp:1608
 msgid "Balance"
 msgstr "Баланс"
 
-#: panels_devices.cpp:1608
+#: panels_devices.cpp:1609
 msgid "Test Speakers"
 msgstr "Проверить динамики"
 
-#: panels_devices.cpp:1611
+#: panels_devices.cpp:1612
 msgid "Apps"
 msgstr "Приложения"
 
-#: panels_devices.cpp:1611
+#: panels_devices.cpp:1612
 msgid "No apps are playing sound."
 msgstr "Ни одно приложение не воспроизводит звук."
 
-#: panels_devices.cpp:1618
+#: panels_devices.cpp:1619
 msgid "Sound Settings Aren't Available"
 msgstr "Настройки звука недоступны"
 
-#: panels_devices.cpp:1619
+#: panels_devices.cpp:1620
 msgid "Install pactl (pulseaudio-utils or pipewire-pulse) to control audio devices."
 msgstr "Установите pactl (pulseaudio-utils или pipewire-pulse), чтобы управлять аудиоустройствами."
 
-#: panels_devices.cpp:1641
+#: panels_devices.cpp:1642
 msgid "Charging"
 msgstr "Зарядка"
 
-#: panels_devices.cpp:1642
+#: panels_devices.cpp:1643
 msgid "Discharging"
 msgstr "Разрядка"
 
-#: panels_devices.cpp:1644
+#: panels_devices.cpp:1645
 msgid "Fully charged"
 msgstr "Полностью заряжен"
 
-#: panels_devices.cpp:1645
+#: panels_devices.cpp:1646
 msgid "Not charging"
 msgstr "Не заряжается"
 
-#: panels_devices.cpp:1679
+#: panels_devices.cpp:1680
 msgid "Power Saving"
 msgstr "Экономия энергии"
 
-#: panels_devices.cpp:1680
+#: panels_devices.cpp:1681
 msgid "Dim Screen"
 msgstr "Затемнять экран"
 
-#: panels_devices.cpp:1680
+#: panels_devices.cpp:1681
 msgid "Reduces brightness after a short time of inactivity"
 msgstr "Снижает яркость после непродолжительного бездействия"
 
-#: panels_devices.cpp:1681
+#: panels_devices.cpp:1682
 msgid "Screen Blank"
 msgstr "Выключение экрана"
 
-#: panels_devices.cpp:1685
+#: panels_devices.cpp:1686
 msgid "Turns the screen off after this much inactivity"
 msgstr "Выключает экран после такого времени бездействия"
 
-#: panels_devices.cpp:1686
+#: panels_devices.cpp:1687
 msgid "Automatic Power Saver"
 msgstr "Автоматическая экономия энергии"
 
-#: panels_devices.cpp:1687
+#: panels_devices.cpp:1688
 msgid "Turns on power saver mode when the battery is low"
 msgstr "Включает режим экономии энергии при низком заряде аккумулятора"
 
-#: panels_devices.cpp:1688
+#: panels_devices.cpp:1689
 msgid "Suspend & Power Button"
 msgstr "Сон и кнопка питания"
 
-#: panels_devices.cpp:1689
+#: panels_devices.cpp:1690
 msgid "Automatic Suspend on Battery"
 msgstr "Автоматический сон при работе от аккумулятора"
 
-#: panels_devices.cpp:1690
+#: panels_devices.cpp:1691
 msgid "Automatic Suspend When Plugged In"
 msgstr "Автоматический сон при питании от сети"
 
-#: panels_devices.cpp:1691
+#: panels_devices.cpp:1692
 msgid "Power Button Behavior"
 msgstr "Действие кнопки питания"
 
-#: panels_devices.cpp:1692
+#: panels_devices.cpp:1693
 msgid "Hibernate"
 msgstr "Гибернация"
 
-#: panels_devices.cpp:1692
+#: panels_devices.cpp:1693
 msgid "Power Off"
 msgstr "Выключить"
 
-#: panels_devices.cpp:1692
+#: panels_devices.cpp:1693
 msgid "Suspend"
 msgstr "Сон"
 
-#: panels_devices.cpp:1694
+#: panels_devices.cpp:1695
 msgid "Show Battery Percentage"
 msgstr "Показывать заряд в процентах"
 
-#: panels_devices.cpp:1695
+#: panels_devices.cpp:1696
 msgid "In the top bar"
 msgstr "В верхней панели"
 
-#: panels_devices.cpp:1715
+#: panels_devices.cpp:1716
 msgid "This computer runs on external power."
 msgstr "Этот компьютер работает от внешнего питания."
 
-#: panels_devices.cpp:1720
+#: panels_devices.cpp:1721
 msgid "Percentage"
 msgstr "Проценты"
 
-#: panels_devices.cpp:1724
+#: panels_devices.cpp:1725
 msgid " remaining"
 msgstr " осталось"
 
-#: panels_devices.cpp:1748
+#: panels_devices.cpp:1749
 msgid "Battery Health"
 msgstr "Состояние аккумулятора"
 
-#: panels_devices.cpp:1750
+#: panels_devices.cpp:1751
 msgid "Charge Cycles"
 msgstr "Циклы зарядки"
 
-#: panels_devices.cpp:1753
+#: panels_devices.cpp:1754
 msgid "Preserve Battery Health"
 msgstr "Сохранение состояния аккумулятора"
 
-#: panels_devices.cpp:1758
+#: panels_devices.cpp:1759
 msgid "Stops charging before full to slow battery wear"
 msgstr "Останавливает зарядку до 100%, чтобы замедлить износ аккумулятора"
 
-#: panels_devices.cpp:1799
+#: panels_devices.cpp:1800
 msgid "Profiles"
 msgstr "Профили"
 
-#: panels_devices.cpp:1807
+#: panels_devices.cpp:1808
 msgid "Profile"
 msgstr "Профиль"
 
-#: panels_devices.cpp:1820
+#: panels_devices.cpp:1821
 msgid "Balanced"
 msgstr "Сбалансированный"
 
-#: panels_devices.cpp:1820
+#: panels_devices.cpp:1821
 msgid "Performance"
 msgstr "Производительность"
 
-#: panels_devices.cpp:1820
+#: panels_devices.cpp:1821
 msgid "Power Saver"
 msgstr "Экономия энергии"
 
-#: panels_devices.cpp:1821
+#: panels_devices.cpp:1822
 msgid "Reduced performance and power usage"
 msgstr "Сниженные производительность и энергопотребление"
 
-#: panels_devices.cpp:1822
+#: panels_devices.cpp:1823
 msgid "Standard performance and power usage"
 msgstr "Стандартные производительность и энергопотребление"
 
-#: panels_devices.cpp:1823
+#: panels_devices.cpp:1824
 msgid "High performance and power usage"
 msgstr "Высокие производительность и энергопотребление"
 
-#: panels_devices.cpp:1829
+#: panels_devices.cpp:1830
 msgid "Couldn't change the power mode"
 msgstr "Не удалось изменить режим питания"
 
-#: panels_devices.cpp:1847
+#: panels_devices.cpp:1848
 msgid "No power modes available."
 msgstr "Режимы питания недоступны."
 
-#: panels_devices.cpp:1847
+#: panels_devices.cpp:1848
 msgid "Power Mode"
 msgstr "Режим питания"
 
-#: panels_devices.cpp:1849
+#: panels_devices.cpp:1850
 msgid "Devices"
 msgstr "Устройства"
+
+#: panels_drivers.cpp:48
+#, fuzzy
+#| msgid "This computer runs on external power."
+msgid "This computer needs no extra drivers."
+msgstr "Этот компьютер работает от внешнего питания."
+
+#: panels_drivers.cpp:49
+msgid "Free drivers and firmware are installed automatically when there is a network connection. "
+msgstr ""
+
+#: panels_drivers.cpp:84
+#, fuzzy
+#| msgid "Download"
+msgid "Download: "
+msgstr "Загрузить"
+
+#: panels_drivers.cpp:87
+#, fuzzy
+#| msgid "Install"
+msgid "Installing…"
+msgstr "Установить"
+
+#: panels_drivers.cpp:89
+msgid "Working"
+msgstr ""
+
+#: panels_drivers.cpp:91
+msgid "Built in"
+msgstr ""
+
+#: panels_drivers.cpp:93
+#, fuzzy
+#| msgid "not available"
+msgid "Not available yet"
+msgstr "недоступно"
 
 #: panels_input.cpp:29
 msgid "Faster movements travel further"
@@ -7110,6 +7190,15 @@ msgstr "Скопировать PID"
 #: widgets.cpp:499
 msgid "Copy Command"
 msgstr "Скопировать команду"
+
+#~ msgid "Shake to search"
+#~ msgstr "Встряхнуть для поиска"
+
+#~ msgid "Ignore shakes with an external mouse"
+#~ msgstr "Игнорировать встряхивание внешней мышью"
+
+#~ msgid "Avoids opening it by accident when you are not using a touchpad"
+#~ msgstr "Исключает случайное открытие, когда вы не используете тачпад"
 
 #~ msgid "Tahoe (macOS)"
 #~ msgstr "Tahoe (macOS)"
