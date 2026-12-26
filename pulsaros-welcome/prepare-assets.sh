@@ -70,12 +70,22 @@ build_frontend() {
     if [ -d "$SRC_DIR/dist" ]; then
         rm -rf "$SRC_DIR/dist" 2>/dev/null || sudo rm -rf "$SRC_DIR/dist" 2>/dev/null || chmod -R u+rwX "$SRC_DIR/dist" 2>/dev/null || true
     fi
-    if [ -d node_modules ] || command -v pnpm >/dev/null 2>&1; then
-        command -v pnpm >/dev/null 2>&1 && pnpm install --frozen-lockfile 2>/dev/null || pnpm install || npm install
-    else
-        npm install
+    # vite 8 needs node >= 20.19 (trixie ships 20.19.x). Fail early with a clear message.
+    command -v node >/dev/null 2>&1 || { echo "❌ node no encontrado (Debian: paquetes nodejs npm, ver build-deps.txt)"; exit 1; }
+    _nv=$(node -p 'process.versions.node' 2>/dev/null || echo 0.0.0)
+    if ! node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit((a==20&&b>=19)||a>=22?0:1)'; then
+        echo "❌ node $_nv < 20.19: vite 8 no funciona. Instala un nodejs >= 20.19 (o 22.12+)"; exit 1
     fi
-    command -v pnpm >/dev/null 2>&1 && pnpm run build || npm run build
+    if command -v pnpm >/dev/null 2>&1; then
+        echo "   gestor: pnpm (node $_nv)"
+        pnpm install --frozen-lockfile || pnpm install
+        pnpm run build
+    else
+        # Sin pnpm (p.ej. chroot Debian): npm con package-lock.json (reproducible)
+        echo "   gestor: npm ci (node $_nv, sin pnpm)"
+        if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+        npm run build
+    fi
     [ -f "$SRC_DIR/dist/index.html" ] || { echo "❌ El build de vite no generó dist/index.html"; exit 1; }
 }
 
@@ -85,8 +95,18 @@ build_frontend() {
 build_tauri() {
     cd "$SRC_DIR/src-tauri"
     echo "🦀 Compilando Tauri en RELEASE (frontendDist=../dist embebido)..."
-    cargo build --release --features custom-protocol --frozen 2>/dev/null \
-        || cargo build --release --features custom-protocol
+    if ! { cargo build --release --features custom-protocol --frozen 2>/dev/null \
+        || cargo build --release --features custom-protocol; }; then
+        # ULTIMO RECURSO (opt-in): reutilizar el binario release precompilado del arbol.
+        # Puede estar enlazado contra otra glibc: no apto para ISO Debian sin revisar.
+        if [ "${PULSAR_WELCOME_ALLOW_PREBUILT:-0}" = "1" ] && [ -x "$PKG_ROOT/usr/lib/pulsaros-welcome/pulsaros-welcome" ]; then
+            echo "⚠⚠⚠ cargo FALLO: usando el binario PRECOMPILADO del arbol (PULSAR_WELCOME_ALLOW_PREBUILT=1) ⚠⚠⚠"
+            mkdir -p target/release
+            cp "$PKG_ROOT/usr/lib/pulsaros-welcome/pulsaros-welcome" target/release/pulsaros-welcome
+        else
+            echo "❌ cargo build fallo (PULSAR_WELCOME_ALLOW_PREBUILT=1 permite reutilizar el binario precompilado como ultimo recurso)"; exit 1
+        fi
+    fi
     [ -f "target/release/pulsaros-welcome" ] || { echo "❌ cargo no generó el binario release"; exit 1; }
     
     _size=$(stat -c%s "target/release/pulsaros-welcome" 2>/dev/null || echo 0)
@@ -127,6 +147,11 @@ purge_stage() {
         fi
     done
     rm -rf "$STAGE_DIR/usr/share/pulsaros-welcome/src-tauri/target" 2>/dev/null || true
+    # npm/pnpm dependencies (hundreds of MB of dev tooling), bytecode caches and editor backups
+    # never belong in the .deb: the release binary already embeds dist/.
+    rm -rf "$STAGE_DIR/usr/share/pulsaros-welcome/node_modules" 2>/dev/null || true
+    find "$STAGE_DIR" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+    find "$STAGE_DIR" -name '*.bak' -type f -delete 2>/dev/null || true
 }
 
 build_web_catalogues

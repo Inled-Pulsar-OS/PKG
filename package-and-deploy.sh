@@ -410,6 +410,14 @@ build_single_package() {
     if [ -d "$STAGING_DIR/$name/usr/lib/systemd" ]; then
         find "$STAGING_DIR/$name/usr/lib/systemd" -type f \( -name '*.service' -o -name '*.timer' -o -name '*.socket' -o -name '*.target' -o -name '*.path' -o -name '*.conf' \) -exec chmod 644 {} \;
     fi
+    # Same for system units shipped under /etc/systemd (they were 755 when the source tree had the exec bit).
+    if [ -d "$STAGING_DIR/$name/etc/systemd" ]; then
+        find "$STAGING_DIR/$name/etc/systemd" -type f \( -name '*.service' -o -name '*.timer' -o -name '*.socket' -o -name '*.target' -o -name '*.path' -o -name '*.conf' \) -exec chmod 644 {} \;
+    fi
+    # Python bytecode caches and build-time declarations never belong in a .deb.
+    find "$STAGING_DIR/$name" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+    find "$STAGING_DIR/$name" \( -name '*.pyc' -o -name '*.pyo' \) -type f -delete 2>/dev/null || true
+    rm -f "$STAGING_DIR/$name/build-deps.txt"
     if [ -d "$STAGING_DIR/$name/etc/sudoers.d" ]; then
         find "$STAGING_DIR/$name/etc/sudoers.d" -type f -exec chmod 0440 {} \;
     fi
