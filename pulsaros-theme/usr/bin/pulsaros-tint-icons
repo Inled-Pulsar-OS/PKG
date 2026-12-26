@@ -16,6 +16,7 @@ The theme is written to ~/.local/share/icons/<name> and inherits from the base
 theme for everything it does not redraw (symbolic icons, cursors...).
 
   pulsaros-tint-icons --apply  --color '#0a84ff' --variant dark --strength 0.8
+  pulsaros-tint-icons --apply  --clear --variant dark      (grey, no chroma, translucent plates)
   pulsaros-tint-icons --restore
   pulsaros-tint-icons --status
 """
@@ -80,7 +81,7 @@ def parse_hex(value):
 
 
 # --------------------------------------------------------------------------- tinting
-def tint_image(img, hue, chroma, variant, strength, plate_icon=True):
+def tint_image(img, hue, chroma, variant, strength, plate_icon=True, clear=False):
     """img: RGBA PIL image. hue in radians, chroma = tint chroma (0..~0.3)."""
     a = np.asarray(img.convert("RGBA"), dtype=np.float64) / 255.0
     alpha = a[..., 3]
@@ -102,14 +103,14 @@ def tint_image(img, hue, chroma, variant, strength, plate_icon=True):
         plate, glyph = 0.25, 0.96
         if plated:
             # Anything that stands out from the plate becomes light, whichever way it went.
-            out = plate + 0.22 * d + 2.1 * mag
+            out = plate + 0.22 * d + (3.4 if clear else 2.1) * mag
         else:
             out = 0.10 + 0.88 * np.clip(L, 0, 1) ** 1.15
         out = np.clip(out, 0.06, glyph)
     else:
         plate, glyph = 0.94, 0.30
         if plated:
-            out = plate + 0.22 * d - 1.9 * mag
+            out = plate + 0.22 * d - (2.8 if clear else 1.9) * mag
         else:
             out = 0.96 - 0.55 * np.clip(L, 0, 1) ** 1.1
         out = np.clip(out, glyph, 0.98)
@@ -130,6 +131,10 @@ def tint_image(img, hue, chroma, variant, strength, plate_icon=True):
             break
         scale = np.where(bad, scale * 0.82, scale)
     rgb = linear_to_srgb(oklab_to_linear(res))
+    if clear and plated:
+        # Clear: the plate turns translucent like glass, the glyph on it stays opaque.
+        glyph_w = np.clip(mag / 0.12, 0.0, 1.0)
+        alpha = alpha * (1.0 - 0.22 * (1.0 - glyph_w))
     outa = np.dstack([rgb, alpha])
     return Image.fromarray((np.clip(outa, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA")
 
@@ -151,12 +156,16 @@ def render(path):
 
 
 def work(job):
-    src, dst, hue, chroma, variant, strength, plate_icon = job
+    src, dst, hue, chroma, variant, strength, plate_icon, clear = job
     img = render(src)
     if img is None:
         return False
-    tint_image(img, hue, chroma, variant, strength, plate_icon).save(dst, "PNG", optimize=True, compress_level=9)
+    tint_image(img, hue, chroma, variant, strength, plate_icon, clear).save(dst, "PNG", optimize=True, compress_level=9)
     return True
+
+
+def work_chunk(items):
+    return [work(it) for it in items]
 
 
 # --------------------------------------------------------------------------- theme plumbing
@@ -228,9 +237,9 @@ def collect(base_dir):
     return real, links
 
 
-def write_index(out_dir, name, base_name, variant):
+def write_index(out_dir, name, base_name, variant, clear=False):
     sizes = ",".join(f"{c}/{SIZE}" for c, _ in CONTEXTS)
-    lines = ["[Icon Theme]", f"Name={name}", f"Comment=Pulsar OS tinted icons ({variant})",
+    lines = ["[Icon Theme]", f"Name={name}", f"Comment=Pulsar OS {'clear' if clear else 'tinted'} icons ({variant})",
              f"Inherits={base_name}", f"Directories={sizes}", ""]
     for c, ctx in CONTEXTS:
         lines += [f"[{c}/{SIZE}]", f"Size={SIZE}", f"MinSize=16", f"MaxSize=512", f"Context={ctx}", "Type=Scalable", ""]
@@ -262,7 +271,7 @@ def collect_from_chain(name, real, links, seen=None):
     return real, links, name
 
 
-def generate(base_name, out_dir, name, color, variant, strength, jobs, progress):
+def generate(base_name, out_dir, name, color, variant, strength, jobs, progress, clear=False):
     base = resolve_theme(base_name)
     if not base:
         raise SystemExit(f"base icon theme not found: {base_name}")
@@ -270,7 +279,9 @@ def generate(base_name, out_dir, name, color, variant, strength, jobs, progress)
     lab = rgb_to_oklab(rgb[None, :])[0]
     hue = float(np.arctan2(lab[2], lab[1]))
     chroma = float(np.hypot(lab[1], lab[2]))
-    if chroma >= 0.04:
+    if clear:
+        chroma = 0.0  # Clear is the same generator with no colour at all
+    elif chroma >= 0.04:
         chroma = max(chroma, 0.10)  # weak colours would give lifeless icons; greys (graphite) stay neutral
     real, links = collect(base)
     if not real:
@@ -286,23 +297,33 @@ def generate(base_name, out_dir, name, color, variant, strength, jobs, progress)
     work_items = []
     for ctx, name_, svg in real:
         dst = os.path.join(tmp, ctx, str(SIZE), name_ + ".png")
-        work_items.append((svg, dst, hue, chroma, variant, strength, ctx == "apps"))
+        work_items.append((svg, dst, hue, chroma, variant, strength, ctx == "apps", clear))
     done = failed = 0
-    def results():
-        try:
-            ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
-        except (OSError, ImportError, NotImplementedError):
-            # No usable /dev/shm or semaphores (minimal chroot, odd sandbox): draw in threads instead.
-            ex = concurrent.futures.ThreadPoolExecutor(max_workers=jobs)
-        with ex:
-            yield from ex.map(work, work_items, chunksize=8) if isinstance(ex, concurrent.futures.ProcessPoolExecutor) \
-                else ex.map(work, work_items)
+    step = max(1, total // 100)  # about 100 progress lines per run
+    next_report = 0
 
-    for ok in results():
-        done += 1
-        failed += 0 if ok else 1
-        if progress and (done % 20 == 0 or done == total):
+    def report(force=False):
+        # Always flush: stdout is a pipe when the Settings app runs this, and Python buffers pipes in blocks.
+        nonlocal next_report
+        if progress and (force or done >= next_report):
             print(f"PROGRESS {done} {total}", flush=True)
+            next_report = done + step
+
+    try:
+        ex = concurrent.futures.ProcessPoolExecutor(max_workers=jobs)
+    except (OSError, ImportError, NotImplementedError):
+        # No usable /dev/shm or semaphores (minimal chroot, odd sandbox): draw in threads instead.
+        ex = concurrent.futures.ThreadPoolExecutor(max_workers=jobs)
+    report(True)
+    with ex:
+        # Small chunks, counted as each one finishes (not in submission order), so one slow icon never stalls the bar.
+        chunks = [work_items[i:i + 4] for i in range(0, total, 4)]
+        futures = [ex.submit(work_chunk, c) for c in chunks]
+        for fut in concurrent.futures.as_completed(futures):
+            res = fut.result()
+            done += len(res)
+            failed += sum(1 for ok in res if not ok)
+            report(done == total)
     if failed * 2 > total:
         shutil.rmtree(tmp, ignore_errors=True)
         raise SystemExit(f"rsvg-convert could not draw {failed} of {total} icons (is librsvg installed?)")
@@ -310,7 +331,7 @@ def generate(base_name, out_dir, name, color, variant, strength, jobs, progress)
         link = os.path.join(tmp, ctx, str(SIZE), alias + ".png")
         if os.path.exists(os.path.join(tmp, ctx, str(SIZE), orig + ".png")) and not os.path.lexists(link):
             os.symlink(orig + ".png", link)
-    write_index(tmp, name, base_name, variant)
+    write_index(tmp, name, base_name, variant, clear)
     shutil.rmtree(out_dir, ignore_errors=True)
     os.rename(tmp, out_dir)
     if shutil.which("gtk-update-icon-cache"):
@@ -333,8 +354,12 @@ def cmd_apply(a):
     name = NAMES[1] if cur == NAMES[0] else NAMES[0]
     out = os.path.join(ICON_HOME, name)
     os.makedirs(ICON_HOME, exist_ok=True)
-    total, failed = generate(base, out, name, a.color, a.variant, a.strength, a.jobs, a.progress)
-    state.update({"color": a.color, "variant": a.variant, "strength": a.strength, "theme": name})
+    total, failed = generate(base, out, name, a.color, a.variant, a.strength, a.jobs, a.progress, a.clear)
+    state["mode"] = "clear" if a.clear else "tinted"
+    state["variant"] = a.variant
+    state["theme"] = name
+    if not a.clear:  # Clear keeps the last tint colour and intensity for when the user goes back to Tinted
+        state.update({"color": a.color, "strength": a.strength})
     save_state(state)
     gsettings_set("icon-theme", name)
     for other in NAMES:
@@ -352,6 +377,7 @@ def cmd_restore(a):
     for n in NAMES:
         shutil.rmtree(os.path.join(ICON_HOME, n), ignore_errors=True)
     state.pop("theme", None)
+    state.pop("mode", None)
     save_state(state)
     print(f"OK restored {base}", flush=True)
 
@@ -371,6 +397,8 @@ def main():
     ap.add_argument("--color", default="#0a84ff")
     ap.add_argument("--variant", choices=("dark", "light"), default="dark")
     ap.add_argument("--strength", type=lambda v: float(str(v).replace(",", ".")), default=0.85)
+    ap.add_argument("--clear", "--mono", dest="clear", action="store_true",
+                    help="Clear style: the same icons in neutral grey (no chroma), with translucent plates")
     ap.add_argument("--base", help="icon theme to start from (default: the current one)")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--progress", action="store_true", help="print PROGRESS done total lines")
@@ -383,7 +411,7 @@ def main():
         base = a.base or gsettings_get("icon-theme") or DEFAULT_BASE
         if base in NAMES:
             base = load_state().get("base") or DEFAULT_BASE
-        total, failed = generate(base, a.out, os.path.basename(a.out), a.color, a.variant, a.strength, a.jobs, a.progress)
+        total, failed = generate(base, a.out, os.path.basename(a.out), a.color, a.variant, a.strength, a.jobs, a.progress, a.clear)
         print(f"OK {total - failed}/{total} icons -> {a.out}")
     elif a.apply:
         cmd_apply(a)
