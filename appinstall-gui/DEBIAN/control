@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit, appinstall (>= 22.28), python3, libc6, libstdc++6, hicolor-icon-theme
+Depends: pulsar-uikit (>= 0.5.0), appinstall (>= 22.28), python3, libc6, libstdc++6, hicolor-icon-theme
 Replaces: pulsar-store
 Conflicts: pulsar-store
 Breaks: pulsar-store

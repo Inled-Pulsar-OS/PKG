@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit, libc6, libstdc++6, hicolor-icon-theme
+Depends: pulsar-uikit (>= 0.5.0), libc6, libstdc++6, hicolor-icon-theme
 Recommends: libvulkan1
 Provides: gnome-calculator
 Conflicts: gnome-calculator

@@ -4,7 +4,7 @@ Section: libs
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit, python3, libc6, libstdc++6
+Depends: pulsar-uikit (>= 0.5.0), python3, libc6, libstdc++6
 Recommends: libvulkan1
 Description: Language-agnostic declarative UI runtime for Pulsar OS.
  PulsarUI brings the SwiftUI programming model to Pulsar OS without requiring
