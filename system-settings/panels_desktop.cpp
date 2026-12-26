@@ -1,5 +1,7 @@
 // Appearance, Multitasking, Notifications, Search and Apps: almost entirely GSettings, plus GIO's
 // application registry for default apps.
+#include <charconv>
+#include <algorithm>
 #include <gio/gdesktopappinfo.h>
 
 #include <algorithm>
@@ -139,6 +141,8 @@ void runTintJob(std::shared_ptr<TintJob> job) {
     job->status.setText(uikit::i18n::tr("Drawing the icons…"));
     char strength[16];
     std::snprintf(strength, sizeof strength, "%.2f", job->strength);
+    // The UI sets the system locale: in es/de/fr/it... printf writes "0,85", which argparse rejects. Always a dot.
+    for (char* c = strength; *c; ++c) if (*c == ',') *c = '.';
     const std::string cmd = "/usr/bin/pulsaros-tint-icons --apply --progress --color '" + job->color +
                             "' --variant " + job->variant + " --strength " + strength + " 2>&1";
     std::thread([job, cmd] {
@@ -189,7 +193,12 @@ void loadTintState(TintJob& job) {
     };
     if (auto v = grab("color"); v.size() == 7 && v[0] == '#') job.color = v;
     if (auto v = grab("variant"); v == "dark" || v == "light") job.variant = v;
-    if (auto v = grab("strength"); !v.empty()) job.strength = std::clamp(std::atof(v.c_str()), 0.0, 1.0);
+    if (auto v = grab("strength"); !v.empty()) {
+        std::replace(v.begin(), v.end(), ',', '.');
+        double d = job.strength;
+        std::from_chars(v.data(), v.data() + v.size(), d);  // locale-independent (atof would stop at the dot in es/de/fr)
+        job.strength = std::clamp(d, 0.0, 1.0);
+    }
 }
 
 Element styleSection(Context& ctx) {

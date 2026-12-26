@@ -1,5 +1,6 @@
 #include "display_profiles.hpp"
 
+#include <charconv>
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
@@ -272,9 +273,9 @@ std::string quote(const std::string& s) {
 }
 
 std::string number(double v) {
-    char buf[32];
-    std::snprintf(buf, sizeof buf, "%.4f", v);
-    return buf;
+    char buf[32];  // to_chars: always a dot, whatever the locale (printf writes "1,5" in es/de/fr and breaks the JSON)
+    const auto r = std::to_chars(buf, buf + sizeof buf, v, std::chars_format::fixed, 4);
+    return std::string(buf, r.ptr);
 }
 
 }  // namespace

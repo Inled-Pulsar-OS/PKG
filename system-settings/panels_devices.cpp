@@ -1,6 +1,7 @@
 // Displays (Mutter's DisplayConfig or KDE's KScreen, logind brightness, Night Light), Sound (PipeWire /
 // PulseAudio through pactl) and Power (UPower, power-profiles-daemon, gnome-settings-daemon's power plugin or
 // PowerDevil).
+#include <charconv>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -446,7 +447,7 @@ private:
             for (const auto& [conn, mode] : c.monitors) {
                 const std::string o = "output." + conn + ".";
                 char scale[32];
-                std::snprintf(scale, sizeof scale, "%g", c.scale);
+                *std::to_chars(scale, scale + sizeof scale - 1, c.scale).ptr = '\0';  // dot in every locale
                 static const char* kRotation[] = {"normal", "left", "inverted", "right"};
                 argv.push_back(o + "mode." + mode);
                 argv.push_back(o + "scale." + scale);
@@ -1038,7 +1039,7 @@ private:
             char buf[16];
             std::snprintf(buf, sizeof buf, "%02d:%02d", h / 2, (h % 2) * 30);
             char value[16];
-            std::snprintf(value, sizeof value, "%g", h / 2.0);
+            *std::to_chars(value, value + sizeof value - 1, h / 2.0).ptr = '\0';  // GSettings double: dot in every locale
             hours.push_back({buf, value});
         }
         gx::Key automatic(kColor, "night-light-schedule-automatic");
