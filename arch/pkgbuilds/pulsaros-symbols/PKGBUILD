@@ -1,6 +1,6 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-symbols
-pkgver=1.1.1
+pkgver=1.1.2
 pkgrel=1
 pkgdesc="Apple SF Symbols icon theme for Pulsar OS"
 arch=(any)
