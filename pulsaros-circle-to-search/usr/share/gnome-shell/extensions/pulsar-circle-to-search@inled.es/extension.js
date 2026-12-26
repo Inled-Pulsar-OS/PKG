@@ -7,7 +7,7 @@ import Clutter from 'gi://Clutter';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
-import { GestureEngine, GESTURE_CIRCLES, GESTURE_SHAKE } from './gestures.js';
+import { GestureEngine, shakeOptionsFor, GESTURE_CIRCLES, GESTURE_SHAKE } from './gestures.js';
 import { CursorFinder } from './cursorFinder.js';
 
 import { ScreenshotOCRController } from './ocr.js';
@@ -132,11 +132,7 @@ export default class ShotzyExtension extends Extension {
         } catch (e) {}
 
         this._engine = new GestureEngine({
-            shake: {
-                reversals: sens >= 8 ? 3 : sens >= 5 ? 4 : 5,
-                windowMs: 600 + sens * 40,
-                minStroke: Math.max(40, Math.round(screenWidth * (0.06 - 0.003 * sens))),
-            },
+            shake: shakeOptionsFor(sens, screenWidth),
             circle: {
                 turns: Math.min(4, Math.max(2, settings.get_int('draw-circles'))),
             },
@@ -171,7 +167,8 @@ export default class ShotzyExtension extends Extension {
             }
             this._buttonsDown = false;
 
-            const t = event.get_time();
+            // Event time in ms; some synthetic events carry none.
+            const t = event.get_time() || Math.floor(GLib.get_monotonic_time() / 1000);
             if (!engine.wants(t))
                 return Clutter.EVENT_PROPAGATE;
 

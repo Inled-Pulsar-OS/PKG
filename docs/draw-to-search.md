@@ -6,7 +6,7 @@ configurations).
 
 | Gesture | What you do | What happens |
 |---|---|---|
-| **Draw to Search** (formerly Circle to Search) | Draw circles with the pointer two to four times in a row (setting `draw-circles`, 2 by default) in less than about 1.8 s | The screenshot / search overlay opens: select an area, copy its text with OCR, ask Sayri, search with Google Lens |
+| **Draw to Search** (formerly Circle to Search) | Draw circles with the pointer two to four times in a row (setting `draw-circles`, 2 by default) within about 1.8 s per lap (a relaxed hand is fine) | The screenshot / search overlay opens: select an area, copy its text with OCR, ask Sayri, search with Google Lens |
 | **Shake to find** | Shake the pointer quickly from side to side | The cursor grows (setting `shake-size`, 3x by default) while you shake, and goes back to normal when you stop. Nothing opens |
 
 A single circle, a shake, a drag, selecting text, painting with the button down, a menu, the overview, the lock screen
@@ -25,8 +25,10 @@ and (optionally) a window in full screen never open the overlay.
     reversals (more than about 126 degrees) reset it.
   * `ShakeDetector` counts reversals: a turn of more than about 110 degrees that ends a stroke of at least
     `minStroke` px at 0.45 px/ms or more. 3 to 5 reversals (by sensitivity) inside 0.7 to 1 s make a shake, and it stays
-    active while reversals keep coming. Circles never contain such turns, so the gestures do not mix.
-  * `GestureEngine` runs both and gives priority to the shake.
+    active while reversals keep coming. Each reversal stroke must run against the previous one (collinear), so the chords of a fast, coarsely sampled circle do
+    not count. `shakeOptionsFor()` derives the options from the sensitivity (stroke needed capped at 90 px, also on 4K).
+  * `GestureEngine` feeds both recognisers. A circle with more than half of its turning done is never reported as a shake;
+    the circle window is 1.8 s per lap requested.
 * **`cursorFinder.js`** draws the bigger cursor with the same technique as the GNOME magnifier: the sprite texture of
   `Meta.CursorTracker` painted by a Clutter actor that follows the pointer. The real cursor is hidden through
   `inhibit_cursor_visibility()` only while the copy shows, and always given back (hide, destroy and `disable()`). It has

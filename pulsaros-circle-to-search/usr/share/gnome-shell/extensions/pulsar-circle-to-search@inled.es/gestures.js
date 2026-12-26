@@ -45,8 +45,8 @@ export class CircleDetector {
     configure({
         turns = 2,
         closure = 0.88,
-        windowMs = 1800,
-        gapMs = 300,
+        windowMs = turns * 1800, // up to 1.8 s a lap, a relaxed hand
+        gapMs = 400,
         minStep = 12,
         minDiameter = 40,
         maxDiameter = 900,
@@ -66,7 +66,14 @@ export class CircleDetector {
         this.cooldownMs = cooldownMs;
     }
 
+    // How close the turning in the window is to a recognised gesture: 0 .. 1.
+    // The engine uses it to keep a circle in progress from being taken for a shake.
+    get progress() {
+        return this._progress;
+    }
+
     reset() {
+        this._progress = 0;
         this._tail = 0;
         this._count = 0;
         this._hasVec = false;
@@ -121,12 +128,14 @@ export class CircleDetector {
             this._count--;
         }
 
-        if (this._count < 8)
-            return false;
-
         const head = (this._tail + this._count - 1) & MASK;
         const angle = this._cum[head] - this._cum[this._tail];
         const absAngle = Math.abs(angle);
+        this._progress = absAngle < this.purity * (this._abs[head] - this._abs[this._tail])
+            ? 0 : Math.min(1, absAngle / this.target);
+
+        if (this._count < 8)
+            return false;
         if (absAngle < this.target)
             return false;
         if (absAngle < this.purity * (this._abs[head] - this._abs[this._tail]))
@@ -213,7 +222,9 @@ export class ShakeDetector {
         minSpeed = 0.45,
         minStep = 4,
         gapMs = 250,
+        collinear = 0.7,
     } = {}) {
+        this.collinear = collinear;
         this.reversals = Math.min(Math.max(reversals, 2), 8);
         this.windowMs = windowMs;
         this.holdMs = holdMs;
@@ -229,6 +240,7 @@ export class ShakeDetector {
         this._hasVec = false;
         this._lastRev = -Infinity;
         this._active = false;
+        this._hasStroke = false;
     }
 
     // True while the shake is going on at time t.
@@ -276,8 +288,20 @@ export class ShakeDetector {
                     const sdy = this._ly - this._sy;
                     const len = Math.sqrt(sdx * sdx + sdy * sdy);
                     const dur = this._lt - this._st;
-                    if (len >= this.minStroke && dur > 0 && len / dur >= this.minSpeed)
-                        this._reversal(this._lt);
+                    if (len >= this.minStroke && dur > 0 && len / dur >= this.minSpeed) {
+                        // A shake goes back and forth along one line: this stroke must run
+                        // against the previous one. The chords of a fast, coarsely sampled
+                        // circle point in all directions and fail this.
+                        const dotS = sdx * this._psx + sdy * this._psy;
+                        if (!this._hasStroke || dotS <= -this.collinear * len * this._plen)
+                            this._reversal(this._lt);
+                        this._psx = sdx;
+                        this._psy = sdy;
+                        this._plen = len;
+                        this._hasStroke = true;
+                    } else {
+                        this._hasStroke = false;
+                    }
                     // The turning point starts the next stroke.
                     this._sx = this._lx;
                     this._sy = this._ly;
@@ -343,20 +367,34 @@ export class GestureEngine {
             this.reset();
         this._lastT = t;
 
+        // Both recognisers see every sample. A circle that is going round (more than
+        // half of the turning needed) is never reported as a shake.
         let shaking = false;
         if (this.shakeEnabled)
             shaking = this.shake.push(t, x, y);
-
-        if (shaking) {
-            // While the pointer is being shaken a circle cannot start.
-            this.circle.reset();
-            return GESTURE_SHAKE;
-        }
 
         if (this.circleEnabled && this.circle.push(t, x, y)) {
             this.shake.reset();
             return GESTURE_CIRCLES;
         }
+
+        if (shaking && this.circle.progress < 0.5)
+            return GESTURE_SHAKE;
         return GESTURE_NONE;
     }
+}
+
+/**
+ * Shake options for a sensitivity (1 = hard to trigger, 10 = a light shake is enough)
+ * and the logical width of the monitor. The stroke needed is a fraction of the screen,
+ * but never more than 90 px: on a 4K monitor at scale 1 a hand shake is still some
+ * 100 to 200 px wide.
+ */
+export function shakeOptionsFor(sensitivity, screenWidth) {
+    const sens = Math.min(10, Math.max(1, sensitivity));
+    return {
+        reversals: sens >= 8 ? 3 : sens >= 5 ? 4 : 5,
+        windowMs: 600 + sens * 40,
+        minStroke: Math.min(90, Math.max(40, Math.round(screenWidth * (0.06 - 0.003 * sens)))),
+    };
 }

@@ -7,7 +7,7 @@
 // "everyday" traces use minimum-jerk reaches with pauses and overshoot.
 
 import {
-    CircleDetector, ShakeDetector, GestureEngine,
+    CircleDetector, ShakeDetector, GestureEngine, shakeOptionsFor,
     GESTURE_CIRCLES, GESTURE_SHAKE,
 } from '../usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/gestures.js';
 
@@ -303,6 +303,83 @@ check('reading text is not a shake', !runShake(reading(5)).anyActive);
     const c = runEngine(circle({laps: 2.5, radius: 90, lapMs: 500, seed: 2}));
     check('engine: circles report circle and no shake', c.circles === 1 && c.shakes === 0, JSON.stringify(c));
 }
+
+// ---- 3b. field regressions: real hands, irregular delivery, hi-res screens ------------------
+
+// A hand-drawn ellipse as the shell delivers it: speed varies inside the lap (the faster
+// the straighter the path), delivery is irregular with frame stalls, and the hand trembles.
+function handCircle({radius, lapMs, laps, seed, aspect = 1, tilt = 0, noise = 1, gapMax = 45}) {
+    const rand = rng(seed);
+    const pts = [];
+    const total = laps * lapMs;
+    for (let t = 0; t <= total; t += 2 + rand() * rand() * gapMax) {
+        const a = 2 * Math.PI * t / lapMs + 0.17 * Math.sin(4 * Math.PI * t / lapMs);
+        const ex = radius * Math.cos(a);
+        const ey = radius * aspect * Math.sin(a);
+        pts.push([1000 + Math.floor(t),
+            Math.round(1000 + ex * Math.cos(tilt) - ey * Math.sin(tilt) + (rand() - 0.5) * 2 * noise),
+            Math.round(600 + ex * Math.sin(tilt) + ey * Math.cos(tilt) + (rand() - 0.5) * 2 * noise)]);
+    }
+    return pts;
+}
+
+// A fast horizontal shake: a triangle wave (constant speed, abrupt turns) with `rev` reversals.
+function lineShake({rev, amp, strokeMs, seed, rateHz = 125, y = 540, tilt = 0}) {
+    const rand = rng(seed);
+    const pts = [];
+    const total = (rev + 1) * strokeMs;
+    for (let t = 0; t <= total; t += (1000 / rateHz) * (0.7 + 0.6 * rand())) {
+        const k = t / strokeMs;
+        const tri = 1 - Math.abs(((k % 2) + 2) % 2 - 1); // 0..1..0
+        const s = (tri - 0.5) * 2 * amp;
+        pts.push([1000 + Math.floor(t), Math.round(1500 + s * Math.cos(tilt) + (rand() - 0.5) * 2),
+            Math.round(y + s * Math.sin(tilt) + (rand() - 0.5) * 2)]);
+    }
+    return pts;
+}
+
+for (const [laps, label] of [[2.6, 'two'], [3.6, 'three']]) {
+    const turns = laps > 3 ? 3 : 2;
+    check(`relaxed circles (0.8 to 1.5 s a lap, radius 40-200, irregular delivery): ${label} laps trigger`,
+        rate(200, i => {
+            const d = new GestureEngine({circle: {turns}});
+            let hits = 0;
+            for (const [t, x, y] of handCircle({radius: 40 + (i % 9) * 20, lapMs: 800 + (i % 8) * 100,
+                laps, seed: 3000 + i, tilt: i, aspect: 1 - (i % 4) * 0.1})) {
+                if (d.wants(t) && d.push(t, x, y) === GESTURE_CIRCLES)
+                    hits++;
+            }
+            return hits >= 1;
+        }) >= 0.9);
+}
+
+check('fast circles (0.15 to 0.7 s a lap, radius 40-200, stalls up to 45 ms) open the search and never shake',
+    rate(300, i => {
+        const r = runEngine(handCircle({radius: 40 + (i % 9) * 20, lapMs: 150 + (i % 12) * 50, laps: 4,
+            seed: 3400 + i, tilt: i, aspect: 1 - (i % 3) * 0.2}));
+        return r.shakes === 0 && r.circles >= 1;
+    }) >= 0.95);
+
+for (const width of [1920, 2560, 3840]) {
+    for (const sens of [5, 8, 10]) {
+        const opts = shakeOptionsFor(sens, width);
+        const strokes = sens === 5 ? 140 : 120;
+        check(`fast horizontal shake with 4-6 reversals is detected (${width} px wide, sensitivity ${sens})`,
+            rate(200, i => {
+                const t = lineShake({rev: 4 + i % 3, amp: strokes / 2 + (i % 5) * 25, strokeMs: 70 + (i % 5) * 20,
+                    seed: 3800 + i, rateHz: [60, 125, 500, 1000][i % 4], tilt: (i % 3) * 0.15});
+                const e = new GestureEngine({shake: opts});
+                let got = false;
+                for (const [tt, x, y] of t)
+                    if (e.wants(tt) && e.push(tt, x, y) === GESTURE_SHAKE)
+                        got = true;
+                return got;
+            }) >= 0.95);
+    }
+}
+
+check('a shake never opens the search', rate(200, i => runEngine(lineShake({rev: 6, amp: 150,
+    strokeMs: 90 + (i % 4) * 25, seed: 4200 + i, tilt: i * 0.2})).circles === 0) === 1);
 
 // ---- 4. false positives over long, everyday traces -----------------------------------------
 
