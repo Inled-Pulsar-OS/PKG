@@ -42,7 +42,7 @@ display=":$(tr -d '\n' <"$tmp/display")"
 
 passthrough=()
 for var in PATH LD_LIBRARY_PATH PKG_CONFIG_PATH PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONFAULTHANDLER \
-           CARGO_HOME RUSTUP_HOME CARGO_TARGET_DIR CARGO_NET_OFFLINE RUSTFLAGS UIKIT_C_LIBRARY UIKIT_C_LIB_DIR LANG TERM; do
+           CARGO_HOME RUSTUP_HOME CARGO_TARGET_DIR CARGO_NET_OFFLINE RUSTFLAGS UIKIT_C_LIBRARY UIKIT_C_LIB_DIR ASAN_OPTIONS UBSAN_OPTIONS LSAN_OPTIONS LANG TERM; do
     [ -n "${!var-}" ] && passthrough+=("$var=${!var}")
 done
 # cargo keeps its registry under the real HOME; point it there read-only-ish instead of the fake one.

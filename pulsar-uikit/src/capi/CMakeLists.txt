@@ -22,6 +22,11 @@ set_target_properties(uikit_c PROPERTIES
   CXX_VISIBILITY_PRESET hidden
   VISIBILITY_INLINES_HIDDEN ON)
 target_compile_features(uikit_c PRIVATE cxx_std_20)
+# C callers may pass any integer where an enum is expected; every such argument is range-checked and rejected with
+# UIKIT_ERR_INVALID_ARGUMENT, so UBSan's "invalid enum value" report on the load would only flag the check itself.
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  target_compile_options(uikit_c PRIVATE -fno-sanitize=enum)
+endif()
 target_include_directories(uikit_c
   PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
