@@ -876,12 +876,13 @@ for svg_path in glob.glob(os.path.join(icons_root, "*", "cursors_scalable", "*",
 print(f"Cursores SVG parcheados: {patched}")
 PYEOF
 
-# 2.1 Mapear el icono de AppInstall a la App Store y Seafari a Safari
-echo "Mapeando iconos de AppInstall y Seafari..."
+# 2.1 Mapear Seafari a Safari. AppInstall NO se mapea: usa su propio icono (hicolor, paquete appinstall),
+# distinto del de la App Store de Apple; se elimina cualquier es.inled.AppInstall.* heredado del tema.
+echo "Mapeando iconos de Seafari (AppInstall usa su icono propio)..."
 for theme_dir in "$STAGE_DIR/usr/share/icons/"MacTahoe-blue*; do
     apps_dir="$theme_dir/apps/scalable"
     if [ -d "$apps_dir" ]; then
-        ln -sf software-store.svg "$apps_dir/es.inled.AppInstall.svg"
+        rm -f "$apps_dir"/es.inled.AppInstall.*
         ln -sf safari.svg "$apps_dir/seafari.svg"
         ln -sf safari.svg "$apps_dir/io.github.seafari.svg"
     fi
