@@ -1012,7 +1012,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         root_overlay.set_vexpand(True)
 
         bg_pic = Gtk.Picture()
-        # Default Pulsar wallpaper (01-27gatepulsar), shipped by pulsaros-essential.
+        # Default Pulsar wallpaper (mardepulsaros), shipped by pulsaros-essential.
         blurred_bg = ""
         for candidate in ("/usr/share/backgrounds/pulsar-os-default-blurred.jpeg",
                           "/usr/share/backgrounds/pulsar-os-default.jpeg",
