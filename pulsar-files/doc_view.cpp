@@ -567,6 +567,7 @@ void DocumentView::drawChrome(Painter& p) {
         p.drawText(s, {pill.x + 28, pill.y, pill.width - 34, pill.height}, f, Color::white());
         m_buttons.push_back({pill, "ocr", [this] { runOcr(currentPage()); }});
     }
+    if (m_cropping) drawCrop(p);
     // Banner.
     if (!m_bannerText.empty()) {
         const Font f = t.font(TextStyle::Subheadline);
@@ -575,7 +576,8 @@ void DocumentView::drawChrome(Painter& p) {
         const float tw = std::min(p.measureText(m_bannerText, f), vp.width - 60 - bw);
         const float w = tw + bw + 40;
         Rect r{vp.center().x - w * 0.5f, vp.bottom() - 84, w, 40};
-        p.drawMaterial(r, 20.0f, Material::Glass);
+        p.drawShadow(r, 20.0f, Color::black(0.22f), 16.0f, {0, 4});
+        p.fillRoundedRect(r, 20.0f, c.contentBackground, c.separator, 1.0f);
         p.drawText(p.elidedText(m_bannerText, f, tw), {r.x + 18, r.y, tw, r.height}, f, m_bannerError ? c.red : c.label);
         float x = r.x + 18 + tw + 12;
         m_banner.erase(std::remove_if(m_banner.begin(), m_banner.end(), [](const Button& b) { return b.label.empty(); }), m_banner.end());
@@ -589,7 +591,6 @@ void DocumentView::drawChrome(Painter& p) {
             x += bwid + 8;
         }
     }
-    if (m_cropping) drawCrop(p);
     if (m_infoOpen) drawInfoPanel(p);
     if (m_print.open) drawPrintPanel(p);
     // Status bar (viewer).
@@ -843,6 +844,7 @@ void DocumentView::runOcr(int i) {
     if (pg.ocrRunning) return;
     pg.ocrRunning = true;
     pg.ocrStart = now();
+    clearBanner();
     requestAnimationFrame();
     json::Value req = json::Value::object();
     if (m_isPdf) {
@@ -1090,7 +1092,8 @@ void DocumentView::drawInfoPanel(Painter& p) {
     const auto& c = t.colors;
     const Rect vp = viewport();
     const Rect r{vp.right() - 304, vp.y + 10, 294, std::min(vp.height - 20, 420.0f)};
-    p.drawMaterial(r, 14.0f, Material::Popover);
+    p.drawShadow(r, 14.0f, Color::black(0.22f), 16.0f, {0, 4});
+    p.fillRoundedRect(r, 14.0f, c.contentBackground, c.separator, 1.0f);
     Font head = t.font(TextStyle::Headline);
     head.weight = FontWeight::Semibold;
     const Font body = t.font(TextStyle::Subheadline), small = t.font(TextStyle::Caption);
@@ -1124,22 +1127,37 @@ void DocumentView::drawInfoPanel(Painter& p) {
     row(tr("Software"), m["software"].str());
     if (m.has("gps_lat") && m.has("gps_lon")) {
         y += 6;
-        const Rect box{r.x + 10, y, r.width - 20, 76};
+        const Rect box{r.x + 10, y, r.width - 20, 96};
         p.fillRoundedRect(box, 10.0f, Color::hex(0xff9f0a, 0.16f));
         p.drawIcon(Icon::Shield, {box.x + 10, box.y + 10, 16, 16}, Color::hex(0xff9f0a));
-        std::string warn = tr("This photo contains where it was taken. Be careful when you share it.");
-        p.drawText(p.elidedText(warn, small, box.width - 44), {box.x + 34, box.y + 8, box.width - 44, 18}, small, c.label);
-        p.drawText(p.elidedText(tr("Location"), small, 60), {box.x + 34, box.y + 28, 60, 16}, small, c.secondaryLabel);
+        // Word-wrapped warning (two lines).
+        const std::string warn = tr("This photo contains where it was taken. Be careful when you share it.");
+        std::vector<std::string> lines;
+        std::string cur;
+        std::size_t at = 0;
+        while (at <= warn.size()) {
+            auto sp = warn.find(' ', at);
+            if (sp == std::string::npos) sp = warn.size();
+            const std::string word = warn.substr(at, sp - at), trial = cur.empty() ? word : cur + " " + word;
+            if (!cur.empty() && p.measureText(trial, small) > box.width - 46) { lines.push_back(cur); cur = word; }
+            else cur = trial;
+            at = sp + 1;
+        }
+        if (!cur.empty()) lines.push_back(cur);
+        float ly = box.y + 8;
+        for (std::size_t k = 0; k < lines.size() && k < 3; ++k, ly += 15) p.drawText(lines[k], {box.x + 34, ly, box.width - 44, 15}, small, c.label);
+        ly += 4;
+        p.drawText(tr("Location"), {box.x + 34, ly, 60, 16}, small, c.secondaryLabel);
         char loc[64];
         std::snprintf(loc, sizeof loc, "%.5f, %.5f", m["gps_lat"].number(), m["gps_lon"].number());
-        p.drawText(m_showLocation ? std::string(loc) : tr("Hidden"), {box.x + 90, box.y + 26, box.width - 100, 18}, body, c.label);
+        p.drawText(m_showLocation ? std::string(loc) : tr("Hidden"), {box.x + 94, ly - 2, box.width - 104, 18}, body, c.label);
         const std::string label = m_showLocation ? tr("Hide Location") : tr("Show Location");
         const float bw = p.measureText(label, small) + 24;
-        const Rect b{box.x + 34, box.y + 48, bw, 22};
+        const Rect b{box.x + 34, ly + 20, bw, 22};
         p.fillRoundedRect(b, 11.0f, c.fill);
         p.drawText(label, b, small, c.label, TextAlign::Center);
         m_buttons.push_back({b, label, [this] { m_showLocation = !m_showLocation; invalidate(); }});
-        y += 84;
+        y += 104;
     }
 }
 
@@ -1214,7 +1232,8 @@ void DocumentView::drawPrintPanel(Painter& p) {
     const Rect fr = frame();
     const Rect r{fr.center().x - 190, fr.center().y - 130, 380, 270};
     p.fillRect(fr, Color::black(0.25f));
-    p.drawMaterial(r, 16.0f, Material::Popover);
+    p.drawShadow(r, 16.0f, Color::black(0.3f), 20.0f, {0, 6});
+    p.fillRoundedRect(r, 16.0f, c.contentBackground, c.separator, 1.0f);
     Font head = t.font(TextStyle::Headline);
     head.weight = FontWeight::Semibold;
     const Font body = t.font(TextStyle::Body), small = t.font(TextStyle::Subheadline);
