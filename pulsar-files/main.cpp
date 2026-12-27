@@ -24,6 +24,7 @@
 #include "browser.hpp"
 #include "file_icons.hpp"
 #include "applications.hpp"
+#include "doc_view.hpp"
 #include "appsfolder_ui.hpp"
 #include "archives.hpp"
 #include "file_model.hpp"
@@ -458,6 +459,14 @@ inline MenuItem buildScriptMenuItem(const NautilusScript& s, const std::string& 
 }
 
 int main(int argc, char** argv) {
+    // `pulsar-files --viewer <file>`: the plugin viewer window (a process of its own, see viewer_window.cpp).
+    if (argc >= 3 && std::string(argv[1]) == "--viewer") return finder::runViewerProcess(argv[2]);
+    if (argc >= 2 && std::string(argv[1]) == "--list-plugins") {
+        std::vector<std::string> problems;
+        finder::PluginRegistry::instance().reload(&problems);
+        std::cout << finder::PluginRegistry::instance().describe();
+        return 0;
+    }
     bool pickerMode = false;
     bool chooseMultiple = false;
     bool chooseFolder = false;
@@ -1874,6 +1883,13 @@ int main(int argc, char** argv) {
     quickLook->onOpen = [&](const FileEntry& e) {
         quickLook->dismiss();
         browser->open(e);
+    };
+    quickLook->onMaximize = [&](const FileEntry& e) {
+        if (!demo) {
+            std::string err;
+            if (finder::launchViewerWindow(e.path, &err)) quickLook->dismiss();
+            else showAlert(tr("Cannot open the viewer."), err);
+        }
     };
     quickLook->setOnDismiss([&] { app.post([&] { focusView(); }); });
 

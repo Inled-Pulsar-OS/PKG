@@ -11,6 +11,7 @@
 #include <uikit/app.hpp>
 #include <uikit/i18n.hpp>
 
+#include "applications.hpp"
 #include "file_icons.hpp"
 #include "spinner.hpp"
 
@@ -238,6 +239,7 @@ void QuickLookView::finishJob() {
 }
 
 void QuickLookView::willDismiss() {
+    if (m_doc) { removeChild(m_doc.get()); m_doc.reset(); }
     resetLoadState();
     m_loaded = false;  // reopening the same file must set the player up again (it is torn down below)
     if (m_player) {
@@ -300,8 +302,11 @@ void QuickLookView::setEntry(const FileEntry& e) {
     m_physics.setOffset({});
     m_isText = false;
     m_childCount = 0;
+    if (m_doc) { removeChild(m_doc.get()); m_doc.reset(); }
 
-    if (e.isDir) {
+    if (startDocument(e)) {
+        // Image or PDF: the plugin view does everything.
+    } else if (e.isDir) {
         if (m_browser->listing) m_childCount = m_browser->listing(e.path).size();
     } else if (e.kind == FileKind::Video || e.kind == FileKind::Audio) {
         m_videoPaused = false;
@@ -597,6 +602,12 @@ Size QuickLookView::measureContent(Size /*available*/) {
     Size window = host() ? host()->windowSize() : Size{1000, 700};
     const float maxW = std::max(320.0f, window.width * 0.82f);
     const float maxH = std::max(260.0f, window.height * 0.84f);
+    if (m_doc) {
+        const float pw = m_doc->naturalWidth(), ph = m_doc->naturalHeight();
+        if (m_doc->isPaged() || pw <= 0) return {std::min(maxW, 760.0f), std::min(maxH, 680.0f)};
+        const float k = std::min({maxW / pw, (maxH - kHeader) / ph, 1.0f});
+        return {std::max(420.0f, pw * k), std::max(300.0f, ph * k + kHeader)};
+    }
     if (m_isVideo) {
         float aspect = (m_player && m_player->isOpen() && m_player->aspect() > 0.1) ? static_cast<float>(m_player->aspect()) : (16.0f / 9.0f);
         float w = std::min(maxW, 800.0f);
@@ -626,6 +637,28 @@ Rect QuickLookView::closeRect() const { return {frame().x + 14, frame().y + kHea
 
 Rect QuickLookView::openRect() const {
     return {frame().right() - 120, frame().y + (kHeader - 26) * 0.5f, 108, 26};
+}
+
+Rect QuickLookView::maximizeRect() const {
+    return {frame().right() - 120 - 38, frame().y + (kHeader - 26) * 0.5f, 30, 26};
+}
+
+void QuickLookView::arrangeContent(const Rect& content) {
+    Widget::arrangeContent(content);
+    if (m_doc) m_doc->arrange(body());
+}
+
+bool QuickLookView::startDocument(const FileEntry& e) {
+    if (e.isDir) return false;
+    static const char* const kStatic[] = {"png", "jpg", "jpeg", "bmp", "tga", "pdf"};
+    if (std::none_of(std::begin(kStatic), std::end(kStatic), [&](const char* x) { return e.ext == x; })) return false;
+    const PluginInfo* plugin = PluginRegistry::instance().find(mimeTypeFor(e.path), e.ext, "preview");
+    if (!plugin) return false;
+    m_doc = std::make_shared<DocumentView>(DocumentView::Mode::Preview, *plugin);
+    m_doc->onLoaded = [this] { invalidateLayout(); };
+    addChild(m_doc);
+    m_doc->open(e.path);
+    return true;
 }
 
 Rect QuickLookView::body() const { return Rect::fromLTRB(frame().x, frame().y + kHeader, frame().right(), frame().bottom()); }
@@ -699,6 +732,11 @@ void QuickLookView::drawPanel(Painter& p) {
     const Font titleFont = t.font(TextStyle::Headline);
     const Rect titleArea{r.x + 130, r.y, r.width - 260, kHeader};
     p.drawText(truncateMiddle(p, m_entry.name, titleFont, titleArea.width), titleArea, titleFont, c.label, TextAlign::Center);
+    if (m_doc) {
+        const Rect mx = maximizeRect();
+        if (m_hover == 2) p.fillRoundedRect(mx, mx.height * 0.5f, c.hover);
+        p.drawIcon(Icon::Expand, mx.inset(6.0f), c.label);
+    }
     const Rect open = openRect();
     if (m_hover == 1) p.fillRoundedRect(open, open.height * 0.5f, c.hover);
     p.drawIcon(Icon::ArrowUpRight, {open.x + 10, open.center().y - 7, 14, 14}, c.label);
@@ -708,7 +746,9 @@ void QuickLookView::drawPanel(Painter& p) {
     const Rect b = body();
     p.pushClip(b);
 
-    if (m_isVideo) {
+    if (m_doc) {
+        m_doc->paint(p);
+    } else if (m_isVideo) {
         // The frame was already taken and uploaded by draw() before the panel's blur passes (see there).
         p.fillRect(b, Color::black());
         if (m_videoTexture && !m_videoTexture->isEmpty()) {
@@ -1072,6 +1112,9 @@ bool QuickLookView::onKeyDown(const KeyEvent& e) {
         dismiss();
         return true;
     }
+    if (m_doc && e.key != Key::Left && e.key != Key::Right && e.key != Key::Enter) {
+        if (m_doc->onKeyDown(e)) return true;
+    }
     if (m_isPdf && !m_pdfPages.empty()) {
         const PdfLayout lay = pdfLayout();
         const float page = std::max(40.0f, body().height - 40.0f);
@@ -1106,6 +1149,10 @@ bool QuickLookView::onPointerDown(const PointerEvent& e) {
     if (e.button != MouseButton::Left) return false;
     if (closeRect().contains(e.position)) {
         dismiss();
+        return true;
+    }
+    if (m_doc && maximizeRect().contains(e.position)) {
+        if (onMaximize) onMaximize(m_entry);
         return true;
     }
     if (openRect().contains(e.position)) {
@@ -1215,7 +1262,7 @@ void QuickLookView::onPointerMove(const PointerEvent& e) {
         requestAnimationFrame();
     }
     m_hoverExtract = m_isArchive && m_archive && m_archive->ok && archiveLayout().extract.contains(e.position);
-    int next = closeRect().contains(e.position) ? 0 : openRect().contains(e.position) ? 1 : -1;
+    int next = closeRect().contains(e.position) ? 0 : openRect().contains(e.position) ? 1 : (m_doc && maximizeRect().contains(e.position)) ? 2 : -1;
     if (next != m_hover) {
         m_hover = next;
     }

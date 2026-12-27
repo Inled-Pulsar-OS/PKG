@@ -112,6 +112,7 @@ struct Prepared {
     std::string exe, scratch;
     std::string uidMap, gidMap;
     SandboxLimits limits;
+    bool pdeathsig = true;  // see SandboxedProcess::start: not for long-lived helpers
 };
 
 std::string findExecutable(const std::string& name) {
@@ -161,8 +162,10 @@ void writeFile(const char* path, const std::string& text) {
 // Runs in the forked child, before exec. Exits with 127 when it can't exec.
 [[noreturn]] void childMain(const Prepared& p, int in, int out, int err) {
     setpgid(0, 0);
-    prctl(PR_SET_PDEATHSIG, SIGKILL);
-    if (getppid() == 1) _exit(127);
+    if (p.pdeathsig) {
+        prctl(PR_SET_PDEATHSIG, SIGKILL);
+        if (getppid() == 1) _exit(127);
+    }
     dup2(in, 0);
     dup2(out, 1);
     dup2(err, 2);
@@ -336,7 +339,10 @@ SandboxedProcess::~SandboxedProcess() { stop(200); }
 bool SandboxedProcess::start(const std::vector<std::string>& argv, const SandboxLimits& limits, std::string* error) {
     stop(0);
     if (argv.empty()) { if (error) *error = "no program"; return false; }
-    const Prepared prep = prepare(argv, limits);
+    // No PDEATHSIG here: Linux ties it to the *thread* that forked, and sessions are started from worker threads that
+    // end right after. A helper leaves when its stdin closes (Files exits, crashes, or stops the session).
+    Prepared prep = prepare(argv, limits);
+    prep.pdeathsig = false;
     Spawned s = spawn(prep);
     if (s.pid < 0) { if (error) *error = "can't start the helper"; return false; }
     m_pid = s.pid;

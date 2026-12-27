@@ -13,6 +13,7 @@
 #include "animated_image.hpp"
 #include "archive_preview.hpp"
 #include "browser.hpp"
+#include "doc_view.hpp"
 #include <uikit/media_player.hpp>
 
 namespace finder {
@@ -78,10 +79,12 @@ public:
 
     std::function<void(uikit::Key)> onArrow;
     std::function<void(const FileEntry&)> onOpen;
+    std::function<void(const FileEntry&)> onMaximize;  ///< the Maximize button: open the file in its own viewer window
     void setEntry(const FileEntry& e);
     [[nodiscard]] const FileEntry& entry() const { return m_entry; }
 
     uikit::Size measureContent(uikit::Size available) override;
+    void arrangeContent(const uikit::Rect& content) override;
     [[nodiscard]] bool acceptsFocus() const override { return true; }
     [[nodiscard]] bool isInteractive() const override { return true; }
     bool onKeyDown(const uikit::KeyEvent& e) override;
@@ -135,9 +138,12 @@ private:
     void volumeFromX(float x);
     [[nodiscard]] uikit::Rect closeRect() const;
     [[nodiscard]] uikit::Rect openRect() const;
+    [[nodiscard]] uikit::Rect maximizeRect() const;
+    bool startDocument(const FileEntry& e);
     [[nodiscard]] uikit::Rect body() const;
 
     std::shared_ptr<Browser> m_browser;
+    std::shared_ptr<DocumentView> m_doc;  ///< image / PDF preview: the same plugin viewer as the maximized window
     FileEntry m_entry;
     std::shared_ptr<uikit::ImageData> m_image;
     std::vector<std::string> m_lines;  // text preview
