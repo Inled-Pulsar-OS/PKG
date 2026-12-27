@@ -14,10 +14,14 @@ and (optionally) a window in full screen never open the overlay.
 
 ## How it is built
 
-* **No polling.** The gestures are recognised from the stage `captured-event` motion events. While the pointer rests
-  nothing runs: no timer, no signal wakeups. This replaces the old detector, which polled the pointer 25 times a second
-  for as long as the extension was enabled. Per motion event the cost is a read of the time stamp (events closer than 6 ms
-  are dropped before the coordinates are read) and about 40 to 60 ns of arithmetic on preallocated typed arrays.
+* **Activity-driven sampling (`pointerSampler.js`), not stage events.** The first version listened to the stage
+  `captured-event` motion events, and that only works on the empty desktop: on Wayland, while the pointer is over a client
+  window mutter hands the pointer to that client and the shell stage emits no motion events (measured on GNOME Shell 51.2
+  in a VM: 112 events over the desktop, 0 over a text editor, 0 on `window_group` and `uiGroup` too). The sampler arms a
+  one-shot "user active" watch on the core idle monitor, which sees every input whatever is under the pointer. At rest
+  nothing runs (no timer). The first input starts a 16 ms timer that reads `global.get_pointer()` and feeds the engine only
+  when the position or the buttons changed; after 300 ms without movement the timer is removed and the watch re-armed.
+  The engine costs about 40 to 60 ns per sample on preallocated typed arrays.
 * **`gestures.js`** is pure JavaScript (no Clutter or GLib), so it runs in the shell and in the tests.
   * `CircleDetector` integrates the turning angle between steps of at least 12 px. A circle adds 2 pi per lap. It fires when
     the angle reaches `circles` laps (88 % of each), at least 70 % of the turning goes one way, and the path is round
@@ -44,7 +48,9 @@ gjs -m tests/gestures.test.js
 Synthetic traces at 60, 125, 250 and 1000 Hz with hand noise: two and three laps, ovals, tilted and drifting circles,
 shakes in several directions, and false-positive checks (single circle, a lap and a half, slow circles, tiny and huge
 circles, figure of eight, straight drags, reading text, slow selection sweeps, and five simulated hours of everyday
-pointer use with reaches, corrections and pauses). The test also prints the cost per sample.
+pointer use with reaches, corrections and pauses). The test also prints the cost per sample. Section 3c replays the
+traces as the sampler delivers them over a window (16 ms timer, jitter, stalls of 30 to 120 ms, rest resets). The script
+`tests/qmp-gesture.py` injects circles and shakes into a QEMU VM through QMP for the real-shell check.
 
 ## The capture tool, macOS-style (design, not built yet)
 

@@ -9,6 +9,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import { GestureEngine, shakeOptionsFor, GESTURE_CIRCLES, GESTURE_SHAKE } from './gestures.js';
 import { CursorFinder } from './cursorFinder.js';
+import { PointerSampler } from './pointerSampler.js';
 
 import { ScreenshotOCRController } from './ocr.js';
 import { LensUploader } from './uploader.js';
@@ -87,7 +88,7 @@ export default class ShotzyExtension extends Extension {
         this._overlayMessage = null;
         this._overlayMessageTimeoutId = 0;
         this._areaSelectorSetCursorTypeOriginal = null;
-        this._capturedEventId = 0;
+        this._sampler = null;
         this._engine = null;
         this._finder = null;
         this._buttonsDown = false;
@@ -104,8 +105,9 @@ export default class ShotzyExtension extends Extension {
         });
     }
 
-    // Pointer gestures. They are driven by the stage's motion events, so nothing runs
-    // (no timer, no polling) while the pointer rests. See gestures.js for the recognisers.
+    // Pointer gestures. The pointer is sampled by pointerSampler.js, which only runs while
+    // the pointer is in use (nothing runs while it rests) and, unlike the stage's motion
+    // events, also works over client windows. See gestures.js for the recognisers.
     //
     //   Shake to find : shake the pointer quickly, its cursor grows for a moment.
     //   Draw to Search: draw circles with the pointer several times in a row, the
@@ -145,61 +147,59 @@ export default class ShotzyExtension extends Extension {
                 () => (GLib.get_monotonic_time() - this._lastShakeUs) < 380000);
         }
 
-        const buttonMask = Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK |
+        this._buttonMask = Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2_MASK |
             Clutter.ModifierType.BUTTON3_MASK;
 
-        this._capturedEventId = global.stage.connect('captured-event', (_stage, event) => {
-            if (event.type() !== Clutter.EventType.MOTION)
-                return Clutter.EVENT_PROPAGATE;
+        // Not `captured-event`: over a client window mutter does not deliver the pointer
+        // events to the stage (see pointerSampler.js). Sample the pointer instead.
+        this._sampler = new PointerSampler(
+            (t, x, y, mods) => this._onPointer(t, x, y, mods),
+            () => this._onPointerRest());
+        this._sampler.start();
+    }
 
-            const engine = this._engine;
-            if (!engine)
-                return Clutter.EVENT_PROPAGATE;
+    _onPointer(t, x, y, mods) {
+        const engine = this._engine;
+        if (!engine)
+            return;
 
-            // Dragging, selecting or painting is never a gesture.
-            if (event.get_state() & buttonMask) {
-                if (!this._buttonsDown) {
-                    this._buttonsDown = true;
-                    engine.reset();
-                    this._finder?.hide();
-                }
-                return Clutter.EVENT_PROPAGATE;
-            }
-            this._buttonsDown = false;
-
-            // Event time in ms; some synthetic events carry none.
-            const t = event.get_time() || Math.floor(GLib.get_monotonic_time() / 1000);
-            if (!engine.wants(t))
-                return Clutter.EVENT_PROPAGATE;
-
-            if (this._gesturesBlocked()) {
+        // Dragging, selecting or painting is never a gesture.
+        if (mods & this._buttonMask) {
+            if (!this._buttonsDown) {
+                this._buttonsDown = true;
                 engine.reset();
-                return Clutter.EVENT_PROPAGATE;
+                this._finder?.hide();
             }
+            return;
+        }
+        this._buttonsDown = false;
 
-            const [x, y] = event.get_coords();
-            if (this._finder?.visible)
-                this._finder.follow(x, y);
+        if (this._gesturesBlocked()) {
+            engine.reset();
+            return;
+        }
 
-            const gesture = engine.push(t, x, y);
-            if (gesture === GESTURE_SHAKE) {
-                this._lastShakeUs = GLib.get_monotonic_time();
-                if (this._finder && !this._finder.showing)
-                    this._finder.show(x, y, this._settings.get_double('shake-size'));
-            } else if (gesture === GESTURE_CIRCLES) {
-                this._openSearch();
-            }
-            return Clutter.EVENT_PROPAGATE;
-        });
+        if (this._finder?.visible)
+            this._finder.follow(x, y);
+
+        const gesture = engine.push(t, x, y);
+        if (gesture === GESTURE_SHAKE) {
+            this._lastShakeUs = GLib.get_monotonic_time();
+            if (this._finder && !this._finder.showing)
+                this._finder.show(x, y, this._settings.get_double('shake-size'));
+        } else if (gesture === GESTURE_CIRCLES) {
+            this._openSearch();
+        }
+    }
+
+    _onPointerRest() {
+        this._engine?.reset();
+        this._buttonsDown = false;
     }
 
     _teardownGestures() {
-        if (this._capturedEventId) {
-            try {
-                global.stage.disconnect(this._capturedEventId);
-            } catch (e) {}
-            this._capturedEventId = 0;
-        }
+        this._sampler?.stop();
+        this._sampler = null;
         this._finder?.destroy();
         this._finder = null;
         this._engine = null;

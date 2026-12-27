@@ -381,6 +381,114 @@ for (const width of [1920, 2560, 3840]) {
 check('a shake never opens the search', rate(200, i => runEngine(lineShake({rev: 6, amp: 150,
     strokeMs: 90 + (i % 4) * 25, seed: 4200 + i, tilt: i * 0.2})).circles === 0) === 1);
 
+// ---- 3c. pointer polled by pointerSampler.js (the pointer is over a client window) -----------
+//
+// On Wayland the stage gets no motion events while the pointer is over an app, so the shell
+// extension samples the pointer: a 16 ms timer that is late by up to a few ms, sometimes
+// stalls (a busy compositor, 30 to 120 ms) and reports only positions that changed. Nothing
+// reaches the recognisers at rest: after 300 ms without movement the engine is reset.
+
+// pos(t) is the continuous hand path in ms; returns what the sampler would deliver, as
+// [t, x, y] or [t, null] for "pointer at rest" (engine reset).
+function polled(pos, durMs, seed, {intervalMs = 16, stallProb = 0.04, rest = 300} = {}) {
+    const rand = rng(seed);
+    const out = [];
+    let t = 0;
+    let lx = NaN;
+    let ly = NaN;
+    let lastMove = 0;
+    while (t <= durMs) {
+        const [fx, fy] = pos(t);
+        const x = Math.round(fx);
+        const y = Math.round(fy);
+        if (x !== lx || y !== ly) {
+            lx = x;
+            ly = y;
+            lastMove = t;
+            out.push([100000 + t, x, y]);
+        } else if (t - lastMove >= rest && lastMove >= 0) {
+            out.push([100000 + t, null, null]);
+            lastMove = Infinity;
+        }
+        t += intervalMs + rand() * 4 + (rand() < stallProb ? 30 + rand() * 90 : 0);
+    }
+    return out;
+}
+
+function runPolled(trace, engine = new GestureEngine()) {
+    let circles = 0;
+    let shakes = 0;
+    let was = false;
+    for (const [t, x, y] of trace) {
+        if (x === null) {
+            engine.reset();
+            was = false;
+            continue;
+        }
+        const r = engine.push(t, x, y);
+        if (r === GESTURE_CIRCLES)
+            circles++;
+        if (r === GESTURE_SHAKE && !was)
+            shakes++;
+        was = r === GESTURE_SHAKE;
+    }
+    return {circles, shakes};
+}
+
+const circlePath = (radius, lapMs, tilt = 0, aspect = 1) => t => {
+    const a = 2 * Math.PI * t / lapMs + 0.17 * Math.sin(4 * Math.PI * t / lapMs);
+    const x = radius * Math.cos(a);
+    const y = radius * aspect * Math.sin(a);
+    return [900 + x * Math.cos(tilt) - y * Math.sin(tilt), 500 + x * Math.sin(tilt) + y * Math.cos(tilt)];
+};
+
+check('over a window (pointer polled every ~16 ms with stalls): two to three circles open the search',
+    rate(300, i => {
+        const r = runPolled(polled(circlePath(50 + (i % 8) * 20, 700 + (i % 8) * 120, i, 1 - (i % 4) * 0.1),
+            3.2 * (700 + (i % 8) * 120) + 300, 5000 + i));
+        return r.circles >= 1 && r.shakes === 0;
+    }) >= 0.9);
+
+check('over a window: fast circles (0.35 to 0.7 s a lap) open the search and do not shake',
+    rate(300, i => {
+        const lap = 350 + (i % 8) * 50;
+        const r = runPolled(polled(circlePath(40 + (i % 9) * 18, lap, i), 4 * lap, 5400 + i));
+        return r.circles >= 1 && r.shakes === 0;
+    }) >= 0.9);
+
+check('over a window: a single circle and a lap and a half never open the search',
+    rate(300, i => {
+        const lap = 700 + (i % 8) * 100;
+        return runPolled(polled(circlePath(50 + (i % 9) * 18, lap, i), (i % 2 ? 1.5 : 1.05) * lap, 5800 + i)).circles === 0;
+    }) >= 0.99);
+
+check('over a window: a side-to-side shake is detected and never opens the search',
+    rate(200, i => {
+        const amp = 90 + (i % 5) * 25;
+        const freq = 4 + (i % 4);
+        const r = runPolled(polled(t => [900 + amp * Math.sin(2 * Math.PI * freq * t / 1000), 500], 1400, 6200 + i));
+        return r.shakes >= 1 && r.circles === 0;
+    }) >= 0.9);
+
+check('over a window: a circle drawn after the pointer rested starts a fresh gesture',
+    rate(100, i => {
+        const e = new GestureEngine();
+        const lap = 800;
+        const first = runPolled(polled(circlePath(70, lap, i), 1.2 * lap, 6600 + i), e);   // one lap: nothing
+        const second = runPolled(polled(circlePath(70, lap, i), 3.2 * lap, 6700 + i), e);  // after rest: opens
+        return first.circles === 0 && second.circles >= 1;
+    }) >= 0.9);
+
+// ---- 3d. structure guard: the gestures must not depend on stage motion events --------------
+
+if (globalThis.process) {
+    const fs = await import('node:fs');
+    const dir = new URL('../usr/share/gnome-shell/extensions/pulsar-circle-to-search@inled.es/', import.meta.url);
+    const ext = fs.readFileSync(new URL('extension.js', dir), 'utf8');
+    check('extension.js feeds the gestures from PointerSampler, not from stage captured-event',
+        ext.includes('new PointerSampler(') && !/stage\.connect\(\s*['"](captured|motion)-event/.test(ext));
+}
+
 // ---- 4. false positives over long, everyday traces -----------------------------------------
 
 {
