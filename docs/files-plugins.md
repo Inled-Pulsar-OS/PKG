@@ -62,7 +62,9 @@ Unknown fields MUST be ignored. A malformed manifest disables only that plugin.
 | `viewer` | It can fill its own window: zoom, tools, toolbar. | `open`, `render` |
 | `text` | It provides a text layer, so selection, copy and search work. | `text` |
 | `ocr` | Files MAY run OCR on its rendered pages (needs `tesseract`). The plugin does nothing; the capability only says that pages are images of text. | `render` |
-| `edit` | It can save changes (annotations, rotation, crop). | `save` |
+| `edit` | It can save changes (annotations, rotation, crop). | `annots` | `{}` | `{pages:[{page,items:[{index,rects:[[x,y,w,h]...],color,text}]}]}`: the /Highlight annotations already in the file (page-normalised rects; `index` = position in the page's /Annots). |
+| `apply` | `ops` (only `remove_highlight` matters) | `render_path` is set so later `render` calls draw the page without those highlights (empty list restores the original). |
+| `save` |
 | `print` | Pages can go to the printer. Files prints from a PDF the plugin exports. | `export-pdf` |
 
 A plugin MUST NOT claim a capability it can't serve: Files shows the buttons that match the capabilities.
@@ -83,7 +85,7 @@ The helper is started as `exec --pulsar-files-api=1`, with **stdin/stdout as the
 | `open` | `path`, `password` (optional) | `pages` (count), `page_sizes` (`[[w,h],...]`, in points, first 64 only plus `default_size`), `title`, `metadata` (flat string map), `needs_password` (bool), `has_text` (bool) |
 | `render` | `page` (0-based), `scale` (1.0 = 72 dpi), `rotation` (0, 90, 180, 270), `max_pixels` | `file`, `format` (`"rgba"`: a raw `PFRG` file, see below, preferred because Files then needs no image decoder; or `"png"`, used for OCR), `width`, `height` |
 | `text` | `page` | `words`: `[{"t":"word","x":0..1,"y":0..1,"w":0..1,"h":0..1,"line":n,"block":n}]`; boxes are relative to the **unrotated** page, top left origin |
-| `save` | `ops`: list of `{"op":"highlight","page":n,"rects":[[x,y,w,h]...],"color":"#ffeb3b"}`, `{"op":"rotate","page":n,"degrees":90}`, `{"op":"crop","x":..,"y":..,"w":..,"h":..}` (plugin-defined set, declared in `save_ops` of `hello`) | `file` (the new document, written in scratch). Files verifies it, then replaces the original atomically. |
+| `save` | `ops`: list of `{"op":"highlight","page":n,"rects":[[x,y,w,h]...],"color":"#ffeb3b"}`, `{"op":"rotate","page":n,"degrees":90}`, `{"op":"crop","x":..,"y":..,"w":..,"h":..}` (plugin-defined set, declared in `save_ops` of `hello`; the PDF helper also takes `{"op":"remove_highlight","page":n,"index":i}` and `{"op":"remove_all_highlights","page":n}`, which delete only /Highlight annotations and their /Popup) | `file` (the new document, written in scratch). Files verifies it, then replaces the original atomically. |
 | `export-pdf` | same `ops` as `save` (optional) | `file` (a PDF for printing, with pending edits applied) |
 | `export-png` | same `ops` as `save` | `file` (image helper only: the edited image as PNG, for "Save a Copy") |
 | `close` | none | `{}`; the helper exits. |
@@ -178,3 +180,10 @@ Installing a plugin does not change the default application of the file type: th
 
 The exact implementation status of each row is in the "Implementation status" section of
 [files-preview-design.md](files-preview-design.md).
+
+## Open With: the viewers as applications
+
+Files ships `pulsar-files-viewer-pdf.desktop` and `pulsar-files-viewer-image.desktop` (`Exec=pulsar-files --viewer %f`, `NoDisplay` false so GIO,
+GNOME and Files' own list show them). Their `MimeType=` equals the plugin MIME lists (a test checks it). `X-Pulsar-ExactTypesOnly=true` keeps
+Files from suggesting them as "similar" for other types or in "Other Applications". No `mimeapps.list` default is installed: until the user
+chooses one, the first application listed for the type (`g_app_info_get_all_for_type` order) may still decide the default in other desktops.
