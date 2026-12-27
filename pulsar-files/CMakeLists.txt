@@ -11,6 +11,8 @@ pkg_check_modules(FINDER_WEBP QUIET IMPORTED_TARGET libwebp)
 # the two can be extended independently.
 set(FILES_VIEWER_SOURCES)
 set(FILES_APPS_SOURCES)
+include(${CMAKE_CURRENT_SOURCE_DIR}/viewer.cmake OPTIONAL)  # defines FILES_VIEWER_SOURCES (+ helper tools)
+include(${CMAKE_CURRENT_SOURCE_DIR}/apps.cmake OPTIONAL)    # defines FILES_APPS_SOURCES
 uikit_app(pulsar-files ID es.inled.pulsar.Files DESKTOP_FILE pulsar-files ICON_NAME pulsar-files
   SOURCES applications.cpp archives.cpp main.cpp browser.cpp file_icons.cpp file_model.cpp file_ops.cpp
           file_clipboard.cpp file_panels.cpp panels.cpp preview_cache.cpp views.cpp volumes.cpp tag_manager.cpp
