@@ -71,7 +71,7 @@ apt-get install -y --no-install-recommends \
     libwayland-dev wayland-protocols libgl-dev libegl-dev libvulkan-dev glslang-tools \
     libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev libwebp-dev libarchive-dev \
     libglib2.0-dev libgdk-pixbuf-2.0-dev libgtk-4-dev libpango1.0-dev libcairo2-dev libpoppler-glib-dev libadwaita-1-dev libgraphene-1.0-dev \
-    librsvg2-dev libheif-dev libjxl-dev libraw-dev libzip-dev libxml2-dev \
+    librsvg2-dev libheif-dev libjxl-dev libraw-dev libzip-dev libxml2-dev libqpdf-dev \
     cargo-web rustc-web
 # trixie's plain rustc is 1.85; current gtk4-rs crates need >= 1.92: use Debian's rustc-web (1.96).
 RUSTC_BIN="$(dpkg -L rustc-web | grep -E '/bin/rustc(-web)?$' | head -1)"

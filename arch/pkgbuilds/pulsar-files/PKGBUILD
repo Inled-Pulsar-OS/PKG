@@ -1,15 +1,21 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-files
 pkgver=0.2.0
-pkgrel=11
+pkgrel=12
 pkgdesc="Files (formerly Finder): file manager and native file chooser portal for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('pulsar-uikit>=0.5.3' 'pulsar-thumbnailer' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'libarchive' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject')
-makedepends=('cmake' 'ninja')
+depends=('pulsar-uikit>=0.5.3' 'pulsar-thumbnailer' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'libarchive' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject' 'qpdf' 'poppler' 'tesseract' 'tesseract-data-eng' 'tesseract-data-spa' 'cups')
+makedepends=('cmake' 'ninja' 'qpdf')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
-            'poppler: PDF thumbnail and preview rendering'
+            'tesseract-data-fra: text recognition (OCR) in French'
+            'tesseract-data-deu: text recognition (OCR) in German'
+            'tesseract-data-ita: text recognition (OCR) in Italian'
+            'tesseract-data-por: text recognition (OCR) in Portuguese'
+            'tesseract-data-rus: text recognition (OCR) in Russian'
+            'tesseract-data-jpn: text recognition (OCR) in Japanese'
+            'tesseract-data-chi_sim: text recognition (OCR) in Simplified Chinese'
             'pulsaros-flydrop: share files with nearby devices through FlyDrop'
             'pulsaros-cloud: cloud drive manager via rclone')
 provides=('finder' 'nautilus')
