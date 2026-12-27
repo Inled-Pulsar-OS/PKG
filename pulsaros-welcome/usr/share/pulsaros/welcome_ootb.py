@@ -495,11 +495,11 @@ COMMON_LANGS = {
 }
 
 # ── Appearance modes ─────────────────────────────────────────────────────────
-# dark / liquid_glass / liquid_glass_light all end in Liquid Glass with the "vivid" profile: the
-# defaults the system ships (profile-style 'new'), so nothing is written key by key and the
-# dconf of the new user holds only what is needed. "light" keeps the Blur My Shell look.
+# Only the two "Liquid Glass" cards (liquid_glass, liquid_glass_light) end in Liquid Glass with the
+# "vivid" profile (the defaults the system ships). The plain "dark" and "light" cards are the Blur
+# My Shell (blur) look: the user's choice is what gets applied, never the other effect.
 DARK_MODES = ("dark", "liquid_glass")
-GLASS_MODES = ("dark", "liquid_glass", "liquid_glass_light")
+GLASS_MODES = ("liquid_glass", "liquid_glass_light")
 LG_UUID = "liquid-glass@thinkingcoding1231.gmail.com"
 BMS_UUID = "blur-my-shell@aunetx"
 LG_PATH = "/org/gnome/shell/extensions/liquid-glass/"
