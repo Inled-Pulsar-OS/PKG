@@ -127,7 +127,9 @@ void drawFileIcon(Painter& p, const Rect& r, const FileEntry& e, const IconStyle
     const Rect sq{r.center().x - s * 0.5f, r.center().y - s * 0.5f, s, s};
     p.pushOpacity(style.dimmed ? 0.45f : 1.0f);
     const Preview* preview = style.preview;
-    if (e.isDir) {
+    if (style.appIcon && style.appIcon->width() > 0) {
+        p.drawImage(sq.inset(s * 0.04f), *style.appIcon);
+    } else if (e.isDir) {
         drawFolderIcon(p, sq, style.folderGlyph, 1.0f, style.tagColor);
     } else if (preview && preview->image && preview->image->width() > 0) {
         drawImageThumbnail(p, sq, *preview->image);

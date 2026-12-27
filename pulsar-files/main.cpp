@@ -24,6 +24,7 @@
 #include "browser.hpp"
 #include "file_icons.hpp"
 #include "applications.hpp"
+#include "appsfolder_ui.hpp"
 #include "archives.hpp"
 #include "file_model.hpp"
 #include "file_ops.hpp"
@@ -1032,7 +1033,9 @@ int main(int argc, char** argv) {
     auto focusView = [&] {
         if (auto* v = currentView(); v && v->host()) v->host()->setFocus(v, false);
     };
-    auto isRealFolder = [&] { return !browser->searching && browser->path != kRecents && !browser->path.starts_with("tag:"); };
+    auto inApps = [&] { return browser->path == apps::kApplicationsLocation; };  // the virtual Applications folder
+    std::unique_ptr<apps::Controller> appsCtl;
+    auto isRealFolder = [&] { return !browser->searching && browser->path != kRecents && !browser->path.starts_with("tag:") && !inApps(); };
     auto inTrash = [&] { return isInside(browser->path, trashFilesDirectory()); };
 
     browser->listing = [&](const std::string& folder) -> const std::vector<FileEntry>& {
@@ -1125,7 +1128,7 @@ int main(int argc, char** argv) {
             for (const auto& f : favorites) {
                 if (f.path == browser->path) sel = f.path;
             }
-            if (browser->path == "/" || browser->path == trashFilesDirectory()) sel = browser->path;
+            if (browser->path == "/" || browser->path == trashFilesDirectory() || browser->path == apps::kApplicationsLocation) sel = browser->path;
             for (const auto& v : mountedVolumes()) {
                 if (v.mountPoint == browser->path) sel = v.mountPoint;
             }
@@ -1286,6 +1289,10 @@ int main(int argc, char** argv) {
     std::function<void(const std::string&, const std::string&, bool)> navigateTo;
     navigateTo = [&](const std::string& rawPath, const std::string& select, bool recordHistory) {
         std::string path = rawPath;
+        if (inApps() && path != browser->path) {
+            apps::setFilter({});
+            searchField.setText("");
+        }
         if (path.starts_with("tag:")) {
             std::string tagName = path.substr(4);
             browser->path = path;
@@ -1301,7 +1308,7 @@ int main(int argc, char** argv) {
             return;
         }
         const bool cloudFolder = isCloudPath(path);
-        if (path != kRecents && !cloudFolder) {
+        if (path != kRecents && !cloudFolder && path != apps::kApplicationsLocation) {
             std::error_code ec;
             if (!fs::is_directory(path, ec)) {
                 if (fs::exists(path, ec)) {  // a file: show it selected in its folder
@@ -1519,7 +1526,9 @@ int main(int argc, char** argv) {
     };
 
     browser->open = [&](const FileEntry& e) {
-        if (e.isDir) {
+        if (inApps() && appsCtl) {
+            appsCtl->open(e.path);
+        } else if (e.isDir) {
             navigateTo(e.path, {}, true);
         } else if (isInTrash(e.path)) {
             showAlert("“" + e.name + "” " + tr("is in the Trash."), tr("To use this item, please drag it out of the Trash or select Put Back."));
@@ -1556,7 +1565,7 @@ int main(int argc, char** argv) {
 
     auto moveToTrashSelected = [&] {
         auto paths = browser->selectedPaths();
-        if (paths.empty()) return;
+        if (paths.empty() || inApps()) return;  // applications are removed with Uninstall, never trashed from here
         if (inTrash()) {
             auto alert = std::make_shared<AlertView>(
                 tr("Permanently delete ") + (paths.size() == 1 ? "“" + fs::path(paths[0]).filename().string() + "”"
@@ -1618,7 +1627,7 @@ int main(int argc, char** argv) {
     };
 
     auto copyPaths = [&](const std::vector<std::string>& paths, bool cut) {
-        if (paths.empty()) return;
+        if (paths.empty() || (cut && inApps())) return;
         if (!writeFileClipboard({paths, cut})) {
             showAlert(tr("Cannot copy files"), tr("Failed to write to clipboard, please try again."));
             return;
@@ -1717,7 +1726,7 @@ int main(int argc, char** argv) {
     };
 
     auto renameSelected = [&] {
-        if (browser->selection.size() != 1 || inTrash()) return;
+        if (browser->selection.size() != 1 || inTrash() || inApps()) return;
         const std::string path = *browser->selection.begin();
         if (mode == ViewMode::Columns) columnBrowser->beginRename(path);
         else if (auto* v = currentView()) v->beginRename(path);
@@ -1763,6 +1772,7 @@ int main(int argc, char** argv) {
     };
 
     browser->drop = [&](const std::vector<std::string>& paths, const std::string& folder, bool copy) {
+        if (inApps()) copy = true;  // dragging an application out of the folder copies it; never moves it
         auto done = [&](std::vector<std::string> results) {
             if (browser->searching) return;
             selectAfterOp(results);
@@ -1796,6 +1806,10 @@ int main(int argc, char** argv) {
     // for everything of this kind.
     auto showInfo = [&] {
         auto paths = browser->selectedPaths();
+        if (inApps() && appsCtl) {
+            if (!paths.empty()) appsCtl->showInfo(paths.front());
+            return;
+        }
         const std::string path = paths.empty() ? (isRealFolder() ? browser->path : std::string()) : paths.front();
         auto entry = path.empty() ? std::nullopt : statEntry(path);
         if (!entry || !page->host()) return;
@@ -1840,6 +1854,10 @@ int main(int argc, char** argv) {
         return statEntry(p);
     };
     browser->quickLook = [&] {
+        if (inApps() && appsCtl) {  // Space on an application shows its information, not its launcher file
+            if (auto ps = browser->selectedPaths(); !ps.empty()) appsCtl->showInfo(ps.front());
+            return;
+        }
         if (quickLook->isShown()) {
             quickLook->dismiss();
             return;
@@ -1916,6 +1934,11 @@ int main(int argc, char** argv) {
     std::string searchRoot;
     auto startSearch = [&](const std::string& q) {
         searchQuery = q;
+        if (inApps()) {  // the Applications folder filters its own list
+            apps::setFilter(q);
+            reload();
+            return;
+        }
         if (q.empty()) {
             if (!browser->searching) return;
             searcher.cancel();
@@ -2422,8 +2445,24 @@ int main(int argc, char** argv) {
         return items;
     };
 
+    {
+        apps::Hooks hooks;
+        hooks.host = [&]() -> WidgetHost* { return page->host(); };
+        hooks.alert = [&](const std::string& title, const std::string& detail) { showAlert(title, detail); };
+        hooks.trash = [&](const std::vector<std::string>& paths, std::function<void()> done) {
+            ops.trash(paths, [done = std::move(done)](auto) { done(); });
+        };
+        hooks.navigate = [&](const std::string& folder, const std::string& select) { navigateTo(folder, select, true); };
+        hooks.reload = [&] { reload(); };
+        hooks.copyText = [&](const std::string& text) { if (auto* h = page->host()) h->setClipboardText(text); };
+        hooks.refocus = [&] { app.post([&] { focusView(); }); };
+        hooks.demo = demo;
+        appsCtl = std::make_unique<apps::Controller>(std::move(hooks));
+        apps::setOnChanged([&] { if (inApps()) reload(); });  // package, version and size arrive after the first listing
+    }
     browser->contextMenu = [&](Widget& /*from*/, Point at, bool onItem) {
-        menu->setItems(onItem ? itemItems() : backgroundItems());
+        if (inApps() && appsCtl) menu->setItems(onItem ? appsCtl->itemMenu(browser->selectedPaths()) : appsCtl->backgroundMenu());
+        else menu->setItems(onItem ? itemItems() : backgroundItems());
         menu->setGap(2);
         page->menuAnchor->arrange({at.x, at.y, 1, 1});
         menu->showFrom(*page->menuAnchor);
@@ -2476,7 +2515,7 @@ int main(int argc, char** argv) {
     rebuildSidebar = [&] {
         std::vector<SidebarItem> items{SidebarItem::header(tr("Favorites"))};
         std::vector<SidebarItem> favoriteItems;
-        favoriteItems.push_back(SidebarItem("applications://pulsar", Icon::Grid, tr("Applications")));
+        favoriteItems.push_back(SidebarItem(apps::kApplicationsLocation, Icon::Grid, tr("Applications")));
         for (const auto& f : favorites) favoriteItems.push_back(SidebarItem(f.path, placeIcon(f.path), f.title));
         for (const auto& f : customFavorites) {
             SidebarItem item = SidebarItem(f.path, placeIcon(f.path), f.title);
@@ -2750,8 +2789,8 @@ int main(int argc, char** argv) {
     };
     sidebar.onSelect([&](std::string id) {
         if (id.empty()) return;
-        if (id == "applications://pulsar") {
-            spawnDetached({"pulsar-apps-viewer"});
+        if (id == apps::kApplicationsLocation) {
+            navigateTo(id, {}, true);
             return;
         }
         if (id == "pulsar-cloud://choose" || id == "cloud_header_add") {
@@ -3010,7 +3049,8 @@ int main(int argc, char** argv) {
     // perms:<owner|group|others>:<rw|r|none>, menu[:name], rename[:name], search:<query>, size:<points>, narrow,
     // scroll:<points>, overflow, goto, open:<name>, back, up, newfolder, trash:<name>, undo, duplicate:<name>,
     // copy:<name>, cut:<name>, paste, renameto:<old>=<new>, drop:<item>=<folder>, hidden, type:<letters>, settings,
-    // closesettings, submitpicker, input:<text>, key:<enter|escape>, wait:<seconds>.
+    // closesettings, submitpicker, input:<text>, key:<enter|escape>, wait:<seconds>, apps (Applications folder),
+    // appsearch:<text>, appuninstall:<name>, appfiles:<name>; `info:<name>` and `menu:<name>` work there too.
     if (const char* env = std::getenv("UIKIT_DEMO")) {
         auto selectNamed = [&](const std::string& name) {
             for (const auto& e : browser->entries) {
@@ -3063,6 +3103,17 @@ int main(int argc, char** argv) {
                 else if (what == "quicklook") {
                     if (!arg.empty()) selectNamed(arg);
                     browser->quickLook();
+                } else if (what == "apps") {
+                    navigateTo(apps::kApplicationsLocation, {}, true);
+                } else if (what == "appsearch") {
+                    searchField.setText(arg);
+                    startSearch(arg);
+                } else if (what == "appuninstall" && appsCtl) {
+                    selectNamed(arg);
+                    if (!browser->selection.empty()) appsCtl->uninstall(*browser->selection.begin());
+                } else if (what == "appfiles" && appsCtl) {
+                    selectNamed(arg);
+                    if (!browser->selection.empty()) appsCtl->showPackageFiles(*browser->selection.begin());
                 } else if (what == "info") {
                     if (!arg.empty()) selectNamed(arg);
                     showInfo();

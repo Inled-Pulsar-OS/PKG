@@ -1,5 +1,6 @@
 #include "file_model.hpp"
 #include "applications.hpp"
+#include "appsfolder_ui.hpp"
 #include "tag_manager.hpp"
 #include "file_transaction.hpp"
 #include <uikit/i18n.hpp>
@@ -457,6 +458,7 @@ std::vector<FileEntry> listDirectory(const std::string& path, bool showHidden, s
         return out;
     }
     if (path == kRecents) return listRecents(showHidden);
+    if (path == apps::kApplicationsLocation) return apps::listEntries();
     std::vector<FileEntry> out;
     std::error_code ec;
     fs::directory_iterator it(path, fs::directory_options::skip_permission_denied, ec);
@@ -551,6 +553,9 @@ std::string kindDescription(const FileEntry& e) {
     if (it != kindTable().end()) return it->second.description;
     if (e.kind == FileKind::Audio) return "Audio";  // recognised by content, not by extension
     if (e.kind == FileKind::Video) return "Movie";
+    if (e.kind == FileKind::Executable && e.mode == 0555) {  // Applications folder items (see appsfolder_ui.cpp)
+        if (const auto* a = apps::infoFor(e.path)) return uikit::i18n::tr(apps::originLabel(a->origin));
+    }
     if (e.kind == FileKind::Executable) return "Unix executable";
     if (e.kind == FileKind::Code) return "Build script";
     if (!e.ext.empty()) {
@@ -650,6 +655,7 @@ std::optional<std::uintmax_t> availableSpace(const std::string& path) {
 std::string displayName(const std::string& path) {
     if (path.rfind("tag:", 0) == 0) return "Tag: " + path.substr(4);
     if (path == kRecents) return "Recents";
+    if (path == apps::kApplicationsLocation) return "Applications";
     if (path == "/") return "Computer";
     if (path == homeDirectory()) return "Home";
     if (path == trashFilesDirectory()) return "Trash";
@@ -658,7 +664,7 @@ std::string displayName(const std::string& path) {
 }
 
 std::string parentPath(const std::string& path) {
-    if (path == "/" || path == kRecents) return path;
+    if (path == "/" || path == kRecents || path == apps::kApplicationsLocation) return path;
     std::string p = fs::path(path).parent_path().string();
     return p.empty() ? "/" : p;
 }

@@ -21,6 +21,7 @@ struct Preview {
 struct IconStyle {
     const Preview* preview = nullptr;
     uikit::Icon folderGlyph = uikit::Icon::None;  ///< embossed on special folders (Downloads, Music...)
+    std::shared_ptr<uikit::ImageData> appIcon;   ///< Applications folder: the application's own icon, drawn as is
     bool dimmed = false;                         ///< cut items
     uikit::Color tagColor = uikit::Color::transparent();
 };

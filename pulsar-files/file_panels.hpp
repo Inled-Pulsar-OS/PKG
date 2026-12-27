@@ -27,7 +27,7 @@ struct AppChoice {
 /// Applications that can open the item, the current default first.
 std::vector<AppChoice> applicationChoices(const FileEntry& entry);
 /// The themed icon of an application, decoded and cached (menus and panels share it).
-std::shared_ptr<uikit::ImageData> applicationIconImage(const std::string& iconName);
+std::shared_ptr<uikit::ImageData> applicationIconImage(const std::string& iconName, int maxPx = 64);
 /// Starts `id` on the item. Returns "" on success, or the error to report.
 std::string openEntryWith(const FileEntry& entry, const std::string& id);
 /// Why `id` can't become the default for items like `entry`, or "".

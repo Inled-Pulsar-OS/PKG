@@ -1,4 +1,5 @@
 #include "views.hpp"
+#include "appsfolder_ui.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -36,6 +37,10 @@ Color unfocusedSelection() {
 
 IconStyle styleFor(const Browser& b, const FileEntry& e, float pixels) {
     IconStyle s;
+    if (b.path == apps::kApplicationsLocation) {  // Applications folder: each item wears its application's icon
+        s.appIcon = apps::iconFor(e.path, pixels);
+        return s;
+    }
     s.preview = b.previews ? b.previews->get(e, pixels) : nullptr;
     s.folderGlyph = e.isDir ? folderGlyphFor(e.path) : Icon::None;
     s.dimmed = b.cut.count(e.path) > 0 || e.isHidden;

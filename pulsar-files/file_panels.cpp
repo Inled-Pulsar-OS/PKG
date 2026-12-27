@@ -51,10 +51,11 @@ constexpr float kContentWidth = 336;
 
 /// Themed SVG icons of applications, decoded once (a 20 pt row never needs more than 64 pixels). The desktop's
 /// icon theme comes from GSettings; hicolor and Adwaita are always searched. Empty when there's no vector icon.
-std::shared_ptr<ImageData> iconForThemeNameImpl(const std::string& name) {
+std::shared_ptr<ImageData> iconForThemeNameImpl(const std::string& name, int maxPx = 64) {
     static std::map<std::string, std::shared_ptr<ImageData>> cache;
     if (name.empty() || name.find('/') != std::string::npos) return nullptr;
-    if (auto it = cache.find(name); it != cache.end()) return it->second;
+    const std::string cacheKey = maxPx == 64 ? name : name + "@" + std::to_string(maxPx);
+    if (auto it = cache.find(cacheKey); it != cache.end()) return it->second;
     std::vector<std::string> roots;
     if (const char* home = std::getenv("XDG_DATA_HOME"); home && *home) {
         roots.push_back(std::string(home) + "/icons");
@@ -99,7 +100,7 @@ std::shared_ptr<ImageData> iconForThemeNameImpl(const std::string& name) {
                 for (const char* suffix : suffixes) {
                     const std::string path = root + "/" + t + "/" + size + "/" + name + suffix;
                     if (::access(path.c_str(), R_OK) != 0) continue;
-                    image = ImageData::load(path, 64);
+                    image = ImageData::load(path, maxPx);
                     if (image) break;
                 }
                 if (image) break;
@@ -111,7 +112,7 @@ std::shared_ptr<ImageData> iconForThemeNameImpl(const std::string& name) {
                     for (const char* suffix : suffixes) {
                         const std::string path = base + "/pixmaps/" + name + suffix;
                         if (::access(path.c_str(), R_OK) != 0) continue;
-                        image = ImageData::load(path, 64);
+                        image = ImageData::load(path, maxPx);
                         if (image) break;
                     }
                     if (image) break;
@@ -121,7 +122,7 @@ std::shared_ptr<ImageData> iconForThemeNameImpl(const std::string& name) {
         }
         if (image) break;
     }
-    cache[name] = image;
+    cache[cacheKey] = image;
     return image;
 }
 
@@ -207,7 +208,7 @@ void showError(WidgetHost& host, const std::string& message) {
 
 }  // namespace
 
-std::shared_ptr<ImageData> applicationIconImage(const std::string& iconName) { return iconForThemeNameImpl(iconName); }
+std::shared_ptr<ImageData> applicationIconImage(const std::string& iconName, int maxPx) { return iconForThemeNameImpl(iconName, maxPx); }
 
 // --- applications ----------------------------------------------------------------------------------------
 
