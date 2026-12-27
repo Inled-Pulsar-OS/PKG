@@ -146,8 +146,7 @@ struct TailscaleModel {
                             ui::message(anchor, i18n::message("Couldn't connect to {host}", {{"host", host}}), vpn::errorText(reply.error, reply.detail));
                     });
                 });
-                rows.push_back(FormRow(HStack({ui::tile(Icon::Display, theme().colors.gray, 26),
-                                               VStack({Label(p.hostname).verbatim().lineLimit(1),
+                rows.push_back(FormRow(HStack({VStack({Label(p.hostname).verbatim().lineLimit(1),
                                                        Label(vpn::peerSubtitle(p)).verbatim().font(TextStyle::Subheadline).secondary().lineLimit(1)})
                                                    .spacing(1),
                                                Spacer(), ssh, remote})
@@ -176,8 +175,7 @@ Element tailscaleSections(Context& ctx, std::shared_ptr<void>* keepAlive) {
         m->st.installed = false;
         m->loaded = true;
     }
-    const Color tint = theme().colors.blue;
-    auto card = ui::section("Tailscale", {FormRow(HStack({ui::tile(Icon::Lock, tint, 30), VStack({m->title, m->subtitle}).spacing(1), Spacer(),
+    auto card = ui::section("Tailscale", {FormRow(HStack({VStack({m->title, m->subtitle}).spacing(1), Spacer(),
                                                           m->spinner, m->action})
                                                       .spacing(10)
                                                       .align(Alignment::Center))},
@@ -391,7 +389,7 @@ Element phonePanel(Context& ctx) {
                             {FormRow(VStack({m->qrCanvas, m->qrNote, m->qrCaption, m->copy}).spacing(10).align(Alignment::Center))},
                             "Open Pulsar Phone on your Android device and scan this code. The link contains your pairing token: don't share it.");
     auto bridge = ui::section("Phone Bridge",
-                              {FormRow(HStack({ui::tile(Icon::Network, theme().colors.green, 30), VStack({m->bridgeTitle, m->bridgeSub}).spacing(1), Spacer(), m->startBridge})
+                              {FormRow(HStack({VStack({m->bridgeTitle, m->bridgeSub}).spacing(1), Spacer(), m->startBridge})
                                            .spacing(10)
                                            .align(Alignment::Center)),
                                FormRow("Prevent Sleep While Connected", m->inhibit, uikit::i18n::tr("Keeps this computer awake while your phone is using it"))});

@@ -19,18 +19,16 @@ const std::string kCli = ss::tool("PULSAROS_FIREWALL_CLI", "/usr/bin/pulsar-fire
 struct PresetView {
     std::string title;
     std::string subtitle;
-    Icon icon;
-    std::uint32_t color;
 };
 
 PresetView presetView(const std::string& id) {
     using uikit::i18n::tr;
-    if (id == "sayri") return {tr("Sayri AI Assistant (API)"), tr("OpenAI-compatible local server on port 8765"), Icon::Sparkles, 0x0088FF};
-    if (id == "bridge") return {tr("Pulsar Phone & Bridge"), tr("Phone pairing and streaming on port 8989"), Icon::Network, 0x34C759};
-    if (id == "broadway") return {tr("Pulsar Broadway Remote Apps"), tr("GTK HTML5 application streaming on port 8085"), Icon::Display, 0x8C8C8C};
-    if (id == "mdns") return {tr("Network Discovery (mDNS)"), tr("Local network auto-discovery on port 5353 (UDP)"), Icon::Globe, 0x5856D6};
-    if (id == "ssh") return {tr("Remote Access (SSH)"), tr("Secure shell terminal access on port 22"), Icon::Terminal, 0x1C1C1E};
-    return {tr("File Sharing (Samba)"), tr("Windows file and printer sharing on port 445"), Icon::Folder, 0xFF9500};
+    if (id == "sayri") return {tr("Sayri AI Assistant (API)"), tr("OpenAI-compatible local server on port 8765")};
+    if (id == "bridge") return {tr("Pulsar Phone & Bridge"), tr("Phone pairing and streaming on port 8989")};
+    if (id == "broadway") return {tr("Pulsar Broadway Remote Apps"), tr("GTK HTML5 application streaming on port 8085")};
+    if (id == "mdns") return {tr("Network Discovery (mDNS)"), tr("Local network auto-discovery on port 5353 (UDP)")};
+    if (id == "ssh") return {tr("Remote Access (SSH)"), tr("Secure shell terminal access on port 22")};
+    return {tr("File Sharing (Samba)"), tr("Windows file and printer sharing on port 445")};
 }
 
 struct Model {
@@ -162,8 +160,7 @@ struct Model {
             auto t = Toggle("", fw::isAllowed(status, port, proto)).onChange([this, port, proto, comment](bool on) {
                 if (!syncing) setPort(port, proto, comment, on);
             });
-            rows.push_back(FormRow(HStack({ui::tile(v.icon, Color::hex(v.color), 26),
-                                           VStack({Label(v.title), Label(v.subtitle).font(TextStyle::Subheadline).secondary()}).spacing(1), Spacer(), t})
+            rows.push_back(FormRow(HStack({VStack({Label(v.title), Label(v.subtitle).font(TextStyle::Subheadline).secondary()}).spacing(1), Spacer(), t})
                                        .spacing(10)
                                        .align(Alignment::Center)));
         }
@@ -176,8 +173,7 @@ struct Model {
             auto t = Toggle("", s.allowed).onChange([this, port, proto, name](bool on) {
                 if (!syncing) setPort(port, proto, name, on);
             });
-            liveRows.push_back(FormRow(HStack({ui::appTile(name, 26),
-                                               VStack({Label(name).verbatim().lineLimit(1),
+            liveRows.push_back(FormRow(HStack({VStack({Label(name).verbatim().lineLimit(1),
                                                        Label(i18n::message("Port: {port}/{proto} • {address}", {{"port", std::to_string(port)}, {"proto", fw::protoLabel(proto)}, {"address", s.address}}))
                                                            .verbatim().font(TextStyle::Subheadline).secondary().lineLimit(1)})
                                                    .spacing(1),
@@ -259,8 +255,7 @@ Element firewallPanel(Context& ctx) {
     m->app = &ctx.app;
     m->anchor = ctx.anchor;
 
-    auto status = ui::section("", {FormRow(HStack({ui::tile(Icon::Shield, theme().colors.green, 30),
-                                                   VStack({m->enabledTitle, m->enabledSub}).spacing(1), Spacer(), m->enabled})
+    auto status = ui::section("", {FormRow(HStack({VStack({m->enabledTitle, m->enabledSub}).spacing(1), Spacer(), m->enabled})
                                                .spacing(10)
                                                .align(Alignment::Center)),
                                    FormRow("Notify when an app listens on a closed port", m->notify,
