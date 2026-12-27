@@ -193,7 +193,7 @@ USER_GUI_APPS = {
     "ptyxis", "gnome-terminal", "gnome-terminal-", "alacritty", "kitty", "ghostty", "foot", "konsole", "xterm",
     "evince", "papers", "eog", "loupe", "gimp", "inkscape", "krita", "obs", "vlc", "mpv", "totem", "celluloid",
     "org.gnome.Settings", "gnome-control-c", "gnome-control-center", "pavucontrol",
-    "pulsaros-welcome", "pulsaros-optimizer-gui", "pulsar-store", "system-settings",
+    "pulsaros-welcome", "pulsar-store", "system-settings",
     "org.gnome.Nautil", "gnome-text-edit", "pulsaros-optimiz"
 }
 

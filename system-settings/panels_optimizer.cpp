@@ -120,13 +120,11 @@ struct Model : std::enable_shared_from_this<Model> {
 
     // habits and processes
     ui::DynamicSection habits{uikit::i18n::tr("Learned Usage (informational)"), uikit::i18n::tr("No learned profiles yet."),
-                              uikit::i18n::tr("Records how much you use each app so you can review or forget the history. It does not "
-                                              "change scheduling: only the essentials and the focused window are boosted.")};
+                              uikit::i18n::tr("Records how much you use each app so you can review or forget the history. It does not change scheduling: only the essentials and the focused window are boosted.")};
     Label focusStatus{""};
     Label habitCount{""};
     ui::DynamicSection procs{"", uikit::i18n::tr("No matching processes found."),
-                             uikit::i18n::tr("Adjust and pin scheduling priorities. Habit learning is informational only and never "
-                                             "outranks the essentials or the focused window.")};
+                             uikit::i18n::tr("Adjust and pin scheduling priorities. Habit learning is informational only and never outranks the essentials or the focused window.")};
     std::string filter;
     std::vector<opt::Process> allProcs;
     opt::HabitDb db;

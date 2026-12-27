@@ -17,20 +17,20 @@ namespace {
 const std::string kCli = ss::tool("PULSAROS_FIREWALL_CLI", "/usr/bin/pulsar-firewall");
 
 struct PresetView {
-    const char* title;
-    const char* subtitle;
+    std::string title;
+    std::string subtitle;
     Icon icon;
     std::uint32_t color;
 };
 
 PresetView presetView(const std::string& id) {
     using uikit::i18n::tr;
-    if (id == "sayri") return {"Sayri AI Assistant (API)", "OpenAI-compatible local server on port 8765", Icon::Sparkles, 0x0088FF};
-    if (id == "bridge") return {"Pulsar Phone & Bridge", "Phone pairing and streaming on port 8989", Icon::Network, 0x34C759};
-    if (id == "broadway") return {"Pulsar Broadway Remote Apps", "GTK HTML5 application streaming on port 8085", Icon::Display, 0x8C8C8C};
-    if (id == "mdns") return {"Network Discovery (mDNS)", "Local network auto-discovery on port 5353 (UDP)", Icon::Globe, 0x5856D6};
-    if (id == "ssh") return {"Remote Access (SSH)", "Secure shell terminal access on port 22", Icon::Terminal, 0x1C1C1E};
-    return {"File Sharing (Samba)", "Windows file and printer sharing on port 445", Icon::Folder, 0xFF9500};
+    if (id == "sayri") return {tr("Sayri AI Assistant (API)"), tr("OpenAI-compatible local server on port 8765"), Icon::Sparkles, 0x0088FF};
+    if (id == "bridge") return {tr("Pulsar Phone & Bridge"), tr("Phone pairing and streaming on port 8989"), Icon::Network, 0x34C759};
+    if (id == "broadway") return {tr("Pulsar Broadway Remote Apps"), tr("GTK HTML5 application streaming on port 8085"), Icon::Display, 0x8C8C8C};
+    if (id == "mdns") return {tr("Network Discovery (mDNS)"), tr("Local network auto-discovery on port 5353 (UDP)"), Icon::Globe, 0x5856D6};
+    if (id == "ssh") return {tr("Remote Access (SSH)"), tr("Secure shell terminal access on port 22"), Icon::Terminal, 0x1C1C1E};
+    return {tr("File Sharing (Samba)"), tr("Windows file and printer sharing on port 445"), Icon::Folder, 0xFF9500};
 }
 
 struct Model {
@@ -48,7 +48,7 @@ struct Model {
     Label enabledTitle{"Firewall is Disabled"};
     Label enabledSub{""};
     Toggle notify{"", true};
-    Button reset{"Reset Defaults…"};
+    Button reset{uikit::i18n::tr("Reset Defaults…")};
     ui::DynamicSection presetsSection{uikit::i18n::tr("Pulsar & System Services"), "",
                                       uikit::i18n::tr("Quick toggle for official Pulsar OS features and desktop integration")};
     ui::DynamicSection live{uikit::i18n::tr("Active Applications"), uikit::i18n::tr("No external listening applications detected"),
@@ -195,7 +195,7 @@ struct Model {
             std::string title = i18n::message("Port {port} ({proto})", {{"port", std::to_string(r.port)}, {"proto", fw::protoLabel(r.proto)}});
             if (!r.comment.empty()) title += " • " + r.comment;
             ruleRows.push_back(FormRow(HStack({VStack({Label(title).verbatim().lineLimit(1),
-                                                       Label(i18n::message("Action: {action} • Source: {source}", {{"action", fw::actionLabel(r.action)}, {"source", r.from}}))
+                                                       Label(i18n::message("Action: {action} • Source: {source}", {{"action", fw::actionLabel(r.action)}, {"source", r.from == "Anywhere" ? uikit::i18n::tr("Anywhere") : r.from}}))
                                                            .verbatim().font(TextStyle::Subheadline).secondary().lineLimit(1)})
                                                    .spacing(1),
                                                Spacer(), del})
@@ -264,8 +264,8 @@ Element firewallPanel(Context& ctx) {
                                                .spacing(10)
                                                .align(Alignment::Center)),
                                    FormRow("Notify when an app listens on a closed port", m->notify,
-                                           "Shows an interactive prompt to allow or block the application"),
-                                   FormRow("Recommended Settings", m->reset, "Apply recommended Pulsar OS security defaults")});
+                                           uikit::i18n::tr("Shows an interactive prompt to allow or block the application")),
+                                   FormRow("Recommended Settings", m->reset, uikit::i18n::tr("Apply recommended Pulsar OS security defaults"))});
     auto page = ui::page({status, m->presetsSection.element(), m->live.element(), m->rules.element()}, m);
     m->pageWidget = page.widget();
     m->refresh();

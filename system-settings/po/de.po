@@ -1,0 +1,1223 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: system-settings\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: adblock_model.cpp:212
+msgid "Only http:// and https:// addresses are supported."
+msgstr "Es werden nur Adressen mit http:// und https:// unterstützt."
+
+#: adblock_model.cpp:213
+msgid "Enter an address."
+msgstr "Gib eine Adresse ein."
+
+#: adblock_model.cpp:214
+msgid "The address is too long."
+msgstr "Die Adresse ist zu lang."
+
+#: adblock_model.cpp:215
+msgid "The address cannot contain spaces."
+msgstr "Die Adresse darf keine Leerzeichen enthalten."
+
+#: adblock_model.cpp:216
+msgid "This is not a valid address."
+msgstr "Das ist keine gültige Adresse."
+
+#: adblock_model.cpp:217
+msgid "Addresses with a user name or password are not accepted."
+msgstr "Adressen mit Benutzername oder Passwort werden nicht akzeptiert."
+
+#: adblock_model.cpp:218
+msgid "This list is already in your lists."
+msgstr "Diese Liste ist bereits in deinen Listen."
+
+#: adblock_model.cpp:219
+msgid "Could not reach the server."
+msgstr "Der Server ist nicht erreichbar."
+
+#: adblock_model.cpp:220
+msgid "The server took too long to answer."
+msgstr "Der Server hat zu lange gebraucht, um zu antworten."
+
+#: adblock_model.cpp:221
+msgid "The list was not found (error 404)."
+msgstr "Die Liste wurde nicht gefunden (Fehler 404)."
+
+#: adblock_model.cpp:222
+msgid "The server answered with error {code}."
+msgstr "Der Server hat mit Fehler {code} geantwortet."
+
+#: adblock_model.cpp:223
+msgid "The list is too big (over 80 MB)."
+msgstr "Die Liste ist zu groß (über 80 MB)."
+
+#: adblock_model.cpp:225
+msgid "This list uses Adblock syntax (||domain^), which hblock cannot read. Look for its hosts or domains version."
+msgstr "Diese Liste verwendet die Adblock-Syntax (||domain^), die hblock nicht lesen kann. Suche nach ihrer Hosts- oder Domain-Version."
+
+#: adblock_model.cpp:226
+msgid "No domains were found in this list."
+msgstr "In dieser Liste wurden keine Domains gefunden."
+
+#: adblock_model.cpp:227
+msgid "Enter a domain."
+msgstr "Gib eine Domain ein."
+
+#: adblock_model.cpp:228
+msgid "This is not a valid domain. Use only the name, for example ads.example.com."
+msgstr "Das ist keine gültige Domain. Verwende nur den Namen, zum Beispiel ads.example.com."
+
+#: adblock_model.cpp:229
+msgid "This domain is already in the list."
+msgstr "Diese Domain ist bereits in der Liste."
+
+#: adblock_model.cpp:230
+msgid "Authorization was cancelled."
+msgstr "Die Autorisierung wurde abgebrochen."
+
+#: adblock_model.cpp:231
+msgid "The helper could not be found. Reinstall pulsaros-hblock."
+msgstr "Der Helfer wurde nicht gefunden. Installiere pulsaros-hblock neu."
+
+#: adblock_model.cpp:232
+msgid "hblock is not installed. Install the hblock package first."
+msgstr "hblock ist nicht installiert. Installiere zuerst das Paket hblock."
+
+#: adblock_model.cpp:233
+msgid "Another operation is already running."
+msgstr "Ein anderer Vorgang läuft bereits."
+
+#: adblock_model.cpp:234
+msgid "hblock failed: {detail}"
+msgstr "hblock ist fehlgeschlagen: {detail}"
+
+#: adblock_model.cpp:235
+msgid "hblock returned an unexpected result."
+msgstr "hblock hat ein unerwartetes Ergebnis geliefert."
+
+#: adblock_model.cpp:236
+msgid "Protection is not on. Turn it on first."
+msgstr "Der Schutz ist nicht eingeschaltet. Schalte ihn zuerst ein."
+
+#: adblock_model.cpp:237
+msgid "Something unexpected went wrong: {detail}"
+msgstr "Etwas Unerwartetes ist schiefgelaufen: {detail}"
+
+#: adblock_model.cpp:238
+msgid "Too many entries."
+msgstr "Zu viele Einträge."
+
+#: adblock_model.cpp:239
+msgid "The configuration is not valid."
+msgstr "Die Konfiguration ist ungültig."
+
+#: adblock_model.cpp:240
+msgid "The operation took too long."
+msgstr "Der Vorgang hat zu lange gedauert."
+
+#: adblock_model.cpp:241
+msgid "Error: {code}"
+msgstr "Fehler: {code}"
+
+#: adblock_model.cpp:246
+msgid "just now"
+msgstr "gerade eben"
+
+#: adblock_model.cpp:247
+msgid "{n} min ago"
+msgstr "vor {n} Min."
+
+#: adblock_model.cpp:248
+msgid "{n} h ago"
+msgstr "vor {n} Std."
+
+#: adblock_model.cpp:249
+msgid "{n} d ago"
+msgstr "vor {n} T."
+
+#: firewall_model.cpp:93
+msgid "Network Service"
+msgstr "Netzwerkdienst"
+
+#: firewall_model.cpp:94 panels_firewall.cpp:28 strings_extra.cpp:9
+msgid "Sayri AI Assistant (API)"
+msgstr "Sayri KI-Assistent (API)"
+
+#: firewall_model.cpp:95 panels_firewall.cpp:29
+msgid "Pulsar Phone & Bridge"
+msgstr "Pulsar Phone & Bridge"
+
+#: firewall_model.cpp:96 panels_firewall.cpp:30
+msgid "Pulsar Broadway Remote Apps"
+msgstr "Pulsar Broadway Remote-Apps"
+
+#: firewall_model.cpp:97
+msgid "FlyDrop File Transfer"
+msgstr "FlyDrop Dateiübertragung"
+
+#: firewall_model.cpp:98
+msgid "mDNS Network Discovery"
+msgstr "mDNS-Netzwerkerkennung"
+
+#: firewall_model.cpp:99
+msgid "OpenSSH Server"
+msgstr "OpenSSH-Server"
+
+#: firewall_model.cpp:112 panels_adblock.cpp:81 panels_adblock.cpp:250
+#: panels_firewall.cpp:210
+msgid "Allow"
+msgstr "Erlauben"
+
+#: firewall_model.cpp:113 panels_firewall.cpp:210
+msgid "Deny"
+msgstr "Ablehnen"
+
+#: firewall_model.cpp:114 panels_firewall.cpp:210
+msgid "Reject"
+msgstr "Ablehnen"
+
+#: firewall_prompt.cpp:66 panels_firewall.cpp:122
+msgid "Authentication is required to change the firewall."
+msgstr "Zum Ändern der Firewall ist eine Authentifizierung erforderlich."
+
+#: firewall_prompt.cpp:67 panels_firewall.cpp:144
+msgid "The firewall helper did not answer."
+msgstr "Der Firewall-Helfer hat nicht geantwortet."
+
+#: firewall_prompt.cpp:74
+msgid "Allow Always"
+msgstr "Immer erlauben"
+
+#: firewall_prompt.cpp:76 panels_adblock.cpp:81 panels_adblock.cpp:250
+msgid "Block"
+msgstr "Blockieren"
+
+#: firewall_prompt.cpp:78
+msgid "Only This Session"
+msgstr "Nur diese Sitzung"
+
+#: firewall_prompt.cpp:85
+msgid "Application"
+msgstr "App"
+
+#: firewall_prompt.cpp:85 panels_firewall.cpp:234
+msgid "Port"
+msgstr "Port"
+
+#: firewall_prompt.cpp:86
+msgid "Executable"
+msgstr "Programmdatei"
+
+#: firewall_prompt.cpp:87
+msgid "Process ID"
+msgstr "Prozess-ID"
+
+#: firewall_prompt.cpp:89
+msgid "Allow incoming connections?"
+msgstr "Eingehende Verbindungen erlauben?"
+
+#: firewall_prompt.cpp:90
+msgid "{app} is attempting to accept incoming connections on port {port} ({proto})."
+msgstr "{app} versucht, eingehende Verbindungen auf Port {port} ({proto}) anzunehmen."
+
+#: firewall_prompt.cpp:93
+msgid "If you block this port, devices on your network will not be able to connect to this app."
+msgstr "Wenn Sie diesen Port blockieren, können sich Geräte in Ihrem Netzwerk nicht mit dieser App verbinden."
+
+#: panels_adblock.cpp:73
+msgid "Blocklists"
+msgstr "Sperrlisten"
+
+#: panels_adblock.cpp:73
+msgid "No lists of your own yet. Add one below."
+msgstr "Noch keine eigenen Listen. Füge unten eine hinzu."
+
+#: panels_adblock.cpp:77
+msgid "No default lists."
+msgstr "Keine Standardlisten."
+
+#: panels_adblock.cpp:84 panels_adblock.cpp:258
+msgid "Exceptions"
+msgstr "Ausnahmen"
+
+#: panels_adblock.cpp:84
+msgid "No exceptions."
+msgstr "Keine Ausnahmen."
+
+#: panels_adblock.cpp:107 panels_adblock.cpp:326
+msgid "Updating lists..."
+msgstr "Listen werden aktualisiert …"
+
+#: panels_adblock.cpp:178
+msgid "The ad blocker could not be read."
+msgstr "Der Werbeblocker konnte nicht gelesen werden."
+
+#: panels_adblock.cpp:180
+msgid "hblock is not installed."
+msgstr "hblock ist nicht installiert."
+
+#: panels_adblock.cpp:183
+msgid "{count} domains blocked · updated {when}"
+msgstr "{count} Domains blockiert · aktualisiert {when}"
+
+#: panels_adblock.cpp:186
+msgid "Protection is off"
+msgstr "Der Schutz ist ausgeschaltet"
+
+#: panels_adblock.cpp:194
+msgid "Not applied yet"
+msgstr "Noch nicht angewendet"
+
+#: panels_adblock.cpp:197
+msgid "Using the last good copy"
+msgstr "Letzte funktionierende Kopie wird verwendet"
+
+#: panels_adblock.cpp:199
+msgid "{count} domains"
+msgstr "{count} Domains"
+
+#: panels_adblock.cpp:213 panels_adblock.cpp:243
+msgid "Remove"
+msgstr "Entfernen"
+
+#: panels_adblock.cpp:238
+msgid "Default lists ({count})"
+msgstr "Standardlisten ({count})"
+
+#: panels_adblock.cpp:258
+msgid "Exceptions ({count})"
+msgstr "Ausnahmen ({count})"
+
+#: panels_adblock.cpp:265
+msgid "{count} unapplied changes"
+msgstr "{count} nicht angewendete Änderungen"
+
+#: panels_adblock.cpp:271
+msgid "The first update downloads about 50 lists and can take a minute."
+msgstr "Die erste Aktualisierung lädt etwa 50 Listen herunter und kann eine Minute dauern."
+
+#: panels_adblock.cpp:271
+msgid "Working..."
+msgstr "Wird ausgeführt …"
+
+#: panels_adblock.cpp:279
+msgid "Protection turned on: {total} domains blocked."
+msgstr "Schutz eingeschaltet: {total} Domains blockiert."
+
+#: panels_adblock.cpp:281
+msgid "Protection turned off."
+msgstr "Schutz ausgeschaltet."
+
+#: panels_adblock.cpp:302
+msgid "Updated: {total} domains from {lists} lists."
+msgstr "Aktualisiert: {total} Domains aus {lists} Listen."
+
+#: panels_adblock.cpp:303 panels_adblock.cpp:332
+msgid "{failed} lists could not be downloaded."
+msgstr "{failed} Listen konnten nicht heruntergeladen werden."
+
+#: panels_adblock.cpp:331
+msgid "Applied. {count} domains are blocked."
+msgstr "Angewendet. {count} Domains sind blockiert."
+
+#: panels_adblock.cpp:334
+msgid "Saved. The changes will be used the next time protection is turned on."
+msgstr "Gespeichert. Die Änderungen werden beim nächsten Einschalten des Schutzes verwendet."
+
+#: panels_adblock.cpp:352 panels_adblock.cpp:392
+msgid "Checking..."
+msgstr "Wird geprüft …"
+
+#: panels_adblock.cpp:356
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: panels_adblock.cpp:364
+msgid "Found {count} domains in this list."
+msgstr "{count} Domains in dieser Liste gefunden."
+
+#: panels_adblock.cpp:395
+msgid "Check"
+msgstr "Prüfen"
+
+#: panels_adblock.cpp:408
+msgid "{domain} is blocked."
+msgstr "{domain} ist blockiert."
+
+#: panels_adblock.cpp:409
+msgid "Blocked by: {names}"
+msgstr "Blockiert durch: {names}"
+
+#: panels_adblock.cpp:410
+msgid "It is in your block exceptions."
+msgstr "Es steht in deinen Blockier-Ausnahmen."
+
+#: panels_adblock.cpp:412
+msgid "{domain} is not blocked."
+msgstr "{domain} ist nicht blockiert."
+
+#: panels_adblock.cpp:413
+msgid "It is in your allow exceptions, so it is let through."
+msgstr "Es steht in deinen Erlauben-Ausnahmen und wird daher durchgelassen."
+
+#: panels_adblock.cpp:414
+msgid "Protection is off, so nothing is blocked right now."
+msgstr "Der Schutz ist ausgeschaltet, daher wird gerade nichts blockiert."
+
+#: panels_adblock.cpp:416
+msgid "It appears in a list that is currently turned off: {names}"
+msgstr "Sie steht in einer Liste, die derzeit ausgeschaltet ist: {names}"
+
+#: panels_adblock.cpp:438
+msgid "Protection"
+msgstr "Schutz"
+
+#: panels_adblock.cpp:444
+msgid "Check a domain"
+msgstr "Domain prüfen"
+
+#: panels_adblock.cpp:460
+msgid "Blocks through the hosts file; does not count queries."
+msgstr "Blockiert über die hosts-Datei; zählt keine Anfragen."
+
+#: panels_firewall.cpp:28 strings_extra.cpp:10
+msgid "OpenAI-compatible local server on port 8765"
+msgstr "OpenAI-kompatibler lokaler Server auf Port 8765"
+
+#: panels_firewall.cpp:29 strings_extra.cpp:11
+msgid "Phone pairing and streaming on port 8989"
+msgstr "Telefonkopplung und Streaming auf Port 8989"
+
+#: panels_firewall.cpp:30 strings_extra.cpp:12
+msgid "GTK HTML5 application streaming on port 8085"
+msgstr "GTK-HTML5-Anwendungsstreaming auf Port 8085"
+
+#: panels_firewall.cpp:31 strings_extra.cpp:14
+msgid "Local network auto-discovery on port 5353 (UDP)"
+msgstr "Automatische Erkennung im lokalen Netzwerk auf Port 5353 (UDP)"
+
+#: panels_firewall.cpp:31 strings_extra.cpp:13
+msgid "Network Discovery (mDNS)"
+msgstr "Netzwerkerkennung (mDNS)"
+
+#: panels_firewall.cpp:32 strings_extra.cpp:15
+msgid "Remote Access (SSH)"
+msgstr "Fernzugriff (SSH)"
+
+#: panels_firewall.cpp:32 strings_extra.cpp:16
+msgid "Secure shell terminal access on port 22"
+msgstr "Secure-Shell-Terminalzugriff auf Port 22"
+
+#: panels_firewall.cpp:33 strings_extra.cpp:17
+msgid "File Sharing (Samba)"
+msgstr "Dateifreigabe (Samba)"
+
+#: panels_firewall.cpp:33 strings_extra.cpp:18
+msgid "Windows file and printer sharing on port 445"
+msgstr "Windows-Datei- und Druckerfreigabe auf Port 445"
+
+#: panels_firewall.cpp:51 strings_extra.cpp:19
+msgid "Reset Defaults…"
+msgstr "Standardwerte wiederherstellen …"
+
+#: panels_firewall.cpp:52
+msgid "Pulsar & System Services"
+msgstr "Pulsar- und Systemdienste"
+
+#: panels_firewall.cpp:53
+msgid "Quick toggle for official Pulsar OS features and desktop integration"
+msgstr "Offizielle Pulsar-OS-Funktionen und Desktop-Integration schnell ein- und ausschalten"
+
+#: panels_firewall.cpp:54
+msgid "Active Applications"
+msgstr "Aktive Apps"
+
+#: panels_firewall.cpp:54
+msgid "No external listening applications detected"
+msgstr "Keine extern lauschenden Apps erkannt"
+
+#: panels_firewall.cpp:55
+msgid "Applications currently listening on network ports on this computer"
+msgstr "Apps, die auf diesem Computer derzeit auf Netzwerkports lauschen"
+
+#: panels_firewall.cpp:56
+msgid "No custom rules configured"
+msgstr "Keine eigenen Regeln konfiguriert"
+
+#: panels_firewall.cpp:56
+msgid "Rules"
+msgstr "Regeln"
+
+#: panels_firewall.cpp:57
+msgid "Custom open ports and inbound firewall rules"
+msgstr "Eigene offene Ports und eingehende Firewall-Regeln"
+
+#: panels_firewall.cpp:64
+msgid "Couldn't change the firewall"
+msgstr "Die Firewall konnte nicht geändert werden"
+
+#: panels_firewall.cpp:69
+msgid "Couldn't save the preference"
+msgstr "Die Einstellung konnte nicht gespeichert werden"
+
+#: panels_firewall.cpp:73
+msgid "Apply the recommended defaults?"
+msgstr "Empfohlene Standardwerte anwenden?"
+
+#: panels_firewall.cpp:74
+msgid "Incoming connections are blocked, outgoing ones allowed, and the ports Pulsar OS services use are opened."
+msgstr "Eingehende Verbindungen werden blockiert, ausgehende erlaubt und die von Pulsar OS-Diensten verwendeten Ports geöffnet."
+
+#: panels_firewall.cpp:75
+msgid "Couldn't apply the defaults"
+msgstr "Die Standardwerte konnten nicht angewendet werden"
+
+#: panels_firewall.cpp:75
+msgid "Reset Defaults"
+msgstr "Standardwerte wiederherstellen"
+
+#: panels_firewall.cpp:77 panels_firewall.cpp:233
+msgid "Add Rule"
+msgstr "Regel hinzufügen"
+
+#: panels_firewall.cpp:123
+msgid "The helper did not answer."
+msgstr "Der Helfer hat nicht geantwortet."
+
+#: panels_firewall.cpp:133
+msgid "Couldn't open the port"
+msgstr "Der Port konnte nicht geöffnet werden"
+
+#: panels_firewall.cpp:135
+msgid "Couldn't close the port"
+msgstr "Der Port konnte nicht geschlossen werden"
+
+#: panels_firewall.cpp:143
+msgid "The firewall could not be read"
+msgstr "Die Firewall konnte nicht gelesen werden"
+
+#: panels_firewall.cpp:143
+msgid "UFW is not installed"
+msgstr "UFW ist nicht installiert"
+
+#: panels_firewall.cpp:144
+msgid "Install the ufw package to use the firewall."
+msgstr "Installiere das Paket ufw, um die Firewall zu verwenden."
+
+#: panels_firewall.cpp:154
+msgid "Firewall is Active"
+msgstr "Firewall ist aktiv"
+
+#: panels_firewall.cpp:154
+msgid "Firewall is Disabled"
+msgstr "Firewall ist deaktiviert"
+
+#: panels_firewall.cpp:155
+msgid "All network traffic is permitted"
+msgstr "Der gesamte Netzwerkverkehr ist erlaubt"
+
+#: panels_firewall.cpp:155
+msgid "Incoming traffic blocked, outgoing allowed"
+msgstr "Eingehender Datenverkehr blockiert, ausgehender erlaubt"
+
+#: panels_firewall.cpp:181
+msgid "Port: {port}/{proto} • {address}"
+msgstr "Port: {port}/{proto} • {address}"
+
+#: panels_firewall.cpp:193
+msgid "Delete Rule"
+msgstr "Regel löschen"
+
+#: panels_firewall.cpp:194
+msgid "Couldn't delete the rule"
+msgstr "Die Regel konnte nicht gelöscht werden"
+
+#: panels_firewall.cpp:195
+msgid "Port {port} ({proto})"
+msgstr "Port {port} ({proto})"
+
+#: panels_firewall.cpp:198
+msgid "Action: {action} • Source: {source}"
+msgstr "Aktion: {action} • Quelle: {source}"
+
+#: panels_firewall.cpp:198 strings_extra.cpp:22
+msgid "Anywhere"
+msgstr "Überall"
+
+#: panels_firewall.cpp:209
+msgid "Port (1-65535)"
+msgstr "Port (1–65535)"
+
+#: panels_firewall.cpp:211
+msgid "TCP/UDP (Any)"
+msgstr "TCP/UDP (beliebig)"
+
+#: panels_firewall.cpp:212
+msgid "Description / App Name"
+msgstr "Beschreibung / App-Name"
+
+#: panels_firewall.cpp:216
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: panels_firewall.cpp:219
+msgid "Save"
+msgstr "Sichern"
+
+#: panels_firewall.cpp:223
+msgid "Enter a port between 1 and 65535."
+msgstr "Gib einen Port zwischen 1 und 65535 ein."
+
+#: panels_firewall.cpp:231
+msgid "Couldn't add the rule"
+msgstr "Die Regel konnte nicht hinzugefügt werden"
+
+#: panels_firewall.cpp:235
+msgid "Action"
+msgstr "Aktion"
+
+#: panels_firewall.cpp:236
+msgid "Protocol"
+msgstr "Protokoll"
+
+#: panels_firewall.cpp:237
+msgid "Description"
+msgstr "Beschreibung"
+
+#: panels_firewall.cpp:266
+msgid "Notify when an app listens on a closed port"
+msgstr "Benachrichtigen, wenn eine App auf einem geschlossenen Port lauscht"
+
+#: panels_firewall.cpp:267 strings_extra.cpp:20
+msgid "Shows an interactive prompt to allow or block the application"
+msgstr "Zeigt eine Abfrage zum Erlauben oder Blockieren der App an"
+
+#: panels_firewall.cpp:268 strings_extra.cpp:21
+msgid "Apply recommended Pulsar OS security defaults"
+msgstr "Empfohlene Sicherheitsstandards von Pulsar OS anwenden"
+
+#: panels_firewall.cpp:268
+msgid "Recommended Settings"
+msgstr "Empfohlene Einstellungen"
+
+#: panels_optimizer.cpp:110
+msgid "CPU Processor Usage"
+msgstr "CPU-Prozessorauslastung"
+
+#: panels_optimizer.cpp:111
+msgid "Physical Memory Usage"
+msgstr "Physischer Speicherverbrauch"
+
+#: panels_optimizer.cpp:112
+msgid "zRAM In-Memory Compression"
+msgstr "zRAM-Komprimierung im Speicher"
+
+#: panels_optimizer.cpp:122
+msgid "Learned Usage (informational)"
+msgstr ""
+
+#: panels_optimizer.cpp:122
+msgid "No learned profiles yet."
+msgstr "Noch keine gelernten Profile."
+
+#: panels_optimizer.cpp:123
+msgid "Records how much you use each app so you can review or forget the history. It does not change scheduling: only the essentials and the focused window are boosted."
+msgstr "Erfasst, wie oft du jede App nutzt, damit du den Verlauf einsehen oder löschen kannst. Die Planung ändert sich dadurch nicht: Nur die wichtigen Prozesse und das fokussierte Fenster werden bevorzugt."
+
+#: panels_optimizer.cpp:126
+msgid "No matching processes found."
+msgstr "Keine passenden Prozesse gefunden."
+
+#: panels_optimizer.cpp:127
+msgid "Adjust and pin scheduling priorities. Habit learning is informational only and never outranks the essentials or the focused window."
+msgstr "Passe Planungsprioritäten an und fixiere sie. Das Lernen von Gewohnheiten dient nur der Information und hat nie Vorrang vor den wichtigen Prozessen oder dem fokussierten Fenster."
+
+#: panels_optimizer.cpp:155
+msgid "Couldn't change the optimizer"
+msgstr "Der Optimierer konnte nicht geändert werden"
+
+#: panels_optimizer.cpp:157
+msgid "Authentication is required to change the service state."
+msgstr "Zum Ändern des Dienststatus ist eine Authentifizierung erforderlich."
+
+#: panels_optimizer.cpp:182
+msgid "Active load across {n} CPU core(s)"
+msgstr "Aktive Last auf {n} CPU-Kern(en)"
+
+#: panels_optimizer.cpp:186
+msgid "{used} / {total} GB ({pct}%)"
+msgstr "{used} / {total} GB ({pct} %)"
+
+#: panels_optimizer.cpp:189
+msgid "{avail} GB available  •  {used} GB in use"
+msgstr "{avail} GB verfügbar  •  {used} GB belegt"
+
+#: panels_optimizer.cpp:194
+msgid "{ratio}:1 Ratio"
+msgstr "Verhältnis {ratio}:1"
+
+#: panels_optimizer.cpp:196
+msgid "{orig} MB in RAM  •  {saved} MB saved ({algo})"
+msgstr "{orig} MB im RAM  •  {saved} MB eingespart ({algo})"
+
+#: panels_optimizer.cpp:199 panels_vpn.cpp:369
+msgid "Inactive"
+msgstr "Inaktiv"
+
+#: panels_optimizer.cpp:201
+msgid "zRAM device not initialized"
+msgstr "zRAM-Gerät nicht initialisiert"
+
+#: panels_optimizer.cpp:253
+msgid "Focus channel active (pulsaros-focus extension) — focused PID {pid}, report age {age}s"
+msgstr "Fokuskanal aktiv (Erweiterung pulsaros-focus) — fokussierte PID {pid}, Alter des Berichts {age} s"
+
+#: panels_optimizer.cpp:256
+msgid "Focus report stale — log out and back in to reload the pulsaros-focus extension"
+msgstr "Fokusbericht veraltet — melde dich ab und wieder an, um die Erweiterung pulsaros-focus neu zu laden"
+
+#: panels_optimizer.cpp:258
+msgid "Focus channel inactive — enable pulsaros-focus and log out/in (GNOME blocks Eval)"
+msgstr "Fokuskanal inaktiv — aktiviere pulsaros-focus und melde dich ab und wieder an (GNOME blockiert Eval)"
+
+#: panels_optimizer.cpp:260
+msgid "{profiles} learned profiles  •  {pins} manual pins"
+msgstr "{profiles} gelernte Profile  •  {pins} manuell angeheftet"
+
+#: panels_optimizer.cpp:270
+msgid "Pinned: {priority}"
+msgstr "Angeheftet: {priority}"
+
+#: panels_optimizer.cpp:272
+msgid "Used often ({pct}%)"
+msgstr "Häufig genutzt ({pct} %)"
+
+#: panels_optimizer.cpp:274
+msgid "Used ({pct}%)"
+msgstr "Genutzt ({pct} %)"
+
+#: panels_optimizer.cpp:275
+msgid "Delete the learned profile of “{name}”"
+msgstr "Gelerntes Profil von „{name}“ löschen"
+
+#: panels_optimizer.cpp:278
+msgid "Focused: {time} ({count} active sessions)"
+msgstr "Fokussiert: {time} ({count} aktive Sitzungen)"
+
+#: panels_optimizer.cpp:282
+msgid "+ {n} more profiles. Erase the database to start learning from scratch."
+msgstr "+ {n} weitere Profile. Lösche die Datenbank, um das Lernen von vorn zu beginnen."
+
+#: panels_optimizer.cpp:300
+msgid "High (-5)"
+msgstr "Hoch (-5)"
+
+#: panels_optimizer.cpp:300
+msgid "Low (+19)"
+msgstr "Niedrig (+19)"
+
+#: panels_optimizer.cpp:300
+msgid "Normal (0)"
+msgstr "Normal (0)"
+
+#: panels_optimizer.cpp:300
+msgid "Turbo (-10)"
+msgstr "Turbo (-10)"
+
+#: panels_optimizer.cpp:313
+msgid "PID {pid}  •  {ram} MB RAM  •  Nice {nice}"
+msgstr "PID {pid}  •  {ram} MB RAM  •  Nice {nice}"
+
+#: panels_optimizer.cpp:314
+msgid "{min}m active"
+msgstr "{min} Min. aktiv"
+
+#: panels_optimizer.cpp:315
+msgid "Pinned"
+msgstr "Angeheftet"
+
+#: panels_optimizer.cpp:327
+msgid "Couldn't save the priority"
+msgstr "Die Priorität konnte nicht gespeichert werden"
+
+#: panels_optimizer.cpp:332
+msgid "“{name}” is pinned"
+msgstr "„{name}“ ist angeheftet"
+
+#: panels_optimizer.cpp:333
+msgid "The preference is saved and the optimizer will apply it shortly, but it could not be applied right now: "
+msgstr "Die Einstellung wurde gespeichert und der Optimierer wendet sie in Kürze an, sie konnte aber gerade nicht angewendet werden: "
+
+#: panels_optimizer.cpp:341
+msgid "Couldn't delete the profile"
+msgstr "Das Profil konnte nicht gelöscht werden"
+
+#: panels_optimizer.cpp:348
+msgid "Couldn't erase the habit database"
+msgstr "Die Gewohnheitsdatenbank konnte nicht gelöscht werden"
+
+#: panels_optimizer.cpp:357
+msgid "Memory caches flushed, dentries freed & memory compacted."
+msgstr "Speicher-Caches geleert, Dentries freigegeben und Speicher kompaktiert."
+
+#: panels_optimizer.cpp:357
+msgid "Memory flushed"
+msgstr "Speicher geleert"
+
+#: panels_optimizer.cpp:359
+msgid "Authentication is required."
+msgstr "Authentifizierung erforderlich."
+
+#: panels_optimizer.cpp:359
+msgid "Couldn't flush the memory caches"
+msgstr "Die Speicher-Caches konnten nicht geleert werden"
+
+#: panels_optimizer.cpp:381
+msgid "Flush Page Cache & Compact Memory"
+msgstr "Seiten-Cache leeren und Speicher kompaktieren"
+
+#: panels_optimizer.cpp:383
+msgid "Erase Habit Database…"
+msgstr "Gewohnheitsdatenbank löschen …"
+
+#: panels_optimizer.cpp:385
+msgid "Erase the habit database?"
+msgstr "Gewohnheitsdatenbank löschen?"
+
+#: panels_optimizer.cpp:386
+msgid "Every learned profile (focus time, sessions, scores) will be deleted. Manually pinned priorities are kept."
+msgstr "Alle gelernten Profile (Fokuszeit, Sitzungen, Bewertungen) werden gelöscht. Manuell angeheftete Prioritäten bleiben erhalten."
+
+#: panels_optimizer.cpp:387
+msgid "Erase"
+msgstr "Löschen"
+
+#: panels_optimizer.cpp:389
+msgid "Filter by process name or PID…"
+msgstr "Nach Prozessname oder PID filtern …"
+
+#: panels_optimizer.cpp:413
+msgid "Adaptive Governor & Habit Engine"
+msgstr ""
+
+#: panels_optimizer.cpp:414
+msgid "Zero-lag desktop protection, zRAM compaction, and continuous workflow learning"
+msgstr ""
+
+#: panels_optimizer.cpp:415
+msgid "System Resources & Pressure"
+msgstr "Systemressourcen und Auslastung"
+
+#: panels_optimizer.cpp:416
+msgid "Free Up Memory"
+msgstr "Speicher freigeben"
+
+#: panels_optimizer.cpp:417
+msgid "Drops the page cache and compacts memory right now"
+msgstr ""
+
+#: panels_optimizer.cpp:421
+msgid "All Running Processes & Priority Control"
+msgstr ""
+
+#: panels_vpn.cpp:33
+msgid "No other devices in your tailnet."
+msgstr "Keine anderen Geräte in deinem Tailnet."
+
+#: panels_vpn.cpp:33
+msgid "Tailnet Devices"
+msgstr "Tailnet-Geräte"
+
+#: panels_vpn.cpp:34
+msgid "Open a terminal or ask for remote desktop access on your other Pulsar OS computers."
+msgstr "Öffne ein Terminal oder fordere Fernzugriff auf den Desktop deiner anderen Pulsar OS-Computer an."
+
+#: panels_vpn.cpp:77
+msgid "Couldn't connect to Tailscale"
+msgstr "Verbindung zu Tailscale fehlgeschlagen"
+
+#: panels_vpn.cpp:77
+msgid "Couldn't disconnect"
+msgstr "Trennen nicht möglich"
+
+#: panels_vpn.cpp:92
+msgid "Tailscale Isn't Installed"
+msgstr "Tailscale ist nicht installiert"
+
+#: panels_vpn.cpp:93
+msgid "Install the tailscale package to reach your other computers and phone privately."
+msgstr "Installiere das Paket tailscale, um privat auf deine anderen Computer und dein Telefon zuzugreifen."
+
+#: panels_vpn.cpp:97
+msgid "Connected"
+msgstr "Verbunden"
+
+#: panels_vpn.cpp:99
+msgid "Disconnect"
+msgstr "Trennen"
+
+#: panels_vpn.cpp:102
+msgid "Login Required"
+msgstr "Anmeldung erforderlich"
+
+#: panels_vpn.cpp:103
+msgid "Sign in to Tailscale in your browser to join your tailnet."
+msgstr "Melde dich in deinem Browser bei Tailscale an, um deinem Tailnet beizutreten."
+
+#: panels_vpn.cpp:104
+msgid "Log In"
+msgstr ""
+
+#: panels_vpn.cpp:107
+msgid "Not Connected"
+msgstr "Nicht verbunden"
+
+#: panels_vpn.cpp:108
+msgid "Local network only. Connect to reach your devices from anywhere."
+msgstr "Nur lokales Netzwerk. Verbinde dich, um von überall auf deine Geräte zuzugreifen."
+
+#: panels_vpn.cpp:109
+msgid "Connect"
+msgstr "Verbinden"
+
+#: panels_vpn.cpp:112
+msgid "Tailscale Couldn't Be Read"
+msgstr "Tailscale konnte nicht gelesen werden"
+
+#: panels_vpn.cpp:112
+msgid "Tailscale Error"
+msgstr "Tailscale-Fehler"
+
+#: panels_vpn.cpp:113
+msgid "The pulsar-vpn helper did not answer."
+msgstr "Der pulsar-vpn-Helfer hat nicht geantwortet."
+
+#: panels_vpn.cpp:114
+msgid "Retry"
+msgstr "Erneut versuchen"
+
+#: panels_vpn.cpp:129
+msgid "SSH"
+msgstr "SSH"
+
+#: panels_vpn.cpp:129
+msgid "SSH Terminal"
+msgstr "SSH-Terminal"
+
+#: panels_vpn.cpp:134
+msgid "Couldn't open the terminal"
+msgstr "Das Terminal konnte nicht geöffnet werden"
+
+#: panels_vpn.cpp:137
+msgid "Ask for remote desktop access"
+msgstr "Fernzugriff auf den Desktop anfordern"
+
+#: panels_vpn.cpp:137
+msgid "Remote Desktop"
+msgstr "Remote-Schreibtisch"
+
+#: panels_vpn.cpp:144
+msgid "Access denied"
+msgstr "Zugriff verweigert"
+
+#: panels_vpn.cpp:144
+msgid "{host} did not allow remote desktop access."
+msgstr "{host} hat den Fernzugriff auf den Desktop nicht erlaubt."
+
+#: panels_vpn.cpp:146
+msgid "Couldn't connect to {host}"
+msgstr "Verbindung zu {host} fehlgeschlagen"
+
+#: panels_vpn.cpp:180
+msgid "Tailscale"
+msgstr "Tailscale"
+
+#: panels_vpn.cpp:261
+msgid "Couldn't start the phone bridge"
+msgstr "Die Telefonbrücke konnte nicht gestartet werden"
+
+#: panels_vpn.cpp:266
+msgid "Couldn't change the sleep setting"
+msgstr "Die Ruhezustandseinstellung konnte nicht geändert werden"
+
+#: panels_vpn.cpp:268
+msgid "Couldn't change the screen streaming"
+msgstr "Die Bildschirmübertragung konnte nicht geändert werden"
+
+#: panels_vpn.cpp:269
+msgid "Couldn't open the phone screen"
+msgstr "Der Telefonbildschirm konnte nicht geöffnet werden"
+
+#: panels_vpn.cpp:292
+msgid "Syncing apps…"
+msgstr "Apps werden synchronisiert …"
+
+#: panels_vpn.cpp:296
+msgid "Sync"
+msgstr "Synchronisieren"
+
+#: panels_vpn.cpp:299
+msgid "Apps synced"
+msgstr "Apps synchronisiert"
+
+#: panels_vpn.cpp:299
+msgid "{count} phone app synced to the desktop menu."
+msgid_plural "{count} phone apps synced to the desktop menu."
+msgstr[0] "{count} Telefon-App mit dem Desktop-Menü synchronisiert."
+msgstr[1] "{count} Telefon-Apps mit dem Desktop-Menü synchronisiert."
+
+#: panels_vpn.cpp:301
+msgid "Couldn't sync the apps"
+msgstr "Die Apps konnten nicht synchronisiert werden"
+
+#: panels_vpn.cpp:332
+msgid "Phone Bridge Is Running"
+msgstr "Die Telefonbrücke läuft"
+
+#: panels_vpn.cpp:332
+msgid "Phone Bridge Is Stopped"
+msgstr "Die Telefonbrücke ist angehalten"
+
+#: panels_vpn.cpp:332
+msgid "The phone helper did not answer"
+msgstr "Der Telefon-Helfer hat nicht geantwortet"
+
+#: panels_vpn.cpp:334
+msgid "Start it so your phone can pair and connect."
+msgstr "Starte sie, damit sich dein Telefon koppeln und verbinden kann."
+
+#: panels_vpn.cpp:334
+msgid "Your phone can pair and connect to this computer."
+msgstr "Dein Telefon kann sich mit diesem Computer koppeln und verbinden."
+
+#: panels_vpn.cpp:334
+msgid "pulsar-vpn could not be run."
+msgstr "pulsar-vpn konnte nicht ausgeführt werden."
+
+#: panels_vpn.cpp:338
+msgid "Pairing is unavailable."
+msgstr "Das Koppeln ist nicht verfügbar."
+
+#: panels_vpn.cpp:341
+msgid "Generating the pairing code…"
+msgstr "Kopplungscode wird erzeugt …"
+
+#: panels_vpn.cpp:346
+msgid "Local Wi-Fi Network"
+msgstr "Lokales Wi-Fi-Netzwerk"
+
+#: panels_vpn.cpp:346
+msgid "Tailscale Private Network"
+msgstr "Privates Tailscale-Netzwerk"
+
+#: panels_vpn.cpp:349
+msgid "Local: {lan_ip} • VPN: {vpn_ip}"
+msgstr "Lokal: {lan_ip} • VPN: {vpn_ip}"
+
+#: panels_vpn.cpp:357
+msgid "Start"
+msgstr "Starten"
+
+#: panels_vpn.cpp:357
+msgid "Stop"
+msgstr "Stoppen"
+
+#: panels_vpn.cpp:359
+msgid "Sends your whole desktop and system sound to the phone over Wi-Fi or VPN"
+msgstr "Sendet deinen gesamten Desktop und den Systemton per WLAN oder VPN an das Telefon"
+
+#: panels_vpn.cpp:359
+msgid "Streaming live screen and audio…"
+msgstr "Bildschirm und Audio werden live gestreamt …"
+
+#: panels_vpn.cpp:360
+msgid "Close"
+msgstr "Schließen"
+
+#: panels_vpn.cpp:360
+msgid "Open"
+msgstr "Öffnen"
+
+#: panels_vpn.cpp:363
+msgid "Ready to view & control"
+msgstr "Bereit zum Anzeigen und Steuern"
+
+#: panels_vpn.cpp:363
+msgid "Viewing in PC window"
+msgstr "Anzeige im Computerfenster"
+
+#: panels_vpn.cpp:365
+msgid "Open Pulsar Phone on your device and tap 'Stream to PC'"
+msgstr "Pulsar Phone auf Ihrem Gerät öffnen und auf „Stream to PC“ tippen"
+
+#: panels_vpn.cpp:365
+msgid "Viewing phone screen and audio"
+msgstr "Telefonbildschirm und Audio werden angezeigt"
+
+#: panels_vpn.cpp:368
+msgid "VPN IP: {vpn_ip} • Local IP: {lan_ip} • Port: {port}"
+msgstr "VPN-IP: {vpn_ip} • Lokale IP: {lan_ip} • Port: {port}"
+
+#: panels_vpn.cpp:390
+msgid "Pair Your Phone"
+msgstr ""
+
+#: panels_vpn.cpp:393
+msgid "Phone Bridge"
+msgstr ""
+
+#: panels_vpn.cpp:397 strings_extra.cpp:42
+msgid "Keeps this computer awake while your phone is using it"
+msgstr ""
+
+#: panels_vpn.cpp:397
+msgid "Prevent Sleep While Connected"
+msgstr "Ruhezustand bei bestehender Verbindung verhindern"
+
+#: panels_vpn.cpp:398
+msgid "Streaming"
+msgstr "Streaming"
+
+#: panels_vpn.cpp:399
+msgid "Show This Screen on the Phone"
+msgstr "Diesen Bildschirm auf dem Telefon anzeigen"
+
+#: panels_vpn.cpp:400
+msgid "View & Control the Phone"
+msgstr "Telefon anzeigen und steuern"
+
+#: panels_vpn.cpp:401 strings_extra.cpp:43
+msgid "Adds your phone's apps to this computer's application menu"
+msgstr ""
+
+#: panels_vpn.cpp:401
+msgid "Apps"
+msgstr "Apps"
+
+#: panels_vpn.cpp:401
+msgid "Phone Apps in the Menu"
+msgstr "Telefon-Apps im Menü"
+
+#: strings_extra.cpp:23
+msgid "Firewall"
+msgstr "Firewall"
+
+#: strings_extra.cpp:24
+msgid "The firewall backend (pulsaros-firewall) is not installed."
+msgstr "Das Firewall-Backend (pulsaros-firewall) ist nicht installiert."
+
+#: strings_extra.cpp:25
+msgid "Pulsar Firewall"
+msgstr "Pulsar Firewall"
+
+#: strings_extra.cpp:27
+msgid "Performance"
+msgstr "Leistung"
+
+#: strings_extra.cpp:28
+msgid "The Pulsar OS Optimizer (pulsaros-optimizer) is not installed."
+msgstr "Die Pulsar OS Optimierung (pulsaros-optimizer) ist nicht installiert."
+
+#: strings_extra.cpp:29
+msgid "Ad Blocker"
+msgstr "Werbeblocker"
+
+#: strings_extra.cpp:30
+msgid "The ad blocker backend (pulsaros-hblock) is not installed."
+msgstr "Das Werbeblocker-Backend (pulsaros-hblock) ist nicht installiert."
+
+#: strings_extra.cpp:31
+msgid "Update now"
+msgstr "Jetzt aktualisieren"
+
+#: strings_extra.cpp:32
+msgid "Discard"
+msgstr "Verwerfen"
+
+#: strings_extra.cpp:33
+msgid "Apply"
+msgstr "Anwenden"
+
+#: strings_extra.cpp:34
+msgid "Add a list (URL)"
+msgstr "Liste hinzufügen (URL)"
+
+#: strings_extra.cpp:36
+msgid "Tailscale builds a private, encrypted network between your computers and your phone. It also carries Pulsar Phone when you are away from home."
+msgstr "Tailscale baut ein privates, verschlüsseltes Netzwerk zwischen deinen Computern und deinem Telefon auf. Es überträgt auch Pulsar Phone, wenn du unterwegs bist."
+
+#: strings_extra.cpp:37
+msgid "Copy Pairing Link"
+msgstr "Kopplungslink kopieren"
+
+#: strings_extra.cpp:38
+msgid "Start Phone Bridge"
+msgstr "Phone Bridge starten"
+
+#: strings_extra.cpp:39
+msgid "Pulsar Phone"
+msgstr "Pulsar Phone"
+
+#: strings_extra.cpp:40
+msgid "The Pulsar Phone backend (pulsaros-vpn) is not installed."
+msgstr "Das Pulsar-Phone-Backend (pulsaros-vpn) ist nicht installiert."
+
+#: strings_extra.cpp:41
+msgid "Open Pulsar Phone on your Android device and scan this code. The link contains your pairing token: don't share it."
+msgstr "Öffne Pulsar Phone auf deinem Android-Gerät und scanne diesen Code. Der Link enthält dein Kopplungstoken: Gib ihn nicht weiter."
+
+#: vpn_model.cpp:104
+msgid "Offline"
+msgstr "Offline"
+
+#: vpn_model.cpp:104
+msgid "Online"
+msgstr "Online"
+
+#: vpn_model.cpp:108
+msgid "The phone bridge is not running."
+msgstr "Die Telefonbrücke läuft nicht."
+
+#: vpn_model.cpp:109
+msgid "No terminal emulator found."
+msgstr "Kein Terminalemulator gefunden."
+
+#: vpn_model.cpp:110
+msgid "Tailscale is not installed."
+msgstr "Tailscale ist nicht installiert."
+
+#: vpn_model.cpp:111
+msgid "Couldn't disconnect. Authentication may have been cancelled."
+msgstr "Trennen fehlgeschlagen. Die Authentifizierung wurde möglicherweise abgebrochen."
+
+#: vpn_model.cpp:112
+msgid "The remote desktop request was denied."
+msgstr "Die Anfrage für den Fernzugriff auf den Desktop wurde abgelehnt."
+
+#: vpn_model.cpp:113
+msgid "That computer did not answer. Is Pulsar OS running there?"
+msgstr "Dieser Computer hat nicht geantwortet. Läuft dort Pulsar OS?"
+
+#: vpn_model.cpp:114
+msgid "Install qrencode to show the pairing code."
+msgstr "Installiere qrencode, um den Kopplungscode anzuzeigen."
+
+#: vpn_model.cpp:115
+msgid "The pairing code could not be generated."
+msgstr "Der Kopplungscode konnte nicht erzeugt werden."
+
+#: vpn_model.cpp:116
+msgid "The phone bridge is not installed."
+msgstr "Die Telefonbrücke ist nicht installiert."
+
+#: vpn_model.cpp:117
+msgid "Couldn't open the terminal."
+msgstr "Das Terminal konnte nicht geöffnet werden."
+
+#: vpn_model.cpp:122
+msgid "Android Phone"
+msgstr "Android-Telefon"

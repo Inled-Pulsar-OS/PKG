@@ -394,11 +394,11 @@ Element phonePanel(Context& ctx) {
                               {FormRow(HStack({ui::tile(Icon::Network, theme().colors.green, 30), VStack({m->bridgeTitle, m->bridgeSub}).spacing(1), Spacer(), m->startBridge})
                                            .spacing(10)
                                            .align(Alignment::Center)),
-                               FormRow("Prevent Sleep While Connected", m->inhibit, "Keeps this computer awake while your phone is using it")});
+                               FormRow("Prevent Sleep While Connected", m->inhibit, uikit::i18n::tr("Keeps this computer awake while your phone is using it"))});
     auto streaming = ui::section("Streaming",
                                  {FormRow(HStack({VStack({Label("Show This Screen on the Phone"), m->pcSub}).spacing(1), Spacer(), m->pcStream}).spacing(10).align(Alignment::Center)),
                                   FormRow(HStack({VStack({Label("View & Control the Phone"), m->phoneSub}).spacing(1), Spacer(), m->phoneStream}).spacing(10).align(Alignment::Center))});
-    auto apps = ui::section("Apps", {FormRow("Phone Apps in the Menu", m->sync, "Adds your phone's apps to this computer's application menu")});
+    auto apps = ui::section("Apps", {FormRow("Phone Apps in the Menu", m->sync, uikit::i18n::tr("Adds your phone's apps to this computer's application menu"))});
     auto page = ui::page({pair, bridge, streaming, apps, m->footer}, m);
     m->hostWidget = page.widget();
     m->refresh();

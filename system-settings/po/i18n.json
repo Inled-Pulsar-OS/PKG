@@ -1,0 +1,9 @@
+{
+  "domain": "system-settings",
+  "sources": [
+    {"kind": "uikit", "files": [
+      "panels_optimizer.cpp", "panels_adblock.cpp", "panels_firewall.cpp", "panels_vpn.cpp",
+      "firewall_prompt.cpp", "optimizer_model.cpp", "adblock_model.cpp", "firewall_model.cpp", "vpn_model.cpp", "strings_extra.cpp"
+    ]}
+  ]
+}

@@ -1,0 +1,1222 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: system-settings\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: adblock_model.cpp:212
+msgid "Only http:// and https:// addresses are supported."
+msgstr "仅支持 http:// 和 https:// 地址。"
+
+#: adblock_model.cpp:213
+msgid "Enter an address."
+msgstr "请输入地址。"
+
+#: adblock_model.cpp:214
+msgid "The address is too long."
+msgstr "地址太长。"
+
+#: adblock_model.cpp:215
+msgid "The address cannot contain spaces."
+msgstr "地址不能包含空格。"
+
+#: adblock_model.cpp:216
+msgid "This is not a valid address."
+msgstr "这不是有效的地址。"
+
+#: adblock_model.cpp:217
+msgid "Addresses with a user name or password are not accepted."
+msgstr "不接受包含用户名或密码的地址。"
+
+#: adblock_model.cpp:218
+msgid "This list is already in your lists."
+msgstr "此列表已在您的列表中。"
+
+#: adblock_model.cpp:219
+msgid "Could not reach the server."
+msgstr "无法连接到服务器。"
+
+#: adblock_model.cpp:220
+msgid "The server took too long to answer."
+msgstr "服务器响应时间过长。"
+
+#: adblock_model.cpp:221
+msgid "The list was not found (error 404)."
+msgstr "未找到该列表（错误 404）。"
+
+#: adblock_model.cpp:222
+msgid "The server answered with error {code}."
+msgstr "服务器返回了错误 {code}。"
+
+#: adblock_model.cpp:223
+msgid "The list is too big (over 80 MB)."
+msgstr "列表太大（超过 80 MB）。"
+
+#: adblock_model.cpp:225
+msgid "This list uses Adblock syntax (||domain^), which hblock cannot read. Look for its hosts or domains version."
+msgstr "此列表使用 hblock 无法读取的 Adblock 语法（||域名^）。请查找它的 hosts 或域名格式版本。"
+
+#: adblock_model.cpp:226
+msgid "No domains were found in this list."
+msgstr "在此列表中没有找到域名。"
+
+#: adblock_model.cpp:227
+msgid "Enter a domain."
+msgstr "请输入域名。"
+
+#: adblock_model.cpp:228
+msgid "This is not a valid domain. Use only the name, for example ads.example.com."
+msgstr "这不是有效的域名。只需输入名称，例如 ads.example.com。"
+
+#: adblock_model.cpp:229
+msgid "This domain is already in the list."
+msgstr "此域名已在列表中。"
+
+#: adblock_model.cpp:230
+msgid "Authorization was cancelled."
+msgstr "授权已取消。"
+
+#: adblock_model.cpp:231
+msgid "The helper could not be found. Reinstall pulsaros-hblock."
+msgstr "找不到辅助程序。请重新安装 pulsaros-hblock。"
+
+#: adblock_model.cpp:232
+msgid "hblock is not installed. Install the hblock package first."
+msgstr "未安装 hblock。请先安装 hblock 软件包。"
+
+#: adblock_model.cpp:233
+msgid "Another operation is already running."
+msgstr "另一项操作正在进行。"
+
+#: adblock_model.cpp:234
+msgid "hblock failed: {detail}"
+msgstr "hblock 失败：{detail}"
+
+#: adblock_model.cpp:235
+msgid "hblock returned an unexpected result."
+msgstr "hblock 返回了意外的结果。"
+
+#: adblock_model.cpp:236
+msgid "Protection is not on. Turn it on first."
+msgstr "保护未开启。请先开启。"
+
+#: adblock_model.cpp:237
+msgid "Something unexpected went wrong: {detail}"
+msgstr "发生了意外错误：{detail}"
+
+#: adblock_model.cpp:238
+msgid "Too many entries."
+msgstr "条目过多。"
+
+#: adblock_model.cpp:239
+msgid "The configuration is not valid."
+msgstr "配置无效。"
+
+#: adblock_model.cpp:240
+msgid "The operation took too long."
+msgstr "操作耗时过长。"
+
+#: adblock_model.cpp:241
+msgid "Error: {code}"
+msgstr "错误：{code}"
+
+#: adblock_model.cpp:246
+msgid "just now"
+msgstr "刚刚"
+
+#: adblock_model.cpp:247
+msgid "{n} min ago"
+msgstr "{n} 分钟前"
+
+#: adblock_model.cpp:248
+msgid "{n} h ago"
+msgstr "{n} 小时前"
+
+#: adblock_model.cpp:249
+msgid "{n} d ago"
+msgstr "{n} 天前"
+
+#: firewall_model.cpp:93
+msgid "Network Service"
+msgstr "网络服务"
+
+#: firewall_model.cpp:94 panels_firewall.cpp:28 strings_extra.cpp:9
+msgid "Sayri AI Assistant (API)"
+msgstr "Sayri AI 助手 (API)"
+
+#: firewall_model.cpp:95 panels_firewall.cpp:29
+msgid "Pulsar Phone & Bridge"
+msgstr "Pulsar 手机与桥接"
+
+#: firewall_model.cpp:96 panels_firewall.cpp:30
+msgid "Pulsar Broadway Remote Apps"
+msgstr "Pulsar Broadway 远程应用"
+
+#: firewall_model.cpp:97
+msgid "FlyDrop File Transfer"
+msgstr "FlyDrop 文件传输"
+
+#: firewall_model.cpp:98
+msgid "mDNS Network Discovery"
+msgstr "mDNS 网络发现"
+
+#: firewall_model.cpp:99
+msgid "OpenSSH Server"
+msgstr "OpenSSH 服务器"
+
+#: firewall_model.cpp:112 panels_adblock.cpp:81 panels_adblock.cpp:250
+#: panels_firewall.cpp:210
+msgid "Allow"
+msgstr "允许"
+
+#: firewall_model.cpp:113 panels_firewall.cpp:210
+msgid "Deny"
+msgstr "拒绝"
+
+#: firewall_model.cpp:114 panels_firewall.cpp:210
+msgid "Reject"
+msgstr "拒绝"
+
+#: firewall_prompt.cpp:66 panels_firewall.cpp:122
+msgid "Authentication is required to change the firewall."
+msgstr "更改防火墙需要进行身份验证。"
+
+#: firewall_prompt.cpp:67 panels_firewall.cpp:144
+msgid "The firewall helper did not answer."
+msgstr "防火墙辅助程序没有响应。"
+
+#: firewall_prompt.cpp:74
+msgid "Allow Always"
+msgstr "始终允许"
+
+#: firewall_prompt.cpp:76 panels_adblock.cpp:81 panels_adblock.cpp:250
+msgid "Block"
+msgstr "拦截"
+
+#: firewall_prompt.cpp:78
+msgid "Only This Session"
+msgstr "仅限本次会话"
+
+#: firewall_prompt.cpp:85
+msgid "Application"
+msgstr "应用程序"
+
+#: firewall_prompt.cpp:85 panels_firewall.cpp:234
+msgid "Port"
+msgstr "端口"
+
+#: firewall_prompt.cpp:86
+msgid "Executable"
+msgstr "可执行文件"
+
+#: firewall_prompt.cpp:87
+msgid "Process ID"
+msgstr "进程 ID"
+
+#: firewall_prompt.cpp:89
+msgid "Allow incoming connections?"
+msgstr "要允许传入连接吗？"
+
+#: firewall_prompt.cpp:90
+msgid "{app} is attempting to accept incoming connections on port {port} ({proto})."
+msgstr "{app} 正尝试在端口 {port}（{proto}）上接受传入连接。"
+
+#: firewall_prompt.cpp:93
+msgid "If you block this port, devices on your network will not be able to connect to this app."
+msgstr "如果您阻止此端口，网络中的设备将无法连接到此 App。"
+
+#: panels_adblock.cpp:73
+msgid "Blocklists"
+msgstr "拦截列表"
+
+#: panels_adblock.cpp:73
+msgid "No lists of your own yet. Add one below."
+msgstr "还没有自己的列表。请在下方添加。"
+
+#: panels_adblock.cpp:77
+msgid "No default lists."
+msgstr "没有默认列表。"
+
+#: panels_adblock.cpp:84 panels_adblock.cpp:258
+msgid "Exceptions"
+msgstr "例外"
+
+#: panels_adblock.cpp:84
+msgid "No exceptions."
+msgstr "没有例外项。"
+
+#: panels_adblock.cpp:107 panels_adblock.cpp:326
+msgid "Updating lists..."
+msgstr "正在更新列表…"
+
+#: panels_adblock.cpp:178
+msgid "The ad blocker could not be read."
+msgstr "无法读取广告拦截器的状态。"
+
+#: panels_adblock.cpp:180
+msgid "hblock is not installed."
+msgstr "未安装 hblock。"
+
+#: panels_adblock.cpp:183
+msgid "{count} domains blocked · updated {when}"
+msgstr "已拦截 {count} 个域名 · {when}更新"
+
+#: panels_adblock.cpp:186
+msgid "Protection is off"
+msgstr "保护已关闭"
+
+#: panels_adblock.cpp:194
+msgid "Not applied yet"
+msgstr "尚未应用"
+
+#: panels_adblock.cpp:197
+msgid "Using the last good copy"
+msgstr "正在使用上一份可用副本"
+
+#: panels_adblock.cpp:199
+msgid "{count} domains"
+msgstr "{count} 个域名"
+
+#: panels_adblock.cpp:213 panels_adblock.cpp:243
+msgid "Remove"
+msgstr "移除"
+
+#: panels_adblock.cpp:238
+msgid "Default lists ({count})"
+msgstr "默认列表 ({count})"
+
+#: panels_adblock.cpp:258
+msgid "Exceptions ({count})"
+msgstr "例外 ({count})"
+
+#: panels_adblock.cpp:265
+msgid "{count} unapplied changes"
+msgstr "有 {count} 项更改未应用"
+
+#: panels_adblock.cpp:271
+msgid "The first update downloads about 50 lists and can take a minute."
+msgstr "首次更新会下载约 50 个列表，可能需要一分钟。"
+
+#: panels_adblock.cpp:271
+msgid "Working..."
+msgstr "处理中…"
+
+#: panels_adblock.cpp:279
+msgid "Protection turned on: {total} domains blocked."
+msgstr "保护已开启：已屏蔽 {total} 个域名。"
+
+#: panels_adblock.cpp:281
+msgid "Protection turned off."
+msgstr "保护已关闭。"
+
+#: panels_adblock.cpp:302
+msgid "Updated: {total} domains from {lists} lists."
+msgstr "已更新：来自 {lists} 个列表的 {total} 个域名。"
+
+#: panels_adblock.cpp:303 panels_adblock.cpp:332
+msgid "{failed} lists could not be downloaded."
+msgstr "有 {failed} 个列表无法下载。"
+
+#: panels_adblock.cpp:331
+msgid "Applied. {count} domains are blocked."
+msgstr "已应用。已屏蔽 {count} 个域名。"
+
+#: panels_adblock.cpp:334
+msgid "Saved. The changes will be used the next time protection is turned on."
+msgstr "已保存。更改将在下次开启保护时生效。"
+
+#: panels_adblock.cpp:352 panels_adblock.cpp:392
+msgid "Checking..."
+msgstr "正在检查…"
+
+#: panels_adblock.cpp:356
+msgid "Add"
+msgstr "添加"
+
+#: panels_adblock.cpp:364
+msgid "Found {count} domains in this list."
+msgstr "在此列表中找到 {count} 个域名。"
+
+#: panels_adblock.cpp:395
+msgid "Check"
+msgstr "检查"
+
+#: panels_adblock.cpp:408
+msgid "{domain} is blocked."
+msgstr "{domain} 已被屏蔽。"
+
+#: panels_adblock.cpp:409
+msgid "Blocked by: {names}"
+msgstr "屏蔽来源：{names}"
+
+#: panels_adblock.cpp:410
+msgid "It is in your block exceptions."
+msgstr "它在你的拦截例外中。"
+
+#: panels_adblock.cpp:412
+msgid "{domain} is not blocked."
+msgstr "{domain} 未被屏蔽。"
+
+#: panels_adblock.cpp:413
+msgid "It is in your allow exceptions, so it is let through."
+msgstr "它在你的允许例外中，因此会被放行。"
+
+#: panels_adblock.cpp:414
+msgid "Protection is off, so nothing is blocked right now."
+msgstr "保护已关闭，因此目前不会屏蔽任何内容。"
+
+#: panels_adblock.cpp:416
+msgid "It appears in a list that is currently turned off: {names}"
+msgstr "它出现在当前已关闭的列表中：{names}"
+
+#: panels_adblock.cpp:438
+msgid "Protection"
+msgstr "保护"
+
+#: panels_adblock.cpp:444
+msgid "Check a domain"
+msgstr "检查域名"
+
+#: panels_adblock.cpp:460
+msgid "Blocks through the hosts file; does not count queries."
+msgstr "通过 hosts 文件拦截；不统计查询次数。"
+
+#: panels_firewall.cpp:28 strings_extra.cpp:10
+msgid "OpenAI-compatible local server on port 8765"
+msgstr "兼容 OpenAI 的本地服务器，端口 8765"
+
+#: panels_firewall.cpp:29 strings_extra.cpp:11
+msgid "Phone pairing and streaming on port 8989"
+msgstr "手机配对与串流，端口 8989"
+
+#: panels_firewall.cpp:30 strings_extra.cpp:12
+msgid "GTK HTML5 application streaming on port 8085"
+msgstr "GTK HTML5 应用程序串流，端口 8085"
+
+#: panels_firewall.cpp:31 strings_extra.cpp:14
+msgid "Local network auto-discovery on port 5353 (UDP)"
+msgstr "本地网络自动发现，端口 5353 (UDP)"
+
+#: panels_firewall.cpp:31 strings_extra.cpp:13
+msgid "Network Discovery (mDNS)"
+msgstr "网络发现 (mDNS)"
+
+#: panels_firewall.cpp:32 strings_extra.cpp:15
+msgid "Remote Access (SSH)"
+msgstr "远程访问 (SSH)"
+
+#: panels_firewall.cpp:32 strings_extra.cpp:16
+msgid "Secure shell terminal access on port 22"
+msgstr "安全 Shell 终端访问，端口 22"
+
+#: panels_firewall.cpp:33 strings_extra.cpp:17
+msgid "File Sharing (Samba)"
+msgstr "文件共享 (Samba)"
+
+#: panels_firewall.cpp:33 strings_extra.cpp:18
+msgid "Windows file and printer sharing on port 445"
+msgstr "Windows 文件和打印机共享，端口 445"
+
+#: panels_firewall.cpp:51 strings_extra.cpp:19
+msgid "Reset Defaults…"
+msgstr "恢复默认设置…"
+
+#: panels_firewall.cpp:52
+msgid "Pulsar & System Services"
+msgstr "Pulsar 与系统服务"
+
+#: panels_firewall.cpp:53
+msgid "Quick toggle for official Pulsar OS features and desktop integration"
+msgstr "快速开关 Pulsar OS 官方功能和桌面集成"
+
+#: panels_firewall.cpp:54
+msgid "Active Applications"
+msgstr "活跃的应用程序"
+
+#: panels_firewall.cpp:54
+msgid "No external listening applications detected"
+msgstr "未检测到对外监听的应用程序"
+
+#: panels_firewall.cpp:55
+msgid "Applications currently listening on network ports on this computer"
+msgstr "此电脑上当前正在监听网络端口的应用程序"
+
+#: panels_firewall.cpp:56
+msgid "No custom rules configured"
+msgstr "未配置自定义规则"
+
+#: panels_firewall.cpp:56
+msgid "Rules"
+msgstr "规则"
+
+#: panels_firewall.cpp:57
+msgid "Custom open ports and inbound firewall rules"
+msgstr "自定义开放端口和入站防火墙规则"
+
+#: panels_firewall.cpp:64
+msgid "Couldn't change the firewall"
+msgstr "无法更改防火墙"
+
+#: panels_firewall.cpp:69
+msgid "Couldn't save the preference"
+msgstr "无法存储偏好设置"
+
+#: panels_firewall.cpp:73
+msgid "Apply the recommended defaults?"
+msgstr "要应用推荐的默认设置吗？"
+
+#: panels_firewall.cpp:74
+msgid "Incoming connections are blocked, outgoing ones allowed, and the ports Pulsar OS services use are opened."
+msgstr "将阻止传入连接，允许传出连接，并开放 Pulsar OS 服务使用的端口。"
+
+#: panels_firewall.cpp:75
+msgid "Couldn't apply the defaults"
+msgstr "无法应用默认设置"
+
+#: panels_firewall.cpp:75
+msgid "Reset Defaults"
+msgstr "恢复默认设置"
+
+#: panels_firewall.cpp:77 panels_firewall.cpp:233
+msgid "Add Rule"
+msgstr "添加规则"
+
+#: panels_firewall.cpp:123
+msgid "The helper did not answer."
+msgstr "辅助程序没有响应。"
+
+#: panels_firewall.cpp:133
+msgid "Couldn't open the port"
+msgstr "无法打开端口"
+
+#: panels_firewall.cpp:135
+msgid "Couldn't close the port"
+msgstr "无法关闭端口"
+
+#: panels_firewall.cpp:143
+msgid "The firewall could not be read"
+msgstr "无法读取防火墙状态"
+
+#: panels_firewall.cpp:143
+msgid "UFW is not installed"
+msgstr "未安装 UFW"
+
+#: panels_firewall.cpp:144
+msgid "Install the ufw package to use the firewall."
+msgstr "请安装 ufw 软件包以使用防火墙。"
+
+#: panels_firewall.cpp:154
+msgid "Firewall is Active"
+msgstr "防火墙已启用"
+
+#: panels_firewall.cpp:154
+msgid "Firewall is Disabled"
+msgstr "防火墙已停用"
+
+#: panels_firewall.cpp:155
+msgid "All network traffic is permitted"
+msgstr "允许所有网络流量"
+
+#: panels_firewall.cpp:155
+msgid "Incoming traffic blocked, outgoing allowed"
+msgstr "已阻止传入流量，允许传出流量"
+
+#: panels_firewall.cpp:181
+msgid "Port: {port}/{proto} • {address}"
+msgstr "端口：{port}/{proto} • {address}"
+
+#: panels_firewall.cpp:193
+msgid "Delete Rule"
+msgstr "删除规则"
+
+#: panels_firewall.cpp:194
+msgid "Couldn't delete the rule"
+msgstr "无法删除规则"
+
+#: panels_firewall.cpp:195
+msgid "Port {port} ({proto})"
+msgstr "端口 {port} ({proto})"
+
+#: panels_firewall.cpp:198
+msgid "Action: {action} • Source: {source}"
+msgstr "操作：{action} • 来源：{source}"
+
+#: panels_firewall.cpp:198 strings_extra.cpp:22
+msgid "Anywhere"
+msgstr "任何位置"
+
+#: panels_firewall.cpp:209
+msgid "Port (1-65535)"
+msgstr "端口 (1-65535)"
+
+#: panels_firewall.cpp:211
+msgid "TCP/UDP (Any)"
+msgstr "TCP/UDP（任意）"
+
+#: panels_firewall.cpp:212
+msgid "Description / App Name"
+msgstr "描述 / App 名称"
+
+#: panels_firewall.cpp:216
+msgid "Cancel"
+msgstr "取消"
+
+#: panels_firewall.cpp:219
+msgid "Save"
+msgstr "存储"
+
+#: panels_firewall.cpp:223
+msgid "Enter a port between 1 and 65535."
+msgstr "请输入 1 到 65535 之间的端口。"
+
+#: panels_firewall.cpp:231
+msgid "Couldn't add the rule"
+msgstr "无法添加规则"
+
+#: panels_firewall.cpp:235
+msgid "Action"
+msgstr "操作"
+
+#: panels_firewall.cpp:236
+msgid "Protocol"
+msgstr "协议"
+
+#: panels_firewall.cpp:237
+msgid "Description"
+msgstr "描述"
+
+#: panels_firewall.cpp:266
+msgid "Notify when an app listens on a closed port"
+msgstr "当 App 监听已关闭的端口时通知"
+
+#: panels_firewall.cpp:267 strings_extra.cpp:20
+msgid "Shows an interactive prompt to allow or block the application"
+msgstr "显示交互式提示，让您允许或阻止该应用程序"
+
+#: panels_firewall.cpp:268 strings_extra.cpp:21
+msgid "Apply recommended Pulsar OS security defaults"
+msgstr "应用 Pulsar OS 推荐的安全默认设置"
+
+#: panels_firewall.cpp:268
+msgid "Recommended Settings"
+msgstr "推荐设置"
+
+#: panels_optimizer.cpp:110
+msgid "CPU Processor Usage"
+msgstr "CPU 使用率"
+
+#: panels_optimizer.cpp:111
+msgid "Physical Memory Usage"
+msgstr "物理内存使用情况"
+
+#: panels_optimizer.cpp:112
+msgid "zRAM In-Memory Compression"
+msgstr "zRAM 内存压缩"
+
+#: panels_optimizer.cpp:122
+msgid "Learned Usage (informational)"
+msgstr ""
+
+#: panels_optimizer.cpp:122
+msgid "No learned profiles yet."
+msgstr "还没有已学习的配置文件。"
+
+#: panels_optimizer.cpp:123
+msgid "Records how much you use each app so you can review or forget the history. It does not change scheduling: only the essentials and the focused window are boosted."
+msgstr "记录你使用各个 App 的时长，以便查看或清除历史记录。这不会改变调度：只有关键进程和焦点窗口会获得提升。"
+
+#: panels_optimizer.cpp:126
+msgid "No matching processes found."
+msgstr "未找到匹配的进程。"
+
+#: panels_optimizer.cpp:127
+msgid "Adjust and pin scheduling priorities. Habit learning is informational only and never outranks the essentials or the focused window."
+msgstr "调整并固定调度优先级。习惯学习仅供参考，绝不会优先于关键进程或焦点窗口。"
+
+#: panels_optimizer.cpp:155
+msgid "Couldn't change the optimizer"
+msgstr "无法更改优化器"
+
+#: panels_optimizer.cpp:157
+msgid "Authentication is required to change the service state."
+msgstr "更改服务状态需要进行身份验证。"
+
+#: panels_optimizer.cpp:182
+msgid "Active load across {n} CPU core(s)"
+msgstr "{n} 个 CPU 核心的活动负载"
+
+#: panels_optimizer.cpp:186
+msgid "{used} / {total} GB ({pct}%)"
+msgstr "{used} / {total} GB（{pct}%）"
+
+#: panels_optimizer.cpp:189
+msgid "{avail} GB available  •  {used} GB in use"
+msgstr "可用 {avail} GB  •  已使用 {used} GB"
+
+#: panels_optimizer.cpp:194
+msgid "{ratio}:1 Ratio"
+msgstr "压缩比 {ratio}:1"
+
+#: panels_optimizer.cpp:196
+msgid "{orig} MB in RAM  •  {saved} MB saved ({algo})"
+msgstr "RAM 中 {orig} MB  •  节省 {saved} MB（{algo}）"
+
+#: panels_optimizer.cpp:199 panels_vpn.cpp:369
+msgid "Inactive"
+msgstr "未启用"
+
+#: panels_optimizer.cpp:201
+msgid "zRAM device not initialized"
+msgstr "zRAM 设备未初始化"
+
+#: panels_optimizer.cpp:253
+msgid "Focus channel active (pulsaros-focus extension) — focused PID {pid}, report age {age}s"
+msgstr "焦点通道已启用（pulsaros-focus 扩展）— 焦点 PID {pid}，报告时长 {age} 秒"
+
+#: panels_optimizer.cpp:256
+msgid "Focus report stale — log out and back in to reload the pulsaros-focus extension"
+msgstr "焦点报告已过期 — 请注销并重新登录以重新载入 pulsaros-focus 扩展"
+
+#: panels_optimizer.cpp:258
+msgid "Focus channel inactive — enable pulsaros-focus and log out/in (GNOME blocks Eval)"
+msgstr "焦点通道未启用 — 请启用 pulsaros-focus 并注销后重新登录（GNOME 阻止了 Eval）"
+
+#: panels_optimizer.cpp:260
+msgid "{profiles} learned profiles  •  {pins} manual pins"
+msgstr "{profiles} 个已学习的配置文件  •  {pins} 个手动固定"
+
+#: panels_optimizer.cpp:270
+msgid "Pinned: {priority}"
+msgstr "已固定：{priority}"
+
+#: panels_optimizer.cpp:272
+msgid "Used often ({pct}%)"
+msgstr "经常使用（{pct}%）"
+
+#: panels_optimizer.cpp:274
+msgid "Used ({pct}%)"
+msgstr "使用中（{pct}%）"
+
+#: panels_optimizer.cpp:275
+msgid "Delete the learned profile of “{name}”"
+msgstr "删除“{name}”的已学习配置文件"
+
+#: panels_optimizer.cpp:278
+msgid "Focused: {time} ({count} active sessions)"
+msgstr "专注：{time}（{count} 个活动会话）"
+
+#: panels_optimizer.cpp:282
+msgid "+ {n} more profiles. Erase the database to start learning from scratch."
+msgstr "+ 另有 {n} 个配置文件。清除数据库即可从头开始学习。"
+
+#: panels_optimizer.cpp:300
+msgid "High (-5)"
+msgstr "高 (-5)"
+
+#: panels_optimizer.cpp:300
+msgid "Low (+19)"
+msgstr "低 (+19)"
+
+#: panels_optimizer.cpp:300
+msgid "Normal (0)"
+msgstr "普通 (0)"
+
+#: panels_optimizer.cpp:300
+msgid "Turbo (-10)"
+msgstr "Turbo (-10)"
+
+#: panels_optimizer.cpp:313
+msgid "PID {pid}  •  {ram} MB RAM  •  Nice {nice}"
+msgstr "PID {pid}  •  {ram} MB RAM  •  Nice {nice}"
+
+#: panels_optimizer.cpp:314
+msgid "{min}m active"
+msgstr "活动 {min} 分钟"
+
+#: panels_optimizer.cpp:315
+msgid "Pinned"
+msgstr "已固定"
+
+#: panels_optimizer.cpp:327
+msgid "Couldn't save the priority"
+msgstr "无法存储优先级"
+
+#: panels_optimizer.cpp:332
+msgid "“{name}” is pinned"
+msgstr "“{name}”已固定"
+
+#: panels_optimizer.cpp:333
+msgid "The preference is saved and the optimizer will apply it shortly, but it could not be applied right now: "
+msgstr "偏好设置已存储，优化器稍后会应用它，但目前无法应用："
+
+#: panels_optimizer.cpp:341
+msgid "Couldn't delete the profile"
+msgstr "无法删除配置文件"
+
+#: panels_optimizer.cpp:348
+msgid "Couldn't erase the habit database"
+msgstr "无法清除习惯数据库"
+
+#: panels_optimizer.cpp:357
+msgid "Memory caches flushed, dentries freed & memory compacted."
+msgstr "已清空内存缓存，已释放 dentry，并已整理内存。"
+
+#: panels_optimizer.cpp:357
+msgid "Memory flushed"
+msgstr "内存已释放"
+
+#: panels_optimizer.cpp:359
+msgid "Authentication is required."
+msgstr "需要进行身份验证。"
+
+#: panels_optimizer.cpp:359
+msgid "Couldn't flush the memory caches"
+msgstr "无法清空内存缓存"
+
+#: panels_optimizer.cpp:381
+msgid "Flush Page Cache & Compact Memory"
+msgstr "清空页面缓存并整理内存"
+
+#: panels_optimizer.cpp:383
+msgid "Erase Habit Database…"
+msgstr "清除习惯数据库…"
+
+#: panels_optimizer.cpp:385
+msgid "Erase the habit database?"
+msgstr "要清除习惯数据库吗？"
+
+#: panels_optimizer.cpp:386
+msgid "Every learned profile (focus time, sessions, scores) will be deleted. Manually pinned priorities are kept."
+msgstr "所有已学习的配置文件（专注时间、会话、评分）都将被删除。手动固定的优先级会保留。"
+
+#: panels_optimizer.cpp:387
+msgid "Erase"
+msgstr "清除"
+
+#: panels_optimizer.cpp:389
+msgid "Filter by process name or PID…"
+msgstr "按进程名称或 PID 筛选…"
+
+#: panels_optimizer.cpp:413
+msgid "Adaptive Governor & Habit Engine"
+msgstr ""
+
+#: panels_optimizer.cpp:414
+msgid "Zero-lag desktop protection, zRAM compaction, and continuous workflow learning"
+msgstr ""
+
+#: panels_optimizer.cpp:415
+msgid "System Resources & Pressure"
+msgstr "系统资源与压力"
+
+#: panels_optimizer.cpp:416
+msgid "Free Up Memory"
+msgstr "释放内存"
+
+#: panels_optimizer.cpp:417
+msgid "Drops the page cache and compacts memory right now"
+msgstr ""
+
+#: panels_optimizer.cpp:421
+msgid "All Running Processes & Priority Control"
+msgstr ""
+
+#: panels_vpn.cpp:33
+msgid "No other devices in your tailnet."
+msgstr "你的 tailnet 中没有其他设备。"
+
+#: panels_vpn.cpp:33
+msgid "Tailnet Devices"
+msgstr "Tailnet 设备"
+
+#: panels_vpn.cpp:34
+msgid "Open a terminal or ask for remote desktop access on your other Pulsar OS computers."
+msgstr "在你的其他 Pulsar OS 电脑上打开终端或请求远程桌面访问。"
+
+#: panels_vpn.cpp:77
+msgid "Couldn't connect to Tailscale"
+msgstr "无法连接到 Tailscale"
+
+#: panels_vpn.cpp:77
+msgid "Couldn't disconnect"
+msgstr "无法断开连接"
+
+#: panels_vpn.cpp:92
+msgid "Tailscale Isn't Installed"
+msgstr "未安装 Tailscale"
+
+#: panels_vpn.cpp:93
+msgid "Install the tailscale package to reach your other computers and phone privately."
+msgstr "请安装 tailscale 软件包，以私密方式访问你的其他电脑和手机。"
+
+#: panels_vpn.cpp:97
+msgid "Connected"
+msgstr "已连接"
+
+#: panels_vpn.cpp:99
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: panels_vpn.cpp:102
+msgid "Login Required"
+msgstr "需要登录"
+
+#: panels_vpn.cpp:103
+msgid "Sign in to Tailscale in your browser to join your tailnet."
+msgstr "请在浏览器中登录 Tailscale 以加入你的 tailnet。"
+
+#: panels_vpn.cpp:104
+msgid "Log In"
+msgstr "登录"
+
+#: panels_vpn.cpp:107
+msgid "Not Connected"
+msgstr "未连接"
+
+#: panels_vpn.cpp:108
+msgid "Local network only. Connect to reach your devices from anywhere."
+msgstr "仅限本地网络。连接后即可随时随地访问你的设备。"
+
+#: panels_vpn.cpp:109
+msgid "Connect"
+msgstr "连接"
+
+#: panels_vpn.cpp:112
+msgid "Tailscale Couldn't Be Read"
+msgstr "无法读取 Tailscale 状态"
+
+#: panels_vpn.cpp:112
+msgid "Tailscale Error"
+msgstr "Tailscale 错误"
+
+#: panels_vpn.cpp:113
+msgid "The pulsar-vpn helper did not answer."
+msgstr "pulsar-vpn 辅助程序没有响应。"
+
+#: panels_vpn.cpp:114
+msgid "Retry"
+msgstr "重试"
+
+#: panels_vpn.cpp:129
+msgid "SSH"
+msgstr "SSH"
+
+#: panels_vpn.cpp:129
+msgid "SSH Terminal"
+msgstr "SSH 终端"
+
+#: panels_vpn.cpp:134
+msgid "Couldn't open the terminal"
+msgstr "无法打开终端"
+
+#: panels_vpn.cpp:137
+msgid "Ask for remote desktop access"
+msgstr "请求远程桌面访问"
+
+#: panels_vpn.cpp:137
+msgid "Remote Desktop"
+msgstr "远程桌面"
+
+#: panels_vpn.cpp:144
+msgid "Access denied"
+msgstr "访问被拒绝"
+
+#: panels_vpn.cpp:144
+msgid "{host} did not allow remote desktop access."
+msgstr "{host} 不允许远程桌面访问。"
+
+#: panels_vpn.cpp:146
+msgid "Couldn't connect to {host}"
+msgstr "无法连接到 {host}"
+
+#: panels_vpn.cpp:180
+msgid "Tailscale"
+msgstr "Tailscale"
+
+#: panels_vpn.cpp:261
+msgid "Couldn't start the phone bridge"
+msgstr "无法启动手机桥接"
+
+#: panels_vpn.cpp:266
+msgid "Couldn't change the sleep setting"
+msgstr "无法更改睡眠设置"
+
+#: panels_vpn.cpp:268
+msgid "Couldn't change the screen streaming"
+msgstr "无法更改屏幕串流设置"
+
+#: panels_vpn.cpp:269
+msgid "Couldn't open the phone screen"
+msgstr "无法打开手机屏幕"
+
+#: panels_vpn.cpp:292
+msgid "Syncing apps…"
+msgstr "正在同步 App…"
+
+#: panels_vpn.cpp:296
+msgid "Sync"
+msgstr "同步"
+
+#: panels_vpn.cpp:299
+msgid "Apps synced"
+msgstr "App 已同步"
+
+#: panels_vpn.cpp:299
+msgid "{count} phone app synced to the desktop menu."
+msgid_plural "{count} phone apps synced to the desktop menu."
+msgstr[0] "已将 {count} 个手机 App 同步到桌面菜单。"
+
+#: panels_vpn.cpp:301
+msgid "Couldn't sync the apps"
+msgstr "无法同步 App"
+
+#: panels_vpn.cpp:332
+msgid "Phone Bridge Is Running"
+msgstr "手机桥接正在运行"
+
+#: panels_vpn.cpp:332
+msgid "Phone Bridge Is Stopped"
+msgstr "手机桥接已停止"
+
+#: panels_vpn.cpp:332
+msgid "The phone helper did not answer"
+msgstr "手机辅助程序没有响应"
+
+#: panels_vpn.cpp:334
+msgid "Start it so your phone can pair and connect."
+msgstr "启动后，你的手机即可配对并连接。"
+
+#: panels_vpn.cpp:334
+msgid "Your phone can pair and connect to this computer."
+msgstr "你的手机可以配对并连接到这台电脑。"
+
+#: panels_vpn.cpp:334
+msgid "pulsar-vpn could not be run."
+msgstr "无法运行 pulsar-vpn。"
+
+#: panels_vpn.cpp:338
+msgid "Pairing is unavailable."
+msgstr "无法进行配对。"
+
+#: panels_vpn.cpp:341
+msgid "Generating the pairing code…"
+msgstr "正在生成配对码…"
+
+#: panels_vpn.cpp:346
+msgid "Local Wi-Fi Network"
+msgstr "本地 Wi-Fi 网络"
+
+#: panels_vpn.cpp:346
+msgid "Tailscale Private Network"
+msgstr "Tailscale 专用网络"
+
+#: panels_vpn.cpp:349
+msgid "Local: {lan_ip} • VPN: {vpn_ip}"
+msgstr "本地：{lan_ip} • VPN：{vpn_ip}"
+
+#: panels_vpn.cpp:357
+msgid "Start"
+msgstr "开始"
+
+#: panels_vpn.cpp:357
+msgid "Stop"
+msgstr "停止"
+
+#: panels_vpn.cpp:359
+msgid "Sends your whole desktop and system sound to the phone over Wi-Fi or VPN"
+msgstr "通过 Wi-Fi 或 VPN 将整个桌面和系统声音传送到手机"
+
+#: panels_vpn.cpp:359
+msgid "Streaming live screen and audio…"
+msgstr "正在实时串流屏幕和音频…"
+
+#: panels_vpn.cpp:360
+msgid "Close"
+msgstr "关闭"
+
+#: panels_vpn.cpp:360
+msgid "Open"
+msgstr "打开"
+
+#: panels_vpn.cpp:363
+msgid "Ready to view & control"
+msgstr "可查看和控制"
+
+#: panels_vpn.cpp:363
+msgid "Viewing in PC window"
+msgstr "正在电脑窗口中查看"
+
+#: panels_vpn.cpp:365
+msgid "Open Pulsar Phone on your device and tap 'Stream to PC'"
+msgstr "在您的设备上打开 Pulsar Phone，然后轻点“Stream to PC”"
+
+#: panels_vpn.cpp:365
+msgid "Viewing phone screen and audio"
+msgstr "正在查看手机屏幕和音频"
+
+#: panels_vpn.cpp:368
+msgid "VPN IP: {vpn_ip} • Local IP: {lan_ip} • Port: {port}"
+msgstr "VPN IP：{vpn_ip} • 本地 IP：{lan_ip} • 端口：{port}"
+
+#: panels_vpn.cpp:390
+msgid "Pair Your Phone"
+msgstr ""
+
+#: panels_vpn.cpp:393
+msgid "Phone Bridge"
+msgstr ""
+
+#: panels_vpn.cpp:397 strings_extra.cpp:42
+msgid "Keeps this computer awake while your phone is using it"
+msgstr ""
+
+#: panels_vpn.cpp:397
+msgid "Prevent Sleep While Connected"
+msgstr "连接时阻止睡眠"
+
+#: panels_vpn.cpp:398
+msgid "Streaming"
+msgstr "串流"
+
+#: panels_vpn.cpp:399
+msgid "Show This Screen on the Phone"
+msgstr "在手机上显示此屏幕"
+
+#: panels_vpn.cpp:400
+msgid "View & Control the Phone"
+msgstr "查看并控制手机"
+
+#: panels_vpn.cpp:401 strings_extra.cpp:43
+msgid "Adds your phone's apps to this computer's application menu"
+msgstr ""
+
+#: panels_vpn.cpp:401
+msgid "Apps"
+msgstr "应用"
+
+#: panels_vpn.cpp:401
+msgid "Phone Apps in the Menu"
+msgstr "菜单中的手机 App"
+
+#: strings_extra.cpp:23
+msgid "Firewall"
+msgstr "防火墙"
+
+#: strings_extra.cpp:24
+msgid "The firewall backend (pulsaros-firewall) is not installed."
+msgstr "防火墙后端（pulsaros-firewall）未安装。"
+
+#: strings_extra.cpp:25
+msgid "Pulsar Firewall"
+msgstr "Pulsar 防火墙"
+
+#: strings_extra.cpp:27
+msgid "Performance"
+msgstr "性能"
+
+#: strings_extra.cpp:28
+msgid "The Pulsar OS Optimizer (pulsaros-optimizer) is not installed."
+msgstr "Pulsar OS 优化器（pulsaros-optimizer）未安装。"
+
+#: strings_extra.cpp:29
+msgid "Ad Blocker"
+msgstr "广告拦截器"
+
+#: strings_extra.cpp:30
+msgid "The ad blocker backend (pulsaros-hblock) is not installed."
+msgstr "广告拦截器后端（pulsaros-hblock）未安装。"
+
+#: strings_extra.cpp:31
+msgid "Update now"
+msgstr "立即更新"
+
+#: strings_extra.cpp:32
+msgid "Discard"
+msgstr "放弃"
+
+#: strings_extra.cpp:33
+msgid "Apply"
+msgstr "应用"
+
+#: strings_extra.cpp:34
+msgid "Add a list (URL)"
+msgstr "添加列表 (URL)"
+
+#: strings_extra.cpp:36
+msgid "Tailscale builds a private, encrypted network between your computers and your phone. It also carries Pulsar Phone when you are away from home."
+msgstr "Tailscale 会在你的电脑和手机之间建立加密的私有网络。你不在家时，它也会承载 Pulsar Phone。"
+
+#: strings_extra.cpp:37
+msgid "Copy Pairing Link"
+msgstr "拷贝配对链接"
+
+#: strings_extra.cpp:38
+msgid "Start Phone Bridge"
+msgstr "启动 Phone Bridge"
+
+#: strings_extra.cpp:39
+msgid "Pulsar Phone"
+msgstr "Pulsar 手机"
+
+#: strings_extra.cpp:40
+msgid "The Pulsar Phone backend (pulsaros-vpn) is not installed."
+msgstr "Pulsar Phone 后端（pulsaros-vpn）未安装。"
+
+#: strings_extra.cpp:41
+msgid "Open Pulsar Phone on your Android device and scan this code. The link contains your pairing token: don't share it."
+msgstr "在 Android 设备上打开 Pulsar Phone 并扫描此代码。链接包含你的配对令牌，请勿分享。"
+
+#: vpn_model.cpp:104
+msgid "Offline"
+msgstr "离线"
+
+#: vpn_model.cpp:104
+msgid "Online"
+msgstr "在线"
+
+#: vpn_model.cpp:108
+msgid "The phone bridge is not running."
+msgstr "手机桥接未运行。"
+
+#: vpn_model.cpp:109
+msgid "No terminal emulator found."
+msgstr "未找到终端模拟器。"
+
+#: vpn_model.cpp:110
+msgid "Tailscale is not installed."
+msgstr "未安装 Tailscale。"
+
+#: vpn_model.cpp:111
+msgid "Couldn't disconnect. Authentication may have been cancelled."
+msgstr "无法断开连接。身份验证可能已被取消。"
+
+#: vpn_model.cpp:112
+msgid "The remote desktop request was denied."
+msgstr "远程桌面请求已被拒绝。"
+
+#: vpn_model.cpp:113
+msgid "That computer did not answer. Is Pulsar OS running there?"
+msgstr "那台电脑没有响应。它上面是否在运行 Pulsar OS？"
+
+#: vpn_model.cpp:114
+msgid "Install qrencode to show the pairing code."
+msgstr "请安装 qrencode 以显示配对码。"
+
+#: vpn_model.cpp:115
+msgid "The pairing code could not be generated."
+msgstr "无法生成配对码。"
+
+#: vpn_model.cpp:116
+msgid "The phone bridge is not installed."
+msgstr "未安装手机桥接。"
+
+#: vpn_model.cpp:117
+msgid "Couldn't open the terminal."
+msgstr "无法打开终端。"
+
+#: vpn_model.cpp:122
+msgid "Android Phone"
+msgstr "Android 手机"
