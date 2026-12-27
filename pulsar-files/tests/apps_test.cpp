@@ -110,6 +110,9 @@ int main(int argc, char** argv) {
     Config noPk = cfg; noPk.binDir = F + "/state";
     CHECK(!planUninstall(*gedit, noPk).error.empty());
 
+    // Without a binDir programs are found through PATH (regression: execv used to be called with a bare name).
+    { Config real = cfg; real.binDir.clear(); CHECK(run({"true"}, real).status == 0); CHECK(run({"false"}, real).status == 1); CHECK(run({"definitely-not-a-program-xyz"}, real).status == -1); }
+
     // Package files, favorites.
     auto files = packageFiles(*gedit, cfg);
     CHECK(files.size() == 2 && files[0] == "/usr/bin/gedit");

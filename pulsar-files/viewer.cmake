@@ -11,3 +11,7 @@ if(FILES_QPDF_FOUND)
 else()
   message(WARNING "libqpdf not found: the PDF viewer can't save highlights (pulsar-files-pdftool not built)")
 endif()
+
+add_executable(pulsar-files-imgtool tools/pulsar-files-imgtool.cpp)
+target_compile_options(pulsar-files-imgtool PRIVATE -O2)
+install(TARGETS pulsar-files-imgtool RUNTIME DESTINATION lib/pulsar-files/plugins/es.inled.files.image/libexec)
