@@ -4,7 +4,7 @@ Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
-Depends: pulsar-uikit (>= 0.5.5), pulsar-thumbnailer, libglib2.0-0, libavformat61, libwebp7, libarchive13t64, libc6, libstdc++6, hicolor-icon-theme, xdg-utils, zip, unzip, python3, python3-gi, libqpdf30, poppler-utils, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-spa, cups-client, libglib2.0-bin
+Depends: pulsar-uikit (>= 0.5.7), pulsar-thumbnailer, libglib2.0-0, libavformat61, libwebp7, libarchive13t64, libc6, libstdc++6, hicolor-icon-theme, xdg-utils, zip, unzip, python3, python3-gi, libqpdf30, poppler-utils, tesseract-ocr, tesseract-ocr-eng, tesseract-ocr-spa, cups-client, libglib2.0-bin
 Recommends: libvulkan1, ffmpeg, tesseract-ocr-fra, tesseract-ocr-deu, tesseract-ocr-ita, tesseract-ocr-por, tesseract-ocr-rus, tesseract-ocr-jpn, tesseract-ocr-chi-sim
 Suggests: pulsaros-flydrop
 Provides: nautilus (= 48.99), finder

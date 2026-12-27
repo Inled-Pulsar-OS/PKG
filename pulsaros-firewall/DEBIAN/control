@@ -3,7 +3,7 @@ Version: 1.1.1
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3, ufw, iproute2, polkitd | policykit-1, system-settings
+Depends: python3, ufw (>= 0.36), iproute2, polkitd | policykit-1, system-settings
 Maintainer: Jaime <jaime@inled.es>
 Description: Pulsar OS Firewall backend and connection watcher
  UFW behind a polkit helper, a JSON command line (pulsar-firewall) and the

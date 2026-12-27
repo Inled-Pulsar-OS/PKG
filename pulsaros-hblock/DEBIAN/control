@@ -4,8 +4,8 @@ Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: python3, policykit-1 | polkitd | pkexec
-Recommends: hblock, system-settings
+Depends: python3, hblock, policykit-1 | polkitd | pkexec
+Recommends: system-settings
 Description: Backend of the Pulsar OS ad blocker (hblock)
  Command line and privileged helper that turn hblock on or off, manage
  blocklists and allow/block rules and report real counts per list. The

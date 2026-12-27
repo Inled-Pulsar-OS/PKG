@@ -10,6 +10,9 @@ import glob
 import json
 import logging
 import os
+
+# Debian keeps ufw in /usr/sbin, which is not in a normal user's PATH.
+os.environ["PATH"] = os.environ.get("PATH", "/usr/bin:/bin") + ":/usr/sbin:/sbin"
 import re
 import shutil
 import subprocess

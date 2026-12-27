@@ -674,13 +674,12 @@ std::vector<DocAction> DocumentView::actions() const {
     add("zoom-out", tr("Zoom Out"), Tip::ZoomOut, Icon::ZoomOut, "view", ready);
     add("zoom-in", tr("Zoom In"), Tip::ZoomIn, Icon::ZoomIn, "view", ready);
     add("fit", tr("Fit"), Tip::Fit, Icon::Expand, "view", ready);
-    add("rotate-right", tr("Rotate"), Tip::Rotate, Icon::Repeat, "view", ready);
-    glyph(Glyph::RotateRight);
+    add("rotate-right", tr("Rotate"), Tip::Rotate, Icon::Refresh, "view", ready);
     if (m_isPdf) {
         add("prev-page", tr("Previous Page"), Tip::PrevPage, Icon::ChevronUp, "view", ready && m_pages.size() > 1 && currentPage() > 0);
         add("next-page", tr("Next Page"), Tip::NextPage, Icon::ChevronDown, "view", ready && currentPage() + 1 < static_cast<int>(m_pages.size()));
     }
-    if (!m_isPdf) { add("flip", tr("Flip Horizontally"), Tip::Flip, Icon::ChevronUpDown, "view", ready); glyph(Glyph::Flip); }
+    if (!m_isPdf) { add("flip", tr("Flip Horizontally"), Tip::Flip, Icon::SwapHorizontal, "view", ready); }
     if (m_plugin.can("text") || m_canOcr) add("search", tr("Search"), m_isPdf ? Tip::Search : Tip::SearchRecognised, Icon::Magnifier, "tools", ready, m_searchOpen);
     if (m_canOcr) add("ocr", tr("Recognise Text"), Tip::Recognise, Icon::Sparkles, "tools", ready);
     if (m_isPdf && m_canEdit) {
@@ -688,7 +687,6 @@ std::vector<DocAction> DocumentView::actions() const {
         add("highlight-color", tr("Highlight Colour"), Tip::HighlightColour, Icon::ChevronDown, "tools", ready);
         glyph(Glyph::ColorDot, kColors[static_cast<std::size_t>(m_colorIndex)].hex);
         add("highlight-remove", tr("Remove Highlight"), Tip::RemoveHighlight, Icon::Trash, "tools", ready && m_canRemove && highlightCount() > 0, m_eraser);
-        glyph(Glyph::Eraser);
     }
     if (!m_isPdf && m_canEdit) add("crop", tr("Crop"), Tip::Crop, Icon::Crop, "tools", ready, m_cropping);
     add("info", tr("Information"), Tip::Info, Icon::Info, "tools", ready, m_infoOpen);
@@ -699,10 +697,8 @@ std::vector<DocAction> DocumentView::actions() const {
         for (const auto& p : m_pages) dirty = dirty || p.rot != 0;
         dirty = dirty || m_flipH || m_flipV;
         add("save", tr("Save"), Tip::Save, Icon::ArrowDownCircle, "file", ready && dirty);
-        add("undo", tr("Undo"), Tip::Undo, Icon::Backward, "file", ready && !m_undo.empty());
-        glyph(Glyph::Undo);
-        add("redo", tr("Redo"), Tip::Redo, Icon::Forward, "file", ready && !m_redo.empty());
-        glyph(Glyph::Redo);
+        add("undo", tr("Undo"), Tip::Undo, Icon::ArrowUndo, "file", ready && !m_undo.empty());
+        add("redo", tr("Redo"), Tip::Redo, Icon::ArrowRedo, "file", ready && !m_redo.empty());
     }
     return a;
 }

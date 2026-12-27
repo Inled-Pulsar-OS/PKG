@@ -26,7 +26,7 @@ namespace finder {
 
 /// A toolbar glyph the built-in icon set does not have, drawn by the window with the Painter (so it follows the
 /// theme colour like the rest). `None` means `icon` is used.
-enum class Glyph { None, Flip, Eraser, ColorDot, Undo, Redo, RotateRight };
+enum class Glyph { None, ColorDot };
 
 struct DocAction {
     std::string id, label, tooltip, group;

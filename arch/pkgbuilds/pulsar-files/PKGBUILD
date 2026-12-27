@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsar-files
 pkgver=0.2.0
-pkgrel=13
+pkgrel=14
 pkgdesc="Files (formerly Finder): file manager and native file chooser portal for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('pulsar-uikit>=0.5.5' 'pulsar-thumbnailer' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'libarchive' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject' 'qpdf' 'poppler' 'tesseract' 'tesseract-data-eng' 'tesseract-data-spa' 'cups')
+depends=('pulsar-uikit>=0.5.7' 'pulsar-thumbnailer' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'sdl3' 'glib2' 'libwebp' 'libarchive' 'ffmpeg' 'dbus' 'xdg-utils' 'zip' 'unzip' 'python' 'python-gobject' 'qpdf' 'poppler' 'tesseract' 'tesseract-data-eng' 'tesseract-data-spa' 'cups')
 makedepends=('cmake' 'ninja' 'qpdf')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'tesseract-data-fra: text recognition (OCR) in French'
