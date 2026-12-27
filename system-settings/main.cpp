@@ -179,10 +179,10 @@ int main(int argc, char** argv) {
     sidebar.onSelect([&](const std::string& id) { show(id, true); });
     searchCtl = std::make_unique<sui::Search>(
         search, sui::Search::Hooks{
-                    .open = [&](const std::string& panel, const std::string& anchor) {
+                    .open = [&](const std::string& panel, const std::string& anchor, bool heading) {
                         restoreDetail();
                         show(panel, true);
-                        if (auto it = built.find(panel); it != built.end()) sui::reveal(app, it->second, anchor);
+                        if (auto it = built.find(panel); it != built.end()) sui::reveal(app, it->second, anchor, heading);
                     },
                     .showPage = [&](const Element& page) { split.setDetail(page); },
                     .restore = restoreDetail});
@@ -262,8 +262,16 @@ int main(int argc, char** argv) {
     show(findPanel(first) ? first : "wifi", false);
     if (!deepRow.empty()) {
         if (const search::Entry* row = sui::index().find(current, deepRow)) {
-            if (auto it = built.find(current); it != built.end()) sui::reveal(app, it->second, row->anchor);
+            if (auto it = built.find(current); it != built.end()) sui::reveal(app, it->second, row->anchor, row->sectionEn == row->titleEn);
         }
+    }
+
+    // Screenshots of the search: SETTINGS_SEARCH_DEMO="brillo" [SETTINGS_SEARCH_OPEN=1 opens the first result].
+    if (const char* q = std::getenv("SETTINGS_SEARCH_DEMO")) {
+        app.after(0.3, [&, text = std::string(q)] {
+            searchCtl->setQuery(text);
+            if (std::getenv("SETTINGS_SEARCH_OPEN")) app.after(0.4, [&] { searchCtl->openSelected(); });
+        });
     }
 
     const int code = app.run();

@@ -39,7 +39,7 @@ class Search {
 public:
     struct Hooks {
         /// Opens panel `panel` and brings the row labelled `anchor` into view (empty: top of the panel).
-        std::function<void(const std::string& panel, const std::string& anchor)> open;
+        std::function<void(const std::string& panel, const std::string& anchor, bool heading)> open;
         /// Puts a page in the detail pane / puts the current panel back.
         std::function<void(const uikit::Element& page)> showPage;
         std::function<void()> restore;
@@ -53,15 +53,20 @@ public:
     void update();
     /// Clears the box and puts the current panel back.
     void clear();
+    /// Types `text` into the box (screenshots, tests). "" only focuses it.
+    void setQuery(const std::string& text);
+    /// Opens the selected result, like Enter.
+    void openSelected();
 
 private:
     struct State;
     std::unique_ptr<State> m_s;
 };
 
-/// Scrolls the panel page to the label whose English source text is `anchor` and flashes its row. The page may
+/// Scrolls the panel page to the label whose English source text is `anchor` and flashes its row (`heading`: the
+/// whole section when the text is a section heading). The page may
 /// not be laid out yet, so this retries for about a second. No-op when the page has no such label.
-void reveal(uikit::App& app, const uikit::Element& page, const std::string& anchor);
+void reveal(uikit::App& app, const uikit::Element& page, const std::string& anchor, bool heading = false);
 
 /// Handles `--search "text" [--json] [--limit N]` and `--list-index` without opening a window. Returns the exit
 /// code, or -1 when the command line asks for something else.

@@ -1,11 +1,11 @@
 Package: system-settings
-Version: 0.2.18
+Version: 0.2.20
 Section: utils
 Priority: optional
 Architecture: amd64
 Maintainer: Jaime <info@inled.es>
 Depends: pulsar-uikit (>= 0.5.0), libglib2.0-0, libc6, libstdc++6
-Suggests: pulsaros-flyplay
+Suggests: pulsaros-flyplay, pulsaros-essential, pulsaros-firewall, pulsaros-hblock, pulsaros-vpn, ufw, tailscale, qrencode, polkitd | policykit-1
 Provides: gnome-control-center (= 1:48.4-1)
 Conflicts: forma-settings, gnome-control-center
 Replaces: forma-settings, gnome-control-center

@@ -68,10 +68,19 @@ public:
         m_probe->setTextStyle(style);
         if (secondary) m_probe->setColorRole(LabelColor::Secondary);
         m_secondary = secondary;
+        m_style = style;
     }
     Size measureContent(Size available) override {
         const Size natural = m_probe->measure({kInfinity, kInfinity});
-        return {std::isfinite(available.width) ? std::min(natural.width, available.width) : natural.width, natural.height};
+        float want = natural.width;
+        if (!m_spans.empty()) {  // matches are semibold: wider
+            LabelView bold(m_text);
+            bold.setTextTranslationEnabled(false);
+            bold.setTextStyle(m_style);
+            bold.setWeight(FontWeight::Semibold);
+            want = std::max(want, bold.measure({kInfinity, kInfinity}).width) + 2;
+        }
+        return {std::isfinite(available.width) ? std::min(want, available.width) : want, natural.height};
     }
     void draw(Painter& p) override {
         const Rect r = contentRect();
@@ -119,6 +128,7 @@ private:
     std::string m_text;
     std::vector<search::Span> m_spans;
     bool m_secondary = false;
+    TextStyle m_style = TextStyle::Body;
 };
 
 Element highlighted(const std::string& text, const std::vector<search::Span>& spans, TextStyle style, bool secondary) {
@@ -148,6 +158,7 @@ struct Search::State {
     bool shown = false;
     bool muted = false;  ///< ignore onChange while the text is replaced from code
     std::vector<const search::Entry*> flat;
+    std::vector<int> scores;  ///< parallel to flat
     std::vector<ui::ClickRow> rows;
     int selected = -1;
     std::weak_ptr<Widget> page;
@@ -169,11 +180,12 @@ struct Search::State {
 
     void choose(const search::Entry& e) {
         const std::string panel = e.panel, anchor = e.anchor;
+        const bool heading = e.sectionEn == e.titleEn;
         setText("");
         shown = false;
         flat.clear();
         rows.clear();
-        if (hooks.open) hooks.open(panel, anchor);
+        if (hooks.open) hooks.open(panel, anchor, heading);
     }
 
     Element suggestions() {
@@ -221,6 +233,7 @@ struct Search::State {
         if (muted) return;
         const std::string q = ui::trim(box.node()->text());
         flat.clear();
+        scores.clear();
         rows.clear();
         selected = -1;
         if (q.empty()) {
@@ -250,10 +263,7 @@ struct Search::State {
             for (const auto& h : g.hits) {
                 const search::Entry& e = *h.entry;
                 std::string path = e.panelTitle;
-                if (!e.isPanel) {
-                    if (!e.section.empty() && e.section != e.title && e.section != e.panelTitle) path += " › " + e.section;
-                    path += " › " + e.title;
-                }
+                if (!e.isPanel && !e.section.empty() && e.section != e.title && e.section != e.panelTitle) path += " › " + e.section;
                 const std::vector<search::Span> pathSpans = search::highlight(path, q);
                 auto text = std::vector<Element>{highlighted(e.title, h.titleSpans, TextStyle::Body, false)};
                 if (!e.isPanel) text.push_back(highlighted(path, pathSpans, TextStyle::Caption, true));
@@ -263,6 +273,7 @@ struct Search::State {
                 row.onClick([this, ep = &e] { choose(*ep); });
                 rows.push_back(row);
                 flat.push_back(&e);
+                scores.push_back(h.score);
                 items.push_back(row);
             }
             sections.push_back(ui::section(info ? uikit::uiText(info->title) : g.panel, items));
@@ -270,7 +281,8 @@ struct Search::State {
         Element page = ui::page(sections);
         this->page = page.widget();
         if (hooks.showPage) hooks.showPage(page);
-        select(0);
+        // Enter opens the best match, which is not always the first row (a panel's own row is listed first).
+        select(static_cast<int>(std::max_element(scores.begin(), scores.end()) - scores.begin()));
     }
 
     bool navigate(const KeyEvent& e) {
@@ -312,6 +324,17 @@ void Search::focus() {
 
 void Search::update() { m_s->update(); }
 
+void Search::setQuery(const std::string& text) {
+    m_s->setText(text);
+    focus();
+    m_s->update();
+}
+
+void Search::openSelected() {
+    if (m_s->selected >= 0 && m_s->selected < static_cast<int>(m_s->flat.size()))
+        m_s->choose(*m_s->flat[static_cast<size_t>(m_s->selected)]);
+}
+
 void Search::clear() {
     m_s->setText("");
     m_s->shown = false;
@@ -331,49 +354,70 @@ bool visibleChain(const Widget* w) {
     return true;
 }
 
-std::shared_ptr<Widget> findLabel(const std::shared_ptr<Widget>& w, const std::string& anchor, const std::string& translated) {
-    if (!w) return nullptr;
+void findLabels(const std::shared_ptr<Widget>& w, const std::string& anchor, const std::string& translated,
+                std::vector<std::shared_ptr<Widget>>& out) {
+    if (!w) return;
     if (auto* l = asLabel(*w)) {
-        if ((l->sourceText() == anchor || l->text() == translated || l->text() == anchor) && visibleChain(w.get())) return w;
+        if ((l->sourceText() == anchor || l->text() == translated || l->text() == anchor) && visibleChain(w.get())) out.push_back(w);
     }
-    for (const auto& c : w->children())
-        if (auto f = findLabel(c, anchor, translated)) return f;
+    for (const auto& c : w->children()) findLabels(c, anchor, translated, out);
+}
+
+/// The row (child of a card) the label sits in; nullptr when the label is not in a card.
+std::shared_ptr<Widget> rowOf(const std::shared_ptr<Widget>& label) {
+    std::shared_ptr<Widget> target = label;
+    for (Widget* p = label->parent(); p; p = p->parent()) {
+        if (dynamic_cast<FormCardView*>(p)) return target;
+        target = p->shared_from_this();
+    }
     return nullptr;
 }
 
-/// The row (child of a card) the label sits in, or the label itself when it is a heading.
-std::shared_ptr<Widget> rowOf(const std::shared_ptr<Widget>& label) {
-    std::shared_ptr<Widget> target = label;
-    const float limit = std::max(label->frame().height * 4.0f, 90.0f);
-    for (Widget* p = label->parent(); p; p = p->parent()) {
-        if (dynamic_cast<FormCardView*>(p)) return target;
-        if (p->frame().height > limit) break;
-        target = p->shared_from_this();
-    }
-    return label;
+/// A section heading: the heading together with its card.
+std::shared_ptr<Widget> sectionOf(const std::shared_ptr<Widget>& label) {
+    for (Widget* p = label->parent(); p; p = p->parent())
+        for (const auto& c : p->children())
+            if (dynamic_cast<FormCardView*>(c.get())) return p->shared_from_this();
+    return nullptr;
 }
 
-void tryReveal(App& app, const Element& page, const std::string& anchor, int tries) {
+void tryReveal(App& app, const Element& page, const std::string& anchor, bool heading, int tries) {
     auto root = page.widget();
-    auto pv = std::dynamic_pointer_cast<ui::PageView>(root);
     const std::string translated = uikit::uiText(anchor);
-    if (pv) {
-        if (auto label = findLabel(root, anchor, translated)) {
-            auto target = rowOf(label);
-            if (pv->frame().width > 0 && pv->frame().height > 0 && target->frame().width > 0 && target->frame().height > 0) {
-                pv->reveal(target);
-                return;
+    std::vector<std::shared_ptr<Widget>> labels;
+    findLabels(root, anchor, translated, labels);
+    // Same text can be a heading and a row ("Night Light"): take the one the entry means, else the other.
+    std::shared_ptr<Widget> label, target;
+    for (int pass = 0; pass < 2 && !target; ++pass) {
+        const bool wantHeading = heading == (pass == 0);
+        for (const auto& l : labels) {
+            auto t = wantHeading ? sectionOf(l) : rowOf(l);
+            if (t) {
+                label = l;
+                target = t;
+                break;
             }
         }
     }
-    if (tries < 24) app.after(0.05, [&app, page, anchor, tries] { tryReveal(app, page, anchor, tries + 1); });
+    if (!target && !labels.empty()) label = target = labels.front();
+    if (label) {
+        // The scrolling page is the nearest ancestor of the label (the root itself for most panels).
+        std::shared_ptr<ui::PageView> pv;
+        for (Widget* w = label.get(); w && !pv; w = w->parent())
+            pv = std::dynamic_pointer_cast<ui::PageView>(w->shared_from_this());
+        if (pv && pv->frame().width > 0 && pv->frame().height > 0 && target->frame().width > 0 && target->frame().height > 0) {
+            pv->reveal(target);
+            return;
+        }
+    }
+    if (tries < 24) app.after(0.05, [&app, page, anchor, heading, tries] { tryReveal(app, page, anchor, heading, tries + 1); });
 }
 
 }  // namespace
 
-void reveal(App& app, const Element& page, const std::string& anchor) {
+void reveal(App& app, const Element& page, const std::string& anchor, bool heading) {
     if (anchor.empty()) return;
-    app.after(0.08, [&app, page, anchor] { tryReveal(app, page, anchor, 0); });
+    app.after(0.08, [&app, page, anchor, heading] { tryReveal(app, page, anchor, heading, 0); });
 }
 
 // Command line ---------------------------------------------------------------------------------------------------------------

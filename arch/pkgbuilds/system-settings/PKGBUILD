@@ -1,13 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=system-settings
 pkgver=0.2.0
-pkgrel=25
+pkgrel=27
 pkgdesc="macOS-style System Settings for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
 depends=('pulsar-uikit>=0.5.3' 'glibc' 'gcc-libs' 'hicolor-icon-theme' 'glib2' 'gsettings-desktop-schemas')
-makedepends=('cmake' 'ninja')
+makedepends=('cmake' 'ninja' 'gettext' 'python')
 optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'zenity: fallback file dialogs'
             'networkmanager: network configuration'
@@ -17,10 +17,20 @@ optdepends=('vulkan-icd-loader: Vulkan renderer (OpenGL otherwise)'
             'power-profiles-daemon: power modes'
             'accountsservice: user accounts'
             'pulsaros-flyplay: cast the screen to a Chromecast (Cast Screen opens FlyPlay)'
+            'polkit: privileged actions of Performance, Firewall and Ad Blocker (pkexec)'
+            'pulsaros-essential: Performance panel backend (optimizer service)'
+            'pulsaros-firewall: Firewall panel backend and connection prompt (needs ufw)'
+            'ufw: firewall engine behind the Firewall panel'
+            'pulsaros-hblock: Ad Blocker panel backend (needs hblock)'
+            'pulsaros-vpn: Pulsar Phone panel and Tailscale card backend'
+            'tailscale: Tailscale card in Network and Pulsar Phone over VPN'
+            'qrencode: pairing QR code in the Pulsar Phone panel'
             'mutter: display arrangement editor and pulsar-display-daemon (GNOME)')
 provides=('gnome-control-center')
 conflicts=('gnome-control-center')
 replaces=('forma-settings' 'gnome-control-center')
+# 1.x of the stand-alone apps (their windows are now Settings panels) need no replaces/conflicts: pulsaros-firewall,
+# pulsaros-hblock and pulsaros-vpn keep their package names and only lose the GUI files.
 options=('!strip' '!debug')
 
 prepare() {
@@ -34,4 +44,5 @@ package() {
     if [ -d "$srcdir/staging" ]; then
         cp -r "$srcdir/staging"/* "$pkgdir/"
     fi
+    python3 "$startdir/../../../i18n/pulsar-i18n" build system-settings "$pkgdir"
 }

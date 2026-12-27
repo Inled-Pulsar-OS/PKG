@@ -17,6 +17,10 @@ CALL_RE = re.compile(r'\b(?:' + "|".join(CALLS) + r')\s*\(\s*(?:[A-Za-z_:]+::\w+
 TR_RE = re.compile(r'\b(?:uikit::)?(?:i18n::|l10n::)?(tr|message|uiText)\s*\(\s*(?:u8)?' + LIT)
 TRC_RE = re.compile(r'\b(?:uikit::)?(?:i18n::)?trc\s*\(\s*' + LIT + r'\s*,\s*' + LIT)
 NTR_RE = re.compile(r'\b(?:uikit::)?(?:i18n::)?ntr\s*\(\s*' + LIT + r'\s*,\s*' + LIT)
+# system-settings search rows: SX(panel, section, title, description, keywords[, anchor]) and PX(panel, description, keywords).
+# Section, title, description and keywords are translatable (the anchor is the English source text of a label).
+SX_RE = re.compile(r'\bSXA?\s*\(\s*' + LIT + r'\s*,\s*' + LIT + r'\s*,\s*' + LIT + r'\s*,\s*' + LIT + r'\s*,\s*' + LIT)
+PX_RE = re.compile(r'\bPX\s*\(\s*' + LIT + r'\s*,\s*' + LIT + r'\s*,\s*' + LIT)
 ANY_LIT = re.compile(LIT)
 
 
@@ -71,6 +75,12 @@ def write_pot(files, out, domain):
             s = unesc(m.group(2))
             if s:
                 refs.setdefault(s, []).append(f"{rel}:{line(m.start())}")
+        for rx, groups in ((SX_RE, (2, 3, 4, 5)), (PX_RE, (2, 3))):
+            for m in rx.finditer(text):
+                for g in groups:
+                    t = unesc(m.group(g))
+                    if t:
+                        refs.setdefault(t, []).append(f"{rel}:{line(m.start())}")
         for m in TRC_RE.finditer(text):
             ctxs.setdefault((unesc(m.group(1)), unesc(m.group(2))), []).append(f"{rel}:{line(m.start())}")
         for m in NTR_RE.finditer(text):
