@@ -81,11 +81,15 @@ The helper is started as `exec --pulsar-files-api=1`, with **stdin/stdout as the
 | `op` | Request fields | Reply fields |
 |---|---|---|
 | `open` | `path`, `password` (optional) | `pages` (count), `page_sizes` (`[[w,h],...]`, in points, first 64 only plus `default_size`), `title`, `metadata` (flat string map), `needs_password` (bool), `has_text` (bool) |
-| `render` | `page` (0-based), `scale` (1.0 = 72 dpi), `rotation` (0, 90, 180, 270), `max_pixels` | `file` (PNG, RGBA or RGB), `width`, `height` |
+| `render` | `page` (0-based), `scale` (1.0 = 72 dpi), `rotation` (0, 90, 180, 270), `max_pixels` | `file`, `format` (`"rgba"`: a raw `PFRG` file, see below, preferred because Files then needs no image decoder; or `"png"`, used for OCR), `width`, `height` |
 | `text` | `page` | `words`: `[{"t":"word","x":0..1,"y":0..1,"w":0..1,"h":0..1,"line":n,"block":n}]`; boxes are relative to the **unrotated** page, top left origin |
 | `save` | `ops`: list of `{"op":"highlight","page":n,"rects":[[x,y,w,h]...],"color":"#ffeb3b"}`, `{"op":"rotate","page":n,"degrees":90}`, `{"op":"crop","x":..,"y":..,"w":..,"h":..}` (plugin-defined set, declared in `save_ops` of `hello`) | `file` (the new document, written in scratch). Files verifies it, then replaces the original atomically. |
-| `export-pdf` | none | `file` (a PDF for printing) |
+| `export-pdf` | same `ops` as `save` (optional) | `file` (a PDF for printing, with pending edits applied) |
+| `export-png` | same `ops` as `save` | `file` (image helper only: the edited image as PNG, for "Save a Copy") |
 | `close` | none | `{}`; the helper exits. |
+
+**`PFRG` raw pixel file**: 4 bytes `PFRG`, `uint32` width, `uint32` height (little endian), then `width*height*4` bytes of straight RGBA. Files checks that the size matches and
+the pixel count is under the limit before reading, so no image decoder runs in the UI process.
 
 Files sends `close` when the viewer or preview is dismissed, waits 2 s, then `SIGKILL`.
 

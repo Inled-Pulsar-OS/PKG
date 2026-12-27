@@ -115,3 +115,19 @@ has a "Find more in AppInstall" entry that launches it.
 | F4 | PDF viewer: zoom, fit modes, page jump, highlights saved to the file, slides, print, rotate, search, scanned PDFs through OCR. |
 | F5 | Applications folder, uninstall, retire `pulsar-apps-viewer`. |
 | F6 | Packaging (Arch and Debian), translations, accessibility pass, user and developer docs. |
+
+## 4. Implementation status (what exists and what does not)
+
+Honest list, checked by tests and headless screenshots (light and dark). Nothing here was tried on the real Pulsar shell or with a real printer.
+
+| Area | State |
+|---|---|
+| Sandbox (`sandbox.cpp`) | Done and tested: seccomp (no sockets), no-new-privs, Landlock, user and net namespace when allowed, rlimits, timeout, scrubbed environment. No PDEATHSIG for helpers (Linux ties it to the forking thread); they exit when stdin closes. |
+| Plugin registry | Built-in `pdf` and `image` plugins plus scan of `*.plugin.json` manifests with clamped limits and rejection rules; a third-party helper is tested through the sandbox. `pulsar-files --list-plugins` prints them. |
+| PDF plugin | Render, text layer, search, highlights saved as standard `/Highlight` annotations (re-read by qpdf, poppler), page rotation, print through CUPS `lp`, slideshow, scanned detection plus OCR. Password-protected PDFs show a message only (no prompt yet). Pages after the 64th use the default size until rendered. |
+| Image plugin | PNG, JPEG, BMP, TGA (stb). Zoom, pan, rotate, flip, crop (Save a Copy or Replace Original with confirmation), EXIF panel, GPS hidden until shown. WebP, HEIC, TIFF, RAW and animated GIF/WebP are not handled by the viewer: Quick Look keeps its older code path for them. |
+| OCR | tesseract child process under limits, TSV words, cache in `~/.cache`, language from the locale (`PULSAR_FILES_OCR_LANGS` or setting `ocr.languages` override). Tested on this machine only with the `afr` model (the only one installed here), with exact numeric recognition. |
+| Text layer | Drag, double click word, triple click line, select all, copy, search. No "Translate" or "Search Hub" action in the context menu (not done). |
+| Other previews | Text, Markdown, code, audio and video (Player), folders and archives still use the previous Quick Look code, not manifest plugins. They follow the same look and keys but are not isolated in a helper. |
+| Applications | See [files-applications.md](files-applications.md). |
+| Maximize | The header button starts `pulsar-files --viewer <file>` as a separate process (own window, Files stays usable). The launch itself is not exercised in the headless run (it would open a window); the viewer process is run directly. |
