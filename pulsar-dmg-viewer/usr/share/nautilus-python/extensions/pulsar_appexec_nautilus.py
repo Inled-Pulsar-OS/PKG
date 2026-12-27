@@ -72,7 +72,7 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
                 tip=tip,
                 icon="folder-applications"
             )
-            item.connect("activate", lambda m: subprocess.Popen(["/usr/bin/pulsar-apps-viewer"]))
+            item.connect("activate", lambda m: subprocess.Popen(["pulsar-files", "applications:"]))
             items.append(item)
 
         return items
@@ -95,7 +95,7 @@ class PulsarAppExecMenuProvider(GObject.GObject, Nautilus.MenuProvider):
                 tip=tip,
                 icon="folder-applications"
             )
-            item.connect("activate", lambda m: subprocess.Popen(["/usr/bin/pulsar-apps-viewer"]))
+            item.connect("activate", lambda m: subprocess.Popen(["pulsar-files", "applications:"]))
             items.append(item)
 
         return items

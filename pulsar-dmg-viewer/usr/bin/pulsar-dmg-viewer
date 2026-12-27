@@ -494,7 +494,7 @@ class DmgViewerWindow(Adw.ApplicationWindow):
 
         # Click gesture to open Applications folder
         apps_click = Gtk.GestureClick()
-        apps_click.connect("released", lambda g, n, x, y: subprocess.Popen(["/usr/bin/pulsar-apps-viewer"]))
+        apps_click.connect("released", lambda g, n, x, y: subprocess.Popen(["pulsar-files", "applications:"]))
         apps_card.add_controller(apps_click)
         apps_card.set_cursor(Gdk.Cursor.new_from_name("pointer"))
 

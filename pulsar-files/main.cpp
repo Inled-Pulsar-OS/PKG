@@ -3017,7 +3017,7 @@ int main(int argc, char** argv) {
     if (pickerMode && startFolder.empty() && selectItem.empty()) startFolder = loadPickerLocation();
     if (!startFolder.empty()) {
         std::error_code ec;
-        if (fs::is_directory(startFolder, ec)) start = startFolder;
+        if (fs::is_directory(startFolder, ec) || startFolder == apps::kApplicationsLocation) start = startFolder;  // `pulsar-files applications:`
     }
     std::string initialSelect;
     if (!selectItem.empty()) {
