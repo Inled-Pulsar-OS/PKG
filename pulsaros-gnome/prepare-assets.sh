@@ -79,7 +79,7 @@ if [ -d "$DOCK_SRC" ] && [ -f "$DOCK_SRC/extension.js" ]; then
     rm -rf "$DOCK_DEST"
     mkdir -p "$DOCK_DEST"
     cp -r "$DOCK_SRC"/* "$DOCK_DEST/"
-    rm -rf "$DOCK_DEST/.git" "$DOCK_DEST/.github"
+    rm -rf "$DOCK_DEST/.git" "$DOCK_DEST/.github" "$DOCK_DEST/tests"
 fi
 
 # 5. AppIndicator Support
