@@ -13,6 +13,7 @@
 #include "adblock_model.hpp"
 #include "firewall_model.hpp"
 #include "optimizer_model.hpp"
+#include "vpn_model.hpp"
 
 static int g_failures = 0;
 #define CHECK(cond)                                                                      \
@@ -165,6 +166,34 @@ static void testFirewall() {
     CHECK(fw::protoLabel("udp") == "UDP" && fw::protoLabel("any") == "ANY" && fw::actionLabel("REJECT IN") == "Reject");
 }
 
+static void testVpn() {
+    // Shapes of `pulsar-vpn status|qr` as produced by vpn_cli.py against the simulated tailscale/bridge of the tests.
+    auto s = vpn::parseStatus(R"({"tailscale":{"installed":true,"running":true,"backend_state":"Running","ip":"100.64.0.1","hostname":"this-pc","magic_dns":"this-pc.example.ts.net","auth_url":null,"error":null},
+      "peers":[{"id":"k1","hostname":"other-pc","os":"linux","ip":"100.64.0.2","online":true},{"hostname":"","os":"x"},{"hostname":"old-mac","os":"darwin","ip":"100.64.0.3","online":false}],
+      "host":"this-pc","lan_ip":"192.0.2.5","port":8989,"pair_uri":"pulsar://pair?ip=192.0.2.5&port=8989&token=t&alias=this-pc","qrencode":true,
+      "bridge":{"up":true,"pc_stream":false,"phone_stream":true,"phones":[{"name":"Test Phone","ip":"192.0.2.9","width":720,"height":1600}],"inhibit_sleep":true}})");
+    CHECK(s.valid && s.state() == vpn::TsState::Connected && s.ip == "100.64.0.1" && s.authUrl.empty());
+    CHECK(s.peers.size() == 2 && s.peers[1].hostname == "old-mac" && !s.peers[1].online);
+    CHECK(s.bridgeUp && s.phoneStream && !s.pcStream && s.inhibitSleep && s.phones.size() == 1 && s.port == 8989);
+    CHECK(vpn::peerSubtitle(s.peers[1]) == "100.64.0.3 · macOS · Offline" && vpn::peerSubtitle(s.peers[0]) == "100.64.0.2 · Linux · Online");
+    CHECK(vpn::phoneLabel(s.phones[0]) == "Test Phone (192.0.2.9) · 720×1600");
+    auto login = vpn::parseStatus(R"({"tailscale":{"installed":true,"running":false,"backend_state":"NeedsLogin","ip":null,"auth_url":"https://login.example.invalid/a"},"peers":[]})");
+    CHECK(login.state() == vpn::TsState::NeedsLogin && login.authUrl.size());
+    CHECK(vpn::parseStatus(R"({"tailscale":{"installed":false}})").state() == vpn::TsState::NotInstalled);
+    CHECK(vpn::parseStatus(R"({"tailscale":{"installed":true,"backend_state":"Stopped","error":"failed to connect"}})").state() == vpn::TsState::Disconnected);
+    CHECK(vpn::parseStatus(R"({"tailscale":{"installed":true,"backend_state":"Error","error":"boom"}})").state() == vpn::TsState::Error);
+    CHECK(!vpn::parseStatus("junk").valid);
+
+    auto q = vpn::parseQr(R"({"ok":true,"rows":["101","010","101"]})");
+    CHECK(q.ok() && q.rows.size() == 3);
+    CHECK(!vpn::parseQr(R"({"ok":true,"rows":["10","010"]})").ok());   // ragged: refused
+    CHECK(vpn::parseQr(R"({"ok":false,"error":"qrencode_missing"})").error == "qrencode_missing");
+    auto r = vpn::parseReply(R"({"ok":true,"allowed":true,"view_url":"http://h/v"})");
+    CHECK(r.ok && r.allowed && r.viewUrl == "http://h/v");
+    CHECK(vpn::parseReply(R"({"ok":false,"error":"bridge_down"})").error == "bridge_down");
+    CHECK(vpn::errorText("bridge_down").find("bridge") != std::string::npos && vpn::errorText("weird", "boom") == "boom");
+}
+
 // Backends print JSON with plain dots; Settings runs in the user's locale. Parsing must not depend on it.
 static void testLocaleIndependence() {
     const char* candidates[] = {"es_ES.UTF-8", "de_DE.UTF-8", "fr_FR.UTF-8"};
@@ -188,6 +217,7 @@ int main() {
     testOptimizer();
     testAdblock();
     testFirewall();
+    testVpn();
     testLocaleIndependence();
     if (g_failures) return 1;
     std::puts("backend tests: ok");

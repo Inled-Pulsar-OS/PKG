@@ -1,12 +1,13 @@
 Package: pulsaros-vpn
-Version: 1.0.14
+Version: 1.1.0
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-webkit-6.0, gir1.2-notify-0.7, libgtk-4-bin | libgtk-3-bin, python3-qrcode, python3-pil | python3-pillow, python3-requests, wl-clipboard
+Depends: system-settings, qrencode, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-webkit-6.0, gir1.2-notify-0.7, libgtk-4-bin | libgtk-3-bin, python3-qrcode, python3-pil | python3-pillow, python3-requests, wl-clipboard
 Recommends: pulsaros-flydrop
 Maintainer: Jaime <jaime@inled.es>
 Description: Pulsar VPN & Phone Bridge
- Secure Tailscale VPN configuration interface and companion bridge daemon
- for Pulsar Phone, enabling remote Broadway apps, notifications,
+ Command line (pulsar-vpn) over Tailscale and the companion bridge daemon
+ for Pulsar Phone; the interface is Settings > Network and Settings > Pulsar Phone.
+ It enables remote Broadway apps, notifications,
  file system access and FlyDrop integration without public internet exposure.

@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-# Launcher for Pulsar VPN GTK4/Adwaita Application
-exec /usr/bin/python3 /usr/lib/pulsaros-vpn/vpn_gui.py "$@"
+# Pulsar VPN & Phone command line (JSON). With no arguments it opens Settings > Pulsar Phone.
+exec /usr/bin/python3 /usr/lib/pulsaros-vpn/vpn_cli.py "$@"

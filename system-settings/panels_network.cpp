@@ -716,7 +716,12 @@ Element networkPanel(Context& ctx) {
                                "Network settings need NetworkManager and its nmcli tool.");
     auto panel = std::make_shared<NetworkPanel>(ctx.app, ctx.window, ctx.anchor);
     panel->refresh();
-    return ui::page(panel->sections(), panel);
+    // Tailscale (pulsaros-vpn) sits right after the NetworkManager VPN card; the page owns both models.
+    auto owner = std::make_shared<std::pair<std::shared_ptr<NetworkPanel>, std::shared_ptr<void>>>();
+    owner->first = panel;
+    auto sections = panel->sections();
+    sections.insert(sections.begin() + 2, tailscaleSections(ctx, &owner->second));
+    return ui::page(sections, owner);
 }
 
 // Bluetooth ---------------------------------------------------------------------------------------------

@@ -52,6 +52,9 @@ uikit::Element powerPanel(Context& ctx);
 uikit::Element optimizerPanel(Context& ctx);
 uikit::Element adblockPanel(Context& ctx);
 uikit::Element firewallPanel(Context& ctx);
+uikit::Element phonePanel(Context& ctx);
+/// Tailscale card and tailnet devices (Network panel); `keepAlive` receives the model the page must own.
+uikit::Element tailscaleSections(Context& ctx, std::shared_ptr<void>* keepAlive);
 // Desktop
 uikit::Element appearancePanel(Context& ctx);
 uikit::Element multitaskingPanel(Context& ctx);

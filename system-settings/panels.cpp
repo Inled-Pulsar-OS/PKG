@@ -22,7 +22,8 @@ const PanelInfo kPanels[] = {
     // 0. Connectivity
     {"wifi", "Wi-Fi", "wifi", kBlue, 0, "wireless wlan network internet hotspot airplane", wifiPanel},
     {"bluetooth", "Bluetooth", "bluetooth", kBlue, 0, "devices pair headphones", bluetoothPanel},
-    {"network", "Network", "network", kBlue, 0, "ethernet wired vpn proxy ip dns", networkPanel},
+    {"network", "Network", "network", kBlue, 0, "ethernet wired vpn proxy ip dns tailscale wireguard openvpn tailnet", networkPanel},
+    {"phone", "Pulsar Phone", "phone", kGreen, 0, "phone android pairing qr bridge stream mirror scrcpy apps sync pulsar phone tailscale", phonePanel},
 
     // 1. Notifications & Sound
     {"notifications", "Notifications", "notifications", kRed, 1, "do not disturb banners lock screen", notificationsPanel},

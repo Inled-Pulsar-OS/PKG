@@ -222,6 +222,8 @@ int main(int argc, char** argv) {
         if (raw == "applications" || raw == "default-apps") return "apps";
         if (raw == "startup-applications") return "autostart";
         if (raw == "wwan") return "network";
+        if (raw == "tailscale" || raw == "vpn" || raw == "pulsar-vpn") return "network";
+        if (raw == "pulsar-phone" || raw == "pulsaros-vpn" || raw == "bridge") return "phone";
         if (raw == "ufw" || raw == "pulsar-firewall" || raw == "pulsaros-firewall") return "firewall";
         if (raw == "ad-block" || raw == "hblock" || raw == "pulsaros-hblock") return "adblock";
         if (raw == "performance" || raw == "pulsaros-optimizer") return "optimizer";

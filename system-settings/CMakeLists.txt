@@ -7,7 +7,7 @@ include(GNUInstallDirs)
 
 # Mutter's display configuration and the remembered layouts: shared by the panel, the daemon and the tests.
 # Parsers of the backends the Performance, Ad Blocker, Firewall and VPN panels talk to (no UI: the tests use them).
-add_library(ss_backends STATIC optimizer_model.cpp adblock_model.cpp firewall_model.cpp)
+add_library(ss_backends STATIC optimizer_model.cpp adblock_model.cpp firewall_model.cpp vpn_model.cpp)
 target_link_libraries(ss_backends PUBLIC uikit::uikit)
 target_include_directories(ss_backends PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(ss_backends PUBLIC cxx_std_20)
@@ -24,7 +24,7 @@ set(SS_SEARCH_SOURCES search.cpp ${SS_SEARCH_ROWS})
 
 uikit_app(system-settings ID es.inled.pulsar.Settings DESKTOP_FILE system-settings NO_ICON
   SOURCES main.cpp ui.cpp panels.cpp panels_desktop.cpp panels_circle.cpp panels_drivers.cpp panels_network.cpp
-          panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp panels_optimizer.cpp panels_adblock.cpp panels_firewall.cpp
+          panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp panels_optimizer.cpp panels_adblock.cpp panels_firewall.cpp panels_vpn.cpp
           kconfig.cpp arrangement.cpp)
 target_sources(system-settings PRIVATE search_ui.cpp ${SS_SEARCH_SOURCES})
 target_link_libraries(system-settings PRIVATE ss_display ss_backends)

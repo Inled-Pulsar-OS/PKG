@@ -1,13 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-vpn
 pkgver=1.0.0
-pkgrel=8
+pkgrel=9
 
-pkgdesc="Pulsar VPN & Phone Bridge for Pulsar OS"
+pkgdesc="Pulsar VPN & Phone Bridge backend and command line (the interface is Settings > Network and Settings > Pulsar Phone)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(python python-gobject gtk4 libadwaita qrencode android-tools)
+# python-gobject/gtk4/libadwaita/webkitgtk-6.0: the phone viewer and runner windows (launched by the bridge) are still GTK
+depends=(python python-gobject gtk4 libadwaita webkitgtk-6.0 qrencode android-tools system-settings)
 optdepends=('tailscale: WireGuard mesh network daemon'
             'broadwayd: GTK Broadway HTML5 display daemon'
             'wl-clipboard: Wayland clipboard support'
@@ -28,10 +29,6 @@ package() {
     mkdir -p "$pkgdir/usr/lib/pulsaros-vpn"
     install -m 755 "$_src/usr/lib/pulsaros-vpn/"*.py "$pkgdir/usr/lib/pulsaros-vpn/"
     install -m 644 "$_src/usr/lib/pulsaros-vpn/"*.apk "$pkgdir/usr/lib/pulsaros-vpn/" 2>/dev/null || true
-
-    mkdir -p "$pkgdir/usr/share/applications"
-    install -m 644 "$_src/usr/share/applications/es.pulsaros.Vpn.desktop" \
-        "$pkgdir/usr/share/applications/es.pulsaros.Vpn.desktop"
 
     mkdir -p "$pkgdir/usr/lib/systemd/user"
     install -m 644 "$_src/usr/lib/systemd/user/pulsar-bridge.service" \
