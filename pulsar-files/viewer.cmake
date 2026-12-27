@@ -31,4 +31,11 @@ if(PULSAR_FILES_TESTS)
   add_test(NAME ocr_text_layer COMMAND ocr_test)
   add_test(NAME helpers_in_sandbox COMMAND bash -c
     "python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/gen_testdata.py ${CMAKE_CURRENT_BINARY_DIR}/testdata && PULSAR_FILES_LIBEXEC=${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_BINARY_DIR}/session_test ${CMAKE_CURRENT_BINARY_DIR}/testdata")
+  # The PDF helper's own protocol tests (python3 with PIL and cairo, like gen_testdata.py, plus qpdf and poppler).
+  if(TARGET pulsar-files-pdftool)
+    foreach(t pdf_helper pdf_remove)
+      add_test(NAME ${t} COMMAND bash -c
+        "python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/gen_testdata.py ${CMAKE_CURRENT_BINARY_DIR}/testdata-${t} >/dev/null && python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/${t}_test.py $<TARGET_FILE:pulsar-files-pdftool> ${CMAKE_CURRENT_BINARY_DIR}/testdata-${t}")
+    endforeach()
+  endif()
 endif()

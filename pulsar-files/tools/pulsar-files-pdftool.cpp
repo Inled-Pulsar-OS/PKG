@@ -15,7 +15,9 @@
 #include <ctime>
 #include <filesystem>
 #include <iostream>
+#include <map>
 #include <memory>
+#include <set>
 
 #include "../mini_json.hpp"
 #include "../sandbox.hpp"
@@ -32,11 +34,11 @@ struct Doc {
     std::vector<QPDFPageObjectHelper> pages;
     struct Geo { double x0, y0, x1, y1; int rotate; double w() const { return x1 - x0; } double h() const { return y1 - y0; } };
     std::vector<Geo> geo;  // crop box, and the page's own /Rotate
-    // Pending edits (kept in memory until `save`).
-    struct Highlight { int page; std::vector<std::array<double, 4>> rects; std::array<double, 3> rgb; std::string text; };
-    std::vector<Highlight> highlights;
-    std::vector<int> rotateBy;  // per page, degrees to add on save
+    std::string renderPath;  // what pdftoppm draws: the file, or a copy without the highlights the user removed (op "apply")
 } doc;
+
+// An edit that `save` / `export-pdf` applies to a fresh copy of the file.
+struct Highlight { int page; std::vector<std::array<double, 4>> rects; std::array<double, 3> rgb; std::string text; };
 
 std::string scratch() {
     const char* s = std::getenv("PULSAR_FILES_SCRATCH");
@@ -80,8 +82,7 @@ bool openDoc(const std::string& path, const std::string& password, std::string* 
         doc.pdf = std::move(pdf);
         doc.path = fs::absolute(path).string();
         doc.password = password;
-        doc.highlights.clear();
-        doc.rotateBy.assign(doc.pages.size(), 0);
+        doc.renderPath = doc.path;
         return true;
     } catch (const QPDFExc& e) {
         if (needsPassword) *needsPassword = e.getErrorCode() == qpdf_e_password;
@@ -137,7 +138,7 @@ Value opText(const Value& req) {
     const int page = req["page"].integer();
     if (page < 0 || page >= static_cast<int>(doc.pages.size())) return fail("No such page.");
     const auto r = finder::runSandboxed({"pdftotext", "-bbox-layout", "-f", std::to_string(page + 1), "-l", std::to_string(page + 1),
-                                         doc.path, "-"}, childLimits(20000), {}, 32u << 20);
+                                         doc.path, "-"}, childLimits(20000), {}, 32u << 20);  // annotations do not change the text
     if (r.exitCode != 0 && r.out.empty()) return fail("The text of this page can't be read.");
     Value words = Value::array();
     double pw = dispW(doc.geo[page]), ph = dispH(doc.geo[page]);
@@ -191,7 +192,7 @@ Value opRender(const Value& req) {
     std::vector<std::string> argv = {"pdftoppm", "-f", std::to_string(page + 1), "-l", std::to_string(page + 1), "-r",
                                      std::to_string(72.0 * scale), "-singlefile"};
     if (png) argv.push_back("-png");
-    argv.push_back(doc.path);
+    argv.push_back(doc.renderPath);
     argv.push_back(root);
     const auto r = finder::runSandboxed(argv, childLimits(30000));
     if (r.exitCode != 0) return fail(r.timedOut ? "Rendering this page took too long." : "This page can't be rendered.");
@@ -244,7 +245,185 @@ void toUserSpace(const Doc::Geo& g, double u, double v, double* x, double* y) {
     *y = g.y1 - yu;
 }
 
-void addHighlight(QPDF& pdf, QPDFPageObjectHelper page, const Doc::Geo& g, const Doc::Highlight& hl) {
+// PDF user space -> displayed (natural orientation, top-left origin, normalised): the inverse of toUserSpace.
+void fromUserSpace(const Doc::Geo& g, double x, double y, double* u, double* v) {
+    const double dw = dispW(g), dh = dispH(g), w = g.w(), h = g.h();
+    const double xu = x - g.x0, yu = g.y1 - y;
+    double xd, yd;
+    switch (g.rotate) {
+        case 90: xd = h - yu; yd = xu; break;
+        case 180: xd = w - xu; yd = h - yu; break;
+        case 270: xd = yu; yd = w - xu; break;
+        default: xd = xu; yd = yu;
+    }
+    *u = dw > 0 ? xd / dw : 0;
+    *v = dh > 0 ? yd / dh : 0;
+}
+
+bool isHighlight(const QPDFObjectHandle& a) {
+    if (!a.isDictionary()) return false;
+    const auto sub = a.getKey("/Subtype");
+    return sub.isName() && sub.getName() == "/Highlight";
+}
+
+std::string hexColor(const QPDFObjectHandle& c) {
+    double rgb[3] = {1.0, 0.92, 0.23};
+    if (c.isArray() && c.getArrayNItems() == 3) {
+        for (int i = 0; i < 3; ++i) { auto n = c.getArrayItem(i); if (n.isNumber()) rgb[i] = n.getNumericValue(); }
+    }
+    char b[16];
+    std::snprintf(b, sizeof b, "#%02x%02x%02x", static_cast<int>(std::lround(std::clamp(rgb[0], 0.0, 1.0) * 255)),
+                  static_cast<int>(std::lround(std::clamp(rgb[1], 0.0, 1.0) * 255)), static_cast<int>(std::lround(std::clamp(rgb[2], 0.0, 1.0) * 255)));
+    return b;
+}
+
+// Highlight annotations already in the file (made by this program or any other reader): "index" is the position in
+// the page's /Annots, which is how a later edit names them.
+Value opAnnots(const Value& req) {
+    const int only = req["page"].integer(-1);
+    Value pagesOut = Value::array();
+    int total = 0;
+    for (std::size_t i = 0; i < doc.pages.size() && total < 20000; ++i) {
+        if (only >= 0 && static_cast<int>(i) != only) continue;
+        auto annots = doc.pages[i].getObjectHandle().getKey("/Annots");
+        if (!annots.isArray()) continue;
+        Value items = Value::array();
+        for (int k = 0; k < annots.getArrayNItems(); ++k) {
+            auto a = annots.getArrayItem(k);
+            if (!isHighlight(a)) continue;
+            Value rects = Value::array();
+            auto add = [&](double x0, double y0, double x1, double y1) {
+                double u0, v0, u1, v1;
+                fromUserSpace(doc.geo[i], x0, y0, &u0, &v0);
+                fromUserSpace(doc.geo[i], x1, y1, &u1, &v1);
+                const double l = std::clamp(std::min(u0, u1), 0.0, 1.0), t = std::clamp(std::min(v0, v1), 0.0, 1.0);
+                const double r = std::clamp(std::max(u0, u1), 0.0, 1.0), b = std::clamp(std::max(v0, v1), 0.0, 1.0);
+                if (r - l < 1e-5 || b - t < 1e-5) return;
+                Value q = Value::array();
+                q.push(l); q.push(t); q.push(r - l); q.push(b - t);
+                rects.push(std::move(q));
+            };
+            auto quads = a.getKey("/QuadPoints");
+            if (quads.isArray() && quads.getArrayNItems() >= 8) {
+                for (int q = 0; q + 7 < quads.getArrayNItems() && q < 4000; q += 8) {
+                    double xs[4], ys[4];
+                    bool ok = true;
+                    for (int c = 0; c < 4; ++c) {
+                        auto x = quads.getArrayItem(q + 2 * c), y = quads.getArrayItem(q + 2 * c + 1);
+                        if (!x.isNumber() || !y.isNumber()) { ok = false; break; }
+                        xs[c] = x.getNumericValue(); ys[c] = y.getNumericValue();
+                    }
+                    if (ok) add(*std::min_element(xs, xs + 4), *std::min_element(ys, ys + 4), *std::max_element(xs, xs + 4), *std::max_element(ys, ys + 4));
+                }
+            }
+            if (rects.size() == 0) {
+                auto r = a.getKey("/Rect");
+                if (r.isArray() && r.getArrayNItems() == 4 && r.getArrayItem(0).isNumber() && r.getArrayItem(1).isNumber() && r.getArrayItem(2).isNumber() && r.getArrayItem(3).isNumber())
+                    add(r.getArrayItem(0).getNumericValue(), r.getArrayItem(1).getNumericValue(), r.getArrayItem(2).getNumericValue(), r.getArrayItem(3).getNumericValue());
+            }
+            Value it = Value::object();
+            it.set("index", k);
+            it.set("rects", std::move(rects));
+            it.set("color", hexColor(a.getKey("/C")));
+            auto contents = a.getKey("/Contents");
+            it.set("text", contents.isString() ? contents.getUTF8Value().substr(0, 200) : std::string());
+            items.push(std::move(it));
+            ++total;
+        }
+        if (items.size() == 0) continue;
+        Value pg = Value::object();
+        pg.set("page", static_cast<int>(i));
+        pg.set("items", std::move(items));
+        pagesOut.push(std::move(pg));
+    }
+    Value v = okReply();
+    v.set("pages", std::move(pagesOut));
+    return v;
+}
+
+// Removes highlight annotations from `pages` of `pdf`: `byPage` names them by index in /Annots, `wholePage` takes every
+// highlight of a page. A highlight's pop-up window goes with it. Only /Highlight entries are ever removed, whatever the
+// index says, so a stale index can't delete a link or a note.
+void removeHighlights(std::vector<QPDFPageObjectHelper>& pages, const std::map<int, std::set<int>>& byPage, const std::set<int>& wholePage) {
+    for (std::size_t i = 0; i < pages.size(); ++i) {
+        const auto named = byPage.find(static_cast<int>(i));
+        const bool whole = wholePage.count(static_cast<int>(i)) > 0;
+        if (named == byPage.end() && !whole) continue;
+        auto ph = pages[i].getObjectHandle();
+        auto annots = ph.getKey("/Annots");
+        if (!annots.isArray()) continue;
+        std::set<QPDFObjGen> drop;
+        for (int k = 0; k < annots.getArrayNItems(); ++k) {
+            auto a = annots.getArrayItem(k);
+            if (!isHighlight(a) || !(whole || named->second.count(k))) continue;
+            if (a.isIndirect()) drop.insert(a.getObjGen());
+            else drop.insert(QPDFObjGen(-k - 1, 0));  // a direct dictionary: identified by position
+            auto popup = a.getKey("/Popup");
+            if (popup.isIndirect()) drop.insert(popup.getObjGen());
+        }
+        if (drop.empty()) continue;
+        auto kept = QPDFObjectHandle::newArray();
+        for (int k = 0; k < annots.getArrayNItems(); ++k) {
+            auto a = annots.getArrayItem(k);
+            if (a.isIndirect() ? drop.count(a.getObjGen()) > 0 : drop.count(QPDFObjGen(-k - 1, 0)) > 0) continue;
+            kept.appendItem(a);
+        }
+        if (kept.getArrayNItems() == 0) ph.removeKey("/Annots");
+        else ph.replaceKey("/Annots", kept);
+    }
+}
+
+// Parses the removal ops of `ops` ("remove_highlight" with page+index, "remove_all_highlights" with a page or none for
+// the whole document). Returns false with `err` on a bad page.
+bool collectRemovals(const Value& ops, std::map<int, std::set<int>>* byPage, std::set<int>* whole, std::string* err) {
+    for (const auto& op : ops.items()) {
+        const std::string kind = op["op"].str();
+        if (kind == "remove_highlight") {
+            const int page = op["page"].integer(-1);
+            if (page < 0 || page >= static_cast<int>(doc.pages.size())) { *err = "No such page."; return false; }
+            (*byPage)[page].insert(op["index"].integer(-1));
+        } else if (kind == "remove_all_highlights") {
+            const int page = op["page"].integer(-1);
+            if (page >= static_cast<int>(doc.pages.size())) { *err = "No such page."; return false; }
+            if (page >= 0) whole->insert(page);
+            else for (std::size_t i = 0; i < doc.pages.size(); ++i) whole->insert(static_cast<int>(i));
+        }
+    }
+    return true;
+}
+
+// Writes a copy of the file without the highlights the user has removed so far, which pdftoppm draws from. The pending
+// removals are the whole list every time (idempotent), so undo is the same call with a shorter list.
+Value opApply(const Value& req) {
+    std::map<int, std::set<int>> byPage;
+    std::set<int> whole;
+    std::string err;
+    if (!collectRemovals(req["ops"], &byPage, &whole, &err)) return fail(err);
+    if (byPage.empty() && whole.empty()) {
+        doc.renderPath = doc.path;
+        return okReply();
+    }
+    try {
+        QPDF out;
+        out.setSuppressWarnings(true);
+        out.processFile(doc.path.c_str(), doc.password.empty() ? nullptr : doc.password.c_str());
+        QPDFPageDocumentHelper helper(out);
+        auto pages = helper.getAllPages();
+        removeHighlights(pages, byPage, whole);
+        const std::string dest = scratch() + "/view.pdf";
+        QPDFWriter w(out, dest.c_str());
+        w.setPreserveEncryption(true);
+        w.setStreamDataMode(qpdf_s_preserve);
+        w.setObjectStreamMode(qpdf_o_preserve);
+        w.write();
+        doc.renderPath = dest;
+        return okReply();
+    } catch (const std::exception& e) {
+        return fail(std::string("The changes can't be shown: ") + e.what());
+    }
+}
+
+void addHighlight(QPDF& pdf, QPDFPageObjectHelper page, const Doc::Geo& g, const Highlight& hl) {
     if (hl.rects.empty()) return;
     std::string quad = "[";
     std::string ap;
@@ -314,22 +493,29 @@ void addHighlight(QPDF& pdf, QPDFPageObjectHelper page, const Doc::Geo& g, const
 // Applies the pending edits to a fresh copy of the file and writes it in the scratch directory.
 Value opSave(const Value& req) {
     std::string err;
+    std::vector<Highlight> highlights;
+    std::vector<int> rotateBy(doc.pages.size(), 0);  // per page, degrees to add
+    std::map<int, std::set<int>> removeByPage;
+    std::set<int> removeWhole;
+    if (!collectRemovals(req["ops"], &removeByPage, &removeWhole, &err)) return fail(err);
     for (const auto& op : req["ops"].items()) {
         const std::string kind = op["op"].str();
         const int page = op["page"].integer(-1);
         if (kind == "highlight") {
             if (page < 0 || page >= static_cast<int>(doc.pages.size())) return fail("No such page.");
-            Doc::Highlight hl;
+            Highlight hl;
             hl.page = page;
             hl.text = op["text"].str();
             const std::string c = op["color"].str("#ffeb3b");
             unsigned rgb = c.size() == 7 && c[0] == '#' ? static_cast<unsigned>(std::strtoul(c.c_str() + 1, nullptr, 16)) : 0xffeb3b;
             hl.rgb = {((rgb >> 16) & 255) / 255.0, ((rgb >> 8) & 255) / 255.0, (rgb & 255) / 255.0};
             for (const auto& r : op["rects"].items()) hl.rects.push_back({r.at(0).number(), r.at(1).number(), r.at(2).number(), r.at(3).number()});
-            doc.highlights.push_back(std::move(hl));
+            highlights.push_back(std::move(hl));
         } else if (kind == "rotate") {
             if (page < 0 || page >= static_cast<int>(doc.pages.size())) return fail("No such page.");
-            doc.rotateBy[page] = ((doc.rotateBy[page] + op["degrees"].integer()) % 360 + 360) % 360;
+            rotateBy[static_cast<std::size_t>(page)] = ((rotateBy[static_cast<std::size_t>(page)] + op["degrees"].integer()) % 360 + 360) % 360;
+        } else if (kind == "remove_highlight" || kind == "remove_all_highlights") {
+            // collected above
         } else {
             return fail("Unknown edit: " + kind);
         }
@@ -340,12 +526,13 @@ Value opSave(const Value& req) {
         out.processFile(doc.path.c_str(), doc.password.empty() ? nullptr : doc.password.c_str());
         QPDFPageDocumentHelper helper(out);
         auto pages = helper.getAllPages();
-        for (const auto& hl : doc.highlights) addHighlight(out, pages.at(static_cast<std::size_t>(hl.page)), doc.geo[static_cast<std::size_t>(hl.page)], hl);
-        for (std::size_t i = 0; i < doc.rotateBy.size() && i < pages.size(); ++i) {
-            if (!doc.rotateBy[i]) continue;
+        removeHighlights(pages, removeByPage, removeWhole);  // before adding: new highlights are never removed
+        for (const auto& hl : highlights) addHighlight(out, pages.at(static_cast<std::size_t>(hl.page)), doc.geo[static_cast<std::size_t>(hl.page)], hl);
+        for (std::size_t i = 0; i < rotateBy.size() && i < pages.size(); ++i) {
+            if (!rotateBy[i]) continue;
             auto cur = pages[i].getAttribute("/Rotate", true);
             const int r = cur.isInteger() ? static_cast<int>(cur.getIntValue()) : 0;
-            pages[i].getObjectHandle().replaceKey("/Rotate", QPDFObjectHandle::newInteger(((r + doc.rotateBy[i]) % 360 + 360) % 360));
+            pages[i].getObjectHandle().replaceKey("/Rotate", QPDFObjectHandle::newInteger(((r + rotateBy[i]) % 360 + 360) % 360));
         }
         const std::string dest = scratch() + "/saved.pdf";
         QPDFWriter w(out, dest.c_str());
@@ -376,6 +563,7 @@ int main(int argc, char**) {
         Value ops = Value::array();
         ops.push("highlight");
         ops.push("rotate");
+        ops.push("remove_highlight");
         hello.set("save_ops", std::move(ops));
         std::cout << hello.dump() << std::endl;
     }
@@ -420,6 +608,8 @@ int main(int argc, char**) {
         else if (!doc.pdf) reply = fail("No document is open.");
         else if (op == "render") reply = opRender(req);
         else if (op == "text") reply = opText(req);
+        else if (op == "annots") reply = opAnnots(req);
+        else if (op == "apply") reply = opApply(req);
         else if (op == "save" || op == "export-pdf") reply = opSave(req);
         else reply = fail("Unknown request.");
         if (ok) reply.set("id", req["id"]);
