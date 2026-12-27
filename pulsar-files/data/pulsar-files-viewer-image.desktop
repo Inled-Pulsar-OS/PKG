@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Image Viewer
+Name[es]=Visor de imágenes
+Name[fr]=Visionneuse d'images
+Name[it]=Visualizzatore di immagini
+Name[de]=Bildbetrachter
+Name[pt]=Visualizador de imagens
+Name[ru]=Просмотр изображений
+Name[ja]=画像ビューア
+Name[zh_CN]=图像查看器
+Comment=View, crop, rotate and recognise text in images in a window of their own
+Comment[es]=Ver, recortar, girar y reconocer texto en imágenes en una ventana propia
+Exec=pulsar-files --viewer %f
+Icon=image-x-generic
+Terminal=false
+StartupNotify=false
+Categories=Graphics;Viewer;
+MimeType=image/png;image/jpeg;image/bmp;image/gif;image/x-tga;image/vnd.adobe.photoshop;
+Keywords=image;picture;photo;viewer;imagen;visor;
+X-Pulsar-ExactTypesOnly=true

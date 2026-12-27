@@ -12,6 +12,10 @@ else()
   message(WARNING "libqpdf not found: the PDF viewer can't save highlights (pulsar-files-pdftool not built)")
 endif()
 
+# The viewers as applications of their own: they appear in "Open With" (Files and any GIO program) and in the
+# default-apps pickers for the types they open, and run `pulsar-files --viewer <file>` (docs/files-plugins.md).
+install(FILES data/pulsar-files-viewer-pdf.desktop data/pulsar-files-viewer-image.desktop DESTINATION share/applications)
+
 add_executable(pulsar-files-imgtool tools/pulsar-files-imgtool.cpp)
 target_compile_options(pulsar-files-imgtool PRIVATE -O2)
 install(TARGETS pulsar-files-imgtool RUNTIME DESTINATION lib/pulsar-files/plugins/es.inled.files.image/libexec)

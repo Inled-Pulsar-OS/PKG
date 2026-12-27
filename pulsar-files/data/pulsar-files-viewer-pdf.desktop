@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=PDF Viewer
+Name[es]=Visor de PDF
+Name[fr]=Visionneuse PDF
+Name[it]=Visualizzatore PDF
+Name[de]=PDF-Betrachter
+Name[pt]=Visualizador de PDF
+Name[ru]=Просмотр PDF
+Name[ja]=PDF ビューア
+Name[zh_CN]=PDF 查看器
+Comment=View, search, highlight and print PDF documents in a window of their own
+Comment[es]=Ver, buscar, resaltar e imprimir documentos PDF en una ventana propia
+Exec=pulsar-files --viewer %f
+Icon=application-pdf
+Terminal=false
+StartupNotify=false
+Categories=Office;Viewer;
+MimeType=application/pdf;
+Keywords=pdf;viewer;document;visor;
+# Offered only for the types it opens (Files' "Open With" does not suggest it for other files).
+X-Pulsar-ExactTypesOnly=true

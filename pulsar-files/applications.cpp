@@ -1037,7 +1037,10 @@ std::vector<std::string> applicationsFor(const std::string& path) {
         const std::vector<std::string> takes = list(d, "MimeType");
         switch (claimFor(takes, type, ext, kind)) {
             case Claim::Exact: exact.emplace_back(app.id, app.name); break;
-            case Claim::Kind: similar.emplace_back(app.id, app.name); break;
+            case Claim::Kind:
+                // Entries such as Files' own viewers open exactly the types they list: never "something similar".
+                if (get(d, "X-Pulsar-ExactTypesOnly") != "true") similar.emplace_back(app.id, app.name);
+                break;
             case Claim::None: break;
         }
     }
@@ -1073,7 +1076,7 @@ std::vector<std::string> otherApplicationsFor(const std::string& path) {
         const Keys d = loadDesktopFile(app.path);
         bool takesFile = false;
         (void)splitExec(get(d, "Exec"), {"x"}, &takesFile);
-        if (takesFile) rest.emplace_back(app.id, app.name);
+        if (takesFile && get(d, "X-Pulsar-ExactTypesOnly") != "true") rest.emplace_back(app.id, app.name);
     }
     std::sort(rest.begin(), rest.end(), [](const auto& a, const auto& b) { return compareNames(a.second, b.second) < 0; });
     std::vector<std::string> out;
