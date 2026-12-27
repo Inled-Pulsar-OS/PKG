@@ -205,6 +205,7 @@ int main(int argc, char** argv) {
         if (raw == "applications" || raw == "default-apps") return "apps";
         if (raw == "startup-applications") return "autostart";
         if (raw == "wwan") return "network";
+        if (raw == "ufw" || raw == "pulsar-firewall" || raw == "pulsaros-firewall") return "firewall";
         if (raw == "ad-block" || raw == "hblock" || raw == "pulsaros-hblock") return "adblock";
         if (raw == "performance" || raw == "pulsaros-optimizer") return "optimizer";
         if (raw == "camera" || raw == "location" || raw == "microphone" || raw == "file-history" || raw == "usage") return "privacy";

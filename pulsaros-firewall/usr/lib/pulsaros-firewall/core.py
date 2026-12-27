@@ -23,7 +23,11 @@ DECISIONS_FILE = os.path.join(CONFIG_DIR, "decisions.json")
 PREFERENCES_FILE = os.path.join(CONFIG_DIR, "preferences.json")
 
 # Internationalization: gettext, English msgids (catalogues in /usr/share/locale/<lang>/LC_MESSAGES/pulsar-firewall.mo)
-_t = gettext.translation("pulsar-firewall", fallback=True)
+# The command line used by Settings (cli.py) asks for untranslated names: Settings translates them itself.
+if os.environ.get("PULSAR_FIREWALL_UNTRANSLATED"):
+    _t = gettext.NullTranslations()
+else:
+    _t = gettext.translation("pulsar-firewall", fallback=True)
 _ = _t.gettext
 ngettext = _t.ngettext
 pgettext = _t.pgettext
@@ -362,8 +366,8 @@ def is_port_allowed(port: int, proto: str, ufw_status: Dict[str, Any]) -> bool:
     return False
 
 
-def get_listening_sockets() -> List[Dict[str, Any]]:
-    """Scan all active network sockets listening externally."""
+def get_listening_sockets(status: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """Scan all active network sockets listening externally. `status` = a get_ufw_status() result already at hand."""
     listening = []
     try:
         output = subprocess.check_output(["ss", "-tulpn", "-H"], text=True)
@@ -371,7 +375,8 @@ def get_listening_sockets() -> List[Dict[str, Any]]:
         logger.error(f"Failed to execute ss: {e}")
         return listening
 
-    status = get_ufw_status()
+    if status is None:
+        status = get_ufw_status()
 
     seen_keys = set()
     for line in output.strip().split("\n"):

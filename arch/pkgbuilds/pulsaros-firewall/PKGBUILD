@@ -1,13 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-firewall
 pkgver=1.0.0
-pkgrel=3
+pkgrel=4
 
-pkgdesc="Pulsar OS Firewall and Network Security Suite"
+pkgdesc="Pulsar OS Firewall backend and connection watcher (the interface is Settings > Firewall)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(python python-gobject gtk4 libadwaita ufw iproute2 polkit)
+depends=(python ufw iproute2 polkit system-settings)
 makedepends=(gettext python)
 optdepends=()
 source=()
@@ -27,10 +27,6 @@ package() {
     mkdir -p "$pkgdir/usr/lib/systemd/user"
     install -m 644 "$_src/usr/lib/systemd/user/pulsar-firewall-watcher.service" \
         "$pkgdir/usr/lib/systemd/user/pulsar-firewall-watcher.service"
-
-    mkdir -p "$pkgdir/usr/share/applications"
-    install -m 644 "$_src/usr/share/applications/es.pulsaros.Firewall.desktop" \
-        "$pkgdir/usr/share/applications/es.pulsaros.Firewall.desktop"
 
     mkdir -p "$pkgdir/usr/share/polkit-1/actions"
     install -m 644 "$_src/usr/share/polkit-1/actions/es.pulsaros.firewall.policy" \

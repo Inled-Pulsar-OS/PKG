@@ -7,7 +7,7 @@ include(GNUInstallDirs)
 
 # Mutter's display configuration and the remembered layouts: shared by the panel, the daemon and the tests.
 # Parsers of the backends the Performance, Ad Blocker, Firewall and VPN panels talk to (no UI: the tests use them).
-add_library(ss_backends STATIC optimizer_model.cpp adblock_model.cpp)
+add_library(ss_backends STATIC optimizer_model.cpp adblock_model.cpp firewall_model.cpp)
 target_link_libraries(ss_backends PUBLIC uikit::uikit)
 target_include_directories(ss_backends PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(ss_backends PUBLIC cxx_std_20)
@@ -19,9 +19,14 @@ target_compile_features(ss_display PUBLIC cxx_std_20)
 
 uikit_app(system-settings ID es.inled.pulsar.Settings DESKTOP_FILE system-settings NO_ICON
   SOURCES main.cpp ui.cpp panels.cpp panels_desktop.cpp panels_circle.cpp panels_drivers.cpp panels_network.cpp
-          panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp panels_optimizer.cpp panels_adblock.cpp
+          panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp panels_optimizer.cpp panels_adblock.cpp panels_firewall.cpp
           kconfig.cpp arrangement.cpp)
 target_link_libraries(system-settings PRIVATE ss_display ss_backends)
+
+# The firewall's "Allow incoming connections?" window (started by the pulsaros-firewall watcher).
+add_executable(firewall-prompt firewall_prompt.cpp firewall_model.cpp)
+target_link_libraries(firewall-prompt PRIVATE ss_display ss_backends)
+install(TARGETS firewall-prompt RUNTIME DESTINATION lib/system-settings)
 
 # Keeps display layouts without the Settings window open (GNOME session autostart).
 add_executable(pulsar-display-daemon display_daemon.cpp)

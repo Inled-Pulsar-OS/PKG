@@ -1,5 +1,4 @@
 {
   "domain": "pulsar-firewall",
-  "sources": [ {"kind": "python", "files": ["usr/lib/pulsaros-firewall/*.py"]} ],
-  "desktop": ["usr/share/applications/*.desktop"]
+  "sources": [ {"kind": "python", "files": ["usr/lib/pulsaros-firewall/*.py"]} ]
 }

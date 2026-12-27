@@ -11,6 +11,7 @@
 #include <clocale>
 
 #include "adblock_model.hpp"
+#include "firewall_model.hpp"
 #include "optimizer_model.hpp"
 
 static int g_failures = 0;
@@ -141,6 +142,29 @@ static void testAdblock() {
     CHECK(adb::ago(10) == "just now" && adb::ago(300) == "5 min ago" && adb::ago(7200) == "2 h ago" && adb::ago(172800) == "2 d ago");
 }
 
+static void testFirewall() {
+    // Shape of `pulsar-firewall status` as produced by the real backend inside a private network namespace.
+    auto st = fw::parseStatus(R"J({"installed":true,"active":true,"default_incoming":"deny","default_outgoing":"allow","rules":[
+      {"index":1,"to_port":"22/tcp","port":22,"proto":"tcp","action":"ALLOW IN","from_ip":"Anywhere","comment":"SSH Server","is_v6":false},
+      {"index":2,"to_port":"22/tcp (v6)","port":22,"proto":"tcp","action":"ALLOW IN","from_ip":"Anywhere (v6)","comment":"SSH Server","is_v6":true},
+      {"index":3,"to_port":"5353/udp","port":5353,"proto":"udp","action":"DENY IN","from_ip":"Anywhere","comment":"","is_v6":false},
+      {"index":4,"to_port":"Anywhere on lo","port":0,"proto":"any","action":"ALLOW IN","from_ip":"Anywhere","comment":"","is_v6":false}]})J");
+    CHECK(st.valid && st.installed && st.active && st.rules.size() == 3);   // the v6 twin is folded away
+    CHECK(fw::isAllowed(st, 22, "tcp") && !fw::isAllowed(st, 22, "udp") && !fw::isAllowed(st, 5353, "udp"));
+    CHECK(!fw::parseStatus("oops").valid);
+    auto ks = fw::parseSockets(R"([{"port":8080,"proto":"tcp","local_addr":"0.0.0.0","pid":12,"app_name":"Node","binary":"/usr/bin/node","is_allowed":false},{"port":0}])");
+    CHECK(ks.size() == 1 && ks[0].port == 8080 && !ks[0].allowed && ks[0].binary == "/usr/bin/node");
+    CHECK(fw::parsePrefs(R"({"notify_on_new_ports": false})").notify == false && fw::parsePrefs("{}").notify == true);
+    auto res = fw::parseResult(R"({"ok": false, "message": "Invalid port number"})");
+    CHECK(!res.ok && res.message == "Invalid port number");
+    CHECK(fw::parsePort("8080") == 8080 && fw::parsePort(" 22 ") == 22 && fw::parsePort("0") == 0 && fw::parsePort("65536") == 0 &&
+          fw::parsePort("-1") == 0 && fw::parsePort("8a") == 0 && fw::parsePort("") == 0);
+    auto args = fw::ruleArgs("deny", 80, "tcp", "web");
+    CHECK(args.size() == 5 && args[0] == "rule" && args[1] == "deny" && args[2] == "80" && args[4] == "web");
+    CHECK(fw::ruleArgs("allow", 80, "any", "").size() == 4);
+    CHECK(fw::protoLabel("udp") == "UDP" && fw::protoLabel("any") == "ANY" && fw::actionLabel("REJECT IN") == "Reject");
+}
+
 // Backends print JSON with plain dots; Settings runs in the user's locale. Parsing must not depend on it.
 static void testLocaleIndependence() {
     const char* candidates[] = {"es_ES.UTF-8", "de_DE.UTF-8", "fr_FR.UTF-8"};
@@ -163,6 +187,7 @@ static void testLocaleIndependence() {
 int main() {
     testOptimizer();
     testAdblock();
+    testFirewall();
     testLocaleIndependence();
     if (g_failures) return 1;
     std::puts("backend tests: ok");

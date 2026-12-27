@@ -11,7 +11,6 @@ chmod 0755 "$STAGE_DIR/usr/bin/pulsar-firewall-prompt" 2>/dev/null || true
 chmod 0755 "$STAGE_DIR/usr/bin/pulsar-firewall-watcher" 2>/dev/null || true
 chmod 0755 "$STAGE_DIR/usr/lib/pulsaros-firewall/firewall-helper" 2>/dev/null || true
 chmod 0755 "$STAGE_DIR/usr/lib/pulsaros-firewall/"*.py 2>/dev/null || true
-chmod 0644 "$STAGE_DIR/usr/share/applications/es.pulsaros.Firewall.desktop" 2>/dev/null || true
 chmod 0644 "$STAGE_DIR/usr/lib/systemd/user/pulsar-firewall-watcher.service" 2>/dev/null || true
 chmod 0644 "$STAGE_DIR/usr/share/polkit-1/actions/es.pulsaros.firewall.policy" 2>/dev/null || true
 chmod 0644 "$STAGE_DIR/etc/polkit-1/rules.d/60-pulsaros-firewall.rules" 2>/dev/null || true

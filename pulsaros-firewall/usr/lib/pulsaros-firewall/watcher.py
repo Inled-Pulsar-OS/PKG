@@ -62,18 +62,9 @@ class SocketWatcher:
             "--binary", binary,
         ]
 
-        # Development fallback
         if not os.path.exists(cmd[0]):
-            local_prompt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompt_dialog.py")
-            cmd = [
-                sys.executable,
-                local_prompt,
-                "--port", str(port),
-                "--proto", proto,
-                "--pid", str(pid),
-                "--app", app_name,
-                "--binary", binary,
-            ]
+            logger.error("The prompt window (part of Settings) is not installed: %s", cmd[0])
+            return False
 
         try:
             logger.info(f"Opening single security prompt for '{app_name}' on {port}/{proto} (PID: {pid})")
