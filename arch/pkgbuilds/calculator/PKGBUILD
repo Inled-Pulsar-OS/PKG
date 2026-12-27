@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=calculator
 pkgver=0.2.0
-pkgrel=9
+pkgrel=10
 pkgdesc="macOS-style calculator with basic and scientific keypads for Pulsar OS"
 arch=('x86_64')
 url="https://inled.es"
 license=('GPL-3.0-only')
-depends=('pulsar-uikit>=0.5.0' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
+depends=('pulsar-uikit>=0.5.3' 'glibc' 'gcc-libs' 'hicolor-icon-theme')
 makedepends=('cmake' 'ninja')
 provides=('gnome-calculator')
 conflicts=('gnome-calculator')
