@@ -194,6 +194,9 @@ jobs:
                 libsdl3-dev libfreetype-dev libgl-dev libvulkan-dev glslc \
                 libavformat-dev libavcodec-dev libswscale-dev libswresample-dev libavutil-dev \
                 libcurl4-openssl-dev libpolkit-agent-1-dev libpng-dev zlib1g-dev \
+                libsdl3-ttf-dev libdbus-1-dev libfontconfig-dev libwayland-dev wayland-protocols libegl-dev \
+                libwebp-dev libarchive-dev libpoppler-glib-dev libpango1.0-dev libcairo2-dev librsvg2-dev libheif-dev \
+                libjxl-dev libraw-dev libzip-dev libqpdf-dev librsvg2-bin zip xz-utils zstd libarchive-tools \
                 qt6-base-dev qt6-declarative-dev qt6-connectivity-dev qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools libqt6opengl6-dev libpulse-dev libssl-dev \
                 nodejs npm
 
@@ -236,6 +239,13 @@ jobs:
               chown -R builder:builder /workspace
 
               chmod +x /workspace/arch/package-and-deploy.sh
+              # The apps link against pulsar-uikit (not in the Arch repos): build and install it first.
+              if [ '$PKGS' = all ] || echo ',$PKGS,' | grep -q ',pulsar-uikit,'; then
+                sudo -u builder env PULSAR_VERSION='' \
+                  bash -c 'cd /workspace/arch && ./package-and-deploy.sh pulsar-uikit --branch \"\$0\"' '$TARGET_BRANCH'
+                pacman -U --noconfirm /workspace/arch/build/packages/pulsar-uikit-[0-9]*.pkg.tar.zst
+              fi
+
               sudo -u builder env PULSAR_VERSION='' \
                 bash -c 'cd /workspace/arch && ./package-and-deploy.sh \"\$0\" --branch \"\$1\"' '$PKGS' '$TARGET_BRANCH'
 
