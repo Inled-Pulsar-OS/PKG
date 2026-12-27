@@ -202,6 +202,11 @@ jobs:
 
               /workspace/install-build-deps.sh debian '$PKGS'
               chmod +x /workspace/package-and-deploy.sh
+              # The apps link against pulsar-uikit: build and install it first (as debian-chroot-build.sh does).
+              if [ '$PKGS' = all ] || echo ',$PKGS,' | grep -q ',pulsar-uikit,'; then
+                ./package-and-deploy.sh pulsar-uikit --no-arch --branch "${TARGET_BRANCH:-stable}"
+                dpkg -i --force-depends /workspace/build/packages/pulsar-uikit_*_amd64.deb
+              fi
               ./package-and-deploy.sh '$PKGS' --branch "${TARGET_BRANCH:-stable}"
 
               chmod -R a+rwX /workspace/build 2>/dev/null || true
