@@ -37,5 +37,8 @@ if(PULSAR_FILES_TESTS)
       add_test(NAME ${t} COMMAND bash -c
         "python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/gen_testdata.py ${CMAKE_CURRENT_BINARY_DIR}/testdata-${t} >/dev/null && python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/${t}_test.py $<TARGET_FILE:pulsar-files-pdftool> ${CMAKE_CURRENT_BINARY_DIR}/testdata-${t}")
     endforeach()
+    add_test(NAME viewer_highlight_flow COMMAND bash -c
+      "python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/gen_testdata.py ${CMAKE_CURRENT_BINARY_DIR}/testdata-flow >/dev/null && PDF_REMOVE_KEEP=${CMAKE_CURRENT_BINARY_DIR}/testdata-flow/hl.pdf python3 ${CMAKE_CURRENT_SOURCE_DIR}/tests/pdf_remove_test.py $<TARGET_FILE:pulsar-files-pdftool> ${CMAKE_CURRENT_BINARY_DIR}/testdata-flow >/dev/null && ${CMAKE_CURRENT_SOURCE_DIR}/tests/viewer_flow_test.sh ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_BINARY_DIR}/testdata-flow/hl.pdf")
+    set_tests_properties(viewer_highlight_flow PROPERTIES SKIP_RETURN_CODE 77)
   endif()
 endif()

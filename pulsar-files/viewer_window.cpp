@@ -3,6 +3,7 @@
 
 #include <unistd.h>
 
+#include <cmath>
 #include <filesystem>
 #include <iostream>
 #include <map>
@@ -21,6 +22,89 @@ using namespace uikit;
 using uikit::i18n::tr;
 
 namespace finder {
+
+namespace {
+
+// A toolbar button whose icon is drawn with the Painter, for the symbols the built-in icon set lacks (flip, eraser,
+// undo, redo, rotate, the current highlight colour). It is an ordinary ButtonView otherwise: same bezel, hover, tooltip.
+class GlyphButtonView : public ButtonView {
+public:
+    GlyphButtonView() : ButtonView("") {}
+    void setGlyph(Glyph g, const std::string& color) {
+        if (g == m_glyph && color == m_color) return;
+        m_glyph = g;
+        m_color = color;
+        invalidate();
+    }
+    void draw(Painter& p) override {
+        ButtonView::draw(p);
+        const Rect f = frame();
+        Color c = theme().colors.label;
+        if (auto fg = foreground()) c = *fg;
+        if (!isEnabled()) c = c.multipliedAlpha(0.8f);
+        const Point o = f.center();
+        const float w = 1.15f;
+        auto line = [&](float x0, float y0, float x1, float y1) { p.drawLine({o.x + x0, o.y + y0}, {o.x + x1, o.y + y1}, c, w); };
+        // A circular arrow: angles run clockwise on screen. `head` is where the arrow point is.
+        auto arrow = [&](float r, float from, float to) {
+            const float pi = 3.14159265f;
+            const int n = 18;
+            Point prev{};
+            for (int i = 0; i <= n; ++i) {
+                const float a = (from + (to - from) * static_cast<float>(i) / static_cast<float>(n)) * pi / 180.0f;
+                const Point q{o.x + r * std::cos(a), o.y + r * std::sin(a)};
+                if (i) p.drawLine(prev, q, c, w);
+                prev = q;
+            }
+            const float a = to * pi / 180.0f;
+            const float dir = to > from ? 1.0f : -1.0f;
+            const float tx = -std::sin(a) * dir, ty = std::cos(a) * dir;  // direction of travel at the tip
+            for (float side : {-1.0f, 1.0f}) {
+                const float k = 0.62f * side;  // about 36 degrees
+                const float hx = tx * std::cos(k) - ty * std::sin(k), hy = tx * std::sin(k) + ty * std::cos(k);
+                p.drawLine(prev, {prev.x - hx * 4.2f, prev.y - hy * 4.2f}, c, w);
+            }
+        };
+        switch (m_glyph) {
+            case Glyph::None: break;
+            case Glyph::Flip: {
+                for (float y : {-6.0f, -2.0f, 2.0f}) line(0, y, 0, y + 2.0f);  // the dashed mirror line
+                const float x0 = 1.8f, x1 = 6.6f;
+                p.fillTriangle({o.x - x0, o.y - 5.0f}, {o.x - x0, o.y + 5.0f}, {o.x - x1, o.y + 5.0f}, c.multipliedAlpha(0.35f), 0.5f);
+                line(-x0, -5, -x0, 5); line(-x0, 5, -x1, 5); line(-x1, 5, -x0, -5);
+                line(x0, -5, x0, 5); line(x0, 5, x1, 5); line(x1, 5, x0, -5);
+                break;
+            }
+            case Glyph::Eraser: {
+                // A slanted block (the rubber) with its band, standing on a line.
+                const float c0x = -0.5f, c0y = -1.5f, L = 9.0f, W = 5.4f, k = 0.70710678f;
+                auto corner = [&](float a, float b) { return Point{o.x + c0x + (k * a + k * b) * 0.5f, o.y + c0y + (-k * a + k * b) * 0.5f}; };
+                const Point q0 = corner(L, W), q1 = corner(L, -W), q2 = corner(-L, -W), q3 = corner(-L, W);
+                p.drawLine(q0, q1, c, w); p.drawLine(q1, q2, c, w); p.drawLine(q2, q3, c, w); p.drawLine(q3, q0, c, w);
+                p.drawLine(corner(-L * 0.2f, W), corner(-L * 0.2f, -W), c, w);
+                p.fillTriangle(corner(-L, W), corner(-L, -W), corner(-L * 0.2f, -W), c.multipliedAlpha(0.3f), 0.0f);
+                p.fillTriangle(corner(-L, W), corner(-L * 0.2f, -W), corner(-L * 0.2f, W), c.multipliedAlpha(0.3f), 0.0f);
+                line(-5.5f, 6.2f, 6.2f, 6.2f);
+                break;
+            }
+            case Glyph::ColorDot: {
+                unsigned rgb = m_color.size() == 7 ? static_cast<unsigned>(std::strtoul(m_color.c_str() + 1, nullptr, 16)) : 0xffeb3b;
+                p.fillCircle(o, 5.8f, Color::hex(rgb));
+                p.strokeCircle(o, 5.8f, c.multipliedAlpha(0.45f), 1.0f);
+                break;
+            }
+            case Glyph::Undo: arrow(5.2f, 25.0f, -205.0f); break;
+            case Glyph::Redo: arrow(5.2f, 155.0f, 385.0f); break;
+            case Glyph::RotateRight: arrow(5.2f, 25.0f, 305.0f); break;
+        }
+    }
+
+private:
+    Glyph m_glyph = Glyph::None;
+    std::string m_color;
+};
+
+}  // namespace
 
 bool launchViewerWindow(const std::string& path, std::string* error) {
     std::string exe;
@@ -57,12 +141,21 @@ int runViewerProcess(const std::string& rawPath) {
     std::vector<Element> groups[3];
     const char* order[] = {"view", "tools", "file"};
     for (const auto& a : view->actions()) {
-        Button b(a.icon);
-        b.style(ButtonStyle::Borderless).tooltip(a.tooltip);
-        auto node = b.node();
+        // One ButtonView per action; the ones whose icon the built-in set lacks draw it themselves.
+        std::shared_ptr<ButtonView> node;
+        if (a.glyph != Glyph::None) {
+            auto gb = std::make_shared<GlyphButtonView>();
+            gb->setGlyph(a.glyph, a.glyphColor);
+            node = gb;
+        } else {
+            node = std::make_shared<ButtonView>("");
+            node->setIcon(a.icon);
+        }
+        node->setStyle(ButtonStyle::Borderless);
+        node->setTooltip(a.tooltip);
         const std::string id = a.id;
         std::weak_ptr<ButtonView> weakNode = node;
-        b.onClick([view, id, weakNode] { view->perform(id, weakNode.lock().get()); });
+        node->setOnClick([view, id, weakNode] { view->perform(id, weakNode.lock().get()); });
         entries->push_back({id, node});
         for (int g = 0; g < 3; ++g) if (a.group == order[g]) groups[g].push_back(Element(node));
     }
@@ -85,6 +178,7 @@ int runViewerProcess(const std::string& rawPath) {
                 e.node->setDisabled(!a.enabled);
                 e.node->setStyle(a.toggled ? ButtonStyle::Default : ButtonStyle::Borderless);
                 e.node->setTooltip(a.tooltip);
+                if (auto* gb = dynamic_cast<GlyphButtonView*>(e.node.get())) gb->setGlyph(a.glyph, a.glyphColor);
             }
         }
     };

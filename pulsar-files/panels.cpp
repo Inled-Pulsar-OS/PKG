@@ -14,6 +14,7 @@
 #include "applications.hpp"
 #include "file_icons.hpp"
 #include "spinner.hpp"
+#include "viewer_tips.hpp"
 
 namespace fs = std::filesystem;
 using namespace uikit;
@@ -726,7 +727,9 @@ void QuickLookView::drawPanel(Painter& p) {
     const float px = 1.0f / p.scale();
 
     // Header: close button, title, "Open" button.
+    m_tips.clear();
     const Rect close = closeRect();
+    m_tips.push_back({close, tipText(Tip::PreviewClose)});
     p.fillCircle(close.center(), 7, m_hover == 0 ? c.red : c.fill);
     p.drawIcon(Icon::Xmark, close.inset(3.5f), m_hover == 0 ? Color::black(0.6f) : c.secondaryLabel, 1.4f);
     const Font titleFont = t.font(TextStyle::Headline);
@@ -734,10 +737,12 @@ void QuickLookView::drawPanel(Painter& p) {
     p.drawText(truncateMiddle(p, m_entry.name, titleFont, titleArea.width), titleArea, titleFont, c.label, TextAlign::Center);
     if (m_doc) {
         const Rect mx = maximizeRect();
+        m_tips.push_back({mx, tipText(Tip::PreviewMaximize)});
         if (m_hover == 2) p.fillRoundedRect(mx, mx.height * 0.5f, c.hover);
         p.drawIcon(Icon::Expand, mx.inset(6.0f), c.label);
     }
     const Rect open = openRect();
+    m_tips.push_back({open, tipText(Tip::PreviewOpen)});
     if (m_hover == 1) p.fillRoundedRect(open, open.height * 0.5f, c.hover);
     p.drawIcon(Icon::ArrowUpRight, {open.x + 10, open.center().y - 7, 14, 14}, c.label);
     p.drawText(tr("Open"), {open.x + 30, open.y, open.width - 30, open.height}, t.font(TextStyle::Body), c.label);
@@ -796,17 +801,20 @@ void QuickLookView::drawPanel(Painter& p) {
 
         // Skip back (-10s) button
         Rect backBtn{hudRect.x + 16.0f, hudRect.center().y - 14.0f, 28.0f, 28.0f};
+        m_tips.push_back({backBtn, tipText(Tip::VideoBack)});
         if (backBtn.contains(m_pointerPos)) p.fillCircle(backBtn.center(), 14.0f, Color::white(0.12f));
         p.drawIcon(Icon::SkipBack, {backBtn.center().x - 9.0f, backBtn.center().y - 9.0f, 18.0f, 18.0f}, Color::white(0.95f), 1.15f);
 
         // Play / Pause button
         Icon playIcon = m_videoPaused ? Icon::Play : Icon::Pause;
         Rect playBtn{hudRect.x + 52.0f, hudRect.center().y - 16.0f, 32.0f, 32.0f};
+        m_tips.push_back({playBtn, tipText(m_videoPaused ? Tip::Play : Tip::Pause)});
         if (playBtn.contains(m_pointerPos)) p.fillCircle(playBtn.center(), 16.0f, Color::white(0.14f));
         p.drawIcon(playIcon, {playBtn.center().x - 11.0f, playBtn.center().y - 11.0f, 22.0f, 22.0f}, Color::white(), 1.15f);
 
         // Skip forward (+10s) button
         Rect fwdBtn{hudRect.x + 92.0f, hudRect.center().y - 14.0f, 28.0f, 28.0f};
+        m_tips.push_back({fwdBtn, tipText(Tip::VideoForward)});
         if (fwdBtn.contains(m_pointerPos)) p.fillCircle(fwdBtn.center(), 14.0f, Color::white(0.12f));
         p.drawIcon(Icon::SkipForward, {fwdBtn.center().x - 9.0f, fwdBtn.center().y - 9.0f, 18.0f, 18.0f}, Color::white(0.95f), 1.15f);
 
@@ -905,6 +913,10 @@ void QuickLookView::drawPanel(Painter& p) {
             const bool playing = m_player->isPlaying() && !m_player->ended();
             if (playing || m_player->isSeeking() || m_seekDragging) requestAnimationFrame();
             // Play / pause.
+            m_tips.push_back({l.play, tipText(playing ? Tip::Pause : Tip::Play)});
+            m_tips.push_back({l.track, tipText(Tip::Seek)});
+            m_tips.push_back({l.speaker, tipText(Tip::Volume)});
+            m_tips.push_back({l.volume, tipText(Tip::Volume)});
             if (l.play.contains(m_pointerPos)) p.fillCircle(l.play.center(), 20.0f, c.hover);
             p.drawIcon(playing ? Icon::Pause : Icon::Play, l.play.inset(9.0f), c.label, 1.15f);
             // Elapsed, seek bar, remaining.
@@ -1262,6 +1274,11 @@ void QuickLookView::onPointerMove(const PointerEvent& e) {
         requestAnimationFrame();
     }
     m_hoverExtract = m_isArchive && m_archive && m_archive->ok && archiveLayout().extract.contains(e.position);
+    {
+        std::string tip;
+        for (const auto& t : m_tips) if (t.first.contains(e.position)) tip = t.second;
+        if (tip != tooltip()) setTooltip(tip);
+    }
     int next = closeRect().contains(e.position) ? 0 : openRect().contains(e.position) ? 1 : (m_doc && maximizeRect().contains(e.position)) ? 2 : -1;
     if (next != m_hover) {
         m_hover = next;
@@ -1276,6 +1293,7 @@ void QuickLookView::onPointerLeave() {
     m_seekDragging = m_volumeDragging = false;
     m_hover = -1;
     m_hoverExtract = false;
+    setTooltip("");
     invalidate();
 }
 

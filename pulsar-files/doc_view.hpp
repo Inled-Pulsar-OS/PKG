@@ -23,10 +23,16 @@
 
 namespace finder {
 
+/// A toolbar glyph the built-in icon set does not have, drawn by the window with the Painter (so it follows the
+/// theme colour like the rest). `None` means `icon` is used.
+enum class Glyph { None, Flip, Eraser, ColorDot, Undo, Redo, RotateRight };
+
 struct DocAction {
     std::string id, label, tooltip, group;
     uikit::Icon icon = uikit::Icon::None;
     bool enabled = true, toggled = false;
+    Glyph glyph = Glyph::None;
+    std::string glyphColor;  ///< Glyph::ColorDot: the current highlight colour ("#rrggbb")
 };
 
 class DocumentView : public uikit::Widget {
@@ -60,8 +66,11 @@ public:
     /// True when closing now must first ask the user.
     void requestClose(std::function<void()> proceed);
     /// Runs a scripted step (`FILES_VIEWER_DEMO`): zoom:<x>, fit:<width|height|page>, page:<n>, select:<word>[:<n>], selectall,
-    /// highlight, undo, rotate, ocr, search:<q>, info, crop, slideshow, wait.
+    /// highlight, undo, redo, rotate, ocr, search:<q>, info, crop, slideshow, hlpick:<page>:<n> (select the n-th highlight of
+    /// a page), hlremove, hlclear:<page|doc>, eraser, state (prints the edit state to stderr), quit, wait.
     void demoStep(const std::string& step);
+    /// Tooltip texts of everything the view draws itself (pills, panel buttons); the strings the tests check.
+    [[nodiscard]] static std::vector<std::string> tooltipTexts();
 
     // Widget
     uikit::Size measureContent(uikit::Size available) override;
@@ -82,7 +91,9 @@ public:
     [[nodiscard]] uikit::Rect viewport() const;
 
 private:
-    struct Highlight { std::vector<NormRect> rects; std::string text, color; };
+    struct Highlight { std::vector<NormRect> rects; std::string text, color; int uid = 0; };
+    /// A highlight annotation that is already in the file (any reader's); `removed` is pending until saved.
+    struct FileHighlight { int index = 0; std::vector<NormRect> rects; std::string text, color; bool removed = false; };
     struct Page {
         float w = 612, h = 792;  ///< natural size (points for PDF, pixels for images)
         int rot = 0;             ///< view rotation (degrees clockwise), pending until saved
@@ -92,12 +103,23 @@ private:
         bool failed = false, inflight = false, textRequested = false, hasLayer = false, fromOcr = false, ocrRunning = false;
         TextLayer text;
         std::vector<Highlight> highlights;  ///< pending, not yet in the file
+        std::vector<FileHighlight> fileHl;  ///< in the file already
         double ocrStart = 0;
         std::string ocrNote;
     };
     struct Xf { int rot; bool fh, fv; };
     struct Hit { int page = -1; float u = 0, v = 0; bool inside = false; };  ///< u,v in the page's natural space
-    struct Button { uikit::Rect rect; std::string label; std::function<void()> fn; bool prominent = false; };
+    struct Button { uikit::Rect rect; std::string label; std::function<void()> fn; bool prominent = false; std::string tip; };
+    /// One step of the undo and redo stacks.
+    struct Edit {
+        enum class Kind { AddHighlight, RemovePending, RemoveFile, Rotate, Flip, Group } kind = Kind::Group;
+        int page = 0, pos = 0, id = 0, degrees = 0;
+        bool horizontal = true;
+        Highlight hl;
+        std::vector<Edit> group;
+    };
+    /// Which highlight is selected: a pending one by uid, or one of the file by its /Annots index.
+    struct HlRef { int page = -1; bool file = false; int id = -1; [[nodiscard]] bool valid() const { return page >= 0; } };
 
     // Document state
     void applyOpenInfo(const DocumentSession::OpenInfo& info);
@@ -131,6 +153,24 @@ private:
     void flip(bool horizontal);
     void addHighlightFromSelection();
     void undo();
+    void redo();
+    void pushEdit(Edit e);
+    void applyEdit(const Edit& e, bool forward);
+    // Highlights: select, remove, erase (docs/viewer-user-guide.md)
+    [[nodiscard]] bool canRemoveHighlights() const;
+    [[nodiscard]] int highlightCount(int page = -1) const;  ///< pending plus the file's that are not removed; -1 = document
+    [[nodiscard]] HlRef highlightAt(int page, float u, float v) const;
+    [[nodiscard]] std::vector<NormRect> highlightRects(const HlRef& r) const;
+    [[nodiscard]] std::vector<HlRef> highlightsUnderSelection() const;
+    bool removeHighlight(const HlRef& r, std::vector<Edit>* into = nullptr);
+    void removeSelectedHighlights();
+    void clearHighlights(int page);  ///< -1 = the whole document
+    void confirmClearHighlights(int page);
+    void showRemoveMenu(uikit::Widget* anchor);
+    void setEraser(bool on);
+    void fetchFileHighlights();
+    void syncViewEdits();
+    void startViewEdit();
     void save(bool asCopy, std::function<void(bool)> done = {});
     void saveFinished(bool ok, const std::string& dest, const std::string& message);
     void startCrop();
@@ -153,6 +193,8 @@ private:
     // Drawing helpers
     void drawPage(uikit::Painter& p, int i, const uikit::Rect& r);
     void drawOcrEffect(uikit::Painter& p, const uikit::Rect& r, const Page& pg);
+    void drawHighlightSelection(uikit::Painter& p, int page, const uikit::Rect& r);
+    void tipRegion(const uikit::Rect& r, std::string text) { m_tips.push_back({r, std::move(text)}); }
     void drawChrome(uikit::Painter& p);
     void drawInfoPanel(uikit::Painter& p);
     void drawPrintPanel(uikit::Painter& p);
@@ -189,6 +231,8 @@ private:
     int m_selPage = -1;
     bool m_selecting = false;
     int m_clickCount = 0;
+    uikit::Point m_downPos{};
+    HlRef m_downHl;  // a press that started on a highlight: a click without dragging selects it
     bool m_highlightTool = false;
     int m_colorIndex = 0;
     std::shared_ptr<uikit::TextFieldView> m_searchField, m_gotoField;
@@ -197,7 +241,14 @@ private:
     std::vector<Match> m_matches;
     int m_matchIndex = -1;
     std::string m_query;
-    std::vector<std::string> m_undo;  ///< what each undo step reverts: "hl:<page>", "rot:<page>", "flip"
+    std::vector<Edit> m_undo, m_redo;
+    int m_nextUid = 1;
+    HlRef m_hlSel;
+    bool m_eraser = false, m_erasing = false, m_canRemove = false;
+    std::vector<Edit> m_eraseStroke;
+    int m_viewGen = 0;            ///< bumped when the helper's rendered copy changes: older renders are dropped
+    bool m_applying = false, m_syncWanted = false;
+    std::vector<std::pair<uikit::Rect, std::string>> m_tips;  ///< tooltip regions of what draw() painted last
 
     // Chrome
     std::vector<Button> m_banner;

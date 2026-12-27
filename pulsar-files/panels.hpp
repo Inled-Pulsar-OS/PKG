@@ -189,6 +189,7 @@ private:
     ExtractState m_extractState = ExtractState::Idle;
     std::string m_extractMessage;
     bool m_hoverExtract = false;
+    std::vector<std::pair<uikit::Rect, std::string>> m_tips;  ///< tooltip regions painted last frame
 
     bool m_isVideo = false;
     bool m_videoFinished = false;  // played to the end: the clock stops and the button replays

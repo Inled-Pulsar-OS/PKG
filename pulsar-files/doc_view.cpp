@@ -17,6 +17,7 @@
 #include "file_model.hpp"
 #include "rgba_file_host.hpp"
 #include "spinner.hpp"
+#include "viewer_tips.hpp"
 
 namespace fs = std::filesystem;
 using namespace uikit;
@@ -133,6 +134,7 @@ void DocumentView::applyOpenInfo(const DocumentSession::OpenInfo& info) {
     m_meta = info.metadata;
     m_saveOps = info.saveOps;
     m_canEdit = m_plugin.can("edit") && !m_saveOps.empty();
+    m_canRemove = m_isPdf && m_mode == Mode::Viewer && std::find(m_saveOps.begin(), m_saveOps.end(), "remove_highlight") != m_saveOps.end();
     m_canOcr = m_plugin.can("ocr");
     m_hasText = info.hasText;
     m_pages.assign(static_cast<std::size_t>(std::max(1, info.pages)), Page{});
@@ -155,6 +157,7 @@ void DocumentView::applyOpenInfo(const DocumentSession::OpenInfo& info) {
                    {{{}, tr("Recognise Text"), [this] { ocrAll(); }, true}});
     notifyActions();
     invalidateLayout();
+    if (m_canRemove) fetchFileHighlights();
     if (onLoaded) onLoaded();
 }
 
@@ -332,7 +335,7 @@ void DocumentView::arrangeContent(const Rect& content) {
 
 void DocumentView::fetchPage(int i) {
     Page& pg = m_pages[static_cast<std::size_t>(i)];
-    if (pg.inflight || pg.failed || !m_session) return;
+    if (pg.inflight || pg.failed || !m_session || m_applying) return;  // while the helper rewrites its copy, ask again afterwards
     const Xf x = xf(i);
     float scale = m_zoom * m_devScale;
     if (!m_isPdf) scale = std::min(scale, 1.0f);
@@ -348,7 +351,7 @@ void DocumentView::fetchPage(int i) {
     req.set("max_pixels", 24e6);
     const int key = (x.rot / 90) | (x.fh ? 4 : 0) | (x.fv ? 8 : 0);
     std::weak_ptr<Widget> weak = weak_from_this();
-    std::thread([this, weak, session = m_session, req, i, scale, key, gen = m_generation] {
+    std::thread([this, weak, session = m_session, req, i, scale, key, gen = m_generation, viewGen = m_viewGen] {
         const json::Value r = session->call(req);
         std::shared_ptr<ImageData> img;
         if (r["ok"].boolean()) {
@@ -358,10 +361,11 @@ void DocumentView::fetchPage(int i) {
             if (std::getenv("FILES_VIEWER_DEBUG")) std::fprintf(stderr, "render page %d scale %.2f: ok=%d img=%d err=%s\n", req["page"].integer(), scale, r["ok"].boolean(), img != nullptr, r["error"].str().c_str());
             std::remove(r["file"].str().c_str());
         } else if (std::getenv("FILES_VIEWER_DEBUG")) std::fprintf(stderr, "render failed: %s\n", r["error"].str().c_str());
-        App::current().post([this, weak, img, i, scale, key, gen] {
+        App::current().post([this, weak, img, i, scale, key, gen, viewGen] {
             if (!weak.lock() || gen != m_generation || i >= static_cast<int>(m_pages.size())) return;
             Page& pg = m_pages[static_cast<std::size_t>(i)];
             pg.inflight = false;
+            if (viewGen != m_viewGen) { invalidate(); return; }  // drawn before a highlight was removed: render again
             if (img) { pg.img = img; pg.imgScale = scale; pg.imgKey = key; }
             else pg.failed = true;
             invalidate();
@@ -430,6 +434,7 @@ void DocumentView::draw(Painter& p) {
     const auto& c = t.colors;
     const Rect vp = viewport();
     m_buttons.clear();
+    m_tips.clear();
     p.fillRect(m_slides ? frame() : vp, m_slides ? Color::black() : c.contentBackground);
     p.pushClip(m_slides ? frame() : vp);
     if (m_loading) {
@@ -496,8 +501,31 @@ void DocumentView::drawPage(Painter& p, int i, const Rect& r) {
         paintRects(pg.text.rectsFor(m_matches[k].first, m_matches[k].last), static_cast<int>(k) == m_matchIndex ? Color::hex(0xff9f0a, 0.55f) : Color::hex(0xffd60a, 0.40f), true);
     }
     if (m_selPage == i && pg.text.hasSelection()) paintRects(pg.text.selectionRects(), theme().colors.accent.multipliedAlpha(0.35f), true);
+    drawHighlightSelection(p, i, r);
     if (pg.ocrRunning) drawOcrEffect(p, r, pg);
     if (m_cropping && i == 0) {}
+}
+
+// The outline of the selected highlight, and of the one the eraser is over (red). File highlights are part of the page
+// picture (the helper renders them), so an outline is all there is to draw for them.
+void DocumentView::drawHighlightSelection(Painter& p, int i, const Rect& r) {
+    if (m_mode != Mode::Viewer || !m_canEdit) return;
+    const Xf x = xf(i);
+    auto outline = [&](const HlRef& ref, const Color& col) {
+        for (const auto& nr : highlightRects(ref)) {
+            const NormRect v = viewRect(x, nr);
+            const Rect rr{r.x + v.x * r.width, r.y + v.y * r.height, v.w * r.width, v.h * r.height};
+            p.strokeRoundedRect(rr.outset(1.5f), 3.0f, col, 2.0f);
+        }
+    };
+    if (m_hlSel.valid() && m_hlSel.page == i) outline(m_hlSel, theme().colors.accent);
+    if (m_eraser && !m_slides) {
+        const Hit h = hitAt(m_pointer);
+        if (h.page == i && h.inside) {
+            const HlRef under = highlightAt(i, h.u, h.v);
+            if (under.valid()) outline(under, theme().colors.red);
+        }
+    }
 }
 
 // The "recognising" light: a soft multi-colour glow on the edge and one band sweeping down the page. A handful of
@@ -547,6 +575,7 @@ void DocumentView::drawChrome(Painter& p) {
         const Rect pill{vp.center().x - w * 0.5f, vp.bottom() - 34, w, 22};
         p.fillRoundedRect(pill, 11.0f, Color::black(0.6f));
         p.drawText(s, pill, f, Color::white(), TextAlign::Center);
+        tipRegion(pill, tipText(Tip::GoToPage));
         if (m_mode == Mode::Viewer) m_buttons.push_back({pill, "goto", [this] {
             m_gotoOpen = true;
             m_gotoField->setHidden(false);
@@ -565,6 +594,7 @@ void DocumentView::drawChrome(Painter& p) {
         p.fillRoundedRect(pill, 13.0f, Color::black(hot ? 0.75f : 0.6f));
         p.drawIcon(Icon::Sparkles, {pill.x + 9, pill.y + 6, 14, 14}, Color::white());
         p.drawText(s, {pill.x + 28, pill.y, pill.width - 34, pill.height}, f, Color::white());
+        tipRegion(pill, tipText(Tip::Recognise));
         m_buttons.push_back({pill, "ocr", [this] { runOcr(currentPage()); }});
     }
     if (m_cropping) drawCrop(p);
@@ -629,39 +659,53 @@ void DocumentView::clearBanner() {
 // --- actions --------------------------------------------------------------------------------------------------
 
 bool DocumentView::hasUnsavedChanges() const {
-    for (const auto& p : m_pages)
+    for (const auto& p : m_pages) {
         if (!p.highlights.empty()) return true;
+        for (const auto& f : p.fileHl) if (f.removed) return true;
+    }
     return false;
 }
 
 
 std::vector<DocAction> DocumentView::actions() const {
     std::vector<DocAction> a;
-    auto add = [&](const char* id, const std::string& label, Icon icon, const char* group, bool enabled = true, bool toggled = false) {
-        a.push_back({id, label, label, group, icon, enabled, toggled});
+    auto add = [&](const char* id, const std::string& label, Tip tip, Icon icon, const char* group, bool enabled = true, bool toggled = false) {
+        a.push_back({id, label, tipText(tip), group, icon, enabled, toggled});
     };
+    auto glyph = [&](Glyph g, const std::string& color = {}) { a.back().glyph = g; a.back().glyphColor = color; };
     const bool ready = !m_loading && !m_failed;
-    add("zoom-out", tr("Zoom Out") + "  Ctrl+-", Icon::ZoomOut, "view", ready);
-    add("zoom-in", tr("Zoom In") + "  Ctrl++", Icon::ZoomIn, "view", ready);
-    add("fit", tr("Fit"), Icon::Expand, "view", ready);
-    add("rotate-right", tr("Rotate") + "  Ctrl+R  (" + tr("Left") + ": Ctrl+L)", Icon::Repeat, "view", ready);
-    if (!m_isPdf) add("flip", tr("Flip Horizontally"), Icon::ChevronUpDown, "view", ready);
-    if (m_plugin.can("text") || m_canOcr) add("search", tr("Search") + "  Ctrl+F", Icon::Magnifier, "tools", ready, m_searchOpen);
-    if (m_canOcr) add("ocr", tr("Recognise Text"), Icon::Sparkles, "tools", ready);
-    if (m_isPdf && m_canEdit) {
-        add("highlight", tr("Highlight"), Icon::Pencil, "tools", ready, m_highlightTool);
-        add("highlight-color", tr("Highlight Colour"), Icon::ChevronDown, "tools", ready);
+    add("zoom-out", tr("Zoom Out"), Tip::ZoomOut, Icon::ZoomOut, "view", ready);
+    add("zoom-in", tr("Zoom In"), Tip::ZoomIn, Icon::ZoomIn, "view", ready);
+    add("fit", tr("Fit"), Tip::Fit, Icon::Expand, "view", ready);
+    add("rotate-right", tr("Rotate"), Tip::Rotate, Icon::Repeat, "view", ready);
+    glyph(Glyph::RotateRight);
+    if (m_isPdf) {
+        add("prev-page", tr("Previous Page"), Tip::PrevPage, Icon::ChevronUp, "view", ready && m_pages.size() > 1 && currentPage() > 0);
+        add("next-page", tr("Next Page"), Tip::NextPage, Icon::ChevronDown, "view", ready && currentPage() + 1 < static_cast<int>(m_pages.size()));
     }
-    if (!m_isPdf && m_canEdit) add("crop", tr("Crop"), Icon::Square, "tools", ready, m_cropping);
-    add("info", tr("Information"), Icon::Info, "tools", ready, m_infoOpen);
-    if (m_isPdf) add("slideshow", tr("Slide Show") + "  F5", Icon::Play, "tools", ready);
-    if (m_isPdf && m_plugin.can("print")) add("print", tr("Print") + "  Ctrl+P", Icon::Printer, "file", ready);
+    if (!m_isPdf) { add("flip", tr("Flip Horizontally"), Tip::Flip, Icon::ChevronUpDown, "view", ready); glyph(Glyph::Flip); }
+    if (m_plugin.can("text") || m_canOcr) add("search", tr("Search"), m_isPdf ? Tip::Search : Tip::SearchRecognised, Icon::Magnifier, "tools", ready, m_searchOpen);
+    if (m_canOcr) add("ocr", tr("Recognise Text"), Tip::Recognise, Icon::Sparkles, "tools", ready);
+    if (m_isPdf && m_canEdit) {
+        add("highlight", tr("Highlight"), Tip::Highlight, Icon::Pencil, "tools", ready, m_highlightTool);
+        add("highlight-color", tr("Highlight Colour"), Tip::HighlightColour, Icon::ChevronDown, "tools", ready);
+        glyph(Glyph::ColorDot, kColors[static_cast<std::size_t>(m_colorIndex)].hex);
+        add("highlight-remove", tr("Remove Highlight"), Tip::RemoveHighlight, Icon::Trash, "tools", ready && m_canRemove && highlightCount() > 0, m_eraser);
+        glyph(Glyph::Eraser);
+    }
+    if (!m_isPdf && m_canEdit) add("crop", tr("Crop"), Tip::Crop, Icon::Crop, "tools", ready, m_cropping);
+    add("info", tr("Information"), Tip::Info, Icon::Info, "tools", ready, m_infoOpen);
+    if (m_isPdf) add("slideshow", tr("Slide Show"), Tip::SlideShow, Icon::Play, "tools", ready);
+    if (m_isPdf && m_plugin.can("print")) add("print", tr("Print"), Tip::Print, Icon::Printer, "file", ready);
     if (m_canEdit) {
         bool dirty = hasUnsavedChanges();
         for (const auto& p : m_pages) dirty = dirty || p.rot != 0;
         dirty = dirty || m_flipH || m_flipV;
-        add("save", tr("Save") + "  Ctrl+S", Icon::ArrowDownCircle, "file", ready && dirty);
-        add("undo", tr("Undo") + "  Ctrl+Z", Icon::Backward, "file", ready && !m_undo.empty());
+        add("save", tr("Save"), Tip::Save, Icon::ArrowDownCircle, "file", ready && dirty);
+        add("undo", tr("Undo"), Tip::Undo, Icon::Backward, "file", ready && !m_undo.empty());
+        glyph(Glyph::Undo);
+        add("redo", tr("Redo"), Tip::Redo, Icon::Forward, "file", ready && !m_redo.empty());
+        glyph(Glyph::Redo);
     }
     return a;
 }
@@ -673,24 +717,32 @@ void DocumentView::perform(const std::string& id, Widget* anchor) {
     else if (id == "fit") showFitMenu(anchor);
     else if (id == "rotate-left") rotatePage(-90);
     else if (id == "rotate-right") rotatePage(90);
+    else if (id == "prev-page") goToPage(currentPage() - 1);
+    else if (id == "next-page") goToPage(currentPage() + 1);
     else if (id == "flip") flip(true);
     else if (id == "search") toggleSearch();
     else if (id == "ocr") runOcr(currentPage());
     else if (id == "highlight") { m_highlightTool = !m_highlightTool; if (m_highlightTool) addHighlightFromSelection(); notifyActions(); invalidate(); }
     else if (id == "highlight-color") showHighlightColors(anchor);
+    else if (id == "highlight-remove") {
+        if (m_eraser) setEraser(false);
+        else if (m_hlSel.valid() || !highlightsUnderSelection().empty()) removeSelectedHighlights();
+        else showRemoveMenu(anchor);
+    }
     else if (id == "crop") { if (m_cropping) { m_cropping = false; clearBanner(); } else startCrop(); notifyActions(); }
     else if (id == "info") { m_infoOpen = !m_infoOpen; notifyActions(); invalidate(); }
     else if (id == "slideshow") startSlideshow();
     else if (id == "print") printDialog();
     else if (id == "save") save(false);
     else if (id == "undo") undo();
+    else if (id == "redo") redo();
 }
 
 void DocumentView::showFitMenu(Widget* anchor) {
     auto menu = std::make_shared<MenuView>(std::vector<MenuItem>{
-        MenuItem(tr("Fit Width"), [this] { m_fit = Fit::Width; invalidateLayout(); }).setChecked(m_fit == Fit::Width),
-        MenuItem(tr("Fit Height"), [this] { m_fit = Fit::Height; invalidateLayout(); }).setChecked(m_fit == Fit::Height),
-        MenuItem(tr("Fit Page"), [this] { m_fit = Fit::Page; invalidateLayout(); }).setChecked(m_fit == Fit::Page),
+        MenuItem(tr("Fit Width"), [this] { m_fit = Fit::Width; invalidateLayout(); }).setChecked(m_fit == Fit::Width).withShortcut("Ctrl+2"),
+        MenuItem(tr("Fit Height"), [this] { m_fit = Fit::Height; invalidateLayout(); }).setChecked(m_fit == Fit::Height).withShortcut("Ctrl+3"),
+        MenuItem(tr("Fit Page"), [this] { m_fit = Fit::Page; invalidateLayout(); }).setChecked(m_fit == Fit::Page).withShortcut("Ctrl+1"),
         MenuItem(tr("Actual Size"), [this] { m_fit = Fit::Actual; invalidateLayout(); }).setChecked(m_fit == Fit::Actual).withShortcut("Ctrl+0")});
     Widget* a = anchor ? anchor : this;
     menu->showFrom(*a, PopupEdge::Below);
@@ -708,48 +760,101 @@ void DocumentView::showHighlightColors(Widget* anchor) {
     menu->showFrom(anchor ? *anchor : *this, PopupEdge::Below);
 }
 
+// --- edits: one stack for everything that changes the document before it is saved ----------------------------------
+
+void DocumentView::pushEdit(Edit e) {
+    m_undo.push_back(std::move(e));
+    m_redo.clear();
+    if (m_undo.size() > 500) m_undo.erase(m_undo.begin());
+}
+
+void DocumentView::applyEdit(const Edit& e, bool forward) {
+    auto geometry = [&](Page& pg) {
+        pg.img.reset();
+        pg.imgKey = -1;
+        applyFit();
+        relayout();
+    };
+    switch (e.kind) {
+        case Edit::Kind::Group:
+            if (forward) for (const auto& c : e.group) applyEdit(c, true);
+            else for (auto it = e.group.rbegin(); it != e.group.rend(); ++it) applyEdit(*it, false);
+            break;
+        case Edit::Kind::AddHighlight:
+        case Edit::Kind::RemovePending: {
+            Page& pg = m_pages[static_cast<std::size_t>(e.page)];
+            const bool add = (e.kind == Edit::Kind::AddHighlight) == forward;
+            if (add) {
+                pg.highlights.insert(pg.highlights.begin() + std::min<std::ptrdiff_t>(e.pos, static_cast<std::ptrdiff_t>(pg.highlights.size())), e.hl);
+            } else {
+                pg.highlights.erase(std::remove_if(pg.highlights.begin(), pg.highlights.end(), [&](const Highlight& h) { return h.uid == e.hl.uid; }), pg.highlights.end());
+                if (m_hlSel.valid() && !m_hlSel.file && m_hlSel.id == e.hl.uid) m_hlSel = {};
+            }
+            break;
+        }
+        case Edit::Kind::RemoveFile: {
+            Page& pg = m_pages[static_cast<std::size_t>(e.page)];
+            for (auto& f : pg.fileHl) if (f.index == e.id) f.removed = forward;
+            if (forward && m_hlSel.valid() && m_hlSel.file && m_hlSel.page == e.page && m_hlSel.id == e.id) m_hlSel = {};
+            m_syncWanted = true;
+            break;
+        }
+        case Edit::Kind::Rotate: {
+            Page& pg = m_pages[static_cast<std::size_t>(e.page)];
+            pg.rot = ((pg.rot + (forward ? e.degrees : -e.degrees)) % 360 + 360) % 360;
+            if (!m_isPdf) { for (auto& p : m_pages) { p.img.reset(); p.imgKey = -1; } m_cropping = false; applyFit(); relayout(); }
+            else geometry(pg);
+            break;
+        }
+        case Edit::Kind::Flip:
+            if (e.horizontal) m_flipH = !m_flipH; else m_flipV = !m_flipV;
+            if (!m_pages.empty()) { m_pages[0].img.reset(); m_pages[0].imgKey = -1; }
+            break;
+    }
+}
+
+void DocumentView::undo() {
+    if (m_undo.empty()) return;
+    Edit e = std::move(m_undo.back());
+    m_undo.pop_back();
+    applyEdit(e, false);
+    m_redo.push_back(std::move(e));
+    if (m_syncWanted) syncViewEdits();
+    notifyActions();
+    invalidateLayout();
+}
+
+void DocumentView::redo() {
+    if (m_redo.empty()) return;
+    Edit e = std::move(m_redo.back());
+    m_redo.pop_back();
+    applyEdit(e, true);
+    m_undo.push_back(std::move(e));
+    if (m_syncWanted) syncViewEdits();
+    notifyActions();
+    invalidateLayout();
+}
+
 void DocumentView::rotatePage(int dir) {
     if (m_pages.empty()) return;
-    const int i = m_isPdf ? currentPage() : 0;
-    Page& pg = m_pages[static_cast<std::size_t>(i)];
-    pg.rot = ((pg.rot + dir) % 360 + 360) % 360;
-    m_undo.push_back("rot:" + std::to_string(i) + ":" + std::to_string(-dir));
-    for (auto& p : m_pages) if (!m_isPdf) { p.img.reset(); p.imgKey = -1; } else if (&p == &pg) { p.img.reset(); p.imgKey = -1; }
-    if (!m_isPdf) m_cropping = false;
-    applyFit();
-    relayout();
+    Edit e;
+    e.kind = Edit::Kind::Rotate;
+    e.page = m_isPdf ? currentPage() : 0;
+    e.degrees = dir;
+    applyEdit(e, true);
+    pushEdit(std::move(e));
     notifyActions();
     invalidateLayout();
 }
 
 void DocumentView::flip(bool horizontal) {
-    if (horizontal) m_flipH = !m_flipH; else m_flipV = !m_flipV;
-    m_undo.push_back(horizontal ? "flip:h" : "flip:v");
-    if (!m_pages.empty()) { m_pages[0].img.reset(); m_pages[0].imgKey = -1; }
+    Edit e;
+    e.kind = Edit::Kind::Flip;
+    e.horizontal = horizontal;
+    applyEdit(e, true);
+    pushEdit(std::move(e));
     notifyActions();
     invalidate();
-}
-
-void DocumentView::undo() {
-    if (m_undo.empty()) return;
-    const std::string s = m_undo.back();
-    m_undo.pop_back();
-    if (s.rfind("hl:", 0) == 0) {
-        auto& pg = m_pages[static_cast<std::size_t>(std::atoi(s.c_str() + 3))];
-        if (!pg.highlights.empty()) pg.highlights.pop_back();
-    } else if (s.rfind("rot:", 0) == 0) {
-        const auto colon = s.find(':', 4);
-        const int i = std::atoi(s.c_str() + 4), d = std::atoi(s.c_str() + colon + 1);
-        auto& pg = m_pages[static_cast<std::size_t>(i)];
-        pg.rot = ((pg.rot + d) % 360 + 360) % 360;
-        pg.img.reset();
-        pg.imgKey = -1;
-        applyFit();
-        relayout();
-    } else if (s == "flip:h") { m_flipH = !m_flipH; m_pages[0].img.reset(); m_pages[0].imgKey = -1; }
-    else if (s == "flip:v") { m_flipV = !m_flipV; m_pages[0].img.reset(); m_pages[0].imgKey = -1; }
-    notifyActions();
-    invalidateLayout();
 }
 
 void DocumentView::copySelection() {
@@ -762,15 +867,235 @@ void DocumentView::addHighlightFromSelection() {
     if (!m_canEdit || !m_isPdf || m_selPage < 0) return;
     Page& pg = m_pages[static_cast<std::size_t>(m_selPage)];
     if (!pg.text.hasSelection()) return;
-    Highlight h;
-    h.rects = pg.text.selectionRects();
-    h.text = pg.text.selectedText();
-    h.color = kColors[m_colorIndex].hex;
-    pg.highlights.push_back(std::move(h));
-    m_undo.push_back("hl:" + std::to_string(m_selPage));
+    Edit e;
+    e.kind = Edit::Kind::AddHighlight;
+    e.page = m_selPage;
+    e.pos = static_cast<int>(pg.highlights.size());
+    e.hl.rects = pg.text.selectionRects();
+    e.hl.text = pg.text.selectedText();
+    e.hl.color = kColors[m_colorIndex].hex;
+    e.hl.uid = m_nextUid++;
+    applyEdit(e, true);
+    pushEdit(std::move(e));
     pg.text.clearSelection();
     notifyActions();
     invalidate();
+}
+
+// --- removing highlights ---------------------------------------------------------------------------------------------
+// The ones just made (pending) and the ones the file already has (made by any reader). Removing is an edit like any
+// other: it is undone with Ctrl+Z, and only Save changes the file. File highlights are part of the page picture, so the
+// helper keeps a copy of the PDF without the removed ones and the page is rendered again from it.
+
+bool DocumentView::canRemoveHighlights() const { return m_canRemove && m_canEdit; }
+
+int DocumentView::highlightCount(int page) const {
+    int n = 0;
+    for (std::size_t i = 0; i < m_pages.size(); ++i) {
+        if (page >= 0 && static_cast<int>(i) != page) continue;
+        n += static_cast<int>(m_pages[i].highlights.size());
+        for (const auto& f : m_pages[i].fileHl) n += f.removed ? 0 : 1;
+    }
+    return n;
+}
+
+DocumentView::HlRef DocumentView::highlightAt(int page, float u, float v) const {
+    if (page < 0 || page >= static_cast<int>(m_pages.size())) return {};
+    const Page& pg = m_pages[static_cast<std::size_t>(page)];
+    for (auto it = pg.highlights.rbegin(); it != pg.highlights.rend(); ++it)  // the one drawn last is on top
+        for (const auto& r : it->rects) if (r.contains(u, v)) return {page, false, it->uid};
+    for (auto it = pg.fileHl.rbegin(); it != pg.fileHl.rend(); ++it)
+        if (!it->removed) for (const auto& r : it->rects) if (r.contains(u, v)) return {page, true, it->index};
+    return {};
+}
+
+std::vector<NormRect> DocumentView::highlightRects(const HlRef& ref) const {
+    if (!ref.valid() || ref.page >= static_cast<int>(m_pages.size())) return {};
+    const Page& pg = m_pages[static_cast<std::size_t>(ref.page)];
+    if (!ref.file) { for (const auto& h : pg.highlights) if (h.uid == ref.id) return h.rects; }
+    else { for (const auto& f : pg.fileHl) if (f.index == ref.id && !f.removed) return f.rects; }
+    return {};
+}
+
+std::vector<DocumentView::HlRef> DocumentView::highlightsUnderSelection() const {
+    std::vector<HlRef> out;
+    if (m_selPage < 0 || m_selPage >= static_cast<int>(m_pages.size())) return out;
+    const Page& pg = m_pages[static_cast<std::size_t>(m_selPage)];
+    if (!pg.text.hasSelection()) return out;
+    const auto sel = pg.text.selectionRects();
+    auto hits = [&](const std::vector<NormRect>& rects) {
+        for (const auto& a : rects)
+            for (const auto& b : sel) {
+                const float w = std::min(a.x + a.w, b.x + b.w) - std::max(a.x, b.x), h = std::min(a.y + a.h, b.y + b.h) - std::max(a.y, b.y);
+                if (w > 0.002f && h > 0.2f * std::min(a.h, b.h)) return true;
+            }
+        return false;
+    };
+    for (const auto& h : pg.highlights) if (hits(h.rects)) out.push_back({m_selPage, false, h.uid});
+    for (const auto& f : pg.fileHl) if (!f.removed && hits(f.rects)) out.push_back({m_selPage, true, f.index});
+    return out;
+}
+
+bool DocumentView::removeHighlight(const HlRef& ref, std::vector<Edit>* into) {
+    if (!ref.valid() || ref.page >= static_cast<int>(m_pages.size())) return false;
+    Page& pg = m_pages[static_cast<std::size_t>(ref.page)];
+    Edit e;
+    e.page = ref.page;
+    if (!ref.file) {
+        int pos = -1;
+        for (std::size_t k = 0; k < pg.highlights.size(); ++k) if (pg.highlights[k].uid == ref.id) pos = static_cast<int>(k);
+        if (pos < 0) return false;
+        e.kind = Edit::Kind::RemovePending;
+        e.pos = pos;
+        e.hl = pg.highlights[static_cast<std::size_t>(pos)];
+    } else {
+        bool found = false;
+        for (const auto& f : pg.fileHl) if (f.index == ref.id && !f.removed) found = true;
+        if (!found) return false;
+        e.kind = Edit::Kind::RemoveFile;
+        e.id = ref.id;
+    }
+    applyEdit(e, true);
+    if (into) into->push_back(std::move(e)); else pushEdit(std::move(e));
+    return true;
+}
+
+void DocumentView::removeSelectedHighlights() {
+    std::vector<HlRef> targets;
+    if (m_hlSel.valid()) targets.push_back(m_hlSel);
+    else targets = highlightsUnderSelection();
+    std::vector<Edit> done;
+    for (const auto& t : targets) removeHighlight(t, &done);
+    if (done.empty()) return;
+    if (done.size() == 1) pushEdit(std::move(done.front()));
+    else { Edit g; g.kind = Edit::Kind::Group; g.group = std::move(done); pushEdit(std::move(g)); }
+    m_hlSel = {};
+    if (m_selPage >= 0) m_pages[static_cast<std::size_t>(m_selPage)].text.clearSelection();
+    if (m_syncWanted) syncViewEdits();
+    notifyActions();
+    invalidate();
+}
+
+void DocumentView::clearHighlights(int page) {
+    std::vector<Edit> done;
+    for (std::size_t i = 0; i < m_pages.size(); ++i) {
+        if (page >= 0 && static_cast<int>(i) != page) continue;
+        std::vector<HlRef> all;
+        for (const auto& h : m_pages[i].highlights) all.push_back({static_cast<int>(i), false, h.uid});
+        for (const auto& f : m_pages[i].fileHl) if (!f.removed) all.push_back({static_cast<int>(i), true, f.index});
+        for (const auto& r : all) removeHighlight(r, &done);
+    }
+    if (done.empty()) return;
+    Edit g;
+    g.kind = Edit::Kind::Group;
+    g.group = std::move(done);
+    pushEdit(std::move(g));
+    m_hlSel = {};
+    if (m_syncWanted) syncViewEdits();
+    notifyActions();
+    invalidate();
+}
+
+void DocumentView::confirmClearHighlights(int page) {
+    const int n = highlightCount(page);
+    if (n == 0) return;
+    std::string msg = page < 0 ? tr("Remove all highlights in this document (%1)?") : tr("Remove all highlights on this page (%1)?");
+    msg.replace(msg.find("%1"), 2, std::to_string(n));
+    showBanner(msg, {{{}, tr("Cancel"), [this] { clearBanner(); }}, {{}, tr("Remove"), [this, page] { clearBanner(); clearHighlights(page); }, true}});
+}
+
+void DocumentView::setEraser(bool on) {
+    m_eraser = on;
+    if (on) { m_highlightTool = false; m_hlSel = {}; }
+    if (host() && !on) host()->setCursor(CursorShape::Arrow);
+    notifyActions();
+    invalidate();
+}
+
+void DocumentView::showRemoveMenu(Widget* anchor) {
+    const int onPage = highlightCount(currentPage()), inDoc = highlightCount();
+    std::vector<MenuItem> items;
+    items.push_back(MenuItem(tr("Eraser"), [this] { setEraser(!m_eraser); }).setChecked(m_eraser).withIcon(Icon::Trash));
+    items.push_back(MenuItem::separator());
+    items.push_back(MenuItem(tr("Remove All Highlights on This Page…"), [this] { confirmClearHighlights(currentPage()); }).disabled(onPage == 0));
+    items.push_back(MenuItem(tr("Remove All Highlights in the Document…"), [this] { confirmClearHighlights(-1); }).disabled(inDoc == 0));
+    auto menu = std::make_shared<MenuView>(std::move(items));
+    menu->showFrom(anchor ? *anchor : *this, PopupEdge::Below);
+}
+
+void DocumentView::fetchFileHighlights() {
+    if (!m_session) return;
+    json::Value req = json::Value::object();
+    req.set("op", "annots");
+    std::weak_ptr<Widget> weak = weak_from_this();
+    std::thread([this, weak, session = m_session, req, gen = m_generation] {
+        const json::Value r = session->call(req);
+        std::vector<std::pair<int, std::vector<FileHighlight>>> found;
+        if (r["ok"].boolean()) {
+            for (const auto& pg : r["pages"].items()) {
+                std::vector<FileHighlight> list;
+                for (const auto& it : pg["items"].items()) {
+                    FileHighlight f;
+                    f.index = it["index"].integer();
+                    f.text = it["text"].str();
+                    f.color = it["color"].str();
+                    for (const auto& q : it["rects"].items())
+                        f.rects.push_back({static_cast<float>(q.at(0).number()), static_cast<float>(q.at(1).number()), static_cast<float>(q.at(2).number()), static_cast<float>(q.at(3).number())});
+                    if (!f.rects.empty()) list.push_back(std::move(f));
+                }
+                found.emplace_back(pg["page"].integer(), std::move(list));
+            }
+        }
+        App::current().post([this, weak, found = std::move(found), gen]() mutable {
+            if (!weak.lock() || gen != m_generation) return;
+            for (auto& [page, list] : found)
+                if (page >= 0 && page < static_cast<int>(m_pages.size())) m_pages[static_cast<std::size_t>(page)].fileHl = std::move(list);
+            notifyActions();
+            invalidate();
+        });
+    }).detach();
+}
+
+// The helper's copy of the PDF has to match what the user removed, or the page pictures would still show it. One
+// request at a time; a change while one runs asks again afterwards.
+void DocumentView::syncViewEdits() {
+    m_syncWanted = true;
+    if (!m_applying) startViewEdit();
+}
+
+void DocumentView::startViewEdit() {
+    if (!m_session) { m_syncWanted = false; return; }
+    m_syncWanted = false;
+    m_applying = true;
+    ++m_viewGen;
+    json::Value ops = json::Value::array();
+    for (std::size_t i = 0; i < m_pages.size(); ++i) {
+        for (auto& f : m_pages[i].fileHl) {
+            if (!f.removed) continue;
+            json::Value o = json::Value::object();
+            o.set("op", "remove_highlight");
+            o.set("page", static_cast<int>(i));
+            o.set("index", f.index);
+            ops.push(std::move(o));
+        }
+        // Every page with highlights in the file is drawn again: keep the old picture until the new one arrives.
+        if (!m_pages[i].fileHl.empty()) m_pages[i].imgKey = -2;
+    }
+    json::Value req = json::Value::object();
+    req.set("op", "apply");
+    req.set("ops", ops);
+    std::weak_ptr<Widget> weak = weak_from_this();
+    std::thread([this, weak, session = m_session, req, gen = m_generation] {
+        const json::Value r = session->call(req, 60000);
+        const std::string err = r["ok"].boolean() ? std::string() : r["error"].str("The changes can't be shown.");
+        App::current().post([this, weak, err, gen] {
+            if (!weak.lock() || gen != m_generation) return;
+            m_applying = false;
+            if (!err.empty()) showBanner(tr(err.c_str()), {{{}, tr("OK"), [this] { clearBanner(); }}}, true);
+            if (m_syncWanted) startViewEdit();
+            invalidate();
+        });
+    }).detach();
 }
 
 // --- search ---------------------------------------------------------------------------------------------------
@@ -978,6 +1303,13 @@ void DocumentView::buildOps(json::Value* ops, bool withCrop) {
             o.set("text", h.text);
             ops->push(o);
         }
+        for (const auto& f : m_pages[i].fileHl) {
+            if (!f.removed) continue;
+            json::Value o = op("remove_highlight");
+            o.set("page", static_cast<int>(i));
+            o.set("index", f.index);
+            ops->push(o);
+        }
         if (m_pages[i].rot) { json::Value o = op("rotate"); o.set("page", static_cast<int>(i)); o.set("degrees", m_pages[i].rot); ops->push(o); }
     }
 }
@@ -1071,6 +1403,8 @@ void DocumentView::saveFinished(bool ok, const std::string& copyPath, const std:
 void DocumentView::reopenKeepingView() {
     m_restore = {true, m_fit, m_zoom, m_physics.offset()};
     m_undo.clear();
+    m_redo.clear();
+    m_hlSel = {};
     m_flipH = m_flipV = false;
     const std::string path = m_path;
     if (m_session) std::thread([s = m_session] { s->shutdown(); }).detach();
@@ -1081,7 +1415,7 @@ void DocumentView::requestClose(std::function<void()> proceed) {
     if (!hasUnsavedChanges()) { proceed(); return; }
     showBanner(tr("Save the highlights in “%1”?").replace(tr("Save the highlights in “%1”?").find("%1"), 2, m_name),
                {{{}, tr("Cancel"), [this] { clearBanner(); }},
-                {{}, tr("Don't Save"), [this, proceed] { for (auto& p : m_pages) p.highlights.clear(); proceed(); }},
+                {{}, tr("Don't Save"), [this, proceed] { for (auto& p : m_pages) { p.highlights.clear(); for (auto& f : p.fileHl) f.removed = false; } proceed(); }},
                 {{}, tr("Save"), [this, proceed] { clearBanner(); save(false, [proceed](bool ok) { if (ok) proceed(); }); }, true}});
 }
 
@@ -1328,6 +1662,24 @@ bool DocumentView::onPointerDown(const PointerEvent& e) {
     if (m_slides) { goToPage(m_slideIndex + 1); return true; }
     if (host()) host()->setFocus(this, false);
     if (e.button == MouseButton::Right) { showContextMenu(e.position); return true; }
+    // Highlights: the eraser removes what it touches; otherwise a click on one selects it (a drag still selects text).
+    m_downHl = {};
+    if (m_eraser && m_canEdit && e.button == MouseButton::Left) {
+        m_eraseStroke.clear();
+        m_erasing = true;
+        const Hit h = hitAt(e.position);
+        if (h.page >= 0 && h.inside) removeHighlight(highlightAt(h.page, h.u, h.v), &m_eraseStroke);
+        m_panning = false;
+        if (m_syncWanted) syncViewEdits();
+        notifyActions();
+        invalidate();
+        return true;
+    }
+    if (m_hlSel.valid()) { m_hlSel = {}; notifyActions(); }
+    if (m_canEdit && !m_cropping) {
+        const Hit h = hitAt(e.position);
+        if (h.page >= 0 && h.inside) { m_downHl = highlightAt(h.page, h.u, h.v); m_downPos = e.position; }
+    }
     if (m_cropping && !m_pages.empty()) {
         const Rect pr = pageRect(0);
         const Rect cr{pr.x + m_crop.x * pr.width, pr.y + m_crop.y * pr.height, m_crop.w * pr.width, m_crop.h * pr.height};
@@ -1367,6 +1719,18 @@ bool DocumentView::onPointerDown(const PointerEvent& e) {
 
 void DocumentView::onPointerMove(const PointerEvent& e) {
     m_pointer = e.position;
+    {
+        std::string tip;
+        for (const auto& t : m_tips) if (t.first.contains(e.position)) tip = t.second;
+        if (tip != tooltip()) setTooltip(tip);
+    }
+    if (m_erasing) {
+        const Hit h = hitAt(e.position);
+        if (h.page >= 0 && h.inside && removeHighlight(highlightAt(h.page, h.u, h.v), &m_eraseStroke)) { if (m_syncWanted) syncViewEdits(); notifyActions(); }
+        invalidate();
+        return;
+    }
+    if (m_eraser) { if (host()) host()->setCursor(CursorShape::Crosshair); invalidate(); return; }
     if (m_cropDrag >= 0 && !m_pages.empty()) {
         const Rect pr = pageRect(0);
         const float dx = (e.position.x - m_cropStart.x) / pr.width, dy = (e.position.y - m_cropStart.y) / pr.height;
@@ -1419,17 +1783,33 @@ void DocumentView::onPointerMove(const PointerEvent& e) {
 }
 
 void DocumentView::onPointerUp(const PointerEvent& e) {
-    (void)e;
     m_panning = false;
     m_cropDrag = -1;
+    if (m_erasing) {
+        m_erasing = false;
+        if (!m_eraseStroke.empty()) {
+            if (m_eraseStroke.size() == 1) pushEdit(std::move(m_eraseStroke.front()));
+            else { Edit g; g.kind = Edit::Kind::Group; g.group = std::move(m_eraseStroke); pushEdit(std::move(g)); }
+            m_eraseStroke.clear();
+            notifyActions();
+        }
+        invalidate();
+        return;
+    }
+    const bool click = m_downHl.valid() && e.clickCount <= 1 && std::hypot(e.position.x - m_downPos.x, e.position.y - m_downPos.y) < 4.0f;
     if (m_selecting) {
         m_selecting = false;
-        if (m_highlightTool) addHighlightFromSelection();
+        if (click) {
+            // A click (not a drag) on a highlight selects the highlight, not the word under it.
+            if (m_selPage >= 0) m_pages[static_cast<std::size_t>(m_selPage)].text.clearSelection();
+        } else if (m_highlightTool) addHighlightFromSelection();
     }
+    if (click) { m_hlSel = m_downHl; notifyActions(); }
+    m_downHl = {};
     invalidate();
 }
 
-void DocumentView::onPointerLeave() { m_pointer = {-1, -1}; invalidate(); }
+void DocumentView::onPointerLeave() { m_pointer = {-1, -1}; setTooltip(""); invalidate(); }
 
 bool DocumentView::onScroll(const ScrollEvent& e) {
     if (m_loading || m_failed || m_slides) return true;
@@ -1463,6 +1843,8 @@ bool DocumentView::onKeyDown(const KeyEvent& e) {
         }
     }
     if (e.key == Key::Escape) {
+        if (m_eraser) { setEraser(false); return true; }
+        if (m_hlSel.valid()) { m_hlSel = {}; notifyActions(); invalidate(); return true; }
         if (m_print.open) { m_print.open = false; m_rangeField->setHidden(true); invalidateLayout(); return true; }
         if (m_cropping) { m_cropping = false; clearBanner(); notifyActions(); return true; }
         if (m_searchOpen) { toggleSearch(); return true; }
@@ -1477,16 +1859,21 @@ bool DocumentView::onKeyDown(const KeyEvent& e) {
             case Key::F: if (m_mode == Mode::Viewer) { if (!m_searchOpen) toggleSearch(); else if (host()) host()->setFocus(m_searchField.get(), true); } return true;
             case Key::P: if (m_isPdf) printDialog(); return true;
             case Key::S: perform("save"); return true;
-            case Key::Z: undo(); return true;
+            case Key::Z: if (e.shift()) redo(); else undo(); return true;
+            case Key::Y: redo(); return true;
             case Key::L: rotatePage(-90); return true;
             case Key::R: rotatePage(90); return true;
             case Key::Equals: zoomBy(1.25f); return true;
             case Key::Minus: zoomBy(0.8f); return true;
             case Key::Num0: m_fit = Fit::Actual; invalidateLayout(); return true;
+            case Key::Num1: m_fit = Fit::Page; invalidateLayout(); return true;
+            case Key::Num2: m_fit = Fit::Width; invalidateLayout(); return true;
+            case Key::Num3: m_fit = Fit::Height; invalidateLayout(); return true;
             default: break;
         }
     }
     if (e.key == Key::F5) { startSlideshow(); return true; }
+    if ((e.key == Key::Delete || e.key == Key::Backspace) && m_canRemove && m_hlSel.valid()) { removeSelectedHighlights(); return true; }
     if (m_mode == Mode::Viewer && e.key == Key::G && false) return true;
     const Vec2 o = m_physics.offset();
     const bool pagedFit = m_fit == Fit::Page && m_pages.size() > 1;
@@ -1511,6 +1898,16 @@ void DocumentView::showContextMenu(Point at) {
     if (m_isPdf && m_canEdit) {
         items.push_back(MenuItem(tr("Highlight"), [this] { addHighlightFromSelection(); }).withIcon(Icon::Pencil));
         items.back().enabled = sel;
+        if (m_canRemove) {
+            const Hit h = hitAt(at);
+            const HlRef under = h.page >= 0 && h.inside ? highlightAt(h.page, h.u, h.v) : HlRef{};
+            if (under.valid() || !highlightsUnderSelection().empty()) {
+                items.push_back(MenuItem(tr("Remove Highlight"), [this, under] {
+                    if (under.valid()) m_hlSel = under;
+                    removeSelectedHighlights();
+                }).withShortcut("Del").withIcon(Icon::Trash));
+            }
+        }
     }
     items.push_back(MenuItem(tr("Select All"), [this] {
         if (m_selPage < 0) m_selPage = currentPage();
@@ -1556,6 +1953,36 @@ void DocumentView::demoStep(const std::string& step) {
     else if (what == "highlight") addHighlightFromSelection();
     else if (what == "color") { m_colorIndex = std::clamp(std::atoi(arg.c_str()), 0, 4); }
     else if (what == "undo") undo();
+    else if (what == "redo") redo();
+    else if (what == "hlpick") {
+        // hlpick:<page>:<n>: select the n-th highlight (1-based; the file's first, then the pending ones) of a page.
+        const auto c2 = arg.find(':');
+        const int page = std::atoi(arg.c_str()) - 1, n = c2 == std::string::npos ? 1 : std::atoi(arg.c_str() + c2 + 1);
+        if (page >= 0 && page < static_cast<int>(m_pages.size())) {
+            std::vector<HlRef> all;
+            for (const auto& f : m_pages[static_cast<std::size_t>(page)].fileHl) if (!f.removed) all.push_back({page, true, f.index});
+            for (const auto& h : m_pages[static_cast<std::size_t>(page)].highlights) all.push_back({page, false, h.uid});
+            if (n >= 1 && n <= static_cast<int>(all.size())) {
+                m_hlSel = all[static_cast<std::size_t>(n - 1)];
+                goToPage(page, false);
+            }
+        }
+    }
+    else if (what == "hlremove") removeSelectedHighlights();
+    else if (what == "hlclear") clearHighlights(arg == "doc" ? -1 : std::atoi(arg.c_str()) - 1);
+    else if (what == "hlconfirm") confirmClearHighlights(arg == "doc" ? -1 : std::atoi(arg.c_str()) - 1);
+    else if (what == "removemenu") showRemoveMenu(nullptr);
+    else if (what == "eraser") setEraser(!m_eraser);
+    else if (what == "state") {
+        int pending = 0, inFile = 0, removed = 0;
+        for (const auto& pg : m_pages) {
+            pending += static_cast<int>(pg.highlights.size());
+            for (const auto& f : pg.fileHl) (f.removed ? removed : inFile)++;
+        }
+        std::fprintf(stderr, "FILES_VIEWER_STATE pending=%d file=%d removed=%d undo=%zu redo=%zu selected=%d dirty=%d applying=%d\n", pending, inFile, removed,
+                     m_undo.size(), m_redo.size(), m_hlSel.valid() ? 1 : 0, hasUnsavedChanges() ? 1 : 0, m_applying ? 1 : 0);
+    }
+    else if (what == "quit") App::current().quit(0);
     else if (what == "rotate") rotatePage(arg == "left" ? -90 : 90);
     else if (what == "ocr") runOcr(arg.empty() ? currentPage() : std::atoi(arg.c_str()) - 1);
     else if (what == "search") { if (!m_searchOpen) toggleSearch(); m_searchField->setText(arg); runSearch(arg); }

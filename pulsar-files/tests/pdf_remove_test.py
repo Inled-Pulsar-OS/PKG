@@ -66,6 +66,8 @@ r = h.rq(op="save", ops=[
     {"op": "highlight", "page": 1, "rects": line_rects(w1, 1), "color": "#ff80ab", "text": "invoice"}])
 hl = os.path.join(scratch, "hl.pdf"); os.replace(r["file"], hl)
 check(count(hl, "Highlight") == 3 and count(hl, "Link") == 1, "fixture: three highlights and one link")
+if os.environ.get("PDF_REMOVE_KEEP"):  # the viewer flow test reuses this document
+    import shutil; shutil.copy(hl, os.environ["PDF_REMOVE_KEEP"])
 h.close()
 
 # Listing what is in the file.
