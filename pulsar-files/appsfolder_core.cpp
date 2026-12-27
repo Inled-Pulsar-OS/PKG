@@ -443,7 +443,8 @@ RunResult run(const std::vector<std::string>& argv, const Config& cfg, int timeo
         std::vector<char*> args;
         for (const auto& a : argv) args.push_back(const_cast<char*>(a.c_str()));
         args.push_back(nullptr);
-        execv(program.c_str(), args.data());
+        if (cfg.binDir.empty()) execvp(program.c_str(), args.data());  // PATH lookup
+        else execv(program.c_str(), args.data());  // tests: only the fake programs
         _exit(127);
     }
     close(fds[1]);
