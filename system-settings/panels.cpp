@@ -37,6 +37,7 @@ const PanelInfo kPanels[] = {
     {"circle", "Draw to Search", "circle", kDark, 2, "draw circle search lens ocr text recognition screenshot shake find cursor google", circlePanel},
     {"displays", "Displays", "display", kBlue, 2, "monitor screen resolution refresh rate scale night light brightness orientation", displaysPanel},
     {"power", "Battery", "power", kGreen, 2, "battery energy suspend sleep power mode performance", powerPanel},
+    {"optimizer", "Performance", "optimizer", kGreen, 2, "optimizer performance speed ram memory zram swap cpu process priority nice habits governor rocket turbo flush cache", optimizerPanel},
     {"privacy", "Privacy & Security", "privacy", kDark, 2, "screen lock location camera microphone file history trash", privacyPanel},
 
     // 3. Input & Devices

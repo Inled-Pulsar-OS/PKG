@@ -5,7 +5,7 @@ Engineered for zero-lag desktop fluidity, honest habit learning, and a low
 resource regime that is held *before* saturation instead of after it.
 
 Priority model (highest first) - a strict chain, never a pile of peers:
-  0. Explicit user pins (Turbo/High/Normal/Low set from pulsaros-optimizer-gui).
+  0. Explicit user pins (Turbo/High/Normal/Low set in Settings > Performance).
   1. Essentials: GNOME Shell, Mutter, Xwayland, PipeWire/WirePlumber, the
      portals, screenshot/input/session daemons. Absolute top at every level.
   2. The window that currently has focus: always the next in line after the
@@ -193,7 +193,7 @@ USER_GUI_APPS = {
     "ptyxis", "gnome-terminal", "gnome-terminal-", "alacritty", "kitty", "ghostty", "foot", "konsole", "xterm",
     "evince", "papers", "eog", "loupe", "gimp", "inkscape", "krita", "obs", "vlc", "mpv", "totem", "celluloid",
     "org.gnome.Settings", "gnome-control-c", "gnome-control-center", "pavucontrol",
-    "pulsaros-welcome", "pulsaros-optimizer-gui", "pulsar-store",
+    "pulsaros-welcome", "pulsaros-optimizer-gui", "pulsar-store", "system-settings",
     "org.gnome.Nautil", "gnome-text-edit", "pulsaros-optimiz"
 }
 
@@ -1536,14 +1536,90 @@ def setup_zram_and_sysctl():
 # CLI helpers
 # -----------------------------------------------------------------------------
 def launch_gui():
-    gui_bin = "/usr/bin/pulsaros-optimizer-gui"
-    if os.path.exists(gui_bin):
-        os.execv(gui_bin, [gui_bin] + sys.argv[1:])
-    else:
-        script_dir = os.path.dirname(os.path.abspath(__file__))
-        local_gui = os.path.join(script_dir, "pulsaros-optimizer-gui")
-        if os.path.exists(local_gui):
-            os.execv(sys.executable, [sys.executable, local_gui] + sys.argv[1:])
+    """The optimizer lives in Settings (Performance panel); there is no separate window any more."""
+    for settings_bin in ("/usr/bin/system-settings", "/usr/bin/gnome-control-center"):
+        if os.path.exists(settings_bin):
+            os.execv(settings_bin, [settings_bin, "--panel", "optimizer"])
+    print("Settings is not installed: open it from the application menu (Performance).", file=sys.stderr)
+
+def _cli_pin(comm: str, idx_text: str):
+    """Pin a process name to a priority (0 Turbo, 1 High, 2 Normal, 3 Low). Runs as the user: it writes the
+    override to the home copy of the habit database, which the root daemon merges (refresh_overrides)."""
+    try:
+        idx = int(idx_text)
+        if idx not in (0, 1, 2, 3) or not comm:
+            raise ValueError
+    except ValueError:
+        print("usage: --pin <process-name> <0|1|2|3>", file=sys.stderr)
+        sys.exit(2)
+    for p in HABIT_DB_PATHS:
+        try:
+            d = os.path.dirname(p)
+            if not os.path.isdir(d):
+                os.makedirs(d, exist_ok=True)
+            if not os.access(d, os.W_OK):
+                continue
+            data = {}
+            if os.path.exists(p):
+                try:
+                    with open(p, "r") as f:
+                        data = json.load(f)
+                except Exception:
+                    data = {}
+            data.setdefault("habits", {})
+            data.setdefault("user_overrides", {})[comm] = idx
+            tmp = f"{p}.tmp"
+            with open(tmp, "w") as f:
+                json.dump(data, f, indent=2)
+            os.replace(tmp, p)
+            print(f"Pinned '{comm}' to priority {idx}.")
+            sys.exit(0)
+        except SystemExit:
+            raise
+        except Exception:
+            continue
+    print("Could not write the habit database.", file=sys.stderr)
+    sys.exit(1)
+
+# (nice, ionice class, ionice level) of the four choices of the priority picker
+_PIN_NICE = ((-10, 2, 0), (-5, 2, 1), (0, 2, 4), (19, 3, 0))
+
+def _cli_renice(pid_text: str, idx_text: str):
+    """Apply a priority to a running process now (needs root to go below the current nice)."""
+    try:
+        pid, idx = int(pid_text), int(idx_text)
+        if pid < 2 or idx not in (0, 1, 2, 3) or not os.path.isdir(f"/proc/{pid}"):
+            raise ValueError
+    except ValueError:
+        print("usage: --renice <pid> <0|1|2|3>", file=sys.stderr)
+        sys.exit(2)
+    nice, io_class, io_level = _PIN_NICE[idx]
+    try:
+        os.setpriority(os.PRIO_PROCESS, pid, nice)
+    except OSError as e:
+        print(f"renice failed: {e}", file=sys.stderr)
+        sys.exit(1)
+    cmd = ["ionice", "-c", str(io_class)] + (["-n", str(io_level)] if io_class != 3 else []) + ["-p", str(pid)]
+    try:
+        subprocess.run(cmd, capture_output=True, check=False)
+    except Exception:
+        pass
+    sys.exit(0)
+
+def _cli_compact_memory():
+    """Drop the page cache and compact memory (root)."""
+    try:
+        with open("/proc/sys/vm/drop_caches", "w") as f:
+            f.write("3")
+    except OSError as e:
+        print(f"could not drop caches: {e}", file=sys.stderr)
+        sys.exit(1)
+    try:
+        with open("/proc/sys/vm/compact_memory", "w") as f:
+            f.write("1")
+    except OSError:
+        pass
+    sys.exit(0)
 
 def _cli_clear_habits():
     count = len(HABIT_ENGINE.habits)
@@ -1591,6 +1667,12 @@ def main():
             _cli_clear_habits()
         elif arg in ["--forget-habit"] and len(sys.argv) > 2:
             _cli_forget_habit(sys.argv[2])
+        elif arg == "--pin" and len(sys.argv) > 3:
+            _cli_pin(sys.argv[2], sys.argv[3])
+        elif arg == "--renice" and len(sys.argv) > 3:
+            _cli_renice(sys.argv[2], sys.argv[3])
+        elif arg == "--compact-memory":
+            _cli_compact_memory()
         elif arg in ["--start"]:
             subprocess.run(["systemctl", "start", "pulsaros-optimizer.service"])
             sys.exit(0)

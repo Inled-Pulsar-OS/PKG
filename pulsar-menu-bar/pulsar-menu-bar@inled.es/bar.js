@@ -2826,7 +2826,7 @@ class MenuBarIcons {
             'emblem-system-symbolic');
         optSettings.connect('activate', () => {
             try {
-                GLib.spawn_command_line_async('pulsaros-optimizer-gui');
+                GLib.spawn_command_line_async('system-settings --panel optimizer');
             } catch (e) {
                 console.warn(`pulsar-bar: launch optimizer gui failed: ${e}`);
             }

@@ -182,10 +182,12 @@ pub fn set_optimizer_state(enable: bool) -> Result<(), String> {
 }
 
 pub fn launch_optimizer_gui() -> Result<(), String> {
-    Command::new("pulsaros-optimizer-gui")
+    // The optimizer lives in Settings (Performance panel).
+    Command::new("system-settings")
+        .args(["--panel", "optimizer"])
         .spawn()
         .map(|_| ())
-        .map_err(|e| format!("Failed to launch pulsaros-optimizer-gui: {}", e))
+        .map_err(|e| format!("Failed to open Settings (Performance): {}", e))
 }
 
 fn apply_blur_settings() -> Result<(), String> {
