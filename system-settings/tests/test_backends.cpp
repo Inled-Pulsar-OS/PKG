@@ -8,6 +8,9 @@
 #include <sstream>
 #include <string>
 
+#include <clocale>
+
+#include "adblock_model.hpp"
 #include "optimizer_model.hpp"
 
 static int g_failures = 0;
@@ -89,8 +92,78 @@ static void testOptimizer() {
     CHECK(opt::visibleProcesses(fake, "2").size() >= 1);  // pid match
 }
 
+static void testAdblock() {
+    // Real `pulsaros-hblock overview` output (captured from the isolated test root), numbers > 2^31 included.
+    const std::string ovJson = slurp(std::string(SS_SOURCE_DIR) + "/tests/data/hblock-overview.json");
+    auto ov = adb::parseOverview(ovJson);
+    CHECK(ov.valid && ov.installed && ov.enabled && ov.blocked == 4);
+    CHECK(ov.stateUpdated == 1798377478 && ov.hostsMtime == 1798377478 && ov.hasState);
+    CHECK(ov.topLists.size() == 1 && ov.topLists[0].name == "local test list" && ov.topLists[0].count == 2);
+    CHECK(!adb::parseOverview("not json").valid);
+
+    auto cfg = adb::parseConfig(slurp(std::string(SS_SOURCE_DIR) + "/tests/data/hblock-config.json"));
+    CHECK(cfg.lists.size() == 3);
+    CHECK(cfg.lists[0].builtin && !cfg.lists[0].enabled && cfg.lists[0].status.known && cfg.lists[0].status.count == 1234);
+    CHECK(!cfg.lists[1].status.ok && cfg.lists[1].status.error == "http_404" && cfg.lists[1].status.stale);
+    CHECK(cfg.lists[2].name == "mine \"quoted\"" && !cfg.lists[2].builtin && !cfg.lists[2].status.known);
+    CHECK(cfg.allow.size() == 1 && cfg.deny.size() == 1);
+
+    // The JSON sent to the helper round-trips through our own parser and escapes what needs escaping.
+    auto back = adb::parseConfig(adb::configJson(cfg));
+    CHECK(back.lists.size() == 3 && back.lists[2].name == cfg.lists[2].name && back.allow == cfg.allow && back.deny == cfg.deny);
+    CHECK(adb::changeCount(cfg, cfg) == 0);
+    auto edited = cfg;
+    edited.lists[0].enabled = true;                 // 1 switched
+    edited.lists.pop_back();                        // 1 removed
+    edited.lists.push_back({"http://x.example/l", "x", true, false, {}});  // 1 added
+    edited.deny.push_back("ads.example.com");       // 1 rule
+    CHECK(adb::changeCount(cfg, edited) == 4);
+
+    std::string code;
+    CHECK(adb::validateDomain(" Ads.Example.COM. ", code) == "ads.example.com" && code.empty());
+    CHECK(adb::validateDomain("", code).empty() && code == "domain_empty");
+    CHECK(adb::validateDomain("http://a.com", code).empty() && code == "domain_invalid");
+    CHECK(adb::validateDomain("*.a.com", code).empty() && code == "domain_invalid");
+    CHECK(adb::validateDomain("localhost", code).empty());
+    CHECK(adb::checkUrlShape("").size() && adb::checkUrlShape("a b") == "url_space" && adb::checkUrlShape("http://a.b/c").empty());
+
+    // Helper answers: progress lines first, the verdict is the last JSON object.
+    auto act = adb::parseAction("working...\n{\"ok\": true, \"code\": \"ok\", \"data\": {\"total\": 12, \"lists\": 3, \"failed\": 1, \"updated\": true}}\n");
+    CHECK(act.ok && act.total == 12 && act.lists == 3 && act.failed == 1 && act.updated);
+    auto bad = adb::parseAction("{\"ok\": false, \"code\": \"validation\", \"data\": {\"errors\": [{\"where\":\"lists\",\"value\":\"x\",\"code\":\"url_scheme\"}]}}");
+    CHECK(!bad.ok && bad.code == "validation" && bad.rawErrors == "url_scheme");
+    CHECK(!adb::parseAction("garbage").ok);
+
+    auto chk = adb::parseCheck(R"({"ok": true, "domain": "a.com", "enabled": true, "blocked": true, "lists": [{"name":"L","enabled":true}], "allowed": false, "denied": true, "cache_available": true})");
+    CHECK(chk.ok && chk.blocked && chk.denied && chk.lists.size() == 1);
+    CHECK(adb::parsePreview(R"({"ok": false, "error": "format_adblock"})").error == "format_adblock");
+    CHECK(adb::errorText("http_503").find("503") != std::string::npos);
+    CHECK(adb::ago(10) == "just now" && adb::ago(300) == "5 min ago" && adb::ago(7200) == "2 h ago" && adb::ago(172800) == "2 d ago");
+}
+
+// Backends print JSON with plain dots; Settings runs in the user's locale. Parsing must not depend on it.
+static void testLocaleIndependence() {
+    const char* candidates[] = {"es_ES.UTF-8", "de_DE.UTF-8", "fr_FR.UTF-8"};
+    const char* got = nullptr;
+    for (auto c : candidates)
+        if (std::setlocale(LC_ALL, c)) {
+            got = c;
+            break;
+        }
+    if (!got) {
+        std::puts("locale test skipped: no comma-decimal locale installed");
+        return;
+    }
+    auto db = opt::mergeHabitDbs({{1, R"({"habits":{"a":{"habit_score":0.66,"focus_seconds":7200.5,"focus_count":3}}})"}});
+    CHECK(db.habits.size() == 1 && db.habits[0].score > 0.65 && db.habits[0].focusSeconds > 7200);
+    CHECK(adb::parseOverview(R"({"installed":true,"state_updated":1798377478,"hosts_mtime":1798377478})").stateUpdated == 1798377478);
+    std::setlocale(LC_ALL, "C");
+}
+
 int main() {
     testOptimizer();
+    testAdblock();
+    testLocaleIndependence();
     if (g_failures) return 1;
     std::puts("backend tests: ok");
     return 0;

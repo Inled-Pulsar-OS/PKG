@@ -11,7 +11,6 @@ cd "$SRC_DIR"
 mkdir -p "$STAGE_DIR/usr/bin" \
          "$STAGE_DIR/usr/lib/pulsaros-hblock" \
          "$STAGE_DIR/usr/share/pulsaros-hblock" \
-         "$STAGE_DIR/usr/share/applications" \
          "$STAGE_DIR/usr/share/icons/hicolor/scalable/apps"
 
 # Launcher
@@ -28,8 +27,7 @@ cp -f usr/share/polkit-1/actions/*.policy "$STAGE_DIR/usr/share/polkit-1/actions
 cp -rf usr/share/pulsaros-hblock/. "$STAGE_DIR/usr/share/pulsaros-hblock/"
 chmod -R 755 "$STAGE_DIR/usr/share/pulsaros-hblock"
 
-# Desktop + icon
-cp -f usr/share/applications/*.desktop "$STAGE_DIR/usr/share/applications/"
+# Icon (the interface itself is Settings > Ad Blocker; no stand-alone launcher any more)
 cp -rf usr/share/icons/. "$STAGE_DIR/usr/share/icons/"
 
 # Clean pycache from staging

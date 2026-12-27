@@ -1,12 +1,13 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname='pulsaros-hblock'
 pkgver=1.0.1
-pkgrel=6
-pkgdesc='Visual switch, blocklists and statistics for the hblock ad-blocker'
+pkgrel=7
+pkgdesc='Backend and command line of the Pulsar OS ad blocker (the interface is Settings > Ad Blocker)'
 arch=('any')
 url='https://inled.es'
 license=('GPL3')
-depends=('hblock' 'python' 'python-gobject' 'gtk4' 'libadwaita' 'webkitgtk-6.0' 'polkit')
+depends=('hblock' 'python' 'polkit')
+optdepends=('system-settings: the Ad Blocker panel (Privacy & Security)')
 makedepends=('gettext' 'python')
 options=('!strip')
 
@@ -25,9 +26,6 @@ package() {
     mkdir -p "$pkgdir/usr/share/pulsaros-hblock"
     cp -r usr/share/pulsaros-hblock/. "$pkgdir/usr/share/pulsaros-hblock/"
     find "$pkgdir/usr/share/pulsaros-hblock" -name '__pycache__' -prune -exec rm -rf {} +
-
-    mkdir -p "$pkgdir/usr/share/applications"
-    install -Dm644 usr/share/applications/es.inled.PulsarHBlock.desktop "$pkgdir/usr/share/applications/es.inled.PulsarHBlock.desktop"
 
     mkdir -p "$pkgdir/usr/share/icons/hicolor/scalable/apps"
     install -Dm644 usr/share/icons/hicolor/scalable/apps/pulsaros-hblock.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/pulsaros-hblock.svg"

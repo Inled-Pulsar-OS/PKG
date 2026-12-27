@@ -1,3 +1,3 @@
 #!/bin/bash
-# Pulsar HBlock launcher
-exec /usr/bin/env python3 /usr/share/pulsaros-hblock/main.py "$@"
+# Pulsar HBlock: command line of the ad blocker backend (JSON). With no arguments it opens Settings > Ad Blocker.
+exec /usr/bin/env python3 /usr/share/pulsaros-hblock/hblock_cli.py "$@"

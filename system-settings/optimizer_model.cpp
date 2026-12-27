@@ -11,7 +11,7 @@
 #include <fstream>
 #include <sstream>
 
-#include <uikit/json.hpp>
+#include "json_c.hpp"
 
 namespace opt {
 
@@ -140,7 +140,7 @@ HabitDb mergeHabitDbs(const std::vector<DbFile>& files) {
     std::vector<DbFile> byTime = files;
     std::stable_sort(byTime.begin(), byTime.end(), [](const DbFile& a, const DbFile& b) { return a.mtime < b.mtime; });
     for (const auto& f : files) {
-        const auto root = uikit::json::Value::parse(f.json);
+        const auto root = ss::parseJson(f.json);
         if (root.type() != uikit::json::Value::Type::Object) continue;
         if (!haveHabits) {
             haveHabits = true;
@@ -155,7 +155,7 @@ HabitDb mergeHabitDbs(const std::vector<DbFile>& files) {
         }
     }
     for (const auto& f : byTime) {
-        const auto root = uikit::json::Value::parse(f.json);
+        const auto root = ss::parseJson(f.json);
         if (root.type() != uikit::json::Value::Type::Object) continue;
         for (const auto& [name, v] : root["user_overrides"].object()) {
             if (v.type() == uikit::json::Value::Type::Number) db.overrides[name] = std::clamp(static_cast<int>(v.number()), 0, 3);
@@ -182,7 +182,7 @@ std::vector<Habit> rankedHabits(const HabitDb& db) {
 FocusStatus focusStatus(const std::vector<std::string>& reports, double now) {
     FocusStatus st;
     for (const auto& r : reports) {
-        const auto v = uikit::json::Value::parse(r);
+        const auto v = ss::parseJson(r);
         if (v.type() != uikit::json::Value::Type::Object) continue;
         st.pid = static_cast<int>(v["pid"].number());
         st.ageSeconds = static_cast<int>(now - v["ts"].number());

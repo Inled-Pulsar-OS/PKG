@@ -1,0 +1,4 @@
+{"lists": [{"url": "https://hosts.example.org/a/list.txt", "name": "a", "enabled": false, "builtin": true, "status": {"ok": true, "count": 1234, "error": null, "stale": false, "fetched": 1798377000}},
+ {"url": "https://hosts.example.org/b/list.txt", "name": "b", "enabled": true, "builtin": true, "status": {"ok": false, "count": 99, "error": "http_404", "stale": true, "fetched": 1798300000}},
+ {"url": "http://127.0.0.1:18765/list.txt", "name": "mine \"quoted\"", "enabled": true, "builtin": false}],
+ "allow": ["allowed.example.net"], "deny": ["blocked-by-me.example.net"]}

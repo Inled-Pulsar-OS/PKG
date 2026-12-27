@@ -39,6 +39,7 @@ const PanelInfo kPanels[] = {
     {"power", "Battery", "power", kGreen, 2, "battery energy suspend sleep power mode performance", powerPanel},
     {"optimizer", "Performance", "optimizer", kGreen, 2, "optimizer performance speed ram memory zram swap cpu process priority nice habits governor rocket turbo flush cache", optimizerPanel},
     {"privacy", "Privacy & Security", "privacy", kDark, 2, "screen lock location camera microphone file history trash", privacyPanel},
+    {"adblock", "Ad Blocker", "adblock", kRed, 2, "ads advertising tracker trackers malware blocklist hblock hosts block domains privacy dns exceptions allowlist", adblockPanel},
 
     // 3. Input & Devices
     {"keyboard", "Keyboard", "keyboard", kGray, 3, "input sources layout shortcuts repeat compose", keyboardPanel},

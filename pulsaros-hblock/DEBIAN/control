@@ -1,11 +1,12 @@
 Package: pulsaros-hblock
-Version: 1.1.4
+Version: 1.2.0
 Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, gir1.2-webkit-6.0, policykit-1 | polkitd | pkexec
-Recommends: hblock
-Description: Visual switch, blocklists and statistics for the hblock ad-blocker
- Turn hblock on or off, add and manage blocklists and allow/block rules,
- update on demand and see real counts per list, from a single window.
+Depends: python3, policykit-1 | polkitd | pkexec
+Recommends: hblock, system-settings
+Description: Backend of the Pulsar OS ad blocker (hblock)
+ Command line and privileged helper that turn hblock on or off, manage
+ blocklists and allow/block rules and report real counts per list. The
+ interface is Settings > Privacy & Security > Ad Blocker (system-settings).

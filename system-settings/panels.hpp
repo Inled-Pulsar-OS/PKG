@@ -50,6 +50,7 @@ uikit::Element displaysPanel(Context& ctx);
 uikit::Element soundPanel(Context& ctx);
 uikit::Element powerPanel(Context& ctx);
 uikit::Element optimizerPanel(Context& ctx);
+uikit::Element adblockPanel(Context& ctx);
 // Desktop
 uikit::Element appearancePanel(Context& ctx);
 uikit::Element multitaskingPanel(Context& ctx);
