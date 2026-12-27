@@ -1,5 +1,5 @@
 Package: video-player
-Version: 0.2.7
+Version: 0.2.9
 Section: video
 Priority: optional
 Architecture: amd64
