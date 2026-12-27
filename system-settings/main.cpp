@@ -33,6 +33,7 @@ using namespace uikit;
 int main(int argc, char** argv) {
     std::setlocale(LC_ALL, "");
     uikit::l10n::localizeUi();
+    uikit::i18n::addDomain("system-settings");  // strings of the Performance, Firewall, Ad Blocker and Pulsar Phone panels
     // `--search "text"` and `--list-index` print results and exit, without a window.
     if (const int rc = sui::runCli(argc, argv); rc >= 0) return rc;
     App app("system-settings", UIKIT_DESKTOP_ID);
