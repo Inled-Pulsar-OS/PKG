@@ -17,10 +17,16 @@ target_link_libraries(ss_display PUBLIC uikit::uikit PkgConfig::SS_GIO)
 target_include_directories(ss_display PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_features(ss_display PUBLIC cxx_std_20)
 
+# Settings search: the matcher and the rows each panel declares (search_rows_*.cpp). No uikit dependency; compiled
+# straight into the app and the tests so the static registrars are never dropped by the linker.
+file(GLOB SS_SEARCH_ROWS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/search_rows_*.cpp)
+set(SS_SEARCH_SOURCES search.cpp ${SS_SEARCH_ROWS})
+
 uikit_app(system-settings ID es.inled.pulsar.Settings DESKTOP_FILE system-settings NO_ICON
   SOURCES main.cpp ui.cpp panels.cpp panels_desktop.cpp panels_circle.cpp panels_drivers.cpp panels_network.cpp
           panels_devices.cpp panels_input.cpp panels_system.cpp panels_kde.cpp panels_kwin.cpp panels_printing.cpp panels_optimizer.cpp panels_adblock.cpp panels_firewall.cpp
           kconfig.cpp arrangement.cpp)
+target_sources(system-settings PRIVATE search_ui.cpp ${SS_SEARCH_SOURCES})
 target_link_libraries(system-settings PRIVATE ss_display ss_backends)
 
 # The firewall's "Allow incoming connections?" window (started by the pulsaros-firewall watcher).
@@ -45,6 +51,10 @@ if(SYSTEM_SETTINGS_BUILD_TESTS)
   target_link_libraries(backend_tests PRIVATE ss_backends)
   target_compile_definitions(backend_tests PRIVATE SS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
   add_test(NAME backend_tests COMMAND backend_tests)
+  add_executable(search_tests tests/test_search.cpp ${SS_SEARCH_SOURCES})
+  target_compile_features(search_tests PRIVATE cxx_std_20)
+  target_compile_definitions(search_tests PRIVATE SS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+  add_test(NAME search_tests COMMAND search_tests)
   add_executable(display_probe tests/display_probe.cpp)
   target_link_libraries(display_probe PRIVATE ss_display)
   # Needs mutter and dbus-run-session (exit status 77 = skipped); runs in a private headless Mutter session.

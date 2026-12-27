@@ -194,6 +194,23 @@ std::string ellipsize(const std::string& text, float maxWidth, uikit::TextStyle 
 uikit::Element fitRow(const uikit::Element& lead, const std::vector<uikit::Element>& controls);
 /// Children left to right that wrap onto further lines when the width runs out (groups of buttons).
 uikit::Element flow(const std::vector<uikit::Element>& items, float spacing = 8);
+/// The scrolling body of a panel (what page() returns). Search results use it to bring a row into view and flash it.
+class PageView : public uikit::ScrollViewView {
+public:
+    PageView(std::shared_ptr<uikit::Widget> content, std::shared_ptr<void> model);
+    /// Scrolls `target` into a comfortable position (animated unless the desktop reduces motion) and pulses a
+    /// highlight around it for about a second and a half.
+    void reveal(const std::shared_ptr<uikit::Widget>& target);
+    /// Scrolls just enough to show `target` (list selection by keyboard).
+    void ensureVisible(const uikit::Widget& target);
+    void drawOverlay(uikit::Painter& p) override;
+
+private:
+    std::shared_ptr<void> m_model;
+    std::weak_ptr<uikit::Widget> m_flashTarget;
+    double m_flashStart = 0;
+};
+
 /// Scrolling, width-limited column of sections: the body of every panel. `model` (the panel's state object)
 /// is owned by the page, so callbacks inside it can capture a plain pointer to the model without creating
 /// reference cycles.

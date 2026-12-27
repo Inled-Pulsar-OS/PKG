@@ -25,6 +25,7 @@
 
 #include "glib_support.hpp"
 #include "panels.hpp"
+#include "search_ui.hpp"
 #include "ui.hpp"
 
 using namespace uikit;
@@ -32,6 +33,8 @@ using namespace uikit;
 int main(int argc, char** argv) {
     std::setlocale(LC_ALL, "");
     uikit::l10n::localizeUi();
+    // `--search "text"` and `--list-index` print results and exit, without a window.
+    if (const int rc = sui::runCli(argc, argv); rc >= 0) return rc;
     App app("system-settings", UIKIT_DESKTOP_ID);
     auto& prefs = app.settings();
     gx::setReadOnly(std::getenv("UIKIT_SCREENSHOT") || std::getenv("SETTINGS_READ_ONLY"));
@@ -50,7 +53,8 @@ int main(int argc, char** argv) {
     auto forwardButton =
         Button(Icon::ChevronRight).style(ButtonStyle::Borderless).tooltip("Forward (Alt+→)").disabled();
 
-    auto search = SearchField("Search").padding(Insets(0, 10, 8, 10));
+    auto search = sui::SearchBox();
+    search.padding(Insets(0, 10, 8, 10));
 
     std::string displayName = g_get_real_name() ? g_get_real_name() : "";
     if (displayName.empty() || displayName == "Unknown") {
@@ -123,8 +127,18 @@ int main(int argc, char** argv) {
         sidebar.selection(current);
     };
 
+    std::unique_ptr<sui::Search> searchCtl;
+    // Puts the current panel back in the detail pane (after the search results were there).
+    auto restoreDetail = [&] {
+        auto it = built.find(current);
+        if (it != built.end()) split.setDetail(it->second);
+    };
     auto show = [&](const std::string& id, bool record) {
         const PanelInfo* info = findPanel(id);
+        if (searchCtl && searchCtl->active()) {
+            searchCtl->clear();
+            restoreDetail();
+        }
         if (!info || id == current) return;
         if (record && !current.empty()) {
             back.push_back(current);
@@ -163,20 +177,15 @@ int main(int argc, char** argv) {
     backButton.onClick(goBack);
     forwardButton.onClick(goForward);
     sidebar.onSelect([&](const std::string& id) { show(id, true); });
-    search.onChange([&](const std::string& q) {
-        query = q;
-        rebuildSidebar();
-    });
-    search.onSubmit([&](const std::string&) {
-        // Enter opens the first match.
-        const std::string q = ui::lower(query);
-        for (const auto& p : panels()) {
-            if (ui::lower(uikit::uiText(p.title)).find(q) != std::string::npos || std::string(p.keywords).find(q) != std::string::npos) {
-                show(p.id, true);
-                return;
-            }
-        }
-    });
+    searchCtl = std::make_unique<sui::Search>(
+        search, sui::Search::Hooks{
+                    .open = [&](const std::string& panel, const std::string& anchor) {
+                        restoreDetail();
+                        show(panel, true);
+                        if (auto it = built.find(panel); it != built.end()) sui::reveal(app, it->second, anchor);
+                    },
+                    .showPage = [&](const Element& page) { split.setDetail(page); },
+                    .restore = restoreDetail});
 
     window.setToolbar(Toolbar({ToolbarGroup({backButton, forwardButton}), titleLabel, Spacer()}));
     window.setContent(split);
@@ -186,6 +195,14 @@ int main(int argc, char** argv) {
     window.onKey([&](const KeyEvent& e) {
         if (e.alt() && e.key == Key::Left) return goBack(), true;
         if (e.alt() && e.key == Key::Right) return goForward(), true;
+        if (e.key == Key::Slash && !e.primary() && !e.alt()) {  // "/" focuses the search unless a text field has the focus
+            auto* focused = search->host() ? search->host()->focusedWidget() : nullptr;
+            if (!dynamic_cast<TextFieldView*>(focused)) {
+                search->ignoreNextSlash = true;
+                searchCtl->focus();
+                return true;
+            }
+        }
         if (e.primary() && e.key == Key::F) {
             if (auto* h = search->host()) h->setFocus(search.node().get(), true);
             return true;
@@ -213,12 +230,18 @@ int main(int argc, char** argv) {
         return std::string(raw);
     };
     std::string first = prefs.getString("panel", "wifi");
+    std::string deepRow;  // --row <id>: bring a setting of that panel into view
+    for (int i = 1; i + 1 < argc; ++i)
+        if (std::string(argv[i]) == "--row") deepRow = argv[i + 1];
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if ((arg == "--panel" || arg == "-p") && i + 1 < argc) {
             arg = argv[++i];
         } else if (arg.rfind("--panel=", 0) == 0) {
             arg = arg.substr(8);
+        } else if (arg == "--row") {
+            ++i;
+            continue;
         } else if (!arg.empty() && arg[0] == '-') {
             continue;
         }
@@ -235,6 +258,11 @@ int main(int argc, char** argv) {
         if (d.find(':') != std::string::npos) ctx.demo = d.substr(d.find(':') + 1);
     }
     show(findPanel(first) ? first : "wifi", false);
+    if (!deepRow.empty()) {
+        if (const search::Entry* row = sui::index().find(current, deepRow)) {
+            if (auto it = built.find(current); it != built.end()) sui::reveal(app, it->second, row->anchor);
+        }
+    }
 
     const int code = app.run();
     gx::stop();

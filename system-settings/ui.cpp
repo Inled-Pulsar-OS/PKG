@@ -715,16 +715,60 @@ Element hero(Icon icon, Color color, const std::string& title, const std::string
     return Element(card);
 }
 
-namespace {
-class PageView : public ScrollViewView {
-public:
-    PageView(std::shared_ptr<Widget> content, std::shared_ptr<void> model)
-        : ScrollViewView(std::move(content)), m_model(std::move(model)) {}
+PageView::PageView(std::shared_ptr<Widget> content, std::shared_ptr<void> model)
+    : ScrollViewView(std::move(content)), m_model(std::move(model)) {}
 
-private:
-    std::shared_ptr<void> m_model;
-};
-}  // namespace
+void PageView::ensureVisible(const Widget& target) {
+    const Rect view = contentRect();
+    const Rect t = target.frame();
+    if (view.height <= 0 || t.height <= 0) return;
+    constexpr float kMargin = 12;
+    float y = offset().y;
+    if (t.y < view.y + kMargin) y += t.y - view.y - kMargin;
+    else if (t.bottom() > view.bottom() - kMargin) y += t.bottom() - view.bottom() + kMargin;
+    else return;
+    scrollTo({offset().x, std::max(0.0f, y)}, false);
+}
+
+void PageView::reveal(const std::shared_ptr<Widget>& target) {
+    if (!target) return;
+    const Rect view = contentRect();
+    const Rect t = target->frame();
+    if (view.height > 0 && t.height > 0) {
+        constexpr float kMargin = 28;
+        const bool inside = t.y >= view.y + kMargin && t.bottom() <= view.bottom() - kMargin;
+        if (!inside) {
+            const float want = std::max(kMargin, (view.height - t.height) / 3);  // a third of the way down
+            scrollTo({offset().x, std::max(0.0f, offset().y + t.y - view.y - want)}, !reducedMotion());
+        }
+    }
+    m_flashTarget = target;
+    m_flashStart = host() ? host()->time() : 0;
+    invalidate();
+}
+
+void PageView::drawOverlay(Painter& p) {
+    ScrollViewView::drawOverlay(p);
+    auto target = m_flashTarget.lock();
+    if (!target || !host()) return;
+    constexpr double kTotal = 1.6;
+    const double age = host()->time() - m_flashStart;
+    if (age >= kTotal) {
+        m_flashTarget.reset();
+        return;
+    }
+    // Three soft pulses fading out; with reduced motion one steady highlight that fades.
+    const double fade = std::clamp((kTotal - age) / 0.5, 0.0, 1.0);
+    const double pulse = reducedMotion() ? 1.0 : 0.65 + 0.35 * std::cos(age * 2.0 * 3.14159265 * 1.9);
+    const float a = static_cast<float>(fade * pulse);
+    const auto& c = theme().colors;
+    const Rect r = target->frame().outset(3);
+    p.pushClip(contentRect());
+    p.fillRoundedRect(r, 11, c.accent.withAlpha(0.16f * a));
+    p.strokeRoundedRect(r, 11, c.accent.withAlpha(0.85f * a), 2);
+    p.popClip();
+    host()->scheduleFrame(host()->time() + 0.016);
+}
 
 Element page(const std::vector<Element>& sections, std::shared_ptr<void> model) {
     std::vector<Element> visible;
