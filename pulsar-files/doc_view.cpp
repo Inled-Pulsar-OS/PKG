@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <thread>
 
 #include <uikit/i18n.hpp>
@@ -465,7 +466,8 @@ void DocumentView::draw(Painter& p) {
             }
             if (visible) fetchText(static_cast<int>(i));
             drawPage(p, static_cast<int>(i), r);
-            if (pg.inflight || pg.ocrRunning) wantFrame = true;
+            if (pg.inflight) wantFrame = true;
+            if (pg.fx.animating(fxNow(pg)) && host()) host()->scheduleFrame(now() + 1.0 / 30.0);  // 30 fps, only while it moves
         }
         if (wantFrame) requestAnimationFrame();
         evict();
@@ -502,7 +504,7 @@ void DocumentView::drawPage(Painter& p, int i, const Rect& r) {
     }
     if (m_selPage == i && pg.text.hasSelection()) paintRects(pg.text.selectionRects(), theme().colors.accent.multipliedAlpha(0.35f), true);
     drawHighlightSelection(p, i, r);
-    if (pg.ocrRunning) drawOcrEffect(p, r, pg);
+    if (pg.fx.active()) pg.fx.draw(p, r, fxNow(pg), reducedMotion());
     if (m_cropping && i == 0) {}
 }
 
@@ -528,35 +530,30 @@ void DocumentView::drawHighlightSelection(Painter& p, int i, const Rect& r) {
     }
 }
 
-// The "recognising" light: a soft multi-colour glow on the edge and one band sweeping down the page. A handful of
-// gradient quads, thirty frames a second at most; with reduced motion it is a still glow.
-void DocumentView::drawOcrEffect(Painter& p, const Rect& r, const Page& pg) {
-    const bool still = reducedMotion();
-    const double t = still ? 0.0 : now() - pg.ocrStart;
-    const float pulse = still ? 0.8f : 0.65f + 0.25f * static_cast<float>(std::sin(t * 3.0));
-    const Color cols[] = {Color::hex(0xff5fa2), Color::hex(0xb37bff), Color::hex(0x4da3ff), Color::hex(0xffa24d)};
-    const int shift = still ? 0 : static_cast<int>(t * 1.5);
-    p.pushClip(r);
-    for (int k = 0; k < 4; ++k) {
-        const Color col = cols[(k + shift) % 4];
-        p.strokeRoundedRect(r.inset(Insets(static_cast<float>(k) * 2.5f)), 4.0f, col.multipliedAlpha(pulse * (0.55f - 0.1f * static_cast<float>(k))), 5.0f);
+// The clock of the recognising effect. FILES_OCR_FX_AT=<ms> freezes it that long after the start, and
+// FILES_OCR_FX_RESULT=<ms> (default 1500) is when the result "arrives" on that clock: how the frames of the user guide
+// and the tests are taken at an exact moment.
+double DocumentView::fxNow(const Page& pg) const {
+    static const char* at = std::getenv("FILES_OCR_FX_AT");
+    return at && *at ? pg.ocrStart + std::atof(at) / 1000.0 : now();
+}
+
+std::vector<NormRect> DocumentView::lineBoxes(int page) const {
+    const Page& pg = m_pages[static_cast<std::size_t>(page)];
+    std::vector<NormRect> out;
+    std::map<std::pair<int, int>, NormRect> boxes;
+    std::vector<std::pair<int, int>> order;
+    for (const auto& w : pg.text.words()) {
+        const auto key = std::make_pair(w.block, w.line);
+        auto it = boxes.find(key);
+        if (it == boxes.end()) { boxes[key] = {w.x, w.y, w.w, w.h}; order.push_back(key); continue; }
+        NormRect& b = it->second;
+        const float r = std::max(b.x + b.w, w.x + w.w), bt = std::max(b.y + b.h, w.y + w.h);
+        b.x = std::min(b.x, w.x); b.y = std::min(b.y, w.y); b.w = r - b.x; b.h = bt - b.y;
     }
-    if (!still) {
-        const float band = std::max(60.0f, r.height * 0.22f);
-        const float y = r.y - band + std::fmod(static_cast<float>(t) * (r.height + band) / 1.8f, r.height + band);
-        const Color a = cols[shift % 4], b = cols[(shift + 2) % 4];
-        p.fillVerticalGradient({r.x, y, r.width, band * 0.5f}, 0.0f, a.multipliedAlpha(0.0f), a.multipliedAlpha(0.32f));
-        p.fillVerticalGradient({r.x, y + band * 0.5f, r.width, band * 0.5f}, 0.0f, b.multipliedAlpha(0.32f), b.multipliedAlpha(0.0f));
-        p.fillRect({r.x, y + band * 0.5f - 1.0f, r.width, 2.0f}, Color::white(0.55f));
-        if (host()) host()->scheduleFrame(now() + 1.0 / 30.0);  // cheap: 30 fps is plenty for a glow
-    }
-    p.popClip();
-    const Font f = theme().font(TextStyle::Subheadline);
-    const std::string s = tr("Recognising text…");
-    const float w = p.measureText(s, f) + 28;
-    const Rect pill{r.center().x - w * 0.5f, r.y + 14, w, 26};
-    p.fillRoundedRect(pill, 13.0f, Color::black(0.62f));
-    p.drawText(s, pill, f, Color::white(), TextAlign::Center);
+    for (const auto& k : order) out.push_back(viewRect(xf(page), boxes[k]));
+    std::sort(out.begin(), out.end(), [](const NormRect& a, const NormRect& b) { return a.y < b.y; });
+    return out;
 }
 
 void DocumentView::drawChrome(Painter& p) {
@@ -801,12 +798,14 @@ void DocumentView::applyEdit(const Edit& e, bool forward) {
         }
         case Edit::Kind::Rotate: {
             Page& pg = m_pages[static_cast<std::size_t>(e.page)];
+            pg.fx.reset();
             pg.rot = ((pg.rot + (forward ? e.degrees : -e.degrees)) % 360 + 360) % 360;
             if (!m_isPdf) { for (auto& p : m_pages) { p.img.reset(); p.imgKey = -1; } m_cropping = false; applyFit(); relayout(); }
             else geometry(pg);
             break;
         }
         case Edit::Kind::Flip:
+            for (auto& p : m_pages) p.fx.reset();
             if (e.horizontal) m_flipH = !m_flipH; else m_flipV = !m_flipV;
             if (!m_pages.empty()) { m_pages[0].img.reset(); m_pages[0].imgKey = -1; }
             break;
@@ -1169,6 +1168,7 @@ void DocumentView::runOcr(int i) {
     if (pg.ocrRunning) return;
     pg.ocrRunning = true;
     pg.ocrStart = now();
+    pg.fx.start(pg.ocrStart);
     clearBanner();
     requestAnimationFrame();
     json::Value req = json::Value::object();
@@ -1214,10 +1214,18 @@ void DocumentView::runOcr(int i) {
                 pg.fromOcr = true;
                 pg.textRequested = true;
                 m_selPage = -1;
+                {
+                    static const char* resultAt = std::getenv("FILES_OCR_FX_RESULT");
+                    const bool frozen = std::getenv("FILES_OCR_FX_AT") != nullptr;
+                    const double when = frozen ? pg.ocrStart + (resultAt && *resultAt ? std::atof(resultAt) : 1500.0) / 1000.0 : fxNow(pg);
+                    pg.fx.finish(when, pg.text.empty() ? std::vector<NormRect>{} : lineBoxes(i), static_cast<int>(pg.text.words().size()));
+                    requestAnimationFrame();
+                }
                 if (pg.text.empty()) showBanner(tr("No text was found in this page."), {{{}, tr("OK"), [this] { clearBanner(); }}});
                 else m_status = tr("Recognised text") + " (" + out.langs + ")";
                 if (!m_query.empty()) runSearch(m_query);
             } else {
+                pg.fx.reset();
                 showBanner(out.error, {{{}, tr("OK"), [this] { clearBanner(); }}}, true);
                 m_ocrQueue.clear();
             }
@@ -1659,6 +1667,7 @@ bool DocumentView::onPointerDown(const PointerEvent& e) {
             if (it->rect.contains(e.position) && it->fn) { auto fn = it->fn; fn(); return true; }
     }
     if (m_print.open || m_loading || m_failed) return true;
+    for (auto& pg : m_pages) if (pg.fx.active() && !pg.fx.scanning()) pg.fx.dismiss(fxNow(pg));
     if (m_slides) { goToPage(m_slideIndex + 1); return true; }
     if (host()) host()->setFocus(this, false);
     if (e.button == MouseButton::Right) { showContextMenu(e.position); return true; }
@@ -1982,6 +1991,7 @@ void DocumentView::demoStep(const std::string& step) {
         std::fprintf(stderr, "FILES_VIEWER_STATE pending=%d file=%d removed=%d undo=%zu redo=%zu selected=%d dirty=%d applying=%d\n", pending, inFile, removed,
                      m_undo.size(), m_redo.size(), m_hlSel.valid() ? 1 : 0, hasUnsavedChanges() ? 1 : 0, m_applying ? 1 : 0);
     }
+    else if (what == "ocrhold") { Page& pg = m_pages[static_cast<std::size_t>(currentPage())]; pg.ocrRunning = true; pg.ocrStart = now(); pg.fx.start(pg.ocrStart); requestAnimationFrame(); invalidate(); }
     else if (what == "quit") App::current().quit(0);
     else if (what == "rotate") rotatePage(arg == "left" ? -90 : 90);
     else if (what == "ocr") runOcr(arg.empty() ? currentPage() : std::atoi(arg.c_str()) - 1);

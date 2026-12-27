@@ -18,6 +18,7 @@
 #include <vector>
 
 #include "ocr.hpp"
+#include "ocr_fx.hpp"
 #include "plugin.hpp"
 #include "text_layer.hpp"
 
@@ -105,6 +106,7 @@ private:
         std::vector<Highlight> highlights;  ///< pending, not yet in the file
         std::vector<FileHighlight> fileHl;  ///< in the file already
         double ocrStart = 0;
+        OcrEffect fx;        ///< the recognising animation (ocr_fx.hpp)
         std::string ocrNote;
     };
     struct Xf { int rot; bool fh, fv; };
@@ -192,7 +194,8 @@ private:
     void notifyActions() { if (onActionsChanged) onActionsChanged(); }
     // Drawing helpers
     void drawPage(uikit::Painter& p, int i, const uikit::Rect& r);
-    void drawOcrEffect(uikit::Painter& p, const uikit::Rect& r, const Page& pg);
+    [[nodiscard]] double fxNow(const Page& pg) const;  ///< the effect's clock (real time; frozen for screenshots)
+    [[nodiscard]] std::vector<NormRect> lineBoxes(int page) const;  ///< one box per line of text, in view orientation
     void drawHighlightSelection(uikit::Painter& p, int page, const uikit::Rect& r);
     void tipRegion(const uikit::Rect& r, std::string text) { m_tips.push_back({r, std::move(text)}); }
     void drawChrome(uikit::Painter& p);
