@@ -12,8 +12,8 @@ options=('!strip')
 package() {
     _src="$(cd "$startdir"/../../../pulsaros-facetimehd-dkms && pwd)"
     mkdir -p "$pkgdir/usr/src"
-    cp -r "$_src/usr/src/facetimehd-$pkgver" "$pkgdir/usr/src/"
+    cp -r "$_src/usr/src/facetimehd-${pkgver%.unstable}" "$pkgdir/usr/src/"
     install -Dm644 "$_src/usr/share/doc/pulsaros-facetimehd-dkms/README" "$pkgdir/usr/share/doc/$pkgname/README"
-    install -Dm644 "$_src/usr/src/facetimehd-$pkgver/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$_src/usr/src/facetimehd-${pkgver%.unstable}/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     chmod -R u+rwX,go+rX "$pkgdir/usr"
 }

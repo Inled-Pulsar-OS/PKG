@@ -23,7 +23,7 @@ options=('!strip')
 
 build() {
     # The dkms package carries the patched source for current kernels.
-    rm -rf wl && cp -r /usr/src/broadcom-wl-${pkgver} wl
+    rm -rf wl && cp -r /usr/src/broadcom-wl-${pkgver%.unstable} wl
     cd wl
     make -C "/usr/lib/modules/${_kver}/build" M="$PWD" modules
 }

@@ -701,6 +701,7 @@ if [ "$PACKAGE_NAME" == "all" ]; then
         echo "🏗️  FULL BUILD: Building all packages..."
     fi
     SKIPPED_MANUAL=()
+    FAILED_PKGS=()
     for pkg_dir in "$PKGBUILDS_DIR"/*/; do
         pkg_name=$(basename "$pkg_dir")
         # Skip Tube OS flavour packages and excluded packages in the general build
@@ -728,12 +729,18 @@ if [ "$PACKAGE_NAME" == "all" ]; then
                 COMPILED_PKGS+=("$existing_pkg")
                 stamp_git_commit "$pkg_name"
             else
-                build_single_package "$pkg_name"
+                # One broken package must not abort the rest of the batch (it used to leave the whole channel stale).
+                build_single_package "$pkg_name" || FAILED_PKGS+=("$pkg_name")
             fi
         fi
     done
     echo "=============================================================================="
-    echo "🎉 Packages processed successfully!"
+    if [ ${#FAILED_PKGS[@]} -gt 0 ]; then
+        echo "⚠️  ${#FAILED_PKGS[@]} package(s) FAILED to build: ${FAILED_PKGS[*]}"
+        for p in "${FAILED_PKGS[@]}"; do echo "::error title=Arch build failed::$p"; done
+    else
+        echo "🎉 Packages processed successfully!"
+    fi
     echo "=============================================================================="
     if [ ${#SKIPPED_MANUAL[@]} -gt 0 ]; then
         echo "⚠️  ATTENTION: The following packages were NOT built/deployed automatically"
