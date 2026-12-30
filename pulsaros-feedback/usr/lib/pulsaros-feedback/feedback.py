@@ -526,6 +526,12 @@ class FeedbackWindow(Adw.ApplicationWindow):
             sys_info = get_system_info()
             boot_logs = get_boot_logs()
             boot_errors = get_boot_errors()
+            if CRASH_FILE:
+                try:
+                    with open(CRASH_FILE, encoding="utf-8", errors="replace") as cf:
+                        boot_errors = cf.read()[-30000:] + "\n\n" + boot_errors
+                except Exception:
+                    pass
 
             log_dir = get_default_log_dir()
             timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -714,7 +720,18 @@ class PulsarFeedbackApp(Adw.Application):
         win.present()
 
 
+CRASH_FILE = None
+
+
 def main():
+    global CRASH_FILE
+    if "--crash" in sys.argv:
+        i = sys.argv.index("--crash")
+        if i + 1 < len(sys.argv):
+            CRASH_FILE = sys.argv[i + 1]
+            del sys.argv[i:i + 2]
+        else:
+            del sys.argv[i]
     app = PulsarFeedbackApp()
     return app.run(sys.argv)
 

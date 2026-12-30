@@ -1,0 +1,63 @@
+#!/usr/bin/python3
+"""Pulsar OS - after a GNOME Shell crash, offer to share the crash log.
+
+Runs once per login (autostart). Looks in the journal for a gnome-shell crash
+newer than the last one already reported; if found, writes a small crash report
+and shows a notification whose action opens the Feedback app with it loaded.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "pulsaros")
+SEEN = os.path.join(STATE, "crash-seen")
+REPORT = os.path.join(STATE, "last-crash.txt")
+PATTERN = (r"gnome-shell.*(segfault|SIGSEGV|SIGABRT|SIGBUS|terminated with signal|dumped core)"
+           r"|Process [0-9]+ \(gnome-shell\).*(dumped core|terminated abnormally)")
+
+
+def run(cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=30).stdout
+    except Exception:
+        return ""
+
+
+def main():
+    os.makedirs(STATE, exist_ok=True)
+    try:
+        seen = float(open(SEEN).read().strip())
+    except Exception:
+        seen = time.time() - 3 * 86400  # first run: only the last 3 days
+    out = run(["journalctl", "-b", "0", "--no-pager", "-o", "short-unix", "-g", PATTERN])
+    out += run(["journalctl", "-b", "-1", "--no-pager", "-o", "short-unix", "-g", PATTERN, "--since", "-3d"])
+    stamps = [float(m.group(1)) for m in re.finditer(r"^(\d+\.\d+)", out, re.M)]
+    new = [t for t in stamps if t > seen]
+    if not new:
+        return 0
+    last = max(new)
+    when = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(last))
+    ctx = run(["journalctl", "--no-pager", "-o", "short-iso",
+               "--since", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(last - 40)),
+               "--until", time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(last + 5))])
+    core = run(["coredumpctl", "info", "gnome-shell", "--no-pager"])[-6000:]
+    with open(REPORT, "w", encoding="utf-8") as f:
+        f.write(f"=== GNOME SHELL CRASH ({when}) ===\n\n")
+        f.write(f"=== JOURNAL AROUND THE CRASH ===\n{ctx[-20000:]}\n\n")
+        f.write(f"=== coredumpctl info gnome-shell ===\n{core or '(no core dump available)'}\n")
+    with open(SEEN, "w") as f:
+        f.write(str(last))
+    r = subprocess.run(["notify-send", "-A", "report=Ver y compartir informe / View and share report",
+                        "-a", "Pulsar OS", "-i", "dialog-warning-symbolic", "-w",
+                        "La sesión se cerró inesperadamente / The session closed unexpectedly",
+                        "Puedes enviarnos el registro del fallo para que lo arreglemos. / You can send us the crash log so we can fix it."],
+                       capture_output=True, text=True)
+    if r.stdout.strip() == "report":
+        os.execv("/usr/bin/pulsaros-feedback", ["pulsaros-feedback", "--crash", REPORT])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar OS crash report check
+Exec=/usr/lib/pulsaros-feedback/crash-check
+NoDisplay=true
+X-GNOME-Autostart-Delay=25
+OnlyShowIn=GNOME;
