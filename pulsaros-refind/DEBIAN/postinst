@@ -61,7 +61,7 @@ sanitize_refind_conf() {
     local rc="$1" tmp
     [ -f "$rc" ] || return 0
     tmp="$(mktemp)"
-    grep -vE '^[[:space:]]*(#)?[[:space:]]*(scanfor|dont_scan_dirs|dont_scan_files|dont_scan_volumes|default_selection)([[:space:]]|$)' "$rc" > "$tmp" || true
+    grep -vE '^[[:space:]]*(#)?[[:space:]]*(scanfor|dont_scan_dirs|dont_scan_files|dont_scan_volumes|default_selection|use_graphics_for)([[:space:]]|$)' "$rc" > "$tmp" || true
     {
         cat "$tmp"
         printf '\nscanfor manual,internal,external\n'
@@ -70,6 +70,8 @@ sanitize_refind_conf() {
         printf 'dont_scan_files vmlinuz*,vmlinuz*.efi,vmlinuz-recovery*,initramfs*,initrd*\n'
         printf 'default_selection "Pulsar OS,+,1"\n'
         printf 'hideui singleuser,hints\n'
+        # Stay in graphics mode while booting: without this rEFInd drops to a text screen ("Booting OS ...").
+        printf 'use_graphics_for linux,osx,windows\n'
     } > "$rc"
     rm -f "$tmp"
 }
