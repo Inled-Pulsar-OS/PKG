@@ -708,7 +708,13 @@ export class PulsarosSpotlightLauncherExtension {
         if (!win || !this._isSpotlightWindow(win)) return;
         const rect = win.get_frame_rect();
         if (!rect || rect.width <= 0 || rect.height <= 0) return;
-        const area = win.get_work_area_current_monitor();
+        // win.get_work_area_current_monitor() aborts the whole shell (mutter assertion on a null
+        // logical monitor) when the window has no monitor yet, or while monitors are changing.
+        // Seen as a session crash to SDDM on a ThinkPad when opening Spotlight.
+        const monitor = win.get_monitor();
+        if (monitor < 0 || monitor >= global.display.get_n_monitors()) return;
+        const area = global.display.get_workspace_manager().get_active_workspace()
+            .get_work_area_for_monitor(monitor);
         if (!area) return;
 
         this._watchSpotlightSize(win);
