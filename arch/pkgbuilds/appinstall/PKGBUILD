@@ -1,6 +1,6 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=appinstall
-pkgver=22.33
+pkgver=22.35
 pkgrel=1
 pkgdesc="Simple package and application installer for Linux"
 arch=(any)
