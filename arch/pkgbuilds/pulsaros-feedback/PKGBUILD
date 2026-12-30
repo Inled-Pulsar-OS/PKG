@@ -1,13 +1,14 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-feedback
 pkgver=1.0.0
-pkgrel=4
+pkgrel=5
 
 pkgdesc="Pulsar OS Feedback and System Logs Reporter"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(python python-gobject gtk4 libadwaita)
+depends=(python python-gobject gtk4 libadwaita libnotify)
+optdepends=('systemd-coredump: core dump details in crash reports')
 makedepends=(gettext python)
 source=()
 
@@ -19,6 +20,10 @@ package() {
 
     mkdir -p "$pkgdir/usr/lib/pulsaros-feedback"
     install -m 755 "$_src/usr/lib/pulsaros-feedback/feedback.py" "$pkgdir/usr/lib/pulsaros-feedback/feedback.py"
+
+    install -m 755 "$_src/usr/lib/pulsaros-feedback/crash-check" "$pkgdir/usr/lib/pulsaros-feedback/crash-check"
+    mkdir -p "$pkgdir/etc/xdg/autostart"
+    install -m 644 "$_src/etc/xdg/autostart/pulsaros-crash-check.desktop" "$pkgdir/etc/xdg/autostart/pulsaros-crash-check.desktop"
 
     mkdir -p "$pkgdir/usr/share/applications"
     install -m 644 "$_src/usr/share/applications/es.inled.PulsarFeedback.desktop" \
