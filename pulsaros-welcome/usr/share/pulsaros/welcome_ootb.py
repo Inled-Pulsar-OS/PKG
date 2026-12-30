@@ -1127,7 +1127,18 @@ class OOTBWindow(Adw.ApplicationWindow):
         # ViewStack for pages
         self.stack = Adw.ViewStack()
         self.stack.set_vexpand(True)
-        self.card_box.append(self.stack)
+        # The card takes the height of the TALLEST page (ViewStack is homogeneous). On small or
+        # low-resolution screens that is taller than the screen, so the card was cut off and the
+        # Next button (in nav_box, below the stack) fell out of view. Keep the stack inside a
+        # scroller capped to the monitor height: tall pages scroll, nav_box always stays visible.
+        self.stack_scroller = Gtk.ScrolledWindow()
+        self.stack_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.stack_scroller.set_propagate_natural_height(True)
+        self.stack_scroller.set_vexpand(True)
+        self.stack_scroller.set_child(self.stack)
+        self._update_stack_cap()
+        self.connect("map", lambda *_a: self._update_stack_cap())
+        self.card_box.append(self.stack_scroller)
 
         # Navigation bar
         self.nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
@@ -2454,6 +2465,26 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.selected_presence_timeout = mapping.get(idx, 30)
         self.stack.set_visible_child_name("theme_select")
 
+
+    def _update_stack_cap(self):
+        """Cap the page area to what fits on the monitor: card padding (~56), nav bar (~70),
+        legal footer (~40) and some breathing room (~60) are subtracted from its height."""
+        try:
+            display = Gdk.Display.get_default()
+            mon = None
+            surface = self.get_surface()
+            if surface is not None:
+                mon = display.get_monitor_at_surface(surface)
+            if mon is None:
+                mons = display.get_monitors()
+                mon = mons.get_item(0) if mons.get_n_items() else None
+            if mon is None:
+                return
+            height = mon.get_geometry().height
+            self.stack_scroller.set_max_content_height(max(240, height - 230))
+            self.stack_scroller.set_min_content_height(0)
+        except Exception as e:
+            print(f"[OOTB] could not cap page height: {e}")
 
     def build_theme_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
