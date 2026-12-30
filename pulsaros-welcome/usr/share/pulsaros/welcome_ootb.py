@@ -1376,6 +1376,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             sub_lbl.set_halign(Gtk.Align.START)
             sub_row.append(sub_lbl)
             box.append(sub_row)
+            box.sub_lbl = sub_lbl
 
         return box
 
@@ -1979,11 +1980,19 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         self.username_entry = Gtk.Entry()
         self.username_entry.connect("changed", lambda e: self.validate_passwords(None))
-        form_box.append(self.create_input_field(_("Account name"), self.username_entry, _("This will be the name of your home folder.")))
+        self.USERNAME_HELP = _("3-16 characters: lowercase letters, numbers, - or _. This will be the name of your home folder.")
+        self.PASSWORD_HELP = _("At least 4 characters.")
+        username_field = self.create_input_field(_("Account name"), self.username_entry, self.USERNAME_HELP)
+        self.username_help = username_field.sub_lbl
+        self.username_help.set_wrap(True)
+        self.username_help.set_max_width_chars(44)
+        form_box.append(username_field)
 
         self.password_entry = Gtk.PasswordEntry()
         self.password_entry.connect("changed", self.validate_passwords)
-        form_box.append(self.create_input_field(_("Password"), self.password_entry))
+        password_field = self.create_input_field(_("Password"), self.password_entry, self.PASSWORD_HELP)
+        self.password_help = password_field.sub_lbl
+        form_box.append(password_field)
 
         self.confirm_entry = Gtk.PasswordEntry()
         self.confirm_entry.connect("changed", self.validate_passwords)
@@ -1995,9 +2004,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.error_label.set_halign(Gtk.Align.START)
         self.error_label.set_margin_start(146)
         form_box.append(self.error_label)
-
-        self.hint_entry = Gtk.Entry()
-        form_box.append(self.create_input_field(_("Hint"), self.hint_entry))
 
         self.stack.add_named(box, "account")
 
@@ -2014,16 +2020,31 @@ class OOTBWindow(Adw.ApplicationWindow):
         passwords_match = (p1 == p2)
         password_valid_len = (len(p1) >= 4)
 
+        # Per-field messages, shown under the field as soon as there is something to complain about
+        def _help(label, text, bad):
+            label.set_markup(("<span color='#ff3b30'>%s</span>" if bad else "%s") % GLib.markup_escape_text(text))
+
+        username_error = None
+        if username:
+            if re.search(r'[^a-z0-9_-]', username):
+                username_error = _("Only lowercase letters (a-z), numbers, - and _ are allowed.")
+            elif len(username) < 3:
+                username_error = _("Too short: the account name needs at least 3 characters.")
+            elif len(username) > 16:
+                username_error = _("Too long: the account name can have at most 16 characters.")
+        _help(self.username_help, username_error or self.USERNAME_HELP, bool(username_error))
+        _help(self.password_help, self.PASSWORD_HELP if (not p1 or password_valid_len) else _("Too short: the password needs at least 4 characters."), bool(p1) and not password_valid_len)
+
         if not p1 or not p2:
             self.error_label.set_label("")
         elif not passwords_match:
             self.error_label.set_markup("<span color='#ff3b30'>" + _("Passwords do not match") + "</span>")
         elif not password_valid_len:
-            self.error_label.set_markup("<span color='#ff3b30'>" + _("Password must be at least 4 characters") + "</span>")
+            self.error_label.set_label("")
         else:
             self.error_label.set_markup("<span color='#34c759'>" + _("Passwords match") + "</span>")
 
-        is_valid = bool(has_all_fields and passwords_match and password_valid_len)
+        is_valid = bool(has_all_fields and passwords_match and password_valid_len and not username_error)
         self.btn_next.set_sensitive(is_valid)
 
     def on_fullname_changed(self, entry):
