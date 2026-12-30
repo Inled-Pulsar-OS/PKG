@@ -22,8 +22,21 @@ function extensionEnabled(uuid) {
 	return !!ext && ext.state === 1;
 }
 
+// During login the shell enables extensions one after another, and this one comes up before
+// Liquid Glass, whose state is not ENABLED yet. Menus hooked in that window got a blur of our
+// own on top of the glass, which showed as an opaque patch on some menus and not on others.
+// So also trust the enabled-extensions list.
+function liquidGlassEnabledInSettings() {
+	try {
+		const list = new Gio.Settings({ schema_id: 'org.gnome.shell' }).get_strv('enabled-extensions');
+		return LIQUID_GLASS_UUIDS.some(u => list.includes(u));
+	} catch (e) {
+		return false;
+	}
+}
+
 function liquidGlassActive() {
-	return LIQUID_GLASS_UUIDS.some(extensionEnabled);
+	return LIQUID_GLASS_UUIDS.some(extensionEnabled) || liquidGlassEnabledInSettings();
 }
 
 // libblur-effect is the same effect family the shell uses, and it additionally
@@ -427,6 +440,15 @@ export class AppearanceManager {
 		});
 	}
 
+	/// Drops the blur of every generic popup once Liquid Glass is in charge.
+	_purgeGenericBlurs() {
+		for (const menu of this._genericBlurMenus ?? []) {
+			try { menu._pulsarBlur?.destroy(); } catch (e) { /* already gone */ }
+			menu._pulsarBlur = null;
+		}
+		this._genericBlurMenus?.clear();
+	}
+
 	_applyGenericBlur(menu) {
 		// Liquid Glass blurs every panel/extra menu itself; our own backdrop on
 		// top of it would hide the glass behind a grey sheet.
@@ -442,10 +464,12 @@ export class AppearanceManager {
 			return;
 
 		if (!menu._pulsarBlur) {
+			(this._genericBlurMenus ??= new Set()).add(menu);
 			menu._pulsarBlur = new PopupBlur(menu);
 			menu.connect('destroy', () => {
 				menu._pulsarBlur?.destroy();
 				menu._pulsarBlur = null;
+				this._genericBlurMenus?.delete(menu);
 			});
 		}
 
@@ -473,6 +497,8 @@ export class AppearanceManager {
 	}
 
 	applyAll() {
+		if (liquidGlassActive())
+			this._purgeGenericBlurs();
 		for (const btn of buttons)
 			this.applyToButton(btn);
 		this._workspaceIndicator?.sync();
