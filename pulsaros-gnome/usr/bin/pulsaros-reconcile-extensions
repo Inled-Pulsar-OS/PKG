@@ -51,7 +51,7 @@ migrate_favorites
 # Angelo's look. This includes users on "classic". A user value beats a schema default, so the profile
 # has to be loaded explicitly; the script does that (dconf load of profiles/settings-new.dconf + shader).
 migrate_liquid_glass_look() {
-    local marker="${XDG_STATE_HOME:-$HOME/.local/state}/pulsaros/liquid-glass-vibrant-v5"
+    local marker="${XDG_STATE_HOME:-$HOME/.local/state}/pulsaros/liquid-glass-vibrant-v6"
     [ -e "$marker" ] && return 0
     command -v dconf >/dev/null 2>&1 || return 0
     local prof enabled
