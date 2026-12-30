@@ -149,6 +149,12 @@ window {
     --list-hover: rgba(0, 113, 227, 0.08);
     --entry-bg: #ffffff;
 }
+/* The setup window is transparent on purpose, but dialogs (error popups) must be opaque:
+   with Liquid Glass active a transparent dialog is refracted over the form and unreadable. */
+window.messagedialog, window.dialog {
+    background-color: @window_bg_color;
+    color: @window_fg_color;
+}
 .dark-theme {
     --bg-color: #1e1e1f;
     --card-bg: #242426;
