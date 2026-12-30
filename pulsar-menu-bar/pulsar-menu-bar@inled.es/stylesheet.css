@@ -125,7 +125,7 @@
 }
 
 .pulsar-status-menu-content .popup-menu-item:insensitive {
-    color: rgba(242, 242, 247, 0.42);
+    color: rgba(242, 242, 247, 0.62);
     background-color: transparent !important;
 }
 
@@ -137,7 +137,7 @@
 
 .pulsar-status-menu-content .popup-menu-ornament {
     icon-size: 13px;
-    color: rgba(242, 242, 247, 0.55);
+    color: rgba(242, 242, 247, 0.75);
 }
 
 .pulsar-status-menu-content .pulsar-wifi-active,
@@ -152,12 +152,12 @@
 
 .pulsar-lock-icon {
     icon-size: 11px;
-    color: rgba(242, 242, 247, 0.46);
+    color: rgba(242, 242, 247, 0.66);
     margin-left: 2px;
 }
 
 .pulsar-status-note {
-    color: rgba(242, 242, 247, 0.55);
+    color: rgba(242, 242, 247, 0.75);
     font-size: 9pt;
     font-weight: 500;
     font-feature-settings: "tnum";
@@ -168,7 +168,7 @@
 .pulsar-status-menu-content .popup-menu-item.pulsar-status-heading {
     min-height: 0;
     padding: 9px 9px 3px 9px;
-    color: rgba(235, 235, 245, 0.54);
+    color: rgba(235, 235, 245, 0.78);
     font-size: 8.5pt;
     font-weight: 600;
     background-color: transparent;
@@ -177,7 +177,7 @@
 .pulsar-status-menu-content .popup-menu-item.pulsar-status-empty {
     min-height: 26px;
     padding: 5px 9px;
-    color: rgba(235, 235, 245, 0.48);
+    color: rgba(235, 235, 245, 0.72);
     font-size: 10pt;
     background-color: transparent;
 }
@@ -188,7 +188,7 @@
 }
 
 .pulsar-status-menu-content .pulsar-status-toggle .popup-status-menu-item {
-    color: rgba(242, 242, 247, 0.52);
+    color: rgba(242, 242, 247, 0.72);
     font-size: 9pt;
 }
 
@@ -367,4 +367,13 @@
     background-color: transparent !important;
     background-image: none !important;
     box-shadow: none !important;
+}
+
+/* Legibility on bright wallpapers: these menus use light text, so give it a soft dark halo. */
+.pulsar-status-menu-content .popup-menu-item,
+.pulsar-status-menu-content .popup-menu-item StLabel,
+.pulsar-status-menu-content .pulsar-status-note,
+.pulsar-status-menu-content .popup-menu-icon {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+    icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }

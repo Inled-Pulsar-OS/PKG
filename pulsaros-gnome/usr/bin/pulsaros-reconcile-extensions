@@ -51,7 +51,7 @@ migrate_favorites
 # look even after an update (a user value beats the schema default). Once per user, overwrite only the
 # keys they already carry with Angelo's preset values. Users on the "classic" profile are left alone.
 migrate_liquid_glass_look() {
-    local marker="${XDG_STATE_HOME:-$HOME/.local/state}/pulsaros/liquid-glass-angelo-look-v2"
+    local marker="${XDG_STATE_HOME:-$HOME/.local/state}/pulsaros/liquid-glass-angelo-look-v3"
     [ -e "$marker" ] && return 0
     command -v dconf >/dev/null 2>&1 || return 0
     local base="/org/gnome/shell/extensions/liquid-glass/" prof kv k v cur n=0
@@ -71,7 +71,7 @@ migrate_liquid_glass_look() {
         "notification-tint-color='#101012'" \
         "notification-tint-strength=0.18" \
         "panel-menu-tint-color='#101012'" \
-        "panel-menu-tint-strength=0.18" \
+        "panel-menu-tint-strength=0.38" \
         "quick-settings-blur-radius=2" \
         "quick-settings-saturation=1.5" \
         "quick-settings-tint-color='#101012'" \
