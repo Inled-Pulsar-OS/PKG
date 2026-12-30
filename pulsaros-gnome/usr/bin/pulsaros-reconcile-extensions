@@ -47,6 +47,53 @@ migrate_favorites() {
 }
 migrate_favorites
 
+# Liquid Glass: users that already have the extension's keys written in their own dconf keep the old
+# look even after an update (a user value beats the schema default). Once per user, overwrite only the
+# keys they already carry with Angelo's preset values. Users on the "classic" profile are left alone.
+migrate_liquid_glass_look() {
+    local marker="${XDG_STATE_HOME:-$HOME/.local/state}/pulsaros/liquid-glass-angelo-look-v1"
+    [ -e "$marker" ] && return 0
+    command -v dconf >/dev/null 2>&1 || return 0
+    local base="/org/gnome/shell/extensions/liquid-glass/" prof kv k v cur n=0
+    prof="$(dconf read "${base}profile-style" 2>/dev/null || true)"
+    if [ "$prof" != "'classic'" ]; then
+        for kv in \
+        "dock-corner-radius=18.5" \
+        "dock-glass-shape-n=11.0" \
+        "dock-tint-color='#deddda'" \
+        "dock-tint-strength=0.2" \
+        "glass-ao-intensity=0.0" \
+        "glass-blur-downscale=1" \
+        "menu-tint-color='#101012'" \
+        "menu-tint-strength=0.18" \
+        "notification-adaptive-text-preference='auto'" \
+        "notification-corner-radius=36.0" \
+        "notification-tint-color='#101012'" \
+        "notification-tint-strength=0.18" \
+        "panel-menu-tint-color='#101012'" \
+        "panel-menu-tint-strength=0.18" \
+        "quick-settings-blur-radius=2" \
+        "quick-settings-saturation=1.5" \
+        "quick-settings-tint-color='#101012'" \
+        "quick-settings-tint-strength=0.18" \
+        "quick-settings-toggle-corner-radius=34.0" \
+        "quick-settings-toggle-tint-strength=0.5" \
+        "shadow-intensity=0.0"; do
+            k="${kv%%=*}"; v="${kv#*=}"
+            cur="$(dconf read "${base}${k}" 2>/dev/null || true)"
+            [ -n "$cur" ] || continue
+            [ "$cur" = "$v" ] && continue
+            n=$((n + 1))
+            [ "$DRY_RUN" -eq 1 ] || dconf write "${base}${k}" "$v" 2>/dev/null || true
+        done
+        [ "$n" -eq 0 ] || log "  · Liquid Glass: $n valores actualizados al preset de Angelo"
+    fi
+    if [ "$DRY_RUN" -eq 0 ]; then
+        mkdir -p "$(dirname "$marker")" 2>/dev/null && : > "$marker" 2>/dev/null || true
+    fi
+}
+migrate_liquid_glass_look
+
 parse_list() {
     printf '%s' "$1" \
         | sed -e 's/^@as //' -e 's/^\[//' -e 's/\]$//' \
