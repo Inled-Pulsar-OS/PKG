@@ -39,8 +39,8 @@ case "$PROFILE" in
         dconf write /org/gnome/shell/extensions/liquid-glass/notification-adaptive-text-preference "'auto'"
         dconf write /org/gnome/shell/extensions/liquid-glass/menu-enable-adaptive-text-color true
         dconf write /org/gnome/shell/extensions/liquid-glass/panel-menu-enable-adaptive-text-color true
-        dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius 16.0
-        dconf write /org/gnome/shell/extensions/liquid-glass/dock-glass-shape-n 4.5
+        dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius 18.5
+        dconf write /org/gnome/shell/extensions/liquid-glass/dock-glass-shape-n 11.0
         dconf write /org/gnome/shell/extensions/liquid-glass/profile-style "'new'"
         gsettings set org.gnome.shell.extensions.liquid-glass profile-style 'new' 2>/dev/null || true
 
@@ -80,8 +80,8 @@ case "$PROFILE" in
         dconf write /org/gnome/shell/extensions/liquid-glass/dock-tint-color "'#000000'"
         dconf write /org/gnome/shell/extensions/liquid-glass/dock-tint-strength 0.22
         dconf write /org/gnome/shell/extensions/liquid-glass/dock-blur-radius 10
-        dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius 16.0
-        dconf write /org/gnome/shell/extensions/liquid-glass/dock-glass-shape-n 4.5
+        dconf write /org/gnome/shell/extensions/liquid-glass/dock-corner-radius 18.5
+        dconf write /org/gnome/shell/extensions/liquid-glass/dock-glass-shape-n 11.0
         dconf write /org/gnome/shell/extensions/liquid-glass/quick-settings-tint-color "'#000000'"
         dconf write /org/gnome/shell/extensions/liquid-glass/quick-settings-tint-strength 0.28
         dconf write /org/gnome/shell/extensions/liquid-glass/quick-settings-toggle-tint-strength 0.28
