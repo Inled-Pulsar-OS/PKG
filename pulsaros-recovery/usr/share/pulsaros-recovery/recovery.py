@@ -6721,7 +6721,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _safe_console_print(msg)
                 GLib.idle_add(self.append_log, line)
 
-            def exec_cmd(cmd, shell=False):
+            def exec_cmd(cmd, shell=False, check=True):
                 cmd_str = ' '.join(cmd) if isinstance(cmd, list) else cmd
                 log_msg(f"Running: {cmd_str}")
                 if "TEST_MODE" in os.environ:
@@ -6730,6 +6730,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 res = subprocess.run(cmd, shell=shell, capture_output=True, text=True)
                 if res.returncode != 0:
                     err_msg = f"Failed: {cmd_str}\n{res.stderr}"
+                    if not check:
+                        log_msg(f"WARNING (ignored): {err_msg}")
+                        return res.stdout or ""
                     log_msg(f"ERROR: {err_msg}")
                     raise Exception(err_msg)
                 if res.stdout:
