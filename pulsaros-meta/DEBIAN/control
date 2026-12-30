@@ -1,10 +1,10 @@
 Package: pulsaros-meta
-Version: 1.0.41
+Version: 1.0.42
 Section: admin
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
-Depends: pulsaros-snapshots, pulsaros-drivers, pulsaros-branding, pulsaros-theme, pulsaros-symbols, pulsaros-gnome, pulsaros-global-menu, pulsaros-isle, pulsaros-search-hub, pulsaros-sddm, pulsaros-plymouth, pulsaros-welcome, pulsaros-recovery, pulsaros-live-wallpaper, pulsaros-bootsound, pulsaros-hibernate, pulsar-pear-sound-theme, pulsaros-boot-icons, pulsaros-emoji-fonts, gnome-macos-remap-wayland, pulsaros-circle-to-search, pulsaros-flashback-machine, sayri, pulsaros-vpn, pulsaros-cloud, pulsaros-whatsnew, appinstall, appinstall-gui, pulsaros-flydrop, pulsaros-feedback, pulsar-dmg-viewer, calculator, pulsar-files, video-player, system-settings, system-monitor, pulsar-ui, pulsaros-gtk-jelly, pulsaros-reims-vgpu
+Depends: fonts-noto-core, fonts-noto-cjk, pulsaros-snapshots, pulsaros-drivers, pulsaros-branding, pulsaros-theme, pulsaros-symbols, pulsaros-gnome, pulsaros-global-menu, pulsaros-isle, pulsaros-search-hub, pulsaros-sddm, pulsaros-plymouth, pulsaros-welcome, pulsaros-recovery, pulsaros-live-wallpaper, pulsaros-bootsound, pulsaros-hibernate, pulsar-pear-sound-theme, pulsaros-boot-icons, pulsaros-emoji-fonts, gnome-macos-remap-wayland, pulsaros-circle-to-search, pulsaros-flashback-machine, sayri, pulsaros-vpn, pulsaros-cloud, pulsaros-whatsnew, appinstall, appinstall-gui, pulsaros-flydrop, pulsaros-feedback, pulsar-dmg-viewer, calculator, pulsar-files, video-player, system-settings, system-monitor, pulsar-ui, pulsaros-gtk-jelly, pulsaros-reims-vgpu
 Suggests: seafari
 Description: Metapackage that pulls in every Pulsar OS package.
  Installs newly added Pulsar OS packages on pre-existing installations:
