@@ -29,10 +29,10 @@ No source found describes the reveal animation or its timing.
 |---|---|---|
 | Open in `Idle`, reveal the circles | Done, commit `121e5a5a` | None |
 | Sizes: 740 wide, 60 px circles, 12 px gap | Done | None |
-| Pill corner radius | 22 px (`idle.css`, `shapes()`) | Full capsule |
-| Glass per shape | Works in the VM, uncommitted | Darker than the dock, inner frame about 10 px inside each edge |
-| Rim light | Off for all app windows | Missing |
-| Light mode | CSS tint exists, extension tint is black 10% | Darker than reference |
+| Pill corner radius | Full capsule | None |
+| Glass per shape | Works in the VM | None |
+| Rim, tint, lens | The dock's | None |
+| Light mode | Dark ink, readable | None |
 | Buttons appearing | CSS slides, glass appears after the slide ends | Glass pops in |
 
 ## Steps

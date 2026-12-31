@@ -76,6 +76,17 @@ window.spotlight-window.idle.liquid-glass.light button.mode-button {
 }
 window.spotlight-window.idle.liquid-glass.dark .search-icon,
 window.spotlight-window.idle.liquid-glass.dark .search-input placeholder {
-    color: rgba(255, 255, 255, 0.85);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    opacity: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+window.spotlight-window.idle.liquid-glass.dark button.mode-button image {
+    color: #ffffff;
+    -gtk-icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+window.spotlight-window.idle.liquid-glass.light .search-icon,
+window.spotlight-window.idle.liquid-glass.light .search-input placeholder {
+    color: #1c2348;
+    opacity: 1;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
 }
