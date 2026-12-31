@@ -56,14 +56,59 @@ impl SearchHeader {
     }
 }
 
-/// The four round mode buttons and the revealer that slides them in beside the pill.
-pub(super) fn build_mode_buttons() -> (gtk4::Box, gtk4::Revealer) {
-    let mode_buttons = gtk4::Box::new(gtk4::Orientation::Horizontal, MODE_GAP as i32);
+const BUTTON_SIZE: f64 = MODE_BTN;
+/// A button leaves the pill this small and grows as it travels.
+const BUTTON_START: f64 = 28.0;
+const EMERGE_MS: f64 = 380.0;
+const STAGGER_MS: f64 = 45.0;
+/// Space between the pill and the first button. It opens with that button, so the pill
+/// shrinks smoothly; a margin would open all at once.
+const PILL_GAP: f64 = 2.0 * MODE_GAP;
+pub(super) const REVEAL_MS: f64 = EMERGE_MS + STAGGER_MS * (BAR_BUTTONS.len() - 1) as f64;
+
+/// Where button `index` is `ms` into the reveal, as (x, diameter, opacity); `None` before
+/// its turn. They all start in the first slot and spring out to their own.
+fn emerge(ms: f64, index: usize) -> Option<(f64, f64, f64)> {
+    let t = ((ms - STAGGER_MS * index as f64) / EMERGE_MS).min(1.0);
+    if t <= 0.0 {
+        return None;
+    }
+    // Ease out with a slight overshoot.
+    let u = t - 1.0;
+    let spring = 1.0 + 2.2 * u * u * u + 1.2 * u * u;
+    let size = (BUTTON_START + (BUTTON_SIZE - BUTTON_START) * spring).min(BUTTON_SIZE).round();
+    let centre = BUTTON_SIZE / 2.0 + (BUTTON_SIZE + MODE_GAP) * index as f64 * spring;
+    let lead = PILL_GAP * (ms / EMERGE_MS).min(1.0);
+    Some((lead + centre - size / 2.0, size, (t * 2.5).min(1.0)))
+}
+
+/// Draw the buttons as they are `ms` into the reveal, at the window's `zoom`.
+pub(super) fn place_mode_buttons(buttons: &gtk4::Fixed, ms: f64, zoom: f64) {
+    buttons.set_size_request(-1, (BUTTON_SIZE * zoom).round() as i32);
+    let mut child = buttons.first_child();
+    let mut index = 0;
+    while let Some(widget) = child {
+        let at = emerge(ms, index);
+        widget.set_visible(at.is_some());
+        if let Some((x, size, opacity)) = at {
+            let side = (size * zoom).round() as i32;
+            widget.set_size_request(side, side);
+            widget.set_opacity(opacity);
+            buttons.move_(&widget, x * zoom, (BUTTON_SIZE - size) * zoom / 2.0);
+        }
+        child = widget.next_sibling();
+        index += 1;
+    }
+}
+
+/// The four round mode buttons and the revealer that shows them beside the pill.
+pub(super) fn build_mode_buttons() -> (gtk4::Fixed, gtk4::Revealer) {
+    let mode_buttons = gtk4::Fixed::new();
+    // No width request: the buttons' positions set it, so the pill gives way as they leave.
     mode_buttons.add_css_class("mode-buttons");
-    mode_buttons.set_margin_start(MODE_GAP as i32);
     let buttons_revealer = gtk4::Revealer::builder()
-        .transition_type(gtk4::RevealerTransitionType::SlideLeft)
-        .transition_duration(200)
+        // `place_mode_buttons` animates; the revealer only shows and hides.
+        .transition_type(gtk4::RevealerTransitionType::None)
         .reveal_child(false)
         .child(&mode_buttons)
         .build();
@@ -78,7 +123,7 @@ pub(super) fn build_mode_buttons() -> (gtk4::Box, gtk4::Revealer) {
         b.set_focusable(false);
         b.set_valign(gtk4::Align::Center);
         b.set_tooltip_text(Some(&tr(tip)));
-        mode_buttons.append(&b);
+        mode_buttons.put(&b, 0.0, 0.0);
     }
     (mode_buttons, buttons_revealer)
 }
@@ -130,4 +175,24 @@ pub(super) fn build_toast() -> (gtk4::Box, gtk4::Label, gtk4::Button) {
     toast_pill.append(&footer_status);
     toast_pill.append(&toast_undo);
     (toast_pill, footer_status, toast_undo)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn buttons_emerge_in_turn_and_settle_in_their_slots() {
+        assert!(emerge(0.0, 0).is_none() && emerge(STAGGER_MS, 1).is_none());
+        for i in 0..BAR_BUTTONS.len() {
+            let slot = PILL_GAP + (BUTTON_SIZE + MODE_GAP) * i as f64;
+            assert_eq!(emerge(REVEAL_MS, i), Some((slot, BUTTON_SIZE, 1.0)));
+            for ms in 0..=REVEAL_MS as u32 {
+                if let Some((x, size, _)) = emerge(ms as f64, i) {
+                    // The spring may pass the slot a little, never by a whole gap and a half.
+                    assert!(x >= 0.0 && size <= BUTTON_SIZE && x <= slot + 1.5 * MODE_GAP);
+                }
+            }
+        }
+    }
 }

@@ -79,8 +79,7 @@ pub(super) fn zoom_css(z: f64) -> String {
          window.spotlight-window .search-header {{ min-height: {}px; }}
          window.spotlight-window.idle .search-header {{ min-height: {}px; }}
          window.spotlight-window.idle entry.search-input, window.spotlight-window.idle entry.search-input > text {{ font-size: {}px; }}
-         window.spotlight-window button.mode-button {{ min-width: {}px; min-height: {}px; -gtk-icon-size: {}px; }}
-         window.spotlight-window .mode-buttons {{ margin-left: {}px; }}",
+         window.spotlight-window button.mode-button {{ -gtk-icon-size: {}px; }}",
         p(13.0),
         p(30.0),
         p(56.0),
@@ -94,10 +93,7 @@ pub(super) fn zoom_css(z: f64) -> String {
         p(76.0),
         p(PILL_H as f64),
         p(24.0),
-        p(MODE_BTN),
-        p(MODE_BTN),
-        p(26.0),
-        p(MODE_GAP)
+        p(26.0)
     )
 }
 
@@ -106,6 +102,12 @@ impl SpotlightWindow {
         let z = ((z * 10.0).round() / 10.0).clamp(ZOOM_MIN, ZOOM_MAX);
         self.zoom_provider.load_from_string(&zoom_css(z));
         self.apply_size(z);
+        if self.bar.buttons_revealer.reveals_child() {
+            if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
+                a.pause();
+            }
+            place_mode_buttons(&self.bar.mode_buttons, REVEAL_MS, z);
+        }
         let mut c = self.config.borrow_mut();
         c.zoom = z;
         c.save();

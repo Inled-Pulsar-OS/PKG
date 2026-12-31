@@ -37,7 +37,7 @@ mod chrome;
 mod dialog;
 mod emoji;
 mod header;
-use header::{build_category_bar, build_mode_buttons, build_toast, SearchHeader};
+use header::{build_category_bar, build_mode_buttons, build_toast, place_mode_buttons, SearchHeader, REVEAL_MS};
 mod keys;
 mod panel;
 mod pointer;
@@ -125,8 +125,9 @@ struct ToastUi {
 /// The mode-button bar and the pointer tracking that reveals it.
 struct Bar {
     /// The four round mode buttons; visible only in `IdleModes`.
-    mode_buttons: gtk4::Box,
+    mode_buttons: gtk4::Fixed,
     buttons_revealer: gtk4::Revealer,
+    reveal_anim: RefCell<Option<adw::TimedAnimation>>,
     size_anim: RefCell<Option<adw::TimedAnimation>>,
     /// True once the Shell extension reports pointer motion; the window's own motion events
     /// (local coordinates) are then ignored so the two coordinate spaces never mix.
@@ -365,6 +366,7 @@ impl SpotlightWindow {
             bar: Bar {
                 mode_buttons,
                 buttons_revealer,
+                reveal_anim: RefCell::new(None),
                 size_anim: RefCell::new(None),
                 global_pointer: Cell::new(false),
                 hypr_poll: RefCell::new(None),
@@ -456,7 +458,7 @@ impl SpotlightWindow {
         if self.bar.buttons_revealer.is_child_revealed() {
             let mut child = self.bar.mode_buttons.first_child();
             while let Some(widget) = child {
-                if widget.downcast_ref::<gtk4::Button>().is_some() {
+                if widget.is_visible() && widget.downcast_ref::<gtk4::Button>().is_some() {
                     if let Some(r) = rect(&widget, None) {
                         shapes.push(r);
                     }
@@ -521,7 +523,7 @@ impl SpotlightWindow {
     fn apply_layout(&self, state: LayoutState) {
         self.layout.set(state);
         let idle = state != LayoutState::Panel;
-        self.bar.buttons_revealer.set_reveal_child(state == LayoutState::IdleModes);
+        self.show_mode_buttons(state == LayoutState::IdleModes);
         if state == LayoutState::IdleModes {
             self.bar.revealed.set(true);
         }
@@ -538,6 +540,30 @@ impl SpotlightWindow {
             self.window.remove_css_class("idle");
         }
         self.apply_size(self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX));
+    }
+
+    /// Show the buttons emerging from the pill, or hide them at once.
+    fn show_mode_buttons(&self, show: bool) {
+        if show == self.bar.buttons_revealer.reveals_child() {
+            return;
+        }
+        if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
+            a.pause();
+        }
+        if show {
+            let buttons = self.bar.mode_buttons.clone();
+            let zoom = self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX);
+            place_mode_buttons(&buttons, 0.0, zoom);
+            // libadwaita jumps to the end when `gtk-enable-animations` is off.
+            let target = adw::CallbackAnimationTarget::new(move |ms| place_mode_buttons(&buttons, ms, zoom));
+            let anim = adw::TimedAnimation::new(&self.window, 0.0, REVEAL_MS, REVEAL_MS as u32, target);
+            anim.set_easing(adw::Easing::Linear);
+            self.bar.buttons_revealer.set_reveal_child(true);
+            anim.play();
+            *self.bar.reveal_anim.borrow_mut() = Some(anim);
+        } else {
+            self.bar.buttons_revealer.set_reveal_child(false);
+        }
     }
 
     fn apply_size(&self, zoom: f64) {
