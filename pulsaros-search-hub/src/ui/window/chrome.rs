@@ -16,14 +16,16 @@ pub(super) const BAR_BUTTONS: [(usize, &str); 4] = [(1, tr_noop("Applications"))
 pub(super) const ZOOM_MIN: f64 = 0.8;
 pub(super) const ZOOM_MAX: f64 = 1.6;
 
+/// Whether the Shell draws glass behind the window, so the idle bar can drop its own fill.
 pub(super) fn pulsar_liquid_glass_enabled() -> bool {
-    let Some(src) = gtk4::gio::SettingsSchemaSource::default() else { return true };
-    if src.lookup("org.gnome.shell", true).is_none() {
-        return true;
+    const UUID: &str = "liquid-glass@thinkingcoding1231.gmail.com";
+    let has_shell = gtk4::gio::SettingsSchemaSource::default().is_some_and(|s| s.lookup("org.gnome.shell", true).is_some());
+    if !has_shell {
+        return false;
     }
     let settings = gtk4::gio::Settings::new("org.gnome.shell");
-    let exts = settings.strv("enabled-extensions");
-    exts.iter().any(|u| u.contains("blur") || u.contains("glass"))
+    let listed = |key: &str| settings.strv(key).iter().any(|u| u.as_str() == UUID);
+    listed("enabled-extensions") && !listed("disabled-extensions")
 }
 
 /// Load `data/icons/<name>` from the install dirs, falling back to the source tree.

@@ -448,8 +448,9 @@ impl SpotlightWindow {
         };
 
         let mut shapes = Vec::new();
-        let radius = if self.layout.get() == LayoutState::Panel { 20.0 } else { 22.0 };
-        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), Some(radius)) {
+        // The idle pill is a full capsule.
+        let radius = (self.layout.get() == LayoutState::Panel).then_some(20.0);
+        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), radius) {
             shapes.push(r);
         }
         if self.bar.buttons_revealer.is_child_revealed() {
@@ -476,6 +477,8 @@ impl SpotlightWindow {
 
         self.bar.revealed.set(false);
         self.bar.pointer_origin.set(None);
+        // Else the window keeps ignoring its own motion after one report from the Shell.
+        self.bar.global_pointer.set(false);
         self.reset_to_root();
         self.window.present();
         self.start_hypr_pointer_poll();

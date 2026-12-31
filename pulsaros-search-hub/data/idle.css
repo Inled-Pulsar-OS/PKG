@@ -2,7 +2,7 @@
    Loaded last so it wins over the Panel rules in light.css, dark.css and liquid-glass.css. */
 
 window.spotlight-window.idle .spotlight-main {
-    border-radius: 22px;
+    border-radius: 999px;
     background-image: none;
 }
 window.spotlight-window.idle .search-header {
@@ -51,4 +51,31 @@ window.spotlight-window.idle.dark button.mode-button {
 window.spotlight-window.idle.dark .search-icon,
 window.spotlight-window.idle.dark .search-input placeholder {
     color: rgba(242, 244, 251, 0.65);
+}
+
+/* After the light and dark button rules, which have the same weight and would hide it. */
+window.spotlight-window.idle button.mode-button:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+/* The Liquid Glass extension draws the material and its rim, so nothing here may cover it.
+   No !important: GTK drops any declaration that has it. */
+window.spotlight-window.idle.liquid-glass .spotlight-main,
+window.spotlight-window.idle.liquid-glass button.mode-button {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+window.spotlight-window.idle.liquid-glass button.mode-button:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+/* Dark ink needs a light veil to stay readable over a dark wallpaper. */
+window.spotlight-window.idle.liquid-glass.light .spotlight-main,
+window.spotlight-window.idle.liquid-glass.light button.mode-button {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+window.spotlight-window.idle.liquid-glass.dark .search-icon,
+window.spotlight-window.idle.liquid-glass.dark .search-input placeholder {
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
