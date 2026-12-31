@@ -432,30 +432,31 @@ impl SpotlightWindow {
 
 
 
-    /// Rectangles the Shell extension should blur individually: the search pill and
-    /// each visible round mode button. `inset` keeps the rectangular blur inside the
-    /// rounded shape so the transparent gap never receives blur and corners have no
-    /// square spikes. Coordinates are window-local.
+    /// Surfaces the Liquid Glass extension draws one by one: the search pill (or Panel) and
+    /// each visible round mode button, as (x, y, width, height, corner radius) in window
+    /// coordinates. The radii are those of `base.css` and `idle.css`.
     pub fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
-        let rect = |widget: &gtk4::Widget, inset: f64| -> Option<(f64, f64, f64, f64, f64)> {
+        let rect = |widget: &gtk4::Widget, radius: Option<f64>| -> Option<(f64, f64, f64, f64, f64)> {
             let (x, y) = widget.translate_coordinates(&self.window, 0.0, 0.0)?;
             let width = widget.width() as f64;
             let height = widget.height() as f64;
             if width <= 0.0 || height <= 0.0 {
                 return None;
             }
-            Some((x, y, width, height, inset))
+            // No radius given: round, half the height.
+            Some((x, y, width, height, radius.unwrap_or(height / 2.0)))
         };
 
         let mut shapes = Vec::new();
-        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), 8.0) {
+        let radius = if self.layout.get() == LayoutState::Panel { 20.0 } else { 22.0 };
+        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), Some(radius)) {
             shapes.push(r);
         }
         if self.bar.buttons_revealer.is_child_revealed() {
             let mut child = self.bar.mode_buttons.first_child();
             while let Some(widget) = child {
                 if widget.downcast_ref::<gtk4::Button>().is_some() {
-                    if let Some(r) = rect(&widget, 10.0) {
+                    if let Some(r) = rect(&widget, None) {
                         shapes.push(r);
                     }
                 }
