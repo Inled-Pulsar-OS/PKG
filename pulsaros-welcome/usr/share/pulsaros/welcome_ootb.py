@@ -828,7 +828,48 @@ def get_country_defaults(country_name):
         return {'locale': 'pt_BR.UTF-8', 'layout': 'br', 'timezone': 'America/Sao_Paulo'}
     elif any(s in c_lower for s in ['portugal']):
         return {'locale': 'pt_PT.UTF-8', 'layout': 'pt', 'timezone': 'Europe/Lisbon'}
-    return {'locale': 'en_US.UTF-8', 'layout': 'us', 'timezone': 'UTC'}
+    return _generic_country_defaults(country_name)
+
+
+def _generic_country_defaults(country_name):
+    """Best effort for countries without a hand-written entry: timezone from zone.tab,
+    keyboard = country code when it exists. Returns timezone None if unknown, so the
+    wizard asks the user instead of silently assuming UTC."""
+    code = None
+    tz = None
+    try:
+        with open('/usr/share/zoneinfo/iso3166.tab', encoding='utf-8') as f:
+            for line in f:
+                if line.startswith('#') or '\t' not in line:
+                    continue
+                cc, name = line.rstrip('\n').split('\t', 1)
+                if name.strip().lower() == country_name.strip().lower():
+                    code = cc
+                    break
+        if code:
+            with open('/usr/share/zoneinfo/zone.tab', encoding='utf-8') as f:
+                for line in f:
+                    if line.startswith('#'):
+                        continue
+                    parts = line.rstrip('\n').split('\t')
+                    if len(parts) >= 3 and parts[0] == code:
+                        tz = parts[2]
+                        break
+    except Exception:
+        pass
+    layout = code.lower() if code and os.path.isdir('/usr/share/X11/xkb/symbols') and os.path.exists('/usr/share/X11/xkb/symbols/' + code.lower()) else 'us'
+    locale_guess = 'en_US.UTF-8'
+    if code:
+        try:
+            with open('/usr/share/i18n/SUPPORTED', encoding='utf-8') as f:
+                for line in f:
+                    tok = line.split()
+                    if tok and tok[0].endswith('_' + code + '.UTF-8'):
+                        locale_guess = tok[0]
+                        break
+        except Exception:
+            pass
+    return {'locale': locale_guess, 'layout': layout, 'timezone': tz}
 
 
 def detect_system_defaults():
@@ -1203,7 +1244,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.has_camera = has_camera_hardware()
 
         # Build pages
-        self.is_customizing = not self.detection_successful
+        self.is_customizing = False
         self.build_quick_setup_page()
         self.build_country_page()
         self.build_lang_page()
@@ -1234,7 +1275,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             def _retry_geoip():
                 for delay in (2, 4):
                     time.sleep(delay)
-                    if self.stack.get_visible_child_name() != "country_select" or getattr(self, "is_customizing", False) and self.detection_successful:
+                    if self.stack.get_visible_child_name() != "country_select" or self.selected_country:
                         return
                     if not get_active_network():
                         continue
@@ -1288,7 +1329,7 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Manage Next button sensitivity according to page requirements
         if current_page == "quick_setup":
-            self.btn_next.set_sensitive(True)
+            self.btn_next.set_sensitive(not self.express_missing())
         elif current_page == "country_select":
             has_country = bool(getattr(self, "selected_country", None))
             if not has_country and hasattr(self, "country_listbox"):
@@ -1423,10 +1464,10 @@ class OOTBWindow(Adw.ApplicationWindow):
             row.append(edit_btn)
             return row, lbl_name, edit_btn
 
-        self.val_country = Gtk.Label(label=self.selected_country or "Spain")
-        self.val_language = Gtk.Label(label=get_readable_locale_name(self.selected_language or "es_ES.UTF-8"))
-        self.val_keymap = Gtk.Label(label=(self.selected_keymap or "es").upper())
-        self.val_timezone = Gtk.Label(label=self.selected_timezone or "Europe/Madrid")
+        self.val_country = Gtk.Label(label=self.selected_country or "—")
+        self.val_language = Gtk.Label(label=get_readable_locale_name(self.selected_language) if self.selected_language else "—")
+        self.val_keymap = Gtk.Label(label=(self.selected_keymap or "—").upper())
+        self.val_timezone = Gtk.Label(label=self.selected_timezone or "—")
 
         r1, self.lbl_card_country, _unused = make_preset_row(_("Country / Region:"), self.val_country, "country_select")
         r2, self.lbl_card_lang, _unused = make_preset_row(_("Language:"), self.val_language, "lang_select")
@@ -1438,6 +1479,13 @@ class OOTBWindow(Adw.ApplicationWindow):
         card.append(r3)
         card.append(r4)
         box.append(card)
+
+        self.quick_setup_warn = Gtk.Label()
+        self.quick_setup_warn.add_css_class("error")
+        self.quick_setup_warn.set_visible(False)
+        self.quick_setup_warn.set_wrap(True)
+        self.quick_setup_warn.set_max_width_chars(42)
+        box.append(self.quick_setup_warn)
 
         # Secondary Button: Customize Settings
         self.btn_customize = Gtk.Button(label=_("Customize Settings"))
@@ -1465,13 +1513,17 @@ class OOTBWindow(Adw.ApplicationWindow):
         if hasattr(self, 'lbl_card_tz'):
             self.lbl_card_tz.set_text(_("Time Zone:"))
         if hasattr(self, 'val_country'):
-            self.val_country.set_text(self.selected_country or "")
+            self.val_country.set_text(self.selected_country or "—")
         if hasattr(self, 'val_language'):
-            self.val_language.set_text(get_readable_locale_name(self.selected_language or "en_US.UTF-8"))
+            self.val_language.set_text(get_readable_locale_name(self.selected_language) if self.selected_language else "—")
         if hasattr(self, 'val_keymap'):
-            self.val_keymap.set_text((self.selected_keymap or "es").upper())
+            self.val_keymap.set_text((self.selected_keymap or "—").upper())
         if hasattr(self, 'val_timezone'):
-            self.val_timezone.set_text(self.selected_timezone or "")
+            self.val_timezone.set_text(self.selected_timezone or "—")
+        if hasattr(self, 'quick_setup_warn'):
+            miss = self.express_missing()
+            self.quick_setup_warn.set_text(_("Please complete: ") + ", ".join(miss) if miss else "")
+            self.quick_setup_warn.set_visible(bool(miss))
 
     def on_customize_settings_clicked(self, btn):
         self.is_customizing = True
@@ -1634,23 +1686,41 @@ class OOTBWindow(Adw.ApplicationWindow):
         if row is not None:
             self.selected_country = row.country_name
             self.btn_next.set_sensitive(True)
-            c_def = get_country_defaults(self.selected_country)
-            if c_def:
-                if c_def.get('locale'):
-                    self.selected_language = c_def['locale']
-                    if hasattr(self, 'lang_listbox'):
-                        self.select_listbox_row_by_value(self.lang_listbox, "lang_val", self.selected_language)
-                if c_def.get('layout'):
-                    self.selected_keymap = c_def['layout']
-                    if hasattr(self, 'keymap_listbox'):
-                        self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
-                if c_def.get('timezone') and c_def['timezone'] != 'UTC':
-                    self.selected_timezone = c_def['timezone']
-                    if hasattr(self, 'tz_listbox'):
-                        self.select_listbox_row_by_value(self.tz_listbox, "tz_val", self.selected_timezone)
+            self._apply_country_suggestions(self.selected_country)
         else:
             self.selected_country = None
             self.btn_next.set_sensitive(False)
+
+    def _apply_country_suggestions(self, country):
+        """Suggest language, keyboard and time zone for a country. Unknown values stay empty
+        (never a silent UTC) so the user is asked for them."""
+        if getattr(self, "detection_successful", False) and country == (self.defaults or {}).get('country'):
+            return  # keep the values detected from the user's location
+        c_def = get_country_defaults(country) or {}
+        self.selected_language = c_def.get('locale') or None
+        self.selected_keymap = c_def.get('layout') or None
+        tz = c_def.get('timezone')
+        self.selected_timezone = tz if tz and tz != 'UTC' else None
+        for lb, attr, val in (
+            (getattr(self, 'lang_listbox', None), "lang_val", self.selected_language),
+            (getattr(self, 'keymap_listbox', None), "key_val", self.selected_keymap),
+            (getattr(self, 'tz_listbox', None), "tz_val", self.selected_timezone),
+        ):
+            if lb is not None and val:
+                self.select_listbox_row_by_value(lb, attr, val)
+
+    def express_missing(self):
+        """Names of the express-setup values that are still empty."""
+        missing = []
+        if not getattr(self, "selected_country", None):
+            missing.append(_("Country / Region"))
+        if not getattr(self, "selected_language", None):
+            missing.append(_("Language"))
+        if not getattr(self, "selected_keymap", None):
+            missing.append(_("Keyboard"))
+        if not getattr(self, "selected_timezone", None):
+            missing.append(_("Time Zone"))
+        return missing
 
     def build_wifi_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
@@ -3076,6 +3146,9 @@ class OOTBWindow(Adw.ApplicationWindow):
             return
 
         if current_page == "quick_setup":
+            if self.express_missing():
+                self.update_quick_setup_summary()
+                return
             # Accepted Express Setup presets -> skip manual timezone/keymap pages
             self.is_customizing = False
             active_net = get_active_network()
@@ -3090,20 +3163,6 @@ class OOTBWindow(Adw.ApplicationWindow):
                 sel_row = self.country_listbox.get_selected_row()
                 if sel_row is not None:
                     self.selected_country = sel_row.country_name
-            c_def = get_country_defaults(self.selected_country)
-            if c_def:
-                if c_def.get('locale'):
-                    self.selected_language = c_def['locale']
-                    if hasattr(self, 'lang_listbox'):
-                        self.select_listbox_row_by_value(self.lang_listbox, "lang_val", self.selected_language)
-                if c_def.get('layout'):
-                    self.selected_keymap = c_def['layout']
-                    if hasattr(self, 'keymap_listbox'):
-                        self.select_listbox_row_by_value(self.keymap_listbox, "key_val", self.selected_keymap)
-                if c_def.get('timezone') and c_def['timezone'] != 'UTC':
-                    self.selected_timezone = c_def['timezone']
-                    if hasattr(self, 'tz_listbox'):
-                        self.select_listbox_row_by_value(self.tz_listbox, "tz_val", self.selected_timezone)
             if getattr(self, "is_customizing", False):
                 self.stack.set_visible_child_name("lang_select")
             else:
