@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar OS app crash watcher
+Exec=/usr/lib/pulsaros-feedback/app-crash-watch
+NoDisplay=true
+X-GNOME-Autostart-Delay=20

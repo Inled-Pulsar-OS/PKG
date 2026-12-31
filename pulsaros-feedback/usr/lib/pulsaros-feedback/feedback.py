@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """
 Pulsar OS - Feedback & System Logs Reporter
-Opens a pre-formatted GitHub issue in the Inled-Pulsar-OS/PKG repository
-with user comments and system hardware specs, and displays a prominent
-file hand-off screen to easily attach the complete boot logs via Nautilus.
+Collects the system info and logs into one .txt file, shows it, and opens the
+Files app on a separate window with that file selected so the user can upload
+it to Discord when support asks for it.
+
+Other modes:
+  --crash FILE                 report of a GNOME Shell crash (adds FILE to the log)
+  --app-crash FILE --app NAME  dialog for an app that crashed or failed to start:
+                               shows the error log with a "Copy logs" button
 
 Translated with gettext; English is the fallback.
 """
@@ -74,16 +79,16 @@ def get_system_info():
                         break
         except Exception:
             pass
-    info.append(f"**{_("System")}:** {os_name}")
+    info.append(f"{_("System")}: {os_name}")
 
     # Kernel & Arch
     kernel = f"{platform.system()} {platform.release()} ({platform.machine()})"
-    info.append(f"**{_("Kernel")}:** {kernel}")
+    info.append(f"{_("Kernel")}: {kernel}")
 
     # Desktop Environment & Session
     desktop = os.environ.get("XDG_CURRENT_DESKTOP", "GNOME / Unknown")
     session_type = os.environ.get("XDG_SESSION_TYPE", "Unknown")
-    info.append(f"**{_("Desktop Environment")}:** {desktop} ({session_type})")
+    info.append(f"{_("Desktop Environment")}: {desktop} ({session_type})")
 
     # Uptime
     try:
@@ -91,7 +96,7 @@ def get_system_info():
         uptime = res.stdout.strip() if res.returncode == 0 else "N/A"
     except Exception:
         uptime = "N/A"
-    info.append(f"**{_("Uptime")}:** {uptime}")
+    info.append(f"{_("Uptime")}: {uptime}")
 
     # RAM
     try:
@@ -100,7 +105,7 @@ def get_system_info():
                 if line.startswith("MemTotal:"):
                     mem_kb = int(line.split()[1])
                     mem_gb = round(mem_kb / (1024 * 1024), 2)
-                    info.append(f"**{_("RAM Memory")}:** {mem_gb} GB")
+                    info.append(f"{_("RAM Memory")}: {mem_gb} GB")
                     break
     except Exception:
         pass
@@ -111,7 +116,7 @@ def get_system_info():
             for line in f:
                 if "model name" in line:
                     cpu_name = line.split(":", 1)[1].strip()
-                    info.append(f"**{_("Processor")}:** {cpu_name}")
+                    info.append(f"{_("Processor")}: {cpu_name}")
                     break
     except Exception:
         pass
@@ -126,7 +131,7 @@ def get_system_info():
                 if len(parts) >= 3:
                     gpus.append(parts[2].strip())
         if gpus:
-            info.append(f"**{_("Graphics")}:** {', '.join(gpus)}")
+            info.append(f"{_("Graphics")}: {', '.join(gpus)}")
     except Exception:
         pass
 
@@ -169,571 +174,213 @@ def get_boot_errors():
     return _("No critical errors detected in journalctl.")
 
 
-class FeedbackWindow(Adw.ApplicationWindow):
-    def __init__(self, app):
-        super().__init__(application=app, title=_("Feedback & Diagnostics - Pulsar OS"))
-        self.set_default_size(680, 720)
-        self.set_size_request(440, 520)
-
-        self.system_info_text = ""
-        self.boot_logs_text = ""
-        self.boot_errors_text = ""
-        self.saved_log_file = ""
-        self.log_file_size_str = ""
-
-        self._build_ui()
-        self._load_data_async()
-
-    def _build_ui(self):
-        # Toast overlay for notifications
-        self.toast_overlay = Adw.ToastOverlay()
-        self.set_content(self.toast_overlay)
-
-        # Main vertical box
-        main_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.toast_overlay.set_child(main_box)
-
-        # HeaderBar
-        self.header = Adw.HeaderBar()
-        main_box.append(self.header)
-
-        # Stack to switch between Form and File Confirmation view
-        self.stack = Gtk.Stack()
-        self.stack.set_transition_type(Gtk.StackTransitionType.SLIDE_LEFT_RIGHT)
-        self.stack.set_vexpand(True)
-        self.stack.set_hexpand(True)
-        main_box.append(self.stack)
-
-        # Build Views
-        form_view = self._build_form_view()
-        self.stack.add_named(form_view, "form")
-
-        success_view = self._build_success_view()
-        self.stack.add_named(success_view, "success")
-
-        self.stack.set_visible_child_name("form")
-
-    def _build_form_view(self):
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_vexpand(True)
-        scroller.set_hexpand(True)
-        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18)
-        content.set_margin_top(16)
-        content.set_margin_bottom(24)
-        content.set_margin_start(24)
-        content.set_margin_end(24)
-        scroller.set_child(content)
-
-        clamp = Adw.Clamp()
-        clamp.set_maximum_size(620)
-        content.append(clamp)
-
-        form_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        clamp.set_child(form_box)
-
-        # --- Header Card con Logo y Descripción ---
-        banner_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-        banner_box.add_css_class("card")
-        banner_box.set_size_request(-1, 80)
-
-        # App Icon
-        icon_img = Gtk.Image.new_from_icon_name("pulsaros-feedback")
-        icon_img.set_pixel_size(56)
-        icon_img.set_margin_start(16)
-        icon_img.set_margin_top(14)
-        icon_img.set_margin_bottom(14)
-        banner_box.append(icon_img)
-
-        # App Title & Subtitle
-        header_text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
-        header_text_box.set_valign(Gtk.Align.CENTER)
-        header_text_box.set_margin_end(16)
-
-        title_lbl = Gtk.Label(label=_("Pulsar OS Feedback"))
-        title_lbl.add_css_class("title-3")
-        title_lbl.set_xalign(0)
-        header_text_box.append(title_lbl)
-
-        desc_lbl = Gtk.Label(label=_("Submit your feedback, suggestions, or bug reports. System specifications and boot logs will be automatically included."))
-        desc_lbl.set_wrap(True)
-        desc_lbl.add_css_class("dim-label")
-        desc_lbl.set_xalign(0)
-        header_text_box.append(desc_lbl)
-
-        banner_box.append(header_text_box)
-        form_box.append(banner_box)
-
-        # --- Subject / Title ---
-        subject_group = Adw.PreferencesGroup()
-        subject_group.set_title(_("Subject (optional)"))
-        self.entry_subject = Adw.EntryRow()
-        self.entry_subject.set_title(_("Report title"))
-        if hasattr(self.entry_subject, "set_placeholder_text"):
-            self.entry_subject.set_placeholder_text(_("E.g.: Issue connecting Bluetooth, suggestion..."))
-        subject_group.add(self.entry_subject)
-        form_box.append(subject_group)
-
-        # --- Main Description Text Box ---
-        msg_group = Adw.PreferencesGroup()
-        msg_group.set_title(_("Description"))
-        msg_group.set_description(_("Enter your message, feedback, or what you were doing when the issue occurred:"))
-
-        text_frame = Gtk.Frame()
-        text_frame.add_css_class("card")
-
-        text_scroller = Gtk.ScrolledWindow()
-        text_scroller.set_min_content_height(140)
-        text_scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-
-        self.text_view = Gtk.TextView()
-        self.text_view.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
-        self.text_view.set_margin_top(12)
-        self.text_view.set_margin_bottom(12)
-        self.text_view.set_margin_start(12)
-        self.text_view.set_margin_end(12)
-        self.text_buffer = self.text_view.get_buffer()
-
-        text_scroller.set_child(self.text_view)
-        text_frame.set_child(text_scroller)
-        msg_group.add(text_frame)
-        form_box.append(msg_group)
-
-        # --- Dropdown / Expander to preview all data (internal scroll) ---
-        preview_group = Adw.PreferencesGroup()
-        preview_group.set_title(_("Data to be submitted"))
-
-        self.expander = Adw.ExpanderRow()
-        self.expander.set_title(_("📋 View all data to be submitted"))
-        self.expander.set_subtitle(_("System specifications and logs since PC boot"))
-        self.expander.set_expanded(False)
-
-        expander_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        expander_box.set_margin_top(10)
-        expander_box.set_margin_bottom(10)
-        expander_box.set_margin_start(10)
-        expander_box.set_margin_end(10)
-
-        # Loading status indicator
-        self.status_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        self.spinner = Gtk.Spinner()
-        self.spinner.start()
-        self.status_lbl = Gtk.Label(label=_("Loading system logs since boot..."))
-        self.status_lbl.add_css_class("dim-label")
-        self.status_box.append(self.spinner)
-        self.status_box.append(self.status_lbl)
-        expander_box.append(self.status_box)
-
-        # Internal scrolled window
-        logs_scroller = Gtk.ScrolledWindow()
-        logs_scroller.set_min_content_height(240)
-        logs_scroller.set_max_content_height(300)
-        logs_scroller.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
-        logs_scroller.add_css_class("card")
-
-        self.logs_view = Gtk.TextView()
-        self.logs_view.set_editable(False)
-        self.logs_view.set_cursor_visible(False)
-        self.logs_view.set_monospace(True)
-        self.logs_view.set_wrap_mode(Gtk.WrapMode.NONE)
-        self.logs_view.set_margin_top(8)
-        self.logs_view.set_margin_bottom(8)
-        self.logs_view.set_margin_start(8)
-        self.logs_view.set_margin_end(8)
-        self.logs_buffer = self.logs_view.get_buffer()
-        self.logs_buffer.set_text(_("Gathering journalctl logs..."))
-
-        logs_scroller.set_child(self.logs_view)
-        expander_box.append(logs_scroller)
-
-        # Action bar with Copy button
-        actions_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        actions_bar.set_halign(Gtk.Align.END)
-        actions_bar.set_margin_top(4)
-
-        btn_copy = Gtk.Button(label=_("Copy all to clipboard"))
-        btn_copy.set_icon_name("edit-copy-symbolic")
-        btn_copy.connect("clicked", self._on_copy_clicked)
-        actions_bar.append(btn_copy)
-
-        expander_box.append(actions_bar)
-        self.expander.add_row(expander_box)
-        preview_group.add(self.expander)
-        form_box.append(preview_group)
-
-        # --- Submit Button & GitHub Account Notice ---
-        submit_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        submit_box.set_margin_top(8)
-        submit_box.set_halign(Gtk.Align.FILL)
-
-        self.btn_submit = Gtk.Button()
-        self.btn_submit.add_css_class("suggested-action")
-        self.btn_submit.add_css_class("pill")
-        self.btn_submit.set_size_request(-1, 50)
-
-        btn_content = Adw.ButtonContent()
-        btn_content.set_icon_name("mail-send-symbolic")
-        btn_content.set_label(_("Submit Feedback to GitHub"))
-        self.btn_submit.set_child(btn_content)
-        self.btn_submit.connect("clicked", self._on_submit_clicked)
-        submit_box.append(self.btn_submit)
-
-        # GitHub notice
-        notice_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        notice_box.set_halign(Gtk.Align.CENTER)
-
-        notice_icon = Gtk.Image.new_from_icon_name("dialog-information-symbolic")
-        notice_icon.add_css_class("dim-label")
-        notice_box.append(notice_icon)
-
-        notice_lbl = Gtk.Label(label=_("A GitHub account is required to publish the issue in the PKG repository."))
-        notice_lbl.add_css_class("dim-label")
-        notice_lbl.add_css_class("caption")
-        notice_box.append(notice_lbl)
-
-        submit_box.append(notice_box)
-        form_box.append(submit_box)
-
-        return scroller
-
-    def _build_success_view(self):
-        """Vista grande post-envío para guiar al usuario a adjuntar el archivo vía Nautilus."""
-        scroller = Gtk.ScrolledWindow()
-        scroller.set_vexpand(True)
-        scroller.set_hexpand(True)
-        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-
-        clamp = Adw.Clamp()
-        clamp.set_maximum_size(620)
-        clamp.set_margin_top(28)
-        clamp.set_margin_bottom(36)
-        clamp.set_margin_start(24)
-        clamp.set_margin_end(24)
-        scroller.set_child(clamp)
-
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
-        box.set_valign(Gtk.Align.CENTER)
-        clamp.set_child(box)
-
-        # Big Hero Icon
-        hero_icon = Gtk.Image.new_from_icon_name("emblem-ok-symbolic")
-        hero_icon.set_pixel_size(84)
-        hero_icon.add_css_class("accent")
-        box.append(hero_icon)
-
-        # Title & Subtitle
-        title_lbl = Gtk.Label(label=_("Issue opened on GitHub!"))
-        title_lbl.add_css_class("title-1")
-        title_lbl.set_justify(Gtk.Justification.CENTER)
-        box.append(title_lbl)
-
-        desc_lbl = Gtk.Label(label=_("GitHub limits issue text to 6,000 characters. To include the full system logs, please attach the generated logs file."))
-        desc_lbl.set_wrap(True)
-        desc_lbl.set_justify(Gtk.Justification.CENTER)
-        desc_lbl.add_css_class("dim-label")
-        box.append(desc_lbl)
-
-        # --- Tarjeta del archivo generado ---
-        file_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
-        file_card.add_css_class("card")
-        file_card.set_margin_top(6)
-        file_card.set_margin_bottom(6)
-        file_card.set_margin_start(8)
-        file_card.set_margin_end(8)
-
-        card_header = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
-        card_header.set_margin_top(16)
-        card_header.set_margin_start(16)
-        card_header.set_margin_end(16)
-
-        doc_icon = Gtk.Image.new_from_icon_name("text-x-generic")
-        doc_icon.set_pixel_size(48)
-        card_header.append(doc_icon)
-
-        file_info_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        file_info_box.set_valign(Gtk.Align.CENTER)
-
-        self.success_filename_lbl = Gtk.Label(label="pulsar_boot_logs.txt")
-        self.success_filename_lbl.add_css_class("heading")
-        self.success_filename_lbl.set_xalign(0)
-        file_info_box.append(self.success_filename_lbl)
-
-        self.success_filepath_lbl = Gtk.Label(label="/path/to/log.txt")
-        self.success_filepath_lbl.add_css_class("dim-label")
-        self.success_filepath_lbl.add_css_class("caption")
-        self.success_filepath_lbl.set_wrap(True)
-        self.success_filepath_lbl.set_xalign(0)
-        file_info_box.append(self.success_filepath_lbl)
-
-        card_header.append(file_info_box)
-        file_card.append(card_header)
-
-        # Instructions inside card
-        inst_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        inst_box.set_margin_start(16)
-        inst_box.set_margin_end(16)
-        inst_box.set_margin_top(8)
-        inst_box.set_margin_bottom(16)
-
-        inst_title = Gtk.Label(label=_("💡 How to attach it to GitHub:"))
-        inst_title.add_css_class("heading")
-        inst_title.set_xalign(0)
-        inst_box.append(inst_title)
-
-        inst_step1 = Gtk.Label(label=_("1. Click 'Show file in Nautilus' below."))
-        inst_step1.set_xalign(0)
-        inst_step1.set_wrap(True)
-        inst_box.append(inst_step1)
-
-        inst_step2 = Gtk.Label(label=_("2. Drag and drop the selected file into the GitHub issue box in your browser (or click 'Attach files' at the bottom left)."))
-        inst_step2.set_xalign(0)
-        inst_step2.set_wrap(True)
-        inst_box.append(inst_step2)
-
-        file_card.append(inst_box)
-        box.append(file_card)
-
-        # --- Action Buttons ---
-        buttons_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        buttons_box.set_margin_top(8)
-
-        # Big Nautilus Button
-        btn_nautilus = Gtk.Button()
-        btn_nautilus.add_css_class("suggested-action")
-        btn_nautilus.add_css_class("pill")
-        btn_nautilus.set_size_request(-1, 52)
-        
-        nautilus_content = Adw.ButtonContent()
-        nautilus_content.set_icon_name("system-file-manager-symbolic")
-        nautilus_content.set_label(_("Show file in Nautilus"))
-        btn_nautilus.set_child(nautilus_content)
-        btn_nautilus.connect("clicked", self._on_open_nautilus_clicked)
-        buttons_box.append(btn_nautilus)
-
-        # Back Button
-        btn_back = Gtk.Button(label=_("Back to form"))
-        btn_back.add_css_class("flat")
-        btn_back.connect("clicked", lambda _b: self.stack.set_visible_child_name("form"))
-        buttons_box.append(btn_back)
-
-        box.append(buttons_box)
-
-        return scroller
-
-    def _load_data_async(self):
-        def worker():
-            sys_info = get_system_info()
-            boot_logs = get_boot_logs()
-            boot_errors = get_boot_errors()
-            if CRASH_FILE:
-                try:
-                    with open(CRASH_FILE, encoding="utf-8", errors="replace") as cf:
-                        boot_errors = cf.read()[-30000:] + "\n\n" + boot_errors
-                except Exception:
-                    pass
-
-            log_dir = get_default_log_dir()
-            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-            log_path = os.path.join(log_dir, f"pulsar_boot_logs_{timestamp}.txt")
-            
-            try:
-                with open(log_path, "w", encoding="utf-8") as f:
-                    f.write(f"=== PULSAR OS SYSTEM INFO ===\n{sys_info}\n\n")
-                    f.write(f"=== BOOT ERRORS ===\n{boot_errors}\n\n")
-                    f.write(f"=== BOOT LOGS (journalctl -b) ===\n{boot_logs}\n")
-            except Exception:
-                log_path = f"/tmp/pulsar_boot_logs_{timestamp}.txt"
-                try:
-                    with open(log_path, "w", encoding="utf-8") as f:
-                        f.write(f"=== PULSAR OS SYSTEM INFO ===\n{sys_info}\n\n")
-                        f.write(f"=== BOOT LOGS (journalctl -b) ===\n{boot_logs}\n")
-                except Exception:
-                    log_path = ""
-
-            GLib.idle_add(self._on_data_loaded, sys_info, boot_logs, boot_errors, log_path)
-
-        threading.Thread(target=worker, daemon=True).start()
-
-    def _on_data_loaded(self, sys_info, boot_logs, boot_errors, log_path):
-        self.system_info_text = sys_info
-        self.boot_logs_text = boot_logs
-        self.boot_errors_text = boot_errors
-        self.saved_log_file = log_path
-
-        preview = (
-            f"=== {_('System Information')} ===\n"
-            f"{sys_info}\n\n"
-            f"=== {_('Detected Boot Errors')} ===\n"
-            f"{boot_errors}\n\n"
-            f"=== {_('Full Boot Logs (journalctl -b)')} ===\n"
-            f"{boot_logs}"
-        )
-        self.logs_buffer.set_text(preview)
-
-        self.spinner.stop()
-        self.spinner.set_visible(False)
-        lines = len(boot_logs.splitlines())
-        status = ngettext("✓ Boot logs gathered ({lines} line).", "✓ Boot logs gathered ({lines} lines).", lines).format(lines=f"{lines:,}")
-        if log_path:
-            status += " " + _("Full log file: {path}").format(path=log_path)
-            # Update success view widgets
-            self.success_filename_lbl.set_text(os.path.basename(log_path))
-            try:
-                size_mb = os.path.getsize(log_path) / (1024 * 1024)
-                self.success_filepath_lbl.set_text(ngettext("{path} ({size} MB - {lines} line)", "{path} ({size} MB - {lines} lines)", lines).format(path=log_path, size=f"{size_mb:.1f}", lines=f"{lines:,}"))
-            except Exception:
-                self.success_filepath_lbl.set_text(log_path)
-
-        self.status_lbl.set_text(status)
-
-    def _build_full_report(self, user_msg):
-        """Genera el reporte completo en Markdown."""
-        parts = []
-        parts.append("### " + _("User Description"))
-        parts.append(user_msg if user_msg.strip() else _("_No description provided._"))
-        parts.append("")
-        parts.append("### " + _("System Information"))
-        parts.append(self.system_info_text)
-        parts.append("")
-        parts.append("### " + _("Detected Boot Errors"))
-        parts.append("```")
-        parts.append(self.boot_errors_text)
-        parts.append("```")
-        if self.saved_log_file:
-            parts.append("")
-            parts.append(_("> 📄 Full system log generated at: `{path}`").format(path=self.saved_log_file))
-        return "\n".join(parts)
-
-    def _build_url_body(self, user_msg):
-        """Genera un body compacto para la URL de GitHub (máximo ~500 caracteres)."""
-        filename = os.path.basename(self.saved_log_file) if self.saved_log_file else "pulsar_boot_logs.txt"
-        parts = []
-        parts.append("### " + _("User Description"))
-        parts.append(user_msg if user_msg.strip() else _("_No description provided._"))
-        parts.append("")
-        parts.append("### " + _("System Information"))
-        parts.append(self.system_info_text)
-        parts.append("")
-        parts.append(_("> 📎 **Logs file:** Attaching `{filename}` to this report.").format(filename=filename))
-        return "\n".join(parts)
-
-    def _on_copy_clicked(self, _btn):
-        user_msg = self.text_buffer.get_text(
-            self.text_buffer.get_start_iter(), self.text_buffer.get_end_iter(), True
-        )
-        full = self._build_full_report(user_msg)
-        full += (
-            "\n\n### " + _("Full Boot Logs (journalctl -b)") + "\n<details><summary>" + _("Click to expand boot logs")
-            + "</summary>\n\n```\n" + self.boot_logs_text + "\n```\n</details>"
-        )
-
-        display = Gdk.Display.get_default()
-        if display:
-            display.get_clipboard().set(full)
-            self.toast_overlay.add_toast(Adw.Toast(title=_("📋 Full report and logs copied to clipboard")))
-
-    def _on_open_nautilus_clicked(self, _btn):
-        """Abre Nautilus seleccionando el archivo de logs."""
-        if self.saved_log_file and os.path.exists(self.saved_log_file):
-            try:
-                subprocess.Popen(["nautilus", "--select", self.saved_log_file])
-            except Exception:
-                # Fallback opening directory
-                dirname = os.path.dirname(self.saved_log_file)
-                try:
-                    subprocess.Popen(["xdg-open", dirname])
-                except Exception:
-                    pass
-        elif self.saved_log_file:
-            dirname = os.path.dirname(self.saved_log_file)
-            try:
-                subprocess.Popen(["xdg-open", dirname])
-            except Exception:
-                pass
-
-    def _on_submit_clicked(self, _btn):
-        subj = self.entry_subject.get_text().strip()
-        user_msg = self.text_buffer.get_text(
-            self.text_buffer.get_start_iter(), self.text_buffer.get_end_iter(), True
-        ).strip()
-
-        if subj:
-            title = subj
-        elif user_msg:
-            first_line = user_msg.splitlines()[0]
-            title = (first_line[:50] + "...") if len(first_line) > 50 else first_line
-        else:
-            title = _("Feedback / Diagnostic Report")
-
-        issue_title = f"[Feedback] {title}"
-
-        # 1. Copiar reporte al portapapeles
-        full_report = self._build_full_report(user_msg)
-        display = Gdk.Display.get_default()
-        if display:
-            display.get_clipboard().set(full_report)
-
-        # 2. Generar URL compacta para GitHub (cuerpo ligero, < 600 caracteres)
-        url_body = self._build_url_body(user_msg)
-        params = {
-            "title": issue_title,
-            "body": url_body,
-            "labels": "feedback",
-        }
-        query_string = urllib.parse.urlencode(params)
-        final_url = f"{GITHUB_NEW_ISSUE_URL}?{query_string}"
-
-        # 3. Abrir en el navegador predeterminado
-        opened = False
+def write_report(extra=""):
+    """Writes the report txt and returns (path, text)."""
+    sys_info = get_system_info()
+    boot_errors = get_boot_errors()
+    boot_logs = get_boot_logs()
+    text = (f"=== PULSAR OS SYSTEM INFO ===\n{sys_info}\n\n"
+            + (f"=== CRASH REPORT ===\n{extra}\n\n" if extra else "")
+            + f"=== BOOT ERRORS ===\n{boot_errors}\n\n"
+            f"=== BOOT LOGS (journalctl -b) ===\n{boot_logs}\n")
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    for d in (get_default_log_dir(), "/tmp"):
+        path = os.path.join(d, f"pulsar_logs_{stamp}.txt")
         try:
-            opened = Gio.AppInfo.launch_default_for_uri(final_url, None)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            return path, text
         except Exception:
-            pass
+            continue
+    return "", text
 
-        if not opened:
+
+def copy_to_clipboard(text):
+    display = Gdk.Display.get_default()
+    if display:
+        display.get_clipboard().set(text)
+
+
+def show_in_files(path):
+    """Opens the file manager in its own window with the file selected."""
+    for cmd in (["nautilus", "--new-window", "--select", path],
+                ["nautilus", "--select", path],
+                ["xdg-open", os.path.dirname(path)]):
+        try:
+            subprocess.Popen(cmd, start_new_session=True)
+            return
+        except Exception:
+            continue
+
+
+def _text_view(text):
+    buf = Gtk.TextBuffer()
+    buf.set_text(text)
+    tv = Gtk.TextView(buffer=buf, editable=False, cursor_visible=False, monospace=True)
+    tv.set_wrap_mode(Gtk.WrapMode.WORD_CHAR)
+    tv.set_top_margin(8)
+    tv.set_bottom_margin(8)
+    tv.set_left_margin(10)
+    tv.set_right_margin(10)
+    sw = Gtk.ScrolledWindow()
+    sw.set_child(tv)
+    sw.set_vexpand(True)
+    sw.add_css_class("card")
+    return sw
+
+
+class FeedbackWindow(Adw.ApplicationWindow):
+    """Shows the generated log file, nothing else."""
+
+    def __init__(self, app, crash_file=None):
+        super().__init__(application=app, title=_("Pulsar Feedback"))
+        self.set_default_size(680, 560)
+        self.crash_file = crash_file
+        self.path = ""
+        self.text = ""
+
+        self.toast = Adw.ToastOverlay()
+        tv = Adw.ToolbarView()
+        tv.add_top_bar(Adw.HeaderBar())
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        for m in ("top", "bottom", "start", "end"):
+            getattr(box, f"set_margin_{m}")(18)
+
+        self.title_lbl = Gtk.Label(label=_("Preparing the log file…"), xalign=0)
+        self.title_lbl.add_css_class("title-2")
+        box.append(self.title_lbl)
+        self.info_lbl = Gtk.Label(
+            label=_("If we ask you for it on Discord, upload this file there."),
+            xalign=0, wrap=True)
+        self.info_lbl.add_css_class("dim-label")
+        box.append(self.info_lbl)
+
+        self.preview = Gtk.Box()
+        self.preview.set_vexpand(True)
+        spin = Gtk.Spinner(spinning=True, halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        spin.set_size_request(32, 32)
+        self.preview.append(spin)
+        self.preview.set_hexpand(True)
+        box.append(self.preview)
+
+        row = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        self.btn_copy = Gtk.Button(label=_("Copy"), sensitive=False)
+        self.btn_copy.connect("clicked", self._copy)
+        self.btn_files = Gtk.Button(label=_("Show in Files"), sensitive=False)
+        self.btn_files.add_css_class("suggested-action")
+        self.btn_files.connect("clicked", lambda *_a: show_in_files(self.path) if self.path else None)
+        row.append(self.btn_copy)
+        row.append(self.btn_files)
+        box.append(row)
+
+        tv.set_content(box)
+        self.toast.set_child(tv)
+        self.set_content(self.toast)
+        threading.Thread(target=self._work, daemon=True).start()
+
+    def _work(self):
+        extra = ""
+        if self.crash_file:
             try:
-                subprocess.Popen(["xdg-open", final_url])
-                opened = True
+                with open(self.crash_file, encoding="utf-8", errors="replace") as f:
+                    extra = f.read()[-30000:]
             except Exception:
                 pass
+        path, text = write_report(extra)
+        GLib.idle_add(self._done, path, text)
 
-        # 4. Cambiar a la vista grande con el archivo y botón de Nautilus
-        self.stack.set_visible_child_name("success")
-        toast = Adw.Toast(title=_("🚀 Issue opened on GitHub! Please attach the logs file."))
-        toast.set_timeout(5)
-        self.toast_overlay.add_toast(toast)
+    def _done(self, path, text):
+        self.path, self.text = path, text
+        self.title_lbl.set_text(os.path.basename(path) if path else _("Could not save the file"))
+        if path:
+            self.info_lbl.set_text(_("Saved in {folder}. If we ask you for it on Discord, upload this file there.").format(folder=os.path.dirname(path)))
+        child = self.preview.get_first_child()
+        while child:
+            nxt = child.get_next_sibling()
+            self.preview.remove(child)
+            child = nxt
+        sw = _text_view(text[:200000])
+        sw.set_hexpand(True)
+        self.preview.append(sw)
+        self.btn_copy.set_sensitive(True)
+        self.btn_files.set_sensitive(bool(path))
+
+    def _copy(self, _b):
+        copy_to_clipboard(self.text)
+        self.toast.add_toast(Adw.Toast(title=_("Copied")))
+
+
+class AppCrashWindow(Adw.ApplicationWindow):
+    """\"X closed unexpectedly\" dialog with the error log and a Copy button."""
+
+    def __init__(self, app, log_file, app_name):
+        super().__init__(application=app, title=app_name)
+        self.set_default_size(620, 460)
+        try:
+            with open(log_file, encoding="utf-8", errors="replace") as f:
+                self.text = f.read()
+        except Exception:
+            self.text = ""
+        self.toast = Adw.ToastOverlay()
+        tv = Adw.ToolbarView()
+        tv.add_top_bar(Adw.HeaderBar())
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        for m in ("top", "bottom", "start", "end"):
+            getattr(box, f"set_margin_{m}")(18)
+        t = Gtk.Label(label=_("{app} could not run").format(app=app_name), xalign=0, wrap=True)
+        t.add_css_class("title-2")
+        box.append(t)
+        d = Gtk.Label(label=_("The application closed unexpectedly or could not start. You can copy the error log and send it to us."),
+                      xalign=0, wrap=True)
+        d.add_css_class("dim-label")
+        box.append(d)
+        box.append(_text_view(self.text or _("(no log available)")))
+        row = Gtk.Box(spacing=8, halign=Gtk.Align.END)
+        close = Gtk.Button(label=_("Close"))
+        close.connect("clicked", lambda *_a: self.close())
+        cp = Gtk.Button(label=_("Copy logs"))
+        cp.add_css_class("suggested-action")
+        cp.connect("clicked", self._copy)
+        row.append(close)
+        row.append(cp)
+        box.append(row)
+        tv.set_content(box)
+        self.toast.set_child(tv)
+        self.set_content(self.toast)
+
+    def _copy(self, _b):
+        copy_to_clipboard(self.text)
+        self.toast.add_toast(Adw.Toast(title=_("Logs copied")))
 
 
 class PulsarFeedbackApp(Adw.Application):
-    def __init__(self):
-        super().__init__(
-            application_id=APP_ID,
-            flags=Gio.ApplicationFlags.FLAGS_NONE,
-        )
+    def __init__(self, crash_file=None, app_crash=None, app_name=""):
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
+        self.crash_file, self.app_crash, self.app_name = crash_file, app_crash, app_name
 
     def do_activate(self):
         setup_icon_theme()
-        win = self.props.active_window
-        if not win:
-            win = FeedbackWindow(self)
+        if self.app_crash:
+            win = AppCrashWindow(self, self.app_crash, self.app_name or _("Application"))
+        else:
+            win = FeedbackWindow(self, self.crash_file)
         win.present()
 
 
-CRASH_FILE = None
+def _pop_arg(name):
+    if name in sys.argv:
+        i = sys.argv.index(name)
+        val = sys.argv[i + 1] if i + 1 < len(sys.argv) else None
+        del sys.argv[i:i + 2]
+        return val
+    return None
 
 
 def main():
-    global CRASH_FILE
-    if "--crash" in sys.argv:
-        i = sys.argv.index("--crash")
-        if i + 1 < len(sys.argv):
-            CRASH_FILE = sys.argv[i + 1]
-            del sys.argv[i:i + 2]
-        else:
-            del sys.argv[i]
-    app = PulsarFeedbackApp()
-    return app.run(sys.argv)
+    crash = _pop_arg("--crash")
+    app_crash = _pop_arg("--app-crash")
+    app_name = _pop_arg("--app") or ""
+    return PulsarFeedbackApp(crash, app_crash, app_name).run(sys.argv)
 
 
 if __name__ == "__main__":

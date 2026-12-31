@@ -1,0 +1,100 @@
+#!/usr/bin/python3
+"""Pulsar OS - show a dialog when a desktop app crashes or fails to start.
+
+Follows the user's journal. When it sees a core dump of one of the user's
+processes, or a startup error such as a missing library, it saves the related
+log lines and opens `pulsaros-feedback --app-crash` (a dialog with a
+"Copy logs" button). GNOME Shell crashes are handled by crash-check instead.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+STATE = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "pulsaros")
+IGNORE = {"gnome-shell", "gnome-session-binary", "Xwayland", "pulsaros-feedback", "journalctl"}
+LIB_ERR = re.compile(r"error while loading shared libraries|symbol lookup error|cannot open shared object file"
+                     r"|GLib-GIO-CRITICAL.*(Settings schema|schema) .* (is not installed|not installed)"
+                     r"|No such file or directory: '/usr/", re.I)
+COOLDOWN = 60  # seconds, per app
+
+
+def journal(*args):
+    try:
+        return subprocess.run(["journalctl", "--no-pager", "-o", "short-iso", *args],
+                              capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return ""
+
+
+def show(app, title_log):
+    os.makedirs(STATE, exist_ok=True)
+    path = os.path.join(STATE, "last-app-crash.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(title_log)
+    subprocess.Popen(["/usr/bin/pulsaros-feedback", "--app-crash", path, "--app", app],
+                     start_new_session=True)
+
+
+def handle_coredump(entry, last):
+    msg = entry.get("MESSAGE", "")
+    pid = entry.get("COREDUMP_PID") or entry.get("OBJECT_PID") or ""
+    exe = os.path.basename(entry.get("COREDUMP_EXE") or entry.get("OBJECT_EXE") or "")
+    m = re.search(r"Process (\d+) \(([^)]+)\)", msg)
+    if m:
+        pid, exe = pid or m.group(1), exe or m.group(2)
+    if not exe or exe in IGNORE or str(entry.get("COREDUMP_UID", entry.get("OBJECT_UID", os.getuid()))) != str(os.getuid()):
+        return
+    if time.time() - last.get(exe, 0) < COOLDOWN:
+        return
+    last[exe] = time.time()
+    info = ""
+    try:
+        info = subprocess.run(["coredumpctl", "info", pid, "--no-pager"], capture_output=True,
+                              text=True, timeout=20).stdout[-8000:]
+    except Exception:
+        pass
+    ctx = journal("--since", "-2min", f"_PID={pid}") if pid else ""
+    show(exe, f"=== {exe} crashed (pid {pid}) ===\n{msg}\n\n=== coredumpctl info ===\n{info or '(none)'}\n\n=== journal ===\n{ctx[-12000:]}")
+
+
+def handle_start_error(entry, last):
+    unit = entry.get("_SYSTEMD_USER_UNIT") or entry.get("_SYSTEMD_UNIT") or ""
+    app = entry.get("SYSLOG_IDENTIFIER") or entry.get("_COMM") or "Application"
+    msg = entry.get("MESSAGE", "")
+    if not isinstance(msg, str) or not LIB_ERR.search(msg) or app in IGNORE:
+        return
+    if not unit.startswith("app-") and not entry.get("_SYSTEMD_USER_SLICE", "").startswith("app"):
+        return
+    if time.time() - last.get(app, 0) < COOLDOWN:
+        return
+    last[app] = time.time()
+    ctx = journal("--since", "-1min", f"_SYSTEMD_USER_UNIT={unit}") if unit else msg
+    show(app, f"=== {app} failed to start ===\n{msg}\n\n=== journal ({unit}) ===\n{ctx[-12000:]}")
+
+
+def main():
+    last = {}
+    cmd = ["journalctl", "-f", "-n", "0", "-o", "json", "--no-pager"]
+    while True:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, errors="replace")
+        for line in p.stdout:
+            try:
+                e = json.loads(line)
+            except Exception:
+                continue
+            ident = e.get("SYSLOG_IDENTIFIER", "")
+            try:
+                if ident == "systemd-coredump" or "COREDUMP_PID" in e:
+                    handle_coredump(e, last)
+                else:
+                    handle_start_error(e, last)
+            except Exception:
+                pass
+        time.sleep(5)  # journalctl ended: restart
+
+
+if __name__ == "__main__":
+    sys.exit(main())
