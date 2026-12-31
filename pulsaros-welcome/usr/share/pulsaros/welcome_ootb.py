@@ -19,14 +19,23 @@ parser.add_argument(
     help="Run the assistant even if the system does not require setup (no witness file).",
 )
 parser.add_argument(
-    "--test",
+    "--test", "--demo",
+    dest="test",
     action="store_true",
-    help="Run in test mode: no system changes are applied, only the UI is shown.",
+    help="Demo mode: every page is available (fingerprint, face, camera, Wi-Fi are simulated) and "
+         "NOTHING is changed on this computer (no user, theme, locale, packages or reboot).",
+)
+parser.add_argument(
+    "--demo-offline",
+    action="store_true",
+    help="Demo mode as if there were no internet: no location detection, the country is asked first.",
 )
 _args, _unknown = parser.parse_known_args()
 
-if _args.test:
+if _args.test or _args.demo_offline:
     os.environ["TEST_MODE"] = "1"
+if _args.demo_offline:
+    os.environ["OOTB_DEMO_OFFLINE"] = "1"
 
 # Check OOTB witness flag before loading graphical libraries, bypass in test mode
 if not _args.force and not os.path.exists("/etc/pulsar-need-setup") and "TEST_MODE" not in os.environ:
@@ -659,6 +668,8 @@ def get_existing_groups():
 
 def get_active_network():
     """Returns dict with active connection info or None: {'type': 'wifi'|'ethernet', 'name': str, 'device': str}"""
+    if "OOTB_DEMO_OFFLINE" in os.environ:
+        return None
     if "TEST_MODE" in os.environ:
         return {"type": "wifi", "name": "Skynet-5", "device": "wlan0"}
     try:
@@ -873,6 +884,8 @@ def _generic_country_defaults(country_name):
 
 
 def detect_system_defaults():
+    if "OOTB_DEMO_OFFLINE" in os.environ:
+        return {"success": False}
     alpha2 = None
     country = None
     tz = None
@@ -2214,7 +2227,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         # Asegurar que el usuario existe
         try:
             import subprocess
-            if subprocess.run(["id", username], capture_output=True, timeout=2).returncode != 0:
+            if "TEST_MODE" not in os.environ and subprocess.run(["id", username], capture_output=True, timeout=2).returncode != 0:
                 try:
                     subprocess.run(["sudo", "useradd", "-m", "-s", "/bin/bash", username], timeout=3)
                 except Exception:
@@ -2736,6 +2749,8 @@ class OOTBWindow(Adw.ApplicationWindow):
             Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_LIGHT)
 
         # Apply live effect immediately if running in an active GNOME user session
+        if "TEST_MODE" in os.environ:
+            return  # demo mode never touches the real desktop settings
         try:
             subprocess.Popen(["/bin/sh", "-c", appearance_script(mode)],
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -2906,6 +2921,10 @@ class OOTBWindow(Adw.ApplicationWindow):
         btn.set_label(_("Optimizing..."))
 
         def _worker():
+            if "TEST_MODE" in os.environ:
+                time.sleep(1.5)
+                GLib.idle_add(lambda: btn.set_label(_("✓ Drivers optimized")))
+                return
             try:
                 import glob as _glob
                 pci_data = ""
@@ -3214,7 +3233,7 @@ class OOTBWindow(Adw.ApplicationWindow):
             try:
                 import subprocess
                 res = subprocess.run(["id", username], capture_output=True, text=True, timeout=2)
-                if res.returncode != 0:
+                if res.returncode != 0 and "TEST_MODE" not in os.environ:
                     subprocess.run(["sudo", "useradd", "-m", "-s", "/bin/bash", username], timeout=3)
             except Exception:
                 pass
