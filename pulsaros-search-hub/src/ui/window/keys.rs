@@ -241,8 +241,11 @@ impl SpotlightWindow {
                     }
                 }
             }
-            Act::ZoomIn => self.set_zoom(self.config.borrow().zoom + 0.1),
-            Act::ZoomOut => self.set_zoom(self.config.borrow().zoom - 0.1),
+            Act::ZoomIn | Act::ZoomOut => {
+                // Read first: set_zoom borrows the config mutably.
+                let zoom = self.config.borrow().zoom;
+                self.set_zoom(zoom + if act == Act::ZoomIn { 0.1 } else { -0.1 });
+            }
             Act::ZoomReset => self.set_zoom(1.0),
             Act::Quit => {
                 if let Some(app) = self.window.application() {
