@@ -702,10 +702,10 @@ export class PulsarosSpotlightLauncherExtension {
         }
     }
 
-    /** Re-center the expanded panel once its grow/shrink animation has settled. */
+    /** Keep the window centred as it changes size; it resizes in one step. */
     _watchSpotlightSize(win) {
         if (!win || this._spotlightSignals.has(win)) return false;
-        const sizeId = win.connect('size-changed', () => this._scheduleSpotlightRecenter(win));
+        const sizeId = win.connect('size-changed', () => this._centerSpotlight(win));
         const unmanagedId = win.connect('unmanaged', () => {
             try {
                 win.disconnect(sizeId);
@@ -714,6 +714,8 @@ export class PulsarosSpotlightLauncherExtension {
             this._spotlightSignals.delete(win);
         });
         this._spotlightSignals.set(win, { sizeId, unmanagedId });
+        // Place a new window before it is seen, not 180ms later.
+        win.get_compositor_private()?.connect('first-frame', () => this._centerSpotlight(win));
         return true;
     }
 
@@ -746,28 +748,7 @@ export class PulsarosSpotlightLauncherExtension {
         const targetY = area.y + Math.max(0, Math.floor((area.height - rect.height) / 2));
 
         if (rect.x === targetX && rect.y === targetY) return;
-
-        const deltaX = rect.x - targetX;
-        const deltaY = rect.y - targetY;
-
-        const actor = win.get_compositor_private();
-        if (actor) {
-            actor.translation_x = deltaX;
-            actor.translation_y = deltaY;
-
-            win.move_frame(true, targetX, targetY);
-
-            actor.remove_transition('translation_x');
-            actor.remove_transition('translation_y');
-            actor.ease({
-                translation_x: 0,
-                translation_y: 0,
-                duration: 250,
-                mode: Clutter.AnimationMode.EASE_OUT_CUBIC,
-            });
-        } else {
-            win.move_frame(true, targetX, targetY);
-        }
+        win.move_frame(true, targetX, targetY);
     }
 
     _launchSpotlight() {

@@ -127,7 +127,7 @@ struct Bar {
     /// The four round mode buttons; visible only in `IdleModes`.
     mode_buttons: gtk4::Fixed,
     reveal_anim: RefCell<Option<adw::TimedAnimation>>,
-    size_anim: RefCell<Option<adw::TimedAnimation>>,
+    fade_anim: RefCell<Option<adw::TimedAnimation>>,
     /// True once the Shell extension reports pointer motion; the window's own motion events
     /// (local coordinates) are then ignored so the two coordinate spaces never mix.
     global_pointer: Cell<bool>,
@@ -365,7 +365,7 @@ impl SpotlightWindow {
             bar: Bar {
                 mode_buttons,
                 reveal_anim: RefCell::new(None),
-                size_anim: RefCell::new(None),
+                fade_anim: RefCell::new(None),
                 global_pointer: Cell::new(false),
                 hypr_poll: RefCell::new(None),
                 revealed: Cell::new(false),
@@ -519,7 +519,7 @@ impl SpotlightWindow {
 
     /// Show only the header row in a bar state, the full window in the Panel.
     fn apply_layout(&self, state: LayoutState) {
-        self.layout.set(state);
+        let was = self.layout.replace(state);
         let idle = state != LayoutState::Panel;
         self.show_mode_buttons(state == LayoutState::IdleModes);
         if state == LayoutState::IdleModes {
@@ -538,6 +538,26 @@ impl SpotlightWindow {
             self.window.remove_css_class("idle");
         }
         self.apply_size(self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX));
+        if was != LayoutState::Panel && !idle {
+            self.fade_in_panel();
+        }
+    }
+
+    /// Fade the Panel's contents in; the window itself takes its full size at once, so its
+    /// top edge never moves.
+    fn fade_in_panel(&self) {
+        if let Some(a) = self.bar.fade_anim.borrow_mut().take() {
+            a.pause();
+        }
+        // Not the loading bar: it drives its own opacity.
+        let parts: Vec<_> = self.bar.panel_parts.iter().filter(|w| !w.has_css_class("loading-bar")).cloned().collect();
+        let set = move |opacity| parts.iter().for_each(|w| w.set_opacity(opacity));
+        set(0.0);
+        let target = adw::CallbackAnimationTarget::new(set);
+        let anim = adw::TimedAnimation::new(&self.window, 0.0, 1.0, 200, target);
+        anim.set_follow_enable_animations_setting(!user_wants_animations());
+        anim.play();
+        *self.bar.fade_anim.borrow_mut() = Some(anim);
     }
 
     /// Show the buttons emerging from the pill, or hide them at once.
@@ -552,10 +572,11 @@ impl SpotlightWindow {
             let buttons = self.bar.mode_buttons.clone();
             let zoom = self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX);
             place_mode_buttons(&buttons, 0.0, zoom);
-            // libadwaita jumps to the end when `gtk-enable-animations` is off.
             let target = adw::CallbackAnimationTarget::new(move |ms| place_mode_buttons(&buttons, ms, zoom));
             let anim = adw::TimedAnimation::new(&self.window, 0.0, REVEAL_MS, REVEAL_MS as u32, target);
             anim.set_easing(adw::Easing::Linear);
+            // Following the system would jump to the end wherever the Shell overrides the user.
+            anim.set_follow_enable_animations_setting(!user_wants_animations());
             self.bar.mode_buttons.set_visible(true);
             anim.play();
             *self.bar.reveal_anim.borrow_mut() = Some(anim);
@@ -569,28 +590,8 @@ impl SpotlightWindow {
         let (w, h) = ((w as f64 * zoom) as i32, (h as f64 * zoom) as i32);
         // The size request is only a minimum, so the default size must follow too: a
         // non-resizable window keeps its default height otherwise.
-        let set = {
-            let win = self.window.clone();
-            move |height: i32| {
-                win.set_size_request(w, height);
-                win.set_default_size(w, height);
-            }
-        };
-        if let Some(a) = self.bar.size_anim.borrow_mut().take() {
-            a.pause();
-        }
-        let from = self.window.height();
-        if from <= 0 || from == h || !self.window.is_visible() {
-            set(h);
-            return;
-        }
-        // Grow or shrink between the pill and the Panel in 200 ms (libadwaita honours
-        // `gtk-enable-animations`, so this snaps when animations are off).
-        let target = adw::CallbackAnimationTarget::new(move |v| set(v.round() as i32));
-        let anim = adw::TimedAnimation::new(&self.window, from as f64, h as f64, 200, target);
-        anim.set_easing(adw::Easing::EaseOutCubic);
-        anim.play();
-        *self.bar.size_anim.borrow_mut() = Some(anim);
+        self.window.set_size_request(w, h);
+        self.window.set_default_size(w, h);
     }
 
     // ---- state persistence ---------------------------------------------------

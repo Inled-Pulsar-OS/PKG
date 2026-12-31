@@ -16,6 +16,14 @@ pub(super) const BAR_BUTTONS: [(usize, &str); 4] = [(1, tr_noop("Applications"))
 pub(super) const ZOOM_MIN: f64 = 0.8;
 pub(super) const ZOOM_MAX: f64 = 1.6;
 
+/// The user's own animation switch. GNOME Shell also reports animations off to apps when it
+/// renders in software (a VM without 3D), which this setting does not follow.
+pub(super) fn user_wants_animations() -> bool {
+    const SCHEMA: &str = "org.gnome.desktop.interface";
+    gtk4::gio::SettingsSchemaSource::default().is_some_and(|s| s.lookup(SCHEMA, true).is_some())
+        && gtk4::gio::Settings::new(SCHEMA).boolean("enable-animations")
+}
+
 /// Whether the Shell draws glass behind the window, so the idle bar can drop its own fill.
 pub(super) fn pulsar_liquid_glass_enabled() -> bool {
     const UUID: &str = "liquid-glass@thinkingcoding1231.gmail.com";

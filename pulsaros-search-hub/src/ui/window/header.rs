@@ -59,8 +59,8 @@ impl SearchHeader {
 const BUTTON_SIZE: f64 = MODE_BTN;
 /// A button leaves the pill this small and grows as it travels.
 const BUTTON_START: f64 = 28.0;
-const EMERGE_MS: f64 = 380.0;
-const STAGGER_MS: f64 = 45.0;
+const EMERGE_MS: f64 = 260.0;
+const STAGGER_MS: f64 = 22.0;
 /// Space between the pill and the first button. It opens with that button, so the pill
 /// shrinks smoothly; a margin would open all at once.
 const PILL_GAP: f64 = 2.0 * MODE_GAP;
