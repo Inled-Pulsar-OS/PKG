@@ -3985,4 +3985,4 @@ if __name__ == "__main__":
     # so it doesn't reject them as unknown options
     sys.argv = [a for a in sys.argv if a not in ("--force", "--test")]
     app = OOTBApp()
-    sys.exit(app.run(sys.argv))
+    sys.exit(app.run([sys.argv[0]] + _unknown))
