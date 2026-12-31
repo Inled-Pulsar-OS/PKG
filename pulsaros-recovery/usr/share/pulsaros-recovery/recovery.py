@@ -5192,13 +5192,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.card_boot_refind.set_sensitive(is_efi)
         self.card_boot_refind.set_visible(is_efi)
 
+        # Titles stay "Modern, macOS-style (rEFInd)" / "Classic (GRUB)"; only the preselection changes.
+        self.card_boot_refind.title_lbl.set_label("Modern, macOS-style (rEFInd)")
         if is_dual or not is_efi:
-            self.card_boot_refind.title_lbl.set_label("rEFInd")
-            self.card_boot_grub.title_lbl.set_label("GRUB (Recommended for Dual Boot)" if is_dual else "GRUB (BIOS / Legacy)")
+            self.card_boot_grub.title_lbl.set_label("Classic (GRUB) — recommended for Dual Boot" if is_dual else "Classic (GRUB)")
             self.on_bootloader_selected(self.card_boot_grub)
         else:
-            self.card_boot_refind.title_lbl.set_label("rEFInd (Default)")
-            self.card_boot_grub.title_lbl.set_label("GRUB")
+            self.card_boot_grub.title_lbl.set_label("Classic (GRUB)")
             self.on_bootloader_selected(self.card_boot_refind)
 
         self.stack.set_visible_child_name("install_bootloader_select")
