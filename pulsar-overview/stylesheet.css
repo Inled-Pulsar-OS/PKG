@@ -56,7 +56,7 @@
 .mission-control-spaces-bar.mc-glass {
     background-color: transparent !important;
     background-image: none !important;
-    border: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
     box-shadow: none !important;
 }
 
@@ -175,4 +175,17 @@
     border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.45);
     background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Drag and drop on the desktop thumbnails */
+.workspace-thumbnails .workspace-thumbnail.mc-drop-target,
+.thumbnails-box .workspace-thumbnail.mc-drop-target {
+    border: 2px solid #0a84ff !important;
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.55) !important;
+    background-color: rgba(10, 132, 255, 0.18) !important;
+}
+
+.mc-reorder-marker {
+    background-color: #0a84ff;
+    border-radius: 2px;
 }

@@ -8,6 +8,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as Background from 'resource:///org/gnome/shell/ui/background.js';
 import * as Workspace from 'resource:///org/gnome/shell/ui/workspace.js';
 import * as WorkspaceThumbnail from 'resource:///org/gnome/shell/ui/workspaceThumbnail.js';
+import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import { UnlockDialog } from 'resource:///org/gnome/shell/ui/unlockDialog.js';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 
@@ -261,13 +262,18 @@ export default class MissionControlOverviewExtension extends Extension {
             glass.set_no_layout?.(true);
             const PAD = 20;
             glass.setPadding(PAD);
-            glass.setTintColor(1, 1, 1);
-            glass.setTintStrength(0.14);
+            // Same look as the other glass surfaces (menus, dialogs): the user's glass settings, not fixed numbers.
+            let tint = [1, 1, 1], tintStrength = 0.12, blur = 16;
+            try { tint = hexToColorArray(settings.get_string('panel-menu-tint-color') || '#ffffff'); } catch (e) {}
+            try { tintStrength = settings.get_double('panel-menu-tint-strength') || 0.12; } catch (e) {}
+            try { blur = settings.get_int('panel-menu-blur-radius') || 16; } catch (e) {}
+            glass.setTintColor(...tint);
+            glass.setTintStrength(tintStrength);
             glass.setIsDock(false);
-            glass.setBlurRadius(14);
-            glass.setBrightness(1.05);
-            glass.setContrast(0.95);
-            glass.setSaturation(1.0);
+            glass.setBlurRadius(blur);
+            glass.setBrightness(1.0);
+            glass.setContrast(1.05);
+            glass.setSaturation(1.4);
             Main.layoutManager.overviewGroup.insert_child_below(glass, this._topSpacesBar);
             // The glass is the surface: drop the bar's own fill and blur.
             this._topSpacesBar.add_style_class_name('mc-glass');
@@ -830,6 +836,8 @@ export default class MissionControlOverviewExtension extends Extension {
                     };
                 }
 
+                this._patchThumbnailDnd(thumbnailsBox);
+
                 // Enhance any existing thumbnails
                 if (thumbnailsBox._thumbnails) {
                     for (const t of thumbnailsBox._thumbnails) {
@@ -847,6 +855,135 @@ export default class MissionControlOverviewExtension extends Extension {
         } catch (e) {
             console.error('[MissionControl] Error configuring spaces shelf:', e);
         }
+    }
+
+    // ── Drag and drop on the desktop thumbnails ───────────────────────────────
+    // A window dropped on a thumbnail moves to that desktop (the shell does it; here the target is highlighted so
+    // it is clear where it will go) and a thumbnail can be grabbed and dropped between two others to reorder.
+
+    _patchThumbnailDnd(box) {
+        if (box._mcDndPatched)
+            return;
+        box._mcDndPatched = true;
+        const self = this;
+        const proto = Object.getPrototypeOf(box);
+        const overOrig = proto.handleDragOver, acceptOrig = proto.acceptDrop;
+
+        box.handleDragOver = function(source, actor, x, y, time) {
+            if (source?._mcThumb)
+                return self._thumbReorderOver(this, source, x);
+            const r = overOrig.call(this, source, actor, x, y, time);
+            const hit = (r !== DND.DragMotionResult.CONTINUE && this._dropWorkspace >= 0)
+                ? this._thumbnails[this._dropWorkspace] : null;
+            self._markDropTarget(this, hit);
+            return r;
+        };
+        box.acceptDrop = function(source, actor, x, y, time) {
+            if (source?._mcThumb)
+                return self._thumbReorderDrop(this, source, x);
+            self._markDropTarget(this, null);
+            return acceptOrig.call(this, source, actor, x, y, time);
+        };
+
+        const clear = () => { this._markDropTarget(box, null); this._hideReorderMarker(); };
+        this._dndSignals = ['item-drag-end', 'item-drag-cancelled', 'window-drag-end', 'window-drag-cancelled']
+            .map(sg => Main.overview.connect(sg, clear));
+    }
+
+    _unpatchThumbnailDnd() {
+        for (const id of this._dndSignals ?? [])
+            Main.overview.disconnect(id);
+        this._dndSignals = [];
+        const box = Main.overview._overview?._controls?._thumbnailsBox;
+        if (box?._mcDndPatched) {
+            delete box.handleDragOver;
+            delete box.acceptDrop;
+            box._mcDndPatched = false;
+            this._markDropTarget(box, null);
+        }
+        this._hideReorderMarker();
+        if (this._reorderMarker) {
+            try { this._reorderMarker.destroy(); } catch (e) {}
+            this._reorderMarker = null;
+        }
+    }
+
+    _markDropTarget(box, target) {
+        for (const t of box._thumbnails ?? []) {
+            if (t === target) t.add_style_class_name('mc-drop-target');
+            else t.remove_style_class_name('mc-drop-target');
+        }
+    }
+
+    // Index (0..n) of the gap the pointer is over, between the thumbnails.
+    _thumbGap(box, x) {
+        let idx = 0;
+        const sorted = [...box._thumbnails].sort((a, b) => a.x - b.x);
+        for (const t of sorted)
+            if (t.x + t.width / 2 < x) idx++;
+        return idx;
+    }
+
+    _thumbReorderOver(box, source, x) {
+        const idx = this._thumbGap(box, x);
+        this._reorderIdx = idx;
+        this._showReorderMarker(box, idx);
+        return DND.DragMotionResult.MOVE_DROP;
+    }
+
+    _thumbReorderDrop(box, source, x) {
+        const idx = this._thumbGap(box, x);
+        this._hideReorderMarker();
+        const ws = source.metaWorkspace;
+        const wsm = global.workspace_manager;
+        if (!ws)
+            return false;
+        const cur = ws.index();
+        let dest = idx > cur ? idx - 1 : idx;
+        dest = Math.max(0, Math.min(dest, wsm.n_workspaces - 1));
+        if (dest === cur)
+            return true;
+        try {
+            // The desktop names are kept by position: move the name along with its desktop.
+            const wm = new Gio.Settings({ schema_id: 'org.gnome.desktop.wm.preferences' });
+            const names = [...wm.get_strv('workspace-names')];
+            while (names.length < wsm.n_workspaces) names.push('');
+            const [nm] = names.splice(cur, 1);
+            names.splice(dest, 0, nm);
+            while (names.length && !names[names.length - 1]) names.pop();
+            wm.set_strv('workspace-names', names);
+        } catch (e) {
+            console.error('[MissionControl] Could not move the desktop name:', e);
+        }
+        wsm.reorder_workspace(ws, dest);
+        this._refreshThumbnailNames();
+        return true;
+    }
+
+    _showReorderMarker(box, idx) {
+        const bar = this._topSpacesBar;
+        if (!bar || !box._thumbnails.length)
+            return;
+        if (!this._reorderMarker) {
+            this._reorderMarker = new St.Widget({ style_class: 'mc-reorder-marker', reactive: false });
+            bar.add_child(this._reorderMarker);
+        }
+        const sorted = [...box._thumbnails].sort((a, b) => a.x - b.x);
+        const ref = sorted[Math.min(idx, sorted.length - 1)];
+        const localX = idx === 0 ? sorted[0].x - 6 : sorted[idx - 1].x + sorted[idx - 1].width + 4;
+        const [bx, by] = box.get_transformed_position();
+        const [tx, ty] = ref.get_transformed_position();
+        const [px, py] = bar.get_transformed_position();
+        const marker = this._reorderMarker;
+        if (marker.get_parent() !== bar)
+            bar.add_child(marker);
+        marker.set_size(3, Math.round(ref.height));
+        marker.set_position(Math.round(bx + localX - px), Math.round(ty - py));
+        marker.show();
+    }
+
+    _hideReorderMarker() {
+        this._reorderMarker?.hide();
     }
 
     _refreshThumbnailNames() {
@@ -910,6 +1047,41 @@ export default class MissionControlOverviewExtension extends Extension {
         thumbnail.reactive = true;
         thumbnail.can_focus = true;
         thumbnail.track_hover = true;
+
+        // Grab a desktop and drop it between two others to reorder.
+        try {
+            thumbnail._mcThumb = true;
+            thumbnail.getDragActor = () => {
+                const [w, h] = thumbnail.get_transformed_size();
+                const clone = new Clutter.Clone({ source: thumbnail, width: w, height: h, opacity: 210 });
+                return clone;
+            };
+            thumbnail.getDragActorSource = () => thumbnail;
+            const drag = DND.makeDraggable(thumbnail, { restoreOnSuccess: false });
+            thumbnail._mcDraggable = drag;
+            drag.connect('drag-begin', () => { thumbnail.opacity = 110; });
+            const back = () => { thumbnail.opacity = 255; };
+            drag.connect('drag-end', back);
+            drag.connect('drag-cancelled', back);
+            // The window miniatures inside have their own drag; a grab on a desktop must not start theirs.
+            const noClonDrag = () => {
+                for (const w of thumbnail._windows ?? []) {
+                    const clone = w?.windowClone ?? w;
+                    const g = clone?._draggable?.startGesture;
+                    if (g && !clone._mcNoDrag) {
+                        clone._mcNoDrag = true;
+                        try { clone.remove_action(g); } catch (e) {}
+                    }
+                }
+            };
+            noClonDrag();
+            const origAdd = thumbnail._addWindowClone?.bind(thumbnail);
+            if (origAdd) {
+                thumbnail._addWindowClone = (...a) => { const r = origAdd(...a); noClonDrag(); return r; };
+            }
+        } catch (e) {
+            console.error('[MissionControl] Error making the thumbnail draggable:', e);
+        }
 
         // 0. Miniature wallpaper inside thumbnail (makes it look like a true desktop capture/snapshot)
         // Skip if another mod (e.g. pulsaros-ui-tweaks restore-thumbnails-background) already added one.
@@ -1266,6 +1438,7 @@ export default class MissionControlOverviewExtension extends Extension {
 
         // Unpatch layout manager
         this._unpatchControlsLayout();
+        this._unpatchThumbnailDnd();
 
         if (this._origWorkspaceBgInit) {
             Workspace.WorkspaceBackground.prototype._init = this._origWorkspaceBgInit;
