@@ -290,11 +290,7 @@ pub(crate) fn search_nautilus(ctx: &mut WorkerCtx, query: &str, category: Catego
             .unwrap_or("application/octet-stream")
             .to_string();
 
-        let path_display = if let Some(p) = clean_url.strip_prefix("file://") {
-            urlencoding::decode(p).unwrap_or(std::borrow::Cow::Borrowed(p)).to_string()
-        } else {
-            clean_url.to_string()
-        };
+        let path_display = crate::utils::url_path(clean_url);
 
         results.push(result_row(url, title, mime, path_display, None));
 
@@ -368,7 +364,7 @@ fn walk_shallow(dir: &std::path::Path, query: &str, results: &mut Vec<String>, l
             continue;
         }
         if name.to_lowercase().contains(query) {
-            results.push(format!("file://{}", entry.path().display()));
+            results.push(crate::utils::file_uri(&entry.path()));
         }
         let Ok(ft) = entry.file_type() else { continue; };
         if ft.is_dir() {

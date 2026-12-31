@@ -23,7 +23,7 @@ pub fn result_row(url: String, title: String, mime: String, snippet: String, app
     } else {
         (RowKind::File, url.clone(), "text-x-generic")
     };
-    let sub = if snippet.is_empty() { url.trim_start_matches("file://").to_string() } else { snippet };
+    let sub = if snippet.is_empty() { crate::utils::url_path(&url) } else { snippet };
     RowData { row: Row::simple(kind, &id, &title, &sub, icon), payload: Some(Payload { url, mime, app }), calc: None }
 }
 

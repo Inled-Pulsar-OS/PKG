@@ -68,8 +68,9 @@ impl ClipboardManager {
                 let file = Self::clipboard_file_in(dir);
                 if file.exists() {
                     if let Ok(content) = fs::read_to_string(&file) {
-                        if let Ok(loaded) = serde_json::from_str::<Vec<ClipboardItem>>(&content) {
-                            items = loaded;
+                        match serde_json::from_str::<Vec<ClipboardItem>>(&content) {
+                            Ok(loaded) => items = loaded,
+                            Err(_) => crate::core::store::set_aside(&file),
                         }
                     }
                 }
@@ -177,8 +178,8 @@ impl ClipboardManager {
     }
 
     pub fn record_clip(&self, text: &str) {
-        let mut clean = text.trim();
-        if clean.is_empty() {
+        let mut clean = text;
+        if clean.trim().is_empty() {
             return;
         }
         if clean.len() > MAX_ITEM_BYTES {
@@ -254,60 +255,69 @@ impl ClipboardManager {
         let auto_paste = self.inner.lock().unwrap().config.clipboard_auto_paste;
         if auto_paste {
             gtk4::glib::timeout_add_local(std::time::Duration::from_millis(100), move || {
-                Self::simulate_paste();
+                std::thread::spawn(Self::simulate_paste);
                 gtk4::glib::ControlFlow::Break
             });
         }
     }
 
     fn simulate_paste() {
-        let which = |cmd: &str| -> Option<PathBuf> {
-            std::env::var_os("PATH").and_then(|paths| {
-                std::env::split_paths(&paths).filter_map(|dir| {
-                    let full_path = dir.join(cmd);
-                    if full_path.is_file() {
-                        Some(full_path)
-                    } else {
-                        None
-                    }
-                }).next()
-            })
-        };
-
-        // 1. Native Wayland uinput via ydotool
-        if let Some(path) = which("ydotool") {
-            let uid = unsafe { libc::getuid() };
-            let sock = format!("/run/user/{}/.ydotool_socket", uid);
-            let mut cmd = Command::new(path);
-            cmd.args(["key", "29:1", "47:1", "47:0", "29:0"]);
-            if std::path::Path::new(&sock).exists() {
-                cmd.env("YDOTOOL_SOCKET", sock);
-            }
-            if cmd.spawn().is_ok() {
-                return;
-            }
-        }
-
-        // 2. GNOME Shell Extension D-Bus key injection
+        // The Shell extension first: it sends keyvals, which survive a Ctrl/Super swap in the layout.
         if let Ok(conn) = zbus::blocking::Connection::session() {
-            let body = zbus::zvariant::Value::from(""); // empty or dummy
-            // Make session call
             if conn.call_method(
                 Some("org.gnome.Shell.Extensions.PulsarSpotlight"),
                 "/org/gnome/Shell/Extensions/PulsarSpotlight",
                 Some("org.gnome.Shell.Extensions.PulsarSpotlight"),
                 "Paste",
-                &body,
+                &(),
             ).is_ok() {
                 return;
             }
         }
 
-        // 3. Fallback: xdotool
-        if let Some(path) = which("xdotool") {
-            let _ = Command::new(path)
-                .args(["key", "ctrl+v"])
-                .spawn();
+        let sock = format!("/run/user/{}/.ydotool_socket", unsafe { libc::getuid() });
+        let mut ydotool = Command::new("ydotool");
+        ydotool.args(["key", "29:1", "47:1", "47:0", "29:0"]);
+        if std::path::Path::new(&sock).exists() {
+            ydotool.env("YDOTOOL_SOCKET", sock);
+        }
+        // Starting is not enough: without its daemon ydotool runs and fails.
+        if ydotool.status().is_ok_and(|s| s.success()) {
+            return;
+        }
+        let _ = Command::new("xdotool").args(["key", "ctrl+v"]).status();
+    }
+
+    /// GTK only hears about the clipboard while our window has focus. On wlroots compositors
+    /// `wl-paste --watch` hears every copy; GNOME refuses it and the Shell extension reports instead.
+    pub fn watch_wayland(&self) {
+        use std::os::unix::process::CommandExt;
+        let mgr = self.clone();
+        std::thread::spawn(move || {
+            // Each copy arrives NUL-terminated; secrets (password managers) are never sent.
+            const EMIT: &str = r#"[ "$CLIPBOARD_STATE" = sensitive ] || { cat; printf '\0'; }"#;
+            let mut cmd = Command::new("wl-paste");
+            cmd.args(["--type", "text", "--watch", "sh", "-c", EMIT])
+                .stdout(Stdio::piped())
+                .stderr(Stdio::null());
+            // SAFETY: prctl is async-signal-safe; the watcher must not outlive the launcher.
+            unsafe {
+                cmd.pre_exec(|| {
+                    libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM);
+                    Ok(())
+                });
+            }
+            let Ok(mut child) = cmd.spawn() else { return };
+            if let Some(out) = child.stdout.take() {
+                mgr.record_stream(std::io::BufReader::new(out));
+            }
+            let _ = child.wait();
+        });
+    }
+
+    fn record_stream(&self, reader: impl std::io::BufRead) {
+        for chunk in reader.split(0).map_while(Result::ok) {
+            self.record_clip(&String::from_utf8_lossy(&chunk));
         }
     }
 }

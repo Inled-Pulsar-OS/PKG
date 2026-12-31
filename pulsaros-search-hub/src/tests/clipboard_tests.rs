@@ -139,3 +139,20 @@ fn flush_persists_pending_history_and_skips_clean() {
     mgr.flush(); // clean: no second write
     assert_eq!(mgr.writes.load(Ordering::SeqCst), 1);
 }
+
+#[test]
+fn copied_text_keeps_its_whitespace() {
+    let mgr = manager_with_max(10);
+    mgr.record_clip("    indented\n");
+    mgr.record_clip(" \n ");
+    assert_eq!(mgr.get_items().len(), 1);
+    assert_eq!(mgr.get_clip_by_index(0).unwrap(), "    indented\n");
+}
+
+#[test]
+fn watcher_stream_records_one_item_per_nul() {
+    let mgr = manager_with_max(10);
+    mgr.record_stream(&b"one\ntwo\0\0three\0"[..]);
+    let texts: Vec<String> = mgr.get_items().into_iter().map(|i| i.text).collect();
+    assert_eq!(texts, ["three", "one\ntwo"]);
+}

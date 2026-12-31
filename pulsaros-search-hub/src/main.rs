@@ -145,6 +145,8 @@ fn main() -> gtk4::glib::ExitCode {
             let clipboard_mgr = ClipboardManager::new(config.clone());
             let backend = SearchBackend::new(Some(clipboard_mgr.clone()));
 
+            clipboard_mgr.watch_wayland();
+
             // A pending debounced history write must not be lost on a normal quit.
             let flush_mgr = clipboard_mgr.clone();
             app.connect_shutdown(move |_| flush_mgr.flush());
@@ -168,14 +170,15 @@ fn main() -> gtk4::glib::ExitCode {
                 app,
                 config,
                 backend,
-                Some(clipboard_mgr),
+                Some(clipboard_mgr.clone()),
             );
 
             // The Shell extension can see pointer clicks outside our window (desktop,
             // other apps) that we can't; it reports them over D-Bus so we can route
             // them through the same hide path as focus-loss. See control_service.rs.
             HIDE_WIN.with(|h| *h.borrow_mut() = Some(spotlight_win.clone()));
-            crate::control_service::spawn(|| {
+            let copy_mgr = clipboard_mgr.clone();
+            crate::control_service::spawn(move |text| copy_mgr.record_clip(text), || {
                 // Runs on the control thread: only wake the main loop, which then touches the widget.
                 glib::MainContext::default().invoke(|| {
                     if let Some(win) = HIDE_WIN.with(|h| h.borrow().clone()) {

@@ -48,3 +48,13 @@ fn file_has_version_field() {
     let v: serde_json::Value = serde_json::from_str(&fs::read_to_string(s.path("x")).unwrap()).unwrap();
     assert_eq!(v["version"], 1);
 }
+
+#[test]
+fn unreadable_file_is_kept_aside() {
+    let s = temp_store("aside");
+    s.save("x", &vec![1u32]).unwrap();
+    fs::write(s.path("x"), "{oops").unwrap();
+    assert!(s.load::<Vec<u32>>("x").is_empty());
+    s.save("x", &Vec::<u32>::new()).unwrap();
+    assert_eq!(fs::read_to_string(s.path("x").with_extension("bad")).unwrap(), "{oops");
+}

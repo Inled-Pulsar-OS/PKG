@@ -33,7 +33,10 @@ pub struct ResultView {
     last_pointer: Rc<Cell<(f64, f64)>>,
     thumb_job_tx: RefCell<Option<mpsc::Sender<ThumbJob>>>,
     thumb_pictures: Rc<RefCell<HashMap<String, Vec<gtk4::Stack>>>>,
-    thumb_poll: RefCell<Option<glib::SourceId>>,
+    thumb_results: Rc<mpsc::Receiver<(String, Option<ThumbPixels>)>>,
+    /// Jobs sent and not yet answered; the poll timer only runs while this is above zero.
+    thumb_pending: Rc<Cell<usize>>,
+    thumb_poll: Rc<RefCell<Option<glib::SourceId>>>,
 }
 
 impl ResultView {
@@ -74,6 +77,7 @@ impl ResultView {
         scroll.add_css_class("results-area");
         scroll.set_child(Some(&list_box));
 
+        let (job_tx, result_rx) = spawn_thumbnail_pool();
         let view = Self {
             list_box,
             flow_box,
@@ -83,9 +87,11 @@ impl ResultView {
             grid_mode: Rc::new(Cell::new(false)),
             selected: Rc::new(Cell::new(None)),
             last_pointer: Rc::new(Cell::new((-1.0, -1.0))),
-            thumb_job_tx: RefCell::new(None),
+            thumb_job_tx: RefCell::new(Some(job_tx)),
             thumb_pictures: Rc::new(RefCell::new(HashMap::new())),
-            thumb_poll: RefCell::new(None),
+            thumb_results: Rc::new(result_rx),
+            thumb_pending: Rc::new(Cell::new(0)),
+            thumb_poll: Rc::new(RefCell::new(None)),
         };
 
         let sel = view.selected.clone();
@@ -188,9 +194,6 @@ impl ResultView {
         });
         view.list_box.add_controller(motion);
 
-        let (job_tx, result_rx) = spawn_thumbnail_pool();
-        *view.thumb_job_tx.borrow_mut() = Some(job_tx);
-        view.start_thumbnail_poll(result_rx);
         view
     }
 
@@ -454,9 +457,13 @@ impl ResultView {
         }
     }
 
-    fn start_thumbnail_poll(&self, result_rx: mpsc::Receiver<(String, Option<ThumbPixels>)>) {
+    fn start_thumbnail_poll(&self) {
+        if self.thumb_poll.borrow().is_some() {
+            return;
+        }
+        let (result_rx, pending, poll) = (self.thumb_results.clone(), self.thumb_pending.clone(), self.thumb_poll.clone());
         let pictures = self.thumb_pictures.clone();
-        let source_id = glib::timeout_add_local(Duration::from_millis(5), move || match result_rx.try_recv() {
+        let source_id = glib::timeout_add_local(Duration::from_millis(15), move || match result_rx.try_recv() {
             Ok((cache_key, pixels)) => {
                 let cache = THUMBNAIL_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
                 match pixels {
@@ -487,7 +494,12 @@ impl ResultView {
                         cache.lock().unwrap().insert(cache_key, None);
                     }
                 }
-                glib::ControlFlow::Continue
+                pending.set(pending.get().saturating_sub(1));
+                if pending.get() > 0 {
+                    return glib::ControlFlow::Continue;
+                }
+                poll.borrow_mut().take();
+                glib::ControlFlow::Break
             }
             Err(mpsc::TryRecvError::Empty) => glib::ControlFlow::Continue,
             Err(mpsc::TryRecvError::Disconnected) => glib::ControlFlow::Break,
@@ -497,7 +509,7 @@ impl ResultView {
 
     // Sized cell: spinner until the thumbnail is ready, then the decoded texture.
     fn thumbnail_icon(&self, url: &str, pixel_size: i32) -> gtk4::Stack {
-        let path = url.trim_start_matches("file://").to_string();
+        let path = crate::utils::url_path(url);
         let stack = gtk4::Stack::new();
         stack.set_size_request(pixel_size, pixel_size);
         stack.set_halign(gtk4::Align::Center);
@@ -515,7 +527,12 @@ impl ResultView {
         pic.add_css_class("result-thumb");
         stack.add_named(&pic, Some("thumb"));
 
-        let cache_key = format!("{}@{}", path, pixel_size);
+        let modified = std::fs::metadata(&path)
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+            .map_or(0, |d| d.as_secs());
+        let cache_key = format!("{path}@{pixel_size}@{modified}");
         let disk_png = thumb_cache_dir().join(format!("{}.png", fnv1a64(&cache_key)));
 
         let cache = THUMBNAIL_CACHE.get_or_init(|| Mutex::new(HashMap::new()));
@@ -528,7 +545,10 @@ impl ResultView {
         stack.set_visible_child_name("loading");
         self.thumb_pictures.borrow_mut().entry(cache_key.clone()).or_default().push(stack.clone());
         if let Some(job_tx) = self.thumb_job_tx.borrow().as_ref() {
-            let _ = job_tx.send(ThumbJob { url: url.to_string(), cache_key, size: pixel_size, disk_png });
+            if job_tx.send(ThumbJob { url: url.to_string(), cache_key, size: pixel_size, disk_png }).is_ok() {
+                self.thumb_pending.set(self.thumb_pending.get() + 1);
+                self.start_thumbnail_poll();
+            }
         }
         stack
     }

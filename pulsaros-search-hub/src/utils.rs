@@ -66,18 +66,27 @@ static EXT_MAP: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(||
         m
 });
 
+/// Local path of a `file://` URL, percent-decoded; anything else comes back unchanged.
+pub fn url_path(url: &str) -> String {
+    if url.starts_with("file://") {
+        if let Some(p) = gio::File::for_uri(url).path() {
+            return p.to_string_lossy().into_owned();
+        }
+    }
+    url.to_string()
+}
+
+pub fn file_uri(path: &Path) -> String {
+    gio::File::for_path(path).uri().into()
+}
+
 pub fn open_file(url: &str) -> bool {
     let clean_url = url.trim_end_matches('/');
 
     // Handle macOS .app bundles (e.g. app://CotEditor.app, file:///path/to/CotEditor.app, /path/to/CotEditor.app)
     if clean_url.ends_with(".app") {
-        let path_str = if clean_url.starts_with("file://") {
-            &clean_url[7..]
-        } else if clean_url.starts_with("app://") {
-            &clean_url[6..]
-        } else {
-            clean_url
-        };
+        let decoded = url_path(clean_url);
+        let path_str = decoded.strip_prefix("app://").unwrap_or(&decoded);
 
         let pbuf = PathBuf::from(path_str);
         let app_path = if pbuf.is_absolute() && pbuf.exists() {
@@ -157,7 +166,8 @@ pub fn get_file_icon(url: &str, mime: Option<&str>, is_dir: bool) -> gtk4::Image
         return gtk4::Image::from_icon_name("folder");
     }
 
-    let clean_path = url.trim_start_matches("file://");
+    let decoded = url_path(url);
+    let clean_path = decoded.as_str();
     let ext = Path::new(clean_path)
         .extension()
         .and_then(|s| s.to_str())
@@ -177,4 +187,18 @@ pub fn get_file_icon(url: &str, mime: Option<&str>, is_dir: bool) -> gtk4::Image
     let (content_type, _) = gtk4::gio::content_type_guess(Some(clean_path), &[]);
     let themed = gtk4::gio::content_type_get_symbolic_icon(&content_type);
     gtk4::Image::from_gicon(&themed)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn file_urls_round_trip_through_paths() {
+        let path = "/tmp/My File #1 100%.txt";
+        let url = file_uri(Path::new(path));
+        assert!(url.contains("%20") && url.contains("%23"), "{url}");
+        assert_eq!(url_path(&url), path);
+        assert_eq!(url_path("https://a/%20"), "https://a/%20");
+    }
 }

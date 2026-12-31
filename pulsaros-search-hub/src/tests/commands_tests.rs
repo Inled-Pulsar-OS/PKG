@@ -90,3 +90,12 @@ fn dark_is_findable_by_ranker() {
     let r = rank("dark", &items);
     assert_eq!(r[0].0.id, "gnome:appearance.dark");
 }
+
+#[test]
+fn folder_commands_use_absolute_paths() {
+    let c = builtin();
+    for id in ["gnome:files.home", "gnome:files.downloads"] {
+        let cmd = c.iter().find(|c| c.id == id).unwrap();
+        assert!(cmd.argv.last().unwrap().starts_with('/'), "{id}: {:?}", cmd.argv);
+    }
+}

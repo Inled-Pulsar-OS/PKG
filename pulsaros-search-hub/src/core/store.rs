@@ -2,7 +2,7 @@
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use std::fs;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 pub const VERSION: u32 = 1;
 
@@ -10,6 +10,11 @@ pub const VERSION: u32 = 1;
 struct Envelope<T> {
     version: u32,
     data: T,
+}
+
+/// Keeps an unreadable file as `<name>.bad`, so the next save cannot erase it.
+pub fn set_aside(path: &Path) {
+    let _ = fs::rename(path, path.with_extension("bad"));
 }
 
 #[derive(Clone, Debug)]
@@ -35,12 +40,16 @@ impl Store {
 
     /// Missing, corrupt, wrong-shape or newer-version files all yield `T::default()`.
     pub fn load<T: DeserializeOwned + Default>(&self, name: &str) -> T {
-        let Ok(text) = fs::read_to_string(self.path(name)) else {
+        let path = self.path(name);
+        let Ok(text) = fs::read_to_string(&path) else {
             return T::default();
         };
         match serde_json::from_str::<Envelope<T>>(&text) {
             Ok(e) if e.version <= VERSION => e.data,
-            _ => T::default(),
+            _ => {
+                set_aside(&path);
+                T::default()
+            }
         }
     }
 

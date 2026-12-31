@@ -23,13 +23,7 @@ pub(super) fn pulsar_liquid_glass_enabled() -> bool {
     }
     let settings = gtk4::gio::Settings::new("org.gnome.shell");
     let exts = settings.strv("enabled-extensions");
-    exts.iter().any(|uuid| {
-        let u = uuid.as_str();
-        u == "liquid-glass@thinkingcoding1231.gmail.com"
-            || u == "blur-my-shell@aunetx"
-            || u.contains("blur")
-            || u.contains("glass")
-    }) || true
+    exts.iter().any(|u| u.contains("blur") || u.contains("glass"))
 }
 
 /// Load `data/icons/<name>` from the install dirs, falling back to the source tree.
