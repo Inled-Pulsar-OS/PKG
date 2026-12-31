@@ -108,6 +108,8 @@ std::string errorText(const std::string& code, const std::string& detail) {
     if (code == "bridge_down") return tr("The phone bridge is not running.");
     if (code == "no_terminal") return tr("No terminal emulator found.");
     if (code == "not_installed") return tr("Tailscale is not installed.");
+    if (code == "daemon_failed") return tr("The Tailscale service could not be started. Approve the password request and try again.");
+    if (code == "up_failed") return detail.empty() ? tr("Tailscale could not connect.") : detail;
     if (code == "disconnect_failed") return tr("Couldn't disconnect. Authentication may have been cancelled.");
     if (code == "denied") return tr("The remote desktop request was denied.");
     if (code == "unreachable") return tr("That computer did not answer. Is Pulsar OS running there?");

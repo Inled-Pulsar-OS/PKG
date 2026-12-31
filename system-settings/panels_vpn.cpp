@@ -214,6 +214,7 @@ struct PhoneModel {
     Canvas qrCanvas;
     std::shared_ptr<std::vector<std::string>> modules = std::make_shared<std::vector<std::string>>();
     Label qrNote{""};
+    ProgressBar qrSpinner = ProgressSpinner();
     Label qrCaption{""};
     Button copy{"Copy Pairing Link"};
     Button startBridge{"Start Phone Bridge"};
@@ -244,6 +245,8 @@ struct PhoneModel {
                                    Color::hex(0x000000));
         });
         qrCanvas.width(190).height(190);
+        qrCanvas.setHidden(true);  // no white square before there is a code
+        qrNote.setText(uikit::i18n::tr("Generating the pairing code…"));
         qrNote.font(TextStyle::Subheadline).secondary().verbatim();
         qrCaption.font(TextStyle::Subheadline).secondary().verbatim().textAlign(TextAlign::Center);
         bridgeTitle.font(TextStyle::Body).verbatim();
@@ -340,6 +343,8 @@ struct PhoneModel {
         qrNote.verbatim();
         qrNote.setHidden(qr.ok());
         qrCanvas.setHidden(!qr.ok());
+        // spinner while the status/QR is still being read or generated
+        qrSpinner.setHidden(qr.ok() || !(loading || qrLoading || (ok && st.qrencode && qr.error.empty())));
         copy.setDisabled(!ok || st.pairUri.empty());
         std::string net = !st.ip.empty() ? uikit::i18n::tr("Tailscale Private Network") : uikit::i18n::tr("Local Wi-Fi Network");
         std::string ips = st.lanIp;
@@ -386,7 +391,7 @@ Element phonePanel(Context& ctx) {
     m->anchor = ctx.anchor;
 
     auto pair = ui::section("Pair Your Phone",
-                            {FormRow(VStack({m->qrCanvas, m->qrNote, m->qrCaption, m->copy}).spacing(10).align(Alignment::Center))},
+                            {FormRow(VStack({m->qrCanvas, m->qrSpinner, m->qrNote, m->qrCaption, m->copy}).spacing(10).align(Alignment::Center))},
                             "Open Pulsar Phone on your Android device and scan this code. The link contains your pairing token: don't share it.");
     auto bridge = ui::section("Phone Bridge",
                               {FormRow(HStack({VStack({m->bridgeTitle, m->bridgeSub}).spacing(1), Spacer(), m->startBridge})
