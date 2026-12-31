@@ -1267,7 +1267,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.build_account_page()
         self.build_touch_id_page()
         self.build_face_id_page()
-        self.build_presence_page()
         self.build_theme_page()
         self.build_progress_page()
         self.build_finished_page()
@@ -2174,7 +2173,6 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Interactive enrollment status card (hidden initially)
         self.touch_status_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        self.touch_status_card.add_css_class("apple-box")
         self.touch_status_card.set_margin_top(6)
         self.touch_status_card.set_margin_bottom(10)
         self.touch_status_card.set_size_request(380, -1)
@@ -2194,12 +2192,9 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(self.touch_status_card)
 
         # Buttons
-        btn_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        btn_box.set_halign(Gtk.Align.CENTER)
-        btn_box.set_margin_top(14)
-
         btn_start_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_start_row.set_halign(Gtk.Align.CENTER)
+        btn_start_row.set_margin_top(14)
 
         self.btn_start_touch_id = Gtk.Button(label=_("Set Up Fingerprint login"))
         self.btn_start_touch_id.add_css_class("pulsar-continue-btn")
@@ -2211,8 +2206,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.btn_skip_touch_id.connect("clicked", self.on_skip_touch_id_clicked)
         btn_start_row.append(self.btn_skip_touch_id)
 
-        btn_box.append(btn_start_row)
-        box.append(btn_box)
+        box.append(btn_start_row)
 
         self.stack.add_named(box, "touch_id")
 
@@ -2363,17 +2357,12 @@ class OOTBWindow(Adw.ApplicationWindow):
                 pass
         if self.has_face_id:
             self.stack.set_visible_child_name("face_id")
-        elif self.has_camera:
-            self.stack.set_visible_child_name("presence_select")
         else:
             self.stack.set_visible_child_name("theme_select")
 
     def _go_to_presence_or_theme(self):
-        """Presence auto-lock requires a camera; skip that page otherwise."""
-        if self.has_camera:
-            self.stack.set_visible_child_name("presence_select")
-        else:
-            self.stack.set_visible_child_name("theme_select")
+        """The auto-lock-on-absence page was removed (it is a setting in System Settings)."""
+        self.stack.set_visible_child_name("theme_select")
 
     # ==========================================================================
     # Face login Page
@@ -2403,7 +2392,6 @@ class OOTBWindow(Adw.ApplicationWindow):
 
         # Status Card
         self.face_status_card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        self.face_status_card.add_css_class("apple-box")
         self.face_status_card.set_margin_top(6)
         self.face_status_card.set_margin_bottom(10)
         self.face_status_card.set_size_request(380, -1)
@@ -2423,12 +2411,9 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(self.face_status_card)
 
         # Buttons
-        btn_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        btn_box.set_halign(Gtk.Align.CENTER)
-        btn_box.set_margin_top(14)
-
         btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         btn_row.set_halign(Gtk.Align.CENTER)
+        btn_row.set_margin_top(14)
 
         self.btn_start_face_id = Gtk.Button(label=_("Set Up Face login"))
         self.btn_start_face_id.add_css_class("pulsar-continue-btn")
@@ -2440,8 +2425,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.btn_skip_face_id.connect("clicked", self.on_skip_face_id_clicked)
         btn_row.append(self.btn_skip_face_id)
 
-        btn_box.append(btn_row)
-        box.append(btn_box)
+        box.append(btn_row)
 
         self.stack.add_named(box, "face_id")
 
@@ -2906,77 +2890,10 @@ class OOTBWindow(Adw.ApplicationWindow):
         copy_btn.connect("clicked", self.on_copy_log_clicked)
         sec_box.append(copy_btn)
 
-        self.btn_optimize_drivers = Gtk.Button(label=_("Optimize Drivers"))
-        self.btn_optimize_drivers.set_tooltip_text(_("Remove unused GPU drivers and CPU microcode to free disk space"))
-        self.btn_optimize_drivers.add_css_class("secondary-action")
-        self.btn_optimize_drivers.connect("clicked", self.on_optimize_drivers_clicked)
-        sec_box.append(self.btn_optimize_drivers)
 
         box.append(sec_box)
 
         self.stack.add_named(box, "finished")
-
-    def on_optimize_drivers_clicked(self, btn):
-        btn.set_sensitive(False)
-        btn.set_label(_("Optimizing..."))
-
-        def _worker():
-            if "TEST_MODE" in os.environ:
-                time.sleep(1.5)
-                GLib.idle_add(lambda: btn.set_label(_("✓ Drivers optimized")))
-                return
-            try:
-                import glob as _glob
-                pci_data = ""
-                try:
-                    res = subprocess.run(["lspci"], capture_output=True, text=True, timeout=5)
-                    if res.returncode == 0:
-                        pci_data = res.stdout.lower()
-                except Exception:
-                    pass
-                pci_vendors = set()
-                for vf in _glob.glob("/sys/bus/pci/devices/*/vendor"):
-                    try:
-                        with open(vf) as f:
-                            pci_vendors.add(f.read().strip().lower())
-                    except Exception:
-                        pass
-                has_nvidia = ("0x10de" in pci_vendors or "10de" in pci_vendors or "nvidia" in pci_data)
-
-                cpu_vendor = ""
-                try:
-                    with open("/proc/cpuinfo") as cf:
-                        for line in cf:
-                            if line.startswith("vendor_id"):
-                                cpu_vendor = line.split(":", 1)[1].strip()
-                                break
-                except Exception:
-                    pass
-
-                is_deb = os.path.exists("/etc/debian_version")
-                if not has_nvidia:
-                    if is_deb:
-                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "nvidia-driver", "nvidia-kernel-dkms"], capture_output=True, timeout=30)
-                    else:
-                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "nvidia", "nvidia-dkms", "nvidia-utils", "nvidia-settings", "lib32-nvidia-utils"], capture_output=True, timeout=30)
-
-                if "AuthenticAMD" in cpu_vendor or "AMD" in cpu_vendor:
-                    if is_deb:
-                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "intel-microcode"], capture_output=True, timeout=30)
-                    else:
-                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "intel-ucode"], capture_output=True, timeout=30)
-                elif "GenuineIntel" in cpu_vendor or "Intel" in cpu_vendor:
-                    if is_deb:
-                        subprocess.run(["sudo", "env", "DEBIAN_FRONTEND=noninteractive", "dpkg", "--purge", "--force-all", "amd64-microcode"], capture_output=True, timeout=30)
-                    else:
-                        subprocess.run(["sudo", "pacman", "-Rdd", "--noconfirm", "amd-ucode"], capture_output=True, timeout=30)
-
-                GLib.idle_add(lambda: btn.set_label(_("✓ Drivers optimized")))
-            except Exception:
-                GLib.idle_add(lambda: btn.set_label(_("Optimize Drivers")))
-                GLib.idle_add(lambda: btn.set_sensitive(True))
-
-        threading.Thread(target=_worker, daemon=True).start()
 
     def on_restart_now_clicked(self, btn):
         btn.set_sensitive(False)
@@ -3094,9 +3011,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         elif current_page == "theme_select":
             self.btn_next.set_sensitive(True)
             self.set_next_button_arrow()
-            if self.has_camera:
-                self.stack.set_visible_child_name("presence_select")
-            elif self.has_face_id:
+            if self.has_face_id:
                 self.stack.set_visible_child_name("face_id")
             elif self.has_fingerprint:
                 self.stack.set_visible_child_name("touch_id")
@@ -3249,16 +3164,12 @@ class OOTBWindow(Adw.ApplicationWindow):
                 self.stack.set_visible_child_name("touch_id")
             elif self.has_face_id:
                 self.stack.set_visible_child_name("face_id")
-            elif self.has_camera:
-                self.stack.set_visible_child_name("presence_select")
             else:
                 self.stack.set_visible_child_name("theme_select")
 
         elif current_page == "touch_id":
             if self.has_face_id:
                 self.stack.set_visible_child_name("face_id")
-            elif self.has_camera:
-                self.stack.set_visible_child_name("presence_select")
             else:
                 self.stack.set_visible_child_name("theme_select")
 
