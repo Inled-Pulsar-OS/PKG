@@ -57,6 +57,9 @@ pub(super) fn spawn_thumbnail_pool() -> (
         })
         .collect();
 
+    // Edited files get new cache keys, so old entries are only dead weight.
+    std::thread::spawn(|| prune_older_than(&thumb_cache_dir(), Duration::from_secs(30 * 86400)));
+
     std::thread::spawn(move || {
         let mut i = 0usize;
         while let Ok(job) = job_rx.recv() {
@@ -66,6 +69,16 @@ pub(super) fn spawn_thumbnail_pool() -> (
     });
 
     (job_tx, result_rx)
+}
+
+pub(super) fn prune_older_than(dir: &Path, age: Duration) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    for e in entries.flatten() {
+        let old = e.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|d| d > age);
+        if old {
+            let _ = std::fs::remove_file(e.path());
+        }
+    }
 }
 
 pub(super) fn is_image_file(url: &str) -> bool {
@@ -190,7 +203,8 @@ pub(super) fn run_with_timeout(mut cmd: Command, limit: Duration) -> bool {
 
 // Runs on a worker thread: decodes + scales into a thread-safe Pixbuf.
 pub(super) fn generate_thumb_pixbuf(url: &str, size: i32) -> Option<gdk_pixbuf::Pixbuf> {
-    let path = url.trim_start_matches("file://");
+    let decoded = crate::utils::url_path(url);
+    let path = decoded.as_str();
 
     if is_pdf_file(url) {
         let scratch = ScratchDir::new()?;

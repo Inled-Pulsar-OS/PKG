@@ -242,6 +242,12 @@ fn add_workdays(start: i64, n: i64) -> i64 {
     d
 }
 
+/// Larger offsets give nonsense dates, and work days are counted one by one on the UI thread.
+fn in_range(kind: &str, n: f64) -> bool {
+    let max = if matches!(kind, "second" | "minute" | "hour") { 1e12 } else { 100_000.0 };
+    n.abs() <= max
+}
+
 fn plural(n: f64, unit: &str) -> String {
     let t = super::fmt_num(n);
     let k = if n.fract().abs() < 1e-9 { n.abs() as u64 } else { 2 };
@@ -318,6 +324,9 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
                     _ => today,
                 },
             };
+            if !in_range(kind, n) {
+                return None;
+            }
             let n = n * sign;
             let from_label = match (c.get(4), suffix) {
                 (Some(d), _) => fill(tr("From {date}"), &[("date", d.as_str())]),
@@ -390,6 +399,9 @@ pub fn query(ctx: &Ctx, q: &str) -> Option<CalcResult> {
     if let Some(c) = arith.captures(q) {
         if let (Some(base), Some(kind)) = (parse_date(&c[1], today), unit_kind(&c[4])) {
             let n: i64 = c[3].parse().ok()?;
+            if !in_range(kind, n as f64) {
+                return None;
+            }
             let n = if &c[2] == "-" || &c[2] == "minus" { -n } else { n };
             let d = match kind {
                 "day" => base + n,

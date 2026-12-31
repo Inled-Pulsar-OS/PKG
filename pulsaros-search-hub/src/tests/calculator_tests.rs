@@ -434,3 +434,11 @@ fn history_caps() {
     assert_eq!(h.search("q4105").len(), 1);
     std::fs::remove_dir_all(dir).ok();
 }
+
+#[test]
+fn huge_date_offsets_are_rejected() {
+    for q in ["1000000000 workdays from now", "10000000000000000000 days from now", "today + 999999999999999999 weeks"] {
+        assert!(Calculator::calculate(q).is_none(), "{q}");
+    }
+    assert!(Calculator::calculate("100000 workdays from now").is_some());
+}

@@ -15,18 +15,17 @@ if [ -n "$DEBIAN_VERSION" ] || [ -f "$STAGE_DIR/DEBIAN/control" ]; then
     is_debian_target=true
 fi
 
+# Cargo skips what is unchanged, so always build: a reused binary can miss recent changes.
+cargo build --release --locked
+
 needs_debian_rebuild=false
-if $is_debian_target && [ -f target/release/pulsaros-search-hub ]; then
-    if strings target/release/pulsaros-search-hub | grep -q 'GLIBC_2\.4[2-9]\|GLIBC_2\.[5-9]'; then
-        needs_debian_rebuild=true
-    fi
+if $is_debian_target && strings target/release/pulsaros-search-hub | grep -q 'GLIBC_2\.4[2-9]\|GLIBC_2\.[5-9]'; then
+    needs_debian_rebuild=true
 fi
 
-if $is_debian_target && [ "$needs_debian_rebuild" = true ]; then
-    if [ -f target/debian/release/pulsaros-search-hub ] && ! strings target/debian/release/pulsaros-search-hub | grep -q 'GLIBC_2\.4[2-9]\|GLIBC_2\.[5-9]'; then
-        echo "⚡ Reusing Debian-compatible binary from target/debian/release..."
-        install -m 755 target/debian/release/pulsaros-search-hub "$STAGE_DIR/usr/bin/pulsaros-search-hub"
-    elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+binary=target/release/pulsaros-search-hub
+if [ "$needs_debian_rebuild" = true ]; then
+    if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
         echo "🐳 Compiling pulsaros-search-hub inside debian:trixie for GLIBC <= 2.41 compatibility..."
         mkdir -p target/debian
         mkdir -p "$HOME/.cache/pulsaros-cargo-debian"
@@ -39,20 +38,14 @@ if $is_debian_target && [ "$needs_debian_rebuild" = true ]; then
                 export DEBIAN_FRONTEND=noninteractive
                 apt-get update
                 apt-get install -y --no-install-recommends build-essential pkg-config libgtk-4-dev libadwaita-1-dev libsqlite3-dev cargo ca-certificates
-                cargo build --release --target-dir target/debian
+                cargo build --release --locked --target-dir target/debian
             "
-        install -m 755 target/debian/release/pulsaros-search-hub "$STAGE_DIR/usr/bin/pulsaros-search-hub"
+        binary=target/debian/release/pulsaros-search-hub
     else
-        echo "⚠️ Warning: Search Hub binary requires GLIBC_2.44 and docker is not available to cross-compile for Debian. Use GitHub Actions for Debian release."
-        install -m 755 target/release/pulsaros-search-hub "$STAGE_DIR/usr/bin/pulsaros-search-hub"
+        echo "⚠️ Warning: Search Hub binary requires a newer GLIBC than Debian has and docker is not available. Use GitHub Actions for Debian release."
     fi
-else
-    if [ ! -f target/release/pulsaros-search-hub ] || [ src/main.rs -nt target/release/pulsaros-search-hub ]; then
-        echo "🦀 Building pulsaros-search-hub (release)..."
-        cargo build --release
-    fi
-    install -m 755 target/release/pulsaros-search-hub "$STAGE_DIR/usr/bin/pulsaros-search-hub"
 fi
+install -m 755 "$binary" "$STAGE_DIR/usr/bin/pulsaros-search-hub"
 
 # Install helper CLI scripts
 install -m 755 cli/pulsaros-toggle-remap "$STAGE_DIR/usr/bin/pulsaros-toggle-remap" 2>/dev/null || true

@@ -15,10 +15,20 @@ def run_gsettings(cmd_list):
     except Exception:
         pass
 
+SWAPS = ["ctrl:swap_lwin_lctl", "ctrl:swap_rwin_rctl"]
+
+def set_swap(on):
+    """Add or remove the two swap options, keeping the user's others (Compose, Caps Lock...)."""
+    res = subprocess.run(["gsettings", "get", "org.gnome.desktop.input-sources", "xkb-options"], capture_output=True, text=True)
+    if res.returncode != 0:
+        return
+    options = [o for o in ast.literal_eval(res.stdout.strip().removeprefix("@as ")) if o not in SWAPS]
+    run_gsettings(["set", "org.gnome.desktop.input-sources", "xkb-options", str(options + (SWAPS if on else []))])
+
 def enable_macos_full_remap():
     print("Enabling full Pulsar OS macOS Remap & Shortcuts...")
     # 1. Modifier swap: Cmd acts as Ctrl, Ctrl acts as Super
-    run_gsettings(["set", "org.gnome.desktop.input-sources", "xkb-options", "['ctrl:swap_lwin_lctl', 'ctrl:swap_rwin_rctl']"])
+    set_swap(True)
     
     # 2. Window Management (Mutter / WM)
     run_gsettings(["set", "org.gnome.mutter", "overlay-key", "''"])
@@ -66,7 +76,7 @@ def enable_macos_full_remap():
 def disable_macos_full_remap():
     print("Restoring standard GNOME default shortcuts...")
     # 1. Reset modifiers to standard PC keyboard
-    run_gsettings(["set", "org.gnome.desktop.input-sources", "xkb-options", "[]"])
+    set_swap(False)
     
     # 2. Reset Mutter / WM
     run_gsettings(["set", "org.gnome.mutter", "overlay-key", "'Super_L'"])

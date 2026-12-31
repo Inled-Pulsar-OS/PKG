@@ -153,6 +153,10 @@ fn crumb(text: &str) -> String {
 const IFACE: &str = "org.gnome.desktop.interface";
 const COLOR: &str = "org.gnome.settings-daemon.plugins.color";
 
+fn user_dir(dir: Option<std::path::PathBuf>) -> String {
+    dir.map_or_else(|| "/".into(), |d| d.to_string_lossy().into_owned())
+}
+
 /// All built-in commands (60+).
 pub fn builtin() -> Vec<Command> {
     let mut b = B(Vec::new());
@@ -246,8 +250,8 @@ pub fn builtin() -> Vec<Command> {
     let i = b.add("trash.empty", &tr("Empty Trash"), &crumb("Files > Trash > Empty"), "delete bin rubbish clean", "user-trash-full-symbolic", &["gio", "trash", "--empty"]);
     b.confirm(i);
     b.add("trash.open", &tr("Open Trash"), &crumb("Files > Trash"), "bin deleted", "user-trash-symbolic", &["gio", "open", "trash:///"]);
-    b.add("files.home", &tr("Open Home Folder"), &crumb("Files > Home"), "finder nautilus files folder", "user-home-symbolic", &["gio", "open", "."]);
-    b.add("files.downloads", &tr("Open Downloads"), &crumb("Files > Downloads"), "nautilus folder", "folder-download-symbolic", &["xdg-open", "Downloads"]);
+    b.add("files.home", &tr("Open Home Folder"), &crumb("Files > Home"), "finder nautilus files folder", "user-home-symbolic", &["gio", "open", &user_dir(dirs::home_dir())]);
+    b.add("files.downloads", &tr("Open Downloads"), &crumb("Files > Downloads"), "nautilus folder", "folder-download-symbolic", &["xdg-open", &user_dir(dirs::download_dir().or_else(|| dirs::home_dir().map(|h| h.join("Downloads"))))]);
     b.add("screenshot.ui", &tr("Take Screenshot"), &crumb("Screenshot > Interactive"), "capture screen snip", "applets-screenshooter-symbolic", &["gnome-screenshot", "--interactive"]);
     b.add("screenshot.screen", &tr("Screenshot Entire Screen"), &crumb("Screenshot > Screen"), "capture screen full", "applets-screenshooter-symbolic", &["gnome-screenshot"]);
     b.add("screenshot.window", &tr("Screenshot Window"), &crumb("Screenshot > Window"), "capture window", "applets-screenshooter-symbolic", &["gnome-screenshot", "--window"]);
@@ -262,7 +266,7 @@ pub fn builtin() -> Vec<Command> {
     b.add("tool.disks", &tr("Disks"), &crumb("Tools > Disks"), "partition format drive usb", "drive-harddisk-symbolic", &["gnome-disks"]);
     b.add("tool.logs", &tr("Logs"), &crumb("Tools > Logs"), "journal system messages", "text-x-generic-symbolic", &["gnome-logs"]);
     b.add("shell.restart-nautilus", &tr("Restart Files"), &crumb("Tools > Restart Files"), "nautilus reload quit", "system-file-manager-symbolic", &["nautilus", "-q"]);
-    b.add("shell.overview", &tr("Show Overview"), &crumb("Shell > Overview"), "activities windows workspaces", "view-grid-symbolic", &["busctl", "--user", "call", "org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell", "Eval", "s", "Main.overview.toggle()"]);
+    b.add("shell.overview", &tr("Show Overview"), &crumb("Shell > Overview"), "activities windows workspaces", "view-grid-symbolic", &["busctl", "--user", "set-property", "org.gnome.Shell", "/org/gnome/Shell", "org.gnome.Shell", "OverviewActive", "b", "true"]);
 
     b.0
 }

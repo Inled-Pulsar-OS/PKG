@@ -21,7 +21,7 @@ use crate::core::store::Store;
 use crate::search::{file_data, run_job, SearchBackend};
 use crate::search_providers::{FilesProvider, HistoryProvider, WebProvider};
 use crate::ui::results::{get_favorites, result_row, set_favorites, Payload, ResultView, RowData};
-use crate::utils::{get_icon_dir, get_local_icon_dir, open_file};
+use crate::utils::{file_uri, get_icon_dir, get_local_icon_dir, open_file, url_path};
 use gtk4::gdk;
 use gtk4::glib;
 use gtk4::prelude::*;
@@ -829,7 +829,7 @@ fn browse_directory_plain(path_str: &str, filter: &str) -> Vec<RowData> {
     // Parent navigation
     if p != home && p.parent().is_some() {
         results.push(result_row(
-            format!("file://{}", p.parent().unwrap().display()),
+            file_uri(p.parent().unwrap()),
             tr(".. (Parent directory)"),
             "inode/directory".to_string(),
             p.parent().unwrap().display().to_string(),
@@ -854,7 +854,7 @@ fn browse_directory_plain(path_str: &str, filter: &str) -> Vec<RowData> {
             let mime = if is_dir { "inode/directory".to_string() } else { "application/octet-stream".to_string() };
 
             results.push(result_row(
-                format!("file://{}", entry.path().display()),
+                file_uri(&entry.path()),
                 name,
                 mime,
                 entry.path().display().to_string(),

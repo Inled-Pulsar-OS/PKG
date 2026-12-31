@@ -64,6 +64,7 @@ const CONTROL_INFO = Gio.DBusNodeInfo.new_for_xml(`
 <node>
   <interface name="${CONTROL_NAME}">
     <method name="Hide"/>
+    <method name="Copied"><arg type="s" direction="in" name="text"/></method>
     <method name="PointerMoved"><arg type="d" direction="in" name="x"/><arg type="d" direction="in" name="y"/></method>
     <method name="Shapes"><arg type="a(ddddd)" direction="out" name="shapes"/></method>
   </interface>
@@ -95,7 +96,7 @@ function _windowId(w) {
  * Devuelve el seat por defecto de Clutter entre versiones de GNOME Shell.
  *
  * GNOME 45-50: Clutter.get_default_backend() / Meta.get_backend().
- * GNOME 51+:   the shell exposes the backend as global.backend.
+ * GNOME 51+:   the backend hangs off the stage's Clutter context.
  */
 function _getDefaultSeat() {
     const seatOf = backend =>
@@ -106,7 +107,7 @@ function _getDefaultSeat() {
     let seat = null;
 
     try {
-        seat = seatOf(global.backend);
+        seat = seatOf(global.stage.context.get_backend());
     } catch (_) {}
 
     if (!seat) {
@@ -180,10 +181,6 @@ export class PulsarosSpotlightLauncherExtension {
 
         // Initialize virtual keyboard device for injecting keystrokes into any Wayland window
         try {
-            // GNOME 51 / mutter 51 removed Clutter.get_default_backend() and
-            // Meta.get_backend(). The supported way to reach the default seat is
-            // now the shell's global.backend object. We keep the old fallbacks
-            // (guarded) so the extension still works on GNOME 45-50.
             const seat = _getDefaultSeat();
             if (seat) {
                 this._virtualKeyboard = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
@@ -271,6 +268,12 @@ export class PulsarosSpotlightLauncherExtension {
             console.error('[SpotlightLauncher] Failed to register Windows D-Bus interface:', e);
         }
 
+        // The launcher only sees the clipboard while focused, so report every copy to it.
+        this._selection = global.display.get_selection();
+        this._selectionId = this._selection.connect('owner-changed', (selection, type) => {
+            if (type === Meta.SelectionType.SELECTION_CLIPBOARD) this._reportCopy();
+        });
+
         // Connect mouse button press event (left click)
         this._clickedId = this._button.connect('button-press-event', (actor, event) => {
             if (event.get_button() === 1) {
@@ -344,6 +347,12 @@ export class PulsarosSpotlightLauncherExtension {
             this._button = null;
         }
 
+        if (this._selectionId) {
+            this._selection.disconnect(this._selectionId);
+            this._selectionId = 0;
+            this._selection = null;
+        }
+
         if (this._capturedEventId) {
             global.stage.disconnect(this._capturedEventId);
             this._capturedEventId = 0;
@@ -398,6 +407,22 @@ export class PulsarosSpotlightLauncherExtension {
         }
         this._spotlightSignals.clear();
         this._virtualKeyboard = null;
+    }
+
+    _reportCopy() {
+        const clipboard = St.Clipboard.get_default();
+        // Password managers mark secrets with this type; they never enter the history.
+        if (clipboard.get_mimetypes(St.ClipboardType.CLIPBOARD).includes('x-kde-passwordManagerHint')) return;
+        clipboard.get_text(St.ClipboardType.CLIPBOARD, (_clipboard, text) => {
+            if (!text) return;
+            Gio.DBus.session.call(
+                CONTROL_NAME, CONTROL_PATH, CONTROL_NAME, 'Copied',
+                new GLib.Variant('(s)', [text]), null, Gio.DBusCallFlags.NO_AUTO_START, -1, null,
+                (connection, res) => {
+                    try { connection.call_finish(res); } catch (e) { /* binary not running */ }
+                }
+            );
+        });
     }
 
     ToggleApplications() {
@@ -532,13 +557,11 @@ export class PulsarosSpotlightLauncherExtension {
     _isSpotlightWindow(win) {
         if (!win || win.is_override_redirect()) return false;
         const appId = win.get_gtk_application_id ? win.get_gtk_application_id() : '';
-        const title = win.get_title ? win.get_title() : '';
         const wmClass = win.get_wm_class ? win.get_wm_class() : '';
 
         return appId === 'es.inled.pulsaros-search-hub' ||
                appId === 'com.inled.spotlight' || 
                appId === 'org.pulsaros.Spotlight' || 
-               title === 'Spotlight' || title === 'Search Hub' || 
                wmClass === 'pulsaros-search-hub' ||
                wmClass === 'spotlight-gtk';
     }

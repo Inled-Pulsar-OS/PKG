@@ -230,15 +230,15 @@ impl SpotlightWindow {
                 self.toast(&tr("Copied"), None);
             }
             "copy_path" => {
-                let text = rd.payload.as_ref().map(|p| p.url.trim_start_matches("file://").to_string()).unwrap_or_default();
+                let text = rd.payload.as_ref().map(|p| url_path(&p.url)).unwrap_or_default();
                 self.copy(&text);
                 self.toast(&tr("Copied path"), None);
             }
             "open_folder" => {
                 if let Some(p) = &rd.payload {
-                    let clean = p.url.trim_start_matches("file://");
-                    if let Some(parent) = Path::new(clean).parent() {
-                        open_file(&format!("file://{}", parent.display()));
+                    let clean = url_path(&p.url);
+                    if let Some(parent) = Path::new(&clean).parent() {
+                        open_file(&file_uri(parent));
                     }
                 }
                 self.window.set_visible(false);
@@ -343,7 +343,8 @@ impl SpotlightWindow {
             }
             return true;
         }
-        let clean_path = res.url.trim_start_matches("file://");
+        let decoded = url_path(&res.url);
+        let clean_path = decoded.as_str();
         if Path::new(clean_path).is_dir() && (res.mime == "inode/directory" || res.mime == "folder") {
             self.nav_apply(NavEvent::OpenDir(clean_path.to_string()));
             self.search_entry.set_placeholder_text(Some(&fill(tr("Browsing: {path}"), &[("path", clean_path)])));

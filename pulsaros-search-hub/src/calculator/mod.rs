@@ -782,6 +782,7 @@ impl<'a> Parser<'a> {
                         "pi" => std::f64::consts::PI,
                         "tau" => std::f64::consts::TAU,
                         // Kept as a literal for the older Rust in Debian trixie.
+                        #[allow(clippy::approx_constant)]
                         "phi" => 1.618_033_988_749_895,
                         _ => std::f64::consts::E,
                     }));

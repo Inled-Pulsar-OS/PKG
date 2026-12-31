@@ -3,26 +3,16 @@ use std::fs;
 use std::path::PathBuf;
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(default)]
 pub struct SpotlightConfig {
     pub is_grid_view: bool,
     pub clipboard_max_items: usize,
     pub clipboard_auto_paste: bool,
-    #[serde(default = "default_zoom")]
     pub zoom: f64,
     /// Fetch daily currency rates for the calculator (cache is still read when false).
-    #[serde(default = "default_true")]
     pub currency_rates: bool,
     /// Hide the launcher when it loses focus (`--keep-open` overrides at runtime).
-    #[serde(default = "default_true")]
     pub hide_on_focus_loss: bool,
-}
-
-fn default_zoom() -> f64 {
-    1.0
-}
-
-fn default_true() -> bool {
-    true
 }
 
 impl Default for SpotlightConfig {
@@ -53,8 +43,9 @@ impl SpotlightConfig {
         let file = Self::config_file();
         if file.exists() {
             if let Ok(content) = fs::read_to_string(&file) {
-                if let Ok(config) = serde_json::from_str::<SpotlightConfig>(&content) {
-                    return config;
+                match serde_json::from_str::<SpotlightConfig>(&content) {
+                    Ok(config) => return config,
+                    Err(_) => crate::core::store::set_aside(&file),
                 }
             }
         }
@@ -68,5 +59,14 @@ impl SpotlightConfig {
         if let Ok(content) = serde_json::to_string_pretty(self) {
             let _ = fs::write(&file, content);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn partial_config_keeps_the_other_defaults() {
+        let c: super::SpotlightConfig = serde_json::from_str(r#"{"currency_rates":false}"#).unwrap();
+        assert!(!c.currency_rates && c.hide_on_focus_loss && c.clipboard_max_items == 50);
     }
 }
