@@ -760,8 +760,8 @@ msgid "Search timezone..."
 msgstr "Buscar zona horaria..."
 
 #: usr/share/pulsaros/welcome_ootb.py:1827
-msgid "Create a Pulsar Account"
-msgstr "Crea una cuenta de Pulsar"
+msgid "Create the first user"
+msgstr "Crea el primer usuario"
 
 #: usr/share/pulsaros/welcome_ootb.py:1831
 msgid "The password you create here will be used to log in to this computer."
@@ -1229,3 +1229,27 @@ msgstr "Empezar a usar Pulsar OS"
 
 #~ msgid "Face ID"
 #~ msgstr "Reconocimiento facial"
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "3-16 characters: lowercase letters, numbers, - or _. This will be the name of your home folder."
+msgstr "3-16 caracteres: minúsculas, números, - o _. Será el nombre de tu carpeta personal."
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "At least 4 characters."
+msgstr "Mínimo 4 caracteres."
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "Only lowercase letters (a-z), numbers, - and _ are allowed."
+msgstr "Solo minúsculas (a-z), números, - y _."
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "Too long: the account name can have at most 16 characters."
+msgstr "Demasiado largo: el nombre puede tener 16 caracteres como máximo."
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "Too short: the account name needs at least 3 characters."
+msgstr "Demasiado corto: el nombre necesita al menos 3 caracteres."
+
+#: usr/share/pulsaros/welcome_ootb.py
+msgid "Too short: the password needs at least 4 characters."
+msgstr "Demasiado corta: la contraseña necesita al menos 4 caracteres."

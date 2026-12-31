@@ -761,8 +761,8 @@ msgid "Search timezone..."
 msgstr "Rechercher un fuseau horaire…"
 
 #: usr/share/pulsaros/welcome_ootb.py:1827
-msgid "Create a Pulsar Account"
-msgstr "Créer un compte Pulsar"
+msgid "Create the first user"
+msgstr "Créer le premier utilisateur"
 
 #: usr/share/pulsaros/welcome_ootb.py:1831
 msgid "The password you create here will be used to log in to this computer."

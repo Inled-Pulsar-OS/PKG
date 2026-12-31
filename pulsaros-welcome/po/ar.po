@@ -760,7 +760,7 @@ msgid "Search timezone..."
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:1827
-msgid "Create a Pulsar Account"
+msgid "Create the first user"
 msgstr ""
 
 #: usr/share/pulsaros/welcome_ootb.py:1831

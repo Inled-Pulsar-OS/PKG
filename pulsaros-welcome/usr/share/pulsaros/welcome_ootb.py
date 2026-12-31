@@ -147,6 +147,7 @@ def create_animated_fingerprint_widget(size=130):
 
 # Custom CSS for OOTB Setup look and feel
 CSS_DATA = """
+.input-hint-small { font-size: 10px; opacity: 0.65; }
 /* ── Window & Backdrop ───────────────────────────────────────────── */
 window {
     background-color: transparent;
@@ -1407,11 +1408,17 @@ class OOTBWindow(Adw.ApplicationWindow):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         box.set_margin_bottom(8)
 
+        # Every label shares one width (the widest, at least 150px) so all the entries line up,
+        # whatever the language.
+        if not hasattr(self, "_field_label_group"):
+            self._field_label_group = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
         lbl = Gtk.Label(label=label_text)
-        lbl.set_size_request(130, -1)
-        lbl.set_halign(Gtk.Align.END)
+        lbl.set_size_request(150, -1)
+        lbl.set_xalign(1.0)
+        lbl.set_halign(Gtk.Align.FILL)
         lbl.add_css_class("input-label")
+        self._field_label_group.add_widget(lbl)
         row.append(lbl)
 
         entry_widget.set_hexpand(True)
@@ -1421,12 +1428,18 @@ class OOTBWindow(Adw.ApplicationWindow):
         if subtext:
             sub_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
             spacer = Gtk.Box()
-            spacer.set_size_request(130, -1)
+            spacer.set_size_request(150, -1)
+            self._field_label_group.add_widget(spacer)
             sub_row.append(spacer)
 
             sub_lbl = Gtk.Label(label=subtext)
             sub_lbl.add_css_class("input-subtext")
+            sub_lbl.add_css_class("input-hint-small")
             sub_lbl.set_halign(Gtk.Align.START)
+            sub_lbl.set_xalign(0.0)
+            sub_lbl.set_hexpand(True)
+            sub_lbl.set_wrap(True)
+            sub_lbl.set_max_width_chars(52)
             sub_row.append(sub_lbl)
             box.append(sub_row)
             box.sub_lbl = sub_lbl
@@ -1993,7 +2006,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Create a Pulsar Account')}</span>")
+        title.set_markup(f"<span font_weight='bold' size='16000'>{_('Create the first user')}</span>")
         title.add_css_class("welcome-title")
         box.append(title)
 
@@ -2066,8 +2079,6 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.PASSWORD_HELP = _("At least 4 characters.")
         username_field = self.create_input_field(_("Account name"), self.username_entry, self.USERNAME_HELP)
         self.username_help = username_field.sub_lbl
-        self.username_help.set_wrap(True)
-        self.username_help.set_max_width_chars(44)
         form_box.append(username_field)
 
         self.password_entry = Gtk.PasswordEntry()
@@ -2084,7 +2095,7 @@ class OOTBWindow(Adw.ApplicationWindow):
         self.error_label = Gtk.Label(label="")
         self.error_label.add_css_class("error-text")
         self.error_label.set_halign(Gtk.Align.START)
-        self.error_label.set_margin_start(146)
+        self.error_label.set_margin_start(166)
         form_box.append(self.error_label)
 
         self.stack.add_named(box, "account")
