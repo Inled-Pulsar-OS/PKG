@@ -229,9 +229,7 @@ impl SpotlightWindow {
         let SearchHeader { container: search_container, mode_icon, entry: search_entry, view_toggle, more_button } = SearchHeader::build(&x);
 
         let (mode_buttons, buttons_revealer) = build_mode_buttons();
-        // Spotlight is a single rounded text box that grows with results. The round
-        // mode buttons are no longer attached to the window: a single surface lets
-        // the normal compositor glass/blur apply cleanly with no joining bar.
+        outer.append(&buttons_revealer);
         main_box.append(&search_container);
 
         let (category_scroll, cat_buttons) = build_category_bar();
@@ -503,12 +501,16 @@ impl SpotlightWindow {
         self.close_dialog();
         self.leave_view();
         self.nav_apply(NavEvent::ToRoot);
-        self.set_mode(Category::Applications);
-        self.apply_layout(LayoutState::Panel);
+        self.set_mode(Category::All);
         if !self.search_entry.text().is_empty() {
             self.search_entry.set_text("");
         }
-        self.do_search(false);
+        // After the text: clearing it expands to the Panel (see `on_search_changed`).
+        self.apply_layout(if self.bar.revealed.get() { LayoutState::IdleModes } else { LayoutState::Idle });
+        // Drop the last session's rows: hidden but still selected, so Enter on the pill would run one.
+        self.search_state.search_seq.set(self.search_state.search_seq.get() + 1);
+        self.current.borrow_mut().clear();
+        self.render(false);
     }
 
     /// Show only the header row in a bar state, the full window in the Panel.
