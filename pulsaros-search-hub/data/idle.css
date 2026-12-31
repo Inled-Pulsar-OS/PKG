@@ -66,8 +66,9 @@ window.spotlight-window.idle.liquid-glass button.mode-button {
     border-color: transparent;
     box-shadow: none;
 }
+/* Faint: the extension draws the hover lens underneath. */
 window.spotlight-window.idle.liquid-glass button.mode-button:hover {
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.05);
 }
 /* Dark ink needs a light veil to stay readable over a dark wallpaper. */
 window.spotlight-window.idle.liquid-glass.light .spotlight-main,
