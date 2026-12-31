@@ -28,6 +28,10 @@ export class MacOSFullscreenManager {
         this._stageResizeId = 0;
         this._topTrigger = null;
         this._refreshingGeometry = false;
+        this._wsKeep = new Map();
+        this._wsKeepCreatedId = 0;
+        this._monitorsChangedId = 0;
+        this._wsKeepTimers = [];
 
         this._setupSettings();
         this._setupSignals();
@@ -147,6 +151,8 @@ export class MacOSFullscreenManager {
             this._syncPanelForCurrentWorkspace();
         });
 
+        this._setupWorkspaceKeeper();
+
         // PointerWatcher for reliable edge detection
         try {
             this._pointerWatcher = getPointerWatcher();
@@ -154,6 +160,79 @@ export class MacOSFullscreenManager {
         } catch (_) {}
 
         this._syncPanelForCurrentWorkspace();
+    }
+
+    // ─── Keep each window on its own workspace across monitor changes ──────────
+    //
+    // With "workspaces only on the primary display", a window on a secondary monitor is on every workspace;
+    // when that monitor goes away (or a window comes back), mutter drops those windows onto the active workspace
+    // and the fullscreen spaces end up empty (and are deleted). We remember each window's workspace and put it
+    // back right after the monitors change, before the empty spaces get cleaned up.
+
+    _setupWorkspaceKeeper() {
+        const watch = (win) => {
+            try {
+                if (!win || win.get_window_type?.() !== Meta.WindowType.NORMAL || win.is_skip_taskbar?.())
+                    return;
+                const id = win.get_id();
+                if (this._wsKeep.has(id)) return;
+                const rec = { win, ws: null, prev: null, t: 0, sig: 0, sig2: 0 };
+                if (!win.is_on_all_workspaces?.())
+                    rec.ws = win.get_workspace?.() ?? null;
+                rec.sig = win.connect('workspace-changed', () => this._noteWorkspace(rec));
+                rec.sig2 = win.connect('unmanaged', () => {
+                    try { win.disconnect(rec.sig); win.disconnect(rec.sig2); } catch (_) {}
+                    this._wsKeep.delete(id);
+                });
+                this._wsKeep.set(id, rec);
+            } catch (_) {}
+        };
+        this._wsKeepCreatedId = global.display.connect('window-created', (_d, win) => watch(win));
+        for (const actor of global.get_window_actors())
+            watch(actor.meta_window);
+
+        this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => {
+            this._restoreWorkspaces();
+            for (const delay of [300, 900]) {
+                const id = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
+                    this._wsKeepTimers = this._wsKeepTimers.filter(x => x !== id);
+                    this._restoreWorkspaces();
+                    return GLib.SOURCE_REMOVE;
+                });
+                this._wsKeepTimers.push(id);
+            }
+        });
+    }
+
+    _noteWorkspace(rec) {
+        try {
+            const win = rec.win;
+            if (win.is_on_all_workspaces?.()) return;
+            const ws = win.get_workspace?.();
+            if (!ws || ws === rec.ws) return;
+            rec.prev = rec.ws;
+            rec.ws = ws;
+            rec.t = GLib.get_monotonic_time();
+        } catch (_) {}
+    }
+
+    _restoreWorkspaces() {
+        const now = GLib.get_monotonic_time();
+        const wsm = global.workspace_manager;
+        for (const rec of this._wsKeep.values()) {
+            try {
+                const win = rec.win;
+                if (win.is_on_all_workspaces?.()) continue;
+                // A change that happened together with the monitor change is the monitor change's doing.
+                const target = (rec.t && now - rec.t < 400000 && rec.prev) ? rec.prev : rec.ws;
+                if (!target || target.index() < 0 || target.index() >= wsm.n_workspaces) continue;
+                if (win.get_workspace() !== target)
+                    win.change_workspace(target);
+                rec.ws = target;
+                rec.prev = target;
+                rec.t = 0;
+            } catch (_) {}
+        }
     }
 
     _trackWindow(win) {
@@ -516,6 +595,20 @@ export class MacOSFullscreenManager {
             global.stage.disconnect(this._stageResizeId);
             this._stageResizeId = 0;
         }
+        if (this._wsKeepCreatedId) {
+            global.display.disconnect(this._wsKeepCreatedId);
+            this._wsKeepCreatedId = 0;
+        }
+        if (this._monitorsChangedId) {
+            Main.layoutManager.disconnect(this._monitorsChangedId);
+            this._monitorsChangedId = 0;
+        }
+        for (const id of this._wsKeepTimers) GLib.source_remove(id);
+        this._wsKeepTimers = [];
+        for (const rec of this._wsKeep.values()) {
+            try { rec.win.disconnect(rec.sig); rec.win.disconnect(rec.sig2); } catch (_) {}
+        }
+        this._wsKeep.clear();
         for (let [, { win, sigs }] of this._windowSignals)
             for (let s of sigs) try { win.disconnect(s); } catch (_) {}
         this._windowSignals.clear();
