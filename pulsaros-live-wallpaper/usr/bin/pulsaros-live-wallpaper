@@ -532,7 +532,7 @@ def open_set_dialog():
 
     if selected_file:
         set_wallpaper(selected_file)
-        subprocess.run(["notify-send", "-a", "Pulsar OS", "Live Wallpaper Activado", Path(selected_file).name], check=False)
+        subprocess.run(["notify-send", "-a", "Pulsar OS", "Live Wallpaper enabled", Path(selected_file).name], check=False)
 
 def main():
     parser = argparse.ArgumentParser(description="Pulsar OS Live Wallpaper Manager")
