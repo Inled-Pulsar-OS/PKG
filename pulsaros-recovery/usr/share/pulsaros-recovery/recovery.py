@@ -949,21 +949,28 @@ textview.live-log-text text {
 }
 /* Unified Transparent macOS Top Bar */
 .unified-top-bar {
-    background-color: transparent;
-    background: transparent;
+    background: linear-gradient(to bottom, rgba(28, 28, 34, 0.34), rgba(28, 28, 34, 0.24));
     border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     box-shadow: none;
-    padding: 3px 14px;
-    min-height: 26px;
+    padding: 0 8px;
+    min-height: 24px;
+}
+.unified-app-name {
+    font-family: 'Inter', 'SF Pro Text', 'Cantarell', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-left: 4px;
+    margin-right: 6px;
 }
 .unified-top-bar > menubutton > button label,
 .unified-top-bar > box > menubutton > button label,
 .unified-top-bar-text {
-    font-family: 'Inter', 'Cantarell', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
+    font-family: 'Inter', 'SF Pro Text', 'Cantarell', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
     color: #ffffff;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 .unified-top-btn,
 .unified-top-btn > button {
@@ -971,17 +978,21 @@ textview.live-log-text text {
     background-color: transparent;
     border: none;
     box-shadow: none;
-    border-radius: 6px;
-    padding: 2px 7px;
-    min-height: 22px;
+    border-radius: 5px;
+    padding: 0 8px;
+    min-height: 20px;
     color: #ffffff;
+}
+.unified-top-bar button:focus, .unified-top-bar menubutton:focus, .unified-top-bar *:focus {
+    outline: none;
+    box-shadow: none;
 }
 .unified-top-btn:hover {
     background: transparent;
     background-color: transparent;
 }
 .unified-top-btn > button:hover {
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.20);
 }
 .unified-kb-btn,
 .unified-kb-btn > button {
@@ -989,9 +1000,9 @@ textview.live-log-text text {
     background-color: transparent;
     border: none;
     box-shadow: none;
-    border-radius: 6px;
-    padding: 2px 6px;
-    min-height: 22px;
+    border-radius: 5px;
+    padding: 0 8px;
+    min-height: 20px;
     color: #ffffff;
 }
 .unified-kb-btn:hover {
@@ -999,7 +1010,7 @@ textview.live-log-text text {
     background-color: transparent;
 }
 .unified-kb-btn > button:hover {
-    background-color: rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.20);
 }
 .unified-popover-list row {
     padding: 4px 8px;
@@ -1895,7 +1906,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _safe_console_print(f"Failed to load icon {path}: {e}")
                 return False
 
-        if icon_name == "installer":
+        if icon_name == "wifi-symbolic":
+            icon_path = get_path("wifi-blue.png")
+            if not try_set_from_file(icon_path):
+                img.set_from_icon_name("network-wireless-symbolic")
+        elif icon_name == "installer":
             icon_path = get_path("installer-download.png") or get_path("installer-logo.png")
             if not try_set_from_file(icon_path):
                 img.set_from_icon_name("system-software-install")
@@ -1949,9 +1964,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return img
 
     def get_logo_image(self, pixel_size, is_installer=True):
-        """The full Pulsar OS logo (dots + name). pixel_size is the old square size; the logo is wider (7:2)."""
-        width = min(int(pixel_size * 2.6), 300)
-        height = int(width * 160 / 560)
+        """The official Pulsar OS horizontal logo (353:84). pixel_size is the old square size; the logo is wider."""
+        width = min(int(pixel_size * 2.0), 240)
+        height = int(width * 84 / 353)
         script_dir = os.path.dirname(os.path.abspath(__file__))
         for base in (script_dir, "/usr/share/pulsaros-recovery"):
             p = os.path.join(base, "pulsar-logo-full.png")
@@ -1981,6 +1996,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         # Left: Pulsar OS logo button -> Popover with Restart & Shut Down
         apple_btn = Gtk.MenuButton()
         apple_btn.add_css_class("unified-top-btn")
+        apple_btn.set_focusable(False)
         apple_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         apple_box.set_valign(Gtk.Align.CENTER)
         logo_icon_path = next(
@@ -1996,10 +2012,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         else:
             logo_img = Gtk.Image.new_from_icon_name("start-here-symbolic")
             logo_img.set_pixel_size(15)
-        apple_lbl = Gtk.Label(label="Pulsar OS")
-        apple_lbl.add_css_class("unified-top-bar-text")
         apple_box.append(logo_img)
-        apple_box.append(apple_lbl)
         apple_btn.set_child(apple_box)
 
         apple_pop = Gtk.Popover()
@@ -2029,6 +2042,9 @@ class RecoveryWindow(Adw.ApplicationWindow):
         apple_pop.set_child(apple_pop_box)
         apple_btn.set_popover(apple_pop)
         top_bar.append(apple_btn)
+        app_name = Gtk.Label(label="Pulsar OS Installer")
+        app_name.add_css_class("unified-app-name")
+        top_bar.append(app_name)
 
         spacer = Gtk.Box()
         spacer.set_hexpand(True)
@@ -2041,9 +2057,21 @@ class RecoveryWindow(Adw.ApplicationWindow):
         # Wi-Fi / Ethernet MenuButton with GNOME-style scrollable popover
         net_btn = Gtk.MenuButton()
         net_btn.add_css_class("unified-top-btn")
+        net_btn.set_focusable(False)
         net_btn.set_tooltip_text("Network & Wi-Fi")
-        net_icon = Gtk.Image.new_from_icon_name("network-wireless-signal-excellent-symbolic")
-        net_icon.set_pixel_size(15)
+        def _top_icon(name):
+            for base in (os.path.dirname(os.path.abspath(__file__)), "/usr/share/pulsaros-recovery"):
+                pth = os.path.join(base, name)
+                if os.path.exists(pth):
+                    return pth
+            return None
+        net_icon = Gtk.Image()
+        net_icon.set_pixel_size(16)
+        def net_set(kind):
+            f = _top_icon({"wifi": "top-wifi.png", "off": "top-wifi-off.png", "wired": "top-wired.png"}[kind])
+            if f:
+                net_icon.set_from_file(f)
+        net_set("wifi")
         net_btn.set_child(net_icon)
 
         net_pop = Gtk.Popover()
@@ -2159,15 +2187,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
                             eth_conn = True
                         elif parts[0] == "wifi" and parts[1] == "connected":
                             wifi_conn = True
-                if eth_conn and not wifi_conn:
-                    net_icon.set_from_icon_name("network-wired-symbolic")
-                elif eth_conn:
-                    net_icon.set_from_icon_name("network-wired-symbolic")
+                if eth_conn:
+                    net_set("wired")
                 elif wifi_conn:
-                    net_icon.set_from_icon_name("network-wireless-signal-excellent-symbolic")
+                    net_set("wifi")
                 else:
-                    r_out = subprocess.check_output(["nmcli", "radio", "wifi"], text=True, timeout=2).strip()
-                    net_icon.set_from_icon_name("network-wireless-signal-none-symbolic" if r_out == "enabled" else "network-wireless-offline-symbolic")
+                    net_set("off")
             except Exception:
                 pass
             return True
@@ -2259,12 +2284,10 @@ class RecoveryWindow(Adw.ApplicationWindow):
         # Keyboard selector (NO pill, icon + text only, opens popup)
         kb_btn = Gtk.MenuButton()
         kb_btn.add_css_class("unified-kb-btn")
+        kb_btn.set_focusable(False)
         kb_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
-        kb_ico = Gtk.Image.new_from_icon_name("input-keyboard-symbolic")
-        kb_ico.set_pixel_size(14)
         kb_lbl = Gtk.Label(label="ES")
         kb_lbl.add_css_class("unified-top-bar-text")
-        kb_box.append(kb_ico)
         kb_box.append(kb_lbl)
         kb_btn.set_child(kb_box)
 
@@ -5205,7 +5228,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         self.card_boot_refind = InstallModeCard(
             "refind",
-            "macOS-like (rEFInd)",
+            "Modern, macOS-style (rEFInd)",
             "A more comfortable design, similar to a Mac.",
             None,
             self.on_bootloader_selected
@@ -5271,8 +5294,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         # Summary: the disk icon, its name underneath, then the warning
         self.confirm_summary_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        self.confirm_summary_box.add_css_class("summary-box")
         self.confirm_summary_box.set_halign(Gtk.Align.CENTER)
+        self.confirm_summary_box.set_margin_top(6)
 
         self.confirm_disk_icon = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 72)
         self.confirm_disk_icon.set_halign(Gtk.Align.CENTER)
@@ -5297,12 +5320,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.confirm_warning_lbl.set_justify(Gtk.Justification.CENTER)
         self.confirm_summary_box.append(self.confirm_warning_lbl)
 
-        self.confirm_options_lbl = Gtk.Label()
-        self.confirm_options_lbl.add_css_class("utility-desc-lbl")
-        self.confirm_options_lbl.set_wrap(True)
-        self.confirm_options_lbl.set_max_width_chars(46)
-        self.confirm_options_lbl.set_justify(Gtk.Justification.CENTER)
-        self.confirm_summary_box.append(self.confirm_options_lbl)
+        self.confirm_options_lbl = Gtk.Label()      # not shown: the list of features is not needed
 
         box.append(self.confirm_summary_box)
 
@@ -5356,7 +5374,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         features = []
         features.append("Pulsar Next Experience")
         features.append("Offline Fast Installation")
-        features.append("Boot menu: macOS-like (rEFInd)" if getattr(self, "selected_bootloader", "refind") == "refind" else "Boot menu: Classic (GRUB)")
+        features.append("Boot menu: Modern, macOS-style (rEFInd)" if getattr(self, "selected_bootloader", "refind") == "refind" else "Boot menu: Classic (GRUB)")
         if self.install_encryption:
             features.append("DiskVault (LUKS2 encryption)")
         feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Standard"
