@@ -41,6 +41,9 @@ gi.require_version('GdkPixbuf', '2.0')
 
 from gi.repository import Gtk, Gdk, GLib, Adw, Gio, GdkPixbuf
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import installer_resize as ir
+
 
 def _safe_console_print(*args, **kwargs):
     """Print to stdout without ever raising.
@@ -857,17 +860,18 @@ listrow:selected, listboxrow:selected, row:selected {
     color: #ff453a;
 }
 .error-log-view {
-    background-color: #121212;
-    border: 1px solid #3c3c3c;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.12);
     border-radius: 8px;
     padding: 8px;
 }
 textview.error-log-text {
-    background-color: #121212;
+    background-color: #ffffff;
+    color: #1d1d1f;
 }
 textview.error-log-text text {
-    background-color: #121212;
-    color: #ff453a;
+    background-color: #ffffff;
+    color: #1d1d1f;
     font-size: 11px;
 }
 .target-disk-box {
@@ -903,11 +907,12 @@ textview.error-log-text text {
     padding: 10px;
 }
 textview.live-log-text {
-    background-color: #121212;
+    background-color: #ffffff;
+    color: #1d1d1f;
 }
 textview.live-log-text text {
-    background-color: #121212;
-    color: #30d158;
+    background-color: #ffffff;
+    color: #1d1d1f;
     font-family: 'JetBrains Mono', 'Fira Code', monospace;
     font-size: 11px;
 }
@@ -1592,6 +1597,18 @@ class InstallModeCard(Gtk.Box):
                 d2.set_valign(Gtk.Align.END)
                 icon.set_child(d1)
                 icon.add_overlay(d2)
+            elif icon_name in ("erase-disk", "disk-shield"):
+                # the disk with a small badge (broom = erase everything, shield = encrypted)
+                icon = Gtk.Overlay()
+                icon.set_size_request(44, 40)
+                d1 = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 34)
+                d1.set_halign(Gtk.Align.START)
+                d1.set_valign(Gtk.Align.CENTER)
+                badge = _make_disk_image("broom.png" if icon_name == "erase-disk" else "shield.png", "edit-clear", 20)
+                badge.set_halign(Gtk.Align.END)
+                badge.set_valign(Gtk.Align.END)
+                icon.set_child(d1)
+                icon.add_overlay(badge)
             elif icon_name.endswith((".svg", ".png")):
                 icon = _make_disk_image(icon_name, "drive-harddisk", 36)
             else:
@@ -1679,6 +1696,41 @@ class PartitionCardRow(Gtk.ListBoxRow):
         row_box.append(text_box)
         self.set_child(row_box)
 
+
+
+class WizardRow(Gtk.ListBoxRow):
+    """One candidate in the dual-boot wizard: a partition we can shrink, one we cannot, or free space."""
+    def __init__(self, kind, title, detail, analysis=None, part_info=None):
+        super().__init__()
+        self.kind = kind                  # "shrink" | "free" | "blocked"
+        self.analysis = analysis or {}
+        self.part_info = part_info or {}
+        ok = kind in ("shrink", "free")
+        row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        row_box.add_css_class("partition-card")
+        icon = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 30)
+        icon.set_valign(Gtk.Align.CENTER)
+        row_box.append(icon)
+        text_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        text_box.set_hexpand(True)
+        text_box.set_valign(Gtk.Align.CENTER)
+        t = Gtk.Label(label=title)
+        t.add_css_class("partition-name")
+        t.set_halign(Gtk.Align.START)
+        text_box.append(t)
+        d = Gtk.Label(label=detail)
+        d.add_css_class("partition-desc")
+        d.set_halign(Gtk.Align.START)
+        d.set_wrap(True)
+        d.set_max_width_chars(46)
+        d.set_xalign(0)
+        text_box.append(d)
+        row_box.append(text_box)
+        self.set_child(row_box)
+        if not ok:
+            self.set_selectable(False)
+            self.set_activatable(False)
+            row_box.set_opacity(0.55)
 
 
 class RecoveryWindow(Adw.ApplicationWindow):
@@ -1795,6 +1847,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.build_install_disk_select_screen()
         self.build_install_mode_select_screen()
         self.build_install_partition_select_screen()
+        self.build_install_dual_wizard_screen()
         self.build_install_apps_screen()
         self.build_install_options_screen()
         self.build_install_filevault_screen()
@@ -1842,7 +1895,11 @@ class RecoveryWindow(Adw.ApplicationWindow):
                 _safe_console_print(f"Failed to load icon {path}: {e}")
                 return False
 
-        if icon_name == "logo":
+        if icon_name == "installer":
+            icon_path = get_path("installer-download.png") or get_path("installer-logo.png")
+            if not try_set_from_file(icon_path):
+                img.set_from_icon_name("system-software-install")
+        elif icon_name == "logo":
             icon_path = get_path("installer-logo.png") or get_path("logo.png")
             if not try_set_from_file(icon_path):
                 img.set_from_icon_name("system-software-install")
@@ -1892,37 +1949,28 @@ class RecoveryWindow(Adw.ApplicationWindow):
         return img
 
     def get_logo_image(self, pixel_size, is_installer=True):
-        image = Gtk.Image()
-        image.set_pixel_size(pixel_size)
+        """The full Pulsar OS logo (dots + name). pixel_size is the old square size; the logo is wider (7:2)."""
+        width = min(int(pixel_size * 2.6), 300)
+        height = int(width * 160 / 560)
         script_dir = os.path.dirname(os.path.abspath(__file__))
-        
-        if is_installer:
-            candidates = ["installer-logo.png", "logo.png"]
-        else:
-            candidates = ["pulsar-logo.png", "logo.png"]
-        
-        path_to_load = None
-        for name in candidates:
-            for base in (script_dir, "/usr/share/pulsaros-recovery"):
-                p = os.path.join(base, name)
-                if os.path.exists(p):
-                    path_to_load = p
-                    break
-            if path_to_load:
-                break
-        
-        if path_to_load:
-            try:
-                gfile = Gio.File.new_for_path(path_to_load)
-                texture = Gdk.Texture.new_from_file(gfile)
-                image.set_from_paintable(texture)
-            except Exception as e:
-                _safe_console_print(f"Failed to load logo {path_to_load}: {e}")
-                image.set_from_icon_name("system-software-install")
-        else:
-            image.set_from_icon_name("system-software-install")
-            
-        return image
+        for base in (script_dir, "/usr/share/pulsaros-recovery"):
+            p = os.path.join(base, "pulsar-logo-full.png")
+            if os.path.exists(p):
+                try:
+                    pb = GdkPixbuf.Pixbuf.new_from_file_at_scale(p, width * 2, height * 2, True)   # 2x for HiDPI
+                    pic = Gtk.Picture.new_for_paintable(Gdk.Texture.new_for_pixbuf(pb))
+                    pic.set_can_shrink(False)
+                    pic.set_content_fit(Gtk.ContentFit.SCALE_DOWN)
+                    pic.set_size_request(width, height)
+                    pic.set_halign(Gtk.Align.CENTER)
+                    pic.set_hexpand(False)
+                    pic.set_vexpand(False)
+                    return pic
+                except Exception as e:
+                    _safe_console_print(f"Failed to load logo {p}: {e}")
+        img = Gtk.Image.new_from_icon_name("system-software-install")
+        img.set_pixel_size(pixel_size)
+        return img
 
     def build_unified_top_bar(self):
         """Compact transparent macOS-style top bar shared across Live OS & Recovery OS."""
@@ -1966,12 +2014,14 @@ class RecoveryWindow(Adw.ApplicationWindow):
         btn_restart.add_css_class("flat")
         btn_restart.connect("clicked", lambda *_: (
             apple_pop.popdown(),
+            _safe_console_print("[TEST_MODE] Restart ignored") if "TEST_MODE" in os.environ else
             subprocess.Popen(["sh", "-c", "sync && (sudo -n systemctl --no-wall -i -f reboot || sudo -n reboot -f || systemctl --no-wall -i -f reboot || reboot -f)"])
         ))
         btn_shutdown = Gtk.Button(label="Shut Down…")
         btn_shutdown.add_css_class("flat")
         btn_shutdown.connect("clicked", lambda *_: (
             apple_pop.popdown(),
+            _safe_console_print("[TEST_MODE] Shut Down ignored") if "TEST_MODE" in os.environ else
             subprocess.Popen(["sh", "-c", "sync && (sudo -n systemctl --no-wall -i -f poweroff || sudo -n poweroff -f || systemctl --no-wall -i -f poweroff || poweroff -f)"])
         ))
         apple_pop_box.append(btn_restart)
@@ -2305,21 +2355,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         screen_box.append(self.listbox)
         
         self.add_utility_row(self.listbox, "install", "Install Pulsar OS", 
-                             "Install a fresh copy of Pulsar OS onto your computer.", "logo")
+                             "Install a fresh copy of Pulsar OS onto your computer.", "installer")
         self.add_utility_row(self.listbox, "wifi", "Configure Wi-Fi",
                              "Connect to a wireless network or manage network settings.", "wifi-symbolic")
         self.add_utility_row(self.listbox, "safari", "Seafari", 
                              "Browse the web to get help with your computer.", "safari")
         self.add_utility_row(self.listbox, "disk", "Disk Utility", 
                              "Repair or manage storage drives using Disk Utility.", "disk")
-        self.add_utility_row(self.listbox, "manage_app_suites", "Manage Desktop Apps & Packs",
-                             "Install Pulsar Next apps, standard GNOME apps, keep both suites, or install curated packs.", "logo")
-        self.add_utility_row(self.listbox, "packages", "Install Extra Packages",
-                             "Install productivity apps, ONLYOFFICE, and media tools.", "logo")
-        self.add_utility_row(self.listbox, "drivers", "Install Hardware Drivers",
-                             "Install Wi-Fi Broadcom, NVIDIA, and hardware firmware.", "logo")
-        self.add_utility_row(self.listbox, "logs", "System & Installation Logs",
-                             "View or inspect installer, recovery, and setup logs.", "disk")
         self.add_utility_row(self.listbox, "root_terminal", "Root Terminal",
                              "Open an elevated root terminal shell for advanced tasks.", "terminal")
                              
@@ -2337,6 +2379,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         bottom_box.append(self.btn_continue)
         
         screen_box.append(bottom_box)
+        # Installing is the main action: preselected (highlighted) so the user only has to press Continue
+        self.listbox.select_row(self.listbox.get_row_at_index(0))
         self.stack.add_named(screen_box, "utilities")
 
     def on_utility_row_selected(self, listbox, row):
@@ -3553,10 +3597,6 @@ class RecoveryWindow(Adw.ApplicationWindow):
         image = self.get_logo_image(160, is_installer=False)
         box.append(image)
         
-        title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='22000'>Pulsar OS</span>")
-        box.append(title)
-        
         subtext = Gtk.Label(label="To set up the installation of Pulsar OS, click Continue.")
         subtext.add_css_class("welcome-subtitle")
         subtext.set_margin_top(4)
@@ -3716,11 +3756,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
         image = self.get_logo_image(100, is_installer=True)
         self.disk_select_box.append(image)
         
-        title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='18000'>Pulsar OS</span>")
-        self.disk_select_box.append(title)
-        
-        self.disk_select_subtitle = Gtk.Label(label="Pulsar OS will be installed on the selected disk.")
+        self.DISK_SELECT_INTRO = ("Select the disk where you want to install Pulsar OS. Next, we will offer the "
+                                  "operations you can perform to install it, such as dual boot or a full installation.")
+        self.disk_select_subtitle = Gtk.Label(label=self.DISK_SELECT_INTRO)
+        self.disk_select_subtitle.set_wrap(True)
+        self.disk_select_subtitle.set_max_width_chars(48)
+        self.disk_select_subtitle.set_justify(Gtk.Justification.CENTER)
         self.disk_select_subtitle.add_css_class("welcome-subtitle")
         self.disk_select_box.append(self.disk_select_subtitle)
         
@@ -3768,7 +3809,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.selected_disk_card = selected_card
         
         disk_path = selected_card.disk_info["path"].replace("/dev/", "")
-        self.disk_select_subtitle.set_label(f"Pulsar OS will be installed on disk \"{disk_path}\".")
+        self.disk_select_subtitle.set_label(f"Selected disk: \"{disk_path}\". " + self.DISK_SELECT_INTRO)
         self.btn_disk_continue.set_sensitive(True)
 
     def on_disk_continue_clicked(self, btn):
@@ -3839,7 +3880,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
             "clean",
             "Erase Entire Disk",
             "Erase all contents on the disk and perform a clean installation with dedicated recovery.",
-            "drive-harddisk.svg",
+            "erase-disk",
             self.on_mode_selected
         )
         modes_box.append(self.card_clean)
@@ -3857,7 +3898,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.card_dual = InstallModeCard(
             "dualboot",
             "Install Alongside (Dual Boot)",
-            "Install Pulsar OS on a specific partition alongside existing systems (requires an ext4 partition).",
+            "Keep Windows, Linux or other systems and make room for Pulsar OS next to them. We will guide you step by step.",
             "dual-disks",
             self.on_mode_selected
         )
@@ -3897,11 +3938,12 @@ class RecoveryWindow(Adw.ApplicationWindow):
             return
             
         self.install_mode = self.selected_install_mode
+        self.shrink_plan = None
         if self.install_mode in ("clean", "dualboot_auto"):
             self.stack.set_visible_child_name("install_filevault")
         elif self.install_mode == "dualboot":
-            self.refresh_partitions()
-            self.stack.set_visible_child_name("install_partition_select")
+            self.refresh_dual_wizard()
+            self.stack.set_visible_child_name("install_dual_wizard")
 
     def build_install_partition_select_screen(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -3974,6 +4016,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         def _launch_gparted(_btn):
             def _wait_and_refresh():
                 try:
+                    if "DEMO_MODE" in os.environ:
+                        return
                     p = subprocess.Popen("gparted || pkexec gparted || gnome-disks || gnome-disk-utility", shell=True)
                     p.wait()
                 except Exception:
@@ -4077,6 +4121,240 @@ class RecoveryWindow(Adw.ApplicationWindow):
     def on_partition_continue_clicked(self, btn):
         if not self.target_partition or not self.target_partition_info:
             return
+        self.stack.set_visible_child_name("install_filevault")
+
+    # ──────────────────────────────────────────────────────────────────
+    # Dual-boot wizard: analyse (read only), recommend, let the user pick how much to take.
+    # Nothing is written to the disk here; the real resize happens when the user presses
+    # Install on the final screen (see installation_backend, mode "dualboot_shrink").
+    # ──────────────────────────────────────────────────────────────────
+    def build_install_dual_wizard_screen(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_size_request(480, -1)
+
+        if "DEMO_MODE" in os.environ:
+            demo_banner = Gtk.Label(label="⚠ DEMO MODE — No changes will be made to your system")
+            demo_banner.add_css_class("demo-banner")
+            box.append(demo_banner)
+
+        title = Gtk.Label()
+        title.set_markup("<span font_weight='bold' size='17000'>Make room for Pulsar OS</span>")
+        box.append(title)
+
+        sub = Gtk.Label(label="We analysed your disk. Pick where Pulsar OS goes; the files already on it are not touched, "
+                              "we only shrink the free room of a partition.")
+        sub.add_css_class("progress-text")
+        sub.set_wrap(True)
+        sub.set_max_width_chars(52)
+        sub.set_justify(Gtk.Justification.CENTER)
+        box.append(sub)
+
+        self.wiz_status = Gtk.Label(label="Analysing the disk…")
+        self.wiz_status.add_css_class("progress-text")
+        box.append(self.wiz_status)
+
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_min_content_height(150)
+        scrolled.set_max_content_height(190)
+        scrolled.set_min_content_width(460)
+        scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scrolled.add_css_class("live-log-view-flat")
+        self.wiz_list = Gtk.ListBox()
+        self.wiz_list.set_selection_mode(Gtk.SelectionMode.SINGLE)
+        self.wiz_list.connect("row-selected", self.on_wiz_row_selected)
+        scrolled.set_child(self.wiz_list)
+        box.append(scrolled)
+
+        # How much room to take
+        self.wiz_size_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        self.wiz_size_box.add_css_class("summary-box")
+        self.wiz_size_box.set_size_request(440, -1)
+        self.wiz_size_lbl = Gtk.Label()
+        self.wiz_size_lbl.set_wrap(True)
+        self.wiz_size_lbl.set_max_width_chars(50)
+        self.wiz_size_lbl.set_xalign(0)
+        self.wiz_size_box.append(self.wiz_size_lbl)
+        self.wiz_scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 25, 100, 1)
+        self.wiz_scale.set_draw_value(False)
+        self.wiz_scale.set_hexpand(True)
+        self.wiz_scale.connect("value-changed", self.on_wiz_scale_changed)
+        self.wiz_size_box.append(self.wiz_scale)
+        self.wiz_size_box.set_visible(False)
+        box.append(self.wiz_size_box)
+
+        btn_format_instead = Gtk.Button(label="Use an existing partition instead (it will be formatted)…")
+        btn_format_instead.add_css_class("flat")
+        btn_format_instead.set_halign(Gtk.Align.CENTER)
+        def _format_instead(_b):
+            self.install_mode = "dualboot"
+            self.refresh_partitions()
+            self.stack.set_visible_child_name("install_partition_select")
+        btn_format_instead.connect("clicked", _format_instead)
+        box.append(btn_format_instead)
+
+        risk = Gtk.Label(label="By continuing with automatic partitioning you confirm that you have reviewed this "
+                               "and accept the risk of using this automatic software.")
+        risk.add_css_class("progress-text")
+        risk.set_wrap(True)
+        risk.set_max_width_chars(58)
+        risk.set_justify(Gtk.Justification.CENTER)
+        risk.set_margin_top(4)
+        box.append(risk)
+
+        nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        nav_box.set_halign(Gtk.Align.CENTER)
+        nav_box.set_margin_top(6)
+
+        btn_back = Gtk.Button(label="Back")
+        btn_back.add_css_class("secondary-action")
+        btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_mode_select"))
+        nav_box.append(btn_back)
+
+        btn_manual = Gtk.Button(label="Manual partitioning")
+        btn_manual.add_css_class("secondary-action")
+        def _manual(_b):
+            def _wait_and_refresh():
+                try:
+                    if "DEMO_MODE" not in os.environ:
+                        subprocess.Popen("gparted || pkexec gparted || gnome-disks || gnome-disk-utility", shell=True).wait()
+                except Exception:
+                    pass
+                GLib.idle_add(self.refresh_dual_wizard)
+            threading.Thread(target=_wait_and_refresh, daemon=True).start()
+        btn_manual.connect("clicked", _manual)
+        nav_box.append(btn_manual)
+
+        self.btn_wiz_continue = Gtk.Button(label="Continue")
+        self.btn_wiz_continue.add_css_class("suggested-action")
+        self.btn_wiz_continue.set_sensitive(False)
+        self.btn_wiz_continue.connect("clicked", self.on_wiz_continue_clicked)
+        nav_box.append(self.btn_wiz_continue)
+        box.append(nav_box)
+
+        self.shrink_plan = None
+        self.stack.add_named(box, "install_dual_wizard")
+
+    def _demo_wizard_candidates(self):
+        """Fake but realistic candidates for DEMO mode on a machine where the tools cannot run as root."""
+        G = ir.GIB
+        win = {"path": "/dev/nvme0n1p3", "title": "nvme0n1p3 (476 GB)", "detail": "Windows (NTFS)"}
+        return [
+            ("shrink", win, {"ok": True, "fs": "ntfs", "fs_name": "NTFS", "path": win["path"], "size_b": 476 * G,
+                             "used_b": 180 * G, "max_give_b": 270 * G, "reason": ""}),
+            ("blocked", {"path": "/dev/nvme0n1p5", "title": "nvme0n1p5 (200 GB)", "detail": "macOS (APFS/HFS+)"},
+             {"ok": False, "fs": "apfs", "fs_name": "APFS", "path": "/dev/nvme0n1p5", "size_b": 200 * G, "used_b": 0,
+              "max_give_b": 0, "reason": "macOS volumes (APFS/HFS+) cannot be resized safely from here. Use Disk Utility on macOS or GParted."}),
+        ]
+
+    def refresh_dual_wizard(self):
+        while (child := self.wiz_list.get_first_child()):
+            self.wiz_list.remove(child)
+        self.btn_wiz_continue.set_sensitive(False)
+        self.wiz_size_box.set_visible(False)
+        self.shrink_plan = None
+        self.wiz_status.set_label("Analysing the disk…")
+        disk_path = self.pending_disk_path
+
+        def work():
+            cands = []
+            fake = "DEMO_MODE" in os.environ and os.geteuid() != 0
+            if fake:
+                cands = self._demo_wizard_candidates()
+            else:
+                efi = detect_efi_partition(disk_path)
+                for raw in get_system_partitions(disk_path):
+                    info = format_partition_display(raw)
+                    if info["is_efi"] or info["is_recovery"] or info["path"] == efi:
+                        continue
+                    if (info["fstype"] or "").lower() in ("swap", "") and not info["is_windows"]:
+                        continue
+                    if info["label"] in ("PULSAR_OS", "PULSAR_BOOT", "PULSAR_RECOVERY", "PULSAR_ISO"):
+                        continue
+                    cands.append(("shrink", info, ir.analyze_partition(raw)))
+            region = None if fake else detect_largest_free_region(disk_path)
+            GLib.idle_add(self._fill_dual_wizard, cands, region)
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _fill_dual_wizard(self, cands, region):
+        gb = lambda b: f"{b / ir.GIB:.0f} GB"
+        best = None
+        if region:
+            row = WizardRow("free", f"Unallocated space ({gb(region[2])})",
+                            "Free room on this disk: Pulsar OS will use it without touching anything else.")
+            row.region = region
+            self.wiz_list.append(row)
+            best = row
+        oks = []
+        for _, info, an in cands:
+            if an.get("ok"):
+                os_name = info.get("os_desc") or an["fs_name"]
+                row = WizardRow("shrink", f"{info.get('title') or an['path']} — {os_name}",
+                                f"{gb(an['used_b'])} in use · up to {gb(an['max_give_b'])} can be freed for Pulsar OS",
+                                an, info)
+                self.wiz_list.append(row)
+                oks.append(row)
+            else:
+                row = WizardRow("blocked", f"{info.get('title') or an['path']} — {info.get('os_desc') or an['fs_name']}",
+                                an.get("reason") or "Cannot be resized automatically.", an, info)
+                self.wiz_list.append(row)
+        if oks:
+            best = best or max(oks, key=lambda r: r.analysis["max_give_b"])
+        if best is not None:
+            self.wiz_status.set_label("Recommended option selected. Adjust the size if you like and press Continue.")
+            self.wiz_list.select_row(best)
+        else:
+            self.wiz_status.set_label("We could not find a partition we can safely shrink. Use manual partitioning "
+                                      "(GParted) to make room, or choose a partition to format.")
+        return False
+
+    def on_wiz_row_selected(self, listbox, row):
+        if row is None or row.kind == "blocked":
+            self.btn_wiz_continue.set_sensitive(False)
+            self.wiz_size_box.set_visible(False)
+            self.shrink_plan = None
+            return
+        if row.kind == "free":
+            self.wiz_size_box.set_visible(False)
+            self.shrink_plan = {"kind": "free", "region": row.region}
+            self.btn_wiz_continue.set_sensitive(True)
+            return
+        an = row.analysis
+        lo = ir.MIN_PULSAR_BYTES // ir.GIB
+        hi = max(lo, an["max_give_b"] // ir.GIB)
+        self._wiz_row = row
+        self.wiz_scale.set_range(lo, hi)
+        self.wiz_scale.set_value(ir.recommended_give_b(an["max_give_b"]) // ir.GIB)
+        self.wiz_size_box.set_visible(True)
+        self.on_wiz_scale_changed(self.wiz_scale)
+        self.btn_wiz_continue.set_sensitive(True)
+
+    def on_wiz_scale_changed(self, scale):
+        row = getattr(self, "_wiz_row", None)
+        if row is None or row.kind != "shrink":
+            return
+        an = row.analysis
+        give_gb = int(scale.get_value())
+        cur_gb = an["size_b"] // ir.GIB
+        name = row.part_info.get("os_desc") or an["fs_name"]
+        self.wiz_size_lbl.set_markup(
+            f"Pulsar OS will take <b>{give_gb} GB</b>. {GLib.markup_escape_text(row.part_info.get('path') or an['path'])} "
+            f"({GLib.markup_escape_text(name)}) goes from <b>{cur_gb} GB</b> to <b>{cur_gb - give_gb} GB</b>; "
+            f"its {an['used_b'] // ir.GIB} GB of data stay.")
+        self.shrink_plan = {"kind": "shrink", "part": an["path"], "fs": an["fs"], "give_b": give_gb * ir.GIB,
+                            "part_title": row.part_info.get("title") or an["path"], "os_name": name}
+
+    def on_wiz_continue_clicked(self, btn):
+        plan = self.shrink_plan
+        if not plan:
+            return
+        if plan["kind"] == "free":
+            self.install_mode = "dualboot_auto"
+            self.auto_free_region = plan["region"]
+        else:
+            self.install_mode = "dualboot_shrink"
         self.stack.set_visible_child_name("install_filevault")
 
     def build_install_options_screen(self):
@@ -4355,15 +4633,24 @@ class RecoveryWindow(Adw.ApplicationWindow):
             demo_banner.add_css_class("demo-banner")
             box.append(demo_banner)
 
-        icon = Gtk.Image.new_from_icon_name("security-high-symbolic")
-        icon.set_pixel_size(64)
+        icon = Gtk.Overlay()
+        icon.set_size_request(92, 76)
+        icon.set_halign(Gtk.Align.CENTER)
+        vd = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 64)
+        vd.set_halign(Gtk.Align.START)
+        vd.set_valign(Gtk.Align.CENTER)
+        icon.set_child(vd)
+        vs = _make_disk_image("shield.png", "security-high-symbolic", 38)
+        vs.set_halign(Gtk.Align.END)
+        vs.set_valign(Gtk.Align.END)
+        icon.add_overlay(vs)
         box.append(icon)
 
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='18000'>FileVault</span>")
+        title.set_markup("<span font_weight='bold' size='18000'>DiskVault</span>")
         box.append(title)
 
-        subtitle = Gtk.Label(label="FileVault secures the data on your disk with full-disk encryption. Your files stay protected and you will be asked for your password when your computer starts up.")
+        subtitle = Gtk.Label(label="DiskVault encrypts the Pulsar OS data with a password, so that if someone gets physical access to your disk they cannot extract your data.")
         subtitle.add_css_class("progress-text")
         subtitle.set_wrap(True)
         subtitle.set_max_width_chars(46)
@@ -4381,13 +4668,13 @@ class RecoveryWindow(Adw.ApplicationWindow):
         txt_enc = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         txt_enc.set_hexpand(True)
         lbl_enc_title = Gtk.Label()
-        lbl_enc_title.set_markup("<b>Turn On FileVault</b> <span foreground='#f59e0b' size='smaller'>● Optional</span>")
+        lbl_enc_title.set_markup("<b>Turn On DiskVault</b> <span foreground='#f59e0b' size='smaller'>● Optional</span>")
         lbl_enc_title.add_css_class("option-title")
         lbl_enc_title.set_halign(Gtk.Align.START)
         lbl_enc_title.set_wrap(True)
         lbl_enc_title.set_max_width_chars(42)
         txt_enc.append(lbl_enc_title)
-        lbl_enc_desc = Gtk.Label(label="Protects your system, files, and partitions with high-security LUKS encryption.")
+        lbl_enc_desc = Gtk.Label(label="Asks for a password every time the computer starts. Uses high-security LUKS2 encryption.")
         lbl_enc_desc.add_css_class("option-desc")
         lbl_enc_desc.set_halign(Gtk.Align.START)
         lbl_enc_desc.set_wrap(True)
@@ -4403,15 +4690,15 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         # Password input fields container
         self.enc_inputs_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        self.enc_inputs_box.add_css_class("encryption-box")
+        self.enc_inputs_box.set_margin_top(6)
         self.enc_inputs_box.set_visible(False)
 
-        lbl_pass_hint = Gtk.Label(label="Set a secure disk encryption password (minimum 6 characters):")
+        lbl_pass_hint = Gtk.Label(label="Choose a DiskVault password (minimum 6 characters):")
         lbl_pass_hint.add_css_class("option-desc")
         lbl_pass_hint.set_halign(Gtk.Align.START)
         self.enc_inputs_box.append(lbl_pass_hint)
 
-        lbl_p1 = Gtk.Label(label="Passphrase:")
+        lbl_p1 = Gtk.Label(label="Password:")
         lbl_p1.add_css_class("option-desc")
         lbl_p1.set_halign(Gtk.Align.START)
         self.enc_inputs_box.append(lbl_p1)
@@ -4420,7 +4707,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.entry_enc_pass.set_show_peek_icon(True)
         self.enc_inputs_box.append(self.entry_enc_pass)
 
-        lbl_p2 = Gtk.Label(label="Confirm Passphrase:")
+        lbl_p2 = Gtk.Label(label="Confirm password:")
         lbl_p2.add_css_class("option-desc")
         lbl_p2.set_halign(Gtk.Align.START)
         self.enc_inputs_box.append(lbl_p2)
@@ -4456,6 +4743,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
         def on_filevault_back(b):
             if self.install_mode == "dualboot":
                 self.stack.set_visible_child_name("install_partition_select")
+            elif self.install_mode == "dualboot_shrink" or getattr(self, "shrink_plan", None):
+                self.stack.set_visible_child_name("install_dual_wizard")
             else:
                 self.stack.set_visible_child_name("install_mode_select")
         btn_back.connect("clicked", on_filevault_back)
@@ -4876,7 +5165,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def _proceed_to_bootloader_screen(self):
         is_efi = os.path.exists("/sys/firmware/efi")
-        is_dual = self.install_mode in ("dualboot", "dualboot_auto")
+        is_dual = self.install_mode in ("dualboot", "dualboot_auto", "dualboot_shrink")
         self.card_boot_refind.set_sensitive(is_efi)
         self.card_boot_refind.set_visible(is_efi)
 
@@ -4916,8 +5205,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         self.card_boot_refind = InstallModeCard(
             "refind",
-            "rEFInd (Default)",
-            "Modern graphical UEFI boot menu with macOS-inspired styling.",
+            "macOS-like (rEFInd)",
+            "A more comfortable design, similar to a Mac.",
             None,
             self.on_bootloader_selected
         )
@@ -4925,8 +5214,8 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
         self.card_boot_grub = InstallModeCard(
             "grub",
-            "GRUB",
-            "Classic bootloader. Recommended for Dual Boot alongside Windows or other Linux systems.",
+            "Classic (GRUB)",
+            "The traditional boot menu. Recommended for Dual Boot alongside Windows or other Linux systems.",
             None,
             self.on_bootloader_selected
         )
@@ -4980,30 +5269,40 @@ class RecoveryWindow(Adw.ApplicationWindow):
         subtitle.add_css_class("progress-text")
         box.append(subtitle)
 
-        # Summary card
+        # Summary: the disk icon, its name underneath, then the warning
         self.confirm_summary_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         self.confirm_summary_box.add_css_class("summary-box")
+        self.confirm_summary_box.set_halign(Gtk.Align.CENTER)
+
+        self.confirm_disk_icon = _make_disk_image("drive-harddisk.svg", "drive-harddisk", 72)
+        self.confirm_disk_icon.set_halign(Gtk.Align.CENTER)
+        self.confirm_summary_box.append(self.confirm_disk_icon)
 
         self.confirm_target_lbl = Gtk.Label()
         self.confirm_target_lbl.add_css_class("summary-line")
-        self.confirm_target_lbl.set_halign(Gtk.Align.START)
+        self.confirm_target_lbl.set_justify(Gtk.Justification.CENTER)
         self.confirm_summary_box.append(self.confirm_target_lbl)
 
         self.confirm_mode_lbl = Gtk.Label()
-        self.confirm_mode_lbl.add_css_class("summary-line")
-        self.confirm_mode_lbl.set_halign(Gtk.Align.START)
+        self.confirm_mode_lbl.add_css_class("utility-desc-lbl")
+        self.confirm_mode_lbl.set_wrap(True)
+        self.confirm_mode_lbl.set_max_width_chars(46)
+        self.confirm_mode_lbl.set_justify(Gtk.Justification.CENTER)
         self.confirm_summary_box.append(self.confirm_mode_lbl)
-
-        self.confirm_options_lbl = Gtk.Label()
-        self.confirm_options_lbl.add_css_class("summary-line")
-        self.confirm_options_lbl.set_halign(Gtk.Align.START)
-        self.confirm_summary_box.append(self.confirm_options_lbl)
 
         self.confirm_warning_lbl = Gtk.Label()
         self.confirm_warning_lbl.add_css_class("summary-warning")
         self.confirm_warning_lbl.set_wrap(True)
-        self.confirm_warning_lbl.set_max_width_chars(42)
+        self.confirm_warning_lbl.set_max_width_chars(46)
+        self.confirm_warning_lbl.set_justify(Gtk.Justification.CENTER)
         self.confirm_summary_box.append(self.confirm_warning_lbl)
+
+        self.confirm_options_lbl = Gtk.Label()
+        self.confirm_options_lbl.add_css_class("utility-desc-lbl")
+        self.confirm_options_lbl.set_wrap(True)
+        self.confirm_options_lbl.set_max_width_chars(46)
+        self.confirm_options_lbl.set_justify(Gtk.Justification.CENTER)
+        self.confirm_summary_box.append(self.confirm_options_lbl)
 
         box.append(self.confirm_summary_box)
 
@@ -5027,26 +5326,39 @@ class RecoveryWindow(Adw.ApplicationWindow):
 
     def _proceed_to_confirm_screen(self):
         disk_name = self.pending_disk_name or "Disk"
-        if self.install_mode == "dualboot" and self.target_partition:
-            self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Partition {self.target_partition}")
-            self.confirm_mode_lbl.set_markup("<b>Type:</b> Install Alongside (Dual Boot)")
-            self.confirm_warning_lbl.set_markup("Pulsar OS will be installed on the selected partition without modifying your other drives.")
+        BACKUP = " We recommend making a backup if you store valuable data on this device."
+        plan = getattr(self, "shrink_plan", None)
+        if self.install_mode == "dualboot_shrink" and plan and plan.get("kind") == "shrink":
+            give = plan["give_b"] // ir.GIB
+            self.confirm_target_lbl.set_markup(f"<b>New {give} GB partition</b> on {GLib.markup_escape_text(disk_name)}")
+            self.confirm_mode_lbl.set_markup(f"Made by shrinking {GLib.markup_escape_text(plan['part_title'])} ({GLib.markup_escape_text(plan['os_name'])}). Your files in it stay.")
+            self.confirm_warning_lbl.set_markup("⚠️ The partition will be resized to make room. It is a delicate operation." + BACKUP)
+        elif self.install_mode == "dualboot" and self.target_partition:
+            info = getattr(self, "target_partition_info", None) or {}
+            self.confirm_target_lbl.set_markup(f"<b>{GLib.markup_escape_text(self.target_partition.replace('/dev/', ''))}</b>")
+            self.confirm_mode_lbl.set_markup(GLib.markup_escape_text(info.get("os_desc", "") or "Selected partition"))
+            self.confirm_warning_lbl.set_markup("⚠️ The contents of the selected disk partition will be erased." + BACKUP)
         elif self.install_mode == "dualboot_auto" and getattr(self, "auto_free_region", None):
             free_gb = self.auto_free_region[2] / (1024 ** 3)
-            self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Free space on /dev/{disk_name} ({free_gb:.1f} GB)")
-            self.confirm_mode_lbl.set_markup("<b>Type:</b> Auto Dual Boot (Smart Partitioning)")
-            self.confirm_warning_lbl.set_markup("Pulsar OS will automatically partition only the unallocated space without touching existing systems.")
+            self.confirm_target_lbl.set_markup(f"<b>Free space on {GLib.markup_escape_text(disk_name)}</b> ({free_gb:.0f} GB)")
+            self.confirm_mode_lbl.set_markup("Pulsar OS will only use the unallocated space.")
+            self.confirm_warning_lbl.set_markup("Existing systems and files are not touched.")
         else:
-            self.confirm_target_lbl.set_markup(f"<b>Destination:</b> Drive /dev/{disk_name}")
-            self.confirm_mode_lbl.set_markup("<b>Type:</b> Fresh Installation (Erase Entire Disk)")
-            self.confirm_warning_lbl.set_markup("⚠️ <b>Notice:</b> All existing data on this drive will be replaced with Pulsar OS.")
+            size = ""
+            card = getattr(self, "selected_disk_card", None)
+            if card:
+                m = re.search(r"\(([^)]+)\)", card.disk_info.get("name", ""))
+                size = f" ({m.group(1)})" if m else ""
+            self.confirm_target_lbl.set_markup(f"<b>{GLib.markup_escape_text(disk_name)}</b>{GLib.markup_escape_text(size)}")
+            self.confirm_mode_lbl.set_markup("Fresh installation on the whole disk")
+            self.confirm_warning_lbl.set_markup("⚠️ The contents of the selected disk will be erased." + BACKUP)
 
         features = []
         features.append("Pulsar Next Experience")
         features.append("Offline Fast Installation")
-        features.append("Bootloader: rEFInd" if getattr(self, "selected_bootloader", "refind") == "refind" else "Bootloader: GRUB")
+        features.append("Boot menu: macOS-like (rEFInd)" if getattr(self, "selected_bootloader", "refind") == "refind" else "Boot menu: Classic (GRUB)")
         if self.install_encryption:
-            features.append("FileVault (LUKS2 Encryption)")
+            features.append("DiskVault (LUKS2 encryption)")
         feat_str = GLib.markup_escape_text(", ".join(features)) if features else "Standard"
         self.confirm_options_lbl.set_markup(f"<b>Features:</b> {feat_str}")
 
@@ -5070,8 +5382,7 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self.image = self.get_logo_image(90, is_installer=True)
         hero_box.append(self.image)
         
-        self.title_label = Gtk.Label()
-        self.title_label.set_markup("<span font_weight='bold' size='18000'>Pulsar OS</span>")
+        self.title_label = Gtk.Label()          # the full logo already carries the name
         hero_box.append(self.title_label)
         
         self.progress_subtitle = Gtk.Label(label="Pulsar OS will be installed on the selected disk.")
@@ -5233,60 +5544,99 @@ class RecoveryWindow(Adw.ApplicationWindow):
         self._carousel_timer_id = 0
 
     def build_install_error_screen(self):
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.set_valign(Gtk.Align.CENTER)
         box.set_halign(Gtk.Align.CENTER)
-        box.set_size_request(460, -1)
-        
-        # Error icon
-        icon = Gtk.Image.new_from_icon_name("dialog-error")
-        icon.set_pixel_size(72)
-        icon.add_css_class("error-icon")
+        box.set_size_request(480, -1)
+
+        icon = _make_disk_image("sad-face.png", "face-sad-symbolic", 64)
+        icon.set_halign(Gtk.Align.CENTER)
         box.append(icon)
-        
+
         title = Gtk.Label()
-        title.set_markup("<span font_weight='bold' size='18000' color='#ff453a'>Installation Failed</span>")
+        title.set_markup("<span font_weight='bold' size='17000'>The installation could not be completed</span>")
         box.append(title)
-        
-        desc = Gtk.Label(label="An error occurred during the installation process.")
+
+        desc = Gtk.Label(label="Nothing to worry about: we will help you. Here is the technical log, in case it helps.")
         desc.add_css_class("progress-text")
+        desc.set_wrap(True)
+        desc.set_max_width_chars(52)
+        desc.set_justify(Gtk.Justification.CENTER)
         box.append(desc)
-        
-        # Scrolled window for log viewer
+
         scrolled = Gtk.ScrolledWindow()
-        scrolled.set_min_content_height(160)
-        scrolled.set_min_content_width(420)
+        scrolled.set_min_content_height(90)
+        scrolled.set_max_content_height(90)
+        scrolled.set_min_content_width(440)
         scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
         scrolled.add_css_class("error-log-view")
-        
+
         self.error_log_text = Gtk.TextView()
         self.error_log_text.set_editable(False)
         self.error_log_text.set_monospace(True)
         self.error_log_text.set_wrap_mode(Gtk.WrapMode.WORD)
         self.error_log_text.add_css_class("error-log-text")
-        
         scrolled.set_child(self.error_log_text)
         box.append(scrolled)
-        
+
+        def qr_block(png, caption):
+            col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+            img = _make_disk_image(png, "image-missing", 92)
+            img.set_halign(Gtk.Align.CENTER)
+            col.append(img)
+            lbl = Gtk.Label(label=caption)
+            lbl.add_css_class("utility-desc-lbl")
+            col.append(lbl)
+            return col
+
+        steps = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
+        steps.set_halign(Gtk.Align.CENTER)
+        steps.set_margin_top(6)
+
+        step1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        s1 = Gtk.Label()
+        s1.set_markup("<b>1.</b> Join one of our support channels")
+        s1.set_halign(Gtk.Align.START)
+        step1.append(s1)
+        qrs = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        qrs.append(qr_block("qr-discord.png", "link.inled.es/discord"))
+        qrs.append(qr_block("qr-telegram.png", "link.inled.es/telegram"))
+        step1.append(qrs)
+        steps.append(step1)
+
+        step2 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        step2.set_size_request(210, -1)
+        s2 = Gtk.Label()
+        s2.set_markup("<b>2.</b> Press the button to open FlyDrop and download LocalSend on your phone (QR) to send yourself the logs. If we ask for them, upload them to Discord or Telegram.")
+        s2.set_wrap(True)
+        s2.set_max_width_chars(30)
+        s2.set_xalign(0)
+        step2.append(s2)
+        row2 = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+        btn_flydrop = Gtk.Button(label="Open FlyDrop")
+        btn_flydrop.add_css_class("suggested-action")
+        btn_flydrop.set_valign(Gtk.Align.CENTER)
+        btn_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
+        row2.append(btn_flydrop)
+        row2.append(qr_block("qr-localsend.png", "localsend.org"))
+        step2.append(row2)
+        steps.append(step2)
+        box.append(steps)
+
         nav_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
         nav_box.set_halign(Gtk.Align.CENTER)
-        nav_box.set_margin_top(12)
-        
+        nav_box.set_margin_top(10)
+
         btn_back = Gtk.Button(label="Back to Disk Select")
         btn_back.add_css_class("secondary-action")
         btn_back.connect("clicked", lambda x: self.stack.set_visible_child_name("install_disk_select"))
         nav_box.append(btn_back)
 
-        btn_flydrop = Gtk.Button(label="Send Logs via FlyDrop")
-        btn_flydrop.add_css_class("secondary-action")
-        btn_flydrop.connect("clicked", lambda x: self._send_logs_via_flydrop())
-        nav_box.append(btn_flydrop)
-        
         btn_reboot = Gtk.Button(label="Restart System")
         btn_reboot.add_css_class("suggested-action")
         btn_reboot.connect("clicked", self.on_progress_cancel_clicked)
         nav_box.append(btn_reboot)
-        
+
         box.append(nav_box)
         self.stack.add_named(box, "install_error")
 
@@ -6173,6 +6523,15 @@ class RecoveryWindow(Adw.ApplicationWindow):
             time.sleep(secs)
 
         log_msg("══ DEMO MODE: no real changes will be made ══")
+        if self.install_mode == "dualboot_shrink" and getattr(self, "shrink_plan", None):
+            sp = self.shrink_plan
+            log_msg(f"[DEMO] would shrink {sp['part']} ({sp['fs']}) by {sp['give_b'] // ir.GIB} GB, then create the Pulsar OS partition")
+        if os.environ.get("DEMO_FAIL") == "1":
+            GLib.idle_add(self.update_progress, 0.20, "[DEMO] Preparing...")
+            demo_sleep(0.6)
+            log_msg("[DEMO] simulated failure: mkfs.btrfs exited with status 1 (this is a test, nothing was touched)")
+            GLib.idle_add(self.on_installation_failed, "Simulated failure (DEMO_FAIL)")
+            return
         
         if self.install_mode == "dualboot":
             log_msg(f"Target partition: {self.target_partition} (NOT TOUCHED)")
@@ -6964,6 +7323,17 @@ class RecoveryWindow(Adw.ApplicationWindow):
             # Clean up all mounts, swap, and containers on the system and target disk before partitioning
             log_msg(f"Preparing disk {disk_path} and cleaning previous mount states...")
             cleanup_mounts(is_efi)
+
+            if self.install_mode == "dualboot_shrink":
+                plan = self.shrink_plan
+                GLib.idle_add(self.update_progress, 0.02, f"Making room: shrinking {plan['part']}...")
+                if "TEST_MODE" in os.environ:
+                    log_msg(f"[TEST_MODE] Simulating shrink of {plan['part']} ({plan['fs']}) by {plan['give_b'] // ir.GIB} GB")
+                    raise Exception("TEST_MODE cannot continue a dual-boot shrink without a real disk.")
+                free_start, free_end = ir.shrink_partition(disk_path, plan["part"], plan["fs"], plan["give_b"], log_msg)
+                self.auto_free_region = (free_start, free_end, free_end - free_start + 1)
+                self.install_mode = "dualboot_auto"
+                log_msg(f"Room made on {disk_path}: {(free_end - free_start + 1) // ir.GIB} GB free after {plan['part']}")
 
             if self.install_mode == "dualboot_auto":
                 region = getattr(self, "auto_free_region", None) or detect_largest_free_region(disk_path)
@@ -10140,11 +10510,14 @@ class RecoveryApp(Adw.Application):
 
 
 if __name__ == "__main__":
+    if "--demo-error" in sys.argv:
+        os.environ["DEMO_FAIL"] = "1"
+        sys.argv.append("--demo")
     if "--demo" in sys.argv:
         os.environ["DEMO_MODE"] = "1"
         os.environ["TEST_MODE"] = "1"
     if "--test" in sys.argv:
         os.environ["TEST_MODE"] = "1"
     app = RecoveryApp()
-    filtered_args = [arg for arg in sys.argv if arg not in ("--demo", "--test")]
+    filtered_args = [arg for arg in sys.argv if arg not in ("--demo", "--demo-error", "--test")]
     sys.exit(app.run(filtered_args))
