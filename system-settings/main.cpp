@@ -94,8 +94,7 @@ int main(int argc, char** argv) {
         ui::glyph(Icon::ChevronRight, 10, true)
     }).padding(Insets(2, 6, 4, 6));
 
-    // opaque so the list never shows through the name/search block while scrolling
-    auto sidebarHeader = VStack({search, accountRow}).spacing(4).padding(Insets(4, 0, 6, 0)).background(theme().colors.windowBackground);
+    auto sidebarHeader = VStack({search, accountRow}).spacing(4);
     auto sidebar = Sidebar(std::vector<SidebarItem>{}).selectionStyle(SidebarSelectionStyle::Accent).header(sidebarHeader);
     auto placeholder = VStack({});
     auto split = SplitView(sidebar, placeholder).sidebarWidth(230).sidebarLimits(190, 320);
