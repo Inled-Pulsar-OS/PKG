@@ -116,6 +116,8 @@ def connect():
     if not ts.is_installed():
         out({"ok": False, "error": "not_installed"}, 1)
     url = ts.start_connection()
+    if ts.last_error:
+        out({"ok": False, "error": ts.last_error, "detail": getattr(ts, "last_detail", "")}, 1)
     out({"ok": True, "auth_url": url})
 
 

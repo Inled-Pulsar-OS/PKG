@@ -808,7 +808,7 @@ class PhoneStreamManager:
                 token_param = f"?token={tok}" if tok else ""
                 self.phones[dev_id] = {
                     "deviceId": dev_id,
-                    "name": valid_name or "Teléfono",
+                    "name": valid_name or _("Phone"),
                     "ip": phone_ip,
                     "streamUrl": f"http://{phone_ip}:53319/stream/screen.mjpeg{token_param}",
                     "controlUrl": f"http://{phone_ip}:53319/control{token_param}",
@@ -819,7 +819,7 @@ class PhoneStreamManager:
                     "lastSeen": now,
                     "connected": True
                 }
-                logger.info(f"Registered active phone: {valid_name or 'Teléfono'} (ID: {dev_id}) at {phone_ip}")
+                logger.info(f"Registered active phone: {valid_name or _('Phone')} (ID: {dev_id}) at {phone_ip}")
             self._write_status()
         if need_resolve:
             self._async_resolve_phone_name(dev_id, phone_ip)
@@ -833,7 +833,7 @@ class PhoneStreamManager:
             query = ("?" + stream_url.split("?", 1)[1]) if "?" in stream_url else ""
             self.phones[device_id] = {
                 "deviceId": device_id,
-                "name": device_name or "Teléfono",
+                "name": device_name or _("Phone"),
                 "ip": phone_ip,
                 "streamUrl": stream_url,
                 "controlUrl": control_url,
@@ -942,7 +942,7 @@ class PhoneStreamManager:
             stream_base = f"http://{p_ip}:53319"
             target_phone = {
                 "deviceId": dev_id,
-                "name": "Teléfono",
+                "name": _("Phone"),
                 "ip": p_ip,
                 "streamUrl": f"{stream_base}/stream/screen.mjpeg{token_param}",
                 "controlUrl": f"{stream_base}/control{token_param}",
@@ -967,7 +967,7 @@ class PhoneStreamManager:
             "--stream", stream_url,
             "--control", target_phone.get("controlUrl", f"http://{target_phone.get('ip')}:53319/control"),
             "--info", target_phone.get("infoUrl", f"{stream_base}/stream/info{query}"),
-            "--name", target_phone.get("name", "Teléfono"),
+            "--name", target_phone.get("name", _("Phone")),
             "--device", dev_id
         ]
         if fullscreen:
@@ -1733,7 +1733,7 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
 
         elif path == "/api/notify":
             app_name = req_data.get("appName", "Pulsar Phone")
-            title = req_data.get("title", "Notificación")
+            title = req_data.get("title", _("Notification"))
             text = req_data.get("text", "")
             icon_base64 = req_data.get("iconBase64") or req_data.get("icon")
             package_name = req_data.get("packageName", "")
@@ -1757,7 +1757,7 @@ class BridgeRequestHandler(http.server.BaseHTTPRequestHandler):
 
         elif path == "/api/stream/phone-to-pc/register":
             device_id = req_data.get("deviceId") or f"phone-{self.client_address[0].replace('.', '-')}"
-            device_name = req_data.get("deviceName", "Teléfono")
+            device_name = req_data.get("deviceName", _("Phone"))
             phone_ip = req_data.get("phoneIp") or self.client_address[0]
             stream_url = req_data.get("streamUrl") or f"http://{phone_ip}:53319/stream/screen.mjpeg"
             control_url = req_data.get("controlUrl") or f"http://{phone_ip}:53319/control"

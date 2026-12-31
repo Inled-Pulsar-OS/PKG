@@ -99,36 +99,79 @@ class TailscaleManager:
                 "peers": []
             }
 
+    last_error = ""
+
+    def _daemon_up(self) -> bool:
+        """tailscaled answers? (`tailscale status` exits 0 or reports a login state, not 'failed to connect')"""
+        try:
+            r = subprocess.run([self.tailscale_bin, "status", "--json"], capture_output=True, text=True, timeout=5)
+            return bool(r.stdout.strip().startswith("{"))
+        except Exception:
+            return False
+
+    def _ensure_daemon(self) -> bool:
+        """Start tailscaled when it is not running (needs one polkit prompt) and let this user control it."""
+        import getpass
+        import time
+        if self._daemon_up():
+            return True
+        user = getpass.getuser()
+        try:
+            subprocess.run(
+                ["pkexec", "sh", "-c",
+                 'systemctl enable --now tailscaled && for i in 1 2 3 4 5 6 7 8 9 10; do '
+                 '[ -S /var/run/tailscale/tailscaled.sock ] && break; sleep 1; done; '
+                 '"$1" set --operator="$2"', "sh", self.tailscale_bin, user],
+                capture_output=True, text=True, timeout=60)
+        except Exception as e:
+            logger.error(f"Failed to start tailscaled: {e}")
+        for _ in range(10):
+            if self._daemon_up():
+                return True
+            time.sleep(0.5)
+        return False
+
     def start_connection(self) -> Optional[str]:
         """
-        Invokes tailscale up or login. Returns auth URL if required.
+        Starts tailscaled if needed, then `tailscale up`. Returns the login URL when the user has to
+        sign in. On failure returns None and sets self.last_error ("not_installed", "daemon_failed",
+        "up_failed"); on success last_error is "".
         """
+        import re
+        import threading
+        import time
+        self.last_error = ""
         if not self.is_installed():
+            self.last_error = "not_installed"
+            return None
+        if not self._ensure_daemon():
+            self.last_error = "daemon_failed"
             return None
         try:
-            import time
-            user = os.environ.get("USER", "jaime")
-            # Try running with operator first
-            cmd = [self.tailscale_bin, "up", f"--operator={user}", "--reset", "--accept-routes=false"]
-            proc = subprocess.Popen(
-                cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True
-            )
-            time.sleep(1)
-            status = self.get_status()
-            if status.get("auth_url"):
-                return status.get("auth_url")
-
-            for _ in range(6):
+            proc = subprocess.Popen([self.tailscale_bin, "up", "--accept-routes=false"],
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            lines: List[str] = []
+            threading.Thread(target=lambda: [lines.append(l) for l in proc.stdout], daemon=True).start()
+            deadline = time.time() + 25
+            while time.time() < deadline:
+                m = re.search(r"https://\S+", "".join(lines))
+                if m:
+                    return m.group(0)
+                if proc.poll() is not None:
+                    break
+                if self.get_status().get("backend_state") == "Running":
+                    return None
                 time.sleep(0.5)
-                status = self.get_status()
-                if status.get("auth_url"):
-                    return status.get("auth_url")
+            if proc.poll() is None:
+                return None  # still waiting (e.g. slow network); the UI refreshes the state
+            if proc.returncode != 0:
+                self.last_error = "up_failed"
+                self.last_detail = "".join(lines).strip()[-400:]
             return None
         except Exception as e:
             logger.error(f"Failed to start tailscale: {e}")
+            self.last_error = "up_failed"
+            self.last_detail = str(e)
             return None
 
     def stop_connection(self) -> bool:
