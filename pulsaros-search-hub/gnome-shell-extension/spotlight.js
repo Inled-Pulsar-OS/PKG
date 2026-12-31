@@ -96,7 +96,7 @@ function _windowId(w) {
  * Devuelve el seat por defecto de Clutter entre versiones de GNOME Shell.
  *
  * GNOME 45-50: Clutter.get_default_backend() / Meta.get_backend().
- * GNOME 51+:   the shell exposes the backend as global.backend.
+ * GNOME 51+:   the backend hangs off the stage's Clutter context.
  */
 function _getDefaultSeat() {
     const seatOf = backend =>
@@ -107,7 +107,7 @@ function _getDefaultSeat() {
     let seat = null;
 
     try {
-        seat = seatOf(global.backend);
+        seat = seatOf(global.stage.context.get_backend());
     } catch (_) {}
 
     if (!seat) {
@@ -181,10 +181,6 @@ export class PulsarosSpotlightLauncherExtension {
 
         // Initialize virtual keyboard device for injecting keystrokes into any Wayland window
         try {
-            // GNOME 51 / mutter 51 removed Clutter.get_default_backend() and
-            // Meta.get_backend(). The supported way to reach the default seat is
-            // now the shell's global.backend object. We keep the old fallbacks
-            // (guarded) so the extension still works on GNOME 45-50.
             const seat = _getDefaultSeat();
             if (seat) {
                 this._virtualKeyboard = seat.create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
