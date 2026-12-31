@@ -126,7 +126,6 @@ struct ToastUi {
 struct Bar {
     /// The four round mode buttons; visible only in `IdleModes`.
     mode_buttons: gtk4::Fixed,
-    buttons_revealer: gtk4::Revealer,
     reveal_anim: RefCell<Option<adw::TimedAnimation>>,
     size_anim: RefCell<Option<adw::TimedAnimation>>,
     /// True once the Shell extension reports pointer motion; the window's own motion events
@@ -229,8 +228,8 @@ impl SpotlightWindow {
 
         let SearchHeader { container: search_container, mode_icon, entry: search_entry, view_toggle, more_button } = SearchHeader::build(&x);
 
-        let (mode_buttons, buttons_revealer) = build_mode_buttons();
-        outer.append(&buttons_revealer);
+        let mode_buttons = build_mode_buttons();
+        outer.append(&mode_buttons);
         main_box.append(&search_container);
 
         let (category_scroll, cat_buttons) = build_category_bar();
@@ -365,7 +364,6 @@ impl SpotlightWindow {
             layout: Cell::new(LayoutState::Idle),
             bar: Bar {
                 mode_buttons,
-                buttons_revealer,
                 reveal_anim: RefCell::new(None),
                 size_anim: RefCell::new(None),
                 global_pointer: Cell::new(false),
@@ -455,7 +453,7 @@ impl SpotlightWindow {
         if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), radius) {
             shapes.push(r);
         }
-        if self.bar.buttons_revealer.is_child_revealed() {
+        if self.bar.mode_buttons.get_visible() {
             let mut child = self.bar.mode_buttons.first_child();
             while let Some(widget) = child {
                 if widget.is_visible() && widget.downcast_ref::<gtk4::Button>().is_some() {
@@ -544,7 +542,7 @@ impl SpotlightWindow {
 
     /// Show the buttons emerging from the pill, or hide them at once.
     fn show_mode_buttons(&self, show: bool) {
-        if show == self.bar.buttons_revealer.reveals_child() {
+        if show == self.bar.mode_buttons.get_visible() {
             return;
         }
         if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
@@ -558,11 +556,11 @@ impl SpotlightWindow {
             let target = adw::CallbackAnimationTarget::new(move |ms| place_mode_buttons(&buttons, ms, zoom));
             let anim = adw::TimedAnimation::new(&self.window, 0.0, REVEAL_MS, REVEAL_MS as u32, target);
             anim.set_easing(adw::Easing::Linear);
-            self.bar.buttons_revealer.set_reveal_child(true);
+            self.bar.mode_buttons.set_visible(true);
             anim.play();
             *self.bar.reveal_anim.borrow_mut() = Some(anim);
         } else {
-            self.bar.buttons_revealer.set_reveal_child(false);
+            self.bar.mode_buttons.set_visible(false);
         }
     }
 

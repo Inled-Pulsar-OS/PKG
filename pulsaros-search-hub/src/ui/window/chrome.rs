@@ -102,7 +102,7 @@ impl SpotlightWindow {
         let z = ((z * 10.0).round() / 10.0).clamp(ZOOM_MIN, ZOOM_MAX);
         self.zoom_provider.load_from_string(&zoom_css(z));
         self.apply_size(z);
-        if self.bar.buttons_revealer.reveals_child() {
+        if self.bar.mode_buttons.get_visible() {
             if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
                 a.pause();
             }

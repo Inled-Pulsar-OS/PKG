@@ -101,17 +101,12 @@ pub(super) fn place_mode_buttons(buttons: &gtk4::Fixed, ms: f64, zoom: f64) {
     }
 }
 
-/// The four round mode buttons and the revealer that shows them beside the pill.
-pub(super) fn build_mode_buttons() -> (gtk4::Fixed, gtk4::Revealer) {
+/// The four round mode buttons beside the pill, hidden until `place_mode_buttons` animates them
+/// in. Not in a Revealer: a hidden one still takes its child's width out of the Panel.
+pub(super) fn build_mode_buttons() -> gtk4::Fixed {
     let mode_buttons = gtk4::Fixed::new();
-    // No width request: the buttons' positions set it, so the pill gives way as they leave.
     mode_buttons.add_css_class("mode-buttons");
-    let buttons_revealer = gtk4::Revealer::builder()
-        // `place_mode_buttons` animates; the revealer only shows and hides.
-        .transition_type(gtk4::RevealerTransitionType::None)
-        .reveal_child(false)
-        .child(&mode_buttons)
-        .build();
+    mode_buttons.set_visible(false);
     for (n, tip) in BAR_BUTTONS {
         let img = gtk4::Image::new();
         img.set_pixel_size(26);
@@ -125,7 +120,7 @@ pub(super) fn build_mode_buttons() -> (gtk4::Fixed, gtk4::Revealer) {
         b.set_tooltip_text(Some(&tr(tip)));
         mode_buttons.put(&b, 0.0, 0.0);
     }
-    (mode_buttons, buttons_revealer)
+    mode_buttons
 }
 
 /// The category tabs inside a horizontal scroller, and each tab's toggle button.
