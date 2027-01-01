@@ -437,7 +437,8 @@ impl SpotlightWindow {
     /// coordinates. The radii are those of `base.css` and `idle.css`.
     pub fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
         let rect = |widget: &gtk4::Widget, radius: Option<f64>| -> Option<(f64, f64, f64, f64, f64)> {
-            let (x, y) = widget.translate_coordinates(&self.window, 0.0, 0.0)?;
+            let origin = widget.compute_point(&self.window, &gtk4::graphene::Point::zero())?;
+            let (x, y) = (f64::from(origin.x()), f64::from(origin.y()));
             let width = widget.width() as f64;
             let height = widget.height() as f64;
             if width <= 0.0 || height <= 0.0 {
