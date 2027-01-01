@@ -10,7 +10,7 @@ pkgname='pulsaros-broadcom-wl-kmod'
 _kpkg="$(pacman -Q linux-headers 2>/dev/null | cut -d' ' -f2)"   # 7.3.10.arch1-1
 _kver="${_kpkg/.arch/-arch}"                                       # 7.3.10-arch1-1 (uname -r)
 pkgver=6.30.223.271
-pkgrel=1
+pkgrel=2
 pkgdesc="Broadcom STA wireless driver, prebuilt for Linux ${_kver} (ISO only; replaced by broadcom-wl-dkms when online)"
 arch=('x86_64')
 url='https://www.broadcom.com/support/download-search?pg=Legacy+Products&pf=Wireless+LAN'
@@ -33,7 +33,10 @@ package() {
     install -Dm644 wl.ko "$pkgdir/usr/lib/modules/${_kver}/extramodules/wl.ko"
     zstd -19 -q --rm "$pkgdir/usr/lib/modules/${_kver}/extramodules/wl.ko"
     install -Dm644 /usr/lib/modprobe.d/broadcom-wl-dkms.conf "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf" 2>/dev/null || \
-        printf 'blacklist b43\nblacklist b43legacy\nblacklist ssb\nblacklist bcm43xx\nblacklist brcm80211\nblacklist brcmfmac\nblacklist brcmsmac\nblacklist bcma\n' > "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf"
+        printf 'blacklist b43\nblacklist b43legacy\nblacklist ssb\nblacklist bcm43xx\nblacklist brcm80211\nblacklist brcmsmac\nblacklist bcma\n' > "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf"
+    # The free brcmfmac driver only binds chips that wl does not support (BCM43602 in the 2015 MacBooks, BCM4350,
+    # BCM4356), so blacklisting it only takes the Wi-Fi away from those machines.
+    sed -i '/^blacklist brcmfmac$/d' "$pkgdir/usr/lib/modprobe.d/broadcom-wl.conf"
     install -Dm644 lib/LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE" 2>/dev/null || true
     # no depmod here: the install hook of the kernel package and pacman's depmod hook do it
 }

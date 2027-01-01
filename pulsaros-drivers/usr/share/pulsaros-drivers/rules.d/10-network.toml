@@ -29,7 +29,7 @@ license = "proprietary"
 size_mb = 145
 reboot = true
 note = "Needs the kernel headers and a compiler once, to build the module for your kernel."
-modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmfmac", "brcmsmac", "bcma"]
+modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmsmac", "bcma"]
 arch.packages = ["broadcom-wl-dkms", "dkms", "linux-headers", "linux-firmware-broadcom"]
 debian.packages = ["broadcom-sta-dkms", "linux-headers-amd64", "dkms"]
 
@@ -46,7 +46,7 @@ license = "proprietary"
 size_mb = 145
 reboot = true
 note = "Your Wi-Fi already works with the kernel driver. Install this only if the connection is unstable."
-modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmfmac", "brcmsmac", "bcma"]
+modprobe.blacklist = ["b43", "b43legacy", "ssb", "bcm43xx", "brcm80211", "brcmsmac", "bcma"]
 arch.packages = ["broadcom-wl-dkms", "dkms", "linux-headers", "linux-firmware-broadcom"]
 debian.packages = ["broadcom-sta-dkms", "linux-headers-amd64", "dkms"]
 

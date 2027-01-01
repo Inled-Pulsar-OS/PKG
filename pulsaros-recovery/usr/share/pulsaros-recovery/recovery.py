@@ -9880,7 +9880,6 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                             "blacklist ssb\n"
                             "blacklist bcm43xx\n"
                             "blacklist brcm80211\n"
-                            "blacklist brcmfmac\n"
                             "blacklist brcmsmac\n"
                         )
                         if "TEST_MODE" not in os.environ:
@@ -9937,8 +9936,7 @@ menuentry "Pulsar OS Recovery (Emergency & Bootloader Repair)" --class recovery 
                                 "blacklist ssb\n"
                                 "blacklist bcm43xx\n"
                                 "blacklist brcm80211\n"
-                                "blacklist brcmfmac\n"
-                                "blacklist brcmsmac\n"
+                                    "blacklist brcmsmac\n"
                             )
                             if "TEST_MODE" not in os.environ:
                                 os.makedirs("/mnt/etc/modprobe.d", exist_ok=True)
