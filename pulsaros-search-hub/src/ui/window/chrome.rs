@@ -26,14 +26,19 @@ pub(super) fn user_wants_animations() -> bool {
 
 /// Whether the Shell draws glass behind the window, so the idle bar can drop its own fill.
 pub(super) fn pulsar_liquid_glass_enabled() -> bool {
-    const UUID: &str = "liquid-glass@thinkingcoding1231.gmail.com";
     let has_shell = gtk4::gio::SettingsSchemaSource::default().is_some_and(|s| s.lookup("org.gnome.shell", true).is_some());
     if !has_shell {
         return false;
     }
     let settings = gtk4::gio::Settings::new("org.gnome.shell");
-    let listed = |key: &str| settings.strv(key).iter().any(|u| u.as_str() == UUID);
-    listed("enabled-extensions") && !listed("disabled-extensions")
+    glass_listed(&settings.strv("enabled-extensions"), &settings.strv("disabled-extensions"))
+}
+
+/// Either id the glass extension ships under is enabled and not disabled.
+fn glass_listed<S: std::ops::Deref<Target = str>>(enabled: &[S], disabled: &[S]) -> bool {
+    const UUIDS: [&str; 2] = ["liquid-glass@thinkingcoding1231.gmail.com", "pulsaros-liquid-glass@inled.es"];
+    let has = |list: &[S], uuid| list.iter().any(|u| &**u == uuid);
+    UUIDS.into_iter().any(|uuid| has(enabled, uuid) && !has(disabled, uuid))
 }
 
 /// Load `data/icons/<name>` from the install dirs, falling back to the source tree.
@@ -121,3 +126,7 @@ impl SpotlightWindow {
         c.save();
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/chrome_tests.rs"]
+mod tests;
