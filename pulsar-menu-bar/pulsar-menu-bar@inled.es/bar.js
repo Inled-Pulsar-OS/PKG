@@ -1821,12 +1821,32 @@ class MenuBarIcons {
                 this._fitExpand(child);
         } catch (e) {}
         this._ovDestroy();
+        /* Back to the padding the extension chose. */
+        const base = this._ext?._compactPad;
+        if (base !== undefined)
+            this._fitSetPad(base);
+        this._fitPad = undefined;
+        this._fitPadApplied = undefined;
     }
 
     /* ---------- Overflow bar ----------
      * An item that does not fit moves into a second bar that drops down under the first
      * from a chevron at the left end of the right box. A zero-width placeholder keeps its
      * place in the right box, so it goes back to exactly where it was. */
+    /* The padding between the bar's buttons, as one of the stylesheet's pulsar-compact-pad-N classes. */
+    _fitSetPad(level) {
+        if (this._fitPadApplied === level)
+            return;
+        for (const actor of [Main.panel, this._ovTray]) {
+            if (!actor)
+                continue;
+            if (this._fitPadApplied !== undefined)
+                actor.remove_style_class_name(`pulsar-compact-pad-${this._fitPadApplied}`);
+            actor.add_style_class_name(`pulsar-compact-pad-${level}`);
+        }
+        this._fitPadApplied = level;
+    }
+
     _ovIsHolder(child) {
         for (const ph of this._ovHolders.values()) {
             if (ph === child)
@@ -1847,6 +1867,8 @@ class MenuBarIcons {
         });
         Main.layoutManager.addChrome(tray);
         this._ovTray = tray;
+        if (this._fitPadApplied !== undefined)
+            tray.add_style_class_name(`pulsar-compact-pad-${this._fitPadApplied}`);
 
         const icon = new St.Icon({icon_name: 'pan-down-symbolic', style_class: 'system-status-icon'});
         this._ovBtn = new St.Button({
@@ -2083,20 +2105,40 @@ class MenuBarIcons {
                     roleOf.set(c, role);
             }
 
-            const items = [];
-            const consider = (child, index, inTray) => {
-                /* Not visible = its owner does not want it (no phone, stock Quick Settings...). */
-                if (!child.visible || child === this._ovBtn || this._ovIsHolder(child))
-                    return;
-                const w = natural(child);
-                if (w <= 0)
-                    return;
-                items.push({child, w, inTray, p: this._fitPriority(child, roleOf, index)});
+            const collect = () => {
+                const list = [];
+                const consider = (child, index, inTray) => {
+                    /* Not visible = its owner does not want it (no phone, stock Quick Settings...). */
+                    if (!child.visible || child === this._ovBtn || this._ovIsHolder(child))
+                        return;
+                    const w = natural(child);
+                    if (w <= 0)
+                        return;
+                    list.push({child, w, inTray, p: this._fitPriority(child, roleOf, index)});
+                };
+                box.get_children().forEach((child, index) => consider(child, index, false));
+                /* What waits in the second bar keeps the place its placeholder has in the first. */
+                for (const [child, ph] of this._ovHolders)
+                    consider(child, box.get_children().indexOf(ph), true);
+                return list;
             };
-            box.get_children().forEach((child, index) => consider(child, index, false));
-            /* What waits in the second bar keeps the place its placeholder has in the first. */
-            for (const [child, ph] of this._ovHolders)
-                consider(child, box.get_children().indexOf(ph), true);
+
+            /* First squeeze: tighten the space between the icons, a step at a time, down to none.
+             * Only what still does not fit goes to the second bar. */
+            const base = this._ext?._compactPad ?? 0;
+            const current = this._fitPad ?? base;
+            let items = null;
+            for (let level = base; level >= 0; level--) {
+                this._fitSetPad(level);
+                items = collect();
+                const total = items.reduce((sum, it) => sum + it.w, 0);
+                if (total <= available - (level > current ? HYSTERESIS : 0)) {
+                    this._fitPad = level;
+                    break;
+                }
+                if (level === 0)
+                    this._fitPad = 0;
+            }
 
             items.sort((a, b) => b.p - a.p);
             const decide = room => {
