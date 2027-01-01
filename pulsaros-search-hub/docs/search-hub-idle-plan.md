@@ -8,8 +8,6 @@ Panel layout is covered by [search-hub-glass-plan.md](search-hub-glass-plan.md).
 
 ## Reference
 
-Local images, not committed: `~/Pictures/spotlight/idle.png`, `idle-btn.png`, `search-1.webp`.
-
 | Item | Reference |
 |---|---|
 | Idle | One full capsule: magnifier and placeholder, nothing else |
