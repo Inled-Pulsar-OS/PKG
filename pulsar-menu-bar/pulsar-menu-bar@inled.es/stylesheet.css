@@ -377,3 +377,15 @@
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
+
+/* Overflow bar: the second bar with the items that did not fit in the first. */
+#panel.pulsar-overflow-bar {
+    height: 34px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: rgba(28, 28, 32, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    spacing: 2px;
+}
+.pulsar-overflow-button { min-width: 22px; }

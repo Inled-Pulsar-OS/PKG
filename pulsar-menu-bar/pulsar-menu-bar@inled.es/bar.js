@@ -1431,6 +1431,13 @@ class MenuBarIcons {
         this._fitTimer = 0;
         this._fitting = false;
         this._fitIds = [];
+
+        /* Overflow: the items that do not fit wait in a second bar under the first. */
+        this._ovBtn = null;
+        this._ovTray = null;
+        this._ovHolders = new Map();   /* moved actor -> placeholder left in the right box */
+        this._ovOpen = false;
+        this._ovCaptureId = 0;
     }
 
     enable() {
@@ -1813,6 +1820,181 @@ class MenuBarIcons {
             for (const child of Main.panel._rightBox.get_children())
                 this._fitExpand(child);
         } catch (e) {}
+        this._ovDestroy();
+    }
+
+    /* ---------- Overflow bar ----------
+     * An item that does not fit moves into a second bar that drops down under the first
+     * from a chevron at the left end of the right box. A zero-width placeholder keeps its
+     * place in the right box, so it goes back to exactly where it was. */
+    _ovIsHolder(child) {
+        for (const ph of this._ovHolders.values()) {
+            if (ph === child)
+                return true;
+        }
+        return false;
+    }
+
+    _ovEnsureUi() {
+        if (this._ovTray)
+            return;
+        /* Named "panel" so the bar's own rules for its buttons apply to what is inside. */
+        const tray = new St.BoxLayout({
+            name: 'panel',
+            style_class: 'pulsar-overflow-bar',
+            reactive: true,
+            visible: false,
+        });
+        Main.layoutManager.addChrome(tray);
+        this._ovTray = tray;
+
+        const icon = new St.Icon({icon_name: 'pan-down-symbolic', style_class: 'system-status-icon'});
+        this._ovBtn = new St.Button({
+            style_class: 'panel-button pulsar-bar-button pulsar-overflow-button',
+            reactive: true,
+            can_focus: true,
+            track_hover: true,
+            visible: false,
+            accessible_name: _('More menu bar items'),
+            child: icon,
+        });
+        this._ovBtn.connect('clicked', () => this._ovToggle());
+        Main.panel._rightBox.insert_child_at_index(this._ovBtn, 0);
+        this._buttons.push(this._ovBtn);
+    }
+
+    _ovHide(child) {
+        if (this._ovHolders.has(child))
+            return;
+        this._ovEnsureUi();
+        const box = Main.panel._rightBox;
+        this._fitExpand(child);
+        const index = box.get_children().indexOf(child);
+        if (index < 0)
+            return;
+        const ph = new St.Widget({width: 0, reactive: false});
+        box.remove_child(child);
+        box.insert_child_at_index(ph, index);
+        this._ovTray.add_child(child);
+        this._ovHolders.set(child, ph);
+        ph._pulsarOvDestroyId = child.connect('destroy', () => {
+            this._ovHolders.delete(child);
+            try { ph.destroy(); } catch (e) {}
+        });
+    }
+
+    _ovRestore(child) {
+        const ph = this._ovHolders.get(child);
+        if (!ph)
+            return;
+        this._ovHolders.delete(child);
+        try { child.disconnect(ph._pulsarOvDestroyId); } catch (e) {}
+        const box = Main.panel._rightBox;
+        const index = Math.max(0, box.get_children().indexOf(ph));
+        try { this._ovTray.remove_child(child); } catch (e) {}
+        box.insert_child_at_index(child, index);
+        ph.destroy();
+    }
+
+    /* Keep the second bar in the order the items have in the first one. */
+    _ovSortTray() {
+        const box = Main.panel._rightBox;
+        const order = [...this._ovHolders].map(([child, ph]) => [box.get_children().indexOf(ph), child]);
+        order.sort((a, b) => a[0] - b[0]);
+        order.forEach(([, child], i) => this._ovTray.set_child_at_index(child, i));
+    }
+
+    _ovSync() {
+        const any = this._ovHolders.size > 0;
+        if (this._ovBtn)
+            this._ovBtn.visible = any;
+        if (!any)
+            this._ovClose();
+        else
+            this._ovSortTray();
+    }
+
+    _ovToggle() {
+        if (this._ovOpen)
+            this._ovClose();
+        else
+            this._ovOpenTray();
+    }
+
+    _ovOpenTray() {
+        if (!this._ovTray || !this._ovHolders.size)
+            return;
+        this._ovOpen = true;
+        this._ovBtn.add_style_pseudo_class('checked');
+        this._ovTray.show();
+        const mon = Main.layoutManager.primaryMonitor;
+        const [, natW] = this._ovTray.get_preferred_width(-1);
+        const [, natH] = this._ovTray.get_preferred_height(-1);
+        this._ovTray.set_size(natW, natH);
+        this._ovTray.set_position(
+            mon.x + mon.width - natW - 8,
+            Main.layoutManager.panelBox.y + Main.panel.height + 4);
+        this._ovTray.opacity = 0;
+        this._ovTray.ease({opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        this._ovCaptureId = global.stage.connect('captured-event', (_s, event) => {
+            const type = event.type();
+            if (type === Clutter.EventType.BUTTON_PRESS || type === Clutter.EventType.TOUCH_BEGIN) {
+                const [x, y] = event.get_coords();
+                if (this._ovMenuOpen())
+                    return Clutter.EVENT_PROPAGATE;
+                const within = actor => {
+                    if (!actor?.mapped)
+                        return false;
+                    const [ax, ay] = actor.get_transformed_position();
+                    const [aw, ah] = actor.get_transformed_size();
+                    return x >= ax && x < ax + aw && y >= ay && y < ay + ah;
+                };
+                if (!within(this._ovTray) && !within(this._ovBtn))
+                    this._ovClose();
+            } else if (type === Clutter.EventType.KEY_PRESS &&
+                       event.get_key_symbol() === Clutter.KEY_Escape && !this._ovMenuOpen()) {
+                this._ovClose();
+                return Clutter.EVENT_STOP;
+            }
+            return Clutter.EVENT_PROPAGATE;
+        });
+    }
+
+    /* A popup opened from an item of the second bar: a click inside it must not close the bar. */
+    _ovMenuOpen() {
+        for (const child of this._ovTray?.get_children() ?? []) {
+            let node = child;
+            while (node) {
+                if (node.menu?.isOpen)
+                    return true;
+                node = node.get_first_child?.() ?? null;
+            }
+        }
+        return false;
+    }
+
+    _ovClose() {
+        if (this._ovCaptureId) {
+            try { global.stage.disconnect(this._ovCaptureId); } catch (e) {}
+            this._ovCaptureId = 0;
+        }
+        if (!this._ovOpen)
+            return;
+        this._ovOpen = false;
+        this._ovBtn?.remove_style_pseudo_class('checked');
+        this._ovTray?.hide();
+    }
+
+    _ovDestroy() {
+        this._ovClose();
+        for (const child of [...this._ovHolders.keys()])
+            this._ovRestore(child);
+        this._ovHolders.clear();
+        this._buttons = this._buttons.filter(b => b !== this._ovBtn);
+        try { this._ovBtn?.destroy(); } catch (e) {}
+        try { this._ovTray?.destroy(); } catch (e) {}
+        this._ovBtn = null;
+        this._ovTray = null;
     }
 
     /* An actor is collapsed (width 0, invisible, not clickable) instead of hidden: its
@@ -1902,39 +2084,48 @@ class MenuBarIcons {
             }
 
             const items = [];
-            box.get_children().forEach((child, index) => {
+            const consider = (child, index, inTray) => {
                 /* Not visible = its owner does not want it (no phone, stock Quick Settings...). */
-                if (!child.visible)
+                if (!child.visible || child === this._ovBtn || this._ovIsHolder(child))
                     return;
-                let w;
-                if (child._pulsarFitHidden) {
-                    child.set_width(-1);          /* measure its real size, then collapse it again */
-                    w = natural(child);
-                    child.set_width(0);
-                } else {
-                    w = natural(child);
-                }
+                const w = natural(child);
                 if (w <= 0)
                     return;
-                items.push({child, w, p: this._fitPriority(child, roleOf, index)});
-            });
+                items.push({child, w, inTray, p: this._fitPriority(child, roleOf, index)});
+            };
+            box.get_children().forEach((child, index) => consider(child, index, false));
+            /* What waits in the second bar keeps the place its placeholder has in the first. */
+            for (const [child, ph] of this._ovHolders)
+                consider(child, box.get_children().indexOf(ph), true);
 
             items.sort((a, b) => b.p - a.p);
-            let used = 0;
-            let full = false;
-            for (const it of items) {
-                const must = it.p >= 1000;
-                const slack = it.child._pulsarFitHidden ? HYSTERESIS : 0;
-                const show = must || (!full && used + it.w <= available - slack);
-                if (show)
-                    used += it.w;
-                else
-                    full = true;          /* lower priorities stay collapsed too: no gaps */
-                if (show)
-                    this._fitExpand(it.child);
-                else
-                    this._fitCollapse(it.child);
+            const decide = room => {
+                let used = 0;
+                let full = false;
+                return items.map(it => {
+                    const must = it.p >= 1000;
+                    const slack = it.inTray ? HYSTERESIS : 0;
+                    const show = must || (!full && used + it.w <= room - slack);
+                    if (show)
+                        used += it.w;
+                    else
+                        full = true;      /* lower priorities wait too: no gaps */
+                    return show;
+                });
+            };
+            let shows = decide(available);
+            if (shows.includes(false)) {
+                /* The chevron takes room of its own. */
+                this._ovEnsureUi();
+                shows = decide(available - Math.max(natural(this._ovBtn), 28));
             }
+            items.forEach((it, i) => {
+                if (shows[i] && it.inTray)
+                    this._ovRestore(it.child);
+                else if (!shows[i] && !it.inTray)
+                    this._ovHide(it.child);
+            });
+            this._ovSync();
         } finally {
             this._fitting = false;
         }
