@@ -715,7 +715,11 @@ export class PulsarosSpotlightLauncherExtension {
         });
         this._spotlightSignals.set(win, { sizeId, unmanagedId });
         // Place a new window before it is seen, not 180ms later.
-        win.get_compositor_private()?.connect('first-frame', () => this._centerSpotlight(win));
+        const actor = win.get_compositor_private();
+        const frameId = actor?.connect('first-frame', () => {
+            actor.disconnect(frameId);
+            this._centerSpotlight(win);
+        });
         return true;
     }
 
