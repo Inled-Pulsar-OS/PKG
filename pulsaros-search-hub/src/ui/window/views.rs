@@ -44,12 +44,13 @@ pub(super) struct Extras {
     pub(super) windows: RefCell<Vec<WindowEntry>>,
 }
 
-fn ui_cmd(id: &str, title: &str, breadcrumb: &str, keywords: &[&str], icon: &str) -> Command {
+/// A built-in command, shown translated and still found by its English title.
+pub(super) fn ui_cmd(id: &str, title: &str, breadcrumb: &str, keywords: &[&str], icon: &str) -> Command {
     Command {
         id: id.into(),
-        title: title.into(),
-        breadcrumb: breadcrumb.into(),
-        keywords: keywords.iter().map(|k| k.to_string()).collect(),
+        title: tr(title),
+        breadcrumb: tr(breadcrumb),
+        keywords: keywords.iter().map(|k| k.to_string()).chain([title.to_lowercase()]).collect(),
         icon: icon.into(),
         argv: Vec::new(),
         confirm: false,
