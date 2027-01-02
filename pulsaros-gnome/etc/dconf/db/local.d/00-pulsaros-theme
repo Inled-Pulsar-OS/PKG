@@ -220,6 +220,32 @@ index-on-battery-first-time=false
 [org/gnome/mutter]
 overlay-key='Super_R'
 
+[org/gnome/terminal/legacy]
+default-show-menubar=false
+headerbar=@mb false
+
+# macOS "Pro" look for GNOME Terminal's built-in default profile
+[org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9]
+visible-name='Pro'
+use-theme-colors=false
+background-color='#000000'
+foreground-color='#f2f2f2'
+bold-color-same-as-fg=false
+bold-color='#ffffff'
+cursor-colors-set=true
+cursor-background-color='#808080'
+cursor-foreground-color='#ffffff'
+cursor-shape='block'
+highlight-colors-set=true
+highlight-background-color='#414a5c'
+highlight-foreground-color='#f2f2f2'
+palette=['#000000', '#990000', '#00a600', '#999900', '#2a2ad4', '#b200b2', '#00a6b2', '#bfbfbf', '#666666', '#e50000', '#00d900', '#e5e500', '#5c5cff', '#e500e5', '#00e5e5', '#e5e5e5']
+use-system-font=false
+font='Adwaita Mono 11'
+default-size-columns=80
+default-size-rows=24
+scrollbar-policy='never'
+
 [org/gnome/terminal/legacy/keybindings]
 copy='<Primary>c'
 paste='<Primary>v'
