@@ -67,6 +67,16 @@ post_install() {
     systemctl enable pulsaros-optimizer.service 2>/dev/null || true
     systemctl start pulsaros-optimizer.service 2>/dev/null || true
 
+    # Memory/fluidity stack (1.0.193): RAM-tier profile generator + sysctl.d,
+    # zram-generator (zram0 on next boot; the optimizer covers this session),
+    # THP=madvise, systemd-oomd (app.slice victims only; session.slice is
+    # ManagedOOMPreference=avoid) and power-profiles-daemon (balanced).
+    systemd-tmpfiles --create /usr/lib/tmpfiles.d/pulsaros-thp.conf 2>/dev/null || true
+    systemctl enable systemd-oomd.service 2>/dev/null || true
+    systemctl start systemd-oomd.service 2>/dev/null || true
+    systemctl enable power-profiles-daemon.service 2>/dev/null || true
+    systemctl start power-profiles-daemon.service 2>/dev/null || true
+
     # Biometrics (fprintd, gazed, pulsaros-biometrics) if installed
     if command -v fprintd-enroll >/dev/null 2>&1; then
         systemctl enable fprintd.service 2>/dev/null || true

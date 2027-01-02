@@ -9,6 +9,7 @@ ExecStart=/usr/bin/pulsaros-optimizer
 Restart=always
 RestartSec=5
 Nice=-10
+OOMScoreAdjust=-900
 # best-effort I/O (never realtime: it could stall storage and cause the very
 # saturation this daemon exists to prevent)
 IOSchedulingClass=best-effort

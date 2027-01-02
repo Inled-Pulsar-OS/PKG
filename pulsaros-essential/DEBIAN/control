@@ -1,11 +1,11 @@
 Package: pulsaros-essential
-Version: 1.0.192
+Version: 1.0.193
 Section: admin
 Priority: optional
 Architecture: all
 Maintainer: Jaime <info@inled.es>
 Depends: libgoa-1.0-0b, libgoa-backend-1.0-2, libgtk-4-1, sudo, polkitd, flatpak, appmenu-gtk-module-common, python3-gi, python3-dbus, gir1.2-bamf-3, gir1.2-keybinder-3.0, gir1.2-gtk-3.0, gir1.2-glib-2.0, bamfdaemon, python3-xlib, fonts-inter
-Recommends: system-settings
+Recommends: system-settings, systemd-zram-generator, systemd-oomd, power-profiles-daemon
 Description: Essential configurations and system utilities for Pulsar OS.
  Packages Fildem HUD and configures network interface configs, global locales,
  passwordless sudo and polkit configurations.

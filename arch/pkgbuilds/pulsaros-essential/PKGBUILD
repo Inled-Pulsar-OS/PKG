@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-essential
-pkgver=1.0.130
-pkgrel=25
+pkgver=1.0.193
+pkgrel=26
 pkgdesc="Essential configurations and system utilities for Pulsar OS (Arch edition)"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(gnome-online-accounts gtk4 sudo polkit flatpak appmenu-gtk-module python-gobject python-dbus bamf libkeybinder3 gtk3 python-xlib inter-font)
+depends=(gnome-online-accounts gtk4 sudo polkit flatpak appmenu-gtk-module python-gobject python-dbus bamf libkeybinder3 gtk3 python-xlib inter-font zram-generator power-profiles-daemon)
 optdepends=('gaze: Face login (Gaze daemon and CLI)' 'gaze-gui: Face login setup interface' 'fprintd: Fingerprint login' 'system-settings: Performance panel (Pulsar OS Optimizer controls)')
 options=(!strip)
 install=pulsaros-essential.install

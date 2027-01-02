@@ -1442,6 +1442,42 @@ def show_status():
 # -----------------------------------------------------------------------------
 # Setup
 # -----------------------------------------------------------------------------
+MEMPROFILE_FILE = "/run/pulsaros/memprofile"
+OOM_PROTECT_COMMS = {"gnome-shell", "mutter", "Xwayland", "kwin_wayland", "pipewire", "wireplumber"}
+OOM_PROTECT_ADJ = -500
+
+def _read_memprofile() -> str:
+    try:
+        with open(MEMPROFILE_FILE) as f:
+            for line in f:
+                if line.startswith("PROFILE="):
+                    return line.strip().split("=", 1)[1]
+    except OSError:
+        pass
+    return "unknown"
+
+def protect_desktop_from_oom():
+    """Lower oom_score_adj of the shell/compositor/audio so the kernel OOM
+    killer (and any userspace killer honouring it) picks apps first. The user
+    manager passes +100 down to every session process and an unprivileged user
+    unit cannot lower it, so only this root daemon can."""
+    for entry in os.listdir("/proc"):
+        if not entry.isdigit():
+            continue
+        try:
+            with open(f"/proc/{entry}/comm") as f:
+                comm = f.read().strip()
+            if comm not in OOM_PROTECT_COMMS:
+                continue
+            path = f"/proc/{entry}/oom_score_adj"
+            with open(path) as f:
+                cur = int(f.read().strip())
+            if cur > OOM_PROTECT_ADJ:
+                with open(path, "w") as f:
+                    f.write(str(OOM_PROTECT_ADJ))
+        except (OSError, ValueError):
+            continue
+
 def setup_zram_and_sysctl():
     """Configure hardware-adaptive zRAM compression and low-latency kernel sysctls."""
     try:
@@ -1472,9 +1508,16 @@ def setup_zram_and_sysctl():
             "/proc/sys/kernel/sched_cfs_bandwidth_slice_us": "3000",  # Lower CFS slice for responsive UI frames
         }
 
-        for path, val in sysctls.items():
-            if os.path.exists(path):
-                _sys_write(path, val)
+        # Since 1.0.193 the vm.* values come per RAM tier from
+        # /run/sysctl.d/60-pulsaros-memory.conf (pulsaros-memprofile-generator,
+        # applied by systemd-sysctl at boot). Only write them here as a fallback
+        # when that profile is absent (old image / generator failed).
+        if os.path.exists(MEMPROFILE_FILE):
+            log(f"RAM profile active ({_read_memprofile()}); vm sysctls owned by sysctl.d, not rewritten")
+        else:
+            for path, val in sysctls.items():
+                if os.path.exists(path):
+                    _sys_write(path, val)
 
         # 2. Ensure zram module is loaded
         try:
@@ -1721,6 +1764,8 @@ def main():
             check_memory_pressure_and_radical_reclaim(psi)
 
             loop_count += 1
+            if loop_count % 10 == 1:
+                protect_desktop_from_oom()
             if loop_count % 30 == 0:
                 HABIT_ENGINE.refresh_overrides()
             if loop_count % 120 == 0:
