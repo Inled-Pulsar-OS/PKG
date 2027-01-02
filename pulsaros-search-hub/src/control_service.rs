@@ -17,9 +17,8 @@ struct ControlIface {
     on_copy: Arc<dyn Fn(&str) + Send + Sync>,
     on_hide: Arc<dyn Fn() + Send + Sync>,
     on_pointer: Arc<dyn Fn(f64, f64) + Send + Sync>,
-    /// Returns the rounded shapes the Shell should blur: (x, y, width, height, inset)
-    /// in window-local coordinates. The Shell keeps each blur rectangle inside its shape
-    /// so the transparent gap between the pill and the mode buttons never gets blurred.
+    /// Returns the rounded shapes to draw glass on: (x, y, width, height, corner radius)
+    /// in window-local coordinates, so the gap between the pill and the mode buttons stays clear.
     on_shapes: Arc<dyn Fn() -> Vec<(f64, f64, f64, f64, f64)> + Send + Sync>,
 }
 
@@ -43,8 +42,8 @@ impl ControlIface {
         (self.on_copy)(text);
     }
 
-    /// Window-local (x, y, width, height, inset) for each surface that should have its
-    /// own backdrop blur: the search pill and, when visible, every round mode button.
+    /// Window-local (x, y, width, height, corner radius) for each surface that gets its
+    /// own glass: the search pill and, when visible, every round mode button.
     fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
         (self.on_shapes)()
     }

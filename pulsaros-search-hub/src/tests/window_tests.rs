@@ -67,3 +67,9 @@ fn hyprland_cursor_reply_parses() {
     assert_eq!(parse_cursor_pos("1870, 521\n"), Some((1870.0, 521.0)));
     assert_eq!(parse_cursor_pos("garbage"), None);
 }
+
+#[test]
+fn builtin_commands_are_still_found_by_their_english_title() {
+    let c = super::views::ui_cmd("ui:x", "Create Snippet", "Snippets", &["new"], "icon");
+    assert_eq!(c.keywords, ["new", "create snippet"]);
+}

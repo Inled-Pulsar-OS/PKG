@@ -16,14 +16,29 @@ pub(super) const BAR_BUTTONS: [(usize, &str); 4] = [(1, tr_noop("Applications"))
 pub(super) const ZOOM_MIN: f64 = 0.8;
 pub(super) const ZOOM_MAX: f64 = 1.6;
 
+/// The user's own animation switch. GNOME Shell also reports animations off to apps when it
+/// renders in software (a VM without 3D), which this setting does not follow.
+pub(super) fn user_wants_animations() -> bool {
+    const SCHEMA: &str = "org.gnome.desktop.interface";
+    gtk4::gio::SettingsSchemaSource::default().is_some_and(|s| s.lookup(SCHEMA, true).is_some())
+        && gtk4::gio::Settings::new(SCHEMA).boolean("enable-animations")
+}
+
+/// Whether the Shell draws glass behind the window, so the idle bar can drop its own fill.
 pub(super) fn pulsar_liquid_glass_enabled() -> bool {
-    let Some(src) = gtk4::gio::SettingsSchemaSource::default() else { return true };
-    if src.lookup("org.gnome.shell", true).is_none() {
-        return true;
+    let has_shell = gtk4::gio::SettingsSchemaSource::default().is_some_and(|s| s.lookup("org.gnome.shell", true).is_some());
+    if !has_shell {
+        return false;
     }
     let settings = gtk4::gio::Settings::new("org.gnome.shell");
-    let exts = settings.strv("enabled-extensions");
-    exts.iter().any(|u| u.contains("blur") || u.contains("glass"))
+    glass_listed(&settings.strv("enabled-extensions"), &settings.strv("disabled-extensions"))
+}
+
+/// Either id the glass extension ships under is enabled and not disabled.
+fn glass_listed<S: std::ops::Deref<Target = str>>(enabled: &[S], disabled: &[S]) -> bool {
+    const UUIDS: [&str; 2] = ["liquid-glass@thinkingcoding1231.gmail.com", "pulsaros-liquid-glass@inled.es"];
+    let has = |list: &[S], uuid| list.iter().any(|u| &**u == uuid);
+    UUIDS.into_iter().any(|uuid| has(enabled, uuid) && !has(disabled, uuid))
 }
 
 /// Load `data/icons/<name>` from the install dirs, falling back to the source tree.
@@ -77,8 +92,7 @@ pub(super) fn zoom_css(z: f64) -> String {
          window.spotlight-window .search-header {{ min-height: {}px; }}
          window.spotlight-window.idle .search-header {{ min-height: {}px; }}
          window.spotlight-window.idle entry.search-input, window.spotlight-window.idle entry.search-input > text {{ font-size: {}px; }}
-         window.spotlight-window button.mode-button {{ min-width: {}px; min-height: {}px; -gtk-icon-size: {}px; }}
-         window.spotlight-window .mode-buttons {{ margin-left: {}px; }}",
+         window.spotlight-window button.mode-button {{ -gtk-icon-size: {}px; }}",
         p(13.0),
         p(30.0),
         p(56.0),
@@ -92,10 +106,7 @@ pub(super) fn zoom_css(z: f64) -> String {
         p(76.0),
         p(PILL_H as f64),
         p(24.0),
-        p(MODE_BTN),
-        p(MODE_BTN),
-        p(26.0),
-        p(MODE_GAP)
+        p(26.0)
     )
 }
 
@@ -104,8 +115,18 @@ impl SpotlightWindow {
         let z = ((z * 10.0).round() / 10.0).clamp(ZOOM_MIN, ZOOM_MAX);
         self.zoom_provider.load_from_string(&zoom_css(z));
         self.apply_size(z);
+        if self.bar.mode_buttons.get_visible() {
+            if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
+                a.pause();
+            }
+            place_mode_buttons(&self.bar.mode_buttons, REVEAL_MS, z);
+        }
         let mut c = self.config.borrow_mut();
         c.zoom = z;
         c.save();
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/chrome_tests.rs"]
+mod tests;
