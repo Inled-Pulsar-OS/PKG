@@ -25,6 +25,8 @@ The following packages are marked as **deprecated** or have been completely **de
 | `pulsaros-control-center-button` | **Obsolete** | Replaced by native integration in GNOME Shell via `pulsaros-control-center`, `Pulsar-CC-27-Gnome` and `Pulsar-Notification-Center`. |
 | `scrcpy` | **Obsolete (Packaged)** | Legacy internal packaging; It directly uses the official upstream package provided by the Arch/Debian repositories. |
 | `hblock` | **Obsolete** | Redistributed binary package replaced by modern integrated solution `pulsaros-hblock` and firewall `pulsaros-firewall`. |
+| `nautilus` (Files, GNOME Files fork) | **Replaced** | Replaced by our own file manager, **`pulsar-files`** (Files, formerly Finder), which declares `Provides/Replaces: nautilus`. Kept in the repository only for reference. |
+| `pulsaros-control-center` (GNOME Control Center fork) | **Replaced** | Replaced by our own **`system-settings`** (Pulsar Settings), which declares `Provides/Replaces: gnome-control-center`. |
 
 ---
 
@@ -131,11 +133,11 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 
 | Package | Derives from / built around |
 |---|---|
-| `nautilus` (Files) | **GNOME Files / Nautilus** (GNOME Project) — custom macOS-inspired fork, GPL-3.0. Built from the Inled fork repo (git submodule `Inled-Pulsar-OS/finder`). |
-| `pulsaros-control-center` | **GNOME Control Center** (GNOME Project) — recompiled from upstream GNOME source with Pulsar OS patches (same overlay as the Arch edition). |
+| `nautilus` (Files) — *no longer used; replaced by `pulsar-files`* | **GNOME Files / Nautilus** (GNOME Project) — custom macOS-inspired fork, GPL-3.0. Built from the Inled fork repo (git submodule `Inled-Pulsar-OS/finder`). |
+| `pulsaros-control-center` — *no longer used; replaced by `system-settings`* | **GNOME Control Center** (GNOME Project) — recompiled from upstream GNOME source with Pulsar OS patches (same overlay as the Arch edition). |
 | `pulsaros-circle-to-search` | **Shotzy** by *SamkitJain660* (EGO extension #9707) — fork that adds the Sayri AI query box, Google Lens/visual search and screenshot uploader. Keeps Shotzy's GPL-3.0 license. |
 | `pulsaros-isle` → `isle@zickrian.github.io` | **Isle** by *zickrian* (`zickrian/isle`, GPL-3.0-or-later) — an existing third-party notch/island extension. Inled builds its service from upstream's source and ships the extension with small Pulsar OS changes (see `pulsaros-isle/PULSAR-CHANGES.md`). Upstream code is not original Inled work. |
-| `hblock` | **hblock** v3.5.1 by *Héctor Molinero Fernández* (`hectorm/hblock`, MIT) — repackaged verbatim for Pulsar OS with the extra `hblock.service` / `hblock.timer` systemd units and the Pulsar blocklist defaults. |
+| `hblock` — *no longer used; replaced by `pulsaros-hblock` and `pulsaros-firewall`* | **hblock** v3.5.1 by *Héctor Molinero Fernández* (`hectorm/hblock`, MIT) — repackaged verbatim for Pulsar OS with the extra `hblock.service` / `hblock.timer` systemd units and the Pulsar blocklist defaults. |
 | `pulsaros-hblock` | Original Inled GTK4/Libadwaita switch & statistics UI built **around hblock**; the blocking engine itself is upstream `hectorm/hblock`. |
 | `pulsaros-flydrop` | Original Inled **Python/GTK4 + GNOME Shell** code, written as an independent reimplementation of the **LocalSend v2 wire protocol** so FlyDrop interoperates with LocalSend devices. **No LocalSend source is bundled.** The sharing UI is in-house, over the same LocalSend transport. |
 | `pulsaros-gnome` → `pulsar-dock@inled.es` | **Dash-to-Dock** (micheleg/dash-to-dock) — Inled fork maintained at `Inled-Pulsar-OS/dash-to-dock`. |
@@ -172,7 +174,6 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `compiz-windows-effect` | **Compiz windows effect** by *hermes83* (`hermes83/compiz-windows-effect`, GPL-3.0). |
 | `smooth-cursor` | **Smooth Cursor** extension by *danMoksh* (`smooth-cursor@danMoksh.github.io`). |
 | `blur-my-shell`, `compiz-alike-magic-lamp-effect`, `gnome-shell-extension-appindicator`, `no-overview` | Inled-maintained forks of **Blur my Shell** (*aunetx*), **Compiz alike magic lamp effect** (*hermes83*), **AppIndicator and KStatusNotifierItem Support** and **No overview** (*fthx*); each keeps its own license and authors (`LICENSE`, `AUTHORS.md`). |
-| `pulsaros-symbols` | Icon theme traced from the **SF Symbols** glyph set (Apple; via the `andrewtavis/sf-symbols-online` repository) and the MacTahoe Settings gear. Apple and SF Symbols are trademarks of Apple Inc. |
 | `pulsaros-vpn` | Front-end for **Tailscale** (Tailscale Inc., BSD-3-Clause) and **Android Debug Bridge** (AOSP, Apache-2.0); neither is modified. |
 | `pulsar-widget-codexbar` | Widget that reads the output of the **CodexBar** CLI (third-party; not bundled). |
 | `pulsar-thumbnailer` | Original code (GPL-3.0) written from public format specifications; links to cairo, pango, poppler, librsvg, libheif, libjxl, LibRaw, FFmpeg… — see its `NOTICE`. |
