@@ -10,10 +10,11 @@ repository copy (git blob hash), so running it again is cheap.
 Output (one line each, read by system-settings):
   PROGRESS:<fraction>:<done>/<total>:<file>
   RESULT:<new>:<replaced>:<unchanged>:<failed>
-  ERROR:<offline|ratelimit|nothing|permission|other>
+  ERROR:<offline|nothing|permission|space|other>
 Environment (tests): PULSAR_WALLPAPERS_DEST / _PROPS override the target dirs;
 PULSAR_WALLPAPERS_GIT forces the git fallback from another repository URL.
 """
+import errno
 import hashlib
 import json
 import os
@@ -114,18 +115,39 @@ def download(name, dest_path, expect_sha, progress):
     os.replace(part, dest_path)
 
 
+def writable():
+    return all(os.access(d, os.W_OK | os.X_OK) for d in (DEST, PROPS))
+
+
+def elevate():
+    """Re-run this script as root (sudo without password, else the pkexec dialog) and exit with its result.
+    Output is relayed unchanged, so system-settings sees the same PROGRESS/RESULT lines."""
+    me = [os.path.realpath(__file__)] + sys.argv[1:]
+    for cmd in (["sudo", "-n"], ["pkexec"]):
+        if not shutil.which(cmd[0]):
+            continue
+        if cmd[0] == "sudo" and subprocess.run(["sudo", "-n", "true"], stderr=subprocess.DEVNULL).returncode != 0:
+            continue
+        rc = subprocess.call(cmd + [sys.executable] + me)
+        if cmd[0] == "pkexec" and rc in (126, 127):
+            fail("permission")  # dialog dismissed or authentication refused
+        sys.exit(rc)
+    fail("permission")
+
+
 def main():
     try:
         os.makedirs(DEST, exist_ok=True)
         os.makedirs(PROPS, exist_ok=True)
     except PermissionError:
-        # Not root: re-run elevated (pkexec shows the usual password dialog).
         if os.geteuid() != 0:
-            for cmd in (["sudo", "-n"], ["pkexec"]):
-                if shutil.which(cmd[0]):
-                    if cmd[0] == "sudo" and subprocess.run(["sudo", "-n", "true"]).returncode != 0:
-                        continue
-                    os.execvp(cmd[0], cmd + [os.path.realpath(__file__)] + sys.argv[1:])
+            elevate()
+        fail("permission")
+    # The directories usually exist already (installed by the package) and are root-owned: makedirs() then
+    # succeeds and the failure only shows up later, file by file. Check for write access up front.
+    if not writable():
+        if os.geteuid() != 0:
+            elevate()
         fail("permission")
 
     out("PROGRESS:0.00:0/0:")
@@ -175,6 +197,14 @@ def main():
             else:
                 new += 1
         except (OSError, urllib.error.URLError) as e:
+            if isinstance(e, OSError) and e.errno == errno.ENOSPC:
+                try:
+                    os.unlink(p + ".part")
+                except OSError:
+                    pass
+                if clone_dir:
+                    shutil.rmtree(clone_dir, ignore_errors=True)
+                fail("space")
             done_bytes -= state["b"]  # keep the bar honest on a retry-less failure
             done_bytes += size
             failed += 1

@@ -828,6 +828,8 @@ Element backgroundSection(Context& ctx) {
                         finalText = uikit::i18n::tr("The wallpaper repository is empty.");
                     else if (kind == "permission")
                         finalText = uikit::i18n::tr("Administrator permission is needed to install the wallpapers.");
+                    else if (kind == "space")
+                        finalText = uikit::i18n::tr("There is not enough disk space to install the wallpapers.");
                     else
                         finalText = uikit::i18n::tr("The wallpapers could not be downloaded.");
                 } else if (line.rfind("RESULT:", 0) == 0) {
