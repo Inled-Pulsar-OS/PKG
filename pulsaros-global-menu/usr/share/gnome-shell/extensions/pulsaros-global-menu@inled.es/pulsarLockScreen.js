@@ -42,6 +42,10 @@ export const LockScreen = GObject.registerClass({
         this._sizeChangedId2 = 0;
         this._monitorContainers = [];
         this._clocks = [];
+        this._batteryWidgets = [];
+        this._upowerProxy = null;
+        this._upowerPropsId = 0;
+        this._upowerCancellable = null;
         this._passwordEntry = null;
         this._selectedUsername = GLib.get_user_name();
         this._userPickerBox = null;
@@ -563,6 +567,7 @@ export const LockScreen = GObject.registerClass({
         }
         this._monitorContainers = [];
         this._clocks = [];
+        this._batteryWidgets = [];
         this._passwordEntry = null;
 
         let monitors = Main.layoutManager.monitors || [];
@@ -829,6 +834,8 @@ export const LockScreen = GObject.registerClass({
             });
             contentLayout.add_child(topBar);
 
+            this._addBatteryIndicator(topBar);
+
             let suspendBtn = new St.Button({
                 style_class: 'pulsaros-lockscreen-power-button',
                 reactive: true,
@@ -1067,6 +1074,85 @@ export const LockScreen = GObject.registerClass({
         }
     }
     
+    // ---- Battery indicator (only when the machine has a battery) ----
+    _ensureUPowerProxy() {
+        if (this._upowerProxy || this._upowerCancellable) return;
+        this._upowerCancellable = new Gio.Cancellable();
+        Gio.DBusProxy.new_for_bus(
+            Gio.BusType.SYSTEM,
+            Gio.DBusProxyFlags.NONE,
+            null,
+            'org.freedesktop.UPower',
+            '/org/freedesktop/UPower/devices/DisplayDevice',
+            'org.freedesktop.UPower.Device',
+            this._upowerCancellable,
+            (_o, res) => {
+                try {
+                    this._upowerProxy = Gio.DBusProxy.new_for_bus_finish(res);
+                } catch (e) {
+                    // No UPower (or cancelled): no battery indicator.
+                    this._upowerCancellable = null;
+                    return;
+                }
+                this._upowerCancellable = null;
+                this._upowerPropsId = this._upowerProxy.connect(
+                    'g-properties-changed', () => this._updateBattery());
+                this._updateBattery();
+            });
+    }
+
+    _addBatteryIndicator(topBar) {
+        let box = new St.BoxLayout({
+            name: 'pulsaros-lockscreen-battery',
+            visible: false,
+            y_align: Clutter.ActorAlign.CENTER,
+            style: 'spacing: 5px; margin-right: 2px;'
+        });
+        let icon = new St.Icon({
+            icon_name: 'battery-level-100-symbolic',
+            icon_size: 18,
+            y_align: Clutter.ActorAlign.CENTER,
+            style: 'color: rgba(255, 255, 255, 0.85); icon-shadow: 0px 1px 6px rgba(0, 0, 0, 0.35);'
+        });
+        let label = new St.Label({
+            y_align: Clutter.ActorAlign.CENTER,
+            text: '',
+            style: 'font-size: 14px; font-weight: 600; font-family: "Open Runde", "Inter", sans-serif; color: rgba(255, 255, 255, 0.85); text-shadow: 0px 1px 6px rgba(0, 0, 0, 0.35);'
+        });
+        box.add_child(icon);
+        box.add_child(label);
+        topBar.add_child(box);
+        this._batteryWidgets.push({box, icon, label});
+        if (this._upowerProxy) this._updateBattery();
+        else this._ensureUPowerProxy();
+    }
+
+    _updateBattery() {
+        let proxy = this._upowerProxy;
+        let present = false, pct = 0, state = 0, type = 0, iconName = '';
+        if (proxy) {
+            let get = n => proxy.get_cached_property(n)?.deepUnpack();
+            present = get('IsPresent') === true;
+            pct = Math.round(get('Percentage') ?? 0);
+            state = get('State') ?? 0;
+            type = get('Type') ?? 0;
+            iconName = get('IconName') ?? '';
+        }
+        // Type 2 = battery. Desktop (no battery / only a UPS): show nothing.
+        let show = present && type === 2;
+        let charging = state === 1 || state === 4 || state === 5;
+        let low = show && !charging && pct <= 20;
+        for (let w of this._batteryWidgets) {
+            w.box.visible = show;
+            if (!show) continue;
+            w.label.set_text(`${pct}%`);
+            w.icon.icon_name = iconName || 'battery-level-50-symbolic';
+            let col = low ? 'rgba(255, 105, 97, 0.95)' : 'rgba(255, 255, 255, 0.85)';
+            w.icon.style = `color: ${col}; icon-shadow: 0px 1px 6px rgba(0, 0, 0, 0.35);`;
+            w.label.style = `font-size: 14px; font-weight: 600; font-family: "Open Runde", "Inter", sans-serif; color: ${col}; text-shadow: 0px 1px 6px rgba(0, 0, 0, 0.35);`;
+        }
+    }
+
     _updateClock() {
         let now = GLib.DateTime.new_now_local();
         let timeStr = now.format('%H:%M');
@@ -1927,6 +2013,16 @@ export const LockScreen = GObject.registerClass({
     }
 
     destroy() {
+        if (this._upowerCancellable) {
+            this._upowerCancellable.cancel();
+            this._upowerCancellable = null;
+        }
+        if (this._upowerProxy) {
+            if (this._upowerPropsId) this._upowerProxy.disconnect(this._upowerPropsId);
+            this._upowerPropsId = 0;
+            this._upowerProxy = null;
+        }
+        this._batteryWidgets = [];
         this._stopLockscreenIdleTimers();
         this._unblankDisplay();
         this._stopVideoWallpaper();
