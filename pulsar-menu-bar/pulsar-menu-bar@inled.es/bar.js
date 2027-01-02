@@ -1899,6 +1899,12 @@ class MenuBarIcons {
             return;
         const ph = new St.Widget({width: 0, reactive: false});
         child._pulsarPanelOverflow = true;   /* the glass extension still counts it as the panel's */
+        /* Its popup opens under the whole second bar, leaving a gap, instead of over it. */
+        const owner = Object.values(Main.panel.statusArea).find(b => b && (b.container ?? b) === child);
+        if (owner?.menu) {
+            child._pulsarOvMenu = {menu: owner.menu, source: owner.menu.sourceActor};
+            owner.menu.sourceActor = this._ovBtn.menu.actor;
+        }
         box.remove_child(child);
         box.insert_child_at_index(ph, index);
         this._ovTray.add_child(child);
@@ -1916,6 +1922,10 @@ class MenuBarIcons {
         this._ovHolders.delete(child);
         try { child.disconnect(ph._pulsarOvDestroyId); } catch (e) {}
         delete child._pulsarPanelOverflow;
+        if (child._pulsarOvMenu) {
+            child._pulsarOvMenu.menu.sourceActor = child._pulsarOvMenu.source;
+            delete child._pulsarOvMenu;
+        }
         const box = Main.panel._rightBox;
         const index = Math.max(0, box.get_children().indexOf(ph));
         try { this._ovTray.remove_child(child); } catch (e) {}
@@ -2116,22 +2126,9 @@ class MenuBarIcons {
                 return list;
             };
 
-            /* First squeeze: tighten the space between the icons, a step at a time, down to none.
-             * Only what still does not fit goes to the second bar. */
-            const base = this._ext?._compactPad ?? 0;
-            const current = this._fitPad ?? base;
-            let items = null;
-            for (let level = base; level >= 0; level--) {
-                this._fitSetPad(level);
-                items = collect();
-                const total = items.reduce((sum, it) => sum + it.w, 0);
-                if (total <= available - (level > current ? HYSTERESIS : 0)) {
-                    this._fitPad = level;
-                    break;
-                }
-                if (level === 0)
-                    this._fitPad = 0;
-            }
+            /* The space between the icons is always the same: what does not fit goes to the second bar. */
+            this._fitSetPad(this._ext?._compactPad ?? 0);
+            const items = collect();
 
             items.sort((a, b) => b.p - a.p);
             const decide = room => {
