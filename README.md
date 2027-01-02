@@ -122,7 +122,10 @@ The following packages are marked as **deprecated** or have been completely **de
 ## Derivatives
 
 PulsarOS couldn't get this far if it weren't for all the projects it uses:  
-(If you do not appear on the list, we forgot to reference your project or if you have any problems, write to us on Discord, Telegram or email)
+> [!NOTE]
+> **Is your project or your name missing, or is the attribution wrong?** That is our mistake, not intentional.
+> Write to **[hi@inled.es](mailto:hi@inled.es)** and we will add or fix it right away
+> (you can also reach us on Discord or Telegram).
 
 ### Forks & upstream derivatives
 
@@ -157,6 +160,27 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 | `scrcpy` | **scrcpy** (Genymobile) — repackaged as-is for Pulsar OS. |
 | `calculator`, `finder` | **Mayonnaise** by *egely* (`egely1337/mayonnaise`) — built from the toolkit with Pulsar OS Liquid Glass styling and desktop integrations (Quick Look video/PDF previews, color tags, ZIP, FlyDrop, file picker). GPL-3.0. |
 | `hello-animation/` | The "hello" animation by **steef** (CodePen: steefmaster/MWvdyGb), MIT — the same animation the Welcome app embeds. |
+| `pulsaros-airpods` (`daemon/`) | AirPods daemon: a modified copy of **omarchy-pods**, itself a fork of **librepods** by *Kavish Devar* (`kavishdevar/librepods`, GPL-3.0), who reverse-engineered the Apple AAP protocol. Chain, changes and re-sync steps in `pulsaros-airpods/daemon/UPSTREAM.md`. |
+| `pulsaros-facetimehd-dkms` | **facetimehd** camera driver for Apple FaceTime HD cameras by *Patrik Jakobsson*, *Sven Schnelle* and contributors (`patjak/facetimehd`, GPL) — firmware tooling from `patjak/facetimehd-firmware`. |
+| `pulsaros-gtk-jelly` | Patch (jelly physics, traffic-light buttons) applied over **GTK 4** (GTK Project, LGPL-2.1-or-later); GTK itself is upstream. |
+| `pulsaros-drivers` | Hardware profile and PCI-id tables derived from **chwd** (CachyOS, GPL-3.0); see `pulsaros-drivers/usr/share/pulsaros-drivers/NOTICE`. |
+| `pulsar-uikit`, `pulsar-widgetkit` | In-house toolkits. They bundle **Ionicons** (Ionic, MIT), the **Inter** typeface (The Inter Project Authors, OFL-1.1) and parts of **MyGo** (egoist, MIT); widgetkit's Liquid Glass is a port based on the MIT-licensed extension by *Ryosuke Watanabe*. Exact texts in each package's `NOTICE` / `third_party/`. |
+| `pulsar-files` | Based on the **Mayonnaise** framework demo app by *egely* (`egely1337/mayonnaise`), GPL-3.0. |
+| `Pulsar-Dock` | Fork of **Dash-to-Dock** (`micheleg/dash-to-dock`, GPL-2.0-or-later) — see `Pulsar-Dock/COPYING`. |
+| `Pulsar-Liquid-Glass`, `Pulsar-CC-27-Gnome` | Forks of the **Liquid Glass** GNOME Shell extension by *Ryosuke Watanabe* (`ryohsuke1231/liquid-glass`, MIT). The Control Center (`Pulsar-CC-27-Gnome`) and the Liquid Glass adaptations for Pulsar OS are also the work of **Agnell02010** (Angelo). |
+| `Pulsar-Notification-Center` | Notification centre by **Agnell02010** (© 2026), adapted for Pulsar OS. |
+| `compiz-windows-effect` | **Compiz windows effect** by *hermes83* (`hermes83/compiz-windows-effect`, GPL-3.0). |
+| `smooth-cursor` | **Smooth Cursor** extension by *danMoksh* (`smooth-cursor@danMoksh.github.io`). |
+| `blur-my-shell`, `compiz-alike-magic-lamp-effect`, `gnome-shell-extension-appindicator`, `no-overview` | Inled-maintained forks of **Blur my Shell** (*aunetx*), **Compiz alike magic lamp effect** (*hermes83*), **AppIndicator and KStatusNotifierItem Support** and **No overview** (*fthx*); each keeps its own license and authors (`LICENSE`, `AUTHORS.md`). |
+| `pulsaros-symbols` | Icon theme traced from the **SF Symbols** glyph set (Apple; via the `andrewtavis/sf-symbols-online` repository) and the MacTahoe Settings gear. Apple and SF Symbols are trademarks of Apple Inc. |
+| `pulsaros-vpn` | Front-end for **Tailscale** (Tailscale Inc., BSD-3-Clause) and **Android Debug Bridge** (AOSP, Apache-2.0); neither is modified. |
+| `pulsar-widget-codexbar` | Widget that reads the output of the **CodexBar** CLI (third-party; not bundled). |
+| `pulsar-thumbnailer` | Original code (GPL-3.0) written from public format specifications; links to cairo, pango, poppler, librsvg, libheif, libjxl, LibRaw, FFmpeg… — see its `NOTICE`. |
+
+### Contributors
+
+Thanks to the people who have sent code to this repository: **Victor Rosario** (Victor1890), **Angelo** (Agnell02010),
+**Adilson Grima** and the Inled Group team. If your contribution is not credited, write to **hi@inled.es**.
 
 ---
 
