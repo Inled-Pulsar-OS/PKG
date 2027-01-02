@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pulsar SDDM Display Sync
+Comment=Copy the GNOME monitor layout and zoom to the login screen
+Exec=/usr/bin/pulsar-sync-display --watch
+OnlyShowIn=GNOME;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

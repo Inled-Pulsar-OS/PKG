@@ -6,6 +6,12 @@ if command -v xrandr >/dev/null 2>&1; then
     xrandr --setprovideroutputsource 1 0 2>/dev/null || true
     xrandr --setprovideroutputsource 2 0 2>/dev/null || true
 
+    # Inherit the user's GNOME layout (mode, position, primary, rotation; the UI zoom goes to the theme).
+    # If it cannot be applied (no monitors.xml, other monitors connected...) continue with the defaults below.
+    if [ -x /usr/lib/pulsaros/pulsar-apply-display ] && /usr/lib/pulsaros/pulsar-apply-display; then
+        exit 0
+    fi
+
     # Extract all connected outputs
     CONNECTED=$(xrandr --query 2>/dev/null | awk '/ connected/ {print $1}')
 

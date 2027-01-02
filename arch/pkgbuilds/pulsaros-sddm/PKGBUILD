@@ -1,12 +1,12 @@
 # Maintainer: Jaime <info@inled.es>
 pkgname=pulsaros-sddm
 pkgver=1.0.123
-pkgrel=13
+pkgrel=14
 pkgdesc="SDDM login manager with the Pulsar login theme"
 arch=(any)
 url="https://inled.es"
 license=(custom)
-depends=(sddm curl qt6-imageformats qt6-svg qt6-declarative qt6-5compat qt6-multimedia qt6-multimedia-gstreamer gst-plugins-base gst-plugins-good gst-libav kirigami breeze)
+depends=(sddm curl xorg-xrandr python python-gobject qt6-imageformats qt6-svg qt6-declarative qt6-5compat qt6-multimedia qt6-multimedia-gstreamer gst-plugins-base gst-plugins-good gst-libav kirigami breeze)
 options=(!strip)
 install=pulsaros-sddm.install
 

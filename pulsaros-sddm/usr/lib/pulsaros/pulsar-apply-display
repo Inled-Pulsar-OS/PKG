@@ -1,0 +1,100 @@
+#!/bin/sh
+# Pulsar OS - apply the GNOME display layout to the SDDM X11 greeter. Runs as root from Xsetup.
+#
+# Input : /var/lib/pulsar-sddm/display.conf, written by pulsar-sync-display in the user's GNOME session.
+#         That directory is writable by users, so every field is strictly validated here and the file is
+#         never sourced or eval'ed.
+# Output: the layout applied with xrandr (native modes, positions, primary, rotation) and
+#         /run/pulsar-sddm-display.conf ("scale <output> <factor>") which the theme reads to zoom its UI.
+# Exit  : 0 = layout applied; 1 = nothing applied (caller keeps its default behaviour). Never fatal.
+# Env overrides (tests): XRANDR, PULSAR_DISPLAY_CONF, PULSAR_DISPLAY_RUN.
+
+XRANDR=${XRANDR:-xrandr}
+CONF=${PULSAR_DISPLAY_CONF:-/var/lib/pulsar-sddm/display.conf}
+RUN=${PULSAR_DISPLAY_RUN:-/run/pulsar-sddm-display.conf}
+
+rm -f "$RUN" 2>/dev/null
+[ -f "$CONF" ] && [ ! -L "$CONF" ] || exit 1
+
+# X11 names HDMI-A-1 / DisplayPort-... differently from the kernel/mutter; normalise "-A-"/"-B-".
+norm() { sed 's/-[AB]-/-/'; }
+
+CONNECTED=$($XRANDR --query 2>/dev/null | awk '/ connected/ {print $1}')
+[ -n "$CONNECTED" ] || exit 1
+
+# Validate + pick the configuration whose connector set equals the connected set. Prints:
+#   TEXT <f>
+#   ARGS <xrandr args...>          (one line)
+#   SCALE <xname> <factor>
+PLAN=$(awk -v connected="$CONNECTED" '
+function norm(s) { sub(/-[AB]-/, "-", s); return s }
+BEGIN {
+    n = split(connected, c, /[ \n]+/)
+    for (i = 1; i <= n; i++) if (c[i] != "") { xn[norm(c[i])] = c[i]; nc++ }
+    text = 1
+}
+/^#/ || /^[ \t]*$/ { next }
+$1 == "text" && NF == 2 && $2 ~ /^[0-9]+(\.[0-9]+)?$/ && $2 + 0 >= 0.5 && $2 + 0 <= 3 { text = $2 + 0; next }
+$1 == "out" && NF == 10 && $2 ~ /^[0-9][0-9]?$/ && $3 ~ /^[A-Za-z0-9_-]+$/ && length($3) <= 32 \
+    && $4 ~ /^[0-9]+x[0-9]+$/ && length($4) <= 11 && $5 ~ /^[0-9]+(\.[0-9]+)?$/ && length($5) <= 8 \
+    && $6 ~ /^-?[0-9]+$/ && length($6) <= 7 && $7 ~ /^-?[0-9]+$/ && length($7) <= 7 \
+    && $8 ~ /^(normal|left|right|inverted)$/ && $9 ~ /^[01]$/ && $10 ~ /^[0-9]+(\.[0-9]+)?$/ && $10 + 0 >= 0.5 && $10 + 0 <= 4 {
+    k = $2 SUBSEP norm($3); if (!(k in seen)) { seen[k] = 1; cnt[$2]++ }
+    cfgs[$2] = 1
+    o[$2, norm($3)] = $4 " " $5 " " $6 " " $7 " " $8 " " $9 " " $10
+    next
+}
+$1 == "off" && NF == 3 && $2 ~ /^[0-9][0-9]?$/ && $3 ~ /^[A-Za-z0-9_-]+$/ && length($3) <= 32 {
+    k = $2 SUBSEP norm($3); if (!(k in seen)) { seen[k] = 1; cnt[$2]++ }
+    cfgs[$2] = 1
+    off[$2, norm($3)] = 1
+    next
+}
+END {
+    print "TEXT", text
+    best = ""
+    for (cf in cfgs) {
+        ok = (cnt[cf] == nc)
+        if (ok) for (nm in xn) if (!((cf SUBSEP nm) in o) && !((cf SUBSEP nm) in off)) ok = 0
+        if (ok) { best = cf; break }
+    }
+    if (best == "") exit
+    args = ""
+    for (nm in xn) {
+        if ((best SUBSEP nm) in off) { args = args " --output " xn[nm] " --off"; continue }
+        split(o[best, nm], f, " ")
+        args = args " --output " xn[nm] " --mode " f[1] " --rate " f[2] " --pos " f[3] "x" f[4] " --rotate " f[5] (f[6] == 1 ? " --primary" : "")
+        printf "SCALE %s %.3f\n", xn[nm], f[7] * text
+    }
+    print "ARGS" args
+}' "$CONF" 2>/dev/null)
+
+TEXT=$(printf '%s\n' "$PLAN" | awk '$1 == "TEXT" {print $2}')
+ARGS=$(printf '%s\n' "$PLAN" | sed -n 's/^ARGS //p')
+SCALES=$(printf '%s\n' "$PLAN" | sed -n 's/^SCALE //p')
+
+write_run() {
+    tmp="$RUN.$$"
+    printf '%s\n' "$1" | sed 's/^/scale /' > "$tmp" 2>/dev/null && chmod 644 "$tmp" && mv -f "$tmp" "$RUN"
+}
+
+if [ -z "$ARGS" ]; then
+    # No matching layout (different monitors than in GNOME, or no monitors.xml): keep the caller's default
+    # layout, but still honour the GNOME text scaling on every output.
+    if [ -n "$TEXT" ] && [ "$TEXT" != "1" ]; then
+        write_run "$(for o in $CONNECTED; do awk -v o="$o" -v t="$TEXT" 'BEGIN { printf "%s %.3f\n", o, t }'; done)"
+    fi
+    exit 1
+fi
+
+# shellcheck disable=SC2086
+if $XRANDR $ARGS 2>/dev/null; then
+    :
+else
+    # The exact refresh rate may not exist on the X server: retry with the preferred rate of each mode.
+    ARGS2=$(printf '%s' "$ARGS" | sed 's/ --rate [0-9.]*//g')
+    # shellcheck disable=SC2086
+    $XRANDR $ARGS2 2>/dev/null || exit 1
+fi
+write_run "$SCALES"
+exit 0

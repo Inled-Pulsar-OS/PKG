@@ -760,6 +760,10 @@ Rectangle {
             spacing: 15
             z: 1000
 
+            BatteryIndicator {
+                id: batteryIndicator
+            }
+
             ComboBox {
                 id: session
                 height: 22
