@@ -1898,6 +1898,7 @@ class MenuBarIcons {
         if (index < 0)
             return;
         const ph = new St.Widget({width: 0, reactive: false});
+        child._pulsarPanelOverflow = true;   /* the glass extension still counts it as the panel's */
         box.remove_child(child);
         box.insert_child_at_index(ph, index);
         this._ovTray.add_child(child);
@@ -1914,6 +1915,7 @@ class MenuBarIcons {
             return;
         this._ovHolders.delete(child);
         try { child.disconnect(ph._pulsarOvDestroyId); } catch (e) {}
+        delete child._pulsarPanelOverflow;
         const box = Main.panel._rightBox;
         const index = Math.max(0, box.get_children().indexOf(ph));
         try { this._ovTray.remove_child(child); } catch (e) {}
