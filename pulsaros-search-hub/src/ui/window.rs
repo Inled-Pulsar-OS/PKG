@@ -37,7 +37,7 @@ mod chrome;
 mod dialog;
 mod emoji;
 mod header;
-use header::{build_category_bar, build_mode_buttons, build_toast, SearchHeader};
+use header::{build_category_bar, build_mode_buttons, build_toast, place_mode_buttons, SearchHeader, REVEAL_MS};
 mod keys;
 mod panel;
 mod pointer;
@@ -125,9 +125,9 @@ struct ToastUi {
 /// The mode-button bar and the pointer tracking that reveals it.
 struct Bar {
     /// The four round mode buttons; visible only in `IdleModes`.
-    mode_buttons: gtk4::Box,
-    buttons_revealer: gtk4::Revealer,
-    size_anim: RefCell<Option<adw::TimedAnimation>>,
+    mode_buttons: gtk4::Fixed,
+    reveal_anim: RefCell<Option<adw::TimedAnimation>>,
+    fade_anim: RefCell<Option<adw::TimedAnimation>>,
     /// True once the Shell extension reports pointer motion; the window's own motion events
     /// (local coordinates) are then ignored so the two coordinate spaces never mix.
     global_pointer: Cell<bool>,
@@ -228,10 +228,8 @@ impl SpotlightWindow {
 
         let SearchHeader { container: search_container, mode_icon, entry: search_entry, view_toggle, more_button } = SearchHeader::build(&x);
 
-        let (mode_buttons, buttons_revealer) = build_mode_buttons();
-        // Spotlight is a single rounded text box that grows with results. The round
-        // mode buttons are no longer attached to the window: a single surface lets
-        // the normal compositor glass/blur apply cleanly with no joining bar.
+        let mode_buttons = build_mode_buttons();
+        outer.append(&mode_buttons);
         main_box.append(&search_container);
 
         let (category_scroll, cat_buttons) = build_category_bar();
@@ -366,8 +364,8 @@ impl SpotlightWindow {
             layout: Cell::new(LayoutState::Idle),
             bar: Bar {
                 mode_buttons,
-                buttons_revealer,
-                size_anim: RefCell::new(None),
+                reveal_anim: RefCell::new(None),
+                fade_anim: RefCell::new(None),
                 global_pointer: Cell::new(false),
                 hypr_poll: RefCell::new(None),
                 revealed: Cell::new(false),
@@ -434,30 +432,33 @@ impl SpotlightWindow {
 
 
 
-    /// Rectangles the Shell extension should blur individually: the search pill and
-    /// each visible round mode button. `inset` keeps the rectangular blur inside the
-    /// rounded shape so the transparent gap never receives blur and corners have no
-    /// square spikes. Coordinates are window-local.
+    /// Surfaces the Liquid Glass extension draws one by one: the search pill (or Panel) and
+    /// each visible round mode button, as (x, y, width, height, corner radius) in window
+    /// coordinates. The radii are those of `base.css` and `idle.css`.
     pub fn shapes(&self) -> Vec<(f64, f64, f64, f64, f64)> {
-        let rect = |widget: &gtk4::Widget, inset: f64| -> Option<(f64, f64, f64, f64, f64)> {
-            let (x, y) = widget.translate_coordinates(&self.window, 0.0, 0.0)?;
+        let rect = |widget: &gtk4::Widget, radius: Option<f64>| -> Option<(f64, f64, f64, f64, f64)> {
+            let origin = widget.compute_point(&self.window, &gtk4::graphene::Point::zero())?;
+            let (x, y) = (f64::from(origin.x()), f64::from(origin.y()));
             let width = widget.width() as f64;
             let height = widget.height() as f64;
             if width <= 0.0 || height <= 0.0 {
                 return None;
             }
-            Some((x, y, width, height, inset))
+            // No radius given: round, half the height.
+            Some((x, y, width, height, radius.unwrap_or(height / 2.0)))
         };
 
         let mut shapes = Vec::new();
-        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), 8.0) {
+        // The idle pill is a full capsule.
+        let radius = (self.layout.get() == LayoutState::Panel).then_some(20.0);
+        if let Some(r) = rect(self.main_box.upcast_ref::<gtk4::Widget>(), radius) {
             shapes.push(r);
         }
-        if self.bar.buttons_revealer.is_child_revealed() {
+        if self.bar.mode_buttons.get_visible() {
             let mut child = self.bar.mode_buttons.first_child();
             while let Some(widget) = child {
-                if widget.downcast_ref::<gtk4::Button>().is_some() {
-                    if let Some(r) = rect(&widget, 10.0) {
+                if widget.is_visible() && widget.downcast_ref::<gtk4::Button>().is_some() {
+                    if let Some(r) = rect(&widget, None) {
                         shapes.push(r);
                     }
                 }
@@ -477,6 +478,8 @@ impl SpotlightWindow {
 
         self.bar.revealed.set(false);
         self.bar.pointer_origin.set(None);
+        // Else the window keeps ignoring its own motion after one report from the Shell.
+        self.bar.global_pointer.set(false);
         self.reset_to_root();
         self.window.present();
         self.start_hypr_pointer_poll();
@@ -503,19 +506,23 @@ impl SpotlightWindow {
         self.close_dialog();
         self.leave_view();
         self.nav_apply(NavEvent::ToRoot);
-        self.set_mode(Category::Applications);
-        self.apply_layout(LayoutState::Panel);
+        self.set_mode(Category::All);
         if !self.search_entry.text().is_empty() {
             self.search_entry.set_text("");
         }
-        self.do_search(false);
+        // After the text: clearing it expands to the Panel (see `on_search_changed`).
+        self.apply_layout(if self.bar.revealed.get() { LayoutState::IdleModes } else { LayoutState::Idle });
+        // Drop the last session's rows: hidden but still selected, so Enter on the pill would run one.
+        self.search_state.search_seq.set(self.search_state.search_seq.get() + 1);
+        self.current.borrow_mut().clear();
+        self.render(false);
     }
 
     /// Show only the header row in a bar state, the full window in the Panel.
     fn apply_layout(&self, state: LayoutState) {
-        self.layout.set(state);
+        let was = self.layout.replace(state);
         let idle = state != LayoutState::Panel;
-        self.bar.buttons_revealer.set_reveal_child(state == LayoutState::IdleModes);
+        self.show_mode_buttons(state == LayoutState::IdleModes);
         if state == LayoutState::IdleModes {
             self.bar.revealed.set(true);
         }
@@ -532,6 +539,51 @@ impl SpotlightWindow {
             self.window.remove_css_class("idle");
         }
         self.apply_size(self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX));
+        if was != LayoutState::Panel && !idle {
+            self.fade_in_panel();
+        }
+    }
+
+    /// Fade the Panel's contents in; the window itself takes its full size at once, so its
+    /// top edge never moves.
+    fn fade_in_panel(&self) {
+        if let Some(a) = self.bar.fade_anim.borrow_mut().take() {
+            a.pause();
+        }
+        // Not the loading bar: it drives its own opacity.
+        let parts: Vec<_> = self.bar.panel_parts.iter().filter(|w| !w.has_css_class("loading-bar")).cloned().collect();
+        let set = move |opacity| parts.iter().for_each(|w| w.set_opacity(opacity));
+        set(0.0);
+        let target = adw::CallbackAnimationTarget::new(set);
+        let anim = adw::TimedAnimation::new(&self.window, 0.0, 1.0, 200, target);
+        anim.set_follow_enable_animations_setting(!user_wants_animations());
+        anim.play();
+        *self.bar.fade_anim.borrow_mut() = Some(anim);
+    }
+
+    /// Show the buttons emerging from the pill, or hide them at once.
+    fn show_mode_buttons(&self, show: bool) {
+        if show == self.bar.mode_buttons.get_visible() {
+            return;
+        }
+        if let Some(a) = self.bar.reveal_anim.borrow_mut().take() {
+            a.pause();
+        }
+        if show {
+            let buttons = self.bar.mode_buttons.clone();
+            let zoom = self.config.borrow().zoom.clamp(ZOOM_MIN, ZOOM_MAX);
+            place_mode_buttons(&buttons, 0.0, zoom);
+            let target = adw::CallbackAnimationTarget::new(move |ms| place_mode_buttons(&buttons, ms, zoom));
+            let anim = adw::TimedAnimation::new(&self.window, 0.0, REVEAL_MS, REVEAL_MS as u32, target);
+            anim.set_easing(adw::Easing::Linear);
+            // Following the system would jump to the end wherever the Shell overrides the user.
+            anim.set_follow_enable_animations_setting(!user_wants_animations());
+            self.bar.mode_buttons.set_visible(true);
+            anim.play();
+            *self.bar.reveal_anim.borrow_mut() = Some(anim);
+        } else {
+            self.bar.mode_buttons.set_visible(false);
+        }
     }
 
     fn apply_size(&self, zoom: f64) {
@@ -539,28 +591,8 @@ impl SpotlightWindow {
         let (w, h) = ((w as f64 * zoom) as i32, (h as f64 * zoom) as i32);
         // The size request is only a minimum, so the default size must follow too: a
         // non-resizable window keeps its default height otherwise.
-        let set = {
-            let win = self.window.clone();
-            move |height: i32| {
-                win.set_size_request(w, height);
-                win.set_default_size(w, height);
-            }
-        };
-        if let Some(a) = self.bar.size_anim.borrow_mut().take() {
-            a.pause();
-        }
-        let from = self.window.height();
-        if from <= 0 || from == h || !self.window.is_visible() {
-            set(h);
-            return;
-        }
-        // Grow or shrink between the pill and the Panel in 200 ms (libadwaita honours
-        // `gtk-enable-animations`, so this snaps when animations are off).
-        let target = adw::CallbackAnimationTarget::new(move |v| set(v.round() as i32));
-        let anim = adw::TimedAnimation::new(&self.window, from as f64, h as f64, 200, target);
-        anim.set_easing(adw::Easing::EaseOutCubic);
-        anim.play();
-        *self.bar.size_anim.borrow_mut() = Some(anim);
+        self.window.set_size_request(w, h);
+        self.window.set_default_size(w, h);
     }
 
     // ---- state persistence ---------------------------------------------------

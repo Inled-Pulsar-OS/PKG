@@ -25,10 +25,30 @@ def set_swap(on):
     options = [o for o in ast.literal_eval(res.stdout.strip().removeprefix("@as ")) if o not in SWAPS]
     run_gsettings(["set", "org.gnome.desktop.input-sources", "xkb-options", str(options + (SWAPS if on else []))])
 
+TERMINAL_KEYS = "org.gnome.Terminal.Legacy.Keybindings:/org/gnome/terminal/legacy/keybindings/"
+
+# Without the swap, Ctrl+letter belongs to the shell (Ctrl+C interrupts, Ctrl+W deletes a word)
+TERMINAL_PC_SHORTCUTS = {
+    "copy": "c",
+    "paste": "v",
+    "new-tab": "t",
+    "new-window": "n",
+    "close-tab": "w",
+    "close-window": "q",
+    "find": "f"
+}
+
+def _set_terminal_shortcuts(macos):
+    for action, key in TERMINAL_PC_SHORTCUTS.items():
+        # macOS: reset to Pulsar's system defaults (Cmd+letter)
+        args = ["reset", TERMINAL_KEYS, action] if macos else ["set", TERMINAL_KEYS, action, f"<Primary><Shift>{key}"]
+        run_gsettings(args)
+
 def enable_macos_full_remap():
     print("Enabling full Pulsar OS macOS Remap & Shortcuts...")
     # 1. Modifier swap: Cmd acts as Ctrl, Ctrl acts as Super
     set_swap(True)
+    _set_terminal_shortcuts(macos=True)
     
     # 2. Window Management (Mutter / WM)
     run_gsettings(["set", "org.gnome.mutter", "overlay-key", "''"])
@@ -77,6 +97,7 @@ def disable_macos_full_remap():
     print("Restoring standard GNOME default shortcuts...")
     # 1. Reset modifiers to standard PC keyboard
     set_swap(False)
+    _set_terminal_shortcuts(macos=False)
     
     # 2. Reset Mutter / WM
     run_gsettings(["set", "org.gnome.mutter", "overlay-key", "'Super_L'"])

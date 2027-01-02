@@ -194,6 +194,9 @@ find "$STAGE_DIR" -path "*/gtk-4.0/gtk-dark.css" -exec sh -c 'cat /tmp/accent_bt
 find "$STAGE_DIR" -path "*/gtk-3.0/gtk-dark.css" -exec sh -c 'cat /tmp/accent_btn_fix.css >> "$1"' _ {} \; 2>/dev/null || true
 rm -f /tmp/accent_btn_fix.css
 
+# GNOME Terminal (GTK3): keep the text off the window edge, like macOS Terminal
+find "$STAGE_DIR" \( -path "*/gtk-3.0/gtk.css" -o -path "*/gtk-3.0/gtk-dark.css" \) -exec sh -c 'echo "vte-terminal { padding: 3px 6px; }" >> "$1"' _ {} \;
+
 # Copiar también configuración básica de GTK3 a Skel y Root
 mkdir -p "$STAGE_DIR/etc/skel/.config/gtk-3.0" "$STAGE_DIR/etc/skel/.config/gtk-4.0"
 mkdir -p "$STAGE_DIR/root/.config/gtk-3.0" "$STAGE_DIR/root/.config/gtk-4.0"

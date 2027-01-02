@@ -146,7 +146,7 @@ impl SpotlightWindow {
             let row_box = gtk4::Box::new(gtk4::Orientation::Horizontal, 8);
             let img = gtk4::Image::from_icon_name(icon_name);
             img.set_pixel_size(16);
-            let label = gtk4::Label::builder().label(label_text).xalign(0.0).hexpand(true).build();
+            let label = gtk4::Label::builder().label(tr(label_text)).xalign(0.0).hexpand(true).build();
             row_box.append(&img);
             row_box.append(&label);
             btn.set_child(Some(&row_box));
