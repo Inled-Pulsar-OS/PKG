@@ -378,14 +378,18 @@
     icon-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
-/* Overflow bar: the second bar with the items that did not fit in the first. */
+/* Overflow bar: the popup under the chevron with the items that did not fit in the bar.
+ * The Liquid Glass extension draws the bubble (it is a panel menu), so nothing here paints it. */
+.pulsar-overflow-menu .popup-menu-content,
+.pulsar-overflow-menu.popup-menu-content { min-width: 0; padding: 2px 4px; }
+.pulsar-overflow-item { padding: 0; margin: 0; min-height: 0; }
 #panel.pulsar-overflow-bar {
     height: 34px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background-color: rgba(28, 28, 32, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    padding: 0 4px;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
     spacing: 2px;
 }
 .pulsar-overflow-button { min-width: 22px; }

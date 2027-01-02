@@ -1858,31 +1858,34 @@ class MenuBarIcons {
     _ovEnsureUi() {
         if (this._ovTray)
             return;
+        /* A panel button with a popup menu: the popup opens right under the chevron, and the glass
+         * extension gives it the same glass as the other panel menus. It is not registered with the
+         * panel's menu manager: that one closes the open menu when another opens, and the items
+         * inside have menus of their own. */
+        const btn = new PanelMenu.Button(0.5, _('More menu bar items'), false);
+        btn.add_style_class_name('pulsar-bar-button pulsar-overflow-button');
+        btn.add_child(new St.Icon({icon_name: 'pan-down-symbolic', style_class: 'system-status-icon'}));
+        btn.container.visible = false;
+
         /* Named "panel" so the bar's own rules for its buttons apply to what is inside. */
-        const tray = new St.BoxLayout({
-            name: 'panel',
-            style_class: 'pulsar-overflow-bar',
-            reactive: true,
-            visible: false,
-        });
-        Main.layoutManager.addChrome(tray);
-        this._ovTray = tray;
+        const tray = new St.BoxLayout({name: 'panel', style_class: 'pulsar-overflow-bar'});
         if (this._fitPadApplied !== undefined)
             tray.add_style_class_name(`pulsar-compact-pad-${this._fitPadApplied}`);
+        const holder = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false});
+        holder.add_style_class_name('pulsar-overflow-item');
+        holder.add_child(tray);
+        btn.menu.addMenuItem(holder);
+        btn.menu.actor.add_style_class_name('pulsar-overflow-menu');
+        btn.menu.actor.remove_style_class_name('popup-menu');   /* its min-width is 15em */
+        btn.menu.box.set_style('min-width: 1px; padding: 2px 4px;');
+        btn.menu._pulsarGlassRadius = 19;   /* the glass as a pill, like the bar itself */
 
-        const icon = new St.Icon({icon_name: 'pan-down-symbolic', style_class: 'system-status-icon'});
-        this._ovBtn = new St.Button({
-            style_class: 'panel-button pulsar-bar-button pulsar-overflow-button',
-            reactive: true,
-            can_focus: true,
-            track_hover: true,
-            visible: false,
-            accessible_name: _('More menu bar items'),
-            child: icon,
-        });
-        this._ovBtn.connect('clicked', () => this._ovToggle());
-        Main.panel._rightBox.insert_child_at_index(this._ovBtn, 0);
-        this._buttons.push(this._ovBtn);
+        btn.menu.connect('open-state-changed', (_m, open) => this._ovOpenChanged(open));
+        Main.panel.statusArea['pulsar-overflow'] = btn;
+        Main.panel._rightBox.insert_child_at_index(btn.container, 0);
+        this._ovBtn = btn;
+        this._ovTray = tray;
+        this._buttons.push(btn);
     }
 
     _ovHide(child) {
@@ -1929,41 +1932,36 @@ class MenuBarIcons {
     _ovSync() {
         const any = this._ovHolders.size > 0;
         if (this._ovBtn)
-            this._ovBtn.visible = any;
+            this._ovBtn.container.visible = any;
         if (!any)
             this._ovClose();
         else
             this._ovSortTray();
     }
 
-    _ovToggle() {
-        if (this._ovOpen)
-            this._ovClose();
-        else
-            this._ovOpenTray();
+    _ovClose() {
+        try { this._ovBtn?.menu.close(0); } catch (e) {}
     }
 
-    _ovOpenTray() {
-        if (!this._ovTray || !this._ovHolders.size)
+    _ovOpenChanged(open) {
+        this._ovOpen = open;
+        if (open)
+            this._ovBtn.add_style_pseudo_class('checked');
+        else
+            this._ovBtn?.remove_style_pseudo_class('checked');
+        if (this._ovCaptureId) {
+            try { global.stage.disconnect(this._ovCaptureId); } catch (e) {}
+            this._ovCaptureId = 0;
+        }
+        if (!open)
             return;
-        this._ovOpen = true;
-        this._ovBtn.add_style_pseudo_class('checked');
-        this._ovTray.show();
-        const mon = Main.layoutManager.primaryMonitor;
-        const [, natW] = this._ovTray.get_preferred_width(-1);
-        const [, natH] = this._ovTray.get_preferred_height(-1);
-        this._ovTray.set_size(natW, natH);
-        this._ovTray.set_position(
-            mon.x + mon.width - natW - 8,
-            Main.layoutManager.panelBox.y + Main.panel.height + 4);
-        this._ovTray.opacity = 0;
-        this._ovTray.ease({opacity: 255, duration: 120, mode: Clutter.AnimationMode.EASE_OUT_QUAD});
+        /* Without the menu manager's grab, a click outside has to close it here. */
         this._ovCaptureId = global.stage.connect('captured-event', (_s, event) => {
             const type = event.type();
             if (type === Clutter.EventType.BUTTON_PRESS || type === Clutter.EventType.TOUCH_BEGIN) {
-                const [x, y] = event.get_coords();
                 if (this._ovMenuOpen())
                     return Clutter.EVENT_PROPAGATE;
+                const [x, y] = event.get_coords();
                 const within = actor => {
                     if (!actor?.mapped)
                         return false;
@@ -1971,7 +1969,7 @@ class MenuBarIcons {
                     const [aw, ah] = actor.get_transformed_size();
                     return x >= ax && x < ax + aw && y >= ay && y < ay + ah;
                 };
-                if (!within(this._ovTray) && !within(this._ovBtn))
+                if (!within(this._ovBtn?.menu.actor) && !within(this._ovBtn?.container))
                     this._ovClose();
             } else if (type === Clutter.EventType.KEY_PRESS &&
                        event.get_key_symbol() === Clutter.KEY_Escape && !this._ovMenuOpen()) {
@@ -1995,26 +1993,19 @@ class MenuBarIcons {
         return false;
     }
 
-    _ovClose() {
+    _ovDestroy() {
+        this._ovClose();
         if (this._ovCaptureId) {
             try { global.stage.disconnect(this._ovCaptureId); } catch (e) {}
             this._ovCaptureId = 0;
         }
-        if (!this._ovOpen)
-            return;
-        this._ovOpen = false;
-        this._ovBtn?.remove_style_pseudo_class('checked');
-        this._ovTray?.hide();
-    }
-
-    _ovDestroy() {
-        this._ovClose();
         for (const child of [...this._ovHolders.keys()])
             this._ovRestore(child);
         this._ovHolders.clear();
         this._buttons = this._buttons.filter(b => b !== this._ovBtn);
+        if (Main.panel.statusArea['pulsar-overflow'] === this._ovBtn)
+            delete Main.panel.statusArea['pulsar-overflow'];
         try { this._ovBtn?.destroy(); } catch (e) {}
-        try { this._ovTray?.destroy(); } catch (e) {}
         this._ovBtn = null;
         this._ovTray = null;
     }
@@ -2109,7 +2100,7 @@ class MenuBarIcons {
                 const list = [];
                 const consider = (child, index, inTray) => {
                     /* Not visible = its owner does not want it (no phone, stock Quick Settings...). */
-                    if (!child.visible || child === this._ovBtn || this._ovIsHolder(child))
+                    if (!child.visible || child === this._ovBtn?.container || this._ovIsHolder(child))
                         return;
                     const w = natural(child);
                     if (w <= 0)
@@ -2159,7 +2150,7 @@ class MenuBarIcons {
             if (shows.includes(false)) {
                 /* The chevron takes room of its own. */
                 this._ovEnsureUi();
-                shows = decide(available - Math.max(natural(this._ovBtn), 28));
+                shows = decide(available - Math.max(natural(this._ovBtn.container), 28));
             }
             items.forEach((it, i) => {
                 if (shows[i] && it.inTray)
