@@ -180,8 +180,8 @@ PulsarOS couldn't get this far if it weren't for all the projects it uses:
 
 ### Contributors
 
-Thanks to the people who have sent code to this repository: **Victor Rosario** (Victor1890), **Angelo** (Agnell02010),
-**Adilson Grima** and the Inled Group team. If your contribution is not credited, write to **hi@inled.es**.
+Thanks to the people who have sent code to this repository: **Victor Rosario** (Victor1890), **Angelo** (Agnell02010)
+and the Inled Group team. If your contribution is not credited, write to **hi@inled.es**.
 
 ---
 
