@@ -443,7 +443,7 @@ xkb-options=['ctrl:swap_lwin_lctl', 'ctrl:swap_rwin_rctl']
 dynamic-workspaces=true
 edge-tiling=true
 attach-modal-dialogs=true
-workspaces-only-on-primary=true
+workspaces-only-on-primary=false   # "All Displays": every screen has its own desktop, windows keep theirs when monitors come and go
 
 
 
